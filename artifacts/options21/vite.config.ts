@@ -84,6 +84,7 @@ export default defineConfig({
         "article-rising-10-year-treasury-yield": path.resolve(import.meta.dirname, "article-rising-10-year-treasury-yield.html"),
         "article-when-bond-yields-climb-tech-stocks": path.resolve(import.meta.dirname, "article-when-bond-yields-climb-tech-stocks.html"),
         "article-the-5-percent-question": path.resolve(import.meta.dirname, "article-the-5-percent-question.html"),
+        "article-fund-flows-vs-aum": path.resolve(import.meta.dirname, "article-fund-flows-vs-aum.html"),
         "article-ai-stocks-data-centre-spending": path.resolve(import.meta.dirname, "article-ai-stocks-data-centre-spending.html"),
         "ai-research": path.resolve(import.meta.dirname, "ai-research.html"),
       },

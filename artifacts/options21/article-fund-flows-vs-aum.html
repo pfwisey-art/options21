@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fund Flows vs AUM: Two Charts That Tell Different Stories | Options21</title>
+  <meta name="description" content="A plain-English guide for retail traders on the difference between ETF fund flows and assets under management (AUM), with worked examples using QQQ, GBTC, GLD, USO and XME."/>
+  <meta property="og:title" content="Fund Flows vs AUM: Two Charts That Tell Different Stories | Options21"/>
+  <meta property="og:description" content="Two charts get mixed up all the time: assets under management (AUM) and fund flows. Used together they show whether a price move has real money behind it."/>
+  <meta property="og:type" content="article"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--bg:#0D0F14;--surface:#161B27;--surface2:#1C2235;--border:#2A3045;--gold:#F59E0B;--gold-dim:#B97D0A;--gold-glow:rgba(245,158,11,.12);--white:#F0F2F8;--grey:#8892A4;--grey-light:#BCC5D6;--font-display:'Cormorant Garamond',serif;--font-body:'DM Sans',sans-serif;--font-mono:'JetBrains Mono',monospace}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}body{background:var(--bg);color:var(--white);font-family:var(--font-body);font-size:16px;line-height:1.6;overflow-x:hidden}a{color:inherit;text-decoration:none}
+    nav{position:sticky;top:0;z-index:200;background:rgba(13,15,20,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}.nav-logo{font-family:var(--font-display);font-size:24px;font-weight:700}.nav-logo span{color:var(--gold)}.nav-links{display:flex;gap:18px;list-style:none;flex-wrap:nowrap;align-items:center}.nav-links a{font-size:12px;font-weight:500;color:var(--grey);white-space:nowrap}.nav-links a:hover,.nav-links a.active{color:var(--white)}.nav-cta{background:var(--gold);color:#000;font-size:13px;font-weight:600;padding:9px 22px;border-radius:4px}.nav-mobile-toggle{display:none;cursor:pointer;font-size:24px;color:var(--white);background:none;border:0}
+    .breadcrumb{padding:20px 40px;background:var(--surface);border-bottom:1px solid var(--border);position:relative;z-index:1}.breadcrumb-inner{max-width:860px;margin:0 auto;display:flex;align-items:center;gap:8px;font-size:12px;color:var(--grey)}.breadcrumb a:hover{color:var(--gold)}.breadcrumb-sep{color:var(--border)}
+    .article-hero{padding:64px 40px 48px;border-bottom:1px solid var(--border);position:relative;overflow:hidden}.article-hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 80% at 90% 50%,rgba(245,158,11,.05) 0%,transparent 70%)}.article-hero-inner{max-width:860px;margin:0 auto;position:relative;z-index:2}.article-cat{font-family:var(--font-mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:20px;display:flex;align-items:center;gap:12px}.article-cat::before{content:'';width:24px;height:1px;background:var(--gold)}.article-title{font-family:var(--font-display);font-size:clamp(36px,4.5vw,60px);font-weight:300;line-height:1.1;letter-spacing:-.5px;margin-bottom:20px}.article-title em{font-style:italic;color:var(--gold)}.article-deck{font-size:18px;color:var(--grey-light);line-height:1.7;font-weight:300;max-width:700px;margin-bottom:32px}.article-meta-row{display:flex;align-items:center;gap:24px;flex-wrap:wrap;padding-top:24px;border-top:1px solid var(--border)}.meta-author{display:flex;align-items:center;gap:10px}.meta-avatar{width:36px;height:36px;border-radius:50%;background:var(--gold-glow);border:1px solid rgba(245,158,11,.2);display:flex;align-items:center;justify-content:center;font-size:16px}.meta-name{font-size:13px;font-weight:600}.meta-title{font-size:11px;color:var(--grey)}.meta-divider{width:1px;height:28px;background:var(--border)}.meta-item{font-size:12px;color:var(--grey);font-family:var(--font-mono)}.meta-label{font-size:10px;color:var(--grey);text-transform:uppercase;letter-spacing:.08em;display:block}.meta-value{color:var(--grey-light)}
+    .key-figures{background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0;padding:24px 28px;margin:0 40px;position:relative;z-index:1}.key-figures-inner{max-width:860px;margin:0 auto}.key-figures-label{font-family:var(--font-mono);font-size:10px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}.key-figures-text{font-size:14px;color:var(--grey-light);line-height:1.7}
+    .article-layout{display:grid;grid-template-columns:minmax(0,860px);justify-content:center;padding:56px 40px 96px;gap:48px}.article-body{min-width:0}.prose h2{font-family:var(--font-display);font-size:clamp(26px,3vw,38px);font-weight:300;line-height:1.15;letter-spacing:-.3px;margin:48px 0 20px}.prose h2:first-child{margin-top:0}.prose h3{font-family:var(--font-display);font-size:22px;font-weight:600;margin:32px 0 14px}.prose p{font-size:16px;color:var(--grey-light);line-height:1.85;margin-bottom:20px;font-weight:300}.prose strong{color:var(--white);font-weight:600}.prose a{color:var(--gold);border-bottom:1px solid rgba(245,158,11,.3)}.prose ul,.prose ol{margin:0 0 20px 20px}.prose li{font-size:15px;color:var(--grey-light);line-height:1.75;margin-bottom:8px;font-weight:300}
+    .data-note{font-size:13px!important;color:var(--grey)!important}.data-table-wrap{overflow-x:auto;margin:32px 0}.data-table{width:100%;min-width:680px;border-collapse:collapse;font-size:13px}.data-table caption{padding:0 0 12px;color:var(--grey);text-align:left;font-size:12px}.data-table th{background:var(--surface2);color:var(--grey);font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:12px 16px;text-align:left;border-bottom:1px solid var(--border)}.data-table td{padding:12px 16px;border-bottom:1px solid var(--border);color:var(--grey-light);vertical-align:top}.data-table tr:nth-child(even) td{background:rgba(255,255,255,.02)}.data-table td strong{color:var(--white)}
+    .flow-figure{margin:36px 0;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:6px}.flow-title{font-family:var(--font-display);font-size:22px;line-height:1.25;font-weight:600;margin-bottom:20px}.flow-grid{display:grid;grid-template-columns:100px minmax(0,1fr) minmax(0,1fr);gap:10px}.flow-row-label{display:flex;align-items:center;font-family:var(--font-mono);font-size:11px;color:var(--grey-light)}.flow-cell{min-height:116px;padding:16px;border-radius:5px;border:1px solid var(--border)}.flow-cell h3{font-family:var(--font-body);font-size:14px;font-weight:600;margin:0 0 6px;color:var(--white)}.flow-cell p{font-size:12px;line-height:1.55;margin:0;color:var(--grey-light)}.flow-out-up{background:rgba(245,158,11,.12);border-color:rgba(245,158,11,.28)}.flow-in-up{background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25)}.flow-out-down{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25)}.flow-in-down{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.28)}.flow-axis{font-family:var(--font-mono);font-size:10px;line-height:1.5;text-align:center;color:var(--grey);padding-top:5px}
+    .watch-callout{margin:32px 0;padding:24px 28px;background:var(--surface);border:1px solid var(--border);border-left:3px solid var(--gold);border-radius:0 6px 6px 0}.watch-label{font-family:var(--font-mono);font-size:10px;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px}.watch-callout p{margin:0}
+    .disclaimer{margin-top:48px;padding:20px 24px;background:var(--surface);border:1px solid var(--border);border-radius:6px;font-size:12px;color:var(--grey);line-height:1.6}
+    .related{padding:64px 40px;background:var(--surface);border-top:1px solid var(--border)}.related-inner{max-width:1200px;margin:0 auto}.related-label{font-family:var(--font-mono);font-size:10px;color:var(--gold);letter-spacing:.2em;text-transform:uppercase;margin-bottom:24px}.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.related-card{background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:24px;transition:border-color .3s,transform .3s}.related-card:hover{border-color:var(--gold-dim);transform:translateY(-3px)}.related-tag{font-family:var(--font-mono);font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);margin-bottom:10px;display:block}.related-title{font-family:var(--font-display);font-size:18px;font-weight:600;line-height:1.3;margin-bottom:8px}.related-date{font-size:11px;color:var(--grey);font-family:var(--font-mono)}
+    footer{background:var(--bg);border-top:1px solid var(--border);padding:60px 40px 40px}.footer-inner{max-width:1200px;margin:0 auto}.footer-top{display:grid;grid-template-columns:280px repeat(3,1fr);gap:48px;padding-bottom:48px;border-bottom:1px solid var(--border)}.footer-logo{font-family:var(--font-display);font-size:22px;font-weight:700;margin-bottom:14px}.footer-logo span{color:var(--gold)}.footer-tagline{font-size:13px;color:var(--grey);line-height:1.7;margin-bottom:20px}.footer-afsl{font-family:var(--font-mono);font-size:10px;color:var(--grey)}.footer-col h4{font-size:12px;font-weight:600;color:var(--white);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}.footer-col ul li a{font-size:13px;color:var(--grey)}.footer-col ul li a:hover{color:var(--gold)}.footer-bottom{padding-top:32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}.footer-bottom p{font-size:12px;color:var(--grey);line-height:1.6;max-width:600px}.footer-links{display:flex;gap:24px;list-style:none}.footer-links a{font-size:12px;color:var(--grey)}
+    @media(max-width:900px){.article-layout{padding:40px 20px 64px}.breadcrumb,.article-hero,.key-figures{padding-left:20px;padding-right:20px}.related-grid{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr 1fr}}
+    @media(max-width:768px){nav{padding:0 20px}.nav-links,.nav-cta{display:none}.nav-mobile-toggle{display:block}.article-title{font-size:42px}.article-hero{padding-top:48px}.related{padding:40px 20px}.flow-figure{padding:16px}.flow-grid{grid-template-columns:72px minmax(0,1fr) minmax(0,1fr);gap:7px}.flow-cell{min-height:136px;padding:11px}.flow-cell h3{font-size:12px}.flow-cell p{font-size:11px}.flow-row-label{font-size:10px}}
+    @media(max-width:420px){.flow-grid{grid-template-columns:58px minmax(0,1fr) minmax(0,1fr);gap:5px}.flow-cell{padding:8px}.flow-cell h3{font-size:11px}.flow-cell p{font-size:10px}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">Options<span>21</span></a>
+    <ul class="nav-links">
+      <li><a href="courses.html">Courses</a></li><li><a href="traders-group.html">Traders Group</a></li>
+      <li><a href="ai-trading.html">AI Technical Analysis</a></li><li><a href="ai-research.html">AI Fundamental Analysis</a></li>
+      <li><a href="crypto.html">Crypto</a></li><li><a href="crypto-tokenisation.html">Tokenisation</a></li>
+      <li><a href="compliance.html">Compliance</a></li><li><a href="articles.html" class="active">Articles</a></li><li><a href="about.html">About</a></li>
+    </ul>
+    <a href="traders-group.html" class="nav-cta">Join Traders Group →</a>
+    <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+  </nav>
+
+  <div class="breadcrumb"><div class="breadcrumb-inner"><a href="index.html">Home</a><span class="breadcrumb-sep">›</span><a href="articles.html">Research &amp; Analysis</a><span class="breadcrumb-sep">›</span><span>Equities &amp; Markets</span></div></div>
+
+  <section class="article-hero">
+    <div class="article-hero-bg"></div>
+    <div class="article-hero-inner">
+      <div class="article-cat">Equities &amp; Markets · Market insight, 19 November 2026</div>
+      <h1 class="article-title">Fund Flows vs AUM: <em>Two Charts</em> That Tell Different Stories</h1>
+      <p class="article-deck">Two charts get mixed up all the time: assets under management (AUM) and fund flows. Used together they show whether a price move has real money behind it.</p>
+      <div class="article-meta-row">
+        <div class="meta-author"><div class="meta-avatar">👤</div><div><div class="meta-name">Paul Wise</div><div class="meta-title">Options21 · AFSL 247412</div></div></div>
+        <div class="meta-divider"></div><div class="meta-item"><span class="meta-label">Published</span><span class="meta-value">19 November 2026</span></div>
+        <div class="meta-divider"></div><div class="meta-item"><span class="meta-label">Read time</span><span class="meta-value">5 min</span></div>
+        <div class="meta-divider"></div><div class="meta-item"><span class="meta-label">Category</span><span class="meta-value">Equities &amp; Markets</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="key-figures"><div class="key-figures-inner"><div class="key-figures-label">The short version</div><div class="key-figures-text">Two charts get mixed up all the time: assets under management (AUM) and fund flows. They sound alike but answer different questions. AUM asks 'how big is this fund?' Fund flows ask 'are investors adding money or taking it out?' Used together they can tell you whether a price move has real money behind it, which helps you make a calmer, better-quality decision.</div></div></div>
+
+  <main class="article-layout">
+    <article class="article-body prose">
+      <h2>AUM and fund flows in plain English</h2>
+      <p>Think of a fund as a swimming pool. <strong>AUM</strong> is how much water is in the pool: the total value of everything the fund holds. It goes up and down for two reasons. Rain and sun change the water level without anyone touching a tap; that is <strong>price</strong>. And taps filling or draining the pool; that is <strong>fund flows</strong>.</p>
+      <p><strong>Fund flows</strong> are the real new money going into or out of an ETF. When investors want more, big institutions called authorised participants create new fund shares (an inflow). When investors want out, shares are redeemed (an outflow). Buying and selling between investors on the exchange does not count, only the creating and redeeming. That is why flows are a useful clue about what investors are actually doing, separate from what the price is doing. AUM also gives you a yardstick: a US$1 billion flow is huge for a US$2 billion fund and a rounding error for a US$130 billion one.</p>
+
+      <h2>A worked example: why you need both</h2>
+      <p>AUM alone can fool you. If a fund's AUM shrinks, it could mean investors fled, or it could just mean prices dropped. Flows tell you which. Here is a real example. Over the month to 18 Nov 2026, Koyfin <a href="#ref-1">[1]</a> shows the Invesco QQQ Trust (QQQ) took in about <strong>US$16.21 billion</strong> of net new money, yet its price fell <strong>7.09%</strong>. With AUM now at US$456.73 billion, that inflow is roughly 3.5% of the fund, which is meaningful, not a rounding error.</p>
+      <p>In plain terms: the pool's water level was pushed down by bad weather (price), but the taps were running hard the other way. Investors were buying the dip with real money. Compare that with the Grayscale Bitcoin Trust (GBTC). Over 1 year Koyfin <a href="#ref-1">[1]</a> shows net outflows of <strong>US$3.24 billion</strong> and a price return of <strong>−33.66%</strong>. With AUM now at US$7.97 billion, those outflows equal about 40% of today's fund. Here both charts agree: the price fell and investors kept taking money out. That is a confirmed exit, not a bargain-hunt.</p>
+      <p>Flows can also turn quickly. Gold (GLD) lost US$686 million over 1 month while its price fell 10.69%, but took in US$846 million in the latest week. Against US$130 billion of AUM both moves are small, so the price fall looks mostly like the market, not a rush for the exits. Oil (USO) shows another gap: US$882 million flowed in over 1 month while the price fell 15.86%. For a US$2.4 billion fund that is a big vote of confidence, though a 1-month dip sits inside a 1-year gain of 87.74%.</p>
+
+      <div class="data-table-wrap">
+        <table class="data-table">
+          <thead><tr><th scope="col">ETF</th><th scope="col">1M net flows</th><th scope="col">1M price (TR)</th><th scope="col">1Y net flows</th><th scope="col">1Y price (TR)</th><th scope="col">Plain-English read</th></tr></thead>
+          <tbody>
+            <tr><td><strong>QQQ</strong></td><td>+US$16.21B</td><td>−7.09%</td><td>+US$30.37B</td><td>+11.12%</td><td>Money in, price down. Buyers stepping in on weakness.</td></tr>
+            <tr><td><strong>GLD</strong></td><td>−US$686M</td><td>−10.69%</td><td>+US$1.16B</td><td>−8.86%</td><td>Out over 1M, but +US$846M last week. Flows flipped.</td></tr>
+            <tr><td><strong>USO</strong></td><td>+US$882M</td><td>−15.86%</td><td>+US$641M</td><td>+87.74%</td><td>Money in during a sharp fall. Big for a US$2.4B fund.</td></tr>
+            <tr><td><strong>GBTC</strong></td><td>−US$249M</td><td>−23.40%</td><td>−US$3.24B</td><td>−33.66%</td><td>Money out, price down. Both agree: a confirmed exit.</td></tr>
+            <tr><td><strong>SPY</strong></td><td>+US$8.78B</td><td>−4.33%</td><td>+US$33.00B</td><td>+11.82%</td><td>Steady inflows through a dip. Market-wide dip-buying.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="data-note">Source: Koyfin <a href="#ref-1">[1]</a>, as at 18 Nov 2026 (US close). TR = total return, which is price plus any income paid. M = month, Y = year. GBTC is a trust, not a standard ETF. These are examples of reading the charts, not trade ideas.</p>
+
+      <figure class="flow-figure" aria-labelledby="flow-guide-title">
+        <figcaption class="flow-title" id="flow-guide-title">Reading flows and price together: a simple guide (illustrative, not real data)</figcaption>
+        <div class="flow-grid">
+          <div class="flow-row-label">Price up</div>
+          <div class="flow-cell flow-out-up"><h3>Money out, price up</h3><p>Rally not backed by new money. Be careful.</p></div>
+          <div class="flow-cell flow-in-up"><h3>Money in, price up</h3><p>Confirmed demand. Both agree.</p></div>
+          <div class="flow-row-label">Price down</div>
+          <div class="flow-cell flow-out-down"><h3>Money out, price down</h3><p>Confirmed exit. Both agree.</p></div>
+          <div class="flow-cell flow-in-down"><h3>Money in, price down</h3><p>Buyers stepping in on weakness. Watch closely.</p></div>
+          <div aria-hidden="true"></div>
+          <div class="flow-axis">← Fund flows: money going OUT</div>
+          <div class="flow-axis">Fund flows: money coming IN →</div>
+        </div>
+      </figure>
+
+      <h2>How to use it: a simple checklist</h2>
+      <ul>
+        <li><strong>Match the time window.</strong> Look at flows and price over the same dates, such as the last 1 month, 3 months and 1 year.</li>
+        <li><strong>Check flows first.</strong> Is money going in or out? Then compare its size with the fund's AUM to see whether it is big or small for this particular fund.</li>
+        <li><strong>Look at the price trend.</strong> Is the price rising or falling? Compare that with the flows using the grid above.</li>
+        <li><strong>Ask whether they agree.</strong> If flows and price agree, the move has backing. If they disagree, be more careful and wait for more evidence.</li>
+        <li><strong>Use it as a filter, not a trigger.</strong> Flows help you decide whether a trade or investment idea deserves attention. Your entry, exit and risk limits still come from your own plan.</li>
+      </ul>
+
+      <h2>Caveats to keep in mind</h2>
+      <ul>
+        <li><strong>Flows lag.</strong> They are reported after the fact, so a turn in sentiment shows up late.</li>
+        <li><strong>One big trade can distort a week.</strong> A single large institutional move (rebalancing, hedging) can swing the numbers without telling you about everyday investors.</li>
+        <li><strong>Flows are not a timing signal.</strong> Heavy inflows can keep coming while a price keeps falling, and outflows can precede a bounce.</li>
+        <li><strong>Not the whole market.</strong> Flows only capture creations and redemptions, not every trade, and they say nothing about futures or other markets.</li>
+      </ul>
+
+      <h2>Another example: the time window matters</h2>
+      <p>As at 18 Nov 2026, Koyfin <a href="#ref-2">[2]</a> shows the SPDR S&amp;P Metals ETF (XME) with US$3.23 billion in AUM, down from about US$5.6 billion in June. Its price fell 13.43% over 1 month and 23.06% over 3 months. Fund flows were −US$13.27 million over 1 week, −US$175.71 million over 1 month and −US$243.10 million over 3 months, but +US$959.77 million over 1 year. Two lessons: the time window changes the story, and outflows of about US$243 million over 3 months look small next to a fall of roughly US$2.4 billion in AUM since June, so most of that drop looks like price, not investors leaving. The windows are not identical, so treat that as a rough guide.</p>
+
+      <div class="watch-callout">
+        <div class="watch-label">The takeaway</div>
+        <p>AUM tells you how big the pool is. Fund flows tell you who is turning the taps. When the two agree, the move has backing. When they disagree, slow down and ask why.</p>
+      </div>
+
+      <p class="data-note">General information only, not financial advice.</p>
+
+      <h2>References</h2>
+      <ol>
+        <li id="ref-1">Koyfin, Snapshots &gt; Overview (guest mode): ETF fund flows, AUM and total returns for QQQ, SPY, GLD, USO and GBTC, as at the 18 Nov 2026 4:00pm EST close, viewed 19 Nov 2026. <a href="https://www.koyfin.com" target="_blank" rel="noopener noreferrer">https://www.koyfin.com</a></li>
+        <li id="ref-2">Koyfin, SPDR S&amp;P Metals ETF (XME) fund flows, AUM and returns, as at 18 Nov 2026 (Koyfin Overview and screenshots supplied). <a href="https://www.koyfin.com" target="_blank" rel="noopener noreferrer">https://www.koyfin.com</a></li>
+      </ol>
+    </article>
+  </main>
+
+  <section class="related"><div class="related-inner"><div class="related-label">Continue reading</div><div class="related-grid">
+    <a href="article-the-5-percent-question.html" class="related-card"><span class="related-tag">Macro &amp; Geopolitics</span><div class="related-title">The 5% Question: Why a Rate-Hiking Fed and a $2 Trillion Deficit Matter for Your Portfolio</div><div class="related-date">12 Nov 2026</div></a>
+    <a href="article-future-equity-drivers.html" class="related-card"><span class="related-tag">Equities &amp; Markets</span><div class="related-title">Future Drivers of Equity Markets</div><div class="related-date">Research article</div></a>
+  </div></div></section>
+
+  <footer><div class="footer-inner"><div class="footer-top">
+    <div><div class="footer-logo">Options<span>21</span></div><p class="footer-tagline">Trading intelligence for serious Australian options traders.</p><div class="footer-afsl">AFSL 247412 · Ivanhoe International Pty Ltd<br/>PO Box 744 Hillarys WA 6923</div></div>
+    <div class="footer-col"><h4>Research</h4><ul><li><a href="articles.html">All Articles</a></li></ul></div>
+    <div class="footer-col"><h4>Courses</h4><ul><li><a href="courses.html">All Courses</a></li><li><a href="traders-group.html">Traders Group</a></li></ul></div>
+    <div class="footer-col"><h4>Legal</h4><ul><li><a href="about.html#legal">FSG</a></li><li><a href="disclaimer.html">Disclaimer</a></li><li><a href="privacy.html">Privacy</a></li></ul></div>
+  </div><div class="footer-bottom"><p>© 2026 Ivanhoe International Pty Ltd. AFSL 247412. General financial product advice only.</p><ul class="footer-links"><li><a href="privacy.html">Privacy</a></li><li><a href="disclaimer.html">Disclaimer</a></li></ul></div></div></footer>
+  <script>
+    document.querySelector('.nav-mobile-toggle').addEventListener('click',()=>{const l=document.querySelector('.nav-links');l.style.display=l.style.display==='flex'?'none':'flex';if(l.style.display==='flex')Object.assign(l.style,{flexDirection:'column',position:'absolute',top:'68px',left:'0',right:'0',background:'#0D0F14',padding:'24px 20px',borderBottom:'1px solid #2A3045',gap:'20px',zIndex:'199'});});
+  </script>
+</body>
+</html>
