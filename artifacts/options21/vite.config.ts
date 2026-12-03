@@ -86,6 +86,7 @@ export default defineConfig({
         "article-the-5-percent-question": path.resolve(import.meta.dirname, "article-the-5-percent-question.html"),
         "article-fund-flows-vs-aum": path.resolve(import.meta.dirname, "article-fund-flows-vs-aum.html"),
         "article-tech-correction": path.resolve(import.meta.dirname, "article-tech-correction.html"),
+        "article-tokenised-everything": path.resolve(import.meta.dirname, "article-tokenised-everything.html"),
         "article-ai-stocks-data-centre-spending": path.resolve(import.meta.dirname, "article-ai-stocks-data-centre-spending.html"),
         "ai-research": path.resolve(import.meta.dirname, "ai-research.html"),
       },
