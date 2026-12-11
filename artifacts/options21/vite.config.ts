@@ -87,6 +87,7 @@ export default defineConfig({
         "article-fund-flows-vs-aum": path.resolve(import.meta.dirname, "article-fund-flows-vs-aum.html"),
         "article-tech-correction": path.resolve(import.meta.dirname, "article-tech-correction.html"),
         "article-tokenised-everything": path.resolve(import.meta.dirname, "article-tokenised-everything.html"),
+        "article-rate-hike-cpi-delivered": path.resolve(import.meta.dirname, "article-rate-hike-cpi-delivered.html"),
         "article-ai-stocks-data-centre-spending": path.resolve(import.meta.dirname, "article-ai-stocks-data-centre-spending.html"),
         "ai-research": path.resolve(import.meta.dirname, "ai-research.html"),
       },
