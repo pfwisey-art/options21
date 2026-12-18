@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility structure selector | Options21</title><meta name="description" content="Choose a volatility options structure from IV rank, term structure, directional bias and events">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; Level 6, Module 8</div><h1>Volatility structure <em>selector</em></h1>
+<p>Answer five questions about the market conditions and your view. The selector applies the Module 8 decision matrix and explains which family of structures fits, which to avoid and what to check before trading. It is a teaching aid, not a recommendation.</p>
+<div class="panel"><div class="row">
+<label>IV rank (0-100)<input id="ivr" type="number" value="80" min="0" max="100"></label>
+<label>IV versus 20-day realised vol<select id="ivrv"><option value="1">IV well above realised</option><option value="0" selected>Roughly equal</option><option value="-1">IV below realised</option></select></label>
+<label>Term structure<select id="ts"><option value="n">Normal (upward sloping)</option><option value="i">Inverted (front above back)</option><option value="e">Event bump in front expiry</option></select></label>
+<label>Directional bias<select id="bias"><option value="-1">Bearish</option><option value="0" selected>Neutral</option><option value="1">Bullish</option></select></label>
+<label>Risk tolerance<select id="risk"><option value="d" selected>Defined risk only</option><option value="u">Undefined risk acceptable (margin account)</option></select></label>
+<button onclick="go()">Select</button></div></div><div id="res"></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function money(x){return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{maximumFractionDigits:0})}
+var M={h:{'-1':['Bear call spread','Reverse jade lizard (call side covered)'],'0':['Iron condor','Iron butterfly'],'1':['Bull put spread','Jade lizard']},m:{'-1':['Bear put spread','Put broken-wing butterfly'],'0':['Long butterfly','Double diagonal'],'1':['Bull call spread',"Poor man's covered call"]},l:{'-1':['Long put','Put calendar','Put backspread'],'0':['Long straddle','Long strangle','Calendar or double calendar'],'1':['Long call','Call diagonal','Call backspread']}};
+function go(){var r=+ivr.value,rv=+document.getElementById('ivrv').value,ts=document.getElementById('ts').value,b=document.getElementById('bias').value,risk=document.getElementById('risk').value;
+var score=(r>=60?1:r<=30?-1:0)+0.5*rv,band=score>=0.75?'h':score<=-0.75?'l':'m',lab={h:'rich',m:'mid-range',l:'cheap'}[band];var pick=M[band][b].slice(),why=[],avoid=[],check=[];
+why.push('IV rank '+r+(rv>0?' with IV above realised':rv<0?' with IV below realised':'')+' puts volatility in the <b>'+lab+'</b> band.');
+if(band=='h'){why.push('Rich volatility favours <b>selling premium</b> (short vega, positive theta), with wings because high IV usually reflects real risk.');avoid.push('Long straddles and strangles: you pay for expensive volatility.');if(risk=='u'&&b=='0')pick.push('Short strangle (undefined risk: size for a 15-25% gap)')}
+if(band=='l'){why.push('Cheap volatility favours <b>buying options or time spreads</b> (long gamma or long vega).');avoid.push('Iron condors and short strangles: the premium does not pay for the risk.')}
+if(band=='m')why.push('Mid-range volatility suits <b>spreads and butterflies</b> that are roughly vega-neutral and depend on price.');
+if(ts=='i'){why.push('An <b>inverted</b> term structure makes calendars and diagonals cheap: you sell the expensive front month.');if(b=='0'&&band!='l')pick.push('Call or double calendar');check.push('Inversion often signals stress: keep position size small and wings in place.')}
+if(ts=='n'&&band=='l')check.push('A normal curve makes calendars relatively expensive; straddles may be the cleaner long-vol trade.');
+if(ts=='e'){why.push('The <b>event bump</b> shows extra premium in the front expiry. Selling it is a deliberate event trade; buying it needs a move larger than the one priced.');check.push('Extract the event move with the expected move calculator and compare it with past reactions.');if(b=='0')pick.push('Event calendar (sell the event expiry, buy the next)')}
+check.push('Bid-ask spreads on every leg; prefer SPX, SPY, QQQ, IWM or liquid single stocks.','Ex-dividend dates if you are short calls (early assignment).','Reg T or portfolio margin requirement with a buffer for expansion.','Written exit plan: profit target, stop and time stop.');
+var li=function(a){return '<ul>'+a.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'};
+document.getElementById('res').innerHTML='<div class="panel"><div class="lab">Suggested family</div><h2 style="margin-top:.2em">'+pick.join(' &middot; ')+'</h2>'+li(why)+(avoid.length?'<div class="lab">Avoid</div>'+li(avoid):'')+'<div class="lab">Check before trading</div>'+li(check)+'<p class="muted">Test the structure in the <a href="volatility-strategy-simulator.html">volatility strategy simulator</a>. This output is educational and general in nature.</p></div>'}
+go();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

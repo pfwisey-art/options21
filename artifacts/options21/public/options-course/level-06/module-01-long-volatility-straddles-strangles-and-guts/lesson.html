@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Long volatility: straddles, strangles and guts | Options21</title>
+<meta name="description" content="Buying movement rather than direction: when implied volatility is cheap relative to the move you expect, how the long straddle, strangle and guts work, and why the straddle&#x27;s break-even is the market&#x27;s expected move.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Module 1 of 8</div><h1>Long volatility: straddles, strangles and guts</h1><p class="lede">Buying movement rather than direction: when implied volatility is cheap relative to the move you expect, how the long straddle, strangle and guts work, and why the straddle&#x27;s break-even is the market&#x27;s expected move.</p><div class="meta"><span>About 20 minutes</span><span>Video 1:31</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Construct a long straddle, long strangle and long guts and calculate their break-evens and maximum loss</li><li>Compare a straddle&#x27;s break-even with the one-standard-deviation expected move implied by its volatility</li><li>Explain why a long-volatility position is long gamma and vega and short theta</li><li>Decide when implied volatility is cheap relative to the movement you expect</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">Buying movement: the long straddle · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Until now, most strategies needed you to pick a direction. Long volatility is different. You are betting that the stock moves a lot, in either direction, by more than the options market expects.</p>
+<p>The long straddle buys the at-the-money call and the at-the-money put. With XYZ at one hundred dollars, thirty days to expiry and twenty-five per cent implied volatility, the pair costs five dollars seventy-one, or five hundred and seventy-one dollars per contract.</p>
+<p>At expiry you need XYZ below ninety-four twenty-nine or above one hundred and five seventy-one to profit. Those break-evens sit almost exactly on the market's one standard deviation expected move of about seven dollars.</p>
+<p>The strangle buys out-of-the-money options instead: the ninety-five put and the one hundred and five call. It costs only two dollars and seven cents, but the stock has to travel further before you make money.</p>
+<p>Guts uses in-the-money options. It costs more, but ten dollars of that is guaranteed intrinsic value, so the risk is about the same as the strangle.</p>
+<p>What really decides the result is realised volatility versus implied. If the stock moves more than the twenty-five per cent the options priced in, the straddle tends to win. If it moves less, time decay wins.</p>
+<p>Before expiry the curve is smooth. You own gamma and vega, and you pay theta every day. So buy volatility when it is cheap, before the move, and have an exit plan for when it does not come.</p></details></div><h2 id="from-direction-to-movement">From direction to movement</h2>
+<p>Levels 4 and 5 asked one main question: which way will the price go? Level 6 asks a different one: <strong>how far will it go, and has the options market priced that distance correctly?</strong> A <strong>long-volatility</strong> position profits when the underlying moves more than the move already built into option prices, whichever way it goes <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>The price of that expected movement is <strong>implied volatility (IV)</strong>, the volatility number that makes a pricing model match the option's market price. The movement the stock actually delivers is <strong>realised volatility</strong>. Long volatility is a bet that realised volatility will exceed implied volatility, or that implied volatility itself will rise before you sell <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A long straddle is not a bet that "something will happen". Something always happens. It is a bet that more will happen than the market is already charging you for.</p>
+</blockquote>
+<h2 id="the-three-long-volatility-structures">The three long-volatility structures</h2>
+<p>All three structures below buy one call and one put on the same underlying and expiry. They differ only in which strikes they use. The teaching example is the hypothetical stock XYZ at <strong>US$100</strong>, 30 days to expiry, 25% implied volatility and a 4% interest rate. Every price is a Black-Scholes value (illustrative, not market data).</p>
+<table>
+<thead>
+<tr>
+<th>Structure</th>
+<th>Legs</th>
+<th>Debit (per share)</th>
+<th>Per contract</th>
+<th>Break-evens at expiry</th>
+<th>Maximum loss</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Long straddle</strong></td>
+<td>Buy 100 call (3.02) + buy 100 put (2.69)</td>
+<td>5.71</td>
+<td>US$571</td>
+<td>94.29 and 105.71</td>
+<td>US$571 at exactly 100</td>
+</tr>
+<tr>
+<td><strong>Long strangle</strong></td>
+<td>Buy 95 put (0.90) + buy 105 call (1.17)</td>
+<td>2.07</td>
+<td>US$207</td>
+<td>92.93 and 107.07</td>
+<td>US$207 between 95 and 105</td>
+</tr>
+<tr>
+<td><strong>Long guts</strong></td>
+<td>Buy 95 call (6.21) + buy 105 put (5.82)</td>
+<td>12.03</td>
+<td>US$1,203</td>
+<td>92.97 and 107.03</td>
+<td>US$203 between 95 and 105</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m01-three-structures.png"><img src="images/m01-three-structures.png" alt="Three ways to buy movement" loading="lazy"></a><figcaption>The straddle has the deepest but narrowest loss; the strangle and guts have the same shape, a flat floor between the strikes, and need a bigger move to profit. <a href="images/m01-three-structures.svg">SVG</a></figcaption></figure>
+<p>The <strong>long straddle</strong> buys the at-the-money call and put. It has the most sensitivity to movement and the highest cost of the at-the-money structures. The OIC describes the maximum loss as the total premium paid, reached if the stock is exactly at the strike at expiry, and the profit as unlimited on the upside <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<p>The <strong>long strangle</strong> buys an out-of-the-money put and an out-of-the-money call. It costs far less, US$207 instead of US$571, but the stock must travel further, past 92.93 or 107.07, before it pays <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<p><strong>Long guts</strong> buys the in-the-money call and put. It costs US$1,203, but at expiry the pair is always worth at least the US$10 gap between the strikes: if XYZ finishes at 100, the 95 call is worth 5 and the 105 put is worth 5. The real risk is therefore 12.03 − 10.00 = 2.03, about the same as the strangle. In Level 7 you will see why: guts is a strangle plus a box spread, which is just a loan priced at the interest rate.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> XYZ finishes at US$112 at expiry. The straddle's 100 call is worth 12.00 and the put expires worthless: profit (12.00 − 5.71) × 100 = <strong>US$629</strong>. The strangle's 105 call is worth 7.00: profit (7.00 − 2.07) × 100 = <strong>US$493</strong>. If XYZ finishes at 101, the straddle loses (5.71 − 1.00) × 100 = US$471 and the strangle loses its full US$207.</p>
+</blockquote>
+<h2 id="the-straddle-price-is-the-expected-move">The straddle price is the expected move</h2>
+<p>The at-the-money straddle is the cleanest reading of how far the market expects the stock to move by expiry. The <strong>one-standard-deviation move</strong> implied by a volatility is approximately:</p>
+<p><strong>Expected 1 SD move ≈ S × IV × √(days ÷ 365)</strong></p>
+<p>For XYZ: 100 × 0.25 × √(30 ÷ 365) = <strong>US$7.17</strong>, or about 7.2%. The straddle costs 5.71, which is about 0.8 × 7.17. That 0.8 is no coincidence: for a normal distribution the average absolute move is √(2/π) ≈ 0.80 standard deviations, so an at-the-money straddle is priced close to the market's <strong>expected absolute move</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<figure><a href="images/m01-expected-move.png"><img src="images/m01-expected-move.png" alt="The straddle price is the expected move" loading="lazy"></a><figcaption>The break-evens (red) sit just inside the ±1 standard deviation band (teal). Under the model's own assumptions the stock finishes outside the break-evens a little under half the time. <a href="images/m01-expected-move.svg">SVG</a></figcaption></figure>
+<p>This gives you two quick tools you will use throughout Level 6:</p>
+<ul>
+<li><strong>Straddle break-even versus expected move.</strong> If you believe XYZ will move more than about US$5.71 by expiry, the straddle is cheap relative to your view. If you think it will move less, it is expensive.</li>
+<li><strong>The straddle as a quote of IV.</strong> Rearranging, IV ≈ straddle ÷ (0.8 × S × √T). A 5.71 straddle on a US$100 stock with 30 days left implies about 5.71 ÷ (0.8 × 100 × 0.287) ≈ 25%.</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Enter any price, IV and days to expiry in the <a href="../tools/expected-move-calculator.html">expected move calculator</a> to see the 1 SD move, the straddle price and the break-evens side by side.</p>
+</blockquote>
+<h2 id="what-actually-decides-the-result-realised-versus-implied">What actually decides the result: realised versus implied</h2>
+<p>At expiry only the final price matters. But over the life of the trade, a straddle's value depends on how much the stock moves along the way and on changes in IV. The chart below asks a simple question: if XYZ delivers a given volatility over the 30 days, what is the straddle worth on average?</p>
+<figure><a href="images/m01-realised-vs-implied.png"><img src="images/m01-realised-vs-implied.png" alt="Realised versus implied volatility" loading="lazy"></a><figcaption>Below 25% realised volatility the straddle loses on average; above it, it gains. At 35% realised the model expected value is well above the 5.71 paid. <a href="images/m01-realised-vs-implied.svg">SVG</a></figcaption></figure>
+<p>The break-even sits at the 25% implied volatility you paid. This is the core of Level 6: <strong>you are buying volatility at one price and hoping to receive more of it than you paid for</strong>. Research on index options shows that, on average, implied volatility has been higher than subsequently realised volatility, a gap called the <strong>volatility risk premium</strong> <sup class="cite"><a href="#src-5">[5]</a></sup>. That means buying straddles at random has historically been a losing habit; long volatility needs a reason to expect unusually large movement, or unusually cheap IV.</p>
+<p>Signs that implied volatility may be cheap:</p>
+<ul>
+<li><strong>IV rank or percentile is low</strong>: IV is in the bottom part of its range over the past year.</li>
+<li><strong>IV is below recent realised volatility</strong> and you expect that realised level to persist.</li>
+<li><strong>A catalyst is not yet priced</strong>: a product decision, regulatory ruling or macro release that the term structure does not show as a bump (Module 6 shows how to read event pricing).</li>
+<li><strong>The term structure is unusually flat or inverted the wrong way</strong> for the risk you see (Module 4).</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Implied volatility usually rises before scheduled events and falls straight after them. Buying a straddle the day before earnings means paying for the event in full; you need the stock to move more than an already inflated expected move. Module 6 covers this "IV crush" in detail.</p>
+</blockquote>
+<h2 id="greeks-long-gamma-long-vega-short-theta">Greeks: long gamma, long vega, short theta</h2>
+<p>Before expiry the profit line is a smooth curve. A long straddle starts with a delta near zero, because the call's positive delta roughly cancels the put's negative delta. From there:</p>
+<ul>
+<li><strong>Gamma is positive and largest at the strike.</strong> As XYZ rises, delta turns positive; as it falls, delta turns negative. The position gets longer into rallies and shorter into declines, so gains accelerate.</li>
+<li><strong>Vega is positive.</strong> A rise in IV lifts both options. For the XYZ straddle, a one-point rise in IV adds roughly US$23 per contract at entry.</li>
+<li><strong>Theta is negative.</strong> Every day without movement costs money, and the cost accelerates as expiry approaches.</li>
+</ul>
+<figure><a href="images/m01-straddle-curves.png"><img src="images/m01-straddle-curves.png" alt="Long straddle before expiry" loading="lazy"></a><figcaption>Today (teal) the curve is above the expiry line because both options still hold time value. With 15 days left (violet) the curve has sagged towards the V: that sag is theta. <a href="images/m01-straddle-curves.svg">SVG</a></figcaption></figure>
+<p>This combination explains why long-volatility traders think in terms of <strong>realised versus implied</strong>: gamma earns money when the stock moves; theta charges rent for the option to earn it. If the stock moves enough, gamma wins. If it does not, theta wins.</p>
+<h2 id="managing-a-long-volatility-trade">Managing a long-volatility trade</h2>
+<p>A professional long-volatility trade has an entry reason, a profit plan and a time limit <sup class="cite"><a href="#src-6">[6]</a></sup>:</p>
+<ol>
+<li><strong>Entry.</strong> IV low relative to its history and to your realised-volatility forecast; ideally before any expected event is priced.</li>
+<li><strong>Profit-taking.</strong> Take profits on an IV spike or a large move: 25% to 50% of the debit is a common target. A long straddle that is profitable mid-life can give back gains quickly if the stock retraces.</li>
+<li><strong>Time stop.</strong> Most long-volatility traders exit with 10 to 14 days left, before theta accelerates, rather than hoping for a late move.</li>
+<li><strong>Adjustments.</strong> After a move, you can <strong>gamma scalp</strong>: trade the underlying to bring delta back to zero, locking in some of the move while keeping the long volatility. Level 10 covers gamma scalping in depth.</li>
+</ol>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US options on stocks and ETFs stop trading at 4:00 pm ET on expiry day. In December the US is on standard time, so that is 5:00 am AWST the next morning (4:00 am AWST during US daylight time, from March to November). Plan exits during your evening session rather than setting an alarm for the close. Long options with nine months or less to run must be paid for in full in a US margin account <sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Long volatility profits when the underlying moves more than option prices imply, or when implied volatility rises; it is a bet on realised versus implied volatility.</li>
+<li>The straddle buys the ATM call and put; the strangle buys OTM options for less cost but wider break-evens; guts buys ITM options and equals a strangle plus a box, with the same risk.</li>
+<li>An ATM straddle costs about 0.8 × the one-standard-deviation move, S × IV × √T, so its break-evens are the market's expected move.</li>
+<li>Long-volatility positions are long gamma and vega and short theta; buy them when IV is cheap and exit on a spike or with about two weeks left.</li>
+<li>The volatility risk premium means implied volatility has tended to exceed realised, so buying straddles without a reason has historically lost money.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-long-straddle.html"><div class="kicker">Strategy card</div><h3>Long straddle</h3></a><a class="card" href="card-long-strangle.html"><div class="kicker">Strategy card</div><h3>Long strangle</h3></a><a class="card" href="card-long-guts.html"><div class="kicker">Strategy card</div><h3>Long guts</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/expected-move-calculator.html">&#9881; Expected move and IV crush calculator</a><a href="../tools/volatility-strategy-simulator.html">&#9881; Volatility strategy P&L simulator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-2">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-3">Options Industry Council, <em>Long Straddle</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/long-straddle">https://www.optionseducation.org/strategies/all-strategies/long-straddle</a> (accessed 17 December 2026).</li><li id="src-4">Options Industry Council, <em>Long Strangle (Long Combination)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/long-strangle-long-combination">https://www.optionseducation.org/strategies/all-strategies/long-strangle-long-combination</a> (accessed 17 December 2026).</li><li id="src-5">Peter Carr and Liuren Wu, The Review of Financial Studies 22(3), <em>Variance Risk Premiums (2009)</em>, <a href="https://doi.org/10.1093/rfs/hhn038">https://doi.org/10.1093/rfs/hhn038</a> (accessed 17 December 2026).</li><li id="src-6">Lawrence G. McMillan (Prentice Hall Press), <em>Options as a Strategic Investment, 5th edition</em>, <a href="https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/">https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>Strategy-based Margin</em>, <a href="https://www.cboe.com/markets/us/options/margin/strategy-based-margin/">https://www.cboe.com/markets/us/options/margin/strategy-based-margin/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 6 overview</a><a class="next" href="../module-02-short-volatility-and-the-volatility-risk-premium/lesson.html">Module 2: Short volatility and the volatility risk premium &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

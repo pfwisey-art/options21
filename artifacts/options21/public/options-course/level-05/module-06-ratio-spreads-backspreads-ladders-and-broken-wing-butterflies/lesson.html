@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Ratio spreads, backspreads, ladders and broken-wing butterflies | Options21</title>
+<meta name="description" content="Ratio spreads, backspreads, ladders and broken-wing butterflies: structures that buy and sell unequal numbers of options, where the payoff, the danger zone, the volatility exposure and the margin all change.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 5: Vertical and directional spreads</a> &rsaquo; Module 6</nav>
+<div class="kicker">Level 5: Vertical and directional spreads &middot; Module 6 of 8</div><h1>Ratio spreads, backspreads, ladders and broken-wing butterflies</h1><p class="lede">Ratio spreads, backspreads, ladders and broken-wing butterflies: structures that buy and sell unequal numbers of options, where the payoff, the danger zone, the volatility exposure and the margin all change.</p><div class="meta"><span>About 21 minutes</span><span>Video 1:17</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Construct 1x2 ratio spreads, backspreads, ladders and broken-wing butterflies and draw their payoffs</li><li>Identify each structure&#x27;s danger zone and maximum loss</li><li>Relate each structure&#x27;s vega and theta to a volatility view</li><li>Calculate the Reg T requirement when short options exceed long options</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">Unbalanced spreads · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Verticals buy one option and sell one. Now we unbalance them. Ratio spreads sell more than they buy, backspreads buy more than they sell, ladders add an extra short strike, and broken-wing butterflies shift risk to one side.</p>
+<p>The call ratio spread buys the one hundred call and sells two one ten calls for a debit of two seventy. It earns most if XYZ drifts to one ten, but above one hundred and seventeen thirty the extra short call loses a hundred dollars for every dollar higher.</p>
+<p>Flip it and you get a call backspread. You collect two seventy, keep it if the stock falls, and make unlimited profit in a big rally. The worst case is a slow drift to one ten.</p>
+<p>A call ladder sells the one oh five and the one ten against the long one hundred call. It costs one sixty-three, has a flat top between the short strikes, and open risk above one hundred and thirteen thirty-seven.</p>
+<p>A broken-wing butterfly buys a wing further out instead. Here the peak is at one oh five, there's no loss below one hundred beyond the small debit, and the upside risk is capped at five hundred and sixty-nine dollars.</p>
+<p>For every unbalanced structure, know three things: where the danger zone is, whether you're long or short volatility, and how much margin the uncovered leg will need.</p></details></div><h2 id="unbalancing-the-legs">Unbalancing the legs</h2>
+<p>A vertical buys one option and sells one. This module removes that balance. A <strong>ratio spread</strong> sells more options than it buys, usually two for one (a <strong>1x2</strong>). A <strong>backspread</strong> does the reverse: it sells one and buys two further out of the money. A <strong>ladder</strong> (sometimes called a Christmas tree) sells options at two different strikes against one bought option. A <strong>broken-wing butterfly</strong> is a butterfly whose two wings have different widths, so its risk sits on one side only.</p>
+<p>Each of these reshapes the payoff in a different way, and three of them (ratios and ladders) leave a short option <strong>uncovered</strong>, so their risk is no longer defined. The OIC describes the 1x2 call ratio spread as "a bull call spread and a naked call", and the call backspread as "a bear call spread and a long call" <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m06-seven-structures.png"><img src="images/m06-seven-structures.png" alt="Seven unbalanced structures" loading="lazy"></a><figcaption>Expiry P&amp;L for seven structures on XYZ at US$100, 45 days (illustrative prices). Ratios and ladders have an open loss beyond the short strikes; backspreads profit from large moves in one direction; the broken-wing butterfly caps its loss on both sides but not equally. <a href="images/m06-seven-structures.svg">SVG</a></figcaption></figure>
+<p>All examples use the Level 5 teaching stock, XYZ at US$100, 45 days, skewed implied volatility (illustrative, not market data).</p>
+<h2 id="the-1x2-call-ratio-spread">The 1x2 call ratio spread</h2>
+<p>Buy 1 XYZ 100 call at 3.74 and sell 2 XYZ 110 calls at 0.52 each. Net debit = 3.74 − 1.04 = <strong>2.70</strong> (US$270).</p>
+<table>
+<thead>
+<tr>
+<th>XYZ at expiry</th>
+<th>P&amp;L per spread</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 or below</td>
+<td>−US$270</td>
+</tr>
+<tr>
+<td>105</td>
+<td>+US$230</td>
+</tr>
+<tr>
+<td>110</td>
+<td><strong>+US$730</strong> (maximum)</td>
+</tr>
+<tr>
+<td>117.30</td>
+<td>US$0 (upper break-even)</td>
+</tr>
+<tr>
+<td>125</td>
+<td>−US$770</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Break-evens: lower = 100 + 2.70 = <strong>US$102.70</strong>; upper = 110 + (10 − 2.70) = <strong>US$117.30</strong></li>
+<li>Maximum profit <strong>US$730</strong> at US$110; maximum loss below US$100 is the US$270 debit; above US$117.30 the loss is <strong>unlimited</strong></li>
+</ul>
+<figure><a href="images/m06-danger-zone.png"><img src="images/m06-danger-zone.png" alt="The ratio spread's danger zone" loading="lazy"></a><figcaption>The 100/110 call ratio spread peaks at US$110. Above the upper break-even of US$117.30 (the danger zone) the uncovered short call loses US$100 for every US$1 XYZ rises. The T+0 curve is much flatter, which can hide the risk early in the trade. <a href="images/m06-danger-zone.svg">SVG</a></figcaption></figure>
+<p>The position suits a view that XYZ will rise slowly to about US$110 and stall. The OIC says the trader "is ideally hoping for a slow rally up to the strike where they have sold two calls or a sharp fall in implied volatility" <sup class="cite"><a href="#src-1">[1]</a></sup>. At entry the position is long delta (+27), short vega (−1.27 per IV point) and slightly negative theta, so time helps only once XYZ moves towards 110.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> The <strong>danger zone</strong> is beyond the upper break-even. Because the T+0 curve is flat, a fast rally early in the trade loses much less than the expiry line suggests, and traders sometimes wait too long to act. Decide your exit before you enter, for example "close or hedge if XYZ closes above 115".</p>
+</blockquote>
+<h2 id="the-put-ratio-spread">The put ratio spread</h2>
+<p>Buy 1 XYZ 100 put at 3.25 and sell 2 XYZ 90 puts at 0.72. Net debit <strong>1.81</strong> (US$181). Maximum profit (10 − 1.81) × 100 = <strong>US$819</strong> at US$90; break-evens <strong>US$98.19</strong> and <strong>US$81.81</strong>; below US$81.81 the loss grows by US$100 for each US$1 fall, up to <strong>US$8,181</strong> if XYZ went to zero. The skew (Module 5) makes the 90 puts relatively expensive, so put ratio spreads are often cheap to open. It also means the extra short put is sold into the part of the curve that steepens when markets fall.</p>
+<h2 id="backspreads-the-ratio-reversed">Backspreads: the ratio reversed</h2>
+<p>Sell 1 XYZ 100 call at 3.74 and buy 2 XYZ 110 calls at 0.52: a <strong>credit of 2.70</strong>. This is exactly the opposite of the ratio spread, so its P&amp;L is the ratio spread's P&amp;L turned upside down.</p>
+<table>
+<thead>
+<tr>
+<th>XYZ at expiry</th>
+<th>Call backspread P&amp;L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 or below</td>
+<td>+US$270 (keep the credit)</td>
+</tr>
+<tr>
+<td>110</td>
+<td><strong>−US$730</strong> (maximum loss)</td>
+</tr>
+<tr>
+<td>117.30</td>
+<td>US$0</td>
+</tr>
+<tr>
+<td>125</td>
+<td>+US$770</td>
+</tr>
+</tbody>
+</table>
+<p>A backspread wants a <strong>big move</strong> in its direction or a <strong>rise in implied volatility</strong>: at entry the call backspread is long vega (+1.27), the opposite of the ratio spread. The OIC notes that the initial cost "is rather low, and may even earn a credit, but the upside potential is unlimited" <sup class="cite"><a href="#src-2">[2]</a></sup>. The cost is the <strong>valley</strong> between the strikes: if XYZ drifts slowly to 110, the backspread loses its maximum.</p>
+<p>The <strong>put backspread</strong> sells 1 XYZ 100 put at 3.25 and buys 2 XYZ 90 puts at 0.72, a credit of <strong>1.81</strong>. Maximum loss <strong>US$819</strong> at US$90; break-evens US$98.19 and US$81.81; it profits from a sharp fall. Because the credit is kept if XYZ rises, a put backspread is often used as a low-cost crash hedge, a use developed in Level 8.</p>
+<h2 id="ladders">Ladders</h2>
+<p>A <strong>call ladder</strong> buys 1 XYZ 100 call (3.74), sells 1 XYZ 105 call (1.59) and sells 1 XYZ 110 call (0.52): net debit <strong>1.63</strong>. Think of it as a bull call spread 100/105 funded partly by selling the 110 call.</p>
+<ul>
+<li>Maximum profit (5 − 1.63) × 100 = <strong>US$337</strong>, anywhere between US$105 and US$110</li>
+<li>Break-evens <strong>US$101.63</strong> and <strong>US$113.37</strong></li>
+<li>Above US$113.37 the uncovered 110 call loses US$100 per US$1 rise, without limit</li>
+</ul>
+<p>Compared with the 1x2 ratio spread, the ladder has a <strong>flat top</strong> across a range instead of a single peak, but a smaller maximum profit. The <strong>put ladder</strong> is the mirror image: buy the 100 put (3.25), sell the 95 put (1.57) and sell the 90 put (0.72), a net <strong>credit of 0.96</strong>. It keeps US$96 if XYZ is above US$100, makes up to <strong>US$404</strong> between US$90 and US$95, breaks even at US$99.04 and US$85.96, and loses heavily below US$85.96 (up to US$8,596).</p>
+<h2 id="the-broken-wing-butterfly">The broken-wing butterfly</h2>
+<p>A call butterfly buys one lower call, sells two middle calls and buys one upper call, with equal wing widths. Move the upper wing further out and you have a <strong>broken-wing butterfly</strong>: buy 1 XYZ 100 call (3.74), sell 2 XYZ 105 calls (1.59 each), buy 1 XYZ 115 call (0.13). Net debit <strong>0.69</strong>.</p>
+<table>
+<thead>
+<tr>
+<th>XYZ at expiry</th>
+<th>P&amp;L</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 or below</td>
+<td>−US$69 (the debit)</td>
+</tr>
+<tr>
+<td>105</td>
+<td><strong>+US$431</strong> (maximum)</td>
+</tr>
+<tr>
+<td>109.31</td>
+<td>US$0 (upper break-even)</td>
+</tr>
+<tr>
+<td>115 or above</td>
+<td><strong>−US$569</strong> (maximum loss = extra 5 points of width + debit)</td>
+</tr>
+</tbody>
+</table>
+<p>Unlike the ratio spread and ladder, the broken-wing butterfly has <strong>no uncovered option</strong>: the 115 call caps the upside loss. It gives a cheap, directional target trade with risk on one side only, and it is short vega (−7.74) and earns theta (+1.91 a day) while XYZ is near 105.</p>
+<h2 id="greeks-and-volatility">Greeks and volatility</h2>
+<figure><a href="images/m06-greeks.png"><img src="images/m06-greeks.png" alt="Greeks at entry" loading="lazy"></a><figcaption>Position Greeks per structure at XYZ US$100. Ratio spreads and ladders are short vega and (mostly) collect theta; backspreads are long vega and pay theta; the broken-wing butterfly is the most short-vega of the group. <a href="images/m06-greeks.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Short volatility:</strong> ratio spreads, ladders and broken-wing butterflies profit when implied volatility falls and (once the price is in the profit zone) from time passing.</li>
+<li><strong>Long volatility:</strong> backspreads profit from a volatility rise and suffer from time decay when the price sits in the valley.</li>
+</ul>
+<h2 id="margin-the-extra-short-option">Margin: the extra short option</h2>
+<p>Under the strategy-based rules, a short option is only given spread treatment if it is matched by a long option of the same type, and the long leg must expire with or after the short <sup class="cite"><a href="#src-3">[3]</a></sup>. In a 1x2 ratio spread or a ladder, one short option is unmatched, so it is margined as <strong>uncovered</strong>: for equity options, 100% of the premium plus 20% of the underlying value less the out-of-the-money amount, with a minimum of the premium plus 10% of the underlying (calls) or 10% of the strike (puts) <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m06-margin.png"><img src="images/m06-margin.png" alt="Margin of unbalanced structures" loading="lazy"></a><figcaption>Reg T cash required (gold) against a portfolio-margin style estimate (teal). Ratio spreads and ladders need thousands of dollars because of the uncovered option; backspreads and the broken-wing butterfly need only about their maximum loss. <a href="images/m06-margin.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Structure (XYZ)</th>
+<th>Reg T cash needed</th>
+<th>PM-style estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Call ratio 1x2</td>
+<td>US$1,322</td>
+<td>US$259</td>
+</tr>
+<tr>
+<td>Put ratio 1x2</td>
+<td>US$1,253</td>
+<td>US$167</td>
+</tr>
+<tr>
+<td>Call backspread</td>
+<td>US$730</td>
+<td>US$118</td>
+</tr>
+<tr>
+<td>Put backspread</td>
+<td>US$819</td>
+<td>US$126</td>
+</tr>
+<tr>
+<td>Call ladder</td>
+<td>US$1,215</td>
+<td>US$399</td>
+</tr>
+<tr>
+<td>Put ladder</td>
+<td>US$1,168</td>
+<td>US$276</td>
+</tr>
+<tr>
+<td>Broken-wing butterfly</td>
+<td>US$569</td>
+<td>US$334</td>
+</tr>
+</tbody>
+</table>
+<p>The portfolio-margin estimates are today's worst theoretical loss over a ±15% move, which can understate the loss at expiry for positions that lose most in the valley, such as backspreads. Brokers may require higher amounts, and many require a higher options approval level for any position with an uncovered short option <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> In the Multi-leg P&amp;L simulator, load the 1x2 call ratio spread and move the days slider towards expiry. Then use the Spread margin calculator to see how the uncovered call changes the requirement.</p>
+</blockquote>
+<h2 id="strategy-cards">Strategy cards</h2>
+<table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Construction</th>
+<th>Outlook</th>
+<th>Net</th>
+<th>Max loss</th>
+<th>Wants IV to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Call ratio spread 1x2</td>
+<td>Buy 1 call, sell 2 higher calls</td>
+<td>Mildly bullish, capped</td>
+<td>Debit or small credit</td>
+<td>Unlimited above</td>
+<td>Fall</td>
+</tr>
+<tr>
+<td>Put ratio spread 1x2</td>
+<td>Buy 1 put, sell 2 lower puts</td>
+<td>Mildly bearish</td>
+<td>Debit or small credit</td>
+<td>Large below</td>
+<td>Fall</td>
+</tr>
+<tr>
+<td>Call backspread</td>
+<td>Sell 1 call, buy 2 higher calls</td>
+<td>Sharply bullish</td>
+<td>Credit or small debit</td>
+<td>Between strikes</td>
+<td>Rise</td>
+</tr>
+<tr>
+<td>Put backspread</td>
+<td>Sell 1 put, buy 2 lower puts</td>
+<td>Sharply bearish</td>
+<td>Credit or small debit</td>
+<td>Between strikes</td>
+<td>Rise</td>
+</tr>
+<tr>
+<td>Call ladder</td>
+<td>Buy 1 call, sell 1 higher, sell 1 higher again</td>
+<td>Mildly bullish</td>
+<td>Low debit</td>
+<td>Unlimited above</td>
+<td>Fall</td>
+</tr>
+<tr>
+<td>Put ladder</td>
+<td>Buy 1 put, sell 1 lower, sell 1 lower again</td>
+<td>Mildly bearish</td>
+<td>Low debit or credit</td>
+<td>Large below</td>
+<td>Fall</td>
+</tr>
+<tr>
+<td>Broken-wing butterfly</td>
+<td>Unequal-width butterfly</td>
+<td>Directional target</td>
+<td>Credit or small debit</td>
+<td>One wing only</td>
+<td>Fall</td>
+</tr>
+</tbody>
+</table>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Unbalanced structures buy and sell unequal numbers of options: ratio spreads and ladders sell more than they buy, backspreads buy more than they sell <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li>A 1x2 ratio spread profits most at the short strike but has a danger zone beyond its far break-even where the uncovered option loses without a cap (unlimited for calls, large for puts).</li>
+<li>Backspreads are the reverse: low cost, profit from a large move or rising IV, and lose most if the price drifts to the long strikes <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+<li>Ladders have a flat profit top between the two short strikes and open risk beyond the far short strike; broken-wing butterflies cap the risk on both sides but not equally.</li>
+<li>Ratio spreads and ladders carry an uncovered short option, margined under the 20% uncovered rule, so they tie up far more capital than their small entry cost suggests <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+</ul>
+<h2 id="strategy-cards-in-this-module">Strategy cards in this module</h2>
+<p>Each strategy below has a full 10-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time, assignment risks, Reg T and portfolio margin, trade management, and a worked US example.</p>
+<ul>
+<li><a href="card-call-ratio-spread.html">Call ratio spread (1x2) strategy card</a></li>
+<li><a href="card-put-ratio-spread.html">Put ratio spread (1x2) strategy card</a></li>
+<li><a href="card-call-backspread.html">Call backspread (1x2) strategy card</a></li>
+<li><a href="card-put-backspread.html">Put backspread (1x2) strategy card</a></li>
+<li><a href="card-call-ladder.html">Call ladder (Christmas tree) strategy card</a></li>
+<li><a href="card-put-ladder.html">Put ladder strategy card</a></li>
+<li><a href="card-broken-wing-butterfly.html">Broken-wing call butterfly (directional) strategy card</a></li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m06-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/multi-leg-pnl-simulator.html">&#9881; Multi-leg P&amp;L simulator</a><a href="../tools/spread-margin-calculator.html">&#9881; Spread margin calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Short Ratio Call Spread (buy one call, sell two higher calls)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/short-ratio-call-spread">https://www.optionseducation.org/strategies/all-strategies/short-ratio-call-spread</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Long Ratio Call Spread (call backspread)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/long-ratio-call-spread">https://www.optionseducation.org/strategies/all-strategies/long-ratio-call-spread</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Margin Manual (strategy-based margin requirements, including spread maximum potential loss computation)</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-4">FINRA, <em>Rule 2360. Options</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360">https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-05-skew-and-verticals/lesson.html">&larr; Module 5: Skew and verticals</a><a class="next" href="../module-07-risk-reversals-seagulls-and-fences/lesson.html">Module 7: Risk reversals, seagulls and fences &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

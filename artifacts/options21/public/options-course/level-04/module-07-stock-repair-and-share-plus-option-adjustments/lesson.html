@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7: Stock repair and share-plus-option adjustments | Options21</title>
+<meta name="description" content="The stock repair strategy for recovering a loss on a modest rebound, covered strangles and covered combinations, and a menu of adjustments to shares you already own.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 4: Single-leg and stock-plus-option strategies</a> &rsaquo; Module 7</nav>
+<div class="kicker">Level 4: Single-leg and stock-plus-option strategies &middot; Module 7 of 7</div><h1>Stock repair and share-plus-option adjustments</h1><p class="lede">The stock repair strategy for recovering a loss on a modest rebound, covered strangles and covered combinations, and a menu of adjustments to shares you already own.</p><div class="meta"><span>About 27 minutes</span><span>Video 0:58</span><span>3 diagrams</span><span>3 strategy cards</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Build a stock repair and calculate its new break-even</li><li>Compare covered strangles and covered combinations with covered calls</li><li>Choose a share-plus-option adjustment to match a view</li><li>Recognise when the right adjustment is to exit</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m07-poster.png" playsinline><track kind="captions" src="media/m07-captions.vtt" srclang="en" label="English" default><source src="media/m07-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m07-animation.mp4">Download the video</a>.</video><div class="vcap">Repairing and adjusting a share position · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>You bought XYZ at $50 and it has fallen to $40. To break even, the shares must climb all the way back.</p>
+<p>Here is the problem. On the shares alone, every dollar below $50 is a loss, and recovery could take a long time.</p>
+<p>A stock repair buys one 40 call for $3.74 and sells two 45 calls for $1.91 each, for a net credit of only $0.08.</p>
+<p>The new break-even drops to about $44.96. The catch: gains above $45 are given up, and a fall below $40 is not protected.</p>
+<p>A covered strangle adds a short put to a covered call for more income. But below the put strike you own twice the shares, so losses grow twice as fast.</p>
+<p>Match the adjustment to your view: covered calls or collars after a rally, more income when flat, protection, repair or an exit after a fall.</p></details></div><h2 id="the-problem-a-share-that-has-fallen">The problem: a share that has fallen</h2>
+<p>Suppose you bought 100 XYZ at US$50 and the price has fallen to US$40. You still like the company, but you would be happy to get back to break-even on a modest rebound rather than waiting for the shares to recover all the way. Throughout this module, prices are Black-Scholes values (XYZ 90-day options at IV 45%, typical after a sharp fall), illustrative and not market data.</p>
+<p>Three usual responses each have a weakness:</p>
+<ul>
+<li><strong>Hold and hope.</strong> The shares must rise 25% to break even.</li>
+<li><strong>Average down</strong> by buying more at US$40. This lowers the average cost to US$45 but doubles the risk.</li>
+<li><strong>Sell and move on.</strong> Often right, but it crystallises the loss.</li>
+</ul>
+<p>The <strong>stock repair</strong> strategy offers a fourth way <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="the-stock-repair">The stock repair</h2>
+<p>A stock repair adds a <strong>1×2 call ratio spread</strong> to the shares: buy one at-the-money call and sell two calls at a higher strike, for little or no net cost. The OIC suggests setting the gap between strikes at about half the loss, using one option contract for each 100 shares owned, and choosing strikes so that the two calls sold roughly pay for the one bought <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> XYZ bought at US$50, now US$40, a US$10 loss. Buy one 90-day 40 call for 3.74 and sell two 45 calls for 1.91 each: a net credit of 0.08 per share. One short 45 call is covered by your shares; the other is covered by the long 40 call, so nothing is naked.</p>
+</blockquote>
+<figure><a href="images/m07-repair.png"><img src="images/m07-repair.png" alt="Stock repair" loading="lazy"></a><figcaption>Shares alone (dashed) against the repaired position (gold). Between US$40 and US$45 the repaired position gains twice as fast, so the break-even drops to about 44.96. Above US$45 the gain is capped. <a href="images/m07-repair.svg">SVG</a></figcaption></figure>
+<p>At expiry:</p>
+<ul>
+<li><strong>Below US$40:</strong> the options expire worthless and the position is the same as the shares alone (less any small net debit). The repair does not protect you from a further fall.</li>
+<li><strong>Between US$40 and US$45:</strong> the long call adds a second 100 shares of gains, so you recover twice as fast. The new break-even is about <strong>44.96</strong>.</li>
+<li><strong>At or above US$45:</strong> the shares are called away at US$45 and the long call is exercised to deliver against the second short call. The total result is US$8, compared with -US$500 on the shares alone at US$45.</li>
+</ul>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A stock repair swaps the chance of a full recovery for a faster partial recovery. It costs almost nothing in premium, but the price is the upside above the upper strike.</p>
+</blockquote>
+<p>When not to repair: if your reason for owning the shares has gone, no option structure fixes that. Repairing a stock you no longer believe in just delays the decision to exit.</p>
+<h2 id="covered-strangles-and-covered-combinations">Covered strangles and covered combinations</h2>
+<p>A <strong>covered strangle</strong> adds a short out-of-the-money put to a covered call. The OIC describes it as suitable for a stock you consider fairly valued: you are willing to sell it higher (the call) or buy more lower (the put) <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Own 100 XYZ at US$100 (45 days, IV 25%). Sell the 110 call for 0.72 and the 90 put for 0.41, a total credit of 1.13. Maximum profit at or above US$110 is US$1,113. If assigned on the put, your average cost on 200 shares is about 94.44.</p>
+</blockquote>
+<figure><a href="images/m07-covered-strangle.png"><img src="images/m07-covered-strangle.png" alt="Covered strangle" loading="lazy"></a><figcaption>Shares only (dashed), covered call (teal) and covered strangle (gold). The strangle earns more but, below the put strike, loses on 200 shares instead of 100. <a href="images/m07-covered-strangle.svg">SVG</a></figcaption></figure>
+<p>The danger is the second leg of exposure. At US$80, the shares alone lose -US$2,000, the covered call -US$1,928, and the covered strangle -US$2,887. Treat the short put as a commitment to buy another 100 shares: hold the cash for it (US$9,000 less the premium) or accept a Reg T requirement of about US$1,041 for an uncovered put <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<p>A <strong>covered combination</strong> (or covered straddle) sells the call and the put at the same strike, usually at the money. It collects the most premium but makes an assignment on one side almost certain: either the shares are called away, or you buy a second 100 shares.</p>
+<h2 id="a-menu-of-share-plus-option-adjustments">A menu of share-plus-option adjustments</h2>
+<figure><a href="images/m07-adjustment-menu.png"><img src="images/m07-adjustment-menu.png" alt="Adjustment menu" loading="lazy"></a><figcaption>Match the adjustment to your view and to what you are prepared to own or sell. <a href="images/m07-adjustment-menu.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Typical adjustment</th>
+<th>What you give up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Strong gain, want to keep the shares</td>
+<td>Collar or protective put (Module 5)</td>
+<td>Premium, or upside above the call</td>
+</tr>
+<tr>
+<td>Strong gain, happy to sell higher</td>
+<td>Covered call at a target price (Module 3)</td>
+<td>Upside above the strike</td>
+</tr>
+<tr>
+<td>Flat, want income</td>
+<td>Covered call, covered strangle</td>
+<td>Upside; extra downside for the strangle</td>
+</tr>
+<tr>
+<td>Fallen, still positive on the company</td>
+<td>Stock repair</td>
+<td>Upside above the upper strike</td>
+</tr>
+<tr>
+<td>Fallen, want to buy more lower</td>
+<td>Cash-secured put (Module 4)</td>
+<td>Commitment to buy at the strike</td>
+</tr>
+<tr>
+<td>Fallen, worried about further falls</td>
+<td>Protective put or collar</td>
+<td>Premium or upside</td>
+</tr>
+<tr>
+<td>Thesis broken</td>
+<td>Sell the shares</td>
+<td>Nothing to adjust</td>
+</tr>
+</tbody>
+</table>
+<p>Each adjustment changes the position's Greeks. Selling calls or puts reduces delta and makes the position short volatility and long time decay; buying puts does the reverse. Level 3 shows how to read those changes directly, and Level 9 covers adjustment rules within a trading plan.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Adjustments add commissions, bid-ask costs and complexity. Write down the reason for each one and the exit plan before placing the order. Several small "repairs" on a falling stock can add up to a larger loss than a single clean exit.</p>
+<p><strong>Australian note.</strong> Each assignment is a sale or purchase of shares, which can create a tax event. Keep a record of every option trade and its link to the shares for your tax agent. This is general information only.</p>
+</blockquote>
+<p>The strategy cards cover a <a href="card-stock-repair.html">DIS stock repair</a>, an <a href="card-covered-strangle.html">IWM covered strangle</a> and a <a href="card-covered-combo.html">JPM covered combination</a>.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A stock repair buys one call and sells two higher calls against shares, lowering the break-even at little cost <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li>It does not protect against further falls and caps gains above the upper strike.</li>
+<li>A covered strangle adds a short put to a covered call: more income, but twice the exposure below the put <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+<li>A covered combination maximises premium and makes assignment on one side almost certain.</li>
+<li>Match the adjustment to your view, and exit when the reason for owning the shares has gone.</li>
+</ul><h2>Strategy cards</h2><div class="cards"><a class="card" href="card-stock-repair.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Stock repair</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a><a class="card" href="card-covered-strangle.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Covered strangle</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a><a class="card" href="card-covered-combo.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Covered combination (covered straddle)</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a></div><h2>Resources</h2><div class="resources"><a href="card-stock-repair.html">&#9670; Stock repair card</a><a href="card-covered-strangle.html">&#9670; Covered strangle card</a><a href="card-covered-combo.html">&#9670; Covered combination (covered straddle) card</a><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m07-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/income-calculator.html">&#9881; Covered call and cash-secured put calculator</a><a href="../tools/collar-builder.html">&#9881; Protective put and collar builder</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Stock Repair (Covered Ratio Spread)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/stock-repair">https://www.optionseducation.org/strategies/all-strategies/stock-repair</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Covered Strangle (Covered Combination)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/covered-strangle-covered-combination">https://www.optionseducation.org/strategies/all-strategies/covered-strangle-covered-combination</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Strategy-based Margin: margin requirements for certain options positions (Cboe Rule 10.3)</em>, <a href="https://www.cboe.com/us/options/strategy_based_margin">https://www.cboe.com/us/options/strategy_based_margin</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-06-synthetics-and-stock-replacement/lesson.html">&larr; Module 6: Synthetics and stock replacement</a><a class="next" href="../assessment/index.html">Level 4 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

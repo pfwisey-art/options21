@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Protective put and collar builder | Options21</title><meta name="description" content="Price a protective put or collar on 100 US shares and see the floor, cap and net cost">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Level 4 &middot; Interactive tool</div><h1>Collar <em>builder</em></h1>
+<p>Choose a put strike (and optionally a call strike) against 100 shares to see the net cost, the protected floor and the capped upside at expiry. Premiums are Black-Scholes estimates; replace them with real quotes when you have them. Supports <a href="../module-05-protective-puts-and-collars/lesson.html">Module 5</a>.</p>
+<div class="panel"><div class="row">
+<label>Share price (US$)<input id="S" type="number" value="600" step="0.01"></label><label>Your cost basis<input id="B" type="number" value="600" step="0.01"></label>
+<label>Put strike<input id="Kp" type="number" value="570"></label><label>Call strike (0 = none)<input id="Kc" type="number" value="645"></label>
+<label>Days<input id="d" type="number" value="90"></label><label>IV (%)<input id="iv" type="number" value="18"></label><label>Rate (%)<input id="r" type="number" value="4"></label>
+<button onclick="price()">Estimate premiums</button></div>
+<div class="row" style="margin-top:10px"><label>Put premium paid<input id="pp" type="number" step="0.01"></label><label>Call premium received<input id="cp" type="number" step="0.01"></label><button class="ghost" onclick="run()">Recalculate with these premiums</button><button class="ghost" onclick="zero()">Find zero-cost call strike</button></div></div>
+<div class="panel"><div class="stats" id="st"></div><p class="muted" id="note"></p></div><canvas id="cv"></canvas>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+
+function money(x){return (x<0?"-US$":"US$")+Math.abs(x).toLocaleString("en-AU",{maximumFractionDigits:0})}
+function f2(x){return x.toFixed(2)}function pc(x){return (x*100).toFixed(1)+"%"}function v(id){return +document.getElementById(id).value}
+function chart(id,lo,hi,series,marks){var c=document.getElementById(id),W=c.width=c.clientWidth*2,H=c.height=760,g=c.getContext("2d");
+ var n=300,xs=[],all=[];for(var i=0;i<=n;i++)xs.push(lo+(hi-lo)*i/n);series.forEach(function(s){s.ys=xs.map(s.f);all=all.concat(s.ys)});
+ var mn=Math.min.apply(null,all.concat([0])),mx=Math.max.apply(null,all.concat([0])),pd=(mx-mn)*0.08||1;mn-=pd;mx+=pd;var L=150,R=40,Tp=40,B=80;
+ function X(x){return L+(x-lo)/(hi-lo)*(W-L-R)}function Y(y){return Tp+(mx-y)/(mx-mn)*(H-Tp-B)}
+ g.fillStyle="#161B27";g.fillRect(0,0,W,H);g.font="22px JetBrains Mono";g.fillStyle="#8892A4";g.strokeStyle="#2A3045";g.lineWidth=1;
+ for(var k=0;k<=6;k++){var yv=mn+(mx-mn)*k/6;g.beginPath();g.moveTo(L,Y(yv));g.lineTo(W-R,Y(yv));g.stroke();g.fillText(money(yv),8,Y(yv)+7)}
+ for(var k=0;k<=8;k++){var xv=lo+(hi-lo)*k/8;g.fillText(xv.toFixed(xv<50?1:0),X(xv)-24,H-40)}
+ g.strokeStyle="#BCC5D6";g.lineWidth=2;g.beginPath();g.moveTo(L,Y(0));g.lineTo(W-R,Y(0));g.stroke();
+ (marks||[]).forEach(function(m){g.strokeStyle="#8892A4";g.setLineDash([6,6]);g.beginPath();g.moveTo(X(m[0]),Tp);g.lineTo(X(m[0]),H-B);g.stroke();g.setLineDash([]);g.fillStyle="#BCC5D6";g.fillText(m[1],X(m[0])+6,Tp+24)});
+ series.forEach(function(s,j){g.strokeStyle=s.c;g.lineWidth=s.w||5;if(s.dash)g.setLineDash([14,10]);g.beginPath();xs.forEach(function(x,i){i?g.lineTo(X(x),Y(s.ys[i])):g.moveTo(X(x),Y(s.ys[i]))});g.stroke();g.setLineDash([]);
+  g.fillStyle=s.c;g.fillRect(L+20+j*330,H-28,26,8);g.fillStyle="#F0F2F8";g.fillText(s.label,L+54+j*330,H-18)})}
+function stat(lbl,val,cls){return '<div class="stat"><span class="lab">'+lbl+'</span><b class="'+(cls||"")+'">'+val+'</b></div>'}
+
+function price(){var S=v("S"),T=v("d")/365,r=v("r")/100,s=v("iv")/100;document.getElementById("pp").value=f2(bs(S,v("Kp"),T,r,s,"put"));document.getElementById("cp").value=v("Kc")>0?f2(bs(S,v("Kc"),T,r,s,"call")):"0.00";run()}
+function zero(){var S=v("S"),T=v("d")/365,r=v("r")/100,s=v("iv")/100,pp=bs(S,v("Kp"),T,r,s,"put"),best=null,inc=S>200?5:1;for(var K=Math.ceil(S/inc)*inc;K<S*2;K+=inc){if(bs(S,K,T,r,s,"call")<=pp){best=K;break}}
+ if(best===null){document.getElementById("note").textContent="No call strike below twice the share price covers the put.";return}document.getElementById("Kc").value=best-inc>S?best-inc:best;price()}
+function run(){var S=v("S"),B=v("B"),Kp=v("Kp"),Kc=v("Kc"),pp=v("pp"),cp=Kc>0?v("cp"):0,net=pp-cp,q=100;
+ var floor=(Kp-B-net)*q,cap=Kc>0?(Kc-B-net)*q:null,be=B+net;
+ document.getElementById("st").innerHTML=stat("Net cost per share",(net>=0?"":"credit ")+f2(Math.abs(net)),net>0?"neg":"pos")+stat("Net cash flow (100 shares)",money(-net*q),net>0?"neg":"pos")+stat("Worst case at expiry",money(floor),floor<0?"neg":"pos")+stat("Best case at expiry",cap===null?"Unlimited":money(cap))+stat("Break-even",f2(be))+stat("Protection starts",pc((S-Kp)/S)+" below")+stat("Upside capped",Kc>0?pc((Kc-S)/S)+" above":"No cap");
+ document.getElementById("note").textContent="Results are measured from your cost basis of "+f2(B)+" and assume options are held to expiry. Protective put and collar maintenance margin under Reg T is the lower of 10% of the put strike plus any out-of-the-money amount, or 25% of the "+(Kc>0?"call strike":"share price")+"; brokers may set higher house requirements.";
+ var s=[{label:"Shares only",c:"#8892A4",dash:1,f:function(x){return (x-B)*q}},{label:Kc>0?"Collar":"Protective put",c:"#F59E0B",f:function(x){return (x-B-net+Math.max(Kp-x,0)-(Kc>0?Math.max(x-Kc,0):0))*q}}];
+ chart("cv",S*0.8,S*1.2,s,[[Kp,"Put "+Kp]].concat(Kc>0?[[Kc,"Call "+Kc]]:[]))}
+price();window.addEventListener("resize",run);
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

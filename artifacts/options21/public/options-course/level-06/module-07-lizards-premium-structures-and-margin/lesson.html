@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7: Lizards, premium structures and margin | Options21</title>
+<meta name="description" content="The jade lizard and related premium structures that remove risk on one side, and how strategy-based Reg T margin, portfolio margin and a cash account treat the same short-premium trade at US brokers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 7</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Module 7 of 8</div><h1>Lizards, premium structures and margin</h1><p class="lede">The jade lizard and related premium structures that remove risk on one side, and how strategy-based Reg T margin, portfolio margin and a cash account treat the same short-premium trade at US brokers.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:14</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Construct a jade lizard and verify that the credit exceeds the call-spread width</li><li>Compare the jade lizard with a short put and a short strangle</li><li>Calculate Reg T requirements for uncovered and spread positions</li><li>Explain how portfolio margin and house rules change the capital needed for short premium</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m07-poster.png" playsinline><track kind="captions" src="media/m07-captions.vtt" srclang="en" label="English" default><source src="media/m07-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m07-animation.mp4">Download the video</a>.</video><div class="vcap">The jade lizard and the cost of capital · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Premium sellers keep inventing structures that remove risk where they don't want it. The best known is the jade lizard.</p>
+<p>Sell a put, and sell a call spread above the market. Here, with XYZ at one hundred and implied volatility of forty per cent, sell the one hundred put, sell the one oh five call and buy the one ten call.</p>
+<p>The total credit is five dollars sixty-seven. The call spread is only five dollars wide, so even if XYZ soars, you still keep sixty-seven cents. There is no upside risk.</p>
+<p>All the risk is on the downside, exactly like a short put, but with an extra cushion. The break-even is ninety-four thirty-three.</p>
+<p>How much capital does it take? Under Reg T, the short put needs its premium plus twenty per cent of the stock, less any out-of-the-money amount. That is about two thousand four hundred and forty dollars for this position.</p>
+<p>Portfolio margin stresses the whole account fifteen per cent up and down for a single stock, and brokers add their own house rules on top. The same trade can need very different amounts of capital.</p>
+<p>Lower margin is not lower risk. Whatever the broker asks for, size the position on what you could actually lose.</p></details></div><h2 id="removing-risk-where-you-do-not-want-it">Removing risk where you do not want it</h2>
+<p>Premium sellers often have a view on one side only. A <strong>jade lizard</strong> expresses a neutral-to-bullish view with no risk at all if the stock rallies: it combines a <strong>short put</strong> with a <strong>short call spread</strong>, and the total credit is larger than the width of the call spread <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>The rule that defines the structure: <strong>credit received &gt; call-spread width</strong>. If the stock soars, the call spread loses its full width, but the credit more than covers it.</p>
+<p>Example (hypothetical stock XYZ at <strong>US$100</strong>, a high 40% implied volatility, 30 days, 4% rate; Black-Scholes, illustrative):</p>
+<table>
+<thead>
+<tr>
+<th>Leg</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sell 100 put</td>
+<td>4.40</td>
+</tr>
+<tr>
+<td>Sell 105 call</td>
+<td>2.71</td>
+</tr>
+<tr>
+<td>Buy 110 call</td>
+<td>1.44</td>
+</tr>
+<tr>
+<td><strong>Net credit</strong></td>
+<td><strong>5.67 (US$567)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The call spread is 5.00 wide and the credit is 5.67, so the worst case above 110 is a <strong>profit</strong> of 0.67 (US$67).</p>
+<figure><a href="images/m07-jade-lizard.png"><img src="images/m07-jade-lizard.png" alt="Jade lizard" loading="lazy"></a><figcaption>All the risk sits below the market. Above 110 the position keeps US$67; between 100 and 105 it keeps the full US$567; the break-even is 94.33. <a href="images/m07-jade-lizard.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Maximum profit</strong> US$567, between 100 and 105 at expiry.</li>
+<li><strong>Upside</strong>: at least US$67 profit at any price above 110.</li>
+<li><strong>Break-even</strong> 100 − 5.67 = <strong>94.33</strong>.</li>
+<li><strong>Maximum loss</strong> US$9,433 if XYZ went to zero, the same as a short put with a 5.67 credit.</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> XYZ is at 90 at expiry. The 100 put is worth 10.00; both calls expire worthless. Loss = (10.00 − 5.67) × 100 = <strong>US$433</strong>. A plain short 100 put for 4.40 would have lost US$560.</p>
+</blockquote>
+<h2 id="comparing-premium-structures">Comparing premium structures</h2>
+<figure><a href="images/m07-compare.png"><img src="images/m07-compare.png" alt="Three ways to sell premium" loading="lazy"></a><figcaption>The short put (teal) has the same downside but less credit. The short strangle (violet) collects a similar credit but has open-ended upside risk. The lizard (gold) trades some upside profit for zero upside risk. <a href="images/m07-compare.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Short 100 put</th>
+<th>Short 95/105 strangle</th>
+<th>Jade lizard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Credit</td>
+<td>4.40</td>
+<td>5.00</td>
+<td>5.67</td>
+</tr>
+<tr>
+<td>Upside risk</td>
+<td>None (but no profit above 100 beyond the credit)</td>
+<td>Unlimited</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Downside break-even</td>
+<td>95.60</td>
+<td>90.00</td>
+<td>94.33</td>
+</tr>
+<tr>
+<td>Character</td>
+<td>Bullish</td>
+<td>Neutral</td>
+<td>Neutral to bullish</td>
+</tr>
+</tbody>
+</table>
+<h3 id="related-structures">Related structures</h3>
+<ul>
+<li><strong>Reverse (or inverted) jade lizard</strong>: a short call plus a short put spread, with a credit larger than the put-spread width, so there is no downside risk. Used on assets where rallies are the main risk, for example some commodity ETFs where call skew is steep.</li>
+<li><strong>Big lizard</strong>: a short straddle plus a long out-of-the-money call, so the credit exceeds the distance from the straddle strike to the long call. Level 7 covers it with the <strong>twisted sister</strong>, the mirror image built with puts.</li>
+<li><strong>Short put spread plus short call spread</strong> (an iron condor) removes risk on both sides; the lizards remove it on one side while keeping more credit.</li>
+</ul>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Lizards do not reduce your largest risk, which is a sharp fall. They remove the smaller one, a rally, while improving the credit. Size them as you would a short put.</p>
+</blockquote>
+<h2 id="how-us-brokers-margin-short-premium">How US brokers margin short premium</h2>
+<p>The capital a broker requires is set by the strategy-based rules (Reg T and exchange rules), by portfolio margin for qualifying accounts, and by the broker's own <strong>house rules</strong>, which can only be stricter <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p><strong>Strategy-based (Reg T) rules for equity options</strong> <sup class="cite"><a href="#src-3">[3]</a></sup>:</p>
+<ul>
+<li><strong>Uncovered put or call</strong>: 100% of the premium plus 20% of the underlying value, less any out-of-the-money amount; minimum the premium plus 10% of the underlying (calls) or 10% of the strike (puts). For broad-based index options, 15% replaces 20%.</li>
+<li><strong>Spreads</strong>: the maximum potential loss (for a credit spread, the strike width, against which the credit can be applied); long legs paid in full.</li>
+<li><strong>Straddles and strangles</strong>: the greater of the two sides' requirements plus the premium of the other side.</li>
+<li><strong>Cash-secured put</strong> (in a cash account): the full strike value, US$10,000 per contract here, less the credit.</li>
+</ul>
+<p>For the jade lizard the put side dominates: 4.40 + 20% × 100 = <strong>24.40, about US$2,440</strong>, with the call spread (maximum loss covered by the excess credit) adding little.</p>
+<p><strong>Portfolio margin</strong> revalues the whole account across the FINRA Rule 4210(g) ranges: ±15% for individual stocks, +6%/−8% for high-capitalisation broad-based indices, and ±10% for other broad-based indices <sup class="cite"><a href="#src-4">[4]</a></sup>. The requirement is the worst modelled loss, with minimums per contract.</p>
+<figure><a href="images/m07-margin.png"><img src="images/m07-margin.png" alt="Same trade, three capital requirements" loading="lazy"></a><figcaption>The same jade lizard needs about US$9,433 in a cash account, about US$2,440 to US$2,570 under Reg T, and roughly the modelled 15%-down loss under portfolio margin. The maximum loss is US$9,433 in every case. <a href="images/m07-margin.svg">SVG</a></figcaption></figure>
+<h2 id="what-lower-margin-does-and-does-not-mean">What lower margin does and does not mean</h2>
+<p>Lower margin lets you hold more positions with the same capital. It does <strong>not</strong> change what a position can lose. The most common way premium sellers fail is by sizing on margin rather than on risk: a trader who sells five lizards because portfolio margin allows it has five times the exposure to a gap down.</p>
+<p>Practical rules many professional sellers use <sup class="cite"><a href="#src-5">[5]</a></sup>:</p>
+<ul>
+<li>Size each position on its <strong>realistic stress loss</strong> (for example a 15% to 25% gap for a single stock), not on the margin requirement.</li>
+<li>Keep <strong>total margin use</strong> well below the account limit, often under 50%, so that a volatility spike that lifts requirements does not trigger forced liquidation.</li>
+<li>Spread positions across underlyings and expiries, remembering that correlations rise in a sell-off.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australian residents trading US options through a US-regulated broker are subject to these US margin rules and to the broker's house rules, which can change quickly in volatile markets. Margin calls can be issued overnight in Perth time; most brokers liquidate positions if a call is not met by their deadline. Keep a cash buffer in USD to avoid forced currency conversion at a bad time.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A jade lizard is a short put plus a short call spread whose credit exceeds the call-spread width, leaving no upside risk.</li>
+<li>Its downside risk matches a short put with a larger credit; the break-even is the put strike less the total credit.</li>
+<li>Reverse lizards, big lizards and twisted sisters apply the same idea to other sides and structures.</li>
+<li>Reg T requires the premium plus 20% of the underlying (less OTM) for uncovered equity options, the maximum loss for spreads, and the larger side plus the other premium for strangles.</li>
+<li>Portfolio margin stresses stocks ±15% and broad indices +6%/−8%; lower margin increases capacity, not safety.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-jade-lizard.html"><div class="kicker">Strategy card</div><h3>Jade lizard</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m07-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/volatility-strategy-simulator.html">&#9881; Volatility strategy P&L simulator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew</em>, <a href="https://www.trading-volatility.com/">https://www.trading-volatility.com/</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>Strategy-based Margin</em>, <a href="https://www.cboe.com/markets/us/options/margin/strategy-based-margin/">https://www.cboe.com/markets/us/options/margin/strategy-based-margin/</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-4">FINRA, <em>Rule 4210. Margin Requirements (including 4210(g) portfolio margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 17 December 2026).</li><li id="src-5">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-06-event-trading-earnings-and-iv-crush/lesson.html">&larr; Module 6: Event trading: earnings, macro events and IV crush</a><a class="next" href="../module-08-choosing-the-right-volatility-structure/lesson.html">Module 8: Choosing the right volatility structure &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

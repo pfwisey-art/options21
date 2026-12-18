@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bull call spread | Strategy card | Options21</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px}.sc{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:14px 18px}
+.sc h3{margin:.1em 0 .4em;font-size:22px}.sc .n{font-family:'JetBrains Mono',monospace;color:var(--teal);font-size:12px;letter-spacing:.08em}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;font-family:'JetBrains Mono',monospace;font-size:14px}.kv b{color:var(--gold2)}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Strategy card &middot; Level 5</span></header>
+<main>
+<div class="kicker">Strategy card &middot; Level 5 &middot; underlying SPY</div>
+<h1>Bull call spread</h1>
+<div class="sc-grid">
+ <div class="sc"><div class="n">1 &middot; MARKET OUTLOOK</div><p>Moderately bullish to a target near the short strike over the life of the trade. Volatility view: mildly positive to neutral; the position is long a little vega at entry.</p></div>
+ <div class="sc"><div class="n">2 &middot; CONSTRUCTION AND US COMPLEX ORDER</div><p>Buy 1 SPY 600 call at 15.78, sell 1 SPY 620 call at 6.57; same 45-day expiry.</p><p><b>Order:</b> Enter as one two-leg vertical (buy 600 call / sell 620 call, ratio 1:1) at a net debit limit, for example 9.21 or better. On Cboe exchanges a complex order&#x27;s net price can be any $0.01 increment.</p></div>
+</div>
+<div class="sc" style="margin-top:14px"><div class="n">3 &middot; EXPIRY PAYOFF WITH T+0 AND MID-LIFE CURVES</div><figure><img src="images/bull-call-spread-payoff.png" alt="Bull call spread payoff diagram"><figcaption>Expiry P&amp;L (gold) with Black-Scholes curves today and at mid-life.</figcaption></figure></div>
+<div class="sc-grid" style="margin-top:14px">
+ <div class="sc"><div class="n">4 &middot; MAXIMUM PROFIT, MAXIMUM LOSS, BREAK-EVEN(S)</div><div class="kv"><span>Max profit</span><b>$1,079</b><span>Max loss</span><b>-$921</b><span>Break-even(s)</span><b>$609.21</b></div></div>
+ <div class="sc"><div class="n">5 &middot; POSITION GREEKS PROFILE (UNDERLYING UNCHANGED)</div><table><thead><tr><th>Greek</th><th>At entry</th><th>Mid-life</th></tr></thead><tbody><tr><td>Delta</td><td>+22.85</td><td>+30.78</td></tr><tr><td>Gamma</td><td>+0.03</td><td>+0.29</td></tr><tr><td>Theta</td><td>-4.11</td><td>-8.79</td></tr><tr><td>Vega</td><td>+8.55</td><td>+14.69</td></tr></tbody></table><p class="muted" style="font-size:13px">Delta in shares; gamma per $1; theta in $ per calendar day; vega in $ per 1 IV point.</p></div>
+</div>
+<div class="sc" style="margin-top:14px"><div class="n">6 &middot; IMPLIED VOLATILITY AND TIME DECAY</div><p>IV +5 points today: <b>$31</b> &middot; IV −5 points: <b>-$31 (approx.)</b> &middot; one week of time decay, price unchanged: <b>-$31</b></p><figure><img src="images/bull-call-spread-iv-time.png" alt="Bull call spread volatility and time impact"></figure></div>
+<div class="sc-grid" style="margin-top:14px">
+ <div class="sc"><div class="n">7 &middot; EARLY EXERCISE, ASSIGNMENT, DIVIDEND AND PIN RISKS</div><p>The short 620 call is American-style and can be assigned early, most likely just before SPY goes ex-dividend if its remaining time value is less than the dividend; if that happens you are short 100 SPY and still hold the 600 call, so the risk stays defined. At expiry, if SPY closes near 620 you cannot be sure whether you will be assigned (pin risk): close or roll the spread before the close on expiry day.</p></div>
+ <div class="sc"><div class="n">8 &middot; MARGIN AND CAPITAL: REG T VERSUS PORTFOLIO MARGIN</div><p><b>Reg T:</b> Debit spread: the long call is paid in full (US$1,578) and the US$657 from the short call is applied, so the requirement is the net debit of US$921, which is also the maximum loss. Spread treatment needs the long leg to expire with or after the short leg; many brokers allow this spread in a cash account.</p><p><b>Portfolio margin:</b> Estimated US$917: the worst Black-Scholes loss across FINRA Rule 4210(g)&#x27;s +/-15% scan with IV unchanged (some brokers apply the narrower broad-based index range to SPY). For a debit spread this is close to the debit.</p></div>
+ <div class="sc"><div class="n">9 &middot; ENTRY, PROFIT-TAKING, STOPS AND ADJUSTMENTS</div><p><b>Entry:</b> A defined price target (here about 620) within the expiry; implied volatility not extreme; choose the short strike at or a little beyond the target. Liquidity: tight quotes in both strikes.</p><p><b>Exits:</b> Common practice is to take profits at 50% to 75% of the maximum (about US$540 to US$810 of the US$1,079 available), and to cut the trade if SPY breaks your thesis level or the spread loses half its value. Close before expiry if SPY is near 620.</p><p><b>Adjustments:</b> Roll the whole spread up and out if the target is reached early and you remain bullish; sell a further call spread above to lower cost (turns it into a call ladder or butterfly); or close the short leg to reopen upside if volatility collapses.</p></div>
+ <div class="sc"><div class="n">10 &middot; PORTFOLIO USE CASE AND WORKED US EXAMPLE</div><p>A cheaper, lower-vega replacement for buying shares or a single call when you expect a measured rise, for example ahead of an index rebalance or after a pullback.</p><p><b>Worked example:</b> SPY at 600 (illustrative, not market data). Net debit 9.21 = US$921 per spread. Maximum profit (20 - 9.21) x 100 = US$1,079 if SPY is at or above 620 at expiry; maximum loss US$921 at or below 600; break-even US$609.21. Prices are illustrative, not market data: Black-Scholes values with a skewed implied-volatility curve, a 4% rate, no dividends, and no commissions.</p></div>
+</div>
+<div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div><div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div><div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body></html>

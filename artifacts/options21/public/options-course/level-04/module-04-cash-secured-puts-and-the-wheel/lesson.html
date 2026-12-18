@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Cash-secured puts and the wheel | Options21</title>
+<meta name="description" content="Selling puts to buy stock below the market, the wheel cycle of puts, assignment and covered calls, and the hidden risks of the wheel in a falling market.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 4: Single-leg and stock-plus-option strategies</a> &rsaquo; Module 4</nav>
+<div class="kicker">Level 4: Single-leg and stock-plus-option strategies &middot; Module 4 of 7</div><h1>Cash-secured puts and the wheel</h1><p class="lede">Selling puts to buy stock below the market, the wheel cycle of puts, assignment and covered calls, and the hidden risks of the wheel in a falling market.</p><div class="meta"><span>About 20 minutes</span><span>Video 1:09</span><span>4 diagrams</span><span>1 strategy cards</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain how a cash-secured put works and calculate its effective purchase price</li><li>Compare a cash-secured put with buying shares or placing a limit order</li><li>Run the wheel cycle of puts, assignment and covered calls</li><li>Identify the hidden risks of the wheel in a falling market</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m04-poster.png" playsinline><track kind="captions" src="media/m04-captions.vtt" srclang="en" label="English" default><source src="media/m04-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m04-animation.mp4">Download the video</a>.</video><div class="vcap">Cash-secured puts and the wheel · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A cash-secured put lets you get paid while you wait to buy a stock at a lower price. You sell a put and set aside the cash to buy the shares.</p>
+<p>Sell the XYZ 95 put for $0.90 and hold US$9,410 in cash. That premium is yours whatever happens.</p>
+<p>If XYZ stays above $95, you keep the premium and own nothing. If it falls below, you buy 100 shares at $95, an effective price of $94.10.</p>
+<p>The wheel repeats the idea. Sell puts until you're assigned, then sell covered calls until the shares are called away, and start again.</p>
+<p>But compare it with simply buying the shares. Below the strike, the cash-secured put loses almost as much. The premium is only a cushion.</p>
+<p>In a steady fall, the premiums cushion the loss, but once you are assigned you own a falling stock, and calls at your cost basis pay only cents.</p>
+<p>So only sell puts on stocks you genuinely want to own, size them as if you were buying the shares, and treat the premium as a discount, not as income.</p></details></div><h2 id="how-a-cash-secured-put-works">How a cash-secured put works</h2>
+<p>A <strong>cash-secured put</strong> is a short put backed by enough cash to buy the shares if you are assigned. The OIC describes it as primarily a stock-acquisition strategy for a price-sensitive investor: unlike a naked put writer whose only goal is premium, the cash-secured writer actually wants to own the stock at the right price <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>The writer has two outcomes at expiry:</p>
+<ul>
+<li><strong>The stock is above the strike.</strong> The put expires worthless and you keep the premium.</li>
+<li><strong>The stock is below the strike.</strong> You are assigned and buy 100 shares at the strike. Your <strong>effective purchase price</strong> is the strike less the premium received <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+</ul>
+<p>In a cash account, exchange rules require you to deposit cash equal to the full exercise price before selling the put, which is why there is never a margin call <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<h2 id="a-worked-example">A worked example</h2>
+<p>XYZ trades at US$100. You would be happy to own it at US$95. Sell one 30-day XYZ 95 put for 0.90 (US$90), and set aside the remaining US$9,410 (US$9,500 less the premium). IV is 25%; prices are Black-Scholes values, not market data.</p>
+<figure><a href="images/m04-csp-payoff.png"><img src="images/m04-csp-payoff.png" alt="Cash-secured put payoff" loading="lazy"></a><figcaption>Short 95 put with cash set aside. Above US$95 you keep the premium; below it the position loses as shares would, from an effective price of 94.10. <a href="images/m04-csp-payoff.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>If XYZ stays above US$95:</strong> you keep 0.90 per share, a 0.96% return on the cash at risk for the month (about 12% a year if repeated, which is not a forecast).</li>
+<li><strong>If XYZ falls to US$90:</strong> you buy 100 shares at US$95. Your effective cost is 94.10, about 5.9% below the price when you started, but the shares are already showing a paper loss.</li>
+<li><strong>Break-even:</strong> 94.10. <strong>Maximum loss:</strong> 94.10 × 100 if XYZ goes to zero, the same risk as owning the shares from that price.</li>
+</ul>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A cash-secured put and a covered call at the same strike have almost the same payoff. Both are long stock exposure with the upside sold. That equivalence comes from put-call parity, covered in Module 6.</p>
+</blockquote>
+<h2 id="cash-secured-put-versus-buying-now-or-a-limit-order">Cash-secured put versus buying now or a limit order</h2>
+<figure><a href="images/m04-csp-vs-stock.png"><img src="images/m04-csp-vs-stock.png" alt="Three ways to buy XYZ" loading="lazy"></a><figcaption>Buying shares now (dashed) gains on a rally and loses on a fall. A limit order at US$95 (dotted) only fills if the price gets there. The cash-secured put (gold) earns the premium either way, but misses any rally above US$95 plus the premium. <a href="images/m04-csp-vs-stock.svg">SVG</a></figcaption></figure>
+<p>Compared with buying now, the put gives a lower entry and some income, but it misses rallies. Compared with a resting limit order at US$95, the put pays you 0.90 for waiting; the cost is that you are committed to buying even if the stock collapses straight through 95 to 70, whereas a limit order could be cancelled.</p>
+<p>Cboe's <strong>PUT</strong> index tracks a strategy that sells at-the-money S&amp;P 500 puts each month, fully collateralised by Treasury bills: a cash-secured put programme on the index <sup class="cite"><a href="#src-4">[4]</a></sup>. It is the benchmark to compare against.</p>
+<h2 id="the-wheel">The wheel</h2>
+<p>The <strong>wheel</strong> chains cash-secured puts and covered calls into a cycle:</p>
+<figure><a href="images/m04-wheel-cycle.png"><img src="images/m04-wheel-cycle.png" alt="The wheel cycle" loading="lazy"></a><figcaption>Sell puts until assigned, then sell covered calls on the shares until they are called away, then return to selling puts. <a href="images/m04-wheel-cycle.svg">SVG</a></figcaption></figure>
+<ol>
+<li>Sell a cash-secured put. If it expires worthless, sell another.</li>
+<li>When assigned, you own 100 shares.</li>
+<li>Sell covered calls, usually at or above your cost. If they expire worthless, sell another.</li>
+<li>When the shares are called away, you are back in cash. Return to step 1.</li>
+</ol>
+<p>Its appeal is that every month collects a premium, so it feels like steady income. Its risks are less obvious.</p>
+<h2 id="the-hidden-risks-in-a-falling-market">The hidden risks in a falling market</h2>
+<p>Here is the wheel on a hypothetical XYZ that falls from US$100 to US$77 over five months and then partly recovers to US$83. Puts are sold 5% out of the money; once assigned, calls are sold at the cost basis or 5% out of the money, whichever is higher. Premiums are Black-Scholes values at IV 30%.</p>
+<table>
+<thead>
+<tr>
+<th>Month</th>
+<th>Trade</th>
+<th>Premium</th>
+<th>XYZ at expiry</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sell 95 put</td>
+<td>1.33</td>
+<td>US$98</td>
+<td>expired</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sell 93 put</td>
+<td>1.28</td>
+<td>US$90</td>
+<td>assigned at 93</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Sell 94 call</td>
+<td>1.64</td>
+<td>US$84</td>
+<td>expired</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Sell 93 call</td>
+<td>0.48</td>
+<td>US$80</td>
+<td>expired</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Sell 93 call</td>
+<td>0.13</td>
+<td>US$77</td>
+<td>expired</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Sell 93 call</td>
+<td>0.04</td>
+<td>US$79</td>
+<td>expired</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Sell 93 call</td>
+<td>0.09</td>
+<td>US$83</td>
+<td>expired</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m04-wheel-falling.png"><img src="images/m04-wheel-falling.png" alt="The wheel in a falling market" loading="lazy"></a><figcaption>Cumulative P&amp;L of the wheel (gold) against buying and holding 100 shares (grey). The wheel collected US$499 in premium but still finished at -US$501 against -US$1,700 for buy and hold. <a href="images/m04-wheel-falling.svg">SVG</a></figcaption></figure>
+<p>Three lessons:</p>
+<ul>
+<li><strong>The shares carry the risk.</strong> After assignment you own a falling stock. The premium, US$499 in total here, cushions but does not prevent a large loss: the wheel's worst point was -US$1,114 against -US$2,300 for buy and hold.</li>
+<li><strong>Calls at your cost basis pay little.</strong> Once the stock is well below your cost, a call at that strike is far out of the money and earns only cents. Selling calls below cost raises income but risks locking in the loss if the stock rebounds.</li>
+<li><strong>The upside is capped on the way back.</strong> If the stock recovers sharply, the shares are called away at the strike and you miss the rebound.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Selling puts during a strong downtrend because the premiums look rich is catching a falling knife with a cushion. High premium means the market expects large moves. Size each put as if you were buying the shares outright, and only on companies you would hold through a bear market.</p>
+</blockquote>
+<h2 id="practical-points">Practical points</h2>
+<ul>
+<li><strong>Collateral earns interest.</strong> Cash backing the put is usually held in a US-dollar money market or sweep account at your broker, so the full return is premium plus interest. Check your broker's terms.</li>
+<li><strong>Early assignment</strong> on a put becomes likely when it is deep in the money with little time value left <sup class="cite"><a href="#src-2">[2]</a></sup>. You simply buy the shares earlier than expected.</li>
+<li><strong>Rolling.</strong> If the stock falls but you would rather not own it yet, you can buy back the put and sell a lower, later put for a net credit. Do this only if the new strike is a price you would still pay.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Your collateral sits in US dollars, so its value in Australian dollars moves with AUD/USD. If you plan to own the shares long term, that currency exposure is part of the decision. Tax treatment of premiums and assigned shares is general information only; seek advice from a registered tax agent.</p>
+<p><strong>Try it.</strong> The <a href="../tools/income-calculator.html">covered call and cash-secured put calculator</a> works out the premium yield, effective purchase price and break-even for any put. The <a href="card-cash-secured-put.html">cash-secured put strategy card</a> applies the full card to a KO put.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A cash-secured put is a short put backed by the full purchase price in cash, so there is no margin call <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+<li>If assigned, the effective price is the strike less the premium <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+<li>It is a limit order that pays you to wait, but it commits you to buying even after a collapse.</li>
+<li>The wheel collects premium every cycle but carries the full downside of the shares.</li>
+<li>Only sell puts on stocks you want to own, sized as if buying them; Cboe's PUT index is the benchmark <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+</ul><h2>Strategy cards</h2><div class="cards"><a class="card" href="card-cash-secured-put.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Short put / cash-secured put</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a></div><h2>Resources</h2><div class="resources"><a href="card-cash-secured-put.html">&#9670; Short put / cash-secured put card</a><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m04-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/income-calculator.html">&#9881; Covered call and cash-secured put calculator</a><a href="../tools/margin-calculator.html">&#9881; Reg T margin calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Cash-Secured Put</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/cash-secured-put">https://www.optionseducation.org/strategies/all-strategies/cash-secured-put</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Exercising Options (early exercise and assignment)</em>, <a href="https://www.optionseducation.org/optionsoverview/exercising-options">https://www.optionseducation.org/optionsoverview/exercising-options</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Strategy-based Margin: margin requirements for certain options positions (Cboe Rule 10.3)</em>, <a href="https://www.cboe.com/us/options/strategy_based_margin">https://www.cboe.com/us/options/strategy_based_margin</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Indices, <em>Cboe S&amp;P 500 PutWrite Index (PUT) methodology</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/PUT_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/PUT_Methodology.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-03-covered-calls-in-depth/lesson.html">&larr; Module 3: Covered calls in depth</a><a class="next" href="../module-05-protective-puts-and-collars/lesson.html">Module 5: Protective puts and collars &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Diagonals and the poor man&#x27;s covered call | Options21</title>
+<meta name="description" content="Calendars with different strikes: the diagonal spread, the poor man&#x27;s covered call built on a deep in-the-money LEAPS call, its capital efficiency, and the early-assignment risk of the short leg.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Module 5 of 8</div><h1>Diagonals and the poor man&#x27;s covered call</h1><p class="lede">Calendars with different strikes: the diagonal spread, the poor man&#x27;s covered call built on a deep in-the-money LEAPS call, its capital efficiency, and the early-assignment risk of the short leg.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:19</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Construct call and put diagonals and the double diagonal</li><li>Compare the capital and risk of a poor man&#x27;s covered call with a stock covered call</li><li>Choose the long LEAPS strike by delta and the short strike by the expected move</li><li>Manage early assignment of the short leg without destroying the long option&#x27;s time value</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Diagonals and the poor man&#x27;s covered call · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A diagonal spread is a calendar with two different strikes. You buy a longer-dated option and sell a shorter-dated one at a strike further out of the money.</p>
+<p>Buy the sixty-day five ninety call and sell the thirty-day six ten call. The debit is sixteen twenty-three, and the position starts with a delta of about twenty-three shares, so it is a directional calendar.</p>
+<p>Push the idea to its limit and you get the poor man's covered call. Instead of buying one hundred shares of SPY for sixty thousand dollars, you buy a one-year five hundred call with a delta of about point nine.</p>
+<p>Then you sell a thirty-day six thirty call against it, exactly as a covered call writer would. The total outlay is twelve thousand one hundred and thirty-four dollars, about a fifth of the stock position.</p>
+<p>The maximum loss is the debit, not sixty thousand dollars. But the long call has its own time decay and vega, so this is not exactly the same as owning stock.</p>
+<p>The danger is early assignment of the short call, especially before a dividend. If it happens, don't exercise your long call and throw away its time value. Sell it, or buy the shares to cover.</p>
+<p>Put a diagonal above and below the market and you have a double diagonal: a range trade that collects front-month decay while staying long the back month's volatility.</p></details></div><h2 id="a-calendar-with-two-strikes">A calendar with two strikes</h2>
+<p>A <strong>diagonal spread</strong> buys an option in a later expiry and sells an option of the same type in a nearer expiry at a <strong>different strike</strong>. It combines a calendar (two expiries) with a vertical spread (two strikes), so it is a time trade with a directional tilt <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>The usual construction is a <strong>long diagonal</strong>: the long option is further out in time and closer to (or in) the money; the short option is nearer in time and further out of the money. The short option pays for part of the long option, and the strike gap gives you room to profit if the price moves your way.</p>
+<p>Examples use SPY at <strong>US$600</strong>, 18% IV and a 4% rate (Black-Scholes, illustrative).</p>
+<table>
+<thead>
+<tr>
+<th>Leg</th>
+<th>Expiry</th>
+<th>Strike</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Buy call</td>
+<td>60 days</td>
+<td>590</td>
+<td>25.07</td>
+</tr>
+<tr>
+<td>Sell call</td>
+<td>30 days</td>
+<td>610</td>
+<td>8.84</td>
+</tr>
+<tr>
+<td><strong>Net debit</strong></td>
+<td></td>
+<td></td>
+<td><strong>16.23 (US$1,623)</strong></td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m05-diagonal.png"><img src="images/m05-diagonal.png" alt="Long call diagonal" loading="lazy"></a><figcaption>At the front expiry the diagonal peaks near the short 610 strike. Unlike a calendar, its profit zone is skewed to the upside because the long call is in the money. <a href="images/m05-diagonal.svg">SVG</a></figcaption></figure>
+<p>At entry the diagonal has a delta of about <strong>+23 shares</strong>, positive theta (about US$5 per day) and positive vega (about US$24 per IV point). Its break-even at the front expiry is about <strong>595.45</strong> if IV is unchanged, and the modelled maximum profit is about <strong>US$1,004</strong> near 610.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A diagonal is a calendar that also has a view on direction. Choose the short strike at the price you expect by the front expiry, and the long strike for the delta you want to carry.</p>
+</blockquote>
+<h2 id="the-poor-mans-covered-call">The poor man's covered call</h2>
+<p>The <strong>poor man's covered call (PMCC)</strong> is a long call diagonal taken to its extreme: the long leg is a deep in-the-money <strong>LEAPS</strong> call, a long-term option with up to about three years to expiry <sup class="cite"><a href="#src-2">[2]</a></sup>, used as a substitute for 100 shares. You then sell shorter-dated calls against it, just as a covered call writer would.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Covered call</th>
+<th>Poor man's covered call</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long leg</td>
+<td>100 SPY units at 600 (US$60,000)</td>
+<td>1-year SPY 500 call at 124.63 (US$12,463), delta about 0.91</td>
+</tr>
+<tr>
+<td>Short leg</td>
+<td>30-day 630 call at 3.29</td>
+<td>30-day 630 call at 3.29</td>
+</tr>
+<tr>
+<td>Capital</td>
+<td>US$59,671</td>
+<td>US$12,134</td>
+</tr>
+<tr>
+<td>Maximum loss</td>
+<td>US$59,671 if SPY went to zero</td>
+<td>US$12,134 (the debit)</td>
+</tr>
+<tr>
+<td>Receives SPY distributions</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m05-pmcc-vs-cc.png"><img src="images/m05-pmcc-vs-cc.png" alt="Poor man's covered call versus covered call" loading="lazy"></a><figcaption>Near the money the two positions move together because the LEAPS delta is about 0.91. Far below, the PMCC's loss stops at the debit while the covered call keeps losing. <a href="images/m05-pmcc-vs-cc.svg">SVG</a></figcaption></figure>
+<p>The PMCC appeals because of <strong>capital efficiency</strong>: about a fifth of the capital for a similar payoff around the current price.</p>
+<figure><a href="images/m05-capital.png"><img src="images/m05-capital.png" alt="Capital efficiency cuts both ways" loading="lazy"></a><figcaption>Measured on capital, the PMCC's returns are magnified in both directions. A 10% fall costs the covered call about 9.5% of capital but the PMCC far more. <a href="images/m05-capital.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> At the front expiry SPY is at 630. The covered call gains 30 on the units plus 3.29 premium: US$3,329, or 5.6% on US$59,671. The PMCC's short call expires at the money, worthless; the 500 call, now with 335 days left, is worth about 150.5, a gain of about US$2,585; adding the US$329 premium, the PMCC makes about US$2,914, or 24% on US$12,134. The PMCC makes less in dollars because its long call has delta below 1 and is losing time value, but far more on capital.</p>
+</blockquote>
+<h3 id="how-the-pmcc-differs-from-stock">How the PMCC differs from stock</h3>
+<ul>
+<li><strong>Time decay on the long leg.</strong> The LEAPS has extrinsic value (here 124.63 − (600 − 500 discounted at 4% for a year) ≈ 5.0 points of time value). That decays, slowly at first. Buying deep in the money keeps this cost small.</li>
+<li><strong>Vega.</strong> The long call has more vega than the short call, so the PMCC gains if IV rises and loses if it falls.</li>
+<li><strong>No distributions</strong> and no voting rights.</li>
+<li><strong>Delta drift.</strong> If SPY falls sharply, the LEAPS delta falls too, so the position becomes less stock-like just when you might want protection to stop.</li>
+</ul>
+<p><strong>Choosing strikes.</strong> A common approach is a long call delta of 0.80 to 0.90 with 6 to 12 months or more to expiry, and a short call near 0.20 to 0.30 delta, at or beyond the one-month expected move. Check that the long call's extrinsic value is small relative to the monthly premium you expect to collect, or the structure has little edge.</p>
+<h2 id="early-assignment-of-the-short-leg">Early assignment of the short leg</h2>
+<p>The main operational risk in any diagonal is early assignment of the short option. A short in-the-money call is most likely to be assigned the day before an ex-dividend date, when its remaining time value is less than the dividend. Research on US equity options found that many holders fail to exercise when they should before ex-dates, which shows how this mechanism transfers value between holders and writers <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<p>If your short call is assigned:</p>
+<ol>
+<li>You are now <strong>short 100 shares</strong> (SPY units) and still long the LEAPS call.</li>
+<li><strong>Do not automatically exercise the LEAPS</strong> to deliver. Exercise captures only intrinsic value and throws away its remaining time value.</li>
+<li>Instead, <strong>buy 100 units</strong> to close the short stock and keep the LEAPS, or <strong>sell the LEAPS</strong> and buy the units. Compare the two using live prices.</li>
+</ol>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> If you are assigned on a short call and do nothing, your broker will hold a short stock position, which may incur borrow fees, dividend liabilities and margin calls. US assignments are notified overnight in Australia, so check your account each morning during the last weeks of a short call's life.</p>
+</blockquote>
+<h2 id="the-double-diagonal">The double diagonal</h2>
+<p>A <strong>double diagonal</strong> places a put diagonal below the market and a call diagonal above it: buy a 60-day 570 put and 630 call, sell a 30-day 580 put and 620 call, for a debit of <strong>3.25</strong>.</p>
+<figure><a href="images/m05-double-diagonal.png"><img src="images/m05-double-diagonal.png" alt="Double diagonal" loading="lazy"></a><figcaption>A range trade with two profit peaks near the short strikes and positive vega: a long-volatility cousin of the iron condor. <a href="images/m05-double-diagonal.svg">SVG</a></figcaption></figure>
+<p>It behaves like an iron condor during the front month, collecting time decay inside the range, but it is long vega rather than short vega, because the long options are in the later expiry. Each month the short strangle can be rolled forward to collect another month of decay while the long wings remain.</p>
+<h2 id="margin">Margin</h2>
+<p>Under the Cboe rules, a short call is covered by a long call on the same underlying that expires at the same time or later; if the long call's strike is higher than the short call's, the difference in strikes must also be deposited <sup class="cite"><a href="#src-4">[4]</a></sup>. For a long diagonal with the long strike below the short strike, the requirement is the net debit. LEAPS with more than nine months to run can be purchased on margin at 75% of cost under the Cboe rules, though spread treatment often requires payment in full <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> For an Australian investor who wants US equity exposure but holds most capital in AUD, the PMCC ties up less USD. The leverage is real, though: a 20% fall in SPY could cost most of the debit. Tax treatment of options versus shares differs; see the US regulatory, tax and practical module and a registered tax agent.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A diagonal buys a later-dated option and sells a nearer-dated one at a different strike: a directional calendar.</li>
+<li>The poor man's covered call replaces 100 shares with a deep in-the-money LEAPS call (delta 0.80 to 0.90) and sells monthly calls against it.</li>
+<li>The PMCC needs about a fifth of the capital of a covered call and caps the loss at the debit, but carries time decay and vega on the long leg and receives no distributions.</li>
+<li>Early assignment of the short leg is handled by buying the shares or selling the long option, not by exercising the long option.</li>
+<li>The double diagonal is a long-vega range trade that collects front-month decay.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-call-diagonal.html"><div class="kicker">Strategy card</div><h3>Long call diagonal</h3></a><a class="card" href="card-poor-mans-covered-call.html"><div class="kicker">Strategy card</div><h3>Poor man&#x27;s covered call</h3></a><a class="card" href="card-double-diagonal.html"><div class="kicker">Strategy card</div><h3>Double diagonal</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/volatility-strategy-simulator.html">&#9881; Volatility strategy P&L simulator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Lawrence G. McMillan (Prentice Hall Press), <em>Options as a Strategic Investment, 5th edition</em>, <a href="https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/">https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>LEAPS Options</em>, <a href="https://www.cboe.com/tradable_products/equity_indices/leaps_options/">https://www.cboe.com/tradable_products/equity_indices/leaps_options/</a> (accessed 17 December 2026).</li><li id="src-3">Veronika Pool, Hans Stoll and Robert Whaley, Journal of Financial Markets 11(1), <em>Failure to Exercise Call Options: An Anomaly and a Trading Game (2008)</em>, <a href="https://doi.org/10.1016/j.finmar.2007.09.001">https://doi.org/10.1016/j.finmar.2007.09.001</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>Strategy-based Margin</em>, <a href="https://www.cboe.com/markets/us/options/margin/strategy-based-margin/">https://www.cboe.com/markets/us/options/margin/strategy-based-margin/</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-time-spreads-calendars-and-term-structure/lesson.html">&larr; Module 4: Time spreads: calendars and term structure</a><a class="next" href="../module-06-event-trading-earnings-and-iv-crush/lesson.html">Module 6: Event trading: earnings, macro events and IV crush &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reg T and portfolio margin estimator | Options21</title><meta name="description" content="Estimate Reg T margin for short US equity and index options, with a rough portfolio margin comparison">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Level 4 &middot; Interactive tool</div><h1>Margin <em>estimator</em></h1>
+<p>Estimate the minimum Reg T (strategy-based) margin for a short call or put on a US stock or broad-based index, using the Cboe Margin Manual formulas, and compare it with a rough portfolio-margin stress estimate. Brokers can and do set higher house requirements. Supports <a href="../module-02-writing-options/lesson.html">Module 2</a>.</p>
+<div class="panel"><div class="row">
+<label>Position<select id="pos" onchange="run()"><option value="call">Short uncovered call</option><option value="put">Short uncovered put</option><option value="csp">Cash-secured put</option><option value="cc">Covered call (own 100 shares)</option></select></label>
+<label>Underlying<select id="cls" onchange="run()"><option value="eq">Stock or narrow-based index (20%)</option><option value="bb">Broad-based index (15%)</option></select></label>
+<label>Underlying price<input id="S" type="number" value="480" step="0.01"></label><label>Strike<input id="K" type="number" value="520" step="0.5"></label>
+<label>Premium per share<input id="p" type="number" value="6.00" step="0.01"></label><label>Contracts<input id="n" type="number" value="1" min="1"></label><button onclick="run()">Calculate</button></div>
+<div class="row" style="margin-top:10px"><label>Days (for PM estimate)<input id="d" type="number" value="45"></label><label>IV (%)<input id="iv" type="number" value="25"></label><label>PM stress range<select id="rng"><option value="0.15">Stock &plusmn;15%</option><option value="0.10">Broad index &plusmn;10%</option><option value="hc">High-cap index +6% / &minus;8%</option></select></label></div></div>
+<div class="panel"><div class="stats" id="st"></div><table id="tb" style="margin-top:12px"></table><p class="muted" id="note"></p></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+
+function money(x){return (x<0?"-US$":"US$")+Math.abs(x).toLocaleString("en-AU",{maximumFractionDigits:0})}
+function f2(x){return x.toFixed(2)}function pc(x){return (x*100).toFixed(1)+"%"}function v(id){return +document.getElementById(id).value}
+function chart(id,lo,hi,series,marks){var c=document.getElementById(id),W=c.width=c.clientWidth*2,H=c.height=760,g=c.getContext("2d");
+ var n=300,xs=[],all=[];for(var i=0;i<=n;i++)xs.push(lo+(hi-lo)*i/n);series.forEach(function(s){s.ys=xs.map(s.f);all=all.concat(s.ys)});
+ var mn=Math.min.apply(null,all.concat([0])),mx=Math.max.apply(null,all.concat([0])),pd=(mx-mn)*0.08||1;mn-=pd;mx+=pd;var L=150,R=40,Tp=40,B=80;
+ function X(x){return L+(x-lo)/(hi-lo)*(W-L-R)}function Y(y){return Tp+(mx-y)/(mx-mn)*(H-Tp-B)}
+ g.fillStyle="#161B27";g.fillRect(0,0,W,H);g.font="22px JetBrains Mono";g.fillStyle="#8892A4";g.strokeStyle="#2A3045";g.lineWidth=1;
+ for(var k=0;k<=6;k++){var yv=mn+(mx-mn)*k/6;g.beginPath();g.moveTo(L,Y(yv));g.lineTo(W-R,Y(yv));g.stroke();g.fillText(money(yv),8,Y(yv)+7)}
+ for(var k=0;k<=8;k++){var xv=lo+(hi-lo)*k/8;g.fillText(xv.toFixed(xv<50?1:0),X(xv)-24,H-40)}
+ g.strokeStyle="#BCC5D6";g.lineWidth=2;g.beginPath();g.moveTo(L,Y(0));g.lineTo(W-R,Y(0));g.stroke();
+ (marks||[]).forEach(function(m){g.strokeStyle="#8892A4";g.setLineDash([6,6]);g.beginPath();g.moveTo(X(m[0]),Tp);g.lineTo(X(m[0]),H-B);g.stroke();g.setLineDash([]);g.fillStyle="#BCC5D6";g.fillText(m[1],X(m[0])+6,Tp+24)});
+ series.forEach(function(s,j){g.strokeStyle=s.c;g.lineWidth=s.w||5;if(s.dash)g.setLineDash([14,10]);g.beginPath();xs.forEach(function(x,i){i?g.lineTo(X(x),Y(s.ys[i])):g.moveTo(X(x),Y(s.ys[i]))});g.stroke();g.setLineDash([]);
+  g.fillStyle=s.c;g.fillRect(L+20+j*330,H-28,26,8);g.fillStyle="#F0F2F8";g.fillText(s.label,L+54+j*330,H-18)})}
+function stat(lbl,val,cls){return '<div class="stat"><span class="lab">'+lbl+'</span><b class="'+(cls||"")+'">'+val+'</b></div>'}
+
+function run(){var pos=document.getElementById("pos").value,bb=document.getElementById("cls").value==="bb",S=v("S"),K=v("K"),p=v("p"),n=Math.max(v("n"),1),q=100*n,rows=[],req=0;
+ var pct=bb?0.15:0.20;
+ if(pos==="call"||pos==="put"){var otm=pos==="call"?Math.max(K-S,0):Math.max(S-K,0),a=p+pct*S-otm,b=p+0.10*(pos==="call"?S:K);req=Math.max(a,b)*q;
+  rows=[["Premium",p*q],[(pct*100)+"% of underlying",pct*S*q],["Less out-of-the-money amount",-otm*q],["Test A total",a*q],["Test B: premium + 10% of "+(pos==="call"?"underlying":"strike"),b*q],["Requirement (greater of A and B)",req]];}
+ else if(pos==="csp"){req=(K-p)*q;rows=[["Strike x 100",K*q],["Less premium received",-p*q],["Cash held",req]]}
+ else{req=0.5*S*q;rows=[["Short call (covered)",0],["50% initial margin on shares (if bought on margin)",req]]}
+ var T=Math.max(v("d"),1)/365,s=v("iv")/100,rg=document.getElementById("rng").value,up=rg==="hc"?0.06:+rg,dn=rg==="hc"?0.08:+rg,worst=0;
+ for(var i=0;i<=10;i++){var x=S*(1-dn+(up+dn)*i/10),pl;
+  if(pos==="call")pl=(p-bs(x,K,T,0.04,s,"call"))*q;else if(pos==="put"||pos==="csp")pl=(p-bs(x,K,T,0.04,s,"put"))*q;else pl=(x-S+p-bs(x,K,T,0.04,s,"call"))*q;worst=Math.min(worst,pl)}
+ var pm=Math.max(-worst,37.5*n);
+ document.getElementById("st").innerHTML=stat("Reg T requirement",money(req))+stat("Premium received",money(p*q),"pos")+stat("Rough PM estimate",money(pm))+stat("Return on Reg T margin",req>0?pc(p*q/req):"n/a");
+ document.getElementById("tb").innerHTML='<tr><th class="l">Reg T component</th><th>Amount</th></tr>'+rows.map(function(r){return '<tr><td class="l">'+r[0]+'</td><td class="mono">'+money(r[1])+'</td></tr>'}).join("");
+ document.getElementById("note").textContent="Reg T formulas from the Cboe Margin Manual. Options with more than nine months to expiry may be 75% marginable when bought; that does not apply here. The portfolio-margin figure is a teaching approximation: it revalues the option with Black-Scholes at 10 equally spaced points across the stress range (FINRA Rule 4210(g)) and floors the result at US$37.50 per contract. It is not the OCC TIMS calculation, which uses its own volatility assumptions, and brokers apply house add-ons."}
+run();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

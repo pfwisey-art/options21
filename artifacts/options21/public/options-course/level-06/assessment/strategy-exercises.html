@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Strategy exercises | Options21</title>
+<meta name="description" content="Strategy exercises">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; <a href="index.html">Assessment</a> &rsaquo; Strategy exercises</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Assessment</div><h1 id="level-6-assessment-eight-strategy-exercises">Level 6 assessment: eight strategy exercises</h1>
+<p>For each position, draw the profit and loss at expiry (one contract = 100 shares). Label the break-even(s), maximum profit and maximum loss, and state the position's Greek profile at entry (sign of delta, gamma, theta and vega) and the volatility view it expresses. Ignore commissions. Solutions follow.</p>
+<ol>
+<li>Long straddle: buy 1 XYZ 100 call at 2.95 and 1 XYZ 100 put at 2.76</li>
+<li>Short strangle: sell 1 XYZ 95 put at 2.29 and 1 XYZ 105 call at 2.71</li>
+<li>Iron condor on SPY: buy 555 put 1.50, sell 565 put 2.80, sell 635 call 2.60, buy 645 call 1.30</li>
+<li>Long call butterfly on SPY: buy 1 580 call at 24.10, sell 2 600 calls at 13.34, buy 1 620 call at 5.85</li>
+<li>Iron butterfly: buy 570 put 3.00, sell 600 put 11.37, sell 600 call 13.34, buy 630 call 2.90</li>
+<li>Broken-wing put butterfly: buy 1 100 put at 3.40, sell 2 95 puts at 1.60, buy 1 85 put at 0.30</li>
+<li>Jade lizard: sell 100 put 4.40, sell 105 call 2.71, buy 110 call 1.44</li>
+<li>Long strangle: buy 1 QQQ 500 put at 6.10 and 1 QQQ 540 call at 5.20</li>
+</ol>
+<h2 id="solutions">Solutions</h2>
+<h3 id="exercise-1-long-straddle-buy-1-xyz-100-call-at-295-and-1-xyz-100-put-at-276">Exercise 1: Long straddle: buy 1 XYZ 100 call at 2.95 and 1 XYZ 100 put at 2.76</h3>
+<figure><a href="images/strategy-ex01.png"><img src="images/strategy-ex01.png" alt="Exercise 1 solution" loading="lazy"></a><figcaption>Solution to exercise 1 <a href="images/strategy-ex01.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$94.29, $105.71</strong></li>
+<li>Maximum profit: <strong>unlimited</strong></li>
+<li>Maximum loss: <strong>-$571</strong></li>
+<li>Greeks and view: +gamma, +vega, −theta, delta ≈ 0: expects a large move or rising IV.</li>
+</ul>
+<h3 id="exercise-2-short-strangle-sell-1-xyz-95-put-at-229-and-1-xyz-105-call-at-271">Exercise 2: Short strangle: sell 1 XYZ 95 put at 2.29 and 1 XYZ 105 call at 2.71</h3>
+<figure><a href="images/strategy-ex02.png"><img src="images/strategy-ex02.png" alt="Exercise 2 solution" loading="lazy"></a><figcaption>Solution to exercise 2 <a href="images/strategy-ex02.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$90.00, $110.00</strong></li>
+<li>Maximum profit: <strong>$500</strong></li>
+<li>Maximum loss: <strong>unlimited</strong></li>
+<li>Greeks and view: −gamma, −vega, +theta: expects a range and falling or stable IV.</li>
+</ul>
+<h3 id="exercise-3-iron-condor-on-spy-buy-555-put-150-sell-565-put-280-sell-635-call-260-buy-645-call-130">Exercise 3: Iron condor on SPY: buy 555 put 1.50, sell 565 put 2.80, sell 635 call 2.60, buy 645 call 1.30</h3>
+<figure><a href="images/strategy-ex03.png"><img src="images/strategy-ex03.png" alt="Exercise 3 solution" loading="lazy"></a><figcaption>Solution to exercise 3 <a href="images/strategy-ex03.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$562.40, $637.60</strong></li>
+<li>Maximum profit: <strong>$260</strong></li>
+<li>Maximum loss: <strong>-$740</strong></li>
+<li>Greeks and view: −gamma, −vega, +theta, defined risk: rich IV, range-bound view.</li>
+</ul>
+<h3 id="exercise-4-long-call-butterfly-on-spy-buy-1-580-call-at-2410-sell-2-600-calls-at-1334-buy-1-620-call-at-585">Exercise 4: Long call butterfly on SPY: buy 1 580 call at 24.10, sell 2 600 calls at 13.34, buy 1 620 call at 5.85</h3>
+<figure><a href="images/strategy-ex04.png"><img src="images/strategy-ex04.png" alt="Exercise 4 solution" loading="lazy"></a><figcaption>Solution to exercise 4 <a href="images/strategy-ex04.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$583.27, $616.73</strong></li>
+<li>Maximum profit: <strong>$1,673</strong></li>
+<li>Maximum loss: <strong>-$327</strong></li>
+<li>Greeks and view: −gamma, slightly −vega, +theta near 600: expects SPY to settle near 600.</li>
+</ul>
+<h3 id="exercise-5-iron-butterfly-buy-570-put-300-sell-600-put-1137-sell-600-call-1334-buy-630-call-290">Exercise 5: Iron butterfly: buy 570 put 3.00, sell 600 put 11.37, sell 600 call 13.34, buy 630 call 2.90</h3>
+<figure><a href="images/strategy-ex05.png"><img src="images/strategy-ex05.png" alt="Exercise 5 solution" loading="lazy"></a><figcaption>Solution to exercise 5 <a href="images/strategy-ex05.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$581.19, $618.81</strong></li>
+<li>Maximum profit: <strong>$1,881</strong></li>
+<li>Maximum loss: <strong>-$1,119</strong></li>
+<li>Greeks and view: −gamma, −vega, +theta: expects a pin near 600; larger credit than the condor, narrower profit zone.</li>
+</ul>
+<h3 id="exercise-6-broken-wing-put-butterfly-buy-1-100-put-at-340-sell-2-95-puts-at-160-buy-1-85-put-at-030">Exercise 6: Broken-wing put butterfly: buy 1 100 put at 3.40, sell 2 95 puts at 1.60, buy 1 85 put at 0.30</h3>
+<figure><a href="images/strategy-ex06.png"><img src="images/strategy-ex06.png" alt="Exercise 6 solution" loading="lazy"></a><figcaption>Solution to exercise 6 <a href="images/strategy-ex06.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$90.50, $99.50</strong></li>
+<li>Maximum profit: <strong>$450</strong></li>
+<li>Maximum loss: <strong>-$550</strong></li>
+<li>Greeks and view: Mildly bearish: 0.50 debit; maximum profit at 95, only $50 at risk above 100, larger risk below 85 because the lower wing is twice as wide.</li>
+</ul>
+<h3 id="exercise-7-jade-lizard-sell-100-put-440-sell-105-call-271-buy-110-call-144">Exercise 7: Jade lizard: sell 100 put 4.40, sell 105 call 2.71, buy 110 call 1.44</h3>
+<figure><a href="images/strategy-ex07.png"><img src="images/strategy-ex07.png" alt="Exercise 7 solution" loading="lazy"></a><figcaption>Solution to exercise 7 <a href="images/strategy-ex07.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$94.33</strong></li>
+<li>Maximum profit: <strong>$567</strong></li>
+<li>Maximum loss: <strong>-$9,433</strong></li>
+<li>Greeks and view: −vega, +theta, bullish delta: no upside risk because the credit exceeds the 5-point call spread; downside risk like a short put.</li>
+</ul>
+<h3 id="exercise-8-long-strangle-buy-1-qqq-500-put-at-610-and-1-qqq-540-call-at-520">Exercise 8: Long strangle: buy 1 QQQ 500 put at 6.10 and 1 QQQ 540 call at 5.20</h3>
+<figure><a href="images/strategy-ex08.png"><img src="images/strategy-ex08.png" alt="Exercise 8 solution" loading="lazy"></a><figcaption>Solution to exercise 8 <a href="images/strategy-ex08.svg">SVG</a></figcaption></figure>
+<ul>
+<li>Break-even(s): <strong>$488.70, $551.30</strong></li>
+<li>Maximum profit: <strong>unlimited</strong></li>
+<li>Maximum loss: <strong>-$1,130</strong></li>
+<li>Greeks and view: +gamma, +vega, −theta: cheaper than a straddle but needs a larger move.</li>
+</ul>
+<h2 id="marking-notes">Marking notes</h2>
+<ul>
+<li>Award 1 mark each for correct break-evens, maximum profit, maximum loss, a correctly shaped diagram and the Greek profile (5 marks per exercise, 40 total).</li>
+<li>Exercise 6: net debit = 3.40 + 0.30 − 2 × 1.60 = 0.50. Below 85 the position is short a 10-point put spread and long a 5-point one, so the loss is (5 + 0.50) × 100 = $550.</li>
+<li>Accept break-evens within ±0.05 of the solution. Diagrams in this solution set are computed in code.</li>
+</ul><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

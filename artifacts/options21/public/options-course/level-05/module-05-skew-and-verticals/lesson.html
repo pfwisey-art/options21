@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Skew and verticals | Options21</title>
+<meta name="description" content="Why US equity and index options carry a volatility skew, why put credit spreads therefore collect rich premium and call credit spreads collect little, and what that premium is really paying for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 5: Vertical and directional spreads</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 5: Vertical and directional spreads &middot; Module 5 of 8</div><h1>Skew and verticals</h1><p class="lede">Why US equity and index options carry a volatility skew, why put credit spreads therefore collect rich premium and call credit spreads collect little, and what that premium is really paying for.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:22</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Describe the shape of the equity volatility skew and two explanations for it</li><li>Quantify how skew changes the credit of put and call credit spreads</li><li>Explain why a richer credit does not by itself mean a better trade</li><li>Use skew to choose between put and call versions of a vertical</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Skew and the rich put spread · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Black-Scholes assumes one volatility for every strike. Real equity markets don't work that way. Lower strikes trade at higher implied volatility. That's the skew.</p>
+<p>Two forces build it. Investors buy puts to protect portfolios, so dealers end up short puts and charge for crash risk. And stocks tend to fall faster than they rise, with volatility jumping as prices drop.</p>
+<p>Take the ninety-five ninety bull put spread. At market prices it collects eighty-five cents, a little less than a flat model, because the wing you buy carries even higher volatility. If XYZ really moves at twenty per cent, the spread is worth about sixty-five cents, so you're paid about a thirty per cent markup.</p>
+<p>Call credit spreads are different. Upside strikes carry lower volatility, so the one ten one fifteen bear call spread collects just thirty-nine cents, less than the flat model's forty-seven. The markup is large in percentage terms but only thirteen cents in dollars.</p>
+<p>But rich isn't the same as free. The market charges more for put spreads because it assigns more probability to a sharp fall. The extra credit is payment for that tail.</p>
+<p>So use the skew deliberately. Sell the rich side with put credit spreads, buy the cheap side with call debit spreads, and always size for a gap that takes the full width.</p></details></div><h2 id="one-volatility-is-not-enough">One volatility is not enough</h2>
+<p>Black-Scholes assumes that every option on the same stock and expiry shares one volatility. Real US equity and index option markets do not behave that way. Plot implied volatility against strike and you see a <strong>volatility skew</strong>: lower strikes carry higher implied volatility than higher strikes. Rubinstein (1994) documented that the S&amp;P 500 index option smile turned into a pronounced skew after the October 1987 crash and stayed that way <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<figure><a href="images/m05-skew-curve.png"><img src="images/m05-skew-curve.png" alt="The equity volatility skew" loading="lazy"></a><figcaption>Illustrative skews for a single stock (teal, the Level 5 teaching XYZ) and a steeper index-style curve (gold), against the flat 25% that Black-Scholes assumes. Out-of-the-money puts trade at higher implied volatility than out-of-the-money calls. <a href="images/m05-skew-curve.svg">SVG</a></figcaption></figure>
+<p>For the Level 5 teaching stock XYZ (US$100, 45 days, 25% at the money) the implied volatilities by strike are:</p>
+<table>
+<thead>
+<tr>
+<th>Strike</th>
+<th>85</th>
+<th>90</th>
+<th>95</th>
+<th>100</th>
+<th>105</th>
+<th>110</th>
+<th>115</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XYZ (stock-style skew)</td>
+<td>32.7%</td>
+<td>29.5%</td>
+<td>27.0%</td>
+<td>25.0%</td>
+<td>23.5%</td>
+<td>22.5%</td>
+<td>21.8%</td>
+</tr>
+<tr>
+<td>Index-style skew</td>
+<td>36.4%</td>
+<td>31.9%</td>
+<td>28.1%</td>
+<td>25.0%</td>
+<td>22.4%</td>
+<td>20.3%</td>
+<td>18.6%</td>
+</tr>
+</tbody>
+</table>
+<p>Cboe publishes the <strong>SKEW Index</strong>, which measures the risk-neutral skewness of 30-day S&amp;P 500 returns implied by SPX options. It is defined as 100 − 10 × S, where S is that skewness, so a higher SKEW means the market is pricing a fatter left tail; between 1990 and 2010 it ranged from 101 to 147 <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<h2 id="why-the-skew-exists">Why the skew exists</h2>
+<p>Two explanations reinforce each other.</p>
+<p><strong>Demand for protection.</strong> Investors buy index puts to hedge portfolios, so market makers end up net short puts and charge more to carry that crash risk. Bollen and Whaley (2004) showed that changes in the shape of the implied volatility function are driven by net buying pressure, and that for S&amp;P 500 options the demand for index puts dominates <sup class="cite"><a href="#src-4">[4]</a></sup>. Garleanu, Pedersen and Poteshman (2009) model how end-user demand raises option prices when dealers cannot hedge perfectly, and find that it helps explain the expensiveness and skew of index options <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<p><strong>Return behaviour.</strong> Equity markets tend to fall faster than they rise, and volatility tends to rise when prices fall. A distribution with a fat left tail and negative skewness is exactly what a downward-sloping skew prices. Bakshi, Kapadia and Madan (2003) link the skew to the risk-neutral skewness of returns and show that index option skews are much steeper than those of individual stocks <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<figure><a href="images/m05-why-skew.png"><img src="images/m05-why-skew.png" alt="Why put skew exists" loading="lazy"></a><figcaption>Demand for protective puts leaves dealers short puts and charging for crash risk (top row); crash-prone returns and the tendency of volatility to rise in sell-offs (bottom row) push in the same direction. Both raise implied volatility on low strikes. <a href="images/m05-why-skew.svg">SVG</a></figcaption></figure>
+<h2 id="where-the-premium-sits-the-put-wings">Where the premium sits: the put wings</h2>
+<p>Compare the market price of each XYZ option with its value under a <strong>20% realised-volatility forecast</strong> (a lognormal with no skew, the kind of forecast you might build from historical volatility):</p>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Market price (skewed IV)</th>
+<th>Value if XYZ moves at 20%</th>
+<th>Market / forecast</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 put</td>
+<td>3.25</td>
+<td>2.56</td>
+<td>1.3×</td>
+</tr>
+<tr>
+<td>95 put</td>
+<td>1.57</td>
+<td>0.82</td>
+<td>1.9×</td>
+</tr>
+<tr>
+<td>90 put</td>
+<td>0.72</td>
+<td>0.17</td>
+<td>4.3×</td>
+</tr>
+<tr>
+<td>110 call</td>
+<td>0.52</td>
+<td>0.34</td>
+<td>1.5×</td>
+</tr>
+<tr>
+<td>115 call</td>
+<td>0.13</td>
+<td>0.08</td>
+<td>1.6×</td>
+</tr>
+</tbody>
+</table>
+<p>The markup is largest on the out-of-the-money puts, which is where demand for protection is concentrated. That is the sense in which <strong>equity put premium is "rich"</strong>: if the realised outcome resembles your forecast, put sellers are paid well for it. Coval and Shumway (2001) found that buying index puts produced strongly negative average returns, consistent with that premium <sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<h2 id="what-skew-does-to-a-vertical">What skew does to a vertical</h2>
+<p>A vertical sells one strike and buys another, so it captures the <strong>difference</strong> in richness between them. Two effects follow.</p>
+<p><strong>At fixed strikes, a put credit spread collects slightly less than a flat model suggests,</strong> because the wing you buy is even richer than the strike you sell. The 95/90 bull put spread collects 0.85 with the skew against 0.94 under a flat 25%. Call credit spreads lose credit for the opposite reason: the strike you sell has lower IV than at the money, so the 110/115 bear call spread collects 0.39 against 0.47.</p>
+<figure><a href="images/m05-legs-on-skew.png"><img src="images/m05-legs-on-skew.png" alt="Which leg is rich" loading="lazy"></a><figcaption>In the 95/90 bull put spread you sell the 95 put at 27.0% IV and buy the 90 put at 29.5%. In the 105/110 bear call spread you sell the 105 call at 23.5% and buy the 110 call at 22.5%. <a href="images/m05-legs-on-skew.svg">SVG</a></figcaption></figure>
+<p><strong>Against your own forecast, the spread is still priced above fair value,</strong> because both put legs carry the volatility premium. Under the 20% forecast:</p>
+<table>
+<thead>
+<tr>
+<th>Spread (XYZ)</th>
+<th>Market credit</th>
+<th>Value at 20% forecast</th>
+<th>Markup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bull put 95/90</td>
+<td>0.85</td>
+<td>0.65</td>
+<td>1.3×</td>
+</tr>
+<tr>
+<td>Bull put 100/90</td>
+<td>2.53</td>
+<td>2.39</td>
+<td>1.1×</td>
+</tr>
+<tr>
+<td>Bear call 105/110</td>
+<td>1.07</td>
+<td>0.82</td>
+<td>1.3×</td>
+</tr>
+<tr>
+<td>Bear call 110/115</td>
+<td>0.39</td>
+<td>0.26</td>
+<td>1.5×</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m05-credits.png"><img src="images/m05-credits.png" alt="Credit versus your fair value" loading="lazy"></a><figcaption>Each credit spread's market credit (gold) against its value if XYZ moves at 20% volatility (teal). All are priced above the forecast value; the percentage markup grows further out of the money, but the dollar amounts on the call side are small. <a href="images/m05-credits.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> "Rich" premium is not free money. The market charges more for out-of-the-money puts because it assigns more probability to a sharp fall. If that fall arrives, a put credit spread loses its full width. The extra credit is payment for carrying tail risk.</p>
+</blockquote>
+<h2 id="using-the-skew-in-practice">Using the skew in practice</h2>
+<ul>
+<li><strong>Selling the rich side.</strong> If you are neutral to bullish and believe implied volatility exceeds what will be realised, put credit spreads let you sell the expensive put side while capping the tail with the long wing. A short put alone captures more of the premium (1.9× on the 95 put) but with far larger tail risk.</li>
+<li><strong>Buying the cheap side.</strong> Bullish debit spreads with calls buy relatively low upside volatility. The Module 1 bull call spread 100/110 pays 25.0% IV for the long call and receives 22.5% for the short call.</li>
+<li><strong>Bearish trades.</strong> A bear put spread buys the richer higher strike and sells an even richer lower strike, so the skew partly finances it: the 100/90 bear put spread costs 2.53 with the skew against 2.84 at a flat 25% (the same strikes as the 100/90 bull put spread, reversed).</li>
+<li><strong>Index versus single stock.</strong> Index skews are steeper than single-stock skews <sup class="cite"><a href="#src-6">[6]</a></sup>, so these effects are stronger in SPX, XSP and SPY options than in most individual stocks. Single stocks can even show a smile or a call skew around takeover speculation or meme-stock rallies.</li>
+<li><strong>Skew moves.</strong> Skew typically steepens when markets sell off and demand for protection jumps. A put credit spread can lose money from a steepening skew even before the short strike is reached.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Size every put credit spread for a gap. US markets can open well below the previous close after weekend news, and an Australian trader asleep during the US session cannot react. Assume the full width can be lost and size so that this loss is acceptable.</p>
+<p><strong>Try it.</strong> In the Vertical spread analyser, set the skew slope to zero, price the 95/90 bull put spread, then restore the skew and compare credits. Then set your forecast volatility to 20% and compare the expected value.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>US equity and index options show a downward-sloping volatility skew: lower strikes carry higher implied volatility, steepest in index options <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+<li>Demand for protective puts (net buying pressure) and crash-prone returns both create the skew <sup class="cite"><a href="#src-4">[4]</a></sup><sup class="cite"><a href="#src-5">[5]</a></sup>.</li>
+<li>The volatility premium is concentrated in out-of-the-money puts, which is why put sellers are said to collect rich premium; index put buyers have historically earned negative average returns <sup class="cite"><a href="#src-7">[7]</a></sup>.</li>
+<li>At fixed strikes, skew slightly reduces the credit of both put and call credit spreads, but against a lower realised-volatility forecast every credit spread is still priced above fair value.</li>
+<li>Rich premium is payment for tail risk: size put credit spreads for a gap that takes the full width.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/vertical-spread-analyser.html">&#9881; Vertical spread analyser</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Rubinstein, M., <em>Implied Binomial Trees, Journal of Finance 49(3), 1994</em>, <a href="https://doi.org/10.1111/j.1540-6261.1994.tb00079.x">https://doi.org/10.1111/j.1540-6261.1994.tb00079.x</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>The Cboe SKEW Index (white paper)</em>, <a href="https://cdn.cboe.com/resources/indices/documents/SKEWwhitepaperjan2011.pdf">https://cdn.cboe.com/resources/indices/documents/SKEWwhitepaperjan2011.pdf</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>SKEW Index dashboard</em>, <a href="https://www.cboe.com/us/indices/dashboard/SKEW/">https://www.cboe.com/us/indices/dashboard/SKEW/</a> (accessed 17 December 2026).</li><li id="src-4">Bollen, N. and Whaley, R., <em>Does Net Buying Pressure Affect the Shape of Implied Volatility Functions? Journal of Finance 59(2), 2004</em>, <a href="https://doi.org/10.1111/j.1540-6261.2004.00647.x">https://doi.org/10.1111/j.1540-6261.2004.00647.x</a> (accessed 17 December 2026).</li><li id="src-5">Garleanu, N., Pedersen, L. H. and Poteshman, A., <em>Demand-Based Option Pricing, Review of Financial Studies 22(10), 2009</em>, <a href="https://doi.org/10.1093/rfs/hhp005">https://doi.org/10.1093/rfs/hhp005</a> (accessed 17 December 2026).</li><li id="src-6">Bakshi, G., Kapadia, N. and Madan, D., <em>Stock Return Characteristics, Skew Laws, and the Differential Pricing of Individual Equity Options, Review of Financial Studies 16(1), 2003</em>, <a href="https://doi.org/10.1093/rfs/16.1.0101">https://doi.org/10.1093/rfs/16.1.0101</a> (accessed 17 December 2026).</li><li id="src-7">Coval, J. and Shumway, T., <em>Expected Option Returns, Journal of Finance 56(3), 2001</em>, <a href="https://doi.org/10.1111/0022-1082.00352">https://doi.org/10.1111/0022-1082.00352</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-how-verticals-behave-through-time/lesson.html">&larr; Module 4: How verticals behave through time</a><a class="next" href="../module-06-ratio-spreads-backspreads-ladders-and-broken-wing-butterflies/lesson.html">Module 6: Ratio spreads, backspreads, ladders and broken-wing butterflies &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

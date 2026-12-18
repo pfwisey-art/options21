@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Time spreads: calendars and term structure | Options21</title>
+<meta name="description" content="Selling a near expiry and buying a later one: why calendars are long vega and short gamma, how front and back month implied volatility drive their price, and the term-structure risk they carry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 4</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Module 4 of 8</div><h1>Time spreads: calendars and term structure</h1><p class="lede">Selling a near expiry and buying a later one: why calendars are long vega and short gamma, how front and back month implied volatility drive their price, and the term-structure risk they carry.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:17</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Build call, put and double calendars and read their profit curve at the front expiry</li><li>Explain why a calendar is long vega, short gamma and long theta</li><li>Use the IV term structure to judge whether a calendar is cheap or expensive</li><li>Identify term-structure, event and early-assignment risks in time spreads</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m04-poster.png" playsinline><track kind="captions" src="media/m04-captions.vtt" srclang="en" label="English" default><source src="media/m04-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m04-animation.mp4">Download the video</a>.</video><div class="vcap">How a calendar spread earns time · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A calendar spread sells an option that expires soon and buys the same strike further out. It profits from the fact that near-dated options lose value faster.</p>
+<p>With SPY at six hundred, selling the thirty-day six hundred call for thirteen thirty-four and buying the sixty-day call for nineteen forty-four costs six dollars ten.</p>
+<p>If SPY sits at six hundred when the front option expires, it expires worthless while the back option still holds about thirteen dollars of time value. That is a profit of about seven hundred and twenty-four dollars.</p>
+<p>Far from the strike, both options converge, and you lose most of the debit. So the calendar is short gamma: it wants the price to stay put.</p>
+<p>But it is long vega. The back month has more vega than the front, so a rise in implied volatility helps. A five point rise is worth about one hundred and forty dollars here.</p>
+<p>The term structure matters most. If the front month is rich, say twenty-two per cent against eighteen, the same calendar costs only three thirty-six. You are selling expensive time and buying cheap time.</p>
+<p>The risk is that the term structure shifts against you, or that the back month's volatility collapses after an event. Calendars are bets on time and on the shape of the volatility curve.</p></details></div><h2 id="two-expiries-one-strike">Two expiries, one strike</h2>
+<p>A <strong>calendar spread</strong> (also called a <strong>time spread</strong> or <strong>horizontal spread</strong>) sells an option in a near expiry and buys an option with the same strike in a later expiry. A <strong>long calendar</strong> is opened for a debit, because the later option always has more time value <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>The trade exploits a basic property of time value: it decays roughly in proportion to the square root of time remaining, so an option loses value faster as expiry approaches. The calendar sells the fast-decaying near option and owns the slow-decaying far one <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p>All examples use SPY at <strong>US$600</strong>, 18% implied volatility in both months unless stated, and a 4% rate (Black-Scholes values, illustrative).</p>
+<table>
+<thead>
+<tr>
+<th>Leg</th>
+<th>Expiry</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sell 600 call</td>
+<td>30 days</td>
+<td>13.34</td>
+</tr>
+<tr>
+<td>Buy 600 call</td>
+<td>60 days</td>
+<td>19.44</td>
+</tr>
+<tr>
+<td><strong>Net debit</strong></td>
+<td></td>
+<td><strong>6.10 (US$610)</strong></td>
+</tr>
+</tbody>
+</table>
+<h2 id="reading-the-calendars-profit-curve">Reading the calendar's profit curve</h2>
+<p>A calendar has no single expiry, so its "expiry" diagram is drawn at the <strong>front expiry</strong>: the short option is worth its intrinsic value and the long option is valued with Black-Scholes, assuming IV is unchanged.</p>
+<figure><a href="images/m04-call-calendar.png"><img src="images/m04-call-calendar.png" alt="Long call calendar" loading="lazy"></a><figcaption>At the front expiry (gold) the calendar peaks at the strike, where the short call expires worthless and the long call keeps the most time value. Far from 600, both options converge and most of the debit is lost. <a href="images/m04-call-calendar.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>At 600 at the front expiry</strong>: the short call expires worthless; the long call, now a 30-day option, is worth about 13.34. Profit ≈ 13.34 − 6.10 = <strong>7.24 (about US$724)</strong>.</li>
+<li><strong>Far from the strike</strong>: deep in or out of the money, both calls have little time value, so the spread is worth little and you lose most of the US$610.</li>
+<li><strong>Break-evens</strong> at the front expiry are about <strong>583.03 and 621.61</strong>, if implied volatility does not change. They move outward if IV rises and inward if it falls.</li>
+</ul>
+<figure><a href="images/m04-decay.png"><img src="images/m04-decay.png" alt="Time decay is faster near expiry" loading="lazy"></a><figcaption>From 60 to 30 days, the 600 call loses 6.10; from 30 days to expiry it loses all 13.34. The calendar is short the steep part of the curve and long the flat part. <a href="images/m04-decay.svg">SVG</a></figcaption></figure>
+<h2 id="the-greek-profile-long-vega-short-gamma-long-theta">The Greek profile: long vega, short gamma, long theta</h2>
+<p>At entry, the call calendar's position Greeks (per spread, from the strategy card) are approximately:</p>
+<table>
+<thead>
+<tr>
+<th>Greek</th>
+<th>Value</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta</td>
+<td>+1.5 shares</td>
+<td>Almost neutral</td>
+</tr>
+<tr>
+<td>Gamma</td>
+<td>−0.38</td>
+<td>Short gamma: large moves hurt</td>
+</tr>
+<tr>
+<td>Theta</td>
+<td>+US$6.03 per day</td>
+<td>Time passing helps</td>
+</tr>
+<tr>
+<td>Vega</td>
+<td>+US$27.92 per IV point</td>
+<td>A rise in IV helps</td>
+</tr>
+</tbody>
+</table>
+<p>The combination is unusual. Most positive-theta trades, such as short straddles and iron condors, are short vega. The calendar is <strong>long vega and long theta at the same time</strong>, because the long back-month option has more vega than the short front-month option (vega grows with the square root of time), while the short front-month option has more theta <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<p>The price for that combination is <strong>short gamma</strong>. A big move in either direction in the first weeks hurts, because both options converge towards intrinsic value or zero.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A calendar is not a "neutral" trade. It is a bet that the price stays near the strike over the short term and that implied volatility, especially in the back month, holds up or rises.</p>
+</blockquote>
+<h2 id="front-versus-back-month-iv-the-term-structure">Front versus back month IV: the term structure</h2>
+<p>The <strong>term structure</strong> of implied volatility is the curve of at-the-money IV across expiries. Its shape decides whether a calendar is cheap or expensive <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<figure><a href="images/m04-term-structure.png"><img src="images/m04-term-structure.png" alt="The implied volatility term structure" loading="lazy"></a><figcaption>In calm markets the curve usually slopes upward. In stress it inverts, with near-dated options most expensive. Scheduled events create bumps in the expiries that contain them. <a href="images/m04-term-structure.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Normal (upward sloping)</strong>: back-month IV above front-month IV. Calendars look expensive because you buy the higher volatility.</li>
+<li><strong>Inverted</strong>: front-month IV above back-month IV, typical after a shock. Calendars are cheap because you sell the rich front month. In our example, with the front month at 22% and the back at 18%, the same calendar costs only <strong>3.36</strong> instead of 6.10.</li>
+<li><strong>Event bumps</strong>: an earnings date or Federal Reserve meeting lifts IV only in the expiries that include it (Module 6).</li>
+</ul>
+<p>The VIX itself is built from a 30-day blend of SPX options and is quoted alongside longer-dated measures, so its relationship with the VIX futures curve is a quick read of the index term structure <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> After a sell-off, 30-day SPY IV is 22% and 60-day IV is 18%. You buy the 600 calendar for 3.36. Two weeks later markets calm, front IV falls to 18% and SPY is still near 600. The short call has lost both time value and its extra volatility premium, while the long call has lost little. The term structure has normalised in your favour.</p>
+</blockquote>
+<h2 id="term-structure-and-event-risk">Term-structure and event risk</h2>
+<p>Calendars lose when the term structure moves against them:</p>
+<ol>
+<li><strong>Back-month IV collapses.</strong> If you buy a calendar whose long leg contains an earnings date, the back month's IV can fall sharply once the event passes, even if the price does not move.</li>
+<li><strong>Front-month IV spikes.</strong> A shock lifts near-dated IV most, raising the value of the option you are short.</li>
+<li><strong>A large move.</strong> The short-gamma risk: a quick 5% move can wipe out most of the debit regardless of IV.</li>
+</ol>
+<h2 id="put-calendars-and-double-calendars">Put calendars and double calendars</h2>
+<p>A <strong>put calendar</strong> works the same way with puts. A calendar struck away from the money is directional: the 590 put calendar (debit 4.03) peaks at about US$714 if SPY drifts to 590 by the front expiry.</p>
+<p>A <strong>double calendar</strong> combines a put calendar below and a call calendar above, here at 580 and 620, for a debit of 8.90. It has a wider profit zone and about twice the vega (+US$63 per IV point).</p>
+<figure><a href="images/m04-double-calendar.png"><img src="images/m04-double-calendar.png" alt="Double calendar" loading="lazy"></a><figcaption>Two calendar peaks near 580 and 620 create a broad profit zone between about 574 and 634 at the front expiry, with positive vega throughout. <a href="images/m04-double-calendar.svg">SVG</a></figcaption></figure>
+<h2 id="assignment-and-margin">Assignment and margin</h2>
+<p>If the short front option goes in the money, it can be assigned early, especially a short call just before an SPY ex-distribution date. You do not have to exercise your long option to cover; doing so discards its time value. It is usually better to buy or sell the SPY units, or simply close the spread <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<p>Under the Cboe rules, a short option is treated as covered by a long option of the same type that expires at the same time or later, so a long calendar requires only the net debit. The Cboe Margin Manual adds that some brokers do not recognise calendars built from European-style options, treating the short leg as uncovered, and that this matters most for VIX calendars <sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Calendars on SPY or individual stocks involve two expiries and possible early assignment overnight in Perth. Check whether your broker auto-closes expiring short legs and what it does with an unhedged long leg after the front expiry.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A calendar sells a near-dated option and buys the same strike further out; it profits as the short option decays faster than the long.</li>
+<li>Its profit curve is drawn at the front expiry and peaks at the strike; large moves lose most of the debit.</li>
+<li>Calendars are long vega, long theta and short gamma: a rare combination.</li>
+<li>Calendars are cheapest when the front month is rich relative to the back (an inverted term structure) and riskiest when the back month contains an event.</li>
+<li>Early assignment of the short leg is managed by trading the underlying or closing the spread, not by exercising the long option.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-call-calendar.html"><div class="kicker">Strategy card</div><h3>Long call calendar</h3></a><a class="card" href="card-put-calendar.html"><div class="kicker">Strategy card</div><h3>Long put calendar</h3></a><a class="card" href="card-double-calendar.html"><div class="kicker">Strategy card</div><h3>Double calendar</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m04-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/volatility-strategy-simulator.html">&#9881; Volatility strategy P&L simulator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-2">Lawrence G. McMillan (Prentice Hall Press), <em>Options as a Strategic Investment, 5th edition</em>, <a href="https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/">https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/</a> (accessed 17 December 2026).</li><li id="src-3">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-4">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew</em>, <a href="https://www.trading-volatility.com/">https://www.trading-volatility.com/</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Cboe Volatility Index (VIX) Methodology</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Volatility_Index_Methodology_Cboe_Volatility_Index.pdf</a> (accessed 17 December 2026).</li><li id="src-6">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-03-butterflies-and-condors/lesson.html">&larr; Module 3: Butterflies and condors</a><a class="next" href="../module-05-diagonals-and-the-poor-mans-covered-call/lesson.html">Module 5: Diagonals and the poor man&#x27;s covered call &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

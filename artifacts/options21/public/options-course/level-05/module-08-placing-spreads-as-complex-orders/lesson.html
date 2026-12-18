@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8: Placing spreads as complex orders | Options21</title>
+<meta name="description" content="How US spreads are entered as one complex order, why legging in one leg at a time is risky, and what happens when the short leg of a spread is assigned early or the stock pins the short strike at expiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 5: Vertical and directional spreads</a> &rsaquo; Module 8</nav>
+<div class="kicker">Level 5: Vertical and directional spreads &middot; Module 8 of 8</div><h1>Placing spreads as complex orders</h1><p class="lede">How US spreads are entered as one complex order, why legging in one leg at a time is risky, and what happens when the short leg of a spread is assigned early or the stock pins the short strike at expiry.</p><div class="meta"><span>About 20 minutes</span><span>Video 1:06</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Describe how a complex order is priced and filled on US options exchanges</li><li>Explain legging risk and how complex orders reduce it</li><li>Explain what happens when the short leg of a spread is assigned early, and how the long leg protects you</li><li>Manage pin risk and expiry-day procedures for spreads</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m08-poster.png" playsinline><track kind="captions" src="media/m08-captions.vtt" srclang="en" label="English" default><source src="media/m08-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m08-animation.mp4">Download the video</a>.</video><div class="vcap">Placing and managing spreads · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>On US exchanges, a spread is entered as one complex order with a single net price. For the one hundred one ten bull call spread, you bid a net debit of three twenty-two.</p>
+<p>The order can rest on the complex order book, start a complex order auction, or, if it has four or fewer legs, trade against the single option order books. Either way, all legs fill together or none do.</p>
+<p>Entering the legs separately is called legging. If the first leg fills and the market moves before the second, you pay more, or you're left holding one leg on its own.</p>
+<p>Short legs can be assigned early. If your short call is assigned, you're short a hundred shares, but you still hold the long call, so the risk stays defined. Close or exercise it to flatten.</p>
+<p>At expiry, if the stock closes very close to the short strike, you face pin risk. You won't know until after the close whether the short option was assigned.</p>
+<p>So use complex orders with a net limit price, watch ex-dividend dates on short calls, and close spreads before expiry when the stock is near the short strike.</p></details></div><h2 id="one-order-for-the-whole-spread">One order for the whole spread</h2>
+<p>The curriculum calls this module "placing spreads as combination orders", the ASX term. On US options exchanges the equivalent is a <strong>complex order</strong>: a single order with two or more option legs (and sometimes a stock leg) that is priced and filled as one package at a <strong>net price</strong>. For the 100/110 bull call spread you do not bid for the 100 call and offer the 110 call separately; you bid a net debit, for example 3.22, for the pair.</p>
+<p>Cboe's technical specification for its complex order book sets out the main features <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>:</p>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Cboe US options exchanges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legs</td>
+<td>At least 2, up to 16 (up to 100 on C1 floor-routed orders)</td>
+</tr>
+<tr>
+<td>Net price increment</td>
+<td>US$0.01 for complex orders of any ratio, except SPX/SPXW/SPXO, where the net price must be in US$0.05 steps (boxes and rolls may use US$0.01)</td>
+</tr>
+<tr>
+<td>Leg execution prices</td>
+<td>May be in US$0.01 increments in all classes, including SPX</td>
+</tr>
+<tr>
+<td>Ratios</td>
+<td>Must be entered in lowest terms (2:2 is sent as 1:1); the ratio lets the order fill in smaller pieces while keeping the proportions</td>
+</tr>
+<tr>
+<td>Legging into single-option books</td>
+<td>Permitted for complex orders with four or fewer legs</td>
+</tr>
+<tr>
+<td>Auctions</td>
+<td>A Complex Order Auction (COA) can be started in all classes</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m08-complex-order-flow.png"><img src="images/m08-complex-order-flow.png" alt="How a complex order is filled" loading="lazy"></a><figcaption>A complex order can rest on the complex order book and match another complex order, start a Complex Order Auction, or (with four or fewer legs) trade against the single-option order books. In each case all legs fill together or none do. <a href="images/m08-complex-order-flow.svg">SVG</a></figcaption></figure>
+<p>A net price in one-cent steps matters: even when each leg's quoted market is several cents wide, the spread as a package can often trade inside the sum of the legs' spreads, because market makers price and hedge the package.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Enter spreads as one complex order with a <strong>net limit price</strong>. You control the total you pay or receive, and you never hold one leg without the other.</p>
+</blockquote>
+<h2 id="reading-a-net-price">Reading a net price</h2>
+<ul>
+<li>A <strong>debit</strong> spread is entered as a net debit: "buy the 100/110 call spread at 3.22 debit". You want to pay less, so a lower limit is better.</li>
+<li>A <strong>credit</strong> spread is entered as a net credit: "sell the 100/110 bear call spread at 3.22 credit". You want to receive more.</li>
+<li>Brokers label the action <strong>buy to open</strong> or <strong>sell to open</strong> for the package, and show the legs underneath. Check the legs, ratio and net price before sending.</li>
+<li>For a 1x2 ratio, the net price is the price of the single leg minus twice the price of the other. Cboe's example: buy 1 contract at 2.00 and sell 3 at 0.50 gives a net debit of 2.00 − 1.50 = 0.50 <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> You want the XYZ 100/110 bull call spread. The 100 call is quoted 3.65 bid, 3.83 ask; the 110 call is 0.44 bid, 0.60 ask. Buying the legs separately at the ask and selling at the bid would cost 3.83 − 0.44 = <strong>3.39</strong>. The midpoint of the package is (3.74 − 0.52) = <strong>3.22</strong>. A complex order with a net debit limit of 3.25 might fill near the middle, saving about US$14 per spread compared with crossing both leg markets.</p>
+</blockquote>
+<h2 id="legging-risk">Legging risk</h2>
+<p><strong>Legging</strong> means entering the legs of a spread as separate orders. It is tempting when you think you can get a better price on one leg, but it creates <strong>legging risk</strong>:</p>
+<figure><a href="images/m08-legging-risk.png"><img src="images/m08-legging-risk.png" alt="Legging risk" loading="lazy"></a><figcaption>If the long call fills and XYZ rises before the short call is sold, the short call may fill at a worse price, or not at all, leaving you with a plain long call and more money at risk than you planned. <a href="images/m08-legging-risk.svg">SVG</a></figcaption></figure>
+<ol>
+<li><strong>Price risk between fills.</strong> Suppose you buy the 100 call at 3.74 and XYZ jumps before you sell the 110 call. If the 110 call then sells for only 0.40, the spread costs 3.34 instead of 3.22. If XYZ falls, the 110 call sells for less too, and you pay more.</li>
+<li><strong>Position risk.</strong> If the second leg never fills, you hold a single option with different Greeks, margin and risk from the spread you planned. A credit spread whose long protective leg is missing is an uncovered short option.</li>
+<li><strong>Margin and approval.</strong> Brokers may treat the filled leg on its own until the other leg fills, which can trigger a margin call or a rejection if your account is not approved for uncovered options.</li>
+</ol>
+<p>Legging is occasionally used deliberately by experienced traders, for example to leg out of a winning spread by closing one leg, but beginners should treat the spread as one order, entering and exiting.</p>
+<h2 id="early-assignment-of-the-short-leg">Early assignment of the short leg</h2>
+<p>US stock and ETF options are <strong>American-style</strong>, so the short leg of a spread can be assigned before expiry. Assignment is random among short positions in that series <sup class="cite"><a href="#src-3">[3]</a></sup>. Two situations matter most:</p>
+<ul>
+<li><strong>Short calls before an ex-dividend date.</strong> A holder may exercise a deep in-the-money call early to capture the dividend if the call's remaining time value is less than the dividend. OIC notes that a rough estimate of that time value is the price of the matching put <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+<li><strong>Short puts deep in the money.</strong> A put holder may exercise early to receive the strike cash and earn interest on it, when that interest exceeds the put's time value <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+</ul>
+<figure><a href="images/m08-assignment-timeline.png"><img src="images/m08-assignment-timeline.png" alt="Early assignment timeline" loading="lazy"></a><figcaption>Assignment happens overnight after an exercise. You learn of it the next morning, usually after the window to exercise your paired long option for that session has closed, so the long leg is still there but must be managed during the next session. <a href="images/m08-assignment-timeline.svg">SVG</a></figcaption></figure>
+<p>What you are left with depends on the spread:</p>
+<table>
+<thead>
+<tr>
+<th>Spread</th>
+<th>Short leg assigned</th>
+<th>Resulting position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bull call spread</td>
+<td>Short call</td>
+<td>Short 100 shares + long call (a synthetic long put): defined risk</td>
+</tr>
+<tr>
+<td>Bear call spread</td>
+<td>Short call</td>
+<td>Short 100 shares + long higher call: loss still capped by the long call</td>
+</tr>
+<tr>
+<td>Bull put spread</td>
+<td>Short put</td>
+<td>Long 100 shares + long lower put: loss still capped by the long put</td>
+</tr>
+<tr>
+<td>Bear put spread</td>
+<td>Short put</td>
+<td>Long 100 shares + long higher put</td>
+</tr>
+</tbody>
+</table>
+<p>Because the long option remains, the maximum loss of the spread does not increase, but the position now includes shares, uses different margin and may owe or receive a dividend. OIC explains that exercise and assignment notices are processed after the close, and that by the time a trader learns of an assignment, the window to exercise a paired long option for that session has usually already closed; many traders therefore close a short option before the close if they want to avoid assignment <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> If you are assigned on a short call, do not simply sell the long call and forget the shares: that leaves you short stock. Decide whether to exercise the long call (selling shares at its strike) or to buy back the shares and sell the call, and check which gives the better result after costs.</p>
+</blockquote>
+<p>European-style index options such as SPX cannot be exercised early, so spreads on them have no early-assignment risk; they are also cash-settled, so expiry leaves cash rather than shares <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<h2 id="pin-risk-and-expiry">Pin risk and expiry</h2>
+<p><strong>Pin risk</strong> arises when the underlying closes very close to a short strike at expiry. OCC automatically exercises equity options that are in the money by US$0.01 or more unless the holder instructs otherwise <sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-5">[5]</a></sup>. But prices can move after the close, and holders can submit contrary instructions, so you cannot be sure whether a short option that is only slightly in the money, or slightly out of the money at the close, will be assigned.</p>
+<figure><a href="images/m08-pin-risk.png"><img src="images/m08-pin-risk.png" alt="Pin risk near the short strike" loading="lazy"></a><figcaption>For the 100/110 bull call spread, a close just below 110 leaves you with an exercised long call (long shares), while a close just above 110 normally leaves you flat because both legs are exercised. Right at 110 the outcome is uncertain. <a href="images/m08-pin-risk.svg">SVG</a></figcaption></figure>
+<p>For a bull call spread held to expiry:</p>
+<ul>
+<li><strong>XYZ below 100:</strong> both calls expire worthless; you lose the debit.</li>
+<li><strong>XYZ between 100 and 110:</strong> the long call is exercised and the short call expires; you are long 100 shares from the next session.</li>
+<li><strong>XYZ above 110:</strong> both calls are exercised; the shares bought and sold cancel, and you receive the width.</li>
+<li><strong>XYZ very close to 110:</strong> uncertain. You may end up long shares, short shares or flat, and a weekend gap can change the value of a share position you did not plan to hold.</li>
+</ul>
+<p>The simplest protection is to <strong>close spreads before the expiry close</strong>, especially when the underlying is near either strike. For a Perth-based trader, the 4:00 pm ET close is 5:00 am AWST the next day while the US is on standard time (4:00 am AWST during US daylight saving time), so plan the exit during the Friday evening session in Perth for a Friday expiry.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US brokers set their own cut-off times for exercise instructions, which may be earlier than the exchange close <sup class="cite"><a href="#src-6">[6]</a></sup>. Check your broker's deadlines, and remember that a notice of assignment will arrive overnight, Perth time.</p>
+<p><strong>Try it.</strong> Use the Spread margin calculator to see how the margin changes if one leg of a credit spread is missing, and the Multi-leg P&amp;L simulator to see the payoff around the short strike.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>US spreads are entered as complex orders with one net price; on Cboe exchanges the net price can be in US$0.01 steps (US$0.05 for SPX), and all legs fill together or none do <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+<li>Legging in one leg at a time exposes you to price moves between fills and to holding a single leg with different risk and margin.</li>
+<li>The short leg of a stock or ETF spread can be assigned early, most often short calls before an ex-dividend date and deep in-the-money short puts; the long leg still caps the loss, but you are left with a share position to manage <sup class="cite"><a href="#src-4">[4]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+<li>Pin risk near the short strike at expiry can leave an unexpected share position; close spreads before the expiry close.</li>
+<li>European-style index options such as SPX have no early exercise and settle in cash.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m08-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/spread-margin-calculator.html">&#9881; Spread margin calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Cboe Global Markets, <em>Cboe Titanium US Options Complex Book Process (technical specification)</em>, <a href="https://www.cboe.com/document/tech-spec/document/technical-specifications/cboe-titanium-u.s.-options-complex-book-process">https://www.cboe.com/document/tech-spec/document/technical-specifications/cboe-titanium-u.s.-options-complex-book-process</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>Complex Book Process: Ratios and net price increments</em>, <a href="https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-u.s.-options-complex-book-process/complex-order-basics/ratios">https://www.cboe.com/document/tech-spec/content/technical-specifications/cboe-titanium-u.s.-options-complex-book-process/complex-order-basics/ratios</a> (accessed 17 December 2026).</li><li id="src-3">Options Industry Council, <em>Options Assignment (FAQ)</em>, <a href="https://www.optionseducation.org/referencelibrary/faq/options-assignment">https://www.optionseducation.org/referencelibrary/faq/options-assignment</a> (accessed 17 December 2026).</li><li id="src-4">Options Industry Council, <em>September Office Hours FAQs: Volatility Crush, Assignment Risk and Vertical Spreads (October 2026)</em>, <a href="https://www.optionseducation.org/news/september-office-hours-faqs-volatility-crush,-assignment-risk-and-vertical-spreads">https://www.optionseducation.org/news/september-office-hours-faqs-volatility-crush,-assignment-risk-and-vertical-spreads</a> (accessed 17 December 2026).</li><li id="src-5">The Options Clearing Corporation, <em>OCC Rules, Rule 805 (expiration exercise procedure)</em>, <a href="https://www.theocc.com/getcontentasset/9d3854cd-b782-450f-bcf7-33169b0576ce/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/occrules.pdf">https://www.theocc.com/getcontentasset/9d3854cd-b782-450f-bcf7-33169b0576ce/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/occrules.pdf</a> (accessed 17 December 2026).</li><li id="src-6">FINRA, <em>Information Notice, 3 February 2021: options expiration and exercise cut-off times</em>, <a href="https://www.finra.org/rules-guidance/notices/information-notice-020321">https://www.finra.org/rules-guidance/notices/information-notice-020321</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-07-risk-reversals-seagulls-and-fences/lesson.html">&larr; Module 7: Risk reversals, seagulls and fences</a><a class="next" href="../assessment/index.html">Level 5 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

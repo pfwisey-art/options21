@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8: Choosing the right volatility structure | Options21</title>
+<meta name="description" content="A decision matrix for Level 6: matching the structure to implied volatility rank, the shape of the term structure and your directional bias, then checking risk, capital and events before you trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 8</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Module 8 of 8</div><h1>Choosing the right volatility structure</h1><p class="lede">A decision matrix for Level 6: matching the structure to implied volatility rank, the shape of the term structure and your directional bias, then checking risk, capital and events before you trade.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:18</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Measure IV rank and IV percentile and explain what each tells you</li><li>Use a decision matrix to map IV level and directional bias to a structure</li><li>Adjust the choice for term structure shape and scheduled events</li><li>Compare the Greek profiles of the Level 6 structures</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m08-poster.png" playsinline><track kind="captions" src="media/m08-captions.vtt" srclang="en" label="English" default><source src="media/m08-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m08-animation.mp4">Download the video</a>.</video><div class="vcap">Choosing a volatility structure · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>By now you have a toolkit of a dozen volatility and time structures. The hard part is picking the right one for the conditions in front of you.</p>
+<p>Start with the level of implied volatility. IV rank compares today's implied volatility with its range over the past year. Near the bottom of the range, options are cheap. Near the top, they are rich.</p>
+<p>Cheap volatility favours buying it: straddles, strangles and calendars. Rich volatility favours selling it, with defined risk: iron condors and iron butterflies.</p>
+<p>Then add your directional bias. A bullish view with rich volatility points to a bull put spread or a jade lizard. A bearish view with cheap volatility points to a long put or a put calendar.</p>
+<p>Next, check the term structure. An inverted curve makes calendars and diagonals cheap. A scheduled event in one expiry tells you where the extra premium sits.</p>
+<p>Finally, compare the Greeks. Every structure is a different mix of delta, gamma, theta and vega. Choose the mix that matches what you actually believe will happen.</p>
+<p>And whatever the matrix says, size for the worst case. The best structure is the one you can still hold when the market does the unexpected.</p></details></div><h2 id="from-toolkit-to-decision">From toolkit to decision</h2>
+<p>Level 6 has given you a dozen structures: long and short straddles and strangles, butterflies, condors, iron versions, calendars, diagonals and lizards. Each is a different mix of exposures to <strong>price, time and implied volatility</strong>. This module turns them into a repeatable decision process <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>The process has four questions:</p>
+<ol>
+<li><strong>Is implied volatility cheap or rich?</strong> (IV rank and IV versus realised volatility.)</li>
+<li><strong>What is my directional bias?</strong> (Bearish, neutral or bullish.)</li>
+<li><strong>What does the term structure say?</strong> (Normal, inverted or carrying an event.)</li>
+<li><strong>Which Greek profile fits, and what will it cost in capital and worst-case loss?</strong></li>
+</ol>
+<h2 id="question-1-is-implied-volatility-cheap-or-rich">Question 1: is implied volatility cheap or rich?</h2>
+<p>Absolute IV levels differ by underlying: 20% is high for SPY and low for a small biotech. So traders use <strong>relative</strong> measures <sup class="cite"><a href="#src-2">[2]</a></sup>:</p>
+<ul>
+<li><strong>IV rank</strong> = (current IV − 12-month low) ÷ (12-month high − 12-month low) × 100. An IV rank of 80 means IV is 80% of the way from its yearly low to its yearly high.</li>
+<li><strong>IV percentile</strong> = the percentage of days in the past year on which IV was lower than today.</li>
+</ul>
+<figure><a href="images/m08-iv-rank.png"><img src="images/m08-iv-rank.png" alt="IV rank and IV percentile" loading="lazy"></a><figcaption>A single spike can make IV rank look low for months afterwards, because it stretches the high-low range. IV percentile is less sensitive to one extreme day. <a href="images/m08-iv-rank.svg">SVG</a></figcaption></figure>
+<p>Two refinements matter:</p>
+<ul>
+<li><strong>Compare implied with realised.</strong> IV that looks high relative to its own history may still be fair if the stock is currently moving a lot. The volatility risk premium is the gap between implied and subsequent realised volatility, not the level of IV alone <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+<li><strong>Check why IV is high.</strong> IV that is elevated because of a scheduled event (Module 6) will fall after the event regardless of the price move.</li>
+</ul>
+<h2 id="question-2-the-decision-matrix">Question 2: the decision matrix</h2>
+<p>Combining IV level with directional bias gives a simple starting grid.</p>
+<figure><a href="images/m08-matrix.png"><img src="images/m08-matrix.png" alt="The volatility decision matrix" loading="lazy"></a><figcaption>Cheap volatility (bottom row) favours buying options or time spreads; rich volatility (top row) favours selling premium with defined risk; mid-range volatility suits spreads and butterflies. <a href="images/m08-matrix.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>IV rank</th>
+<th>Bearish</th>
+<th>Neutral</th>
+<th>Bullish</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>High</strong> (rich)</td>
+<td>Bear call spread, reverse jade lizard</td>
+<td>Iron condor, iron butterfly</td>
+<td>Bull put spread, jade lizard</td>
+</tr>
+<tr>
+<td><strong>Mid</strong></td>
+<td>Bear put spread, put broken-wing butterfly</td>
+<td>Butterfly, double diagonal</td>
+<td>Bull call spread, poor man's covered call</td>
+</tr>
+<tr>
+<td><strong>Low</strong> (cheap)</td>
+<td>Long put, put backspread, put calendar</td>
+<td>Long straddle or strangle, calendar, double calendar</td>
+<td>Long call, call diagonal, call backspread</td>
+</tr>
+</tbody>
+</table>
+<p>The matrix reflects two principles from the earlier modules. When options are cheap, own them (long gamma and vega) and let movement or an IV rise pay you. When options are rich, sell them, but with wings, because rich IV usually means the market sees real risk.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> The matrix is a starting point, not a signal. It tells you which family of structures fits the conditions; your strike, expiry and size decisions still have to be justified.</p>
+</blockquote>
+<h2 id="question-3-the-term-structure">Question 3: the term structure</h2>
+<p>The shape of implied volatility across expiries refines the choice <sup class="cite"><a href="#src-4">[4]</a></sup>:</p>
+<ul>
+<li><strong>Inverted</strong> (front month above back month): calendars and diagonals are cheap, because you sell the expensive front month. Short-dated premium selling is richly paid, but the inversion usually signals stress, so wings matter more.</li>
+<li><strong>Normal</strong> (upward sloping): calendars are relatively expensive; short-dated premium is cheaper. Longer-dated long-volatility positions cost more per unit of time.</li>
+<li><strong>Event bump</strong>: if one expiry contains earnings or an FOMC meeting, its IV is inflated. Sell that expiry only if you are deliberately trading the event; avoid holding long options in it unless you expect a larger move than priced.</li>
+</ul>
+<h2 id="question-4-the-greek-profile">Question 4: the Greek profile</h2>
+<p>Every Level 6 structure is a combination of the same four exposures.</p>
+<figure><a href="images/m08-greeks.png"><img src="images/m08-greeks.png" alt="Greek profiles of the Level 6 structures" loading="lazy"></a><figcaption>Long-volatility structures are long gamma and vega and pay theta; short-volatility structures are the reverse; calendars and diagonals are the unusual case of positive theta with positive vega. <a href="images/m08-greeks.svg">SVG</a></figcaption></figure>
+<p>Choose the mix that matches what you actually expect:</p>
+<ul>
+<li>Expect a <strong>big move soon</strong> (and IV fair or cheap): long gamma, long straddle or strangle.</li>
+<li>Expect <strong>calm, and IV to fall</strong>: short gamma and short vega, iron condor or butterfly.</li>
+<li>Expect <strong>calm now, IV to rise later</strong>: short gamma, long vega, calendar or double calendar.</li>
+<li>Expect <strong>a drift in one direction with calm</strong>: diagonal, broken-wing butterfly or jade lizard.</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> The <a href="../tools/structure-selector.html">volatility structure selector</a> asks for IV rank, IV versus realised, term structure shape, bias and event timing, and returns the matching family with the reasons. Use the <a href="../tools/volatility-strategy-simulator.html">volatility strategy simulator</a> to test the result.</p>
+</blockquote>
+<h2 id="final-checks-before-you-trade">Final checks before you trade</h2>
+<p>Whatever the matrix suggests, every trade passes the same filter <sup class="cite"><a href="#src-5">[5]</a></sup>:</p>
+<ol>
+<li><strong>Liquidity.</strong> Bid-ask spreads on every leg; multi-leg structures multiply costs. Index options and the most active ETFs (SPY, QQQ, IWM) usually trade tightest.</li>
+<li><strong>Events.</strong> Earnings, ex-dividend dates (early assignment of short calls) and macro releases inside the trade.</li>
+<li><strong>Capital.</strong> Reg T or portfolio margin requirement versus your account; leave a buffer for margin expansion.</li>
+<li><strong>Worst case.</strong> The maximum loss for defined-risk trades; a realistic stress loss (a 15% to 25% gap for a stock, a 10% fall for an index) for undefined-risk trades.</li>
+<li><strong>Exit plan.</strong> Profit target, stop and time stop written down before entry.</li>
+</ol>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> SPY's IV rank is 85 after a sharp fall, the term structure is inverted and you are neutral. The matrix says iron condor or iron butterfly; the inverted curve also makes a calendar cheap. You prefer to be short vega because you expect volatility to normalise, so you choose a 30-day iron condor with short strikes at the expected move and wings 10 points beyond, sized so the maximum loss is 2% of the account.</p>
+<p><strong>Australian note.</strong> Many Australian traders review US positions in the evening before the 10:30 pm AWST open (December) and set orders for the night. Build the four questions into that routine; the assessment for this level asks you to apply them to a real earnings season.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Choose structures by IV level, directional bias, term structure and Greek profile, in that order.</li>
+<li>IV rank and IV percentile measure whether IV is cheap or rich relative to its own history; compare with realised volatility too.</li>
+<li>Cheap IV favours buying volatility or time spreads; rich IV favours defined-risk premium selling.</li>
+<li>Inverted term structures make calendars and diagonals cheap; event bumps show where the extra premium sits.</li>
+<li>Final checks on liquidity, events, capital, worst-case loss and exits apply to every structure.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m08-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/structure-selector.html">&#9881; Volatility structure selector</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-2">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-3">Peter Carr and Liuren Wu, The Review of Financial Studies 22(3), <em>Variance Risk Premiums (2009)</em>, <a href="https://doi.org/10.1093/rfs/hhn038">https://doi.org/10.1093/rfs/hhn038</a> (accessed 17 December 2026).</li><li id="src-4">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew</em>, <a href="https://www.trading-volatility.com/">https://www.trading-volatility.com/</a> (accessed 17 December 2026).</li><li id="src-5">Lawrence G. McMillan (Prentice Hall Press), <em>Options as a Strategic Investment, 5th edition</em>, <a href="https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/">https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-07-lizards-premium-structures-and-margin/lesson.html">&larr; Module 7: Lizards, premium structures and margin</a><a class="next" href="../assessment/index.html">Level 6 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

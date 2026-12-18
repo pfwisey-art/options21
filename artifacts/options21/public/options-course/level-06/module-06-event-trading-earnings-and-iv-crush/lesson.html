@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Event trading: earnings, macro events and IV crush | Options21</title>
+<meta name="description" content="How options price scheduled events: extracting the earnings-implied move from the term structure, why implied volatility collapses after the announcement, and how long and short volatility structures behave through an event.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 6</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Module 6 of 8</div><h1>Event trading: earnings, macro events and IV crush</h1><p class="lede">How options price scheduled events: extracting the earnings-implied move from the term structure, why implied volatility collapses after the announcement, and how long and short volatility structures behave through an event.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:15</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Estimate the expected move for an event from the at-the-money straddle</li><li>Separate the event&#x27;s implied move from normal daily volatility using two expiries</li><li>Explain IV crush and calculate its effect on a long straddle</li><li>Choose between long and short volatility structures for an earnings or macro event</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">Earnings, the expected move and IV crush · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Scheduled events such as earnings, inflation data and Federal Reserve meetings are the one source of volatility you can see coming. Options price them in advance.</p>
+<p>XYZ reports after the close. The weekly straddle, with seven days left, trades at sixty per cent implied volatility and costs six dollars sixty-two. That is the market's expected move, about six and a half per cent.</p>
+<p>Strip out normal daily volatility of twenty-five per cent, and the event alone is priced at a one standard deviation move of about seven point seven per cent.</p>
+<p>The morning after, the uncertainty is gone. Implied volatility collapses back towards twenty-five per cent. This is IV crush.</p>
+<p>If XYZ does not move, the straddle falls from six sixty-two to two fifty-six, a loss of four hundred and six dollars. Even a five dollar move still loses money.</p>
+<p>The seller's side is the mirror image. An iron condor sold for one dollar six keeps most of it on a small move, but loses on a big surprise.</p>
+<p>So the question is never whether the stock will move. It is whether it will move more or less than the straddle says, and research shows the market prices that move fairly on average.</p></details></div><h2 id="volatility-you-can-see-coming">Volatility you can see coming</h2>
+<p>Most volatility arrives unannounced. Scheduled events are different: company <strong>earnings</strong>, US inflation (CPI) releases, employment reports and <strong>Federal Open Market Committee (FOMC)</strong> decisions all have known dates. Option prices build the expected reaction in ahead of time, so event trading is about one question: <strong>will the move be bigger or smaller than the one already priced?</strong> <sup class="cite"><a href="#src-1">[1]</a></sup></p>
+<p>Research on US equity options shows that implied volatility rises into earnings announcements and falls sharply afterwards, and that option prices embed a distinct jump for the announcement on top of normal volatility <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="reading-the-expected-move">Reading the expected move</h2>
+<p>The simplest estimate is the at-the-money straddle in the first expiry after the event. Using a hypothetical stock XYZ at <strong>US$100</strong> that reports after the close, with a weekly expiry seven days away priced at <strong>60% implied volatility</strong> (Black-Scholes, illustrative):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 call (7 days, IV 60%)</td>
+<td>3.35</td>
+</tr>
+<tr>
+<td>100 put (7 days, IV 60%)</td>
+<td>3.27</td>
+</tr>
+<tr>
+<td><strong>Straddle</strong></td>
+<td><strong>6.62 (US$662)</strong></td>
+</tr>
+<tr>
+<td>Expected move</td>
+<td>about ±6.6% (break-evens 93.38 and 106.62 at expiry)</td>
+</tr>
+</tbody>
+</table>
+<p>Many platforms quote this directly as the "expected move". It is the market's estimate of the average absolute move, including the normal day-to-day volatility over the week.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> The <a href="../tools/expected-move-calculator.html">expected move and IV crush calculator</a> turns any price, IV and days to expiry into the straddle, the expected move and the value after an IV collapse.</p>
+</blockquote>
+<h2 id="isolating-the-event-the-term-structure-kink">Isolating the event: the term-structure kink</h2>
+<p>An expiry that contains an event carries extra variance. If you know the stock's normal volatility, you can separate the event's share. Variance (volatility squared times time) adds up:</p>
+<p><strong>Total variance = normal variance on the ordinary days + event variance</strong></p>
+<p>For XYZ, 0.60² × 7/365 = 0.00690 of total variance. If normal volatility is 25% on the six ordinary days, that accounts for 0.25² × 6/365 = 0.00103. The event therefore carries 0.00588 of variance, a <strong>one-standard-deviation event move of √0.00588 ≈ 7.7%</strong>, or an expected absolute move of about 0.8 × 7.7 ≈ 6.1% <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m06-event-term.png"><img src="images/m06-event-term.png" alt="An event lifts the near expiries most" loading="lazy"></a><figcaption>The same 7.7% event is spread over more days in longer expiries, so its effect on implied volatility fades with time. The kink in the curve is the event's fingerprint. <a href="images/m06-event-term.svg">SVG</a></figcaption></figure>
+<p>This is why near-dated IV can look extreme before earnings (60% here) while later expiries look calm. Comparing two expiries that both contain the event, or one before and one after it, lets you back out the event move even when you do not know the normal volatility. Level 7 develops this into forward-volatility trades.</p>
+<h2 id="iv-crush">IV crush</h2>
+<p>Once the announcement is out, the uncertainty it represented is gone. Implied volatility collapses back towards normal levels, usually at the next open. This is <strong>IV crush</strong>.</p>
+<figure><a href="images/m06-crush.png"><img src="images/m06-crush.png" alt="IV crush" loading="lazy"></a><figcaption>If XYZ opens unchanged, the straddle bought for 6.62 is worth only 2.56 once IV falls from 60% to 25%: a loss of US$406 with no price move at all. <a href="images/m06-crush.svg">SVG</a></figcaption></figure>
+<p>The table shows the long straddle's P&amp;L the morning after for different overnight moves, with IV back at 25% and six days left:</p>
+<table>
+<thead>
+<tr>
+<th>XYZ move</th>
+<th>Straddle value</th>
+<th>P&amp;L per contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>2.56</td>
+<td>−US$406</td>
+</tr>
+<tr>
+<td>US$3</td>
+<td>3.67</td>
+<td>−US$295</td>
+</tr>
+<tr>
+<td>US$5</td>
+<td>5.24</td>
+<td>−US$138</td>
+</tr>
+<tr>
+<td>US$8</td>
+<td>8.08</td>
+<td>+US$146</td>
+</tr>
+<tr>
+<td>US$10</td>
+<td>10.07</td>
+<td>+US$345</td>
+</tr>
+</tbody>
+</table>
+<p>The straddle buyer needs a move of more than about US$6.40, roughly the implied move, just to break even the next morning. Buying options before an event means paying for the event in full.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> "The stock always moves a lot on earnings" is not an edge. The market knows that too and prices it. You need evidence that this event will be larger than what the straddle is charging.</p>
+</blockquote>
+<h2 id="short-volatility-through-an-event">Short volatility through an event</h2>
+<p>The seller collects the inflated premium and benefits from the crush. A defined-risk way to do it is an iron condor with short strikes beyond the expected move. Here, selling the 92 put and 108 call and buying the 87 put and 113 call collects <strong>1.06 (US$106)</strong>.</p>
+<figure><a href="images/m06-event-pnl.png"><img src="images/m06-event-pnl.png" alt="Through the event: long versus short volatility" loading="lazy"></a><figcaption>The iron condor (teal) keeps most of its credit on small and moderate moves, while the long straddle (gold) loses unless XYZ moves beyond roughly the implied move. <a href="images/m06-event-pnl.svg">SVG</a></figcaption></figure>
+<p>The morning after, the condor is worth about +US$105 if XYZ is unchanged and +US$70 after a US$5 move, but −US$119 after a US$10 move and −US$332 after US$15. The risk is the surprise: a move several times the implied move, which happens occasionally on profit warnings, takeovers or guidance shocks.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Event trades are bets on realised versus implied movement compressed into one night. Long volatility wins if the move exceeds the implied move; short volatility wins if it falls short. Dubinsky and co-authors find that, on average, the earnings jump risk is priced, so neither side has a free lunch <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+</blockquote>
+<h2 id="macro-events-and-index-options">Macro events and index options</h2>
+<p>The same logic applies to index options around CPI and FOMC releases. Cboe lists SPX options with expiries on every trading day of the week, so you can buy or sell an expiry that contains exactly one macro event <sup class="cite"><a href="#src-4">[4]</a></sup>. A one-day SPX straddle on a CPI morning is a direct quote of the expected index move for that release. Short-dated index options are covered in Level 7.</p>
+<h2 id="an-event-trading-process">An event-trading process</h2>
+<figure><a href="images/m06-checklist.png"><img src="images/m06-checklist.png" alt="Event-trading checklist" loading="lazy"></a><figcaption>Five steps: find the implied move, compare it with history, choose the structure, define the risk and exit after the event. <a href="images/m06-checklist.svg">SVG</a></figcaption></figure>
+<ol>
+<li><strong>Find the implied move</strong> from the first expiry after the event.</li>
+<li><strong>Compare it with history</strong>: the stock's past announcement moves (many data services list them). If the implied move is well above the typical past move, premium may be rich; if below, cheap.</li>
+<li><strong>Choose the structure.</strong> Cheap premium: long straddle, strangle or a calendar that sells the event expiry against a later one only if you expect the move to be large. Rich premium: iron condor or iron butterfly with defined risk.</li>
+<li><strong>Define the risk</strong> and size so that a surprise move costs no more than you planned.</li>
+<li><strong>Exit after the event.</strong> Most of the volatility edge is realised at the open; holding on turns an event trade into a directional one.</li>
+</ol>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US companies usually report before the open (around 7:00 am to 9:30 am ET) or after the close (4:00 pm ET). In December, after-the-close results arrive at about 5:00 am AWST and the reaction trades from 10:30 pm AWST that evening. You must have orders and risk limits in place before you go to bed.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Options price scheduled events in advance; the first post-event at-the-money straddle is the market's expected move.</li>
+<li>Total variance equals normal variance plus event variance, so two expiries let you isolate the event's implied move.</li>
+<li>IV crush after the event can make a long straddle lose money even on a sizeable move.</li>
+<li>Short-volatility structures benefit from the crush but carry surprise risk; define it with wings.</li>
+<li>The edge comes only from judging the move better than the market; on average the event is priced fairly.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m06-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/expected-move-calculator.html">&#9881; Expected move and IV crush calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-2">Andrew Dubinsky, Michael Johannes, Andreas Kaeck and Norman Seeger, The Review of Financial Studies 32(2), <em>Option Pricing of Earnings Announcement Risks (2019)</em>, <a href="https://doi.org/10.1093/rfs/hhy060">https://doi.org/10.1093/rfs/hhy060</a> (accessed 17 December 2026).</li><li id="src-3">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>Cboe to Add Tuesday and Thursday Expirations for SPX Weeklys Options (13 April 2022)</em>, <a href="https://ir.cboe.com/news/news-details/2022/Cboe-to-Add-Tuesday-and-Thursday-Expirations-for-SPX-Weeklys-Options-04-13-2022/">https://ir.cboe.com/news/news-details/2022/Cboe-to-Add-Tuesday-and-Thursday-Expirations-for-SPX-Weeklys-Options-04-13-2022/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-05-diagonals-and-the-poor-mans-covered-call/lesson.html">&larr; Module 5: Diagonals and the poor man&#x27;s covered call</a><a class="next" href="../module-07-lizards-premium-structures-and-margin/lesson.html">Module 7: Lizards, premium structures and margin &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

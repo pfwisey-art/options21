@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Short volatility and the volatility risk premium | Options21</title>
+<meta name="description" content="Selling movement: how the short straddle and short strangle harvest the volatility risk premium, why their risk is a fat left tail, and why defined-risk wings matter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 2</nav>
+<div class="kicker">Level 6: Volatility and time strategies &middot; Module 2 of 8</div><h1>Short volatility and the volatility risk premium</h1><p class="lede">Selling movement: how the short straddle and short strangle harvest the volatility risk premium, why their risk is a fat left tail, and why defined-risk wings matter.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:16</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain the volatility risk premium and the evidence for it</li><li>Calculate the credit, break-evens and risk of a short straddle and short strangle</li><li>Describe the tail risk of uncovered short volatility and how a gap can exceed many months of premium</li><li>Compare Reg T, portfolio margin and defined-risk alternatives for short-volatility positions</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m02-poster.png" playsinline><track kind="captions" src="media/m02-captions.vtt" srclang="en" label="English" default><source src="media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Selling movement: premium and the tail · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Short volatility is the mirror image of the straddle buyer. You sell options, collect premium, and win if the stock moves less than the market expected.</p>
+<p>On average, implied volatility has been higher than the volatility that followed. That gap is the volatility risk premium, and option sellers are paid to bear it.</p>
+<p>Sell the XYZ one hundred straddle and you collect five dollars seventy-one. You keep it all if XYZ finishes exactly at one hundred, and you profit anywhere between ninety-four twenty-nine and one hundred and five seventy-one.</p>
+<p>The short strangle sells the ninety-five put and the one hundred and five call for two dollars and seven cents. It wins more often, over a wider range, but collects much less.</p>
+<p>The catch is the tail. If XYZ gaps to eighty overnight, the short straddle loses fourteen hundred and twenty-nine dollars, about seven times the premium of a typical month's strangle.</p>
+<p>Buying wings turns the straddle into an iron butterfly. You give up some premium, but the worst case becomes a known, fixed number.</p>
+<p>So short volatility is a business of many small wins and occasional large losses. Size it so the bad day is survivable, and prefer defined risk while you learn.</p></details></div><h2 id="selling-movement">Selling movement</h2>
+<p>A <strong>short-volatility</strong> position sells options and profits if the underlying moves less than the options implied, or if implied volatility falls. It is the other side of Module 1's trade: the straddle seller collects what the straddle buyer pays <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Short volatility earns small, frequent profits and suffers occasional large losses. Its long-run result depends almost entirely on how you handle the large losses.</p>
+</blockquote>
+<h2 id="the-volatility-risk-premium">The volatility risk premium</h2>
+<p>Why would anyone sell options if the price is fair? Because, on average, it has not been exactly fair. Studying S&amp;P 500 index options and individual stocks, Carr and Wu found that the variance implied by option prices has on average exceeded the variance subsequently realised, so that sellers of variance earned a positive premium for bearing the risk of volatility rising <sup class="cite"><a href="#src-2">[2]</a></sup>. This <strong>volatility risk premium (VRP)</strong> is compensation for insurance: investors pay up for puts that protect them in crashes, and option sellers are paid to carry that crash risk <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m02-vrp.png"><img src="images/m02-vrp.png" alt="The volatility risk premium" loading="lazy"></a><figcaption>Schematic only: most months implied volatility (gold) is above what follows (teal), but in a shock realised volatility jumps far above implied and the seller gives back many months of premium at once. <a href="images/m02-vrp.svg">SVG</a></figcaption></figure>
+<p>Three cautions keep the VRP in perspective:</p>
+<ol>
+<li>It is an <strong>average</strong>. In any given month realised volatility can exceed implied, sometimes by a wide margin.</li>
+<li>It is earned <strong>in exchange for crash exposure</strong>. The months when it fails are exactly the months when everything else in a portfolio is falling too.</li>
+<li>Cboe publishes benchmark indices for option-selling strategies, such as the PUT index (cash-secured S&amp;P 500 put writing) and BXM (covered calls), so you can study how systematic selling behaved through past crises before committing capital <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+</ol>
+<h2 id="the-short-straddle">The short straddle</h2>
+<p>Sell the at-the-money call and put. Using Module 1's XYZ example (US$100, 30 days, IV 25%, rate 4%):</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Short straddle</th>
+<th>Short strangle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Legs</td>
+<td>Sell 100 call (3.02) + sell 100 put (2.69)</td>
+<td>Sell 95 put (0.90) + sell 105 call (1.17)</td>
+</tr>
+<tr>
+<td>Credit</td>
+<td>5.71 (US$571)</td>
+<td>2.07 (US$207)</td>
+</tr>
+<tr>
+<td>Maximum profit</td>
+<td>US$571, only at exactly 100</td>
+<td>US$207 anywhere from 95 to 105</td>
+</tr>
+<tr>
+<td>Break-evens</td>
+<td>94.29 and 105.71</td>
+<td>92.93 and 107.07</td>
+</tr>
+<tr>
+<td>Maximum loss</td>
+<td>Unlimited above; US$9,429 if XYZ went to zero</td>
+<td>Unlimited above; US$9,293 if XYZ went to zero</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m02-short-pair.png"><img src="images/m02-short-pair.png" alt="Short straddle and short strangle" loading="lazy"></a><figcaption>The straddle has a tall, narrow profit peak; the strangle a lower, wider plateau. Both have open-ended losses on the upside and large losses on the downside. <a href="images/m02-short-pair.svg">SVG</a></figcaption></figure>
+<p>The OIC notes that the short straddle's maximum profit is the premium received and is reached only if the stock finishes exactly at the strike, while losses are unlimited on the upside <sup class="cite"><a href="#src-5">[5]</a></sup>. In practice nobody expects to capture the full premium. Short-straddle traders aim to collect a share of it as theta accrues: for the XYZ straddle, time decay is worth roughly US$9.50 per day at entry, accelerating towards expiry.</p>
+<h2 id="the-short-strangle">The short strangle</h2>
+<p>Sell an out-of-the-money put and call. The strangle trades a smaller credit for a wider profit zone and lower gamma near the money, which is why it is the most common premium-selling structure among retail traders <sup class="cite"><a href="#src-6">[6]</a></sup>. Many traders sell strikes near the 15 to 20 delta, roughly outside the one-standard-deviation expected move, with 30 to 45 days to expiry.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Sell the XYZ 95/105 strangle for 2.07. At expiry XYZ is at 103: both options expire worthless and you keep <strong>US$207</strong>. At 110: the 105 call is worth 5.00, so the loss is (5.00 − 2.07) × 100 = <strong>US$293</strong>. At 80 after a profit warning: the 95 put is worth 15.00, a loss of <strong>US$1,293</strong>, more than six months of US$207 credits.</p>
+</blockquote>
+<h2 id="tail-risk-the-real-cost-of-short-volatility">Tail risk: the real cost of short volatility</h2>
+<p>The chart below shows the short strangle's result across moves of different sizes. Inside the strikes you win a modest, fixed amount; outside, the loss grows by US$100 per contract for every dollar of movement.</p>
+<figure><a href="images/m02-tail.png"><img src="images/m02-tail.png" alt="Many small wins, a few large losses" loading="lazy"></a><figcaption>The asymmetry of short volatility: the best outcome is +US$207, while a 20% gap costs US$1,293. <a href="images/m02-tail.svg">SVG</a></figcaption></figure>
+<p>This shape has three practical consequences:</p>
+<ul>
+<li><strong>Gaps beat stops.</strong> A stop-loss order cannot protect you from an overnight gap after an earnings release, a takeover or a market shock. The stock opens at the new price.</li>
+<li><strong>Losses cluster.</strong> Volatility shocks hit most stocks and indices at once, so a diversified book of short strangles is less diversified than it looks.</li>
+<li><strong>Margin expands when you can least afford it.</strong> As the underlying moves against you and IV rises, your margin requirement rises at the same time as your losses.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> The OCC's disclosure document warns that the writer of an uncovered call faces unlimited risk and that the writer of an uncovered put can lose substantially more than the premium received <sup class="cite"><a href="#src-7">[7]</a></sup>. Brokers typically allow uncovered writing only at their highest options approval level.</p>
+</blockquote>
+<h2 id="why-defined-risk-wings-matter">Why defined-risk wings matter</h2>
+<p>Buying further out-of-the-money options against a short straddle or strangle caps the loss. A short straddle plus a long put below and a long call above becomes an <strong>iron butterfly</strong>; a short strangle with wings becomes an <strong>iron condor</strong>, both covered in Module 3.</p>
+<figure><a href="images/m02-wings.png"><img src="images/m02-wings.png" alt="Adding wings" loading="lazy"></a><figcaption>Buying the 90 put and 110 call reduces the credit, but the worst case is now fixed at the wing width less the credit, whatever happens overnight. <a href="images/m02-wings.svg">SVG</a></figcaption></figure>
+<p>Wings have a cost: a smaller credit and therefore a lower return when you are right. In exchange you get:</p>
+<ul>
+<li><strong>A known worst case.</strong> You can size the position on a fixed maximum loss.</li>
+<li><strong>Much lower margin.</strong> Under Reg T, a defined-risk structure requires the maximum potential loss rather than the 20%-of-underlying uncovered formula <sup class="cite"><a href="#src-8">[8]</a></sup>.</li>
+<li><strong>Survivability.</strong> No single gap can do more damage than you planned for.</li>
+</ul>
+<h2 id="margin-reg-t-versus-portfolio-margin">Margin: Reg T versus portfolio margin</h2>
+<p>Under the Cboe strategy-based rules, an uncovered equity or ETF option requires 100% of the premium plus 20% of the underlying value, less any out-of-the-money amount, with a minimum of the premium plus 10% of the underlying (calls) or 10% of the strike (puts). For a broad-based index option the 20% becomes 15%. A short straddle or strangle requires the greater of the two sides plus the premium of the other side <sup class="cite"><a href="#src-9">[9]</a></sup>.</p>
+<p><strong>Portfolio margin</strong>, available to qualifying accounts, instead revalues the whole account across a range of price moves set by FINRA Rule 4210(g): +6%/−8% for high-capitalisation broad-based index products and ±15% for individual stocks <sup class="cite"><a href="#src-10">[10]</a></sup>. The strategy cards show the difference: a short SPY straddle that needs roughly US$14,500 under Reg T may need nearer US$2,300 under portfolio margin. Portfolio margin does not change the risk, only the capital the broker demands, which makes over-sizing easier.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Uncovered US options usually require a US margin account at the broker's top approval level. Since 4 June 2026, FINRA's intraday margin standard has replaced the old pattern day trader rule, so brokers now check margin intraday rather than counting day trades <sup class="cite"><a href="#src-11">[11]</a></sup>. Check how your broker applies it before trading short volatility around US market hours, which fall overnight in Perth.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Short volatility sells options to collect the volatility risk premium: implied volatility has, on average, exceeded subsequently realised volatility.</li>
+<li>The short straddle collects the most premium but wins only near the strike; the short strangle collects less over a wider range.</li>
+<li>The risk is a fat tail: gaps and volatility shocks produce losses many times the typical credit, and they arrive together across positions.</li>
+<li>Long wings convert straddles and strangles into iron butterflies and condors with a fixed worst case and much lower Reg T margin.</li>
+<li>Portfolio margin reduces the capital required for short volatility, not the risk; size every position for the worst day.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-short-straddle.html"><div class="kicker">Strategy card</div><h3>Short straddle</h3></a><a class="card" href="card-short-strangle.html"><div class="kicker">Strategy card</div><h3>Short strangle</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m02-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/volatility-strategy-simulator.html">&#9881; Volatility strategy P&L simulator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-2">Peter Carr and Liuren Wu, The Review of Financial Studies 22(3), <em>Variance Risk Premiums (2009)</em>, <a href="https://doi.org/10.1093/rfs/hhn038">https://doi.org/10.1093/rfs/hhn038</a> (accessed 17 December 2026).</li><li id="src-3">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>Cboe Strategy Benchmark Indices</em>, <a href="https://www.cboe.com/us/indices/benchmark_indices/">https://www.cboe.com/us/indices/benchmark_indices/</a> (accessed 17 December 2026).</li><li id="src-5">Options Industry Council, <em>Short Straddle</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/short-straddle">https://www.optionseducation.org/strategies/all-strategies/short-straddle</a> (accessed 17 December 2026).</li><li id="src-6">Options Industry Council, <em>Short Strangle</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/short-strangle">https://www.optionseducation.org/strategies/all-strategies/short-strangle</a> (accessed 17 December 2026).</li><li id="src-7">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-8">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-9">Cboe Global Markets, <em>Strategy-based Margin</em>, <a href="https://www.cboe.com/markets/us/options/margin/strategy-based-margin/">https://www.cboe.com/markets/us/options/margin/strategy-based-margin/</a> (accessed 17 December 2026).</li><li id="src-10">FINRA, <em>Rule 4210. Margin Requirements (including 4210(g) portfolio margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 17 December 2026).</li><li id="src-11">FINRA, <em>Understanding the New Intraday Margin Requirements</em>, <a href="https://www.finra.org/investors/insights/intraday-margin-requirements">https://www.finra.org/investors/insights/intraday-margin-requirements</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-01-long-volatility-straddles-strangles-and-guts/lesson.html">&larr; Module 1: Long volatility: straddles, strangles and guts</a><a class="next" href="../module-03-butterflies-and-condors/lesson.html">Module 3: Butterflies and condors &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

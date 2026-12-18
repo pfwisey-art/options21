@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread-design exercise | Options21</title>
+<meta name="description" content="Spread-design exercise">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 5: Vertical and directional spreads</a> &rsaquo; <a href="index.html">Assessment</a> &rsaquo; Spread-design exercise</nav>
+<div class="kicker">Level 5: Vertical and directional spreads &middot; Assessment</div><h1 id="level-5-assessment-spread-design-exercise">Level 5 assessment: spread-design exercise</h1>
+<h2 id="the-brief">The brief</h2>
+<p>SPY trades at <strong>US$600</strong>. Your analysis gives a price target of <strong>US$620 in 45 days</strong>, with support near US$590. At-the-money implied volatility is 18%, with an equity-style skew; the 45-day historical (realised) volatility has been about <strong>15%</strong>. All prices below are illustrative, not market data, and come from the skewed Black-Scholes curve used throughout Level 5.</p>
+<table>
+<thead>
+<tr>
+<th>Strike</th>
+<th>Call</th>
+<th>Put</th>
+<th>IV</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>570</td>
+<td>37.96</td>
+<td>5.16</td>
+<td>20.4%</td>
+</tr>
+<tr>
+<td>580</td>
+<td>30.05</td>
+<td>7.19</td>
+<td>19.5%</td>
+</tr>
+<tr>
+<td>590</td>
+<td>22.87</td>
+<td>9.97</td>
+<td>18.7%</td>
+</tr>
+<tr>
+<td>600</td>
+<td>16.61</td>
+<td>13.66</td>
+<td>18.0%</td>
+</tr>
+<tr>
+<td>610</td>
+<td>11.40</td>
+<td>18.40</td>
+<td>17.3%</td>
+</tr>
+<tr>
+<td>620</td>
+<td>7.32</td>
+<td>24.27</td>
+<td>16.7%</td>
+</tr>
+<tr>
+<td>630</td>
+<td>4.35</td>
+<td>31.25</td>
+<td>16.1%</td>
+</tr>
+<tr>
+<td>640</td>
+<td>2.37</td>
+<td>39.22</td>
+<td>15.6%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Task.</strong> Design <strong>three</strong> spreads for this target and date. For each, state the legs, net debit or credit, maximum profit, maximum loss and break-even(s). Then compare each spread's probability of profit and expected value under the market-implied pricing and under the historical volatility assumption (with and without a bullish drift), and choose one structure. You may use the <a href="../tools/vertical-spread-analyser.html">Vertical spread analyser</a> and the <a href="../tools/multi-leg-pnl-simulator.html">Multi-leg P&amp;L simulator</a>.</p>
+<h2 id="worked-solution">Worked solution</h2>
+<h3 id="step-1-three-candidate-spreads">Step 1: three candidate spreads</h3>
+<ul>
+<li><strong>Spread 1, bull call spread 600/620 (debit).</strong> Buy the 600 call at 16.61, sell the 620 call at 7.32. The short strike sits at the target.</li>
+<li><strong>Spread 2, bull put spread 590/570 (credit).</strong> Sell the 590 put at 9.97, buy the 570 put at 5.16. The short strike sits at support, below the market.</li>
+<li><strong>Spread 3, broken-wing call butterfly 600/615/640 (small debit).</strong> Buy the 600 call at 16.61, sell 2 of the 615 calls at 9.22, buy the 640 call at 2.37. The peak is just below the target.</li>
+</ul>
+<figure><a href="images/design-three-spreads.png"><img src="images/design-three-spreads.png" alt="Three candidate spreads" loading="lazy"></a><figcaption>Expiry P&amp;L of the three candidates. The bull call spread (gold) reaches its maximum at 620; the bull put spread (teal) makes its smaller maximum anywhere above 590; the broken-wing butterfly (violet) peaks at 615 and loses on both sides, more on the upside. <a href="images/design-three-spreads.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Spread</th>
+<th>Net</th>
+<th>Max profit</th>
+<th>Max loss</th>
+<th>Break-even(s)</th>
+<th>P&amp;L at 600</th>
+<th>P&amp;L at 620</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spread 1: bull call spread 600/620</td>
+<td>Debit 9.29</td>
+<td>US$1,071</td>
+<td>-US$929</td>
+<td>609.29</td>
+<td>-US$929</td>
+<td>US$1,071</td>
+</tr>
+<tr>
+<td>Spread 2: bull put spread 590/570</td>
+<td>Credit 4.81</td>
+<td>US$481</td>
+<td>-US$1,519</td>
+<td>585.19</td>
+<td>US$481</td>
+<td>US$481</td>
+</tr>
+<tr>
+<td>Spread 3: broken-wing call butterfly 600/615/640</td>
+<td>Debit 0.54</td>
+<td>US$1,446</td>
+<td>-US$1,054</td>
+<td>600.54, 629.46</td>
+<td>-US$54</td>
+<td>US$946</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/design-call-spread.png"><img src="images/design-call-spread.png" alt="Spread 1" loading="lazy"></a><figcaption>Bull call spread 600/620 with T+0 and mid-life curves. <a href="images/design-call-spread.svg">SVG</a></figcaption></figure>
+<figure><a href="images/design-put-spread.png"><img src="images/design-put-spread.png" alt="Spread 2" loading="lazy"></a><figcaption>Bull put spread 590/570 with T+0 and mid-life curves. <a href="images/design-put-spread.svg">SVG</a></figcaption></figure>
+<figure><a href="images/design-bwb.png"><img src="images/design-bwb.png" alt="Spread 3" loading="lazy"></a><figcaption>Broken-wing call butterfly 600/615/640 with T+0 and mid-life curves. <a href="images/design-bwb.svg">SVG</a></figcaption></figure>
+<h3 id="step-2-probability-and-expected-value">Step 2: probability and expected value</h3>
+<table>
+<thead>
+<tr>
+<th>Spread</th>
+<th>Market-implied POP</th>
+<th>POP, 15% historical vol</th>
+<th>EV, 15% historical vol, no drift</th>
+<th>POP, 15% vol + 20%/yr drift</th>
+<th>EV, 15% vol + 20%/yr drift</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Spread 1: bull call spread 600/620</td>
+<td>48%</td>
+<td>41%</td>
+<td>-US$120</td>
+<td>56%</td>
+<td>US$172</td>
+</tr>
+<tr>
+<td>Spread 2: bull put spread 590/570</td>
+<td>72%</td>
+<td>71%</td>
+<td>-US$3</td>
+<td>82%</td>
+<td>US$195</td>
+</tr>
+<tr>
+<td>Spread 3: broken-wing call butterfly 600/615/640</td>
+<td>32%</td>
+<td>32%</td>
+<td>US$41</td>
+<td>34%</td>
+<td>-US$45</td>
+</tr>
+</tbody>
+</table>
+<p>"No drift" means the forecast distribution grows at the 4% risk-free rate, so it tests only the volatility assumption. The drift case adds a bullish view of +20% a year, roughly +2.5% over 45 days, consistent with a move towards 620.</p>
+<h3 id="step-3-reading-the-comparison">Step 3: reading the comparison</h3>
+<ul>
+<li><strong>Under market pricing, every spread has an expected value near zero.</strong> Differences between the market-implied POP figures reflect the trade-off between probability and payoff (Module 3), not an edge.</li>
+<li><strong>With historical volatility of 15% and no directional view,</strong> the debit bull call spread has a clearly negative expected value (-US$120), because a quieter market makes it less likely to reach 620. The bull put spread is close to zero (-US$3), and the broken-wing butterfly is slightly positive (US$41) because it is short volatility around its peak.</li>
+<li><strong>Adding the bullish drift</strong> turns the bull call spread (US$172) and the bull put spread (US$195) positive, while the broken-wing butterfly becomes negative (-US$45): a drift to 620 and beyond pushes SPY through its upper break-even of 629.46.</li>
+<li><strong>At the target itself,</strong> the bull call spread makes US$1,071, the butterfly US$946 and the bull put spread US$481. If SPY goes nowhere, the bull put spread still makes US$481 while the call spread loses US$929.</li>
+</ul>
+<h3 id="step-4-choosing">Step 4: choosing</h3>
+<p>There is no single right answer; marks are for reasoning. A sound choice depends on the view:</p>
+<ul>
+<li>If you believe the <strong>target and the drift</strong>, the <strong>bull call spread 600/620</strong> pays the most at 620 and has the best expected value under the drift forecast, but it loses its full debit if SPY is flat.</li>
+<li>If you believe mainly that <strong>volatility is overpriced</strong> and are only mildly bullish, the <strong>bull put spread 590/570</strong> profits if SPY stays above 590, with a higher probability of profit but a smaller reward and a larger maximum loss.</li>
+<li>The <strong>broken-wing butterfly</strong> is cheapest and targets 615 precisely, but it is hurt if the bullish drift carries SPY beyond about 629.</li>
+</ul>
+<p>A complete answer states the view, matches the structure to it, quotes the expected values, and names the main risk (for example, assignment or a gap) and an exit plan.</p><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

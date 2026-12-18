@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Synthetics and stock replacement | Options21</title>
+<meta name="description" content="Put-call parity in practice, synthetic long and short stock, deep in-the-money calls versus shares, LEAPS, and the US substitutes for the ASX LEPO.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 4: Single-leg and stock-plus-option strategies</a> &rsaquo; Module 6</nav>
+<div class="kicker">Level 4: Single-leg and stock-plus-option strategies &middot; Module 6 of 7</div><h1>Synthetics and stock replacement</h1><p class="lede">Put-call parity in practice, synthetic long and short stock, deep in-the-money calls versus shares, LEAPS, and the US substitutes for the ASX LEPO.</p><div class="meta"><span>About 32 minutes</span><span>Video 1:12</span><span>4 diagrams</span><span>4 strategy cards</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>State put-call parity and build synthetic long and short stock</li><li>Compare deep in-the-money calls with buying shares, including capital, decay and dividends</li><li>Explain LEAPS and their margin treatment</li><li>Describe the US alternatives to the ASX LEPO</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">Rebuilding shares with options · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Options can recreate a share position. Buy a call and sell a put at the same strike, and you have synthetic long stock.</p>
+<p>At expiry the synthetic tracks 100 shares almost exactly. The small gap is the net cost of the combination.</p>
+<p>That gap is put-call parity at work. The call costs $4.36, the put $3.71, and the $0.65 difference is the interest on a $100 strike for sixty days.</p>
+<p>A deep in-the-money call does a similar job with less capital: about US$1,790 instead of $10,000 for 100 shares, and the premium is the most you can lose.</p>
+<p>With a delta of 0.87, the 85 call moves almost like the shares. Most of its price is intrinsic value, so time decay is small.</p>
+<p>For longer horizons, LEAPS list January expiries up to about 39 months out. The A S X LEPO has no listed US twin, but deep in-the-money LEAPS come close.</p>
+<p>Before replacing shares, check the time value you pay against the interest you earn on the cash saved, and remember option holders don't receive dividends.</p></details></div><h2 id="put-call-parity-in-practice">Put-call parity in practice</h2>
+<p><strong>Put-call parity</strong> links the prices of a call and a put with the same strike and expiry. For a non-dividend-paying stock and European-style options:</p>
+<p><strong>Call − Put = Stock − Strike × e^(−rT)</strong></p>
+<p>In words: a long call plus a short put at the same strike behaves like owning the shares and borrowing the present value of the strike <sup class="cite"><a href="#src-1">[1]</a></sup>. Level 2 derives the relationship; this module puts it to work. US equity options are American style, so parity holds as a narrow band rather than an exact equality, and dividends shift it (the call is cheaper and the put dearer by roughly the present value of dividends before expiry).</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> XYZ at US$100, 60 days, IV 25%, rate 4%. The 100 call is 4.36 and the 100 put is 3.71. The difference, 0.65, matches the interest on US$100 for 60 days, 0.66 (to rounding). Prices are Black-Scholes values, illustrative and not market data.</p>
+</blockquote>
+<h2 id="synthetic-long-and-short-stock">Synthetic long and short stock</h2>
+<p><strong>Synthetic long stock</strong> = buy a call and sell a put at the same strike and expiry <sup class="cite"><a href="#src-2">[2]</a></sup>. <strong>Synthetic short stock</strong> = sell a call and buy a put <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m06-parity.png"><img src="images/m06-parity.png" alt="Synthetic long versus shares" loading="lazy"></a><figcaption>At expiry, the synthetic long (gold) lies on top of the share position (thick grey), shifted only by the net debit of 0.65. <a href="images/m06-parity.svg">SVG</a></figcaption></figure>
+<p>How the synthetic differs from the shares:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>100 shares</th>
+<th>Synthetic long (100 call − 100 put)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cash outlay</td>
+<td>US$10,000 (or US$5,000 on 50% Reg T margin)</td>
+<td>Net debit 0.65 plus margin on the short put</td>
+</tr>
+<tr>
+<td>Dividends</td>
+<td>Received</td>
+<td>Not received (priced into the options)</td>
+</tr>
+<tr>
+<td>Voting rights</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Expiry</td>
+<td>None</td>
+<td>Must be rolled or converted to shares</td>
+</tr>
+<tr>
+<td>Early assignment</td>
+<td>Not applicable</td>
+<td>Short put can be assigned if deep in the money</td>
+</tr>
+</tbody>
+</table>
+<p>Synthetic short stock lets a trader take a short position without borrowing shares. When a stock is <strong>hard to borrow</strong>, the cost of borrowing shows up in option prices: puts trade above parity and calls below, so the synthetic short is no cheaper than the real one. Persistent deviations from parity are a clue to borrowing pressure. Combining a synthetic with the opposite share position creates <strong>conversions</strong> and <strong>reversals</strong>, the arbitrage structures covered in Level 7.</p>
+<h2 id="stock-replacement-with-deep-in-the-money-calls">Stock replacement with deep in-the-money calls</h2>
+<p>A <strong>deep in-the-money call</strong> has a delta close to 1, so it moves almost like the shares, while costing only a fraction of their price. <strong>Stock replacement</strong> means holding such a call instead of the shares.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Rather than buying 100 XYZ for US$10,000, buy one 180-day 85 call for 17.90 (US$1,790). Its delta is 0.87. Of the 17.90, 15.00 is intrinsic value and only 2.90 is time value. If XYZ rises to US$110 within a month, the call gains about US$876 against US$1,000 for the shares. If XYZ collapses, the most you can lose is US$1,790.</p>
+</blockquote>
+<figure><a href="images/m06-replacement.png"><img src="images/m06-replacement.png" alt="Stock replacement call" loading="lazy"></a><figcaption>Long 85 call bought for 17.90. Above the strike it tracks the shares closely; below it the loss stops at the premium. The T+0 curve is close to a straight line because the delta is high. <a href="images/m06-replacement.svg">SVG</a></figcaption></figure>
+<figure><a href="images/m06-capital.png"><img src="images/m06-capital.png" alt="Capital for 100 shares of exposure" loading="lazy"></a><figcaption>Capital needed for roughly 100 shares of exposure to XYZ: buying the shares, buying on 50% margin, a 180-day deep in-the-money call, and a 25-month LEAPS call paid in full or on 75% margin. <a href="images/m06-capital.svg">SVG</a></figcaption></figure>
+<h3 id="is-the-time-value-worth-paying">Is the time value worth paying?</h3>
+<p>The 2.90 of time value is the true cost of the replacement. It buys two things: interest on the cash you did not spend, and protection below the strike. Here the cash saved, US$8,210, earns about 1.60 per share in 180 days at 4%. The rest is the value of the downside protection, which equals the 180-day 85 put (1.24). Parity again: time value in the call ≈ interest on the strike + the put at the same strike.</p>
+<p>So a stock replacement call is economically <strong>shares plus a protective put, financed by borrowing</strong>. It is sensible when you want that protection, or when you want to free capital and will genuinely hold the saved cash rather than spend it on more risk.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Option holders do not receive dividends. On a stock yielding 3%, a year of stock replacement forgoes that income, and the call is priced lower to reflect it. Also note that leverage cuts both ways: if you use the freed capital to buy more calls, you have increased your risk, not replaced the shares.</p>
+</blockquote>
+<h2 id="leaps">LEAPS</h2>
+<p><strong>LEAPS</strong> (Long-Term Equity AnticiPation Securities) are long-dated options. OCC describes them as American-style options on stocks and ETFs that have more than 12 months to expiry when listed, otherwise identical to standard options, expiring in January <sup class="cite"><a href="#src-4">[4]</a></sup>. Cboe lists equity LEAPS up to 39 months ahead <sup class="cite"><a href="#src-5">[5]</a></sup>. Exercise settles T+1, like other equity options <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<p>Long-dated deep in-the-money calls decay slowly. A 25-month XYZ 70 call costs 37.18, with delta 0.92: 30.00 intrinsic and 7.18 time value, about 3.4% of the share price per year.</p>
+<figure><a href="images/m06-decay.png"><img src="images/m06-decay.png" alt="Daily time decay" loading="lazy"></a><figcaption>Daily time decay of one contract with XYZ unchanged at US$100. The deep in-the-money 70 call decays slowly throughout; the at-the-money call decays fastest in its final months. <a href="images/m06-decay.svg">SVG</a></figcaption></figure>
+<p><strong>Margin.</strong> Listed options with more than 9 months to expiry can be bought on margin: the initial and maintenance requirement is 75% of their cost or market value. Once 9 months remain the option has no loan value and must be fully paid <sup class="cite"><a href="#src-6">[6]</a></sup>. For the 70 LEAPS above, 75% is US$2,788.</p>
+<p>Practical rules: roll a LEAPS position forward roughly a year before expiry to keep decay low, and expect wider bid-ask spreads than in near-term options, so work orders near the mid-price.</p>
+<h2 id="the-asx-lepo-and-its-us-alternatives">The ASX LEPO and its US alternatives</h2>
+<p>On the ASX, a <strong>low exercise price option</strong> (LEPO) is a European-style call with a strike near zero, giving leveraged share exposure on margin. There is no listed equivalent in the US standard equity options market. The closest alternatives are:</p>
+<ul>
+<li><strong>Deep in-the-money LEAPS</strong>, with strikes well below the share price, as above.</li>
+<li><strong>FLEX options</strong>, customised exchange-listed options where the strike can be any price in one-cent increments, expiry any business day up to 15 years, and exercise American or European <sup class="cite"><a href="#src-7">[7]</a></sup>. A very low-strike European FLEX call behaves much like a LEPO. FLEX options are mainly institutional; check whether your broker offers access.</li>
+<li><strong>Synthetic long stock</strong> (call minus put at the same strike), which, like the LEPO, carries full downside risk and needs margin.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Unlike an ASX LEPO, a deep in-the-money US call has a maximum loss equal to the premium, so it cannot generate a margin call once paid for. Long-dated US options are priced in US dollars, so AUD/USD moves affect their value in Australian dollars.</p>
+</blockquote>
+<p>The strategy cards cover a <a href="card-synthetic-long.html">synthetic long on MSFT</a>, a <a href="card-synthetic-short.html">synthetic short on NVDA</a>, an <a href="card-stock-replacement.html">AAPL stock replacement call</a> and a <a href="card-leaps-call.html">deep in-the-money SPY LEAPS call</a>.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Call − put = stock − present value of the strike: a long call plus a short put is synthetic long stock <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li>Synthetics carry share-like risk but no dividends; deviations from parity can signal borrowing pressure <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+<li>A deep in-the-money call replaces shares with less capital; its time value pays for interest and downside protection.</li>
+<li>LEAPS run up to about 39 months, expire in January, and can be bought on 75% margin while more than 9 months remain <sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+<li>The US has no listed LEPO; deep in-the-money LEAPS and FLEX options are the closest alternatives <sup class="cite"><a href="#src-7">[7]</a></sup>.</li>
+</ul><h2>Strategy cards</h2><div class="cards"><a class="card" href="card-synthetic-long.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Synthetic long stock</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a><a class="card" href="card-synthetic-short.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Synthetic short stock</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a><a class="card" href="card-stock-replacement.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Stock replacement (deep in-the-money call)</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a><a class="card" href="card-leaps-call.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Deep in-the-money LEAPS call (US substitute for the ASX LEPO)</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a></div><h2>Resources</h2><div class="resources"><a href="card-synthetic-long.html">&#9670; Synthetic long stock card</a><a href="card-synthetic-short.html">&#9670; Synthetic short stock card</a><a href="card-stock-replacement.html">&#9670; Stock replacement (deep in-the-money call) card</a><a href="card-leaps-call.html">&#9670; Deep in-the-money LEAPS call (US substitute for the ASX LEPO) card</a><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m06-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../../tools/payoff-builder.html">&#9881; Payoff diagram builder</a><a href="../../tools/option-chain-explorer.html">&#9881; Option chain explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Put/Call Parity</em>, <a href="https://www.optionseducation.org/advancedconcepts/put-call-parity">https://www.optionseducation.org/advancedconcepts/put-call-parity</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Synthetic Long Stock</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/synthetic-long-stock">https://www.optionseducation.org/strategies/all-strategies/synthetic-long-stock</a> (accessed 17 December 2026).</li><li id="src-3">Options Industry Council, <em>Synthetic Short Stock</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/synthetic-short-stock">https://www.optionseducation.org/strategies/all-strategies/synthetic-short-stock</a> (accessed 17 December 2026).</li><li id="src-4">The Options Clearing Corporation, <em>Long Term Equity Anticipation Securities (LEAPS)</em>, <a href="https://www.theocc.com/clearance-and-settlement/clearing/equity-and-etf-leaps">https://www.theocc.com/clearance-and-settlement/clearing/equity-and-etf-leaps</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Equity LEAPS Options product specifications</em>, <a href="https://www.cboe.com/tradable_products/equity_indices/leaps_options/specifications">https://www.cboe.com/tradable_products/equity_indices/leaps_options/specifications</a> (accessed 17 December 2026).</li><li id="src-6">Cboe Global Markets, <em>Strategy-based Margin: margin requirements for certain options positions (Cboe Rule 10.3)</em>, <a href="https://www.cboe.com/us/options/strategy_based_margin">https://www.cboe.com/us/options/strategy_based_margin</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>Equity FLEX Options product specifications</em>, <a href="https://www.cboe.com/tradable_products/equity_indices/flex_options/specifications">https://www.cboe.com/tradable_products/equity_indices/flex_options/specifications</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-05-protective-puts-and-collars/lesson.html">&larr; Module 5: Protective puts and collars</a><a class="next" href="../module-07-stock-repair-and-share-plus-option-adjustments/lesson.html">Module 7: Stock repair and share-plus-option adjustments &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

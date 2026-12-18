@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 6: Volatility and time strategies | Options21</title>
+<meta name="description" content="Level 6 shifts you from forecasting direction to trading the gap between implied and realised movement, and the passage of time, using US stock, ETF and index options.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../index.html">Course</a> &rsaquo; Level 6: Volatility and time strategies</nav>
+<div class="kicker">Advanced stage &middot; 16-18 hours</div><h1>Level 6: Volatility and time strategies</h1><p class="lede">Level 6 shifts you from forecasting direction to trading the gap between implied and realised movement, and the passage of time, using US stock, ETF and index options.</p><div class="objectives"><h3>By the end of this level you can</h3><p>Trade straddles, strangles, butterflies, condors, calendars and diagonals against an implied-volatility view, and choose the right structure for the conditions.</p></div><h2>Modules</h2><div class="cards"><a class="card" href="module-01-long-volatility-straddles-strangles-and-guts/lesson.html"><div class="kicker">Module 1 &middot; about 20 min</div><h3>Long volatility: straddles, strangles and guts</h3><p>Buying movement rather than direction: when implied volatility is cheap relative to the move you expect, how the long straddle, strangle and guts work, and why the straddle&#x27;s break-even is the market&#x27;s expected move.</p></a><a class="card" href="module-02-short-volatility-and-the-volatility-risk-premium/lesson.html"><div class="kicker">Module 2 &middot; about 18 min</div><h3>Short volatility and the volatility risk premium</h3><p>Selling movement: how the short straddle and short strangle harvest the volatility risk premium, why their risk is a fat left tail, and why defined-risk wings matter.</p></a><a class="card" href="module-03-butterflies-and-condors/lesson.html"><div class="kicker">Module 3 &middot; about 19 min</div><h3>Butterflies and condors</h3><p>The 1-2-1 butterfly and its four-strike cousin the condor: long and short, call, put and iron versions, broken-wing, skip-strike and unbalanced variants, and how to choose wing width.</p></a><a class="card" href="module-04-time-spreads-calendars-and-term-structure/lesson.html"><div class="kicker">Module 4 &middot; about 18 min</div><h3>Time spreads: calendars and term structure</h3><p>Selling a near expiry and buying a later one: why calendars are long vega and short gamma, how front and back month implied volatility drive their price, and the term-structure risk they carry.</p></a><a class="card" href="module-05-diagonals-and-the-poor-mans-covered-call/lesson.html"><div class="kicker">Module 5 &middot; about 18 min</div><h3>Diagonals and the poor man&#x27;s covered call</h3><p>Calendars with different strikes: the diagonal spread, the poor man&#x27;s covered call built on a deep in-the-money LEAPS call, its capital efficiency, and the early-assignment risk of the short leg.</p></a><a class="card" href="module-06-event-trading-earnings-and-iv-crush/lesson.html"><div class="kicker">Module 6 &middot; about 18 min</div><h3>Event trading: earnings, macro events and IV crush</h3><p>How options price scheduled events: extracting the earnings-implied move from the term structure, why implied volatility collapses after the announcement, and how long and short volatility structures behave through an event.</p></a><a class="card" href="module-07-lizards-premium-structures-and-margin/lesson.html"><div class="kicker">Module 7 &middot; about 17 min</div><h3>Lizards, premium structures and margin</h3><p>The jade lizard and related premium structures that remove risk on one side, and how strategy-based Reg T margin, portfolio margin and a cash account treat the same short-premium trade at US brokers.</p></a><a class="card" href="module-08-choosing-the-right-volatility-structure/lesson.html"><div class="kicker">Module 8 &middot; about 17 min</div><h3>Choosing the right volatility structure</h3><p>A decision matrix for Level 6: matching the structure to implied volatility rank, the shape of the term structure and your directional bias, then checking risk, capital and events before you trade.</p></a><a class="card" href="assessment/index.html"><div class="kicker">Assessment</div><h3>Level 6 assessment</h3><p>Paper-trade one long-volatility and one short-volatility structure through a US earnings season and attribute the P&amp;L to price, time and implied volatility; 30-question quiz; eight strategy exercises with worked solutions.</p></a></div><h2>Strategy cards</h2><p>All 20 strategies in this level on the course's identical ten-point card. <a href="strategy-cards.html">Open the strategy card index</a>.</p><h2>Interactive tools</h2><div class="resources"><a href="tools/expected-move-calculator.html">&#9881; Expected move and IV crush calculator</a><a href="tools/volatility-strategy-simulator.html">&#9881; Volatility strategy P&L simulator</a><a href="tools/structure-selector.html">&#9881; Volatility structure selector</a></div><h2>How each module works</h2><p>Every module has a written lesson with diagrams, a narrated animated explainer with captions, downloadable slides with speaker notes, and narration and presenter scripts. Strategy modules link to full strategy cards. Work through the modules in order, try the tools, then complete the assessment.</p><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

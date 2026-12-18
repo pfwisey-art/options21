@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertical spread analyser | Options21</title><meta name="description" content="Vertical spread analyser for US listed options, Level 5">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Level 5 &middot; Interactive tool</div><h1>Vertical spread <em>analyser</em></h1>
+<p>Price any of the four vertical spreads from a skewed volatility curve, see its payoff, break-evens and reward-to-risk, and compare its probability of profit and expected value under the market's pricing and under your own volatility and drift forecast.</p>
+
+<div class="panel"><div class="row">
+<label>Spread<select id="type" onchange="preset()"><option value="bcs">Bull call spread (debit)</option><option value="bps_put">Bear put spread (debit)</option><option value="bullput">Bull put spread (credit)</option><option value="bearcall">Bear call spread (credit)</option></select></label>
+<label>Underlying price (US$)<input id="S" type="number" value="100" step="0.5"></label>
+<label>Leg 1 strike<input id="K1" type="number" value="100" step="1"></label>
+<label>Leg 2 strike<input id="K2" type="number" value="110" step="1"></label>
+<label>Days to expiry<input id="d" type="number" value="45" step="1"></label>
+<label>At-the-money IV (%)<input id="iv" type="number" value="25" step="0.5"></label>
+<label>Skew slope<input id="sk" type="number" value="-0.12" step="0.01"></label>
+<label>Rate (%)<input id="r" type="number" value="4" step="0.1"></label>
+</div>
+<div class="row" style="margin-top:10px">
+<label>Your volatility forecast (%)<input id="fv" type="number" value="20" step="0.5"></label>
+<label>Your drift forecast (% a year)<input id="mu" type="number" value="4" step="0.5"></label>
+<label>Contracts<input id="n" type="number" value="1" step="1" min="1"></label>
+<button onclick="run()">Analyse</button></div>
+<p class="muted">Leg 1 is the long leg for debit spreads and the short leg for credit spreads. Premiums are Black-Scholes values from a skewed implied-volatility curve: IV = ATM IV + slope &times; m + 0.10 &times; m&sup2;, where m = ln(K/S)/&radic;T. Use slope 0 for a flat curve, about &minus;0.12 for a single stock and &minus;0.20 for an index-style skew. Supports <a href="../module-03-strike-and-width-selection/lesson.html">Module 3</a> and <a href="../module-05-skew-and-verticals/lesson.html">Module 5</a>.</p></div>
+<div class="panel"><div class="stats" id="st"></div></div>
+<canvas id="cv"></canvas>
+<h2>Market pricing versus your forecast</h2>
+<div class="panel"><table id="tb"></table><p class="muted" id="note"></p></div>
+<div class="panel"><table id="cmp"></table><p class="muted">Nearby spreads with the same width, to compare probability and reward-to-risk (Module 3).</p></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function bs(S,K,T,r,v,kind){if(T<=1e-9)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function bsg(S,K,T,r,v,kind){if(T<=1e-9)T=1e-9;var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq,p=npdf(d1);
+ var delta=kind==="call"?ncdf(d1):ncdf(d1)-1;var theta=kind==="call"?(-S*p*v/(2*sq)-r*K*Math.exp(-r*T)*ncdf(d2))/365:( -S*p*v/(2*sq)+r*K*Math.exp(-r*T)*ncdf(-d2))/365;
+ return {delta:delta,gamma:p/(S*v*sq),theta:theta,vega:S*p*sq/100}}
+function skewIV(K,S,T,base,a){var m=Math.log(K/S)/Math.sqrt(T);return Math.max(base+a*m+0.10*m*m,0.6*base)}
+function money(x){if(!isFinite(x))return "Unlimited";return (x<0?"-US$":"US$")+Math.abs(x).toLocaleString("en-AU",{maximumFractionDigits:0})}
+function f2(x){return x.toFixed(2)}function pc(x){return (x*100).toFixed(1)+"%"}function v(id){return +document.getElementById(id).value}
+function payoffLeg(l,S){if(l.kind==="stock")return (S-l.prem)*l.qty*100;var iv=l.kind==="call"?Math.max(S-l.K,0):Math.max(l.K-S,0);return (iv-l.prem)*l.qty*100}
+function payoff(legs,S){var t=0;legs.forEach(function(l){t+=payoffLeg(l,S)});return t}
+function valueAt(legs,S,tau,r,dv){var t=0;legs.forEach(function(l){if(l.kind==="stock"){t+=(S-l.prem)*l.qty*100;return}var val=tau<=1e-9?(l.kind==="call"?Math.max(S-l.K,0):Math.max(l.K-S,0)):bs(S,l.K,tau,r,Math.max(l.sig+(dv||0),0.01),l.kind);t+=(val-l.prem)*l.qty*100});return t}
+function strikes(legs){var s=[];legs.forEach(function(l){if(l.kind!=="stock")s.push(l.K)});return s}
+function extremes(legs,S0){var ks=strikes(legs);var top=Math.max.apply(null,ks.concat([S0]))*2;var pts=[0].concat(ks).concat([top]);var ys=pts.map(function(s){return payoff(legs,s)});
+ var slope=payoff(legs,top+1)-payoff(legs,top);var mp=slope>1e-9?Infinity:Math.max.apply(null,ys);var ml=slope<-1e-9?-Infinity:Math.min.apply(null,ys);return [mp,ml]}
+function bes(legs,S0){var lo=0.01,hi=S0*3,n=6000,out=[],px=lo,py=payoff(legs,lo);for(var i=1;i<=n;i++){var x=lo+(hi-lo)*i/n,y=payoff(legs,x);if((py<0&&y>=0)||(py>=0&&y<0)){var b=px-py*(x-px)/(y-py);if(!out.length||Math.abs(out[out.length-1]-b)>0.02)out.push(b)}px=x;py=y}return out}
+function chart(id,lo,hi,series,marks,h){var c=document.getElementById(id),W=c.width=c.clientWidth*2,H=c.height=h||760,g=c.getContext("2d");
+ var n=300,xs=[],all=[];for(var i=0;i<=n;i++)xs.push(lo+(hi-lo)*i/n);series.forEach(function(s){s.ys=xs.map(s.f);all=all.concat(s.ys)});
+ var mn=Math.min.apply(null,all.concat([0])),mx=Math.max.apply(null,all.concat([0])),pd=(mx-mn)*0.08||1;mn-=pd;mx+=pd;var L=150,R=40,Tp=40,B=90;
+ function X(x){return L+(x-lo)/(hi-lo)*(W-L-R)}function Y(y){return Tp+(mx-y)/(mx-mn)*(H-Tp-B)}
+ g.fillStyle="#161B27";g.fillRect(0,0,W,H);g.font="22px JetBrains Mono";g.fillStyle="#8892A4";g.strokeStyle="#2A3045";g.lineWidth=1;
+ for(var k=0;k<=6;k++){var yv=mn+(mx-mn)*k/6;g.beginPath();g.moveTo(L,Y(yv));g.lineTo(W-R,Y(yv));g.stroke();g.fillText(money(yv),8,Y(yv)+7)}
+ for(var k=0;k<=8;k++){var xv=lo+(hi-lo)*k/8;g.fillText(xv.toFixed(xv<50?1:0),X(xv)-24,H-50)}
+ g.strokeStyle="#BCC5D6";g.lineWidth=2;g.beginPath();g.moveTo(L,Y(0));g.lineTo(W-R,Y(0));g.stroke();
+ (marks||[]).forEach(function(m){if(m[0]<lo||m[0]>hi)return;g.strokeStyle="#8892A4";g.setLineDash([6,6]);g.beginPath();g.moveTo(X(m[0]),Tp);g.lineTo(X(m[0]),H-B);g.stroke();g.setLineDash([]);g.fillStyle="#BCC5D6";g.fillText(m[1],X(m[0])+6,Tp+24)});
+ series.forEach(function(s,j){var lx=L+20+(j%3)*330,ly=H-34;g.strokeStyle=s.c;g.lineWidth=s.w||5;if(s.dash)g.setLineDash([14,10]);g.beginPath();xs.forEach(function(x,i){i?g.lineTo(X(x),Y(s.ys[i])):g.moveTo(X(x),Y(s.ys[i]))});g.stroke();g.setLineDash([]);
+  g.fillStyle=s.c;g.fillRect(lx,ly,26,8);g.fillStyle="#F0F2F8";g.fillText(s.label,lx+34,ly+10)})}
+function stat(lbl,val,cls){return '<div class="stat"><span class="lab">'+lbl+'</span><b class="'+(cls||"")+'">'+val+'</b></div>'}
+function logGrid(S0,T,sig,mu,n){n=n||3001;var S=[],w=[],z0=-7,tot=0;for(var i=0;i<n;i++){var z=z0+14*i/(n-1);var p=npdf(z);S.push(S0*Math.exp((mu-0.5*sig*sig)*T+sig*Math.sqrt(T)*z));w.push(p);tot+=p}return {S:S,w:w.map(function(x){return x/tot})}}
+function popEV(legs,gr){var pop=0,ev=0;for(var i=0;i<gr.S.length;i++){var y=payoff(legs,gr.S[i]);if(y>0)pop+=gr.w[i];ev+=gr.w[i]*y}return [pop,ev]}
+function probAbove(K,S,T,r,base,a){var h=Math.max(0.01,K*0.0002);var c1=bs(S,K-h,T,r,skewIV(K-h,S,T,base,a),"call"),c2=bs(S,K+h,T,r,skewIV(K+h,S,T,base,a),"call");return Math.min(1,Math.max(0,-Math.exp(r*T)*(c2-c1)/(2*h)))}
+
+
+function preset(){var t=document.getElementById("type").value;var S=v("S");var m={bcs:[100,110],bps_put:[100,90],bullput:[100,90],bearcall:[105,110]};
+ var p=m[t];document.getElementById("K1").value=(p[0]*S/100).toFixed(0);document.getElementById("K2").value=(p[1]*S/100).toFixed(0);run()}
+function legsFor(t,S,K1,K2,T,r,base,a){var kind=(t==="bcs"||t==="bearcall")?"call":"put";
+ var p1=Math.round(bs(S,K1,T,r,skewIV(K1,S,T,base,a),kind)*100)/100,p2=Math.round(bs(S,K2,T,r,skewIV(K2,S,T,base,a),kind)*100)/100;
+ var longFirst=(t==="bcs"||t==="bps_put");
+ return [{kind:kind,qty:longFirst?1:-1,K:K1,prem:p1,sig:skewIV(K1,S,T,base,a)},{kind:kind,qty:longFirst?-1:1,K:K2,prem:p2,sig:skewIV(K2,S,T,base,a)}]}
+function run(){var t=document.getElementById("type").value,S=v("S"),K1=v("K1"),K2=v("K2"),d=v("d"),T=d/365,r=v("r")/100,base=v("iv")/100,a=v("sk"),n=Math.max(1,v("n"));
+ var legs=legsFor(t,S,K1,K2,T,r,base,a);var net=legs[0].qty*legs[0].prem+legs[1].qty*legs[1].prem;var ex=extremes(legs,S),be=bes(legs,S),W=Math.abs(K2-K1)*100;
+ var bull=payoff(legs,S*3)>0;
+ var popm=be.length?probAbove(be[0],S,T,r,base,a):0;if(!bull)popm=1-popm;
+ var fm=popEV(legs,logGrid(S,T,base,r));var fy=popEV(legs,logGrid(S,T,v("fv")/100,v("mu")/100));
+ var rr=ex[1]<0?ex[0]/(-ex[1]):0;
+ document.getElementById("st").innerHTML=stat(net>=0?"Net debit per share":"Net credit per share",f2(Math.abs(net)))+stat(net>=0?"Cost":"Credit received",money(Math.abs(net)*100*n))+stat("Maximum profit",money(ex[0]*n))+stat("Maximum loss",money(ex[1]*n),"neg")+stat("Break-even",be.map(f2).join(", "))+stat("Reward-to-risk",rr.toFixed(2)+":1")+stat("Strike width",money(W));
+ chart("cv",S*0.75,S*1.25,[{label:"At expiry",c:"#F59E0B",f:function(x){return payoff(legs,x)*n}},{label:"Today (T+0)",c:"#22D3EE",dash:1,f:function(x){return valueAt(legs,x,T,r,0)*n}},{label:"Mid-life",c:"#A78BFA",dash:1,f:function(x){return valueAt(legs,x,T/2,r,0)*n}}],[[K1,"K="+K1],[K2,"K="+K2]]);
+ var rows=[["","Leg 1 ("+(legs[0].qty>0?"long ":"short ")+K1+" "+legs[0].kind+")","Leg 2 ("+(legs[1].qty>0?"long ":"short ")+K2+" "+legs[1].kind+")"],["Premium",f2(legs[0].prem),f2(legs[1].prem)],["Implied volatility",pc(legs[0].sig),pc(legs[1].sig)]];
+ document.getElementById("tb").innerHTML="<thead><tr>"+rows[0].map(function(x,i){return '<th class="'+(i?"":"l")+'">'+x+"</th>"}).join("")+"</tr></thead><tbody>"+rows.slice(1).map(function(rw){return '<tr><td class="l">'+rw[0]+"</td><td>"+rw[1]+"</td><td>"+rw[2]+"</td></tr>"}).join("")+"</tbody>"+
+  "<thead><tr><th class='l'>Distribution</th><th>Probability of profit</th><th>Expected P&amp;L at expiry</th></tr></thead><tbody>"+
+  "<tr><td class='l'>Market-implied (from the skewed prices)</td><td>"+pc(popm)+"</td><td class='muted'>about zero, apart from interest</td></tr>"+
+  "<tr><td class='l'>Lognormal, at-the-money IV "+pc(base)+", risk-neutral drift</td><td>"+pc(fm[0])+"</td><td>"+money(fm[1]*n)+"</td></tr>"+
+  "<tr><td class='l'>Your forecast: volatility "+v("fv")+"%, drift "+v("mu")+"%</td><td>"+pc(fy[0])+"</td><td class='"+(fy[1]>=0?"pos":"neg")+"'>"+money(fy[1]*n)+"</td></tr></tbody>";
+ document.getElementById("note").textContent="Expected P&L is the probability-weighted average of the expiry P&L. Under the market-implied distribution it is approximately zero because option prices are fair relative to that distribution; a difference under your forecast is an estimated edge only if your forecast is better than the market's.";
+ var wdt=K2-K1,out="<thead><tr><th class='l'>Leg 1 / leg 2 strikes</th><th>Net</th><th>Max profit</th><th>Max loss</th><th>Reward:risk</th><th>Market POP</th><th>EV, your forecast</th></tr></thead><tbody>";
+ for(var s=-2;s<=2;s++){var a1=K1+s*Math.abs(wdt)/2,a2=K2+s*Math.abs(wdt)/2;if(a1<=0)continue;var lg=legsFor(t,S,a1,a2,T,r,base,a);var nt=lg[0].qty*lg[0].prem+lg[1].qty*lg[1].prem;var e=extremes(lg,S),b=bes(lg,S);var bl=payoff(lg,S*3)>0;var pm=b.length?probAbove(b[0],S,T,r,base,a):0;if(!bl)pm=1-pm;var ev=popEV(lg,logGrid(S,T,v("fv")/100,v("mu")/100))[1];
+  out+="<tr"+(s===0?' style="background:#1C2235"':"")+'><td class="l">'+f2(a1)+" / "+f2(a2)+"</td><td>"+(nt>=0?"debit ":"credit ")+f2(Math.abs(nt))+"</td><td>"+money(e[0]*n)+"</td><td>"+money(e[1]*n)+"</td><td>"+(e[1]<0?(e[0]/(-e[1])).toFixed(2):"-")+":1</td><td>"+pc(pm)+"</td><td>"+money(ev*n)+"</td></tr>"}
+ document.getElementById("cmp").innerHTML=out+"</tbody>"}
+run();window.addEventListener("resize",run);
+
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

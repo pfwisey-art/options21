@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spread margin calculator | Options21</title><meta name="description" content="Spread margin calculator for US listed options, Level 5">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Level 5 &middot; Interactive tool</div><h1>Spread margin <em>calculator</em></h1>
+<p>Estimate the strategy-based (Reg T) requirement for verticals, ratio spreads, backspreads, ladders, risk reversals, seagulls and fences, and compare it with a portfolio-margin style stress estimate and the maximum loss at expiry.</p>
+
+<div class="panel"><div class="row">
+<label>Preset<select id="preset" onchange="loadPreset()">
+<option value="bcs">Bull call spread (debit)</option><option value="bullput">Bull put spread (credit)</option><option value="bearcall">Bear call spread (credit)</option><option value="bearput">Bear put spread (debit)</option>
+<option value="cratio">Call ratio spread 1x2</option><option value="pratio">Put ratio spread 1x2</option><option value="cback">Call backspread</option><option value="pback">Put backspread</option>
+<option value="cladder">Call ladder</option><option value="bwb">Broken-wing butterfly</option><option value="rr">Bullish risk reversal</option><option value="seagull">Seagull</option><option value="fence">Fence (shares + options)</option>
+<option value="shortput">Uncovered short put</option><option value="shortcall">Uncovered short call</option></select></label>
+<label>Underlying price (US$)<input id="S" type="number" value="100" step="0.5"></label>
+<label>Days to expiry<input id="d" type="number" value="45" step="1"></label>
+<label>At-the-money IV (%)<input id="iv" type="number" value="25" step="0.5"></label>
+<label>Skew slope<input id="sk" type="number" value="-0.12" step="0.01"></label>
+<label>Underlying type<select id="idx"><option value="0">Stock or ETF (20% uncovered)</option><option value="1">Broad-based index (15% uncovered)</option></select></label>
+<label>Portfolio margin scan (&plusmn;%)<input id="scan" type="number" value="15" step="1"></label>
+</div>
+<table style="margin-top:12px"><thead><tr><th class="l">Leg</th><th>Type</th><th>Quantity (+buy / &minus;sell)</th><th>Strike</th><th>Premium (blank = model)</th></tr></thead><tbody>
+<tr><td class="l">Leg 1</td><td><select id="k1"><option value="none">Not used</option><option value="call">Call</option><option value="put">Put</option><option value="stock">Shares (100 per unit)</option></select></td><td><input id="q1" type="number" value="0" step="1" style="width:70px"></td><td><input id="s1" type="number" value="100" step="1" style="width:90px"></td><td><input id="p1" type="number" value="" step="0.01" style="width:90px" placeholder="model"></td></tr><tr><td class="l">Leg 2</td><td><select id="k2"><option value="none">Not used</option><option value="call">Call</option><option value="put">Put</option><option value="stock">Shares (100 per unit)</option></select></td><td><input id="q2" type="number" value="0" step="1" style="width:70px"></td><td><input id="s2" type="number" value="100" step="1" style="width:90px"></td><td><input id="p2" type="number" value="" step="0.01" style="width:90px" placeholder="model"></td></tr><tr><td class="l">Leg 3</td><td><select id="k3"><option value="none">Not used</option><option value="call">Call</option><option value="put">Put</option><option value="stock">Shares (100 per unit)</option></select></td><td><input id="q3" type="number" value="0" step="1" style="width:70px"></td><td><input id="s3" type="number" value="100" step="1" style="width:90px"></td><td><input id="p3" type="number" value="" step="0.01" style="width:90px" placeholder="model"></td></tr><tr><td class="l">Leg 4</td><td><select id="k4"><option value="none">Not used</option><option value="call">Call</option><option value="put">Put</option><option value="stock">Shares (100 per unit)</option></select></td><td><input id="q4" type="number" value="0" step="1" style="width:70px"></td><td><input id="s4" type="number" value="100" step="1" style="width:90px"></td><td><input id="p4" type="number" value="" step="0.01" style="width:90px" placeholder="model"></td></tr>
+</tbody></table>
+<div class="row" style="margin-top:12px"><button onclick="priceLegs()">Price legs from the model</button><button class="ghost" onclick="run()">Recalculate</button></div>
+<p class="muted">All option legs are assumed to share one expiry. Model premiums use the skewed implied-volatility curve. Supports <a href="../module-06-ratio-spreads-backspreads-ladders-and-broken-wing-butterflies/lesson.html">Module 6</a>, <a href="../module-07-risk-reversals-seagulls-and-fences/lesson.html">Module 7</a> and <a href="../module-08-placing-spreads-as-complex-orders/lesson.html">Module 8</a>.</p></div>
+<div class="panel"><div class="stats" id="st"></div></div>
+<h2>How the Reg T requirement is built</h2>
+<div class="panel"><table id="tb"></table><p class="muted" id="note"></p></div>
+<canvas id="cv"></canvas>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function bs(S,K,T,r,v,kind){if(T<=1e-9)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function bsg(S,K,T,r,v,kind){if(T<=1e-9)T=1e-9;var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq,p=npdf(d1);
+ var delta=kind==="call"?ncdf(d1):ncdf(d1)-1;var theta=kind==="call"?(-S*p*v/(2*sq)-r*K*Math.exp(-r*T)*ncdf(d2))/365:( -S*p*v/(2*sq)+r*K*Math.exp(-r*T)*ncdf(-d2))/365;
+ return {delta:delta,gamma:p/(S*v*sq),theta:theta,vega:S*p*sq/100}}
+function skewIV(K,S,T,base,a){var m=Math.log(K/S)/Math.sqrt(T);return Math.max(base+a*m+0.10*m*m,0.6*base)}
+function money(x){if(!isFinite(x))return "Unlimited";return (x<0?"-US$":"US$")+Math.abs(x).toLocaleString("en-AU",{maximumFractionDigits:0})}
+function f2(x){return x.toFixed(2)}function pc(x){return (x*100).toFixed(1)+"%"}function v(id){return +document.getElementById(id).value}
+function payoffLeg(l,S){if(l.kind==="stock")return (S-l.prem)*l.qty*100;var iv=l.kind==="call"?Math.max(S-l.K,0):Math.max(l.K-S,0);return (iv-l.prem)*l.qty*100}
+function payoff(legs,S){var t=0;legs.forEach(function(l){t+=payoffLeg(l,S)});return t}
+function valueAt(legs,S,tau,r,dv){var t=0;legs.forEach(function(l){if(l.kind==="stock"){t+=(S-l.prem)*l.qty*100;return}var val=tau<=1e-9?(l.kind==="call"?Math.max(S-l.K,0):Math.max(l.K-S,0)):bs(S,l.K,tau,r,Math.max(l.sig+(dv||0),0.01),l.kind);t+=(val-l.prem)*l.qty*100});return t}
+function strikes(legs){var s=[];legs.forEach(function(l){if(l.kind!=="stock")s.push(l.K)});return s}
+function extremes(legs,S0){var ks=strikes(legs);var top=Math.max.apply(null,ks.concat([S0]))*2;var pts=[0].concat(ks).concat([top]);var ys=pts.map(function(s){return payoff(legs,s)});
+ var slope=payoff(legs,top+1)-payoff(legs,top);var mp=slope>1e-9?Infinity:Math.max.apply(null,ys);var ml=slope<-1e-9?-Infinity:Math.min.apply(null,ys);return [mp,ml]}
+function bes(legs,S0){var lo=0.01,hi=S0*3,n=6000,out=[],px=lo,py=payoff(legs,lo);for(var i=1;i<=n;i++){var x=lo+(hi-lo)*i/n,y=payoff(legs,x);if((py<0&&y>=0)||(py>=0&&y<0)){var b=px-py*(x-px)/(y-py);if(!out.length||Math.abs(out[out.length-1]-b)>0.02)out.push(b)}px=x;py=y}return out}
+function chart(id,lo,hi,series,marks,h){var c=document.getElementById(id),W=c.width=c.clientWidth*2,H=c.height=h||760,g=c.getContext("2d");
+ var n=300,xs=[],all=[];for(var i=0;i<=n;i++)xs.push(lo+(hi-lo)*i/n);series.forEach(function(s){s.ys=xs.map(s.f);all=all.concat(s.ys)});
+ var mn=Math.min.apply(null,all.concat([0])),mx=Math.max.apply(null,all.concat([0])),pd=(mx-mn)*0.08||1;mn-=pd;mx+=pd;var L=150,R=40,Tp=40,B=90;
+ function X(x){return L+(x-lo)/(hi-lo)*(W-L-R)}function Y(y){return Tp+(mx-y)/(mx-mn)*(H-Tp-B)}
+ g.fillStyle="#161B27";g.fillRect(0,0,W,H);g.font="22px JetBrains Mono";g.fillStyle="#8892A4";g.strokeStyle="#2A3045";g.lineWidth=1;
+ for(var k=0;k<=6;k++){var yv=mn+(mx-mn)*k/6;g.beginPath();g.moveTo(L,Y(yv));g.lineTo(W-R,Y(yv));g.stroke();g.fillText(money(yv),8,Y(yv)+7)}
+ for(var k=0;k<=8;k++){var xv=lo+(hi-lo)*k/8;g.fillText(xv.toFixed(xv<50?1:0),X(xv)-24,H-50)}
+ g.strokeStyle="#BCC5D6";g.lineWidth=2;g.beginPath();g.moveTo(L,Y(0));g.lineTo(W-R,Y(0));g.stroke();
+ (marks||[]).forEach(function(m){if(m[0]<lo||m[0]>hi)return;g.strokeStyle="#8892A4";g.setLineDash([6,6]);g.beginPath();g.moveTo(X(m[0]),Tp);g.lineTo(X(m[0]),H-B);g.stroke();g.setLineDash([]);g.fillStyle="#BCC5D6";g.fillText(m[1],X(m[0])+6,Tp+24)});
+ series.forEach(function(s,j){var lx=L+20+(j%3)*330,ly=H-34;g.strokeStyle=s.c;g.lineWidth=s.w||5;if(s.dash)g.setLineDash([14,10]);g.beginPath();xs.forEach(function(x,i){i?g.lineTo(X(x),Y(s.ys[i])):g.moveTo(X(x),Y(s.ys[i]))});g.stroke();g.setLineDash([]);
+  g.fillStyle=s.c;g.fillRect(lx,ly,26,8);g.fillStyle="#F0F2F8";g.fillText(s.label,lx+34,ly+10)})}
+function stat(lbl,val,cls){return '<div class="stat"><span class="lab">'+lbl+'</span><b class="'+(cls||"")+'">'+val+'</b></div>'}
+function logGrid(S0,T,sig,mu,n){n=n||3001;var S=[],w=[],z0=-7,tot=0;for(var i=0;i<n;i++){var z=z0+14*i/(n-1);var p=npdf(z);S.push(S0*Math.exp((mu-0.5*sig*sig)*T+sig*Math.sqrt(T)*z));w.push(p);tot+=p}return {S:S,w:w.map(function(x){return x/tot})}}
+function popEV(legs,gr){var pop=0,ev=0;for(var i=0;i<gr.S.length;i++){var y=payoff(legs,gr.S[i]);if(y>0)pop+=gr.w[i];ev+=gr.w[i]*y}return [pop,ev]}
+function probAbove(K,S,T,r,base,a){var h=Math.max(0.01,K*0.0002);var c1=bs(S,K-h,T,r,skewIV(K-h,S,T,base,a),"call"),c2=bs(S,K+h,T,r,skewIV(K+h,S,T,base,a),"call");return Math.min(1,Math.max(0,-Math.exp(r*T)*(c2-c1)/(2*h)))}
+
+
+var PRE={bcs:[["call",1,100],["call",-1,110]],bullput:[["put",-1,100],["put",1,90]],bearcall:[["call",-1,100],["call",1,110]],bearput:[["put",1,100],["put",-1,90]],
+ cratio:[["call",1,100],["call",-2,110]],pratio:[["put",1,100],["put",-2,90]],cback:[["call",-1,100],["call",2,110]],pback:[["put",-1,100],["put",2,90]],
+ cladder:[["call",1,100],["call",-1,105],["call",-1,110]],bwb:[["call",1,100],["call",-2,105],["call",1,115]],rr:[["put",-1,90],["call",1,110]],seagull:[["call",1,100],["call",-1,110],["put",-1,90]],
+ fence:[["stock",1,100],["put",1,95],["put",-1,90],["call",-1,110]],shortput:[["put",-1,95]],shortcall:[["call",-1,105]]};
+function loadPreset(){var p=PRE[document.getElementById("preset").value],S=v("S");for(var i=1;i<=4;i++){var l=p[i-1];document.getElementById("k"+i).value=l?l[0]:"none";document.getElementById("q"+i).value=l?l[1]:0;document.getElementById("s"+i).value=l?(l[0]==="stock"?S:Math.round(l[2]*S/100)):100;document.getElementById("p"+i).value=""}priceLegs()}
+function priceLegs(){var S=v("S"),T=v("d")/365,r=0.04,b=v("iv")/100,a=v("sk");for(var i=1;i<=4;i++){var k=document.getElementById("k"+i).value;if(k==="none")continue;if(k==="stock"){document.getElementById("p"+i).value=f2(S);continue}var K=v("s"+i);document.getElementById("p"+i).value=f2(bs(S,K,T,r,skewIV(K,S,T,b,a),k))}run()}
+function getLegs(){var S=v("S"),T=v("d")/365,b=v("iv")/100,a=v("sk"),legs=[];for(var i=1;i<=4;i++){var k=document.getElementById("k"+i).value,q=v("q"+i);if(k==="none"||!q)continue;var K=v("s"+i),pv=document.getElementById("p"+i).value;var prem=pv===""?(k==="stock"?S:Math.round(bs(S,K,T,0.04,skewIV(K,S,T,b,a),k)*100)/100):+pv;legs.push({kind:k,qty:q,K:K,prem:prem,sig:k==="stock"?0:skewIV(K,S,T,b,a)})}return legs}
+function nakedReq(kind,K,prem,S,idx){var pct=idx?0.15:0.20;var otm=kind==="call"?Math.max(K-S,0):Math.max(S-K,0);var mn=0.10*(kind==="call"?S:K);return 100*Math.max(prem+pct*S-otm,prem+mn)}
+function combos(n,k){var res=[];function rec(start,acc){if(acc.length===k){res.push(acc.slice());return}for(var i=start;i<n;i++){acc.push(i);rec(i+1,acc);acc.pop()}}rec(0,[]);return res}
+function mpl(units){var ks=units.map(function(u){return u.K});if(!ks.length)return 0;var pts=[0].concat(ks);var worst=0;pts.forEach(function(s){var val=0;units.forEach(function(u){val+=u.sg*(u.kind==="call"?Math.max(s-u.K,0):Math.max(u.K-s,0))});worst=Math.min(worst,val)});return -worst*100}
+function regt(legs,S,idx){var units=[],shares=0;legs.forEach(function(l){if(l.kind==="stock"){shares+=l.qty*100;return}for(var j=0;j<Math.abs(l.qty);j++)units.push({kind:l.kind,sg:l.qty>0?1:-1,K:l.K,prem:l.prem})});
+ var stockReq=0.5*S*Math.max(shares,0),covCalls=Math.max(shares,0)/100|0;
+ var longs=units.filter(function(u){return u.sg>0}),shorts=units.filter(function(u){return u.sg<0});
+ var sc=shorts.filter(function(u){return u.kind==="call"}),sp=shorts.filter(function(u){return u.kind==="put"}),lc=longs.filter(function(u){return u.kind==="call"}),lp=longs.filter(function(u){return u.kind==="put"});
+ var exC=Math.max(sc.length-lc.length-covCalls,0),exP=Math.max(sp.length-lp.length,0),covC=Math.min(covCalls,sc.length);
+ var best=null;
+ combos(sc.length,exC+covC).forEach(function(cset){combos(cset.length,covC).forEach(function(ci){var cov=ci.map(function(i){return cset[i]});var nkC=cset.filter(function(i){return cov.indexOf(i)<0});
+  combos(sp.length,exP).forEach(function(pset){var naked=0;nkC.forEach(function(i){naked+=nakedReq("call",sc[i].K,sc[i].prem,S,idx)});pset.forEach(function(i){naked+=nakedReq("put",sp[i].K,sp[i].prem,S,idx)});
+   var rest=lc.concat(lp).concat(sc.filter(function(u,i){return cset.indexOf(i)<0})).concat(sp.filter(function(u,i){return pset.indexOf(i)<0}));
+   var m=rest.some(function(u){return u.sg<0})?mpl(rest):0;var tot=m+naked;if(best===null||tot<best.tot)best={tot:tot,naked:naked,mpl:m,nkC:nkC.length+covC,nkP:pset.length,cov:covC}})})});
+ if(!best)best={tot:0,naked:0,mpl:0,cov:0};
+ var longCost=0;longs.forEach(function(u){longCost+=u.prem*100});var proceeds=0;shorts.forEach(function(u){proceeds+=u.prem*100});
+ var req=longCost+best.tot+stockReq;return {req:req,proceeds:proceeds,cash:req-proceeds,naked:best.naked,mpl:best.mpl,longCost:longCost,stock:stockReq,cov:best.cov}}
+function pmEst(legs,S,scan){var base=valueAt(legs,S,v("d")/365,0.04,0),worst=0;for(var i=0;i<=20;i++){var x=S*(1-scan/100)+(S*2*scan/100)*i/20;worst=Math.min(worst,valueAt(legs,x,v("d")/365,0.04,0)-base)}var n=0;legs.forEach(function(l){if(l.kind!=="stock")n+=Math.abs(l.qty)});return Math.max(-worst,37.5*n)}
+function run(){var S=v("S"),idx=+document.getElementById("idx").value,legs=getLegs();if(!legs.length)return;var g=regt(legs,S,idx),pm=pmEst(legs,S,v("scan")),ex=extremes(legs,S);
+ document.getElementById("st").innerHTML=stat("Reg T requirement",money(g.req))+stat("Short option proceeds",money(g.proceeds))+stat("Reg T cash needed",money(g.cash))+stat("Portfolio-margin style estimate",money(pm))+stat("Maximum loss at expiry",money(ex[1]),"neg");
+ var rows=[["Shares at 50% Reg T",g.stock],["Long options paid in full",g.longCost],["Spread portion: maximum potential loss computation",g.mpl],["Uncovered short options",(g.naked)],["Total requirement",g.req],["Less proceeds of short options",-g.proceeds],["Cash needed",g.cash]];
+ document.getElementById("tb").innerHTML="<thead><tr><th class='l'>Component</th><th>Amount</th></tr></thead><tbody>"+rows.map(function(r){return "<tr><td class='l'>"+r[0]+"</td><td>"+money(r[1])+"</td></tr>"}).join("")+"</tbody>";
+ document.getElementById("note").textContent="Strategy-based (Reg T / Cboe Rule 10.3) treatment: long options are paid in full, spreads use the maximum potential loss computation, and short options not matched by a long option of the same type (or by shares, for calls) are margined as uncovered: premium + "+(idx?"15%":"20%")+" of the underlying less the out-of-the-money amount, minimum premium + 10%. Short-option proceeds may be applied. The portfolio-margin style figure is the worst Black-Scholes loss today across the scan range, with a minimum of US$37.50 per contract. Brokers may require more, and portfolio margin accounts are subject to minimum equity rules.";}
+loadPreset.call=null;
+function drawScan(){var S=v("S"),legs=getLegs(),scan=v("scan"),T=v("d")/365;var base=valueAt(legs,S,T,0.04,0);chart("cv",S*(1-scan/100*1.3),S*(1+scan/100*1.3),[{label:"Change in value today",c:"#22D3EE",f:function(x){return valueAt(legs,x,T,0.04,0)-base}},{label:"At expiry",c:"#F59E0B",f:function(x){return payoff(legs,x)}}],[[S*(1-scan/100),"scan low"],[S*(1+scan/100),"scan high"]],700)}
+var _run=run;run=function(){_run();drawScan()};
+loadPreset();window.addEventListener("resize",run);
+
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

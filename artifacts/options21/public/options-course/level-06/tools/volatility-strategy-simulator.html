@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility strategy simulator | Options21</title><meta name="description" content="Multi-leg, multi-expiry option P&L simulator for straddles, strangles, condors, butterflies, calendars and diagonals">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; Level 6, all modules</div><h1>Volatility strategy <em>simulator</em></h1>
+<p>Pick a preset or edit the legs, then move the sliders to see how price, the passage of time and changes in implied volatility drive the P&amp;L of each Level 6 structure. Legs can have different expiries (calendars and diagonals); each leg is valued with Black-Scholes at its own remaining time.</p>
+<div class="panel"><div class="row"><label>Preset<select id="pre" onchange="preset()"></select></label><label>Underlying ($)<input id="S" type="number" value="600"></label><label>IV (%)<input id="iv" type="number" value="18" step="0.5"></label><label>Rate (%)<input id="r" type="number" value="4" step="0.1"></label></div>
+<table style="margin-top:12px" id="legs"><thead><tr><th class="l">Type</th><th>Qty (+buy / &minus;sell)</th><th>Strike</th><th>Days to expiry</th><th>Entry price</th><th></th></tr></thead><tbody></tbody></table>
+<div class="row" style="margin-top:10px"><button class="ghost" onclick="addLeg()">Add leg</button><button onclick="draw()">Update</button></div></div>
+<div class="panel"><div class="row"><label>Days elapsed: <b id="dl">0</b><input id="dd" type="range" min="0" max="30" value="0" oninput="draw()"></label><label>IV change (points): <b id="vl">0</b><input id="dv" type="range" min="-15" max="15" value="0" oninput="draw()"></label></div>
+<div class="stats" id="stats" style="margin:12px 0"></div><canvas id="cv"></canvas>
+<p class="muted" style="font-size:13px">Entry prices are Black-Scholes values at the inputs (edit them to use real quotes). One contract = 100 shares. European exercise; ignores dividends, early assignment, skew and costs.</p></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function money(x){return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{maximumFractionDigits:0})}
+
+function chart(cv,xs,series,opt){var c=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=(opt.h||380)*2;cv.style.height=(opt.h||380)+'px';c.scale(1,1);
+var L=130,R=30,Tp=30,B=80,ys=[];series.forEach(function(s){ys=ys.concat(s.y)});var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys);if(opt.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}var pd=(hi-lo)*0.08||1;lo-=pd;hi+=pd;
+var X=function(v){return L+(v-xs[0])/(xs[xs.length-1]-xs[0])*(W-L-R)},Y=function(v){return Tp+(hi-v)/(hi-lo)*(H-Tp-B)};
+c.fillStyle='#161B27';c.fillRect(0,0,W,H);c.strokeStyle='#2A3045';c.lineWidth=1;c.font='22px JetBrains Mono, monospace';c.fillStyle='#8892A4';
+for(var i=0;i<=5;i++){var v=lo+(hi-lo)*i/5,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(W-R,y);c.stroke();c.fillText(opt.fy?opt.fy(v):v.toFixed(0),8,y+7)}
+for(i=0;i<=6;i++){var xv=xs[0]+(xs[xs.length-1]-xs[0])*i/6;c.fillText(xv.toFixed(opt.xd||0),X(xv)-30,H-40)}
+if(opt.zero){c.strokeStyle='#BCC5D6';c.beginPath();c.moveTo(L,Y(0));c.lineTo(W-R,Y(0));c.stroke()}
+(opt.v||[]).forEach(function(vx){c.strokeStyle='#8892A4';c.setLineDash([4,6]);c.beginPath();c.moveTo(X(vx),Tp);c.lineTo(X(vx),H-B);c.stroke();c.setLineDash([])});
+var ly=Tp+30;series.forEach(function(s){c.strokeStyle=s.c;c.lineWidth=s.w||4;c.setLineDash(s.d||[]);c.beginPath();s.y.forEach(function(v,j){j?c.lineTo(X(xs[j]),Y(v)):c.moveTo(X(xs[j]),Y(v))});c.stroke();c.setLineDash([]);
+c.fillStyle=s.c;c.fillRect(W-R-330,ly-12,26,6);c.fillStyle='#F0F2F8';c.fillText(s.n,W-R-295,ly);ly+=32});
+c.fillStyle='#8892A4';c.fillText(opt.xl||'',W/2-150,H-8)}
+
+var P={'Long straddle':[['call',1,600,30],['put',1,600,30]],'Long strangle':[['put',1,580,30],['call',1,620,30]],'Short straddle':[['call',-1,600,30],['put',-1,600,30]],'Short strangle':[['put',-1,570,30],['call',-1,630,30]],
+'Long call butterfly':[['call',1,580,30],['call',-2,600,30],['call',1,620,30]],'Iron butterfly':[['put',1,570,30],['put',-1,600,30],['call',-1,600,30],['call',1,630,30]],'Iron condor':[['put',1,560,30],['put',-1,570,30],['call',-1,630,30],['call',1,640,30]],
+'Long call condor':[['call',1,570,30],['call',-1,590,30],['call',-1,610,30],['call',1,630,30]],'Call calendar':[['call',-1,600,30],['call',1,600,60]],'Double calendar':[['put',-1,580,30],['put',1,580,60],['call',-1,620,30],['call',1,620,60]],
+'Call diagonal':[['call',-1,620,30],['call',1,590,90]],"Poor man's covered call":[['call',1,500,365],['call',-1,630,30]],'Jade lizard':[['put',-1,580,30],['call',-1,620,30],['call',1,630,30]]};
+var legs=[];var sel=document.getElementById('pre');Object.keys(P).forEach(function(k){var o=document.createElement('option');o.textContent=k;sel.appendChild(o)});
+function g(id){return +document.getElementById(id).value}
+function preset(){var S=g('S'),iv=g('iv')/100,r=g('r')/100;legs=P[sel.value].map(function(l){var K=Math.round(l[2]/600*S);return {k:l[0],q:l[1],K:K,d:l[3],p:+bs(S,K,l[3]/365,r,iv,l[0]).toFixed(2)}});table();draw()}
+function table(){var tb=document.querySelector('#legs tbody');tb.innerHTML='';legs.forEach(function(l,i){var tr=document.createElement('tr');tr.innerHTML='<td class="l"><select data-f="k"><option'+(l.k=='call'?' selected':'')+'>call</option><option'+(l.k=='put'?' selected':'')+'>put</option></select></td><td><input data-f="q" type="number" value="'+l.q+'" style="width:70px"></td><td><input data-f="K" type="number" value="'+l.K+'" style="width:90px"></td><td><input data-f="d" type="number" value="'+l.d+'" style="width:80px"></td><td><input data-f="p" type="number" step="0.01" value="'+l.p+'" style="width:90px"></td><td><button class="ghost" data-del="1">&times;</button></td>';
+tr.querySelectorAll('[data-f]').forEach(function(e){e.onchange=function(){var f=e.dataset.f;l[f]=f=='k'?e.value:+e.value;draw()}});tr.querySelector('[data-del]').onclick=function(){legs.splice(i,1);table();draw()};tb.appendChild(tr)})}
+function addLeg(){legs.push({k:'call',q:1,K:g('S'),d:30,p:+bs(g('S'),g('S'),30/365,g('r')/100,g('iv')/100,'call').toFixed(2)});table();draw()}
+function val(S,t,iv,r){var v=0;legs.forEach(function(l){var T=Math.max(l.d-t,0)/365;v+=l.q*100*(bs(S,l.K,T,r,Math.max(iv,0.01),l.k)-l.p)});return v}
+function draw(){if(!legs.length)return;var S=g('S'),iv=g('iv')/100,r=g('r')/100,mn=Math.min.apply(null,legs.map(function(l){return l.d}));var dd=document.getElementById('dd');dd.max=mn;var t=Math.min(+dd.value,mn),dv=+document.getElementById('dv').value/100;
+document.getElementById('dl').textContent=t;document.getElementById('vl').textContent=(dv>0?'+':'')+(dv*100).toFixed(0);var xs=[];for(var i=0;i<=240;i++)xs.push(S*(0.8+0.4*i/240));
+var e=xs.map(function(x){return val(x,mn,iv,r)}),now=xs.map(function(x){return val(x,0,iv,r)}),sc=xs.map(function(x){return val(x,t,iv+dv,r)});
+var cost=legs.reduce(function(a,l){return a+l.q*l.p*100},0),h=0.01*S,greek=function(f){return f};
+var d0=(val(S+h,t,iv+dv,r)-val(S-h,t,iv+dv,r))/(2*h),g0=(val(S+h,t,iv+dv,r)-2*val(S,t,iv+dv,r)+val(S-h,t,iv+dv,r))/(h*h),th=(val(S,Math.min(t+1,mn),iv+dv,r)-val(S,t,iv+dv,r)),ve=(val(S,t,iv+dv+0.01,r)-val(S,t,iv+dv,r));
+function st(n,v){return '<div class="stat"><span class="lab">'+n+'</span><b>'+v+'</b></div>'}
+document.getElementById('stats').innerHTML=st(cost>=0?'Net debit':'Net credit',money(Math.abs(cost)))+st('Scenario P&L at $'+S,money(val(S,t,iv+dv,r)))+st('Delta (shares)',d0.toFixed(1))+st('Gamma (per $1)',g0.toFixed(2))+st('Theta ($/day)',th.toFixed(2))+st('Vega ($/IV pt)',ve.toFixed(2))+st('Min / max on chart',money(Math.min.apply(null,e))+' / '+money(Math.max.apply(null,e)));
+chart(document.getElementById('cv'),xs,[{y:e,n:'At first expiry ('+mn+'d)',c:'#F59E0B',w:5},{y:now,n:'Today, IV unchanged',c:'#BCC5D6',d:[10,8]},{y:sc,n:'Day '+t+', IV '+(dv>=0?'+':'')+(dv*100).toFixed(0)+' pts',c:'#22D3EE',w:4}],{zero:1,fy:money,xl:'Underlying price ($)',v:legs.map(function(l){return l.K}).filter(function(v,i,a){return a.indexOf(v)==i})})}
+sel.value='Long straddle';preset();window.onresize=draw;
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

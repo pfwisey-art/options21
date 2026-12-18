@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Why spreads | Options21</title>
+<meta name="description" content="Why traders combine a bought option with a sold one: defined risk, a lower cost, smaller vega and theta, and the price you pay for all of it, a capped profit.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 5: Vertical and directional spreads</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 5: Vertical and directional spreads &middot; Module 1 of 8</div><h1>Why spreads</h1><p class="lede">Why traders combine a bought option with a sold one: defined risk, a lower cost, smaller vega and theta, and the price you pay for all of it, a capped profit.</p><div class="meta"><span>About 20 minutes</span><span>Video 1:10</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain how selling a further out-of-the-money option changes a long option&#x27;s cost, break-even and maximum profit</li><li>Compare the Greeks of a single option with those of a vertical spread</li><li>Identify the price above which a long call beats a bull call spread</li><li>Map the fourteen Level 5 strategies to the market views they express</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">From a long call to a spread · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Say XYZ trades at one hundred dollars and you're bullish for the next six weeks. The one hundred call costs three seventy-four, or three hundred and seventy-four dollars a contract. Now sell the one ten call for fifty-two cents.</p>
+<p>On its own, the long call loses the premium below one hundred and gains dollar for dollar above its break-even of one hundred and three seventy-four.</p>
+<p>The short one ten call is the mirror image above one ten. It keeps the fifty-two cents unless XYZ finishes above the strike.</p>
+<p>Add them together and you get a bull call spread. It costs three twenty-two, the most it can lose. The most it can make is the ten dollar width less the cost, six hundred and seventy-eight dollars, and break-even drops to one hundred and three twenty-two.</p>
+<p>The short call also shrinks every Greek. Delta falls from fifty-four to about forty, and vega and theta are cut roughly in half, so a fall in implied volatility or a quiet week hurts far less.</p>
+<p>The price is the cap. Above one hundred and ten fifty-two, the plain call would have made more. A spread is the right tool when you have a price target, not when you're hoping for a moonshot.</p></details></div><h2 id="one-expiry-two-strikes">One expiry, two strikes</h2>
+<p>A <strong>spread</strong> is a position that combines options on the same underlying so that one leg pays for, or protects, another. Level 5 is about spreads built from strikes in <strong>one expiry</strong>: the vertical spreads and their directional relatives. A <strong>vertical spread</strong> buys one option and sells another of the same type (both calls or both puts) and the same expiry, at a different strike. The name comes from old exchange price boards, where strikes were listed vertically down the page.</p>
+<p>The Options Industry Council (OIC) describes the bull call spread as buying one call and selling another at a higher strike "to help pay the cost", which is the whole idea in one sentence <sup class="cite"><a href="#src-1">[1]</a></sup>. Everything in this level is a variation on that trade-off: give up something you think is unlikely, in exchange for something you value more.</p>
+<h2 id="a-worked-comparison-long-call-versus-bull-call-spread">A worked comparison: long call versus bull call spread</h2>
+<p>All of Level 5's teaching examples use the hypothetical stock XYZ at <strong>US$100</strong>, 45 days to expiry, a 4% interest rate, no dividends, and an implied volatility of 25% at the money that rises for lower strikes and falls for higher strikes (a <strong>volatility skew</strong>, covered in Module 5). Prices are Black-Scholes values from that curve: illustrative, not market data.</p>
+<p>You are moderately bullish: you think XYZ could reach about US$110 in six weeks.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Long 100 call</th>
+<th>Bull call spread 100/110</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Construction</td>
+<td>Buy 100 call at 3.74</td>
+<td>Buy 100 call at 3.74, sell 110 call at 0.52</td>
+</tr>
+<tr>
+<td>Net cost per contract</td>
+<td>US$374</td>
+<td>US$322</td>
+</tr>
+<tr>
+<td>Break-even at expiry</td>
+<td>US$103.74</td>
+<td>US$103.22</td>
+</tr>
+<tr>
+<td>Maximum loss</td>
+<td>US$374</td>
+<td>US$322</td>
+</tr>
+<tr>
+<td>Maximum profit</td>
+<td>Unlimited</td>
+<td>US$678 (width 10.00 − debit 3.22, × 100)</td>
+</tr>
+<tr>
+<td>Profit if XYZ is US$110 at expiry</td>
+<td>US$626</td>
+<td>US$678</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m01-call-vs-spread.png"><img src="images/m01-call-vs-spread.png" alt="Long call versus bull call spread" loading="lazy"></a><figcaption>The spread (gold) costs less, breaks even sooner and makes more than the call (teal dashed) everywhere below US$110.52. Above that price the call keeps rising while the spread's profit is capped at US$678. <a href="images/m01-call-vs-spread.svg">SVG</a></figcaption></figure>
+<p>The spread wins everywhere below <strong>US$110.52</strong>, the price at which the call's profit (S − 103.74) catches the spread's maximum of 6.78 per share. That is the core trade-off of every vertical: you sell the part of the distribution you do not expect to reach, and in return the position is cheaper and breaks even sooner. If your target is US$110, you are paying for upside beyond your target when you buy the call alone.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A debit spread's maximum loss is the debit paid; its maximum profit is the strike width minus the debit. The OIC gives the same formulas for the bull call spread: maximum gain = high strike − low strike − net premium paid, maximum loss = net premium paid <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+</blockquote>
+<h2 id="defined-risk-in-dollars-and-in-margin">Defined risk, in dollars and in margin</h2>
+<p><strong>Defined risk</strong> means the worst case is known when you enter. For a debit spread it is simply what you paid. For a credit spread (Module 2) it is the strike width less the credit received. Compare that with an uncovered short option, where the loss can run far beyond the premium; the OCC's disclosure document warns that writers of uncovered calls face unlimited risk <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p>Defined risk also shows up in the margin rules. Under the strategy-based rules in the Cboe Margin Manual, a spread is margined with a <strong>maximum potential loss computation</strong>: the long leg must be paid for in full, and the requirement is the most the combined position can lose at expiry, provided the long leg expires with or after the short leg <sup class="cite"><a href="#src-3">[3]</a></sup>. For the 100/110 bull call spread that means paying the US$374 for the long call, applying the US$52 received for the short call, and putting up nothing further: US$322 in total, exactly the maximum loss. Brokers may set higher house requirements, and some only give spread treatment when both legs share an expiry <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> If you trade US options through a US broker from Australia, you will be asked for an options approval level. Spreads normally need a higher level than buying calls and puts, but a lower level than uncovered writing, because the risk is defined. Brokers must approve the account and deliver the OCC's disclosure document before you trade options <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+</blockquote>
+<h2 id="the-spread-shrinks-every-greek">The spread shrinks every Greek</h2>
+<p>Selling the 110 call offsets part of each Greek of the long 100 call. The figures below are position Greeks for one contract at entry, from the same Black-Scholes model.</p>
+<table>
+<thead>
+<tr>
+<th>Greek (one contract)</th>
+<th>Long 100 call</th>
+<th>Bull call spread 100/110</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Delta (share equivalent)</td>
+<td>+54.0</td>
+<td>+40.5</td>
+</tr>
+<tr>
+<td>Gamma (delta change per US$1)</td>
+<td>+4.52</td>
+<td>+1.78</td>
+</tr>
+<tr>
+<td>Theta (US$ per calendar day)</td>
+<td>−4.42</td>
+<td>−2.38</td>
+</tr>
+<tr>
+<td>Vega (US$ per 1 IV point)</td>
+<td>+13.94</td>
+<td>+6.34</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m01-greeks-compare.png"><img src="images/m01-greeks-compare.png" alt="Greeks of a call and a spread" loading="lazy"></a><figcaption>Every Greek is smaller for the spread. Vega falls by more than half and theta by almost half, while delta keeps three quarters of its size, so the spread is mostly a bet on direction. <a href="images/m01-greeks-compare.svg">SVG</a></figcaption></figure>
+<p>The useful result is the ratio. The spread keeps about <strong>75% of the call's delta</strong> but only about <strong>45% of its vega</strong> and <strong>54% of its theta</strong>. Per dollar of directional exposure, you are paying much less for time and volatility. The OIC makes the same qualitative point: time decay hurts a bull call spread "though not as much as it does a plain long call position", and the volatility impact is slight <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="why-that-matters-volatility-and-time">Why that matters: volatility and time</h2>
+<p>Two things erode a long option even when you are right on direction: <strong>time decay</strong> and a <strong>fall in implied volatility</strong>, for example after an earnings announcement. The spread reduces both.</p>
+<figure><a href="images/m01-iv-drop.png"><img src="images/m01-iv-drop.png" alt="Effect of a volatility drop" loading="lazy"></a><figcaption>If implied volatility falls 10 points the day after entry, the call loses US$139 at an unchanged price of US$100 while the spread loses US$90. The dotted lines show the post-drop P&amp;L across prices. <a href="images/m01-iv-drop.svg">SVG</a></figcaption></figure>
+<p>With XYZ unchanged at US$100:</p>
+<ul>
+<li>If implied volatility falls <strong>10 points</strong> straight after entry, the call loses about <strong>US$139</strong> and the spread about <strong>US$90</strong>.</li>
+<li>After <strong>14 days</strong> with no change in price or volatility, the call has lost about <strong>US$67</strong> and the spread about <strong>US$40</strong>.</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Expected move versus target. Suppose your analysis says XYZ will drift to US$108 over six weeks. At US$108 at expiry the call makes 108 − 103.74 = 4.26 per share (US$426), and the spread makes 108 − 103.22 = 4.78 per share (US$478). Being right on a moderate target pays more with the spread, and being wrong costs US$52 less.</p>
+</blockquote>
+<h2 id="the-price-of-all-this-a-capped-profit">The price of all this: a capped profit</h2>
+<p>The short call is an obligation. If XYZ rallies to US$130, the long call alone would make US$2,626 but the spread still makes only US$678. That cap is permanent: it does not matter how far the stock runs. A spread is the right tool when you have a <strong>target</strong>; a long option is the right tool when the size of the move matters more than its likelihood.</p>
+<p>There are other costs to keep in mind:</p>
+<ul>
+<li><strong>Two bid-ask spreads.</strong> Each leg has its own bid and ask, so trading a spread can cost more in slippage than one option. Module 8 shows how complex orders, priced as one net amount, reduce this <sup class="cite"><a href="#src-5">[5]</a></sup>.</li>
+<li><strong>Assignment risk on the short leg.</strong> The short call is American-style on US stocks and ETFs, so it can be assigned early, most often just before an ex-dividend date <sup class="cite"><a href="#src-6">[6]</a></sup>. Module 8 covers what happens and why the long leg still protects you.</li>
+<li><strong>Expiry risk.</strong> The OIC notes that holding a spread into expiry adds risk, especially if the stock is close to the short strike <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+</ul>
+<h2 id="the-level-5-family">The Level 5 family</h2>
+<p>Once you see a spread as "buy what you believe, sell what you don't", the rest of the level follows.</p>
+<figure><a href="images/m01-family.png"><img src="images/m01-family.png" alt="The Level 5 spread family" loading="lazy"></a><figcaption>Fourteen strategies in three groups: the four verticals; ratios, backspreads, ladders and broken-wing butterflies, which unbalance the legs; and risk reversals, seagulls and fences, which use the volatility skew to fund a directional view. <a href="images/m01-family.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Modules 2 to 5</strong> cover the four verticals: why a debit spread and a credit spread at the same strikes are nearly the same position, how to choose strikes and width using probability and expected value, how a spread behaves through time, and how the volatility skew changes the pricing.</li>
+<li><strong>Module 6</strong> unbalances the legs: 1x2 ratio spreads, backspreads, ladders and broken-wing butterflies.</li>
+<li><strong>Module 7</strong> uses the skew to fund a directional view: risk reversals, seagulls and fences.</li>
+<li><strong>Module 8</strong> covers execution: complex orders, legging risk and early assignment of the short leg.</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the Multi-leg P&amp;L simulator, load a 100 call, then add a short 110 call. Watch the T+0 curve flatten and the Greeks shrink.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A vertical spread buys one option and sells another of the same type and expiry at a different strike; the sold option pays for part of the bought one <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li>For a debit spread, maximum loss is the debit and maximum profit is the width minus the debit; in the example the 100/110 bull call spread risks US$322 to make US$678.</li>
+<li>The spread keeps most of the delta but roughly halves theta and vega, so time decay and a drop in implied volatility hurt far less.</li>
+<li>The cost is a capped profit: above US$110.52 the plain call would have done better, so spreads suit a price target, not a moonshot.</li>
+<li>Strategy-based margin for a spread is its maximum potential loss, with the long leg paid in full, provided the long leg expires with or after the short <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/multi-leg-pnl-simulator.html">&#9881; Multi-leg P&amp;L simulator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Bull Call Spread (Debit Call Spread)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread">https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread</a> (accessed 17 December 2026).</li><li id="src-2">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Margin Manual (strategy-based margin requirements, including spread maximum potential loss computation)</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-4">FINRA, <em>Rule 2360. Options</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360">https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Cboe Titanium US Options Complex Book Process (technical specification)</em>, <a href="https://www.cboe.com/document/tech-spec/document/technical-specifications/cboe-titanium-u.s.-options-complex-book-process">https://www.cboe.com/document/tech-spec/document/technical-specifications/cboe-titanium-u.s.-options-complex-book-process</a> (accessed 17 December 2026).</li><li id="src-6">Options Industry Council, <em>Options Assignment (FAQ)</em>, <a href="https://www.optionseducation.org/referencelibrary/faq/options-assignment">https://www.optionseducation.org/referencelibrary/faq/options-assignment</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 5 overview</a><a class="next" href="../module-02-debit-versus-credit-verticals/lesson.html">Module 2: Debit versus credit verticals &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

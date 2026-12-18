@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Debit versus credit verticals | Options21</title>
+<meta name="description" content="The four vertical spreads, why a debit spread and a credit spread on the same strikes are almost the same position, and how to choose between them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 5: Vertical and directional spreads</a> &rsaquo; Module 2</nav>
+<div class="kicker">Level 5: Vertical and directional spreads &middot; Module 2 of 8</div><h1>Debit versus credit verticals</h1><p class="lede">The four vertical spreads, why a debit spread and a credit spread on the same strikes are almost the same position, and how to choose between them.</p><div class="meta"><span>About 20 minutes</span><span>Video 1:05</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Construct the bull call, bear put, bull put and bear call spreads and state their maximum profit, loss and break-even</li><li>Use put-call parity to show why a debit call spread and a credit put spread on the same strikes differ only by interest</li><li>Explain a box spread and what it reveals about vertical pricing</li><li>Choose between the debit and credit version of a view using assignment, dividend, margin and liquidity considerations</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m02-poster.png" playsinline><track kind="captions" src="media/m02-captions.vtt" srclang="en" label="English" default><source src="media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Debit or credit: the same view twice · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>There are four vertical spreads. Two are bullish and two are bearish, and each view can be built with calls or with puts, as a debit or as a credit.</p>
+<p>Here's the bull call spread from Module 1. Buy the one hundred call, sell the one ten call, and pay three twenty-two.</p>
+<p>Now the bull put spread on the same strikes. Sell the one ten put, buy the one hundred put, and collect six seventy-three. The two lines almost sit on top of each other.</p>
+<p>Why? Put-call parity. The debit you pay plus the credit you receive equals the ten dollar width, discounted at the interest rate. The only difference is interest, about five dollars a contract.</p>
+<p>Buy the call spread and the matching put spread together and you get a box. It pays exactly ten dollars at expiry whatever happens, so its price is pinned to the present value of ten dollars.</p>
+<p>So the choice between debit and credit comes down to practicalities: which short leg is out of the money, assignment and dividend risk, margin, and which strikes have the tighter quotes.</p></details></div><h2 id="four-spreads-two-views">Four spreads, two views</h2>
+<p>There are exactly four vertical spreads. Each directional view can be built with calls or with puts, and one version is paid for (a <strong>debit spread</strong>) while the other pays you (a <strong>credit spread</strong>). The OIC lists all four as standard strategies <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<table>
+<thead>
+<tr>
+<th>Spread</th>
+<th>Construction</th>
+<th>View</th>
+<th>Net premium</th>
+<th>Maximum loss</th>
+<th>Maximum profit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bull call</td>
+<td>Buy lower call, sell higher call</td>
+<td>Moderately bullish</td>
+<td>Debit</td>
+<td>Debit</td>
+<td>Width − debit</td>
+</tr>
+<tr>
+<td>Bear put</td>
+<td>Buy higher put, sell lower put</td>
+<td>Moderately bearish</td>
+<td>Debit</td>
+<td>Debit</td>
+<td>Width − debit</td>
+</tr>
+<tr>
+<td>Bull put</td>
+<td>Sell higher put, buy lower put</td>
+<td>Neutral to bullish</td>
+<td>Credit</td>
+<td>Width − credit</td>
+<td>Credit</td>
+</tr>
+<tr>
+<td>Bear call</td>
+<td>Sell lower call, buy higher call</td>
+<td>Neutral to bearish</td>
+<td>Credit</td>
+<td>Width − credit</td>
+<td>Credit</td>
+</tr>
+</tbody>
+</table>
+<p>A simple rule identifies each one: in a <strong>bull</strong> spread you are long the lower strike, and in a <strong>bear</strong> spread you are long the higher strike, whichever option type you use.</p>
+<figure><a href="images/m02-four-verticals.png"><img src="images/m02-four-verticals.png" alt="The four vertical spreads" loading="lazy"></a><figcaption>The four verticals on XYZ with strikes 100 and 110. The two bullish spreads (left) have almost identical shapes, and so do the two bearish spreads (right), even though one of each pair is a debit and the other a credit. <a href="images/m02-four-verticals.svg">SVG</a></figcaption></figure>
+<h2 id="the-worked-example-strikes-100-and-110">The worked example: strikes 100 and 110</h2>
+<p>Using the Level 5 teaching stock (XYZ at US$100, 45 days, 4% rate, skewed implied volatility; illustrative prices), the four options trade at: 100 call 3.74, 110 call 0.52, 100 put 3.25, 110 put 9.98.</p>
+<table>
+<thead>
+<tr>
+<th>Spread</th>
+<th>Trade</th>
+<th>Net</th>
+<th>Max profit</th>
+<th>Max loss</th>
+<th>Break-even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bull call 100/110</td>
+<td>Buy 100C, sell 110C</td>
+<td>Pay 3.22</td>
+<td>US$678</td>
+<td>US$322</td>
+<td>US$103.22</td>
+</tr>
+<tr>
+<td>Bull put 110/100</td>
+<td>Sell 110P, buy 100P</td>
+<td>Receive 6.73</td>
+<td>US$673</td>
+<td>US$327</td>
+<td>US$103.27</td>
+</tr>
+<tr>
+<td>Bear put 110/100</td>
+<td>Buy 110P, sell 100P</td>
+<td>Pay 6.73</td>
+<td>US$327</td>
+<td>US$673</td>
+<td>US$103.27</td>
+</tr>
+<tr>
+<td>Bear call 100/110</td>
+<td>Sell 100C, buy 110C</td>
+<td>Receive 3.22</td>
+<td>US$322</td>
+<td>US$678</td>
+<td>US$103.22</td>
+</tr>
+</tbody>
+</table>
+<p>The bull call spread and the bull put spread differ by <strong>US$5</strong> in maximum profit and loss and by <strong>5 cents</strong> in break-even. The bearish pair is the mirror image. That is not a coincidence.</p>
+<h2 id="why-put-call-parity">Why: put-call parity</h2>
+<p><strong>Put-call parity</strong> (Level 2) says that for European options with the same strike and expiry, C − P = S − K·e^(−rT). Apply it at both strikes and subtract, and the stock price drops out:</p>
+<p>(C₁₀₀ − C₁₁₀) + (P₁₁₀ − P₁₀₀) = (110 − 100) × e^(−rT)</p>
+<p>In words: <strong>the call spread debit plus the put spread credit equals the present value of the strike width.</strong> Check it with our prices: 3.22 + 6.73 = <strong>9.95</strong>, and 10 × e^(−0.04 × 45/365) = <strong>9.95</strong>. Both spreads pay up to the same 10-point width at expiry; the only difference is that one collects money up front and the other pays it, so they differ by the interest on that money, about US$5 per contract over 45 days.</p>
+<figure><a href="images/m02-parity.png"><img src="images/m02-parity.png" alt="Parity between debit and credit spreads" loading="lazy"></a><figcaption>The bull call spread (gold) and the bull put spread (teal dashed) on the same strikes almost coincide. The small gap is interest on the 10-point width for 45 days. <a href="images/m02-parity.svg">SVG</a></figcaption></figure>
+<p>For American-style options on stocks and ETFs the relationship holds approximately rather than exactly, because early exercise and dividends add small differences. Index options such as SPX are European-style, so there parity is exact apart from the dividend yield.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Same strikes, same expiry, same direction: a debit spread and a credit spread are close substitutes. Choose between them for practical reasons, not because one is "income" and the other "speculation".</p>
+</blockquote>
+<h2 id="the-box-spread">The box spread</h2>
+<p>Buy the bull call spread and the bear put spread on the same strikes. The bear put spread is the bull put spread reversed, so together the payoffs cancel except for one thing: the position pays exactly the width at expiry, whatever the stock does. This is a <strong>long box</strong>.</p>
+<figure><a href="images/m02-box.png"><img src="images/m02-box.png" alt="Box spread" loading="lazy"></a><figcaption>Bull call 100/110 plus bear put 110/100 is a long box: it costs 3.22 + 6.73 = 9.95 and always pays 10.00 at expiry, a riskless US$5 profit that is simply interest. <a href="images/m02-box.svg">SVG</a></figcaption></figure>
+<p>Because a box is riskless, its price is pinned to the present value of the width. That is why vertical spread prices across strikes stay consistent: if a call spread became too cheap relative to the matching put spread, a trader could buy the box below its present value and lock in more than the risk-free rate. The Cboe Margin Manual has its own entries for long and short box spreads, and allows margin of 50% of the exercise price differential on certain long boxes <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Boxes on American-style stock options are not truly riskless: early assignment of a short leg can break the box apart and leave you with a stock position and financing you did not plan for. Boxes used as financing tools are normally done on European-style index options such as SPX.</p>
+</blockquote>
+<h2 id="choosing-debit-or-credit-in-practice">Choosing debit or credit in practice</h2>
+<p>If the two versions are nearly the same position, what decides? Four practical points.</p>
+<p><strong>1. Where the short leg sits.</strong> In the bull call 100/110 the short 110 call is out of the money; in the bull put 110/100 the short 110 put is <strong>in the money</strong> by US$10. An in-the-money short option has little time value, so it is more likely to be assigned early. The OIC explains that a put holder may exercise early when the interest earned from being short the stock exceeds the put's remaining extrinsic value <sup class="cite"><a href="#src-6">[6]</a></sup>. Most traders therefore build a bullish spread with calls when the strikes are above the market and with puts when they are below, so that the short leg is out of the money either way.</p>
+<p><strong>2. Dividends.</strong> Early exercise of calls clusters just before ex-dividend dates. OIC notes that a deep in-the-money call is a candidate for early exercise when its extrinsic value is less than the coming dividend, and that assignment risk rises just before the ex-dividend date for short calls and just after it for short puts <sup class="cite"><a href="#src-6">[6]</a></sup><sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<p><strong>3. Margin and cash.</strong> A debit spread is paid in full and needs no further margin. A credit spread ties up the strike width, with the credit applied against it: the Cboe Margin Manual's maximum potential loss computation, plus the long leg paid in full <sup class="cite"><a href="#src-5">[5]</a></sup>. For the bull put 110/100 that is US$1,000 + US$325 − US$998 = <strong>US$327</strong> of cash, exactly the maximum loss. The capital at risk is the same in both versions.</p>
+<figure><a href="images/m02-risk-reward.png"><img src="images/m02-risk-reward.png" alt="Risk and reward of the four verticals" loading="lazy"></a><figcaption>Capital at risk (red) and maximum profit (green) for each vertical. Each debit spread and its matching credit spread differ by only US$5. <a href="images/m02-risk-reward.svg">SVG</a></figcaption></figure>
+<p><strong>4. Liquidity.</strong> Use the strikes and option type with the tighter bid-ask spreads and more open interest. Out-of-the-money options are usually more actively traded than deep in-the-money ones, which points the same way as the assignment argument.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> An Australian holding a US credit spread overnight in Perth cannot react to an assignment until the US session reopens. OIC explains that exercise and assignment notices are processed after the close, and by the time you learn of an assignment the window to exercise your long option that session has usually closed <sup class="cite"><a href="#src-6">[6]</a></sup>. Keeping the short leg out of the money, and closing threatened short legs before 4:00 pm ET (5:00 am AWST the next day while the US is on standard time), avoids most surprises.</p>
+</blockquote>
+<h2 id="reading-a-verticals-greeks">Reading a vertical's Greeks</h2>
+<p>Both bullish spreads have the same delta (about +40.5 shares), gamma and vega at entry, because each strike's call and put have the same gamma and vega. Their theta differs slightly (−2.38 against −2.49 dollars a day) because of the interest component. For any vertical:</p>
+<ul>
+<li><strong>Delta</strong> has the sign of the view: positive for bull spreads, negative for bear spreads.</li>
+<li><strong>Vega and gamma</strong> depend on where the market sits relative to the strikes. Near the long strike the spread is long gamma and vega; near the short strike it is short gamma and vega (Module 4 shows this in detail).</li>
+<li><strong>Theta</strong> is roughly the opposite of gamma: a spread that is long gamma pays time decay; one that is short gamma collects it.</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> In the Vertical spread analyser, price a bull call spread and the bull put spread on the same strikes. Add the debit of one to the credit of the other and compare with the discounted width.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>There are four verticals: bull call and bear put (debits) and bull put and bear call (credits); in a bull spread you own the lower strike, in a bear spread the higher.</li>
+<li>By put-call parity, the call spread debit plus the put spread credit on the same strikes equals the present value of the width, so the two versions differ only by interest.</li>
+<li>A long box (bull call plus bear put on the same strikes) pays the width at expiry and is priced at its present value, which keeps vertical prices consistent.</li>
+<li>Choose debit or credit on practical grounds: keep the short leg out of the money, watch ex-dividend dates, compare margin and pick the more liquid strikes <sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+<li>For a credit spread, strategy-based margin is the width less the credit, the same capital at risk as the matching debit spread <sup class="cite"><a href="#src-5">[5]</a></sup>.</li>
+</ul>
+<h2 id="strategy-cards-in-this-module">Strategy cards in this module</h2>
+<p>Each strategy below has a full 10-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time, assignment risks, Reg T and portfolio margin, trade management, and a worked US example.</p>
+<ul>
+<li><a href="card-bull-call-spread.html">Bull call spread strategy card</a></li>
+<li><a href="card-bear-put-spread.html">Bear put spread strategy card</a></li>
+<li><a href="card-bull-put-spread.html">Bull put spread strategy card</a></li>
+<li><a href="card-bear-call-spread.html">Bear call spread strategy card</a></li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m02-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/multi-leg-pnl-simulator.html">&#9881; Multi-leg P&amp;L simulator</a><a href="../tools/vertical-spread-analyser.html">&#9881; Vertical spread analyser</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Bull Call Spread (Debit Call Spread)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread">https://www.optionseducation.org/strategies/all-strategies/bull-call-spread-debit-call-spread</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Bear Put Spread</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/bear-put-spread">https://www.optionseducation.org/strategies/all-strategies/bear-put-spread</a> (accessed 17 December 2026).</li><li id="src-3">Options Industry Council, <em>Bull Put Spread (Credit Put Spread)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/bull-put-spread-credit-put-spread">https://www.optionseducation.org/strategies/all-strategies/bull-put-spread-credit-put-spread</a> (accessed 17 December 2026).</li><li id="src-4">Options Industry Council, <em>Bear Call Spread (Credit Call Spread)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/bear-call-spread-credit-call-spread">https://www.optionseducation.org/strategies/all-strategies/bear-call-spread-credit-call-spread</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Margin Manual (strategy-based margin requirements, including spread maximum potential loss computation)</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-6">Options Industry Council, <em>September Office Hours FAQs: Volatility Crush, Assignment Risk and Vertical Spreads (October 2026)</em>, <a href="https://www.optionseducation.org/news/september-office-hours-faqs-volatility-crush,-assignment-risk-and-vertical-spreads">https://www.optionseducation.org/news/september-office-hours-faqs-volatility-crush,-assignment-risk-and-vertical-spreads</a> (accessed 17 December 2026).</li><li id="src-7">Options Industry Council, <em>Options Assignment (FAQ)</em>, <a href="https://www.optionseducation.org/referencelibrary/faq/options-assignment">https://www.optionseducation.org/referencelibrary/faq/options-assignment</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-01-why-spreads/lesson.html">&larr; Module 1: Why spreads</a><a class="next" href="../module-03-strike-and-width-selection/lesson.html">Module 3: Strike and width selection &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

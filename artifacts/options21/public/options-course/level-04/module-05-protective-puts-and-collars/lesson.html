@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Protective puts and collars | Options21</title>
+<meta name="description" content="The cost of portfolio insurance, choosing the put strike, zero-cost collars, rolling a collar, and using collars on a concentrated holding.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 4: Single-leg and stock-plus-option strategies</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 4: Single-leg and stock-plus-option strategies &middot; Module 5 of 7</div><h1>Protective puts and collars</h1><p class="lede">The cost of portfolio insurance, choosing the put strike, zero-cost collars, rolling a collar, and using collars on a concentrated holding.</p><div class="meta"><span>About 28 minutes</span><span>Video 1:08</span><span>3 diagrams</span><span>3 strategy cards</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate the cost of protective puts and compare strikes and tenors</li><li>Build a collar and a zero-cost collar and state the floor and cap</li><li>Roll a collar up after a rally</li><li>Apply a collar to a concentrated holding and explain the trade-offs</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Insuring a share position · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A protective put is insurance for shares you own. You keep all the upside, and the put sets a floor under your losses.</p>
+<p>Own 100 XYZ at $100 and buy the 95 put for $2.41. Below $95 your losses stop, apart from the premium and the first five dollars.</p>
+<p>But insurance is expensive if you keep buying it. Close strikes and short tenors can cost well over ten percent a year when rolled.</p>
+<p>A collar pays for the put by selling a call. Here the 110 call brings in $1.89, cutting the net cost to $0.52, in exchange for capping gains at $110.</p>
+<p>Side by side: the protective put keeps the upside, the collar gives it up, and both put a floor under the shares.</p>
+<p>If the stock rallies, roll the collar up. Close the old strikes and open new ones higher, lifting both the floor and the cap.</p>
+<p>Cboe benchmarks these ideas with its PPUT, CLL and CLLZ indices. Choose the floor first, then decide how much upside to sell.</p></details></div><h2 id="a-put-as-insurance">A put as insurance</h2>
+<p>A <strong>protective put</strong> (called a <strong>married put</strong> when the shares and put are bought together) is the options equivalent of an insurance policy. You own the shares and buy a put: if the stock falls below the strike, the put gains dollar for dollar and your loss stops. If the stock rises, you keep all the upside, less the premium <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>Like any insurance, it has three terms:</p>
+<ul>
+<li><strong>The deductible</strong>: the distance from the current price down to the strike.</li>
+<li><strong>The premium</strong>: what you pay for the cover.</li>
+<li><strong>The term</strong>: the time to expiry.</li>
+</ul>
+<p>Throughout this module XYZ is at US$100, options have 90 days to expiry and IV is 25%. Prices are Black-Scholes values, illustrative and not market data.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Own 100 XYZ at US$100 and buy one 95 put for 2.41 (US$241). At expiry the worst case is (95 − 100 − 2.41) × 100 = <strong>-US$741</strong>, however far XYZ falls. Break-even is 102.41. Upside is unlimited.</p>
+</blockquote>
+<h2 id="the-cost-of-insurance">The cost of insurance</h2>
+<p>The cheapest-looking puts are not always cheap, and the most protective are expensive. Rolled continuously, puts cost a meaningful share of the expected return on shares:</p>
+<table>
+<thead>
+<tr>
+<th>Put strike</th>
+<th>Days</th>
+<th>Premium</th>
+<th>Cost as % of stock</th>
+<th>Annualised cost if rolled</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 (at the money)</td>
+<td>30</td>
+<td>2.69</td>
+<td>2.7%</td>
+<td>32.7%</td>
+</tr>
+<tr>
+<td>100 (at the money)</td>
+<td>90</td>
+<td>4.45</td>
+<td>4.5%</td>
+<td>18.0%</td>
+</tr>
+<tr>
+<td>95 (5% out of the money)</td>
+<td>30</td>
+<td>0.90</td>
+<td>0.9%</td>
+<td>11.0%</td>
+</tr>
+<tr>
+<td>95 (5% out of the money)</td>
+<td>90</td>
+<td>2.41</td>
+<td>2.4%</td>
+<td>9.8%</td>
+</tr>
+<tr>
+<td>90 (10% out of the money)</td>
+<td>30</td>
+<td>0.19</td>
+<td>0.2%</td>
+<td>2.3%</td>
+</tr>
+<tr>
+<td>90 (10% out of the money)</td>
+<td>90</td>
+<td>1.12</td>
+<td>1.1%</td>
+<td>4.5%</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m05-insurance-cost.png"><img src="images/m05-insurance-cost.png" alt="The cost of insurance" loading="lazy"></a><figcaption>Annualised cost of protective puts on XYZ, as a percentage of the share price, if bought repeatedly. At-the-money monthly puts are the most expensive to keep rolling; far out-of-the-money puts are cheap but only protect against large falls. <a href="images/m05-insurance-cost.svg">SVG</a></figcaption></figure>
+<p>Two patterns stand out. Moving the strike further out of the money cuts the cost sharply but raises the deductible. Longer tenors cost less per year than rolling short ones, because time value decays fastest near expiry. Cboe's <strong>PPUT</strong> index tracks the S&amp;P 500 with a monthly 5% out-of-the-money put <sup class="cite"><a href="#src-2">[2]</a></sup>, a useful benchmark for how a permanent put programme has performed against the plain index.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Permanent protection is rarely worth its cost. Protective puts are most useful for a defined risk window, such as an earnings report, a period when you cannot monitor the market, or a holding you are not permitted or willing to sell yet.</p>
+</blockquote>
+<h2 id="choosing-the-put-strike">Choosing the put strike</h2>
+<p>Start from the loss you can accept. If a fall of more than 5% plus the premium would force you to sell, a 95 strike matches that tolerance. If you only fear a crash, a 90 or 85 strike gives catastrophe cover for much less. A strike above the current price (an in-the-money put) is effectively converting most of the share position into a put option: little upside, high cost.</p>
+<p>Margin rules recognise the hedge. For shares hedged with an American-style put, the maintenance requirement is the lower of 10% of the put strike plus any out-of-the-money amount, or 25% of the stock value <sup class="cite"><a href="#src-3">[3]</a></sup>. For 100 XYZ with the 95 put that is US$1,450, compared with 25% of US$10,000 unhedged.</p>
+<h2 id="the-collar">The collar</h2>
+<p>A <strong>collar</strong> pays for the put by selling an out-of-the-money call against the same shares. You keep a floor, give up gains above the call strike, and pay much less, or nothing <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Own 100 XYZ at US$100, buy the 95 put for 2.41 and sell the 110 call for 1.89. Net debit: 0.52 per share. At expiry the floor is (95 − 100 − 0.52) × 100 = <strong>-US$552</strong> and the cap is (110 − 100 − 0.52) × 100 = <strong>US$948</strong>.</p>
+</blockquote>
+<figure><a href="images/m05-pp-vs-collar.png"><img src="images/m05-pp-vs-collar.png" alt="Protective put versus collar" loading="lazy"></a><figcaption>Shares only (dashed), protective put (teal) and collar (gold). Both hedges put a floor under the shares; the collar gives up gains above 110 in return for a much lower cost. <a href="images/m05-pp-vs-collar.svg">SVG</a></figcaption></figure>
+<p>Cboe's <strong>CLL</strong> index tracks a collar on the S&amp;P 500 that buys 5% out-of-the-money quarterly puts and sells 10% out-of-the-money monthly calls <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<h3 id="the-zero-cost-collar">The zero-cost collar</h3>
+<p>Choose the call strike so its premium equals the put's. With these inputs, the 95 put (2.41) is paid for by the 108 call (2.38), a net cost of 0.03. The trade-off is a lower cap. In real markets equity puts usually trade at higher implied volatility than calls (<strong>skew</strong>, Level 2), so the zero-cost call strike is often closer to the current price than a flat-volatility model suggests.</p>
+<p>A variation sells a further out-of-the-money put to cheapen the protection. Cboe's <strong>CLLZ</strong> index buys a put 2.5% out of the money, sells one 5% out of the money, and sells a call that pays for that put spread <sup class="cite"><a href="#src-6">[6]</a></sup>. Protection then covers only the band between the two put strikes; Level 5 calls this structure a <strong>fence</strong>.</p>
+<h2 id="rolling-a-collar">Rolling a collar</h2>
+<p>Suppose XYZ rallies to US$112 with 30 days left. The 110 call is now worth 4.49 and the 95 put only 0.02: your gains above 110 are capped and the floor is far below. To <strong>roll up</strong>, close both legs and open a new 90-day collar, say buying the 105 put (2.26) and selling the 125 call (1.74). Including the cost of buying back the in-the-money call, the roll is a net debit of -US$499.</p>
+<figure><a href="images/m05-roll-collar.png"><img src="images/m05-roll-collar.png" alt="Rolling a collar up" loading="lazy"></a><figcaption>After the rally, the original 95/110 collar (red) is replaced by a 105/125 collar (green). The floor rises from 95 to 105 and the cap from 110 to 125, with all cash flows included. <a href="images/m05-roll-collar.svg">SVG</a></figcaption></figure>
+<p>Rolling locks in part of the rally as a higher floor. The cost is the buy-back of the in-the-money call, which you pay because the old cap was reached.</p>
+<h2 id="collars-on-a-concentrated-holding">Collars on a concentrated holding</h2>
+<p>Collars are widely used by investors with a large position in one stock, such as employee shares or an inheritance, who cannot or do not want to sell. Consider 2,000 XYZ worth US$200,000. Twenty 95/110 collars set a floor at about -US$11,040 for 90 days, at a net cost of 0.52 per share, and keep the shares (and the dividends) in your hands.</p>
+<p>Points to weigh:</p>
+<ul>
+<li><strong>Assignment on the short calls</strong> sells shares, which may be the very sale the collar was meant to avoid. Monitor ex-dividend dates and roll in-the-money calls before them <sup class="cite"><a href="#src-7">[7]</a></sup>.</li>
+<li><strong>Liquidity.</strong> Twenty contracts in a liquid name is routine; in a thinly traded stock, use limit orders and consider spreading entries over time.</li>
+<li><strong>Tax.</strong> A collar does not normally sell your shares, but assignment does. Rules vary by jurisdiction; get advice before collaring a large holding.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> For an Australian investor holding US shares, the floor is in US dollars. A fall in USD against AUD still reduces the value in Australian dollars even if the collar holds. Currency hedging is a separate decision. Tax treatment of options used as hedges is general information only; consult a registered tax agent.</p>
+<p><strong>Try it.</strong> The <a href="../tools/collar-builder.html">protective put and collar builder</a> calculates floor, cap, net cost and break-even for any put and call strikes, with a payoff chart. The strategy cards cover a <a href="card-protective-put.html">SPY protective put</a>, an <a href="card-collar.html">AAPL collar</a> and a <a href="card-zero-cost-collar.html">SPY zero-cost collar</a>.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A protective put sets a floor under shares and keeps the upside, at the cost of the premium <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li>Rolled continuously, puts are expensive; they are most useful for defined risk windows.</li>
+<li>A collar sells a call to pay for the put, trading upside for a cheaper floor <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+<li>Roll a collar up after a rally to lift both the floor and the cap.</li>
+<li>Cboe's PPUT, CLL and CLLZ indices benchmark these programmes <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+</ul><h2>Strategy cards</h2><div class="cards"><a class="card" href="card-protective-put.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Protective put (married put)</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a><a class="card" href="card-collar.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Collar</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a><a class="card" href="card-zero-cost-collar.html"><div class="kicker">Strategy card &middot; 10 points</div><h3>Zero-cost collar</h3><p>Outlook, construction and complex order, payoff with T+0 and mid-life curves, Greeks, IV and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p></a></div><h2>Resources</h2><div class="resources"><a href="card-protective-put.html">&#9670; Protective put (married put) card</a><a href="card-collar.html">&#9670; Collar card</a><a href="card-zero-cost-collar.html">&#9670; Zero-cost collar card</a><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/collar-builder.html">&#9881; Protective put and collar builder</a><a href="../tools/margin-calculator.html">&#9881; Reg T margin calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Protective Put (Married Put)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/protective-put-married-put">https://www.optionseducation.org/strategies/all-strategies/protective-put-married-put</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Indices, <em>Cboe S&amp;P 500 5% Put Protection Index (PPUT) methodology</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/PPUT_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/PPUT_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Options Industry Council, <em>Collar (Protective Collar)</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar">https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar</a> (accessed 17 December 2026).</li><li id="src-5">Cboe, <em>CBOE S&amp;P 500 95-110 Collar Index (CLL) description</em>, <a href="https://cdn.cboe.com/resources/indices/documents/newcollardescriptionoct1909.pdf">https://cdn.cboe.com/resources/indices/documents/newcollardescriptionoct1909.pdf</a> (accessed 17 December 2026).</li><li id="src-6">Cboe Global Indices, <em>Cboe Zero-Cost Put Spread Collar Indices methodology (CLLZ)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_Zero-Cost_Put_Spread_Collar_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_Zero-Cost_Put_Spread_Collar_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-7">Options Industry Council, <em>Exercising Options (early exercise and assignment)</em>, <a href="https://www.optionseducation.org/optionsoverview/exercising-options">https://www.optionseducation.org/optionsoverview/exercising-options</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-cash-secured-puts-and-the-wheel/lesson.html">&larr; Module 4: Cash-secured puts and the wheel</a><a class="next" href="../module-06-synthetics-and-stock-replacement/lesson.html">Module 6: Synthetics and stock replacement &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>
