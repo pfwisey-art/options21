@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OCC option symbol decoder | Options21</title><meta name="description" content="Decode and build 21-character OCC (OSI) option symbols for US-listed options">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+
+<div class="lab">Interactive tool</div><h1>OCC option symbol <em>decoder</em></h1>
+<p>Every US-listed option has a 21-character symbol defined by the Options Clearing Corporation's Options Symbology Initiative: a root of up to six characters (padded with spaces), the expiry as YYMMDD, C or P, and the strike × 1,000 as eight digits. Paste a symbol to decode it, or build one from its parts.</p>
+<div class="panel"><h2 style="margin-top:0">Decode</h2>
+<div class="row"><label>OCC symbol (spaces optional)<input id="sym" size="30" class="mono" value="AAPL  270115C00230000"></label><button onclick="decode()">Decode</button></div>
+<div id="out" style="margin-top:14px"></div></div>
+<div class="panel"><h2 style="margin-top:0">Build</h2>
+<div class="row"><label>Root<input id="b_root" size="8" class="mono" value="SPY"></label><label>Expiry<input id="b_exp" type="date" value="2027-06-30"></label>
+<label>Type<select id="b_type"><option value="C">Call</option><option value="P">Put</option></select></label><label>Strike<input id="b_k" type="number" step="0.5" value="600"></label><button onclick="build()">Build symbol</button></div>
+<p id="bout" class="mono" style="font-size:22px;color:var(--gold2);margin:14px 0 0"></p></div>
+<div class="panel"><h2 style="margin-top:0">Practice</h2><p>Decode each symbol, then click to check.</p><table id="prac"><thead><tr><th class="l">Symbol</th><th class="l">Your answer</th><th class="l">Answer</th></tr></thead><tbody></tbody></table></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function bs(S,K,T,r,v,kind,q){q=q||0;if(T<=0){return kind==="call"?Math.max(S-K,0):Math.max(K-S,0)}var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r-q+v*v/2)*T)/(v*sq),d2=d1-v*sq;
+ if(kind==="call")return S*Math.exp(-q*T)*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2);return K*Math.exp(-r*T)*ncdf(-d2)-S*Math.exp(-q*T)*ncdf(-d1)}
+function bsDelta(S,K,T,r,v,kind){if(T<=0)return kind==="call"?(S>K?1:0):(S<K?-1:0);var d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*Math.sqrt(T));return kind==="call"?ncdf(d1):ncdf(d1)-1}
+function money(x,dp){dp=dp===undefined?0:dp;var s=Math.abs(x).toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp});return (x<0?"-$":"$")+s}
+function pad(n,w){n=String(n);while(n.length<w)n="0"+n;return n}
+
+var INDEX={"SPX":"S&P 500 index: AM-settled (third-Friday) series, European, cash-settled","SPXW":"S&P 500 index weeklys/dailies: PM-settled, European, cash-settled","XSP":"Mini-SPX (S&P 500 ÷ 10): European, cash-settled","NDX":"Nasdaq-100 index: AM-settled, European, cash-settled","NDXP":"Nasdaq-100 index: PM-settled, European, cash-settled","RUT":"Russell 2000 index: AM-settled, European, cash-settled","RUTW":"Russell 2000 index weeklys: PM-settled, European, cash-settled","VIX":"Cboe Volatility Index: European, cash-settled (Level 7)","VIXW":"Cboe Volatility Index weeklys: European, cash-settled (Level 7)"};
+var MONTHS=["January","February","March","April","May","June","July","August","September","October","November","December"],DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+function parse(s){s=s.toUpperCase().replace(/\s+$/,"");var m=s.match(/^([A-Z0-9]{1,6})\s*(\d{6})([CP])(\d{8})$/);if(!m)return null;
+ var y=2000+parseInt(m[2].slice(0,2),10),mo=parseInt(m[2].slice(2,4),10),d=parseInt(m[2].slice(4,6),10),dt=new Date(Date.UTC(y,mo-1,d));
+ if(dt.getUTCMonth()!==mo-1||dt.getUTCDate()!==d)return {err:"Invalid expiry date"};
+ return {root:m[1],date:dt,type:m[3],strike:parseInt(m[4],10)/1000}}
+function nth(dt){var d=dt.getUTCDate();return Math.floor((d-1)/7)+1}
+function describe(p){var dt=p.date,dstr=DAYS[dt.getUTCDay()]+" "+dt.getUTCDate()+" "+MONTHS[dt.getUTCMonth()]+" "+dt.getUTCFullYear();
+ var third=dt.getUTCDay()===5&&nth(dt)===3?" (third Friday: standard monthly expiry)":"";var notes=[];var base=p.root.replace(/\d+$/,"");
+ if(/\d$/.test(p.root)&&!INDEX[p.root])notes.push("The root ends in a number, which usually means an <b>adjusted, non-standard contract</b> after a corporate action. Check the OCC Information Memo for the deliverable: it may not be 100 shares.");
+ if(INDEX[p.root])notes.push(INDEX[p.root]+". Multiplier US$100 per index point.");else if(!/\d$/.test(p.root))notes.push("Equity or ETF option: normally 100 shares per contract, American-style, physically settled (T+1).");
+ var mult=INDEX[p.root]?100:100;var name=(p.type==="C"?"call":"put");
+ return '<table><tbody><tr><td class="l lab">Root</td><td class="l mono">'+p.root+'</td></tr><tr><td class="l lab">Expiry</td><td class="l">'+dstr+third+'</td></tr><tr><td class="l lab">Type</td><td class="l">'+(p.type==="C"?"Call (right to buy)":"Put (right to sell)")+'</td></tr><tr><td class="l lab">Strike</td><td class="l mono">'+p.strike.toLocaleString("en-AU",{minimumFractionDigits:2})+'</td></tr><tr><td class="l lab">Plain English</td><td class="l">'+p.root+" "+MONTHS[dt.getUTCMonth()].slice(0,3)+" "+dt.getUTCDate()+" '"+String(dt.getUTCFullYear()).slice(2)+" "+p.strike+" "+name+'</td></tr><tr><td class="l lab">Notes</td><td class="l">'+notes.join("<br>")+'</td></tr></tbody></table>'}
+function decode(){var p=parse(document.getElementById("sym").value);var o=document.getElementById("out");if(!p){o.innerHTML='<p class="neg">Not a valid OSI symbol. Format: ROOT (1-6) + YYMMDD + C/P + 8-digit strike × 1000.</p>';return}if(p.err){o.innerHTML='<p class="neg">'+p.err+'</p>';return}o.innerHTML=describe(p)}
+function osi(root,y,m,d,t,k){var r=(root.toUpperCase()+"      ").slice(0,6);return r+pad(y%100,2)+pad(m,2)+pad(d,2)+t+pad(Math.round(k*1000),8)}
+function build(){var root=document.getElementById("b_root").value.trim(),e=document.getElementById("b_exp").value,t=document.getElementById("b_type").value,k=parseFloat(document.getElementById("b_k").value);
+ if(!root||root.length>6||!e||!(k>0)||k>=100000){document.getElementById("bout").textContent="Check inputs (root 1-6 characters, strike below 100,000)";return}var a=e.split("-");document.getElementById("bout").textContent=osi(root,+a[0],+a[1],+a[2],t,k).replace(/ /g,"\u00a0")}
+var PR=["SPY   270319C00600000","QQQ   261231P00480000","SPXW  261218P05800000","TSLA  270115C00350000","NVDA  270618P00120000","IWM   270115C00225000","AAPL1 270115C00150000","XSP   270129P00575000","MSFT  280121C00500000","GLD   270917P00250500"];
+var tb=document.querySelector("#prac tbody");PR.forEach(function(s,i){var tr=document.createElement("tr");tr.innerHTML='<td class="l mono">'+s.replace(/ /g,"&nbsp;")+'</td><td class="l"><input size="34" placeholder="e.g. SPY 19 Mar 2027 600 call"></td><td class="l"><button class="ghost" data-i="'+i+'">Show answer</button></td>';tb.appendChild(tr)});
+tb.addEventListener("click",function(e){if(e.target.tagName!=="BUTTON")return;var p=parse(PR[+e.target.dataset.i]);e.target.parentNode.innerHTML=describe(p)});
+decode();build();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

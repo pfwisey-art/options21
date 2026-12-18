@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10: Contract adjustments for corporate actions | Options21</title>
+<meta name="description" content="How OCC adjusts options for splits, reverse splits, special dividends, spin-offs and mergers, and how adjusted series are created, named and quoted.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 10</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 10 of 11</div><h1>Contract adjustments for corporate actions</h1><p class="lede">How OCC adjusts options for splits, reverse splits, special dividends, spin-offs and mergers, and how adjusted series are created, named and quoted.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:01</span><span>2 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain why and how OCC adjusts option contracts</li><li>Calculate the terms after whole-number and fractional splits</li><li>Apply the special dividend adjustment rule</li><li>Recognise adjusted series and check their deliverables</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m10-poster.png" playsinline><track kind="captions" src="media/m10-captions.vtt" srclang="en" label="English" default><source src="media/m10-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m10-animation.mp4">Download the video</a>.</video><div class="vcap">Adjusting for a split · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>When a company splits its shares, pays a special dividend or is taken over, the options on its stock are adjusted so that neither holders nor writers gain or lose unfairly.</p>
+<p>In a two-for-one split, one two-hundred strike call becomes two one-hundred strike calls, each still for one hundred shares. Total exercise value stays at twenty thousand dollars.</p>
+<p>In a three-for-two split, you keep one contract. The strike falls from sixty to forty, and the contract now delivers one hundred and fifty shares. Still six thousand dollars in total.</p>
+<p>Because the deliverable is no longer one hundred shares, the option gets a new root with a number, like XYZ one. Check the deliverable before trading any adjusted series.</p>
+<p>Ordinary dividends aren't adjusted. A special dividend of at least twelve dollars fifty per contract usually reduces the strike by the dividend amount.</p>
+<p>OCC publishes every adjustment in an Information Memo. That memo is the authoritative source.</p></details></div><h2 id="why-contracts-are-adjusted">Why contracts are adjusted</h2>
+<p>Corporate actions such as stock splits, special dividends, spin-offs and mergers change the number or value of shares an option was written on. If the contract terms were left alone, an option holder or writer could be unfairly helped or harmed by an event that has nothing to do with the market. So OCC adjusts the terms of affected options to preserve the economic value of positions as closely as possible <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>Adjustment decisions for US-listed options are made by OCC's adjustment panel, and OCC publishes each decision in an <strong>Information Memo</strong> on its website, usually before the effective date. Information memos are the authoritative source for any adjustment; broker notices summarise them.</p>
+<h2 id="what-can-change">What can change</h2>
+<p>An adjustment can change one or more of:</p>
+<ul>
+<li><strong>the number of contracts</strong> you hold,</li>
+<li><strong>the strike price</strong>,</li>
+<li><strong>the deliverable</strong> (the number of shares, or the shares plus cash or other securities, delivered on exercise), and therefore the <strong>multiplier</strong>,</li>
+<li><strong>the option symbol</strong>: adjusted, non-standard contracts get a numeral added to the root, such as XYZ1, then XYZ2 for a later adjustment <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+</ul>
+<h2 id="stock-splits-and-reverse-splits">Stock splits and reverse splits</h2>
+<p><strong>Whole-number splits</strong> (2-for-1, 3-for-1, 4-for-1 and so on) are usually handled by increasing the number of contracts and dividing the strike, so the contracts stay standard with 100 shares each.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example: 2-for-1 split.</strong> You hold 1 XYZ 200 call (100 shares). After a 2-for-1 split you hold <strong>2 XYZ 100 calls</strong>, each for 100 shares. Total exercise value is unchanged: 1 × 200 × 100 = US$20,000 before, and 2 × 100 × 100 = US$20,000 after.</p>
+</blockquote>
+<p><strong>Fractional splits</strong> (such as 3-for-2) and <strong>reverse splits</strong> usually change the deliverable instead. The number of contracts stays the same, the strike is divided by the split ratio, and each contract now delivers a non-standard number of shares.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example: 3-for-2 split.</strong> You hold 1 XYZ 60 call. After a 3-for-2 split you still hold <strong>1 contract</strong>, now on the adjusted root XYZ1, with a strike of 60 ÷ 1.5 = <strong>US$40</strong> and a deliverable of <strong>150 shares</strong>. Exercise value: 40 × 150 = US$6,000, the same as 60 × 100 before.</p>
+<p><strong>Worked example: 1-for-10 reverse split.</strong> You hold 1 XYZ 5 put. After a 1-for-10 reverse split the deliverable becomes <strong>10 new shares</strong> per contract and the strike stays at US$5 per <em>old</em> share. Exercise now delivers 10 new shares for US$500 in total (equivalent to US$50 per new share). The strike is not multiplied by 10; instead the contract delivers fewer shares for the same total exercise price. Always read the OCC memo for the exact terms.</p>
+</blockquote>
+<figure><a href="images/m10-split-adjustments.png"><img src="images/m10-split-adjustments.png" alt="Split adjustments compared" loading="lazy"></a><figcaption>A 2-for-1 split doubles the number of contracts and halves the strike. A 3-for-2 split keeps one contract, divides the strike by 1.5 and changes the deliverable to 150 shares. <a href="images/m10-split-adjustments.svg">SVG</a></figcaption></figure>
+<h2 id="cash-dividends">Cash dividends</h2>
+<p><strong>Ordinary cash dividends are not adjusted for.</strong> A dividend paid under a company's regular dividend policy, whatever its size, is treated as ordinary, and option prices already reflect expected dividends <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<p><strong>Special (non-ordinary) cash dividends</strong> generally are adjusted, but only if the amount is at least <strong>US$12.50 per contract</strong> (12.5 cents per share on a standard contract). The usual adjustment reduces the strike price by the dividend amount on the ex-date <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example: special dividend.</strong> XYZ declares a one-off special dividend of US$3.00 per share. A 50 call is adjusted to a strike of <strong>US$47</strong> on the ex-date, still for 100 shares. Before the dividend the call was in the money by (S − 50); after the stock drops by about US$3 on the ex-date it is in the money by about (S − 3 − 47), the same amount.</p>
+</blockquote>
+<h2 id="spin-offs-rights-and-other-distributions">Spin-offs, rights and other distributions</h2>
+<p>When a company spins off a subsidiary or distributes other securities, the usual adjustment is to change the <strong>deliverable</strong> to include the distributed securities. For example, after a spin-off of one share of NewCo for every two XYZ shares, each XYZ option might deliver 100 XYZ shares plus 50 NewCo shares, with the strike unchanged. Rights offerings are adjusted when the rights have value. Each case is set out in its OCC memo.</p>
+<h2 id="mergers-takeovers-and-schemes">Mergers, takeovers and schemes</h2>
+<p>When a company is acquired:</p>
+<ul>
+<li><strong>For cash:</strong> the deliverable becomes the cash amount per share × 100. Once the deal closes, the options are effectively a claim on fixed cash, and they normally have their expirations accelerated so that they expire soon after the merger closes.</li>
+<li><strong>For shares of the acquirer:</strong> the deliverable becomes the acquirer's shares at the exchange ratio, for example 100 XYZ shares replaced by 75 ACQ shares.</li>
+<li><strong>For a mix of cash and shares:</strong> the deliverable becomes the mix.</li>
+</ul>
+<p>Takeover announcements also cause big jumps in the target's share price, which is a major gap risk for uncovered call writers (Module 9).</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australian takeovers are often done by scheme of arrangement. In the US most acquisitions are mergers approved by shareholders or tender offers. Either way, the principle is the same: OCC adjusts the option's deliverable to whatever a shareholder receives.</p>
+</blockquote>
+<h2 id="how-adjusted-series-are-created-and-quoted">How adjusted series are created and quoted</h2>
+<p>After an adjustment:</p>
+<ul>
+<li>The adjusted series continue to trade under the new root (for example XYZ1) until they expire, but exchanges generally <strong>do not list new expiries</strong> in adjusted series. New standard series (XYZ, 100 shares) are listed alongside them.</li>
+<li>Adjusted options often become <strong>illiquid</strong>, with wider spreads, because traders prefer standard series.</li>
+<li>Price quotes are still per "unit", but the dollar value of a quote must be multiplied by the new deliverable. A broker may show the multiplier as 150 rather than 100, or show a deliverable of "100 XYZ + 50 NEWCO".</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Always check the deliverable before trading an option with a numeral in its root. An XYZ1 call priced at 2.00 is not necessarily a US$200 contract.</p>
+</blockquote>
+<figure><a href="images/m10-special-dividend.png"><img src="images/m10-special-dividend.png" alt="A special dividend adjustment" loading="lazy"></a><figcaption>A US$3.00 special dividend: the strike of a 50 call is reduced to 47, so the intrinsic value is the same before and after the ex-date drop. <a href="images/m10-special-dividend.svg">SVG</a></figcaption></figure>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>OCC adjusts options for corporate actions to preserve value, announced in OCC Information Memos.</li>
+<li>Whole-number splits increase contracts and reduce strikes; fractional and reverse splits change the deliverable and add a numeral to the root.</li>
+<li>Ordinary dividends are not adjusted; special dividends of at least US$12.50 per contract usually reduce the strike.</li>
+<li>Mergers and spin-offs change the deliverable to whatever shareholders receive.</li>
+<li>Adjusted series are non-standard and often illiquid; check the deliverable before trading.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m10-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../../tools/occ-symbol-decoder.html">&#9881; OCC option symbol decoder</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-2">The Options Clearing Corporation, <em>Information Memo #26853: Contract Adjustments and the Options Symbology Initiative</em>, <a href="https://infomemo.theocc.com/infomemos?number=26853">https://infomemo.theocc.com/infomemos?number=26853</a> (accessed 17 December 2026).</li><li id="src-3">The Options Clearing Corporation, <em>Information Memo #54262: Changes to Cash Dividend Adjustment Policies, Guidelines (6 March 2024)</em>, <a href="https://infomemo.theocc.com/infomemos?number=54262">https://infomemo.theocc.com/infomemos?number=54262</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-09-why-use-options-and-what-can-go-wrong/lesson.html">&larr; Module 9: Why use options, and what can go wrong</a><a class="next" href="../module-11-disclosure-documents/lesson.html">Module 11: Disclosure documents &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

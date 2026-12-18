@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7: Historical (realised) volatility | Options21</title>
+<meta name="description" content="How to measure the volatility a stock actually delivered: close-to-close, Parkinson, Garman-Klass and Yang-Zhang estimators, annualisation, and volatility cones, worked on real SPY data.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 7</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 7 of 11</div><h1>Historical (realised) volatility</h1><p class="lede">How to measure the volatility a stock actually delivered: close-to-close, Parkinson, Garman-Klass and Yang-Zhang estimators, annualisation, and volatility cones, worked on real SPY data.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:02</span><span>2 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate and annualise close-to-close realised volatility</li><li>Compare the Parkinson, Garman-Klass and Yang-Zhang estimators and their blind spots</li><li>Choose a lookback window to match an option&#x27;s life</li><li>Read a volatility cone and place current volatility in context</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m07-poster.png" playsinline><track kind="captions" src="media/m07-captions.vtt" srclang="en" label="English" default><source src="media/m07-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m07-animation.mp4">Download the video</a>.</video><div class="vcap">Measuring realised volatility · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Realised volatility measures how much a price actually moved. It's the yardstick for judging whether options are cheap or expensive.</p>
+<p>Take daily log returns, find their standard deviation, and multiply by the square root of two hundred and fifty-two. For SPY over the last month, that's about twenty-eight percent.</p>
+<p>A quick rule: divide annual volatility by sixteen to get the typical daily move. Twenty-eight percent means moves of about one point eight percent a day.</p>
+<p>Range estimators use the high and low as well. They're more efficient, but they can't see overnight gaps. Recently, much of SPY's movement happened overnight.</p>
+<p>A volatility cone puts the number in context. Short windows swing wildly. Long windows stay in a narrow band, because volatility mean-reverts.</p>
+<p>SPY's thirty-day volatility sits at the ninety-fifth percentile since twenty sixteen. History says it tends to fall back, but not when.</p></details></div><h2 id="measuring-what-a-stock-actually-did">Measuring what a stock actually did</h2>
+<p><strong>Historical</strong> or <strong>realised volatility</strong> measures how much a price has actually moved over a past window. It is the yardstick for judging implied volatility: if options imply 24% but the stock has been moving at 15%, the options are pricing in more movement than recent history shows, and the question becomes whether that is justified. This module covers the four standard estimators, how to annualise them, and volatility cones.</p>
+<h2 id="close-to-close-volatility">Close-to-close volatility</h2>
+<p>The classic estimator uses daily closing prices only <sup class="cite"><a href="#src-1">[1]</a></sup>:</p>
+<ol>
+<li>Compute daily log returns: rₜ = ln(Pₜ ÷ Pₜ₋₁).</li>
+<li>Take their sample standard deviation over the window (for example the last 20 or 30 trading days).</li>
+<li><strong>Annualise</strong> by multiplying by √252, the approximate number of trading days in a US year.</li>
+</ol>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Over the 21 trading days to 16 December 2026, SPY's daily log returns had a standard deviation of <strong>1.71%</strong>. Annualised: 1.71% × √252 = <strong>27.2%</strong> <sup class="cite"><a href="#src-2">[2]</a></sup>. Using the last 30 returns instead gives <strong>28.4%</strong>. Both are historical figures from adjusted daily bars.</p>
+</blockquote>
+<p>Why √252? Volatility scales with the square root of time when returns are independent, so a daily standard deviation becomes an annual one by multiplying by the square root of the number of periods. A one-day move of 1% corresponds to about 16% annualised, a handy rule: <strong>annual vol ÷ 16 ≈ daily move</strong>. Implied volatilities are usually quoted on the same annual basis, so the two can be compared directly.</p>
+<h2 id="range-based-estimators">Range-based estimators</h2>
+<p>Closing prices throw away information. A day that swings 3% intraday and closes unchanged shows zero close-to-close movement. <strong>Range estimators</strong> use the high, low and open as well, which makes them statistically more efficient: they need fewer days for the same accuracy <sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup><sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<table>
+<thead>
+<tr>
+<th>Estimator</th>
+<th>Uses</th>
+<th>Strength</th>
+<th>Weakness</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Close-to-close</td>
+<td>Closes</td>
+<td>Simple; matches how options settle</td>
+<td>Noisy; ignores intraday range</td>
+</tr>
+<tr>
+<td>Parkinson (1980)</td>
+<td>High, low</td>
+<td>About five times more efficient than close-to-close</td>
+<td>Ignores overnight gaps and drift</td>
+</tr>
+<tr>
+<td>Garman-Klass (1980)</td>
+<td>Open, high, low, close</td>
+<td>More efficient again</td>
+<td>Still ignores overnight gaps</td>
+</tr>
+<tr>
+<td>Yang-Zhang (2000)</td>
+<td>Prior close, open, high, low, close</td>
+<td>Handles overnight gaps and drift</td>
+<td>More complex</td>
+</tr>
+</tbody>
+</table>
+<p>The formulas, each averaged over the window and multiplied by 252 before taking the square root:</p>
+<ul>
+<li><strong>Parkinson:</strong> σ² = [ln(H/L)]² ÷ (4·ln 2)</li>
+<li><strong>Garman-Klass:</strong> σ² = 0.5·[ln(H/L)]² − (2·ln 2 − 1)·[ln(C/O)]²</li>
+<li><strong>Yang-Zhang:</strong> σ² = σ²(overnight) + k·σ²(open-to-close) + (1 − k)·σ²(Rogers-Satchell), with k = 0.34 ÷ (1.34 + (n + 1)/(n − 1))</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> For SPY over the 30 trading days to 16 December 2026: close-to-close <strong>28.4%</strong>, Parkinson <strong>19.2%</strong>, Garman-Klass <strong>17.7%</strong>, Yang-Zhang <strong>25.8%</strong>. The two pure range estimators are much lower because a large part of SPY's recent movement happened <strong>overnight</strong>, in gaps between one day's close and the next day's open, which they cannot see. Yang-Zhang adds the overnight component back and lands close to the close-to-close figure.</p>
+</blockquote>
+<figure><a href="images/m07-estimators.png"><img src="images/m07-estimators.png" alt="Four volatility estimators for SPY" loading="lazy"></a><figcaption>30-day realised volatility of SPY by four estimators, 2024 to 16 December 2026 (adjusted daily bars, historical data). The estimators agree on the big picture but diverge when overnight gaps dominate. <a href="images/m07-estimators.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> No estimator is "right". Choose one, use it consistently, and remember that close-to-close is what an option holder actually experiences at expiry, while overnight gaps are exactly the risk that range estimators miss.</p>
+</blockquote>
+<h2 id="choosing-a-lookback">Choosing a lookback</h2>
+<p>Short windows (10 to 20 days) react quickly but are noisy; long windows (60 to 252 days) are stable but slow. A sensible habit is to match the window to the option: compare a 30-day option's IV with 20 to 30 day realised volatility, and a six-month option's IV with longer windows.</p>
+<h2 id="volatility-cones">Volatility cones</h2>
+<p>A single realised-volatility number has no context. Is 28% high for SPY? A <strong>volatility cone</strong> answers that by showing, for each lookback length, the historical range of realised volatility: minimum, 25th percentile, median, 75th percentile and maximum <sup class="cite"><a href="#src-6">[6]</a></sup><sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<figure><a href="images/m07-vol-cone.png"><img src="images/m07-vol-cone.png" alt="SPY volatility cone" loading="lazy"></a><figcaption>SPY close-to-close realised volatility by lookback window, January 2016 to 16 December 2026 (historical data). Bands show the min-max and 25th-75th percentile ranges, the line is the median, and gold dots mark the readings on 16 December 2026. <a href="images/m07-vol-cone.svg">SVG</a></figcaption></figure>
+<p>Read the cone from left to right:</p>
+<ul>
+<li>The cone is <strong>wide at short lookbacks</strong> and <strong>narrow at long ones</strong>: short-window volatility swings from below 4% to over 80%, while one-year volatility stays between about 7% and 33%. Over long periods volatility <strong>mean-reverts</strong>.</li>
+<li>On 16 December 2026, SPY's 30-day realised volatility of <strong>28.4%</strong> sat at the <strong>95th percentile</strong> of all 30-day readings since 2016, far above the median of 12.4%. The 252-day reading of <strong>15.5%</strong> was close to its median of 14.9%.</li>
+</ul>
+<p>That combination, short-term volatility far above long-term, is typical after a sharp sell-off. History says short-window volatility tends to fall back towards the median, but it says nothing about when.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Realised volatility is backward-looking. An earnings report, Fed meeting or index event inside the option's life can make the next month nothing like the last. Always check the calendar before comparing realised and implied volatility.</p>
+<p><strong>Try it.</strong> The implied volatility and expected move calculator has a realised-volatility panel: paste a column of closing prices (for example from your broker) and it returns close-to-close volatility for your chosen window, ready to compare with IV.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Realised volatility is the annualised standard deviation of past log returns; multiply daily volatility by √252.</li>
+<li>Range estimators (Parkinson, Garman-Klass) are more efficient but miss overnight gaps; Yang-Zhang includes them.</li>
+<li>Match the lookback to the option's life when comparing realised and implied volatility.</li>
+<li>Volatility cones show whether current realised volatility is high or low for each lookback; volatility mean-reverts over long horizons.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m07-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/iv-expected-move.html">&#9881; Realised volatility calculator (in the IV and expected move tool)</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson)</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917</a> (accessed 17 December 2026).</li><li id="src-2">Alpaca Markets, <em>Historical Stock Data API (consolidated SIP daily bars used for the realised volatility examples)</em>, <a href="https://docs.alpaca.markets/docs/historical-stock-data-1">https://docs.alpaca.markets/docs/historical-stock-data-1</a> (accessed 17 December 2026).</li><li id="src-3">Michael Parkinson, <em>The Extreme Value Method for Estimating the Variance of the Rate of Return, Journal of Business 53(1), 1980</em>, <a href="https://www.jstor.org/stable/2352357">https://www.jstor.org/stable/2352357</a> (accessed 17 December 2026).</li><li id="src-4">Mark B. Garman and Michael J. Klass, <em>On the Estimation of Security Price Volatilities from Historical Data, Journal of Business 53(1), 1980</em>, <a href="https://doi.org/10.1086/296072">https://doi.org/10.1086/296072</a> (accessed 17 December 2026).</li><li id="src-5">Dennis Yang and Qiang Zhang, <em>Drift-Independent Volatility Estimation Based on High, Low, Open, and Close Prices, Journal of Business 73(3), 2000</em>, <a href="https://doi.org/10.1086/209650">https://doi.org/10.1086/209650</a> (accessed 17 December 2026).</li><li id="src-6">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034">https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034</a> (accessed 17 December 2026).</li><li id="src-7">Euan Sinclair, <em>Volatility Trading, 2nd edition (Wiley)</em>, <a href="https://www.wiley.com/en-us/shop/general-finance-investments/volatility-trading-website-2nd-edition-p-9781118347133">https://www.wiley.com/en-us/shop/general-finance-investments/volatility-trading-website-2nd-edition-p-9781118347133</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-06-probability-and-expected-move/lesson.html">&larr; Module 6: Probability and expected move</a><a class="next" href="../module-08-implied-volatility/lesson.html">Module 8: Implied volatility &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

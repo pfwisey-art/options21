@@ -1,0 +1,101 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.935
+The Greeks are the best language options traders have,
+
+2
+00:00:02.935 --> 00:00:06.088
+but they are local approximations from a simplified model.
+
+3
+00:00:06.088 --> 00:00:09.240
+Knowing where they break is what keeps you out of trouble.
+
+4
+00:00:09.840 --> 00:00:12.790
+First, model dependence and skew dynamics.
+
+5
+00:00:12.790 --> 00:00:17.916
+Black-Scholes assumes implied volatility stays flat when the stock moves.
+
+6
+00:00:17.916 --> 00:00:22.200
+In equity markets, volatility usually rises when stocks fall.
+
+7
+00:00:22.800 --> 00:00:24.953
+Because of that negative correlation,
+
+8
+00:00:24.953 --> 00:00:29.259
+a call's true minimum-variance hedge ratio is lower than its Black-Scholes
+
+9
+00:00:29.259 --> 00:00:29.608
+delta.
+
+10
+00:00:29.608 --> 00:00:33.216
+Traders call this the skew-adjusted or minimum-variance delta.
+
+11
+00:00:33.816 --> 00:00:34.729
+Second, jumps.
+
+12
+00:00:34.729 --> 00:00:39.748
+Overnight earnings or macro shocks leap straight over strikes without trading
+
+13
+00:00:39.748 --> 00:00:40.465
+in between.
+
+14
+00:00:40.465 --> 00:00:43.920
+You cannot re-hedge a gap while the market is closed.
+
+15
+00:00:44.520 --> 00:00:46.405
+Third, discrete hedging error.
+
+16
+00:00:46.405 --> 00:00:51.182
+Even without jumps, hedging once a day instead of continuously leaves random
+
+17
+00:00:51.182 --> 00:00:52.187
+profit and loss.
+
+18
+00:00:52.187 --> 00:00:57.027
+Re-hedging more often shrinks the error with the square root of the number of
+
+19
+00:00:57.027 --> 00:00:59.352
+hedges, but raises transaction costs.
+
+20
+00:00:59.952 --> 00:01:03.288
+Finally, large moves break the Taylor approximation.
+
+21
+00:01:03.288 --> 00:01:07.843
+On ten short XYZ puts hit by a fifteen percent drop and a fifteen point
+
+22
+00:01:07.843 --> 00:01:12.718
+volatility spike, delta alone misses the loss by over five thousand dollars,
+
+23
+00:01:12.718 --> 00:01:16.824
+and even delta, gamma and vega together miss by sixteen hundred.
+
+24
+00:01:17.424 --> 00:01:21.589
+Use the Greeks for daily risk intuition and small moves.
+
+25
+00:01:21.589 --> 00:01:26.424
+For earnings, gaps and stress tests, always run full revaluation.

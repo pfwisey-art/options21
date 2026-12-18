@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8: Practical applications | Options21</title>
+<meta name="description" content="Putting the Greeks to work in daily trading: picking strikes by delta (16, 25 and 30 delta), sizing positions by vega or gamma budget instead of contract count, delta-hedging a share portfolio, setting book limits with a daily risk report, and checking why two brokers show different Greeks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 3: The Greeks</a> &rsaquo; Module 8</nav>
+<div class="kicker">Level 3: The Greeks &middot; Module 8 of 9</div><h1>Practical applications</h1><p class="lede">Putting the Greeks to work in daily trading: picking strikes by delta (16, 25 and 30 delta), sizing positions by vega or gamma budget instead of contract count, delta-hedging a share portfolio, setting book limits with a daily risk report, and checking why two brokers show different Greeks.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:19</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Select option strikes consistently by delta (such as 16, 25 and 30 delta) across stocks and volatility regimes</li><li>Size trades using a vega or gamma risk budget rather than an arbitrary contract count</li><li>Calculate the SPY or XSP hedge required to adjust a share portfolio&#x27;s beta-weighted delta to a target</li><li>Design a daily Greek risk report with hard book limits and audit broker platform Greeks</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m08-poster.png" playsinline><track kind="captions" src="media/m08-captions.vtt" srclang="en" label="English" default><source src="media/m08-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m08-animation.mp4">Download the video</a>.</video><div class="vcap">Using the Greeks in real trading · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Now let's put the Greeks to work. The first habit of experienced options traders is choosing strikes by delta rather than by fixed dollar distance.</p>
+<p>A sixteen-delta strike sits roughly one standard deviation away, whatever the stock price or implied volatility. Twenty-five and thirty-delta strikes sit closer, trading higher premium for higher assignment risk.</p>
+<p>Second, stop sizing by contract count. Ten contracts on Apple carry four hundred and fifty dollars of vega; ten contracts on Nvidia carry only one hundred and seventy. Size to a fixed vega or gamma budget instead.</p>
+<p>Third, delta lets you dial a share portfolio's market exposure up or down without selling stock. Suppose your five hundred thousand dollar US portfolio has a beta of one point one five, equal to eight hundred and twenty-six SPY shares.</p>
+<p>To cut beta to zero point five, you need minus four hundred and sixty-seven SPY deltas. Buying thirteen sixty-day SPY six-eighty puts delivers that hedge cleanly, and XSP suits smaller accounts.</p>
+<p>Fourth, run a daily Greek risk report with written limits on net delta, gamma, theta and vega—and check your platform's model, IV source and dividend assumptions so you know what its numbers actually mean.</p></details></div><h2 id="choosing-strikes-by-delta">Choosing strikes by delta</h2>
+<p>Asking "should I sell a strike US$20 out of the money?" makes no sense unless you know the stock's price, volatility and time to expiry. US$20 is 3% on SPY and 16% on NVDA. Experienced traders therefore pick strikes by <strong>delta</strong>, which automatically adjusts for share price, time and implied volatility <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<table>
+<thead>
+<tr>
+<th>Target delta</th>
+<th>Approximate distance</th>
+<th>45-day SPY strike (SPY 696.15, IV 20%, illustrative)</th>
+<th>Premium (US$/sh)</th>
+<th>Daily theta / contract</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>16 delta</strong></td>
+<td>Roughly 1 standard deviation OTM</td>
+<td>655 put (−0.17Δ) / 750 call (+0.16Δ)</td>
+<td>4.60 / 4.12</td>
+<td>+US$13 / +US$14</td>
+</tr>
+<tr>
+<td><strong>25 delta</strong></td>
+<td>Balanced risk-reward zone</td>
+<td>670 put (−0.26Δ) / 735 call (+0.25Δ)</td>
+<td>8.14 / 6.86</td>
+<td>+US$16 / +US$18</td>
+</tr>
+<tr>
+<td><strong>30 delta</strong></td>
+<td>Closer to ATM; common for covered calls</td>
+<td>675 put (−0.30Δ) / 725 call (+0.31Δ)</td>
+<td>9.66 / 9.39</td>
+<td>+US$17 / +US$21</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m08-delta-strikes.png"><img src="images/m08-delta-strikes.png" alt="Choosing strikes by delta on 45-day SPY options" loading="lazy"></a><figcaption>Premium per share (left) and daily theta per contract (right) for 16, 25 and 30 delta puts and calls on 45-day SPY options (illustrative). Moving from 16 delta to 30 delta roughly doubles the credit collected, while also roughly doubling the probability of the strike being tested. <a href="images/m08-delta-strikes.svg">SVG</a></figcaption></figure>
+<p>Notice why 16 delta is famous: in a normal distribution, roughly 68% of outcomes lie within ±1 standard deviation, leaving about <strong>16%</strong> in each tail. A 16-delta strangle therefore sits roughly one expected move away on either side—whether VIX is 12 or 35. (Remember from Module 1 that delta is only an approximate risk-neutral probability, not a real-world forecast.)</p>
+<h2 id="sizing-by-vega-or-gamma-budget-rather-than-contract-count">Sizing by vega or gamma budget rather than contract count</h2>
+<p>Trading "5 contracts on every idea" is one of the fastest ways to take accidental, lopsided risk. Five contracts on a US$325 stock do not carry the same risk as five contracts on a US$120 stock, and five 7-day contracts carry vastly more gamma than five 90-day contracts.</p>
+<p>Instead, set a <strong>Greek risk budget</strong> per trade—for example, a maximum of <strong>US$500 of vega</strong> or a maximum <strong>US$500 gamma loss on a 2% move</strong>—and divide the budget by the per-contract Greek to get your contract count <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m08-risk-budget.png"><img src="images/m08-risk-budget.png" alt="Why contract count misleads: sizing by vega budget" loading="lazy"></a><figcaption>45-day ATM calls on AAPL (326.57, IV 28%) and NVDA (123.28, IV 50%), 16 Dec 2026 closes with illustrative IVs. Left: 10 contracts each gives US$452 of vega on AAPL versus US$173 on NVDA. Right: sizing to a US$500 vega budget gives 11 AAPL contracts versus 28 NVDA contracts. <a href="images/m08-risk-budget.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> With a US$500 vega budget, an AAPL 45-day 325 call carries <strong>US$45.24</strong> of vega per contract, so 500 ÷ 45.24 = <strong>11 contracts</strong> (US$498 vega). An NVDA 45-day 125 call carries <strong>US$17.26</strong> of vega per contract, so 500 ÷ 17.26 = <strong>28 contracts</strong> (US$483 vega). Both trades now respond equally to a 1-point shift in implied volatility. Always cross-check against a hard dollar max-loss cap too, because NVDA's higher IV means larger percentage stock swings.</p>
+</blockquote>
+<h2 id="delta-hedging-a-share-portfolio-to-a-target-exposure">Delta-hedging a share portfolio to a target exposure</h2>
+<p>If you hold a long-term portfolio of US shares and want to dial down market exposure ahead of a macro event without triggering capital gains taxes by selling stock, delta tells you how many index puts (or short futures) to use <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Suppose you hold a <strong>US$500,000</strong> US equity portfolio with a portfolio beta of <strong>1.15</strong> against SPY (closing at 696.15 on 16 December 2026 <sup class="cite"><a href="#src-4">[4]</a></sup>).
+1. <strong>Current beta-weighted delta:</strong> US$500,000 × 1.15 ÷ 696.15 = <strong>826 SPY shares</strong>.
+2. <strong>Target exposure (beta 0.50):</strong> US$500,000 × 0.50 ÷ 696.15 = <strong>359 SPY shares</strong>.
+3. <strong>Delta to remove:</strong> 359 − 826 = <strong>−467 SPY shares</strong>.
+4. <strong>Choose the hedge:</strong> A 60-day SPY 680 put (20% IV, illustrative) has delta <strong>−0.349</strong> (−34.9 SPY deltas per contract) and costs US$13.86 (US$1,386 per contract). Dividing 467 ÷ 34.9 = <strong>13.4</strong>, so buying <strong>13 contracts</strong> (cost US$18,012, about 3.6% of the portfolio) removes <strong>454 SPY deltas</strong>, bringing net beta down to about 0.52.</p>
+</blockquote>
+<figure><a href="images/m08-portfolio-hedge.png"><img src="images/m08-portfolio-hedge.png" alt="Delta-hedging a US$500,000 share portfolio with SPY puts" loading="lazy"></a><figcaption>Instantaneous T+0 P&amp;L of the US$500,000 equity portfolio unhedged (grey dashed, beta 1.15) versus hedged with 13 × 60-day SPY 680 puts (gold). Because long puts have positive gamma, the hedge grows stronger the further SPY falls, while keeping upside participation if SPY rallies. <a href="images/m08-portfolio-hedge.svg">SVG</a></figcaption></figure>
+<p>For smaller portfolios, Cboe's <strong>XSP</strong> (Mini-SPX, one-tenth of SPX, European-style and cash-settled with no early-assignment risk) offers the exact same mechanics in smaller US$100-multiplier increments <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australian investors holding US shares through a US broker also carry <strong>AUD/USD currency exposure</strong>. An SPY put hedges US equity risk in US dollars; it does not hedge a rising Australian dollar. Treat equity beta and currency exposure as two separate decisions.</p>
+</blockquote>
+<h2 id="greek-limits-and-a-daily-greek-risk-report">Greek limits and a daily Greek risk report</h2>
+<p>Professional desks never open the market without a one-page <strong>daily Greek risk report</strong> comparing every exposure against written limits. A retail trader can run the exact same table in Excel (you will build one in this level's assessment):</p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Current book</th>
+<th>Written limit</th>
+<th>Action if breached</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beta-weighted delta (SPY shares)</td>
+<td>+132</td>
+<td>±250</td>
+<td>Trim long delta or add SPY/XSP put hedge</td>
+</tr>
+<tr>
+<td>1% dollar gamma P&amp;L</td>
+<td>−US$480</td>
+<td>−US$1,000</td>
+<td>Close short-dated short-gamma legs</td>
+</tr>
+<tr>
+<td>Daily theta</td>
+<td>+US$85/day</td>
+<td>+US$150 cap</td>
+<td>Do not chase extra theta by shrinking strikes</td>
+</tr>
+<tr>
+<td>Term-structure weighted vega</td>
+<td>−US$340/pt</td>
+<td>±US$500</td>
+<td>Buy back front-month short vega or add wings</td>
+</tr>
+<tr>
+<td>Worst stress cell (−15% / +10 IV)</td>
+<td>−US$8,400</td>
+<td>−US$12,000 (12% NLV)</td>
+<td>Reduce overall gross exposure immediately</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m08-greek-report.png"><img src="images/m08-greek-report.png" alt="Daily Greek risk report: book utilisation versus limits" loading="lazy"></a><figcaption>Visual utilisation bar chart for an illustrative US$100,000 retail options book. Seeing every Greek as a percentage of its hard limit stops risk creeping up one trade at a time. <a href="images/m08-greek-report.svg">SVG</a></figcaption></figure>
+<h2 id="reading-and-checking-platform-greeks">Reading and checking platform Greeks</h2>
+<p>If you open the exact same SPY option on two US brokers at the same second, you will often see slightly different deltas, thetas and vegas. That does not mean one broker is broken—it means they made different modelling choices <sup class="cite"><a href="#src-6">[6]</a></sup><sup class="cite"><a href="#src-7">[7]</a></sup>:</p>
+<ul>
+<li><strong>Pricing model.</strong> Some platforms use European Black-Scholes-Merton even on American equity options; others use a binomial tree or Bjerksund-Stensland approximation. Near ex-dividend dates or deep in-the-money puts, the difference can be several delta points.</li>
+<li><strong>Implied volatility source.</strong> Is IV solved from the <strong>mid-quote</strong> (best), the <strong>last trade</strong> (stale on illiquid strikes), or a smoothed <strong>surface</strong>? A stale last trade produces nonsense Greeks.</li>
+<li><strong>Dividend and rate assumptions.</strong> A broker using a continuous yield q versus a discrete dividend table will show different call deltas and early-exercise behaviour right before an ex-date.</li>
+<li><strong>Theta clock.</strong> Most platforms divide annual theta by 365 calendar days; some use 252 trading days or an exchange-adjusted clock around weekends.</li>
+</ul>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Always know which model and IV source your broker uses, and verify a sample option against an independent calculator—such as this course's <a href="../tools/greeks-explorer.html">Greeks explorer</a>—before trusting automated Greek alerts.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Pick strikes by delta (16Δ ≈ 1 SD, 25Δ, 30Δ) so strike selection adapts automatically to price, time and IV.</li>
+<li>Size trades by a vega or gamma risk budget rather than an equal contract count across different stocks.</li>
+<li>Use beta-weighted delta to calculate the exact SPY or XSP hedge needed to reach a target portfolio beta.</li>
+<li>Maintain written Greek limits and a daily Greek risk report covering delta, 1% gamma, theta, weighted vega and stress-test P&amp;L.</li>
+<li>Check your broker's model, IV source, dividend assumptions and theta clock so platform Greeks never surprise you.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m08-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/greeks-explorer.html">&#9881; Greeks explorer</a><a href="../tools/pnl-attribution.html">&#9881; P&amp;L attribution tool</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa">https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa</a> (accessed 17 December 2026).</li><li id="src-2">Euan Sinclair, <em>Volatility Trading, 2nd edition (Wiley)</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730</a> (accessed 17 December 2026).</li><li id="src-3">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson), chapter on the Greek letters</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938</a> (accessed 17 December 2026).</li><li id="src-4">Alpaca Markets, <em>Historical Stock Data API (consolidated SIP daily bars used for prices and betas)</em>, <a href="https://docs.alpaca.markets/docs/historical-stock-data-1">https://docs.alpaca.markets/docs/historical-stock-data-1</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>XSP (Mini-SPX) Index Options product specifications</em>, <a href="https://www.cboe.com/tradable-products/sp-500/xsp-options/specifications/">https://www.cboe.com/tradable-products/sp-500/xsp-options/specifications/</a> (accessed 17 December 2026).</li><li id="src-6">Options Industry Council, <em>Understanding Options Greeks</em>, <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks">https://www.optionseducation.org/advancedconcepts/understanding-options-greeks</a> (accessed 17 December 2026).</li><li id="src-7">CME Group, <em>Options: The Greeks (CME Institute course)</em>, <a href="https://www.cmegroup.com/education/courses/option-greeks/options-the-greeks-options-premium-and-the-greeks">https://www.cmegroup.com/education/courses/option-greeks/options-the-greeks-options-premium-and-the-greeks</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-07-position-and-portfolio-greeks/lesson.html">&larr; Module 7: Position and portfolio Greeks</a><a class="next" href="../module-09-limits-of-the-greeks/lesson.html">Module 9: Limits of the Greeks &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 9: Why use options, and what can go wrong | Options21</title>
+<meta name="description" content="Leverage, hedging, income, defined risk and flexibility, matched against time decay, magnified losses, uncovered writer risk, liquidity risk and gap risk.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 9</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 9 of 11</div><h1>Why use options, and what can go wrong</h1><p class="lede">Leverage, hedging, income, defined risk and flexibility, matched against time decay, magnified losses, uncovered writer risk, liquidity risk and gap risk.</p><div class="meta"><span>About 16 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain five main uses of options</li><li>Quantify leverage with a worked example</li><li>Identify the main risks for buyers and writers</li><li>Explain why stop orders do not protect against gaps</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m09-poster.png" playsinline><track kind="captions" src="media/m09-captions.vtt" srclang="en" label="English" default><source src="media/m09-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m09-animation.mp4">Download the video</a>.</video><div class="vcap">Leverage cuts both ways · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Options give leverage. Buying one hundred shares at one hundred dollars costs ten thousand dollars. A one-hundred strike call might cost three hundred and twenty.</p>
+<p>If the stock rises ten percent to one hundred and ten, the shares make ten percent. The call is worth one thousand dollars, a return of over two hundred percent.</p>
+<p>But if the stock just sits still, or falls, the call expires worthless. That's a one hundred percent loss, while the shareholder has lost little or nothing.</p>
+<p>Options can also protect. Add a ninety-five strike put to your shares, and your loss is capped, no matter how far the stock falls.</p>
+<p>The biggest danger is writing uncovered options. If a stock gaps from ninety-eight to one hundred and thirty overnight on a takeover bid, a naked call writer can't get out in between.</p>
+<p>Every benefit has a matching risk. Read OCC's Characteristics and Risks of Standardized Options before you place your first trade.</p></details></div><h2 id="why-people-use-options">Why people use options</h2>
+<p>Options are flexible tools. The same contract can be used to speculate, to protect a portfolio, or to generate income, depending on which side you take and what else you hold. The OIC and SEC investor materials list the same core uses <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h3 id="1-leverage">1. Leverage</h3>
+<p>An option controls 100 shares for a fraction of their price. If XYZ trades at US$100, buying 100 shares costs US$10,000, while a 100-strike call might cost US$320. If XYZ rises to US$110 by expiry:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Outlay</th>
+<th>Value at expiry (XYZ US$110)</th>
+<th>Profit</th>
+<th>Return</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>100 shares</td>
+<td>US$10,000</td>
+<td>US$11,000</td>
+<td>US$1,000</td>
+<td><strong>+10%</strong></td>
+</tr>
+<tr>
+<td>One 100 call</td>
+<td>US$320</td>
+<td>US$1,000</td>
+<td>US$680</td>
+<td><strong>+213%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>That is leverage: a small percentage move in the stock produces a large percentage move in the option. But leverage works both ways, as the next section shows.</p>
+<figure><a href="images/m09-leverage.png"><img src="images/m09-leverage.png" alt="Leverage cuts both ways" loading="lazy"></a><figcaption>Percentage return at expiry on 100 shares bought at US$100 versus one 100 call bought for US$3.20, across expiry prices. The call returns far more on a rise and loses 100% if the stock finishes at or below the strike. <a href="images/m09-leverage.svg">SVG</a></figcaption></figure>
+<h3 id="2-hedging-insurance">2. Hedging (insurance)</h3>
+<p>An investor who owns 100 shares of XYZ at US$100 can buy a 95-strike put. Whatever happens, they can sell their shares at US$95 until expiry, so their loss is capped at the US$5 per share fall to the strike plus the premium paid. This is the <strong>protective put</strong>, covered in Level 4. Index puts on SPX, XSP or SPY can hedge a whole diversified portfolio.</p>
+<figure><a href="images/m09-protective-put.png"><img src="images/m09-protective-put.png" alt="A protective put limits the downside" loading="lazy"></a><figcaption>100 shares bought at US$100 with and without a 95-strike put bought for US$1.30. The put caps the loss at US$630 in exchange for a lower profit if the stock rises. <a href="images/m09-protective-put.svg">SVG</a></figcaption></figure>
+<h3 id="3-income">3. Income</h3>
+<p>Writing options collects premium. Investors who own shares can write covered calls against them, collecting premium in exchange for capping their upside; investors who would be happy to buy a stock lower can write cash-secured puts. Cboe publishes benchmark indices, such as the BXM (S&amp;P 500 BuyWrite Index), that track systematic option-writing strategies; Level 8 examines them.</p>
+<h3 id="4-defined-risk">4. Defined risk</h3>
+<p>A long option, or a spread with a long option protecting a short one, has a maximum loss known on the day you open it. That lets traders size positions precisely, which is harder to do with shares and a stop-loss that can be gapped through.</p>
+<h3 id="5-flexibility">5. Flexibility</h3>
+<p>Options let you express views that shares cannot: that a stock will stay in a range, that it will move sharply in either direction, that volatility will rise or fall, or that a move will happen by a certain date. Levels 4 to 7 build these strategies.</p>
+<h2 id="what-can-go-wrong">What can go wrong</h2>
+<p>Every one of those benefits has a matching risk. The OCC's <em>Characteristics and Risks of Standardized Options</em> sets out the risks in detail, and you should read it in full before you trade <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<h3 id="time-decay">Time decay</h3>
+<p>Option buyers pay extrinsic value that disappears by expiry. You can be right about direction and still lose money if the move comes too late or is too small. In the leverage example, XYZ must finish above US$103.20, not just above US$100, for the call buyer to profit.</p>
+<h3 id="leverage-magnifying-losses">Leverage magnifying losses</h3>
+<p>The same leverage that turned a 10% stock rise into a 213% option gain turns a flat or falling stock into a <strong>100% loss</strong> of the premium. Buying options with money you cannot afford to lose, or buying many more contracts than the equivalent share position, is how beginners empty their accounts.</p>
+<h3 id="uncovered-writer-risk">Uncovered writer risk</h3>
+<p>A writer of an uncovered call has <strong>unlimited</strong> potential loss; a writer of an uncovered put can lose almost the full strike value. Losses can be many times the premium collected. If a stock jumps on a takeover bid, an uncovered call writer may face a loss of tens of thousands of dollars per contract overnight. Brokers require high options approval levels and margin for uncovered writing (Module 11), and can close positions without notice if margin is not met.</p>
+<figure><a href="images/m09-gap-risk.png"><img src="images/m09-gap-risk.png" alt="An overnight gap against an uncovered call writer" loading="lazy"></a><figcaption>An uncovered 100 call written for US$3.20. If the stock gaps from US$98 to US$130 on a takeover bid, the loss is US$2,680 per contract with no chance to exit in between. <a href="images/m09-gap-risk.svg">SVG</a></figcaption></figure>
+<h3 id="liquidity-risk">Liquidity risk</h3>
+<p>Many option series trade rarely. Wide bid-ask spreads raise costs, and in a fast market quotes can widen sharply just when you need to exit. Always check volume, open interest and the spread before trading (Module 5).</p>
+<h3 id="gap-risk">Gap risk</h3>
+<p>Prices can jump between one trade and the next, especially overnight and around earnings announcements. Stop orders do not protect against gaps: they trigger at the next available price. Australian residents trading US options face an extra practical issue: the US session runs overnight in Australia, so positions can move while you sleep.</p>
+<h3 id="other-risks">Other risks</h3>
+<ul>
+<li><strong>Assignment and exercise risk</strong> for writers of American-style options (Module 7).</li>
+<li><strong>Corporate actions</strong> that change the contract's deliverable (Module 10).</li>
+<li><strong>Currency risk</strong> for Australian residents: gains and losses are in US dollars, and the AUD/USD rate can add to or offset them.</li>
+<li><strong>Operational risk</strong>: entering the wrong series, quantity or side. Check every order before sending.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Do not trade options with money you cannot afford to lose. Do not write uncovered options until you fully understand the margin and assignment consequences. Paper trade first.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Options offer leverage, hedging, income, defined risk and flexibility.</li>
+<li>The matching risks: time decay, leverage magnifying losses, unlimited or large writer losses, liquidity and gap risk, assignment and corporate action risks, and currency risk for Australians.</li>
+<li>Read OCC's <em>Characteristics and Risks of Standardized Options</em> before trading.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m09-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../../tools/payoff-builder.html">&#9881; Payoff diagram builder</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>What is an Option?</em>, <a href="https://www.optionseducation.org/optionsoverview/what-is-an-option">https://www.optionseducation.org/optionsoverview/what-is-an-option</a> (accessed 17 December 2026).</li><li id="src-2">US Securities and Exchange Commission (Investor.gov), <em>An Introduction to Options: Investor Bulletin</em>, <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63">https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63</a> (accessed 17 December 2026).</li><li id="src-3">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-08-market-structure-and-order-handling/lesson.html">&larr; Module 8: Market structure and order handling</a><a class="next" href="../module-10-contract-adjustments-for-corporate-actions/lesson.html">Module 10: Contract adjustments for corporate actions &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

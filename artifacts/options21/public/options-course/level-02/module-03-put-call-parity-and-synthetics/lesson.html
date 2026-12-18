@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Put-call parity and synthetics | Options21</title>
+<meta name="description" content="The equation that ties calls, puts and the stock together, the six synthetic positions it creates, and conversions, reversals and box spreads as parity at work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 3</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 3 of 11</div><h1>Put-call parity and synthetics</h1><p class="lede">The equation that ties calls, puts and the stock together, the six synthetic positions it creates, and conversions, reversals and box spreads as parity at work.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:02</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>State put-call parity for European options and the inequality for American options</li><li>Build any of call, put or stock synthetically from the other two</li><li>Calculate the implied financing rate of a conversion or reversal</li><li>Price a box spread as a zero-coupon loan and explain its risks</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m03-poster.png" playsinline><track kind="captions" src="media/m03-captions.vtt" srclang="en" label="English" default><source src="media/m03-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m03-animation.mp4">Download the video</a>.</video><div class="vcap">Parity: call minus put equals stock · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Put-call parity says a call minus a put, at the same strike and expiry, equals the stock minus the present value of the strike.</p>
+<p>Draw a long one hundred call. Now add a short one hundred put. Together they make a straight line, exactly like owning the shares.</p>
+<p>So any one of the three can be built from the other two. A covered call has the same risk as a short put at the same strike.</p>
+<p>A conversion is long stock, long put and short call. Whatever happens, it's worth the strike at expiry. Its return is a financing rate, not a bet.</p>
+<p>With these quotes the conversion costs ninety-nine forty-two and pays one hundred in sixty days. That's three point five four percent a year. If you borrow at four, there's no free lunch.</p>
+<p>A box spread on SPX pays a fixed amount at expiry. Its price today is that amount, discounted. It's a loan built from options, and European exercise removes the early-assignment risk.</p></details></div><h2 id="one-equation-links-calls-puts-and-the-stock">One equation links calls, puts and the stock</h2>
+<p><strong>Put-call parity</strong> is the most useful relationship in options. For European options on a non-dividend stock, with the same strike K and expiry T <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>:</p>
+<p><strong>C − P = S − K·e^(−rT)</strong></p>
+<p>In words: a long call plus a short put at the same strike behaves exactly like owning the stock with a loan of the strike's present value. At expiry, if the stock is above K, the call is worth S − K and the put is worthless; if it is below K, the call is worthless and the short put costs you K − S. Either way the pair is worth <strong>S − K</strong>, exactly like stock bought at K.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Our reference XYZ options (S = 100, K = 100, 60 days, 4% rate) are worth 4.36 for the call and 3.71 for the put. C − P = 0.65. The right-hand side is 100 − 100 × e^(−0.04 × 60/365) = 0.66. The one-cent gap is rounding; at full precision the two sides are equal, as they must be under Black-Scholes.</p>
+</blockquote>
+<p>With dividends, subtract their present value from the stock: <strong>C − P = S − PV(dividends) − K·e^(−rT)</strong>. A hard-to-borrow stock behaves the same way, with borrow cost playing the role of the dividend, which is why its puts look rich relative to calls <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m03-synthetic-stock.png"><img src="images/m03-synthetic-stock.png" alt="Synthetic long stock" loading="lazy"></a><figcaption>At expiry, a long XYZ 100 call plus a short 100 put (net cost 0.65) has the same straight-line P&amp;L as 100 shares bought at 100.65. The small offset is the interest earned on not paying for the shares today. <a href="images/m03-synthetic-stock.svg">SVG</a></figcaption></figure>
+<h2 id="the-american-version-is-an-inequality">The American version is an inequality</h2>
+<p>Early exercise breaks exact parity for American options. For a non-dividend stock the bounds become <sup class="cite"><a href="#src-2">[2]</a></sup>:</p>
+<p><strong>S − K ≤ C − P ≤ S − K·e^(−rT)</strong></p>
+<p>For SPY or AAPL options the gap between the bounds is usually small for short-dated contracts, so traders still use parity as a check. For European index options such as SPX, parity holds as an equality (adjusted for the index dividends), which is why SPX prices are used to infer the market's forward price, as you will see in the VIX calculation in Module 11 <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<h2 id="synthetics-building-any-position-from-the-other-two">Synthetics: building any position from the other two</h2>
+<p>Rearranging the parity equation gives six <strong>synthetic</strong> positions. Each synthetic has the same expiry P&amp;L as the real thing, apart from the interest and dividend terms:</p>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>Synthetic equivalent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long stock</td>
+<td>Long call + short put (same strike)</td>
+</tr>
+<tr>
+<td>Short stock</td>
+<td>Short call + long put</td>
+</tr>
+<tr>
+<td>Long call</td>
+<td>Long stock + long put (a protective put)</td>
+</tr>
+<tr>
+<td>Short call</td>
+<td>Short stock + short put</td>
+</tr>
+<tr>
+<td>Long put</td>
+<td>Short stock + long call</td>
+</tr>
+<tr>
+<td>Short put</td>
+<td>Long stock + short call (a covered call)</td>
+</tr>
+</tbody>
+</table>
+<p>The last row explains a famous fact: a <strong>covered call</strong> and a <strong>short put</strong> at the same strike have the same risk profile. Level 4 builds on this directly. Synthetics also let you get the same exposure when one leg is illiquid, or when the synthetic is cheaper after commissions, margin and the bid-ask spread.</p>
+<h2 id="conversions-and-reversals-parity-in-action">Conversions and reversals: parity in action</h2>
+<p>A <strong>conversion</strong> is long stock, long put, short call (all at the same strike and expiry). It is the real stock against a synthetic short, so its value at expiry is exactly K whatever happens. A <strong>reversal</strong> (or reverse conversion) is the opposite: short stock, short put, long call. Market makers use them to lock in small, nearly riskless spreads and to lay off risk <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<p>The test of whether a conversion is worth doing is its <strong>implied financing rate</strong>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example (illustrative quotes).</strong> XYZ is quoted 99.98 / 100.02. The 60-day 100 call is 4.30 / 4.40 and the 100 put is 3.60 / 3.70. A conversion buys the stock at 100.02, buys the put at 3.70 and sells the call at 4.30: net cost <strong>US$99.42</strong> per share. At expiry it is worth exactly US$100.00. The gain of 0.58 over 60 days is an annualised rate of ln(100 / 99.42) ÷ (60/365) = <strong>3.54%</strong>. If you can borrow at 4%, the conversion loses money after financing, so there is no arbitrage. That is what you will usually find: prices sit inside the bid-ask band that parity allows.</p>
+</blockquote>
+<figure><a href="images/m03-conversion.png"><img src="images/m03-conversion.png" alt="Conversion P&amp;L at expiry" loading="lazy"></a><figcaption>The three legs of a conversion (long stock, long put, short call) combine into a flat line: the position is worth the 100 strike at every share price, so its return is a financing rate, not a bet on direction. <a href="images/m03-conversion.svg">SVG</a></figcaption></figure>
+<p>Hidden risks remain even in a "riskless" conversion: early assignment of the short call before a dividend, <strong>pin risk</strong> if the stock closes right at the strike and you are not sure whether you will be assigned, and changes in borrow cost on the short-stock side of a reversal.</p>
+<h2 id="box-spreads-lending-and-borrowing-with-options">Box spreads: lending and borrowing with options</h2>
+<p>A <strong>box spread</strong> combines a conversion at one strike with a reversal at another, so the stock legs cancel. A long box is a bull call spread plus a bear put spread at the same two strikes (long K1 call, short K2 call, long K2 put, short K1 put). At expiry it is always worth K2 − K1. Its price today is therefore the present value of that amount, and the box is in effect a zero-coupon loan.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> With SPX near 6,960, a 6,900/7,000 box expiring in 90 days pays 100 index points at expiry, or US$10,000 with the US$100 multiplier. Discounting at a 4.39% rate gives a fair price of about <strong>98.92 points (US$9,892)</strong> <sup class="cite"><a href="#src-5">[5]</a></sup>. Buying the box lends US$9,892 for 90 days; selling it borrows. SPX options are European and cash-settled, which removes the early-assignment risk that makes boxes on American-style stock options dangerous <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+</blockquote>
+<figure><a href="images/m03-box.png"><img src="images/m03-box.png" alt="Box spread payoff" loading="lazy"></a><figcaption>The four legs of an SPX 6,900/7,000 box. The individual payoffs (thin lines) cancel into a flat payoff of 100 points (US$10,000) at every index level. <a href="images/m03-box.svg">SVG</a></figcaption></figure>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Boxes on American-style stock or ETF options can be assigned early, turning a "riskless" loan into an unexpected stock position. Retail traders have suffered large losses this way. Use European-style index options if you use boxes at all.</p>
+<p><strong>Try it.</strong> In the pricer, enter the reference option and open the parity check. Change the dividend yield and watch the call minus put shift by the present value of the dividends.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Put-call parity: C − P = S − K·e^(−rT) for European options on a non-dividend stock; subtract the present value of dividends when they exist.</li>
+<li>For American options parity becomes an inequality, S − K ≤ C − P ≤ S − K·e^(−rT), but it remains a powerful check.</li>
+<li>Any of call, put or stock can be built synthetically from the other two; a covered call equals a short put at the same strike.</li>
+<li>Conversions, reversals and boxes lock in a financing rate; compare their implied rate with your own borrowing or lending rate.</li>
+<li>Use European-style index options for boxes to avoid early-assignment risk.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m03-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/bs-binomial-pricer.html">&#9881; Black-Scholes and binomial pricer (put-call parity check)</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Hans R. Stoll, <em>The Relationship Between Put and Call Option Prices, Journal of Finance 24(5), 1969</em>, <a href="https://doi.org/10.1111/j.1540-6261.1969.tb00395.x">https://doi.org/10.1111/j.1540-6261.1969.tb00395.x</a> (accessed 17 December 2026).</li><li id="src-2">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson)</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Cboe Volatility Index (VIX) Mathematics Methodology</em>, <a href="https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf">https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034">https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034</a> (accessed 17 December 2026).</li><li id="src-5">US Department of the Treasury, <em>Daily Treasury Bill Rates (2026)</em>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates&field_tdr_date_value=2026">https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates&amp;field_tdr_date_value=2026</a> (accessed 17 December 2026).</li><li id="src-6">Cboe Global Markets, <em>SPX Index Options fact sheet</em>, <a href="https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf">https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-02-no-arbitrage-bounds-and-early-exercise/lesson.html">&larr; Module 2: No-arbitrage bounds and early exercise</a><a class="next" href="../module-04-binomial-pricing/lesson.html">Module 4: Binomial pricing &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 9: The volatility surface | Options21</title>
+<meta name="description" content="Skew across strikes and term structure across expiries: equity put skew, commodity call skew and FX smiles; contango, backwardation and event kinks; and sticky-strike versus sticky-delta behaviour.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 9</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 9 of 11</div><h1>The volatility surface</h1><p class="lede">Skew across strikes and term structure across expiries: equity put skew, commodity call skew and FX smiles; contango, backwardation and event kinks; and sticky-strike versus sticky-delta behaviour.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:05</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Describe the volatility surface and its two cross-sections</li><li>Explain equity put skew, commodity call skew and the FX smile</li><li>Read term structure in contango and backwardation, and price an earnings kink</li><li>Contrast sticky-strike and sticky-delta behaviour as the underlying moves</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m09-poster.png" playsinline><track kind="captions" src="media/m09-captions.vtt" srclang="en" label="English" default><source src="media/m09-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m09-animation.mp4">Download the video</a>.</video><div class="vcap">Reading the volatility surface · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>In theory every option on a stock has the same implied volatility. In practice it changes with strike and with expiry. Together, they form the volatility surface.</p>
+<p>Across strikes, equity indices show a put skew. Downside puts cost more, because crashes are faster than rallies and investors pay for protection.</p>
+<p>Commodities often skew the other way, toward upside calls, and currencies show a smile, with both wings raised.</p>
+<p>Across expiries, calm markets slope gently upward. In a crisis the curve inverts. On the sixteenth of March twenty twenty, nine-day volatility topped one hundred while one-year sat near forty-one.</p>
+<p>Events create kinks. A six percent earnings move lifts a one-week option from thirty to almost fifty-three percent implied volatility. Afterwards, it crushes.</p>
+<p>When the index falls, sticky strike says each strike keeps its volatility, so at-the-money volatility rises. Sticky delta says the whole smile slides with the market.</p></details></div><h2 id="one-number-per-option-a-surface-per-underlying">One number per option, a surface per underlying</h2>
+<p>If Black-Scholes were literally true, every option on the same stock would show the same implied volatility. In practice IV differs by <strong>strike</strong> and by <strong>expiry</strong>. Plot IV against both and you get the <strong>volatility surface</strong>. Its two cross-sections have their own names: the <strong>skew</strong> (or smile) across strikes for one expiry, and the <strong>term structure</strong> across expiries for one moneyness <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>. Reading the surface is how professionals see what the market fears.</p>
+<figure><a href="images/m09-surface.png"><img src="images/m09-surface.png" alt="An illustrative equity index volatility surface" loading="lazy"></a><figcaption>Illustrative volatility surface for an equity index: implied volatility by moneyness (strike as a percentage of the forward) and days to expiry. Low strikes (downside puts) carry higher IV, and the skew is steepest in short-dated options. Illustrative, not market data. <a href="images/m09-surface.svg">SVG</a></figcaption></figure>
+<h2 id="skew-three-shapes">Skew: three shapes</h2>
+<table>
+<thead>
+<tr>
+<th>Market</th>
+<th>Typical shape</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Equity indices and most stocks</td>
+<td><strong>Put skew (smirk)</strong>: IV rises steadily for lower strikes, flattens or dips for higher strikes</td>
+<td>Crashes happen faster than rallies; investors pay up for downside protection; volatility rises when prices fall</td>
+</tr>
+<tr>
+<td>Commodities such as crude oil, natural gas, grains</td>
+<td><strong>Call skew</strong>: higher IV for upside strikes</td>
+<td>Supply shocks cause price spikes; consumers and hedgers buy calls</td>
+</tr>
+<tr>
+<td>Major currency pairs</td>
+<td><strong>Smile</strong>: higher IV in both wings, roughly symmetric</td>
+<td>Either currency can move sharply; neither direction is "the crash"</td>
+</tr>
+</tbody>
+</table>
+<p>The equity smirk has been a permanent feature of US index options since the 1987 crash; before then, index smiles were much flatter <sup class="cite"><a href="#src-3">[3]</a></sup>. You can see it in the fat left tail of SPY's real return distribution (Module 5): the market prices downside jumps that Black-Scholes would call nearly impossible.</p>
+<figure><a href="images/m09-skew-shapes.png"><img src="images/m09-skew-shapes.png" alt="Three skew shapes" loading="lazy"></a><figcaption>Illustrative 30-day skews: equity index put skew, commodity call skew and a currency smile, plotted against moneyness. All three are flat in the Black-Scholes world. <a href="images/m09-skew-shapes.svg">SVG</a></figcaption></figure>
+<p>Two indices summarise skew for traders. Cboe's <strong>SKEW index</strong> measures the perceived tail risk of the S&amp;P 500 from the prices of out-of-the-money SPX options; it closed at <strong>139.52</strong> on 16 December 2026 <sup class="cite"><a href="#src-4">[4]</a></sup><sup class="cite"><a href="#src-5">[5]</a></sup>. CME's <strong>CVOL</strong> indexes publish <strong>UpVar</strong> (from out-of-the-money calls) and <strong>DnVar</strong> (from puts), and a <strong>Skew</strong> measure, UpVar minus DnVar, that is negative when puts are richer than calls (Module 11) <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Skew means out-of-the-money puts on equities cost more, in volatility terms, than at-the-money options. Selling them collects that premium; buying them for protection pays it. Neither is free.</p>
+</blockquote>
+<h2 id="term-structure-contango-backwardation-and-event-kinks">Term structure: contango, backwardation and event kinks</h2>
+<p>Across expiries, IV usually rises gently with time in calm markets, a shape called <strong>contango</strong> (borrowed from futures). In a crisis the curve inverts into <strong>backwardation</strong>: near-term IV jumps far above long-term IV because the danger is now <sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<p>The VIX family gives a real-world view of the S&amp;P 500 term structure <sup class="cite"><a href="#src-5">[5]</a></sup>:</p>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>VIX1D</th>
+<th>VIX9D</th>
+<th>VIX (30 days)</th>
+<th>VIX3M</th>
+<th>VIX6M</th>
+<th>VIX1Y</th>
+<th>Shape</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 March 2020</td>
+<td>n/a</td>
+<td>106.66</td>
+<td>82.69</td>
+<td>67.70</td>
+<td>55.40</td>
+<td>41.47</td>
+<td>Steep backwardation</td>
+</tr>
+<tr>
+<td>20 November 2026</td>
+<td>51.34</td>
+<td>40.72</td>
+<td>35.89</td>
+<td>30.94</td>
+<td>29.54</td>
+<td>27.57</td>
+<td>Backwardation</td>
+</tr>
+<tr>
+<td>16 December 2026</td>
+<td>22.95</td>
+<td>23.25</td>
+<td>23.77</td>
+<td>24.51</td>
+<td>25.09</td>
+<td>24.99</td>
+<td>Mild contango</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m09-term-structure.png"><img src="images/m09-term-structure.png" alt="Real VIX term structures" loading="lazy"></a><figcaption>S&amp;P 500 implied volatility term structure from the Cboe VIX family on three dates (historical data). Calm markets slope upward; stressed markets invert, with near-term volatility far above long-term. <a href="images/m09-term-structure.svg">SVG</a></figcaption></figure>
+<p><strong>Event kinks</strong> appear when a known event sits inside some expiries but not others. Earnings are the classic case. Model the event as a one-off move added to normal daily variance: total variance = σ²·T + (event move)².</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> XYZ normally trades at 30% volatility, and the market expects a 6% move on earnings next week. An option expiring just after the report, 7 days out, must cover that 6% move inside a single week, so its IV is √[(0.30² × 7/365 + 0.06²) ÷ (7/365)] = <strong>52.7%</strong>. The same event spread over a 30-day option adds less: <strong>36.6%</strong>; over 60 days, <strong>33.5%</strong>. After the report, the event variance disappears and IV "crushes" back towards 30% (illustrative).</p>
+</blockquote>
+<p>Macro events produce the same kink in index options: expiries spanning a Fed decision, a CPI release or a payrolls report carry extra variance. With daily SPX expiries, you can often see the event day priced directly in the 0DTE and 1DTE options <sup class="cite"><a href="#src-8">[8]</a></sup>.</p>
+<h2 id="how-the-surface-moves-sticky-strike-versus-sticky-delta">How the surface moves: sticky strike versus sticky delta</h2>
+<p>When the underlying moves, what happens to each option's IV? Two simple rules of thumb bracket reality <sup class="cite"><a href="#src-9">[9]</a></sup>:</p>
+<ul>
+<li><strong>Sticky strike.</strong> Each strike keeps its IV. If the index falls 5%, the option that was 5% out of the money is now at the money, and it brings its higher IV with it, so at-the-money IV rises.</li>
+<li><strong>Sticky delta (sticky moneyness).</strong> The whole smile shifts with the underlying. Options at the same moneyness (same delta) keep their IV, so at-the-money IV stays the same after the fall.</li>
+</ul>
+<p>Derman's study of S&amp;P 500 options found that markets switch between regimes: sticky strike in range-bound markets, and behaviour closer to sticky delta, or even steeper, in trending or panicky markets <sup class="cite"><a href="#src-9">[9]</a></sup>. In equity sell-offs, at-the-money IV usually rises <strong>more</strong> than sticky strike would predict, which is the spot-volatility correlation behind the smirk.</p>
+<figure><a href="images/m09-sticky.png"><img src="images/m09-sticky.png" alt="Sticky strike versus sticky delta" loading="lazy"></a><figcaption>Illustrative equity skew before (grey) and after a 5% fall in the index. Under sticky strike (gold) each strike keeps its IV, so at-the-money IV rises; under sticky delta (teal) the smile slides left and at-the-money IV is unchanged. <a href="images/m09-sticky.svg">SVG</a></figcaption></figure>
+<p>Why it matters: a delta-hedged position's profit depends on which rule holds. A trader short downside puts may be hedged for the price move but still lose as the whole surface lifts. Level 3 calls this <strong>vanna</strong> risk, and Level 7 trades it.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> The volatility surface and skew viewer lets you switch between equity, commodity, FX and earnings presets, slice the surface by strike or expiry, and shift the underlying to compare sticky-strike and sticky-delta behaviour.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Implied volatility varies by strike (skew or smile) and by expiry (term structure); together they form the volatility surface.</li>
+<li>Equity indices show a put skew, commodities a call skew and currencies a smile.</li>
+<li>Term structure is usually in contango in calm markets and inverts into backwardation in crises; known events create kinks and post-event IV crush.</li>
+<li>Sticky strike and sticky delta are two models of how the surface moves with the underlying; equity sell-offs usually lift at-the-money IV.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m09-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/vol-surface-viewer.html">&#9881; Volatility surface and skew viewer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson)</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917</a> (accessed 17 December 2026).</li><li id="src-2">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034">https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034</a> (accessed 17 December 2026).</li><li id="src-3">Mark Rubinstein, <em>Implied Binomial Trees, Journal of Finance 49(3), 1994, pp. 771-818</em>, <a href="https://doi.org/10.1111/j.1540-6261.1994.tb00079.x">https://doi.org/10.1111/j.1540-6261.1994.tb00079.x</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>The Cboe SKEW Index (white paper)</em>, <a href="https://cdn.cboe.com/resources/indices/documents/SKEWwhitepaperjan2011.pdf">https://cdn.cboe.com/resources/indices/documents/SKEWwhitepaperjan2011.pdf</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>VIX Index historical data (daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VIX1Y files)</em>, <a href="https://www.cboe.com/tradable_products/vix/vix_historical_data/">https://www.cboe.com/tradable_products/vix/vix_historical_data/</a> (accessed 17 December 2026).</li><li id="src-6">CME Group, <em>CME Group Volatility Indexes (CVOL): FAQ</em>, <a href="https://www.cmegroup.com/market-data/cme-group-benchmark-administration/cme-group-volatility-indexes-faq.html">https://www.cmegroup.com/market-data/cme-group-benchmark-administration/cme-group-volatility-indexes-faq.html</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>VIX Term Structure</em>, <a href="https://www.cboe.com/tradable_products/vix/term_structure/">https://www.cboe.com/tradable_products/vix/term_structure/</a> (accessed 17 December 2026).</li><li id="src-8">Cboe Global Markets, <em>Market Metrics That Matter: Derivatives July 2026 Volume Highlights</em>, <a href="https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/">https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/</a> (accessed 17 December 2026).</li><li id="src-9">Emanuel Derman, <em>Regimes of Volatility, Risk, April 1999</em>, <a href="https://emanuelderman.com/wp-content/uploads/1999/03/risk-regimes_of_volatility.pdf">https://emanuelderman.com/wp-content/uploads/1999/03/risk-regimes_of_volatility.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-08-implied-volatility/lesson.html">&larr; Module 8: Implied volatility</a><a class="next" href="../module-10-the-volatility-risk-premium/lesson.html">Module 10: The volatility risk premium &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

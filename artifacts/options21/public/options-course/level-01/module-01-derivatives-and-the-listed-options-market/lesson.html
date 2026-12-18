@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Derivatives and the listed options market | Options21</title>
+<meta name="description" content="What a derivative is, how options differ from forwards, futures and warrants, and why standardised, centrally cleared options transformed the market.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 1 of 11</div><h1>Derivatives and the listed options market</h1><p class="lede">What a derivative is, how options differ from forwards, futures and warrants, and why standardised, centrally cleared options transformed the market.</p><div class="meta"><span>About 19 minutes</span><span>Video 1:16</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Define a derivative and an underlying asset</li><li>Compare forwards, futures, options and warrants</li><li>Outline the history of US listed options from 1973</li><li>Explain how standardisation and OCC clearing make options accessible</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">Obligation versus right · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A derivative is a contract whose value comes from something else, called the underlying. That might be a share like Apple, an ETF like SPY, or an index like the S&amp;P 500.</p>
+<p>A forward or a future obligates both sides. If you agree to buy at one hundred dollars, every dollar the price moves is a dollar gained or lost, in a straight line.</p>
+<p>An option is different. The buyer pays a premium for the right, but not the obligation, to buy or sell at a fixed strike price.</p>
+<p>If the market falls, the option buyer simply walks away. The loss stops at the premium. That is what bends the payoff line into the classic hockey stick.</p>
+<p>Listed options began on the twenty-sixth of April, 1973, when the Chicago Board Options Exchange opened with call options on sixteen stocks.</p>
+<p>Before that, every trader faced every other trader's credit risk. Now the Options Clearing Corporation, OCC, stands in the middle as buyer to every seller and seller to every buyer.</p>
+<p>Standard terms, a liquid secondary market and central clearing turned options into a tool for everyday investors. In 2025, OCC cleared a record fifteen point two billion contracts.</p></details></div><h2 id="what-a-derivative-is">What a derivative is</h2>
+<p>A <strong>derivative</strong> is a contract whose value comes from (is <em>derived</em> from) the price of something else, called the <strong>underlying</strong>. The underlying can be a share such as Apple (AAPL), an exchange-traded fund such as the SPDR S&amp;P 500 ETF Trust (SPY), a share index such as the S&amp;P 500 (SPX), a commodity, a currency or an interest rate. The derivative itself has no value apart from that link: if the underlying did not exist, neither would the contract.</p>
+<p>Derivatives exist to move risk from people who do not want it to people who are willing to carry it for a price. A wheat farmer who fears falling prices, a fund manager who fears a market fall, and a speculator who wants a leveraged view on Nvidia are all using the same idea: agree today on terms for a transaction that happens, or might happen, in the future.</p>
+<h3 id="four-relatives-forwards-futures-options-and-warrants">Four relatives: forwards, futures, options and warrants</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Forward</strong></th>
+<th><strong>Future</strong></th>
+<th><strong>Listed option</strong></th>
+<th><strong>Warrant</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it is</td>
+<td>Private agreement to buy or sell at a set price on a set date</td>
+<td>Standardised, exchange-traded forward</td>
+<td>Standardised right (not obligation) to buy or sell at a set price</td>
+<td>Security issued by a company or financial institution giving a right to buy or sell</td>
+</tr>
+<tr>
+<td>Obligation</td>
+<td>Both sides obligated</td>
+<td>Both sides obligated</td>
+<td>Buyer has a right; seller (writer) has an obligation if assigned</td>
+<td>Holder has a right; issuer has the obligation</td>
+</tr>
+<tr>
+<td>Where it trades</td>
+<td>Over the counter (OTC), bilateral</td>
+<td>Futures exchange (for example CME)</td>
+<td>US options exchanges (Cboe, Nasdaq, NYSE and others)</td>
+<td>Stock exchange or OTC</td>
+</tr>
+<tr>
+<td>Who guarantees it</td>
+<td>Each counterparty bears the other's credit risk</td>
+<td>Futures clearing house</td>
+<td>The Options Clearing Corporation (OCC)</td>
+<td>The issuer</td>
+</tr>
+<tr>
+<td>Upfront cost</td>
+<td>Usually none</td>
+<td>Initial margin (a deposit)</td>
+<td>Buyer pays a premium; seller may post margin</td>
+<td>Holder pays the price of the warrant</td>
+</tr>
+<tr>
+<td>Who can create more</td>
+<td>The two parties</td>
+<td>Any two traders</td>
+<td>Any two traders (new contracts are created when a buyer and a writer both open)</td>
+<td>Only the issuer</td>
+</tr>
+</tbody>
+</table>
+<p>The key distinction for this course is between an <strong>obligation</strong> and a <strong>right</strong>. With a forward or future, both parties must transact at the agreed price no matter what the market does, so the payoff is a straight line: every dollar the underlying moves is a dollar gained by one side and lost by the other. An option buyer has a choice. If the market moves the wrong way the buyer simply lets the option expire, so the loss is capped at the premium paid. That choice is what bends the payoff line and gives options their distinctive "hockey stick" shape.</p>
+<figure><a href="images/m01-forward-vs-option.png"><img src="images/m01-forward-vs-option.png" alt="Long forward versus long call payoff" loading="lazy"></a><figcaption>A forward obligates both sides, so profit and loss are symmetric. A call option gives the buyer the right but not the obligation, so the downside stops at the premium paid. <a href="images/m01-forward-vs-option.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A forward or future locks in a price for both sides. An option locks in a price for the buyer only if the buyer wants it, and the buyer pays a premium for that flexibility.</p>
+</blockquote>
+<h2 id="a-short-history-of-listed-options">A short history of listed options</h2>
+<p>Options are old. Contracts resembling options were written on tulip bulbs in seventeenth-century Holland, and in nineteenth-century New York "put and call brokers" matched buyers and sellers privately. That over-the-counter (OTC) market had serious problems: every contract had its own terms, there was no transparent price, there was almost no way to exit a position before expiry except by finding the original counterparty, and each side depended on the other to honour the deal.</p>
+<p>The modern market began on <strong>26 April 1973</strong>, when the Chicago Board Options Exchange (CBOE, now Cboe Global Markets) opened as the first exchange for listed options. Trading started with <strong>call options on 16 stocks</strong>, and <strong>911 contracts</strong> changed hands on the first day <sup class="cite"><a href="#src-1">[1]</a></sup>. The same year Fischer Black and Myron Scholes published their option pricing model, and Robert Merton extended it; together they gave traders a common language for valuing options, which you will study in Level 2.</p>
+<p>Also in 1973, CBOE set up a clearing subsidiary, CBOE Clearing Corporation. In 1975 the US Securities and Exchange Commission (SEC) approved its transformation into <strong>The Options Clearing Corporation (OCC)</strong>, an industry clearing house serving every US options exchange <sup class="cite"><a href="#src-2">[2]</a></sup>. <strong>Put options</strong> were introduced on <strong>3 June 1977</strong>, initially as a limited SEC pilot <sup class="cite"><a href="#src-1">[1]</a></sup>. Index options followed in 1983, including options on the S&amp;P 500 (SPX), which remain among the most actively traded options in the world.</p>
+<figure><a href="images/m01-timeline.png"><img src="images/m01-timeline.png" alt="Timeline of the US listed options market" loading="lazy"></a><figcaption>Key milestones in the US listed options market, from CBOE's opening in 1973 to daily expiries and record volumes. <a href="images/m01-timeline.svg">SVG</a></figcaption></figure>
+<p>The market has grown enormously since. OCC cleared a record <strong>15.2 billion options contracts in 2025</strong> (15,207,163,554), up 24.4% from 12.2 billion in 2024 <sup class="cite"><a href="#src-3">[3]</a></sup>. In 2026, contracts with zero days to expiry (0DTE) made up roughly 60% to 66% of SPX options volume each month, reaching a record 66.2% in July, a sign of how much short-dated trading now dominates index options <sup class="cite"><a href="#src-4">[4]</a></sup>. As of September 2026 there were around 20 separate US options exchanges, owned by a small number of exchange groups, all clearing through OCC <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australia's own exchange-traded options market opened in Sydney on 3 February 1976, the first outside North America <sup class="cite"><a href="#src-6">[6]</a></sup>. This course focuses on US-listed options, which offer far more underlyings, expiries and liquidity. Australian residents can usually access them through a broker that offers US options; the US regulatory, tax and practical module covers how.</p>
+</blockquote>
+<h2 id="why-standardisation-and-central-clearing-changed-everything">Why standardisation and central clearing changed everything</h2>
+<p>The 1973 innovation was not the option itself but the <em>listed, standardised and centrally cleared</em> option. Three features made options accessible to ordinary investors.</p>
+<p><strong>1. Standardised terms.</strong> Every listed equity option on a given underlying shares the same contract size (normally 100 shares), the same set of strike prices and the same expiration dates. The only thing left to negotiate is the price, the <strong>premium</strong>. Because thousands of traders are quoting the same contract, prices become competitive and visible to everyone.</p>
+<p><strong>2. A secondary market.</strong> Because contracts are identical, a buyer can sell an option to someone else before expiry, and a writer can buy back an identical option to cancel the obligation. You are never locked in until expiry, as you would be with a private contract.</p>
+<p><strong>3. Central clearing and novation.</strong> When a trade is matched on an exchange, OCC steps in between the two sides through a process called <strong>novation</strong>: it becomes the buyer to every seller and the seller to every buyer. Each trader's counterparty is OCC, not the stranger on the other side of the trade. OCC manages that risk by collecting margin from its clearing members and maintaining default resources. In 2012 the US Financial Stability Oversight Council designated OCC a <em>systemically important financial market utility</em>, reflecting its central role <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m01-otc-vs-cleared.png"><img src="images/m01-otc-vs-cleared.png" alt="Bilateral OTC trading versus central clearing through OCC" loading="lazy"></a><figcaption>Left: in an OTC market every pair of traders carries the other's credit risk. Right: with central clearing each trader faces OCC, which guarantees performance. <a href="images/m01-otc-vs-cleared.svg">SVG</a></figcaption></figure>
+<p>Together these features also created a single, standard disclosure regime. Before an investor's options account can be approved, US brokers must provide the <strong>Options Disclosure Document</strong>, <em>Characteristics and Risks of Standardized Options</em>, published by OCC <sup class="cite"><a href="#src-7">[7]</a></sup><sup class="cite"><a href="#src-8">[8]</a></sup>. Module 11 covers it in detail.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Listed options are standardised, so they can be traded and closed out on an exchange, and centrally cleared, so you rely on OCC rather than on the person who took the other side of your trade.</p>
+</blockquote>
+<h2 id="where-options-fit-in-the-wider-derivatives-world">Where options fit in the wider derivatives world</h2>
+<p>US-listed options fall into two regulatory families:</p>
+<ul>
+<li><strong>Options on securities</strong> (shares, ETFs and stock indices such as SPX, NDX and RUT) are regulated by the <strong>SEC</strong>. They trade on securities options exchanges and clear through OCC. These are the focus of this course.</li>
+<li><strong>Options on futures</strong> (for example options on E-mini S&amp;P 500 futures, crude oil or gold futures) trade mainly on CME Group exchanges and are regulated by the <strong>Commodity Futures Trading Commission (CFTC)</strong>. They are covered in Level 7.</li>
+</ul>
+<p>Brokers that deal with US retail customers are also members of <strong>FINRA</strong>, the self-regulatory organisation that supervises broker-dealers and writes rules such as FINRA Rule 2360 on options accounts <sup class="cite"><a href="#src-8">[8]</a></sup>.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A derivative takes its value from an underlying asset. Forwards and futures obligate both sides; options give the buyer a right and the writer an obligation; warrants are issued by a company or bank.</li>
+<li>Listed options began with CBOE on 26 April 1973 (calls on 16 stocks). OCC took its current form in 1975, and puts arrived in 1977.</li>
+<li>Standardised contracts, a liquid secondary market and central clearing through OCC are what make listed options practical for individual investors.</li>
+<li>The US options market is now very large: a record 15.2 billion contracts cleared in 2025.</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Write down one example of each instrument from your own experience or reading: a forward (for example a fixed-price contract to buy a car next month), a future, an option and a warrant. For each, say who carries the obligation.</p>
+</blockquote><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Cboe Global Markets, <em>The Creation of Listed Options at Cboe</em>, <a href="https://www.cboe.com/insights/posts/the-creation-of-listed-options-at-cboe">https://www.cboe.com/insights/posts/the-creation-of-listed-options-at-cboe</a> (accessed 17 December 2026).</li><li id="src-2">The Options Clearing Corporation, <em>Celebrating 50 Years (2023 Annual Report)</em>, <a href="https://annualreport.theocc.com/2023/celebrating-50-years">https://annualreport.theocc.com/2023/celebrating-50-years</a> (accessed 17 December 2026).</li><li id="src-3">The Options Clearing Corporation, <em>OCC Annual 2025 and December 2025 Volume (5 January 2026)</em>, <a href="https://www.theocc.com/newsroom/views/2026/01-05-occ-annual-2025-and-december-2025-volume">https://www.theocc.com/newsroom/views/2026/01-05-occ-annual-2025-and-december-2025-volume</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>Market Metrics That Matter: Derivatives July 2026 Volume Highlights</em>, <a href="https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/">https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/</a> (accessed 17 December 2026).</li><li id="src-5">Databento, <em>OPRA: data feed specifications (list of participating US options venues)</em>, <a href="https://databento.com/docs/datasets/opra-pillar">https://databento.com/docs/datasets/opra-pillar</a> (accessed 17 December 2026).</li><li id="src-6">ASX, <em>Celebrating 50 years of the Australian equity options market</em>, <a href="https://www.asx.com.au/blog/celebrating-50-years-of-the-australian-equity-options-market">https://www.asx.com.au/blog/celebrating-50-years-of-the-australian-equity-options-market</a> (accessed 17 December 2026).</li><li id="src-7">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-8">FINRA, <em>Rule 2360. Options</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360">https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 1 overview</a><a class="next" href="../module-02-calls-and-puts-rights-and-obligations/lesson.html">Module 2: Calls and puts: rights and obligations &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

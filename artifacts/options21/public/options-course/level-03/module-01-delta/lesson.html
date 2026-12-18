@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Delta | Options21</title>
+<meta name="description" content="Delta three ways (price sensitivity, hedge ratio and share-equivalent exposure), why it is only roughly a probability, how it shifts with moneyness, time and volatility, and how to add it up across a portfolio with dollar and beta-weighted delta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 3: The Greeks</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 3: The Greeks &middot; Module 1 of 9</div><h1>Delta</h1><p class="lede">Delta three ways (price sensitivity, hedge ratio and share-equivalent exposure), why it is only roughly a probability, how it shifts with moneyness, time and volatility, and how to add it up across a portfolio with dollar and beta-weighted delta.</p><div class="meta"><span>About 19 minutes</span><span>Video 1:10</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Interpret delta as price sensitivity, hedge ratio and share-equivalent exposure</li><li>Explain why delta only approximates the probability of finishing in the money</li><li>Describe how delta changes with moneyness, time to expiry and implied volatility</li><li>Calculate position delta, dollar delta and SPY beta-weighted delta for a mixed portfolio</li><li>Build a delta-neutral position and explain why neutral does not mean riskless</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">Delta, three ways · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Delta is the first Greek every options trader learns, and it has three readings. Price sensitivity, hedge ratio, and share-equivalent exposure.</p>
+<p>Our reference call has a delta of zero point five five. If the stock rises one dollar, the option gains about fifty-five cents, or fifty-five dollars a contract.</p>
+<p>Ten of these calls behave like five hundred and forty-six shares. Short that many shares against them and the position is hedged, for now.</p>
+<p>Watch what happens as expiry approaches. In-the-money deltas head towards one, out-of-the-money deltas towards zero, and the curve becomes a cliff.</p>
+<p>Delta is often read as the chance of finishing in the money. It's close, but it overstates it. The true risk-neutral figure, N(d2), is a little lower.</p>
+<p>To add up a portfolio, convert every position to dollar delta, then beta-weight it into SPY shares. Now Apple and Nvidia can be compared on the same scale.</p>
+<p>A delta-neutral position doesn't care about small moves, but it still has gamma, theta and vega. Neutral is not the same as riskless.</p></details></div><h2 id="why-the-greeks-matter">Why the Greeks matter</h2>
+<p>An option's price depends on the share price, time to expiry, implied volatility, interest rates and dividends. The <strong>Greeks</strong> measure how much the option's value changes when one of those inputs changes and the others stay put <sup class="cite"><a href="#src-1">[1]</a></sup>. They turn an option from a price on a screen into a set of risk exposures you can measure, add up and manage. The OIC stresses that the Greeks are theoretical estimates from a pricing model, not guarantees <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>The unifying idea of this level is that over a short interval an option's change in value splits into Greek contributions:</p>
+<p><strong>ΔV ≈ delta·ΔS + ½·gamma·ΔS² + theta·Δt + vega·Δσ + rho·Δr</strong></p>
+<p>Each term gets its own module. Module 7 adds them up across a portfolio and Module 9 shows where the approximation breaks. Throughout, we use the reference option from Level 2: an <strong>XYZ 100 call</strong> with the stock at US$100, 60 days to expiry, implied volatility (IV) 25%, a 4% interest rate and no dividends. Its Black-Scholes-Merton value is 4.36 (US$436 per contract) and the matching put is 3.71 <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>. These are illustrative, not market data.</p>
+<h2 id="three-readings-of-delta">Three readings of delta</h2>
+<p><strong>Delta</strong> is the change in an option's value for a US$1 rise in the underlying. For a call it runs from 0 to 1; for a put from 0 to −1. Under Black-Scholes-Merton, call delta is e^(−qT)·N(d1) and put delta is −e^(−qT)·N(−d1), where q is the dividend yield <sup class="cite"><a href="#src-4">[4]</a></sup>. You can read the same number three ways.</p>
+<table>
+<thead>
+<tr>
+<th>Reading</th>
+<th>What it says</th>
+<th>Reference call (delta 0.546)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Price sensitivity</td>
+<td>Dollars of option value per US$1 move</td>
+<td>+US$0.55 per share, +US$55 per contract, for +US$1</td>
+</tr>
+<tr>
+<td>Hedge ratio</td>
+<td>Shares needed to offset one option</td>
+<td>Short 54.6 shares per contract hedges a small move</td>
+</tr>
+<tr>
+<td>Share equivalent</td>
+<td>How many shares the position behaves like</td>
+<td>10 contracts ≈ 546 shares</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Delta is a slope, so it is exact only for tiny moves. If XYZ rises from 100 to 101, delta predicts a gain of 0.546. Full revaluation gives 0.565, because delta itself rose along the way (that is gamma, Module 2). Adding half of gamma (0.0391 ÷ 2) gives 0.546 + 0.020 = 0.566, almost exactly right. For a US$5 move the option gains 3.19, against 2.73 from delta alone.</p>
+</blockquote>
+<p>Delta also explains why buying an at-the-money call is not the same as buying 100 shares. One reference contract costs US$436 but moves like about 55 shares at first. That ratio changes as the stock moves, which is why traders track position delta continuously rather than counting contracts <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<h2 id="how-delta-moves-with-moneyness-time-and-volatility">How delta moves with moneyness, time and volatility</h2>
+<figure><a href="images/m01-delta-curves.png"><img src="images/m01-delta-curves.png" alt="How delta changes with price and time" loading="lazy"></a><figcaption>Each line is the delta of an XYZ 100 call (left) or put (right) at a different time to expiry. With 90 days left the curve is gentle; with 7 days it is almost a step, so a small move near the strike swings delta a long way. Call and put deltas at the same strike differ by about 1. <a href="images/m01-delta-curves.svg">SVG</a></figcaption></figure>
+<p>Three patterns are worth learning by heart:</p>
+<ul>
+<li><strong>Moneyness.</strong> Deep in-the-money calls have deltas near 1 and behave like shares; far out-of-the-money calls have deltas near 0. At the money, call delta sits a little above 0.5 (0.546 for the reference option) because of the interest rate and the lognormal shape of prices <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+<li><strong>Time.</strong> As expiry approaches, deltas are pushed towards 0 or 1. A 110 call has a delta of 0.46 with a year to go, 0.27 with 90 days, 0.11 with 30 days and 0.003 with 7 days.</li>
+<li><strong>Volatility.</strong> Higher IV pulls deltas towards the middle. The 60-day 110 call has a delta of 0.08 at 15% IV, 0.21 at 25% and 0.37 at 50%; the 90 call moves the other way, from 0.97 to 0.74. More volatility makes a far strike more reachable and a near one less certain.</li>
+</ul>
+<p>A call and a put with the same strike and expiry are linked by put-call parity, so their deltas differ by e^(−qT), which is exactly 1 with no dividends: 0.546 − (−0.454) = 1.000.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the <a href="../tools/greeks-explorer.html">Greeks explorer</a>, choose <strong>delta</strong> and chart it by days to expiry, then by IV, and watch the curves above form.</p>
+</blockquote>
+<h2 id="delta-as-a-probability-and-why-it-is-only-approximate">Delta as a probability, and why it is only approximate</h2>
+<p>Many platforms label delta as the probability of an option finishing in the money. It is a handy shortcut, but it is not quite right. Under Black-Scholes-Merton the risk-neutral probability that a call finishes in the money is N(d2), not N(d1), and d2 = d1 − σ√T is always smaller <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<figure><a href="images/m01-delta-vs-prob.png"><img src="images/m01-delta-vs-prob.png" alt="Delta overstates the chance of finishing in the money" loading="lazy"></a><figcaption>For each 60-day XYZ call, delta (gold) is higher than N(d2), the risk-neutral probability of finishing in the money (teal). The gap is a few points here and grows with volatility and time to expiry. <a href="images/m01-delta-vs-prob.svg">SVG</a></figcaption></figure>
+<p>For the reference 110 call, delta is 0.21 but N(d2) is 0.18. Two further cautions apply. Both numbers are <strong>risk-neutral</strong> probabilities that assume the stock drifts at the interest rate, not real-world forecasts. And the chance of the stock merely touching the strike before expiry is roughly twice the chance of finishing beyond it. Use delta as a quick ranking of strikes, not as a forecast <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<h2 id="position-delta-dollar-delta-and-beta-weighted-delta">Position delta, dollar delta and beta-weighted delta</h2>
+<p><strong>Position delta</strong> is the sum of each leg's delta × contracts × multiplier, plus any shares (each share has delta 1). It tells you how many shares of that one stock your position behaves like. To compare positions in different stocks you need two more steps:</p>
+<ul>
+<li><strong>Dollar delta</strong> = position delta × share price: the dollars of stock exposure.</li>
+<li><strong>Beta-weighted delta</strong> converts dollar delta into an equivalent number of shares of a benchmark, usually SPY or SPX: dollar delta × beta ÷ benchmark price. Beta measures how much a stock tends to move for a 1% move in the benchmark.</li>
+</ul>
+<figure><a href="images/m01-beta-weighted.png"><img src="images/m01-beta-weighted.png" alt="Adding up delta across a portfolio" loading="lazy"></a><figcaption>A mixed book of AAPL calls, short NVDA puts, MSFT shares and short TSLA calls. Left: dollar delta by holding. Right: the same exposure in SPY shares after beta-weighting. NVDA's small dollar delta counts for much more once its high beta is applied. <a href="images/m01-beta-weighted.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Using closing prices on 16 December 2026 (SPY 696.15) and one-year daily betas we computed from consolidated market data <sup class="cite"><a href="#src-6">[6]</a></sup>: long 5 AAPL 330 calls (delta 0.51, so 255 shares, US$83,118, beta 0.58) is 69 SPY shares; short 3 NVDA 120 puts (118 shares, US$14,601, beta 2.40) is 50 SPY shares; 200 MSFT shares (US$84,458, beta 0.94) is 114 SPY shares; short 2 TSLA 380 calls (−95 shares, −US$34,693, beta 2.04) is −102 SPY shares. The book's dollar delta is about US$147,500 and its beta-weighted delta is about <strong>132 SPY shares</strong>, roughly US$92,000 of S&amp;P 500 exposure. Option IVs here are illustrative.</p>
+</blockquote>
+<p>Beta-weighting is an estimate. Betas change over time and with the measurement window, and a single stock's own news can swamp its market sensitivity. Treat the result as a guide to market direction risk, not a full risk measure. For SPX-based hedging, one SPX contract carries 100 × the index, and Cboe's XSP (one-tenth of the index, same US$100 multiplier) suits smaller books <sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<h2 id="delta-neutral-and-why-neutral-is-not-riskless">Delta-neutral, and why neutral is not riskless</h2>
+<p>A position is <strong>delta neutral</strong> when its position delta is zero, so a small move in either direction leaves it almost unchanged. Market makers hedge to delta neutral so they earn the bid-ask spread rather than bet on direction <sup class="cite"><a href="#src-8">[8]</a></sup>.</p>
+<figure><a href="images/m01-delta-neutral.png"><img src="images/m01-delta-neutral.png" alt="Delta neutral does not mean riskless" loading="lazy"></a><figcaption>Long 10 XYZ 100 calls hedged with 546 short shares. Today the position gains on a large move either way (gold). After 30 days with the stock unchanged it is down about US$1,340 from time decay (teal). A 5-point fall in IV costs about US$800 today (violet). <a href="images/m01-delta-neutral.svg">SVG</a></figcaption></figure>
+<p>The hedge removes only the first term of the equation above. The other Greeks remain:</p>
+<ul>
+<li><strong>Gamma.</strong> The position gains about US$1,700 if XYZ jumps to 110 and US$1,930 if it falls to 90, because the calls' delta changes as the stock moves.</li>
+<li><strong>Theta.</strong> If XYZ sits at 100 for 30 days, the position loses about US$1,340.</li>
+<li><strong>Vega.</strong> A 5-point drop in IV costs about US$800 immediately.</li>
+</ul>
+<p>Delta also drifts as time passes and as the stock moves, so the hedge has to be adjusted. How often to adjust, and what it costs, is the subject of gamma (Module 2) and the limits of hedging (Module 9) <sup class="cite"><a href="#src-9">[9]</a></sup>.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> "Delta neutral" describes a position at one price and one moment. A short straddle can be delta neutral at the open and carry a large directional exposure by lunch.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Delta is the option's change in value per US$1 move; read it as price sensitivity, hedge ratio or share-equivalent exposure.</li>
+<li>Delta moves with moneyness, time (curves steepen into expiry) and volatility (higher IV pulls deltas towards the middle).</li>
+<li>Delta is close to, but above, the risk-neutral probability of finishing in the money, N(d2); neither is a forecast.</li>
+<li>Add up delta across stocks with dollar delta and beta-weighted SPY-equivalent delta.</li>
+<li>Delta neutral removes only small-move direction risk; gamma, theta and vega remain.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/greeks-explorer.html">&#9881; Greeks explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Understanding Options Greeks</em>, <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks">https://www.optionseducation.org/advancedconcepts/understanding-options-greeks</a> (accessed 17 December 2026).</li><li id="src-2">Fischer Black and Myron Scholes, <em>The Pricing of Options and Corporate Liabilities, Journal of Political Economy 81(3), 1973, pp. 637-654</em>, <a href="https://doi.org/10.1086/260062">https://doi.org/10.1086/260062</a> (accessed 17 December 2026).</li><li id="src-3">Robert C. Merton, <em>Theory of Rational Option Pricing, Bell Journal of Economics and Management Science 4(1), 1973</em>, <a href="https://doi.org/10.2307/3003143">https://doi.org/10.2307/3003143</a> (accessed 17 December 2026).</li><li id="src-4">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson), chapter on the Greek letters</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938</a> (accessed 17 December 2026).</li><li id="src-5">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa">https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa</a> (accessed 17 December 2026).</li><li id="src-6">Alpaca Markets, <em>Historical Stock Data API (consolidated SIP daily bars used for prices and betas)</em>, <a href="https://docs.alpaca.markets/docs/historical-stock-data-1">https://docs.alpaca.markets/docs/historical-stock-data-1</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>XSP (Mini-SPX) Index Options product specifications</em>, <a href="https://www.cboe.com/tradable-products/sp-500/xsp-options/specifications/">https://www.cboe.com/tradable-products/sp-500/xsp-options/specifications/</a> (accessed 17 December 2026).</li><li id="src-8">Nassim Nicholas Taleb, <em>Dynamic Hedging: Managing Vanilla and Exotic Options (Wiley, 1997)</em>, <a href="https://www.wiley.com/en-us/shop/general-finance-investments/dynamic-hedging-managing-vanilla-and-exotic-options-p-9780471152804">https://www.wiley.com/en-us/shop/general-finance-investments/dynamic-hedging-managing-vanilla-and-exotic-options-p-9780471152804</a> (accessed 17 December 2026).</li><li id="src-9">Phelim P. Boyle and David Emanuel, <em>Discretely Adjusted Option Hedges, Journal of Financial Economics 8(3), 1980, pp. 259-282</em>, <a href="https://doi.org/10.1016/0304-405X(80)90003-3">https://doi.org/10.1016/0304-405X(80)90003-3</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 3 overview</a><a class="next" href="../module-02-gamma/lesson.html">Module 2: Gamma &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

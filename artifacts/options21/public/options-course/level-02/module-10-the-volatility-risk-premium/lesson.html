@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10: The volatility risk premium | Options21</title>
+<meta name="description" content="Implied versus subsequently realised volatility, measured with ten years of real VIX and SPY data: why option sellers are paid on average, and the tail cost that pays for it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 10</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 10 of 11</div><h1>The volatility risk premium</h1><p class="lede">Implied versus subsequently realised volatility, measured with ten years of real VIX and SPY data: why option sellers are paid on average, and the tail cost that pays for it.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:00</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Define the volatility risk premium and measure it with VIX and SPY data</li><li>Explain why the premium exists and persists</li><li>Describe the fat-tailed distribution of short-volatility returns</li><li>Distinguish comparisons with trailing and subsequent realised volatility</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m10-poster.png" playsinline><track kind="captions" src="media/m10-captions.vtt" srclang="en" label="English" default><source src="media/m10-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m10-animation.mp4">Download the video</a>.</video><div class="vcap">Why option sellers get paid · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Implied volatility is the price of future movement. Realised volatility is what actually happens. The gap between them is the volatility risk premium.</p>
+<p>Since twenty sixteen, the VIX has been above the volatility SPY went on to deliver on about eighty-three percent of days, by nearly four points on average.</p>
+<p>Why? Investors buy index puts as insurance, and volatility spikes arrive just when portfolios are falling. Sellers demand to be paid for that.</p>
+<p>But look at the shape. Mostly small gains for sellers, and then a tail. In February twenty twenty, realised volatility beat the VIX by sixty points.</p>
+<p>The premium isn't always positive in real time. In December twenty twenty-six, trailing realised volatility was above the VIX.</p>
+<p>So the real question is always: is implied volatility higher or lower than what you expect over the option's life? And can you survive the tail?</p></details></div><h2 id="implied-volatility-is-usually-higher-than-what-follows">Implied volatility is usually higher than what follows</h2>
+<p>Implied volatility is the market's price for future movement. <strong>Realised volatility</strong> is the movement that actually happens. Compare the two over many years and a pattern appears: implied volatility has usually been <strong>higher</strong> than the volatility subsequently realised. The gap is the <strong>volatility risk premium (VRP)</strong>, and it is one of the most studied facts in options research <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="measuring-it-with-real-data">Measuring it with real data</h2>
+<p>Take the VIX on each day as the market's 30-day implied volatility for the S&amp;P 500, and compare it with the volatility SPY actually delivered over the next 21 trading days (about 30 calendar days), measured close to close and annualised <sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example (historical data).</strong> Across 2,734 trading days from January 2016 to November 2026:</p>
+<ul>
+<li>The VIX exceeded subsequent 21-day realised volatility on <strong>83.1%</strong> of days.</li>
+<li>The average gap (VIX minus realised) was <strong>3.71 vol points</strong>, and the median gap <strong>4.70 points</strong>.</li>
+<li>The worst gap was <strong>−60.65 points</strong>, on 19 February 2020: the VIX was low just before the COVID crash, and the following month's realised volatility exploded.</li>
+</ul>
+</blockquote>
+<figure><a href="images/m10-vrp.png"><img src="images/m10-vrp.png" alt="VIX versus subsequent realised volatility" loading="lazy"></a><figcaption>VIX (gold) against the volatility SPY actually realised over the following 21 trading days (teal), 2016 to 2026 (historical data). Most of the time the gold line sits above the teal; occasionally realised volatility explodes above it. <a href="images/m10-vrp.svg">SVG</a></figcaption></figure>
+<p>The comparison is approximate: the VIX measures S&amp;P 500 index variance from SPX options, while realised volatility here comes from SPY's closes, and the VIX is a variance-based measure that includes the skew, so it tends to sit above at-the-money IV. The broad conclusion matches the academic work, which finds a large negative market variance risk premium using careful methods <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="why-option-sellers-are-paid-on-average">Why option sellers are paid on average</h2>
+<p>If implied volatility usually exceeds realised, then on average, selling options and hedging the direction should earn money, and buying options should lose a little. Why would such a premium persist?</p>
+<ul>
+<li><strong>Insurance demand.</strong> Investors with large share portfolios buy index puts for protection and are willing to overpay, as with any insurance.</li>
+<li><strong>Crash aversion.</strong> Volatility spikes happen when everything else is falling. A position that loses exactly when your portfolio and job are at risk must offer a higher average return to attract sellers <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+<li><strong>Limited risk capital.</strong> Market makers who sell options need capital to survive spikes, and they charge for it.</li>
+</ul>
+<p>Bakshi and Kapadia showed that delta-hedged long option positions on the S&amp;P 500 lose money on average, which is direct evidence that volatility itself carries a negative risk premium for buyers <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="the-tail-cost">The tail cost</h2>
+<p>The average hides the shape. The distribution of the VRP is not symmetric: it is a long run of small gains for sellers punctuated by rare, very large losses.</p>
+<figure><a href="images/m10-vrp-hist.png"><img src="images/m10-vrp-hist.png" alt="Distribution of the volatility risk premium" loading="lazy"></a><figcaption>Distribution of VIX minus subsequent 21-day SPY realised volatility, 2016 to 2026 (historical data). Most days show a premium of a few points; the left tail reaches −60 points. <a href="images/m10-vrp-hist.svg">SVG</a></figcaption></figure>
+<p>That shape is the whole story of short-volatility strategies. A seller earns the premium on four days out of five, and then a single episode, such as February to March 2020, can wipe out years of gains. In Levels 6 and 8 you will see this pattern in strategy results such as Cboe's put-writing benchmarks, and in Level 9 you will size positions so that the tail cannot end your trading <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> "Options sellers win most of the time" is true and dangerous. The premium is compensation for crash risk, not free money. Without position sizing and defined risk, the tail event eventually arrives.</p>
+</blockquote>
+<h2 id="when-the-premium-turns-negative">When the premium turns negative</h2>
+<p>The VRP is not always positive in real time. After a sudden shock, realised volatility can run <strong>above</strong> implied volatility for weeks. On 16 December 2026 SPY's trailing 30-day realised volatility was <strong>28.4%</strong> while the VIX stood at <strong>23.77</strong>: the market was pricing <em>less</em> movement than it had just experienced. That is typical after a sharp sell-off, when traders expect the storm to pass. Whether it does is exactly the bet an option seller makes at such times.</p>
+<figure><a href="images/m10-current.png"><img src="images/m10-current.png" alt="Implied versus trailing realised, last 12 months" loading="lazy"></a><figcaption>VIX against SPY's trailing 30-day realised volatility over the 12 months to 16 December 2026 (historical data). The shaded red areas mark periods when realised volatility exceeded the VIX. <a href="images/m10-current.svg">SVG</a></figcaption></figure>
+<p>Note the difference between the two comparisons in this module. The first chart compares implied volatility with <strong>subsequent</strong> realised volatility, which is what decides whether an option was cheap or expensive. This chart compares it with <strong>trailing</strong> realised volatility, which is all you can see on the day you trade.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> The practical question is always: is today's implied volatility higher or lower than the volatility I expect over the option's life? Trailing realised volatility, the volatility cone, the term structure and the event calendar all feed that judgement.</p>
+<p><strong>Try it.</strong> In the implied volatility and expected move calculator, paste 31 recent closes for a stock you follow, compute 30-day realised volatility, and compare it with the at-the-money IV your broker shows. That comparison is the Level 2 assessment's volatility study.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The volatility risk premium is the tendency for implied volatility to exceed subsequently realised volatility.</li>
+<li>From 2016 to 2026, the VIX exceeded SPY's next-21-day realised volatility on 83% of days, by 3.7 points on average.</li>
+<li>Sellers are paid because volatility spikes coincide with market crashes; buyers pay for insurance.</li>
+<li>The premium's distribution has a fat left tail: frequent small gains, rare large losses.</li>
+<li>Compare IV with your forecast of future volatility, not just with trailing realised volatility.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m10-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/iv-expected-move.html">&#9881; Implied volatility and expected move calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Peter Carr and Liuren Wu, <em>Variance Risk Premiums, Review of Financial Studies 22(3), 2009, pp. 1311-1341</em>, <a href="https://doi.org/10.1093/rfs/hhn038">https://doi.org/10.1093/rfs/hhn038</a> (accessed 17 December 2026).</li><li id="src-2">Gurdip Bakshi and Nikunj Kapadia, <em>Delta-Hedged Gains and the Negative Market Volatility Risk Premium, Review of Financial Studies 16(2), 2003, pp. 527-566</em>, <a href="https://doi.org/10.1093/rfs/hhg002">https://doi.org/10.1093/rfs/hhg002</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>VIX Index historical data (daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VIX1Y files)</em>, <a href="https://www.cboe.com/tradable_products/vix/vix_historical_data/">https://www.cboe.com/tradable_products/vix/vix_historical_data/</a> (accessed 17 December 2026).</li><li id="src-4">Alpaca Markets, <em>Historical Stock Data API (consolidated SIP daily bars used for the realised volatility examples)</em>, <a href="https://docs.alpaca.markets/docs/historical-stock-data-1">https://docs.alpaca.markets/docs/historical-stock-data-1</a> (accessed 17 December 2026).</li><li id="src-5">Euan Sinclair, <em>Volatility Trading, 2nd edition (Wiley)</em>, <a href="https://www.wiley.com/en-us/shop/general-finance-investments/volatility-trading-website-2nd-edition-p-9781118347133">https://www.wiley.com/en-us/shop/general-finance-investments/volatility-trading-website-2nd-edition-p-9781118347133</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-09-the-volatility-surface/lesson.html">&larr; Module 9: The volatility surface</a><a class="next" href="../module-11-volatility-indices/lesson.html">Module 11: Volatility indices &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

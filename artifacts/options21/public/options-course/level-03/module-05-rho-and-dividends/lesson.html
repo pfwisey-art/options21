@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Rho and dividend sensitivity | Options21</title>
+<meta name="description" content="Why interest rates barely register on short-dated options yet swing LEAPS by dollars per share, how dividend yield shifts calls down and puts up, and the exact rule for early exercise before an ex-dividend date.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 3: The Greeks</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 3: The Greeks &middot; Module 5 of 9</div><h1>Rho and dividend sensitivity</h1><p class="lede">Why interest rates barely register on short-dated options yet swing LEAPS by dollars per share, how dividend yield shifts calls down and puts up, and the exact rule for early exercise before an ex-dividend date.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:05</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate option value changes from interest-rate moves using rho</li><li>Explain why rho matters most for LEAPS and deep in-the-money options</li><li>Measure dividend sensitivity (psi) and explain how expected dividends reprice calls and puts</li><li>Apply the early-exercise test for an American call before an ex-dividend date</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Rho, rates and dividends · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Rho is the fifth major Greek. It measures how much an option changes when the risk-free interest rate moves by one percentage point.</p>
+<p>Higher interest rates make calls worth more and puts worth less, because buying a call lets you keep the strike cash earning interest until expiry.</p>
+<p>On a thirty-day option, rho is tiny, about four cents per share. On a two-year LEAPS call, it is almost a full dollar per share, nearly a hundred dollars a contract.</p>
+<p>Dividends work in the opposite direction. Because a stock drops by roughly the dividend on its ex-date, a higher expected dividend lowers call prices and raises put prices.</p>
+<p>For American calls, an upcoming dividend can trigger early exercise. If the cash dividend is larger than the remaining extrinsic value, or more precisely larger than the corresponding put plus interest on the strike, exercising the night before the ex-date beats holding.</p>
+<p>Short call writers who ignore the ex-dividend calendar wake up assigned and owing the dividend. Always check the dividend schedule before selling in-the-money calls.</p></details></div><h2 id="what-rho-measures">What rho measures</h2>
+<p><strong>Rho</strong> is the change in an option's value for a one-percentage-point (100 basis points) rise in the risk-free interest rate, holding other inputs constant <sup class="cite"><a href="#src-1">[1]</a></sup>. Under Black-Scholes-Merton, call rho is <strong>+K·T·e^(−rT)·N(d2) ÷ 100</strong> and put rho is <strong>−K·T·e^(−rT)·N(−d2) ÷ 100</strong> <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p>Long calls have <strong>positive rho</strong> and long puts have <strong>negative rho</strong>. The reason is simple financing arithmetic: buying a call lets you control the upside of 100 shares while keeping the strike price K in cash earning the risk-free rate until expiry. When rates rise, that interest income is worth more, so calls cost more. Buying a put delays the day you can sell shares and collect the strike cash, so higher rates reduce the present value of the strike and make puts cheaper.</p>
+<p>During the decade of near-zero interest rates, many retail traders ignored rho altogether. With US 13-week Treasury bills around 4.39% and 52-week bills around 4.67% in December 2026 <sup class="cite"><a href="#src-3">[3]</a></sup>, interest rates again make a visible difference to option prices—especially on longer-dated contracts.</p>
+<h2 id="why-rho-matters-for-leaps-and-deep-in-the-money-options">Why rho matters for LEAPS and deep in-the-money options</h2>
+<p>Unlike gamma and theta, rho grows roughly <strong>proportionally with time to expiry T</strong> and rises as an option moves deeper into the money <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<figure><a href="images/m05-rho-curves.png"><img src="images/m05-rho-curves.png" alt="Rho grows with time to expiry and moneyness" loading="lazy"></a><figcaption>Call rho (left) and put rho (right) for XYZ 100 options at 30 days, 180 days and 2 years. On a 30-day option the curve barely lifts off zero; on a 2-year LEAPS it approaches US$1.50 deep in the money. <a href="images/m05-rho-curves.svg">SVG</a></figcaption></figure>
+<figure><a href="images/m05-leaps-rates.png"><img src="images/m05-leaps-rates.png" alt="Dollar rho per contract: weeklies versus LEAPS" loading="lazy"></a><figcaption>Impact of a +1% rate rise on at-the-money XYZ 100 calls and puts per contract across five expiries. A 30-day call moves US$4; a 2-year LEAPS call moves US$96. <a href="images/m05-leaps-rates.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Days to expiry</th>
+<th>ATM call rho (US$/share)</th>
+<th>Per contract (+1% rate)</th>
+<th>ATM put rho (US$/share)</th>
+<th>Per contract (+1% rate)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30</td>
+<td>+0.041</td>
+<td>+US$4</td>
+<td>−0.041</td>
+<td>−US$4</td>
+</tr>
+<tr>
+<td>60</td>
+<td>+0.083</td>
+<td>+US$8</td>
+<td>−0.081</td>
+<td>−US$8</td>
+</tr>
+<tr>
+<td>180</td>
+<td>+0.246</td>
+<td>+US$25</td>
+<td>−0.237</td>
+<td>−US$24</td>
+</tr>
+<tr>
+<td>365 (1 year)</td>
+<td>+0.494</td>
+<td>+US$49</td>
+<td>−0.467</td>
+<td>−US$47</td>
+</tr>
+<tr>
+<td>730 (2-year LEAPS)</td>
+<td>+0.960</td>
+<td>+US$96</td>
+<td>−0.887</td>
+<td>−US$89</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> An XYZ 2-year 100 LEAPS call (stock 100, IV 25%, r = 4%, illustrative) is worth 17.68 (US$1,768 per contract) with rho <strong>+0.960</strong>. If two-year Treasury yields rise by one percentage point to 5%, full revaluation puts the call at 18.65—a gain of <strong>+US$0.97 per share</strong> (+US$97 per contract). A deep in-the-money 2-year 80 call has rho <strong>+1.111</strong> (+US$111 per contract), because it is almost certain to pay the strike and therefore carries nearly a full two years of financing benefit.</p>
+</blockquote>
+<p>On a 7-day or 30-day option, a 25-basis-point Federal Reserve move changes the price by roughly a penny—noise compared with delta, gamma and vega. On a portfolio of LEAPS stock replacements or long-dated collars, rho is a real exposure worth checking <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="dividend-sensitivity-psi">Dividend sensitivity (psi)</h2>
+<p>Options holders do not receive cash dividends paid on the underlying shares. On the <strong>ex-dividend date</strong>, the share price typically drops by roughly the dividend amount, and forward prices reflect every expected dividend between today and expiry <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>In Black-Scholes-Merton with continuous dividend yield q, sensitivity to a +1 percentage point rise in q is sometimes called <strong>psi</strong> (or dividend rho): <strong>−T·S·e^(−qT)·N(d1) ÷ 100</strong> for calls and <strong>+T·S·e^(−qT)·N(−d1) ÷ 100</strong> for puts. Higher expected dividends <strong>lower call values</strong> and <strong>raise put values</strong>.</p>
+<figure><a href="images/m05-dividend-shift.png"><img src="images/m05-dividend-shift.png" alt="How dividend yield shifts call and put values" loading="lazy"></a><figcaption>180-day XYZ 100 call (gold) and put (teal) as continuous dividend yield rises from 0% to 6% with r = 4%. At q = 4%, the forward equals the spot price (100) and the call and put have the exact same value (US$6.90). <a href="images/m05-dividend-shift.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Dividend yield q</th>
+<th>180-day 100 call (US$)</th>
+<th>180-day 100 put (US$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0%</td>
+<td>8.01</td>
+<td>6.03</td>
+</tr>
+<tr>
+<td>2%</td>
+<td>7.44</td>
+<td>6.46</td>
+</tr>
+<tr>
+<td>4% (equals r)</td>
+<td>6.90</td>
+<td>6.90</td>
+</tr>
+</tbody>
+</table>
+<p>Notice that a 2-year 80 LEAPS call has psi of <strong>−1.70</strong> (US$170 per contract for a 1% jump in dividend yield). If a company unexpectedly raises, cuts or suspends its dividend—or declares a regular cash dividend larger than the market expected—calls and puts reprice immediately. Note that <strong>ordinary cash dividends</strong> do not trigger an OCC strike adjustment; only special dividends meeting OCC's criteria (generally at least US$0.125 per share and non-ordinary) are adjusted <sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<h2 id="dividends-and-early-exercise-of-american-calls">Dividends and early exercise of American calls</h2>
+<p>As you saw in Level 2, an American call on a stock that pays <strong>no dividends</strong> should never be exercised early: selling the call always recovers its remaining time value. An upcoming <strong>ex-dividend date</strong> is the one major exception <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p>To receive a dividend you must own the shares before the ex-dividend date (for example, SPY's December 2026 distribution goes ex-dividend on Friday 18 December 2026 <sup class="cite"><a href="#src-7">[7]</a></sup>). If you hold an in-the-money American call the afternoon before the ex-date, you face a choice:</p>
+<ul>
+<li><strong>Exercise</strong> today: you give up the option's remaining extrinsic value (which equals the corresponding put plus interest saved on the strike, by put-call parity), and you capture the cash dividend D.</li>
+<li><strong>Hold</strong> through the ex-date: you keep the option's protection and interest saving, but the stock opens lower by roughly D tomorrow.</li>
+</ul>
+<p>Therefore, early exercise is optimal on the trading day immediately before the ex-dividend date when:</p>
+<p><strong>Dividend D &gt; corresponding put price + K·(1 − e^(−r·t_rem))</strong></p>
+<p>In practice, traders compare the dividend directly against the call's remaining extrinsic value (or the matching put's bid price, which is nearly the same for short remaining life).</p>
+<figure><a href="images/m05-early-exercise.png"><img src="images/m05-early-exercise.png" alt="Dividend early exercise on an American call" loading="lazy"></a><figcaption>20-day XYZ 90 call with a US$1.50 cash dividend in 5 days (IV 25%, r = 4%, 120-step CRR tree, illustrative). At S = 100 the European call drops to US$8.83 (below US$10 intrinsic) because it cannot capture the dividend; the American call holds US$10.05 because holders will exercise before the ex-date. <a href="images/m05-early-exercise.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> XYZ trades at US$100 and goes ex-dividend US$1.50 in 5 days. You hold (or are short) a 20-day 90 call. Without the dividend, the matching 90 put is worth <strong>US$0.07</strong> and 20 days of interest on the US$90 strike at 4% is <strong>US$0.20</strong>, so holding gives up only US$0.27 of value to capture US$1.50. Because 1.50 &gt; 0.27, rational holders exercise the call before the ex-date. A binomial tree with the discrete dividend prices the American call at <strong>US$10.05</strong> versus just <strong>US$8.83</strong> for a European call.</p>
+<p><strong>Warning.</strong> If you are <strong>short</strong> an in-the-money call (including the short leg of a call spread or covered call) heading into an ex-dividend date, check whether the matching put is cheaper than the dividend. If it is, expect assignment after the close the day before the ex-date. On a naked short call or call spread, being assigned leaves you short shares overnight and <strong>liable to pay the dividend</strong> out of your account.</p>
+<p><strong>Australian note.</strong> For Perth readers, the US close the afternoon before an ex-dividend date is <strong>5:00 am AWST</strong> during US standard time (4:00 am AWST during US daylight saving). Close or roll at-risk short calls during the US session <em>before</em> that close—you cannot avoid dividend assignment once the market closes on the day before ex-date.</p>
+<p><strong>Try it.</strong> Open the <a href="../tools/greeks-explorer.html">Greeks explorer</a>, select <strong>rho</strong>, switch days to expiry from 30 to 730, and test how dividend yield q shifts call and put values.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Rho measures sensitivity to a +1% move in interest rates: positive for long calls, negative for long puts.</li>
+<li>Rho is tiny on short-dated options (US$4/contract on a 30-day ATM call) but large on LEAPS (US$96/contract on a 2-year ATM call).</li>
+<li>Higher expected dividends lower call values and raise put values; ordinary cash dividends are not adjusted by OCC.</li>
+<li>Exercise an American call on the day before an ex-dividend date when the dividend exceeds the matching put plus remaining interest on the strike.</li>
+<li>Short call writers must check the ex-dividend calendar or risk early assignment and owing the dividend.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/greeks-explorer.html">&#9881; Greeks explorer (rho and dividend yield)</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Understanding Options Greeks</em>, <a href="https://www.optionseducation.org/advancedconcepts/understanding-options-greeks">https://www.optionseducation.org/advancedconcepts/understanding-options-greeks</a> (accessed 17 December 2026).</li><li id="src-2">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson), chapter on the Greek letters</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938</a> (accessed 17 December 2026).</li><li id="src-3">US Department of the Treasury, <em>Daily Treasury Bill Rates (2026)</em>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates&field_tdr_date_value=2026">https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates&amp;field_tdr_date_value=2026</a> (accessed 17 December 2026).</li><li id="src-4">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa">https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa</a> (accessed 17 December 2026).</li><li id="src-5">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-6">The Options Clearing Corporation, <em>Equity Options product specifications</em>, <a href="https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications">https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications</a> (accessed 17 December 2026).</li><li id="src-7">State Street Global Advisors, <em>SPDR Dividend Distribution Schedule (calendar year 2026)</em>, <a href="https://www.ssga.com/library-content/products/fund-data/etfs/us/distribution/SPDR_Dividend_Distribution_Schedule.pdf">https://www.ssga.com/library-content/products/fund-data/etfs/us/distribution/SPDR_Dividend_Distribution_Schedule.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-vega/lesson.html">&larr; Module 4: Vega</a><a class="next" href="../module-06-second-and-third-order-greeks/lesson.html">Module 6: Second and third order Greeks &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

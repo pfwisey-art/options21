@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: The pricing inputs | Options21</title>
+<meta name="description" content="The six inputs behind every option price, which five you can observe, and why the sixth, volatility, is the market&#x27;s estimate that the rest of the course revolves around.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 1 of 11</div><h1>The pricing inputs</h1><p class="lede">The six inputs behind every option price, which five you can observe, and why the sixth, volatility, is the market&#x27;s estimate that the rest of the course revolves around.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:17</span><span>2 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>List the six inputs to an option pricing model and the direction each moves calls and puts</li><li>Distinguish observable inputs from volatility, the market&#x27;s estimate</li><li>Explain how interest rates, dividends and borrow cost enter option prices</li><li>Quantify each input&#x27;s effect on a reference option using Black-Scholes</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">Six dials of an option price · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Every option price comes from six inputs: the share price, the strike, time to expiry, volatility, the interest rate, and dividends. Think of them as six dials.</p>
+<p>Our reference option: XYZ at one hundred dollars, a one hundred strike, sixty days, twenty-five percent volatility and a four percent rate. The call is worth four dollars thirty-six, the put three seventy-one.</p>
+<p>Turn the share price dial up to one hundred and five. The call rises to seven fifty-six, and the put falls to one ninety.</p>
+<p>Turn time up. At one hundred and twenty days the call is worth six thirty-five. Doubling the time doesn't double the price, because value grows with the square root of time.</p>
+<p>Now volatility. At thirty-five percent the call is worth five ninety-seven. Volatility is the one dial nobody can read directly. It's the market's estimate of future movement.</p>
+<p>Rates and dividends are small dials for a sixty-day option. A ten percent borrow cost on a hard-to-borrow stock, though, makes the put dearer than the call.</p>
+<p>Five dials are facts you can look up. The sixth, volatility, is where traders disagree, and that's why options are quoted in implied volatility.</p></details></div><h2 id="six-inputs-decide-every-option-price">Six inputs decide every option price</h2>
+<p>An option's price is not a matter of opinion about direction. It is set by a small number of inputs, and once you know them you can explain why one contract costs US$4.36 and another US$2.33. The standard pricing models, from Black-Scholes-Merton to the binomial tree, use the same six inputs <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>:</p>
+<table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Symbol</th>
+<th>Observable?</th>
+<th>Effect on a call</th>
+<th>Effect on a put</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Underlying price</td>
+<td>S</td>
+<td>Yes, on screen</td>
+<td>Higher S raises value</td>
+<td>Higher S lowers value</td>
+</tr>
+<tr>
+<td>Strike price</td>
+<td>K</td>
+<td>Yes, fixed in the contract</td>
+<td>Higher K lowers value</td>
+<td>Higher K raises value</td>
+</tr>
+<tr>
+<td>Time to expiry</td>
+<td>T</td>
+<td>Yes, from the calendar</td>
+<td>More time usually raises value</td>
+<td>More time usually raises value</td>
+</tr>
+<tr>
+<td>Volatility</td>
+<td>σ</td>
+<td><strong>No</strong>, must be estimated</td>
+<td>Higher σ raises value</td>
+<td>Higher σ raises value</td>
+</tr>
+<tr>
+<td>Risk-free interest rate</td>
+<td>r</td>
+<td>Yes, from Treasury bills</td>
+<td>Higher r raises value</td>
+<td>Higher r lowers value</td>
+</tr>
+<tr>
+<td>Dividends (and borrow cost)</td>
+<td>q or D</td>
+<td>Mostly, from announcements</td>
+<td>Higher dividends lower value</td>
+<td>Higher dividends raise value</td>
+</tr>
+</tbody>
+</table>
+<p>Five of the six are facts you can look up. The sixth, volatility, is the market's estimate of how much the underlying will move. That single unobservable input is why the rest of this level is about volatility.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Our reference option throughout Level 2 is on the hypothetical stock XYZ: share price US$100, strike 100, 60 days to expiry, volatility 25%, interest rate 4%, no dividends. Black-Scholes values the call at <strong>US$4.36</strong> and the put at <strong>US$3.71</strong> per share, or US$436 and US$371 per contract. Every figure in this module starts from these values (illustrative, not market data).</p>
+</blockquote>
+<figure><a href="images/m01-input-effects.png"><img src="images/m01-input-effects.png" alt="How each input moves the reference option" loading="lazy"></a><figcaption>Change in value of the reference XYZ 100 call (gold) and 100 put (teal) when one input changes and the others are held fixed. Volatility and the share price dominate; rates and dividends matter far less for a 60-day option. <a href="images/m01-input-effects.svg">SVG</a></figcaption></figure>
+<h2 id="underlying-price-and-strike-the-intrinsic-part">Underlying price and strike: the intrinsic part</h2>
+<p>The share price and the strike work together through moneyness, which you met in Level 1. If XYZ rises from US$100 to US$105, the call rises from 4.36 to <strong>7.56</strong> and the put falls from 3.71 to <strong>1.90</strong>. Moving the strike up to 105 instead has close to the mirror effect: the call falls to <strong>2.33</strong> and the put rises to <strong>6.64</strong>. What matters is the distance between S and K, not either number alone.</p>
+<h2 id="time-more-time-more-possibility">Time: more time, more possibility</h2>
+<p>More time gives the underlying more chance to make a large move, so both calls and puts are usually worth more with longer to run. Cut the reference option to 30 days and the call falls to <strong>3.02</strong>; stretch it to 120 days and it rises to <strong>6.35</strong>. Notice that doubling time from 60 to 120 days does not double the price. At the money, option value grows roughly with the <strong>square root</strong> of time, a pattern Level 3 explores as theta.</p>
+<p>There is one exception to "more time is worth more": a deep in-the-money European put, which can be worth less with more time because the holder must wait to receive the strike. Module 2 explains why.</p>
+<h2 id="volatility-the-only-input-you-cannot-see">Volatility: the only input you cannot see</h2>
+<p><strong>Volatility</strong> is the annualised standard deviation of the underlying's returns. A 25% volatility means that, roughly, a one-year move of about plus or minus 25% is one standard deviation. Raise the reference option's volatility to 35% and the call jumps from 4.36 to <strong>5.97</strong>; lower it to 15% and the call falls to <strong>2.76</strong>. Both calls and puts gain from higher volatility, because an option's loss is capped at the premium while its gain grows with the size of the move <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<p>Because volatility cannot be observed in advance, traders work backwards: they take the option's market price and ask which volatility makes the model produce that price. The answer is <strong>implied volatility (IV)</strong>, covered in Module 8. Professionals quote options in IV rather than dollars, because IV allows like-for-like comparison across strikes, expiries and underlyings <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> When people say an option is "expensive" or "cheap", they almost always mean its implied volatility is high or low compared with what they expect the stock to actually do, not that the dollar premium is large.</p>
+</blockquote>
+<h2 id="interest-rates-the-cost-of-carrying-stock">Interest rates: the cost of carrying stock</h2>
+<p>A call lets you control the upside of 100 shares without paying for them today, so you keep the cash and earn interest until you exercise. Higher rates make that deferral more valuable, so they raise call values. A put is the reverse: you receive the strike only later, so higher rates lower put values. The usual proxy is the yield on a Treasury bill of similar maturity. On 16 December 2026 the 13-week bill yielded 4.39% on a coupon-equivalent basis <sup class="cite"><a href="#src-6">[6]</a></sup>, which is why this course uses 4% in most examples.</p>
+<p>For a 60-day option the effect is small: moving the rate from 2% to 6% lifts the reference call only from <strong>4.20</strong> to <strong>4.53</strong>. Rates matter much more for long-dated options such as LEAPS, as you will see with rho in Level 3.</p>
+<h2 id="dividends-and-borrow-cost">Dividends and borrow cost</h2>
+<p>When a stock goes ex-dividend its price drops by about the dividend, but standard US equity options are not adjusted for ordinary cash dividends <sup class="cite"><a href="#src-7">[7]</a></sup>. So an expected dividend lowers call values and raises put values. Models handle this either as a continuous <strong>dividend yield</strong> (q) or as discrete cash amounts on known ex-dates. With a 2% yield, the reference call falls from 4.36 to <strong>4.19</strong> and the put rises to <strong>3.86</strong>.</p>
+<p><strong>Borrow cost</strong> works the same way. For a hard-to-borrow stock, short sellers pay a fee to borrow shares. Market makers who hedge by shorting stock pass that cost into prices, so the stock behaves as if it paid a dividend equal to the borrow rate. With a 10% annual borrow cost the reference call falls to <strong>3.53</strong> and the put rises to <strong>4.50</strong>: puts trade richer than calls at the same strike. If you see put-call parity apparently "broken" in a heavily shorted stock, borrow cost is usually the reason (Module 3).</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US interest rates, not the RBA cash rate, drive US option prices, because the hedges are financed in US dollars. Your own funding is in Australian dollars, so currency moves add a separate layer of gain or loss on any US option position.</p>
+</blockquote>
+<h2 id="putting-the-inputs-together">Putting the inputs together</h2>
+<figure><a href="images/m01-price-vs-inputs.png"><img src="images/m01-price-vs-inputs.png" alt="Option value against each input" loading="lazy"></a><figcaption>Black-Scholes values of the reference XYZ call and put as each input varies across a realistic range, with the other inputs fixed at S=100, K=100, 60 days, 25% volatility, 4% rate. <a href="images/m01-price-vs-inputs.svg">SVG</a></figcaption></figure>
+<p>The chart above shows the shape of each relationship. Price and strike produce curves that bend; volatility produces an almost straight line for an at-the-money option (which is why IV works as a quoting unit); time produces a square-root-shaped curve; rates and dividends produce gentle slopes.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the Black-Scholes and binomial pricer, load the reference option and change one input at a time. Then set the dividend yield to 10% and confirm that the put becomes more expensive than the call at the 100 strike.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Six inputs set an option's price: underlying price, strike, time, volatility, interest rate, and dividends or borrow cost.</li>
+<li>Five inputs are observable; volatility is the market's estimate, so options are quoted and compared in implied volatility.</li>
+<li>Higher volatility and more time raise both calls and puts; higher rates help calls and hurt puts; dividends and borrow cost hurt calls and help puts.</li>
+<li>For short-dated options, the share price and volatility dominate; rates and dividends matter most for long-dated and deep in-the-money options.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/bs-binomial-pricer.html">&#9881; Black-Scholes and binomial pricer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Fischer Black and Myron Scholes, <em>The Pricing of Options and Corporate Liabilities, Journal of Political Economy 81(3), 1973, pp. 637-654</em>, <a href="https://doi.org/10.1086/260062">https://doi.org/10.1086/260062</a> (accessed 17 December 2026).</li><li id="src-2">Robert C. Merton, <em>Theory of Rational Option Pricing, Bell Journal of Economics and Management Science 4(1), 1973</em>, <a href="https://doi.org/10.2307/3003143">https://doi.org/10.2307/3003143</a> (accessed 17 December 2026).</li><li id="src-3">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson)</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917</a> (accessed 17 December 2026).</li><li id="src-4">Options Industry Council, <em>Volatility and the Greeks</em>, <a href="https://www.optionseducation.org/advancedconcepts/volatility-the-greeks">https://www.optionseducation.org/advancedconcepts/volatility-the-greeks</a> (accessed 17 December 2026).</li><li id="src-5">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034">https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034</a> (accessed 17 December 2026).</li><li id="src-6">US Department of the Treasury, <em>Daily Treasury Bill Rates (2026)</em>, <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates&field_tdr_date_value=2026">https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_bill_rates&amp;field_tdr_date_value=2026</a> (accessed 17 December 2026).</li><li id="src-7">The Options Clearing Corporation, <em>Equity Options product specifications</em>, <a href="https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications">https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 2 overview</a><a class="next" href="../module-02-no-arbitrage-bounds-and-early-exercise/lesson.html">Module 2: No-arbitrage bounds and early exercise &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

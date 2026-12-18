@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8: Implied volatility | Options21</title>
+<meta name="description" content="Backing implied volatility out of an option price, why IV is the market&#x27;s quoting unit, IV rank versus IV percentile, and how volatility mean-reverts, with real VIX history.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 8</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 8 of 11</div><h1>Implied volatility</h1><p class="lede">Backing implied volatility out of an option price, why IV is the market&#x27;s quoting unit, IV rank versus IV percentile, and how volatility mean-reverts, with real VIX history.</p><div class="meta"><span>About 17 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Solve for implied volatility by bisection or Newton-Raphson</li><li>Explain why options are quoted and compared in implied volatility</li><li>Calculate IV rank and IV percentile and explain why they can disagree</li><li>Describe the mean reversion and spike behaviour of volatility</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m08-poster.png" playsinline><track kind="captions" src="media/m08-captions.vtt" srclang="en" label="English" default><source src="media/m08-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m08-animation.mp4">Download the video</a>.</video><div class="vcap">Solving for implied volatility · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Black-Scholes turns six inputs into a price. Implied volatility runs it backwards: start with the market price and solve for the volatility.</p>
+<p>The XYZ one hundred and five call trades at three ten. At twenty-five percent volatility the model says two thirty-three, too low.</p>
+<p>Newton's method corrects the guess using vega. Two steps later we land on thirty point oh four percent. That's the implied volatility.</p>
+<p>IV puts every option on one scale, so traders quote in vol points, not dollars.</p>
+<p>Context matters. Over the past year the VIX ranged from thirteen sixty to thirty-five eighty-nine. Its IV rank is forty-six, but its percentile is eighty-seven. One spike stretches the range.</p>
+<p>Since nineteen ninety the VIX has averaged about nineteen and a half. Volatility mean-reverts, but spikes are sudden and timing is never guaranteed.</p></details></div><h2 id="running-the-model-backwards">Running the model backwards</h2>
+<p>Black-Scholes takes six inputs and returns a price. <strong>Implied volatility (IV)</strong> reverses the process: take the option's market price, keep the five observable inputs, and find the volatility that makes the model reproduce the price. That number is the market's consensus estimate of future volatility for that option, plus whatever premium sellers demand for bearing the risk <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="backing-iv-out-of-a-price">Backing IV out of a price</h2>
+<p>There is no formula that gives volatility directly, so IV is found numerically. Two common methods:</p>
+<ul>
+<li><strong>Bisection.</strong> Pick a low and a high volatility, check which side the market price falls on, halve the interval, and repeat. Slow but foolproof.</li>
+<li><strong>Newton-Raphson.</strong> Start with a guess and improve it with σ_new = σ_old − (model price − market price) ÷ vega, where <strong>vega</strong> is the price change per unit of volatility. It converges in a few steps.</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> The XYZ 105 call with 60 days to expiry (S = 100, r = 4%) trades at <strong>3.10</strong>. Start at 25%: the model price is 2.33 and vega is 15.13 per unit (0.15 per vol point), so the next guess is 0.25 − (2.33 − 3.10) ÷ 15.13 = <strong>30.12%</strong>. That prices at 3.11; one more step gives <strong>30.04%</strong>, which reproduces 3.10 exactly. The market is pricing XYZ to move at about 30% a year over the next 60 days (illustrative).</p>
+</blockquote>
+<figure><a href="images/m08-iv-solve.png"><img src="images/m08-iv-solve.png" alt="Solving for implied volatility" loading="lazy"></a><figcaption>Black-Scholes value of the XYZ 105 call (60 days, S=100, r=4%) for volatilities from 5% to 60%. The market price of 3.10 crosses the curve at 30.04%, the implied volatility. Dots show the Newton-Raphson steps from a 25% starting guess. <a href="images/m08-iv-solve.svg">SVG</a></figcaption></figure>
+<p>Use the <strong>mid-price</strong> between bid and ask; IV from the bid and the ask can differ by several vol points in illiquid options. For American options, platforms back IV out of a tree or approximation rather than Black-Scholes, and dividend assumptions change the answer, which is one reason two platforms can show different IVs for the same option.</p>
+<h2 id="iv-as-the-markets-quoting-unit">IV as the market's quoting unit</h2>
+<p>Dollar premiums are hard to compare: a US$3.10 option on a US$100 stock and a US$18 option on SPY tell you nothing side by side. IV puts every option on the same scale, which is why professional market makers quote and think in volatility. "The 30-day SPY puts are 24 bid, 25 offered" is a statement about vol points, and the dollar price follows from the model <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<p>Useful rules of thumb:</p>
+<ul>
+<li>For an at-the-money option, <strong>price ≈ 0.4 × S × σ × √T</strong>, so price is roughly proportional to IV. The reference XYZ option: 0.4 × 100 × 0.25 × √(60/365) = 4.05, against the exact 4.36 (the difference is mostly interest).</li>
+<li><strong>One vol point</strong> changes the reference call's price by its vega, about <strong>US$0.16</strong> per share (US$16 per contract).</li>
+</ul>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Comparing IV with realised volatility (Module 7) is the core question of options pricing: is the market charging more or less for movement than the stock is likely to deliver?</p>
+</blockquote>
+<h2 id="iv-rank-and-iv-percentile">IV rank and IV percentile</h2>
+<p>A stock with an IV of 40% might be calm by its own standards; another at 20% might be unusually excited. Two common measures put today's IV in the context of its own past year:</p>
+<ul>
+<li><strong>IV rank</strong> = (current IV − 52-week low) ÷ (52-week high − 52-week low) × 100</li>
+<li><strong>IV percentile</strong> = percentage of days in the past year when IV was below today's level</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example (historical data).</strong> Treat the VIX as the 30-day implied volatility of the S&amp;P 500. Over the 252 trading days to 16 December 2026 the VIX ranged from a low of <strong>13.60</strong> (26 December 2025) to a high of <strong>35.89</strong> (20 November 2026), and closed at <strong>23.77</strong> on 16 December 2026 <sup class="cite"><a href="#src-4">[4]</a></sup>. IV rank = (23.77 − 13.60) ÷ (35.89 − 13.60) = <strong>45.6</strong>. Yet IV percentile was <strong>86.5</strong>: the VIX had been lower than 23.77 on 86.5% of days.</p>
+</blockquote>
+<figure><a href="images/m08-iv-rank.png"><img src="images/m08-iv-rank.png" alt="VIX rank versus percentile" loading="lazy"></a><figcaption>VIX closes for the 252 trading days to 16 December 2026 (historical data). One spike to 35.89 stretches the range, so IV rank (45.6) understates how elevated the VIX is; IV percentile (86.5) captures it better. <a href="images/m08-iv-rank.svg">SVG</a></figcaption></figure>
+<p>The example shows why both measures exist. A single spike inflates the 52-week high and drags IV rank down, while percentile counts days and is less sensitive to one extreme. Neither is a signal by itself.</p>
+<h2 id="mean-reversion-of-volatility">Mean reversion of volatility</h2>
+<p>Volatility tends to <strong>revert to a long-run level</strong>. Spikes fade, and very calm periods eventually end. Since January 1990 the VIX has averaged <strong>19.43</strong> with a median of <strong>17.59</strong>. It has closed above 30 on only 7.9% of days, with a record close of <strong>82.69</strong> on 16 March 2020 and a low of <strong>9.14</strong> on 3 November 2017 <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<figure><a href="images/m08-mean-reversion.png"><img src="images/m08-mean-reversion.png" alt="VIX since 1990" loading="lazy"></a><figcaption>Daily VIX closes from 2 January 1990 to 16 December 2026 (historical data) with the long-run mean (19.43) and median (17.59). Spikes are sharp and short; calm periods are long. <a href="images/m08-mean-reversion.svg">SVG</a></figcaption></figure>
+<p>Two features of the chart matter for traders. First, spikes are <strong>fast and asymmetric</strong>: the VIX can double in days, while declines take weeks. Second, mean reversion says nothing about timing. In 2008 the VIX's yearly average was 32.7, and it averaged 31.5 the following year. Selling options purely because IV "should" fall has caught out many traders.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US volatility spikes often begin during the US session, which runs from 1:30 am to 8:00 am AWST while the US is on daylight time and 10:30 pm to 5:00 am AWST during US standard time. Positions that rely on IV falling need a plan for moves that happen while you sleep.</p>
+<p><strong>Try it.</strong> In the implied volatility and expected move calculator, enter the XYZ example (price 3.10, S = 100, K = 105, 60 days, 4%) and confirm the 30.04% IV. Then paste a year of IV readings into the IV rank panel.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Implied volatility is the volatility that makes the model reproduce the option's market price; it is found numerically.</li>
+<li>IV is the market's quoting unit because it compares options across strikes, expiries and underlyings.</li>
+<li>IV rank uses the 52-week range; IV percentile counts days below today's level; one spike can make them disagree sharply.</li>
+<li>Volatility mean-reverts over time, but spikes are fast and timing is unpredictable.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m08-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/iv-expected-move.html">&#9881; Implied volatility and expected move calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson)</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Volatility and the Greeks</em>, <a href="https://www.optionseducation.org/advancedconcepts/volatility-the-greeks">https://www.optionseducation.org/advancedconcepts/volatility-the-greeks</a> (accessed 17 December 2026).</li><li id="src-3">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034">https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>VIX Index historical data (daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VIX1Y files)</em>, <a href="https://www.cboe.com/tradable_products/vix/vix_historical_data/">https://www.cboe.com/tradable_products/vix/vix_historical_data/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-07-historical-realised-volatility/lesson.html">&larr; Module 7: Historical (realised) volatility</a><a class="next" href="../module-09-the-volatility-surface/lesson.html">Module 9: The volatility surface &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

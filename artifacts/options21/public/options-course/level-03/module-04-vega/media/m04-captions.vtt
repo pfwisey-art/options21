@@ -1,0 +1,93 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.668
+Vega is the Greek for implied volatility.
+
+2
+00:00:02.668 --> 00:00:07.678
+It tells you how much an option's value changes when implied volatility rises
+
+3
+00:00:07.678 --> 00:00:09.240
+by one volatility point.
+
+4
+00:00:09.840 --> 00:00:13.549
+Our sixty-day reference call has a vega of zero point one six.
+
+5
+00:00:13.549 --> 00:00:17.796
+If implied volatility jumps from twenty-five percent to thirty percent,
+
+6
+00:00:17.796 --> 00:00:21.624
+the call gains about eighty cents, or eighty dollars a contract.
+
+7
+00:00:22.224 --> 00:00:25.642
+Unlike gamma and theta, vega grows with time to expiry,
+
+8
+00:00:25.642 --> 00:00:27.941
+roughly with the square root of time.
+
+9
+00:00:27.941 --> 00:00:32.664
+A one-year option has more than three times the vega of a thirty-day option.
+
+10
+00:00:33.264 --> 00:00:37.936
+In a vertical spread, the long leg and short leg largely cancel each other's
+
+11
+00:00:37.936 --> 00:00:38.243
+vega.
+
+12
+00:00:38.243 --> 00:00:42.731
+A calendar spread does the opposite: it is long back-month vega and short
+
+13
+00:00:42.731 --> 00:00:43.776
+front-month vega.
+
+14
+00:00:44.376 --> 00:00:45.509
+Here's the catch.
+
+15
+00:00:45.509 --> 00:00:49.840
+Raw vega assumes every expiry moves by the same number of points.
+
+16
+00:00:49.840 --> 00:00:54.371
+In real markets, front-month implied volatility moves much more than
+
+17
+00:00:54.371 --> 00:00:55.104
+back-month.
+
+18
+00:00:55.704 --> 00:01:00.484
+Weight each expiry's vega by the square root of thirty divided by its days to
+
+19
+00:01:00.484 --> 00:01:00.919
+expiry.
+
+20
+00:01:00.919 --> 00:01:05.513
+A calendar that looked nicely long vega on raw numbers is nearly flat once
+
+21
+00:01:05.513 --> 00:01:06.072
+weighted.
+
+22
+00:01:06.672 --> 00:01:10.359
+Always check weighted vega before trading calendars,
+
+23
+00:01:10.359 --> 00:01:12.840
+diagonals or any multi-expiry book.

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Second and third order Greeks | Options21</title>
+<meta name="description" content="How delta, gamma and vega themselves change as volatility and time move: vanna, volga (vomma), charm and veta—their role in volatility smiles and dealer hedging flows—plus when a retail trader can safely ignore speed, colour, zomma and ultima.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 3: The Greeks</a> &rsaquo; Module 6</nav>
+<div class="kicker">Level 3: The Greeks &middot; Module 6 of 9</div><h1>Second and third order Greeks</h1><p class="lede">How delta, gamma and vega themselves change as volatility and time move: vanna, volga (vomma), charm and veta—their role in volatility smiles and dealer hedging flows—plus when a retail trader can safely ignore speed, colour, zomma and ultima.</p><div class="meta"><span>About 19 minutes</span><span>Video 1:28</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Interpret vanna, volga (vomma), charm and veta and know where each peaks across strikes</li><li>Explain why positive volga makes out-of-the-money wings worth more under stochastic volatility than flat-vol models predict</li><li>Describe how dealer vanna and charm hedging flows can reinforce market moves near expiry</li><li>Define speed, colour, zomma and ultima and judge when a retail trader needs them</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">Vanna, volga and charm · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>The first-order Greeks aren't static. As volatility shifts and days pass, delta and vega move too. That is what the second-order Greeks measure.</p>
+<p>Vanna is the change in delta when implied volatility moves one point, or equivalently the change in vega when the stock moves one dollar. It peaks on out-of-the-money options and is near zero at the money.</p>
+<p>Watch what vanna does in a sell-off. When stocks fall and volatility spikes, out-of-the-money put deltas grow fast. Dealers who are short those puts have to sell shares or futures to stay hedged.</p>
+<p>Volga, also called vomma, measures how vega changes as volatility moves. Like vanna, it lives in the wings. Because wing option prices curve upward against volatility, uncertain volatility makes out-of-the-money options worth more than a flat-vol model predicts.</p>
+<p>Charm is delta decay: how much delta shifts each day even if the stock doesn't move. Near expiry, out-of-the-money deltas bleed rapidly towards zero, forcing hedgers to unwind shares.</p>
+<p>Veta is vega decay over time. And the third-order Greeks—speed, colour, zomma and ultima—measure how gamma and volga themselves change.</p>
+<p>As a retail trader, learn vanna, volga and charm to understand skew and expiry flows. Leave speed, colour, zomma and ultima to market makers and full revaluation.</p></details></div><h2 id="why-second-and-third-order-greeks-exist">Why second and third order Greeks exist</h2>
+<p>Delta, gamma, theta and vega assume only one input moves at a time. In real markets, share price, implied volatility and time move together: a sharp sell-off usually brings a spike in IV, and every passing day reshapes the delta and vega curves. <strong>Second-order</strong> and <strong>third-order Greeks</strong> measure how the primary Greeks themselves change when another input moves <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p>You do not need to memorise their formulas to trade well, but knowing what <strong>vanna</strong>, <strong>volga</strong> and <strong>charm</strong> do explains two phenomena every US options trader sees on screen: why out-of-the-money wings trade above flat-volatility prices, and why dealer hedging flows can accelerate or dampen moves near expiry.</p>
+<h2 id="vanna-skew-trades-and-dealer-hedging-flows">Vanna: skew trades and dealer hedging flows</h2>
+<p><strong>Vanna</strong> is a cross-derivative with two identical readings: the change in <strong>delta</strong> per +1 vol point rise in IV (∂delta/∂σ), and the change in <strong>vega</strong> per US$1 rise in the share price (∂vega/∂S) <sup class="cite"><a href="#src-1">[1]</a></sup>. Calls and puts at the same strike have the same vanna.</p>
+<figure><a href="images/m06-vanna.png"><img src="images/m06-vanna.png" alt="Vanna peaks on out-of-the-money wings" loading="lazy"></a><figcaption>Vanna of an XYZ 100 option across share prices at 14, 60 and 180 days. It is near zero at the money and peaks on the out-of-the-money and in-the-money wings around 20–30 delta. <a href="images/m06-vanna.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> A 60-day XYZ 110 call (stock 100, IV 25%, r = 4%, illustrative) has delta <strong>0.205</strong> and vanna <strong>+0.0105</strong> per vol point. If IV jumps +10 vol points from 25% to 35% with the stock unchanged, full revaluation lifts delta to <strong>0.290</strong>—about a 8-share-per-contract jump in directional exposure without the stock moving a cent.</p>
+</blockquote>
+<p>Vanna matters in two practical ways:</p>
+<ul>
+<li><strong>Skew trades.</strong> A risk reversal (long an OTM call, short an OTM put) has opposite-sign vanna on the two wings, so its vega changes as the stock moves: it gains vega on a rally and loses vega on a sell-off. Market makers price equity skew partly to compensate for the cost of managing vanna when spot and volatility are negatively correlated <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+<li><strong>Dealer hedging flows.</strong> Suppose customers buy downside SPY or SPX puts, leaving dealers short those puts. When the market falls and VIX rises together, higher IV pushes OTM put deltas closer to −0.50 (vanna) at the same time the price drop does (gamma). Dealers must sell extra shares or futures to stay delta neutral, which can add selling pressure. When volatility later subsides during a calm rally, vanna shrinks those put deltas back towards zero, prompting dealers to buy back hedges <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+</ul>
+<h2 id="volga-vomma-why-wing-options-trade-above-flat-vol-prices">Volga (vomma): why wing options trade above flat-vol prices</h2>
+<p><strong>Volga</strong> (also called <strong>vomma</strong>) is the change in vega for a +1 vol point rise in IV (∂vega/∂σ = ∂²V/∂σ²) <sup class="cite"><a href="#src-1">[1]</a></sup>. Long options have positive volga; short options have negative volga. Like vanna, volga is near zero at the money (where option price is almost linear in IV) and peaks on the out-of-the-money wings.</p>
+<figure><a href="images/m06-volga.png"><img src="images/m06-volga.png" alt="Volga (vomma): why wing options are convex in volatility" loading="lazy"></a><figcaption>Left: volga of a 60-day XYZ 100 option peaks on the wings and vanishes at the money. Right: the 115 call's value curves upward against IV. Averaging its value at 15% and 35% IV gives US$0.72—far above its US$0.48 value at a flat 25% IV. <a href="images/m06-volga.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Take the 60-day XYZ 115 call (15% out of the money, illustrative). At a flat 25% IV it is worth <strong>US$0.48</strong> per share. Now suppose volatility is uncertain—equally likely to be 15% (value US$0.03) or 35% (value US$1.42), still averaging 25%. The average value is <strong>US$0.72</strong>, a <strong>51% premium</strong> over the flat-vol price. That bonus comes directly from positive volga (convexity in volatility).</p>
+</blockquote>
+<p>This is why real volatility surfaces curve upward at both wings—creating the smile you studied in Level 2. Because future volatility is itself volatile ("vol of vol"), a flat-vol Black-Scholes model underprices wing options. The <strong>vanna-volga</strong> method used on FX and equity desks adds explicit vanna and volga charges to flat-vol prices to match market smiles <sup class="cite"><a href="#src-3">[3]</a></sup>. Conversely, traders who sell cheap far-OTM wings (such as wide iron condors) are <strong>short volga</strong>: if IV spikes, their negative vega grows larger right when volatility is moving against them.</p>
+<h2 id="charm-delta-decay-and-veta-vega-decay">Charm (delta decay) and veta (vega decay)</h2>
+<p>Two second-order time Greeks track how delta and vega drift simply because another day has passed <sup class="cite"><a href="#src-1">[1]</a></sup>:</p>
+<ul>
+<li><strong>Charm</strong> (delta decay, ∂delta/∂t) is the change in delta per calendar day. As expiry nears, out-of-the-money deltas bleed towards 0 and in-the-money deltas pull towards ±1. Charm is modest with 60 days left, then spikes in the final week just in or out of the money: on a 7-day XYZ 105 call (stock 100), charm is <strong>−0.016</strong> per day, meaning 100 contracts lose 160 shares of delta overnight even if XYZ never moves.</li>
+<li><strong>Veta</strong> (vega decay, ∂vega/∂t) is the change in vega per calendar day. Because ATM vega scales with √T, veta is negative for long options and grows more negative as expiry approaches.</li>
+</ul>
+<figure><a href="images/m06-charm-veta.png"><img src="images/m06-charm-veta.png" alt="Charm (delta decay) and veta (vega decay)" loading="lazy"></a><figcaption>Left: charm of an XYZ 100 call peaks sharply just above and below the strike at 7 days to expiry. Right: veta is most negative at the money and near expiry, where vega is shrinking fastest. <a href="images/m06-charm-veta.svg">SVG</a></figcaption></figure>
+<p>On monthly and daily SPX expirations, charm drives steady mechanical re-hedging by dealers as near-the-money options decay towards 0 or 1 delta—one reason quiet expiration afternoons often drift gently around heavily traded strikes ("pinning") unless new news hits the tape <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="third-order-greeks-speed-colour-zomma-and-ultima">Third-order Greeks: speed, colour, zomma and ultima</h2>
+<p>Four <strong>third-order Greeks</strong> measure how gamma and volga themselves change <sup class="cite"><a href="#src-1">[1]</a></sup>:</p>
+<table>
+<thead>
+<tr>
+<th>Greek</th>
+<th>Measures</th>
+<th>Peaks where</th>
+<th>When it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Speed</strong></td>
+<td>Change in gamma per US$1 move (∂gamma/∂S)</td>
+<td>Near expiry, just off the strike</td>
+<td>High-gamma 0DTE books where gamma shifts rapidly as price moves</td>
+</tr>
+<tr>
+<td><strong>Colour</strong></td>
+<td>Change in gamma per day (∂gamma/∂t)</td>
+<td>At the money, near expiry</td>
+<td>Managing gamma explosion heading into the final week</td>
+</tr>
+<tr>
+<td><strong>Zomma</strong></td>
+<td>Change in gamma per +1 vol point (∂gamma/∂σ)</td>
+<td>At the money (negative) and wings (positive)</td>
+<td>Long-gamma traders checking whether an IV drop will boost ATM gamma</td>
+</tr>
+<tr>
+<td><strong>Ultima</strong></td>
+<td>Change in volga per +1 vol point (∂volga/∂σ)</td>
+<td>Far OTM wings</td>
+<td>Exotic and vol-of-vol trading desks</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m06-third-order.png"><img src="images/m06-third-order.png" alt="Third-order Greeks on a 30-day XYZ 100 call" loading="lazy"></a><figcaption>Speed, colour, zomma and ultima for a 30-day XYZ 100 call across share prices (illustrative). All four oscillate sharply around the strike and shrink quickly further out in time. <a href="images/m06-third-order.svg">SVG</a></figcaption></figure>
+<h3 id="when-a-retail-trader-can-safely-ignore-them">When a retail trader can safely ignore them</h3>
+<p>For a retail trader running defined-risk spreads, covered calls, collars or modest multi-leg portfolios, <strong>you do not need to track speed, colour, zomma or ultima on a daily dashboard</strong> <sup class="cite"><a href="#src-4">[4]</a></sup>. Here is why:</p>
+<ol>
+<li>They are local approximations designed for institutional market makers who hedge thousands of strikes continuously.</li>
+<li>If you want to know how your portfolio's delta, gamma or P&amp;L will behave after a 5% drop and a 10-point IV jump, <strong>full revaluation</strong> (Module 7 and Module 9) gives the exact answer in one click, automatically capturing every second-order, third-order and higher-order term without approximation error.</li>
+</ol>
+<p>Learn <strong>vanna</strong>, <strong>volga</strong> and <strong>charm</strong> so you understand why wing options behave the way they do and why dealer flows matter. Leave the third-order zoo to market-making software and rely on scenario revaluation for your own book.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the <a href="../tools/greeks-explorer.html">Greeks explorer</a> and inspect <strong>vanna</strong>, <strong>volga</strong>, <strong>charm</strong>, <strong>veta</strong>, <strong>speed</strong>, <strong>colour</strong>, <strong>zomma</strong> and <strong>ultima</strong> across share prices and expiries.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>Vanna</strong> (∂delta/∂σ = ∂vega/∂S) peaks on OTM wings and explains how IV shifts alter delta and drive dealer hedging flows.</li>
+<li><strong>Volga</strong> (∂vega/∂σ) peaks on OTM wings; because wing values are convex in IV, uncertain volatility raises wing prices above flat-vol Black-Scholes.</li>
+<li><strong>Charm</strong> (∂delta/∂t) accelerates near expiry just off the strike, driving mechanical hedge unwinds; <strong>veta</strong> tracks daily vega decay.</li>
+<li><strong>Speed, colour, zomma and ultima</strong> are third-order derivatives of gamma and volga; retail traders should understand their names but rely on full revaluation for scenario risk.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m06-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/greeks-explorer.html">&#9881; Greeks explorer (second and third order)</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Espen Gaarder Haug, <em>The Complete Guide to Option Pricing Formulas, 2nd edition (McGraw-Hill)</em>, <a href="https://www.mhprofessional.com/the-complete-guide-to-option-pricing-formulas-9780071389976-usa">https://www.mhprofessional.com/the-complete-guide-to-option-pricing-formulas-9780071389976-usa</a> (accessed 17 December 2026).</li><li id="src-2">Nassim Nicholas Taleb, <em>Dynamic Hedging: Managing Vanilla and Exotic Options (Wiley, 1997)</em>, <a href="https://www.wiley.com/en-us/shop/general-finance-investments/dynamic-hedging-managing-vanilla-and-exotic-options-p-9780471152804">https://www.wiley.com/en-us/shop/general-finance-investments/dynamic-hedging-managing-vanilla-and-exotic-options-p-9780471152804</a> (accessed 17 December 2026).</li><li id="src-3">Antonio Castagna and Fabio Mercurio, <em>The Vanna-Volga Method for Implied Volatilities, Risk, January 2007</em>, <a href="https://www.deriscope.com/docs/The_Vanna_Volga_method_for_implied_volatilities_Castagna_Mercurio_2007.pdf">https://www.deriscope.com/docs/The_Vanna_Volga_method_for_implied_volatilities_Castagna_Mercurio_2007.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Euan Sinclair, <em>Volatility Trading, 2nd edition (Wiley)</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-05-rho-and-dividends/lesson.html">&larr; Module 5: Rho and dividend sensitivity</a><a class="next" href="../module-07-position-and-portfolio-greeks/lesson.html">Module 7: Position and portfolio Greeks &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

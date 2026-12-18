@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greeks Explorer | Options21</title><meta name="description" content="Explore first, second and third order Black-Scholes-Merton Greeks by share price, days to expiry or implied volatility, with dividend yield and finite-difference verification.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--violet:#A78BFA;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1120px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:28px;margin:1.1em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}
+button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd);font-weight:400}button.ghost:hover{border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 10px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:12px 0}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;height:340px;display:block;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Level 3: The Greeks &middot; Interactive tool</span></header><main>
+<div class="lab"><a href="../index.html">&larr; Back to Level 3</a> &middot; Interactive tool</div>
+<h1>Greeks <em>Explorer</em></h1>
+<p>Compute first, second and third order Black-Scholes-Merton Greeks (with continuous dividend yield) for any call or put, verify every analytic formula against numerical finite differences, and plot any Greek by share price, days to expiry or implied volatility.</p>
+
+<div class="panel">
+  <div class="presets">
+    <button type="button" class="ghost" onclick="preset('ref')">XYZ 100 ATM (60d)</button>
+    <button type="button" class="ghost" onclick="preset('0dte')">SPY 700 Weekly (7d)</button>
+    <button type="button" class="ghost" onclick="preset('leaps')">2-Year LEAPS Call</button>
+    <button type="button" class="ghost" onclick="preset('wing')">OTM Wing 115 Call</button>
+    <button type="button" class="ghost" onclick="preset('put')">SPY 670 Put (45d)</button>
+  </div>
+  <div class="row">
+    <label>Type<select id="kind" onchange="update()"><option value="call">Call</option><option value="put">Put</option></select></label>
+    <label>Share price S ($)<input id="S" type="number" step="0.5" value="100" oninput="update()"></label>
+    <label>Strike K ($)<input id="K" type="number" step="0.5" value="100" oninput="update()"></label>
+    <label>Days to expiry<input id="dte" type="number" step="1" min="1" max="1095" value="60" oninput="update()"></label>
+    <label>IV (%)<input id="iv" type="number" step="0.5" min="1" max="250" value="25" oninput="update()"></label>
+    <label>Rate r (%)<input id="r" type="number" step="0.1" value="4.0" oninput="update()"></label>
+    <label>Dividend q (%)<input id="q" type="number" step="0.1" min="0" value="0.0" oninput="update()"></label>
+  </div>
+</div>
+
+<div class="stats" id="cards"></div>
+
+<div class="panel">
+  <div class="row" style="margin-bottom:12px">
+    <label>Chart Greek
+      <select id="chartG" onchange="update()">
+        <optgroup label="First order">
+          <option value="price">Option price ($)</option>
+          <option value="delta" selected>Delta (per $1)</option>
+          <option value="gamma">Gamma (Δdelta per $1)</option>
+          <option value="theta">Theta ($ per calendar day)</option>
+          <option value="vega">Vega ($ per +1 vol pt)</option>
+          <option value="rho">Rho ($ per +1% rate)</option>
+          <option value="psi">Psi ($ per +1% div yield)</option>
+        </optgroup>
+        <optgroup label="Second order">
+          <option value="vanna">Vanna (Δdelta per +1 vol pt)</option>
+          <option value="volga">Volga / Vomma (Δvega per +1 vol pt)</option>
+          <option value="charm">Charm (Δdelta per day)</option>
+          <option value="veta">Veta (Δvega per day)</option>
+        </optgroup>
+        <optgroup label="Third order">
+          <option value="speed">Speed (Δgamma per $1)</option>
+          <option value="colour">Colour (Δgamma per day)</option>
+          <option value="zomma">Zomma (Δgamma per +1 vol pt)</option>
+          <option value="ultima">Ultima (Δvolga per +1 vol pt)</option>
+        </optgroup>
+      </select>
+    </label>
+    <label>Horizontal axis
+      <select id="axisX" onchange="update()">
+        <option value="S" selected>Share price S (0.7×K to 1.3×K)</option>
+        <option value="dte">Days to expiry (1 to 180 days)</option>
+        <option value="iv">Implied volatility (5% to 80%)</option>
+      </select>
+    </label>
+  </div>
+  <canvas id="cv" width="1060" height="340"></canvas>
+</div>
+
+<h2>All Greeks: analytic formula versus finite difference</h2>
+<div class="panel" style="overflow-x:auto">
+  <table>
+    <thead><tr><th class="l">Greek</th><th class="l">Order</th><th class="l">Units</th><th>Analytic</th><th>Finite diff.</th><th>Per contract (×100)</th></tr></thead>
+    <tbody id="tbl"></tbody>
+  </table>
+</div>
+
+<script>
+const SQRT2PI = Math.sqrt(2 * Math.PI);
+function npdf(x){ return Math.exp(-0.5 * x * x) / SQRT2PI; }
+function ncdf(x){
+  const t = 1 / (1 + 0.3275911 * Math.abs(x) / Math.SQRT2);
+  const y = 1 - (((((1.061405429*t - 1.453152027)*t) + 1.421413741)*t - 0.284496736)*t + 0.254829592)*t*Math.exp(-x*x/2);
+  return x >= 0 ? (1 + y) / 2 : (1 - y) / 2;
+}
+function bsPrice(S, K, T, r, s, kind, q){
+  if(T <= 1e-9) return kind === "call" ? Math.max(S - K, 0) : Math.max(K - S, 0);
+  const sq = Math.sqrt(T), d1 = (Math.log(S / K) + (r - q + 0.5*s*s)*T) / (s*sq), d2 = d1 - s*sq;
+  const eq = Math.exp(-q*T), er = Math.exp(-r*T);
+  return kind === "call" ? S*eq*ncdf(d1) - K*er*ncdf(d2) : K*er*ncdf(-d2) - S*eq*ncdf(-d1);
+}
+function bsGreeks(S, K, T, r, s, kind, q){
+  T = Math.max(T, 1e-7); s = Math.max(s, 1e-4);
+  const sq = Math.sqrt(T), d1 = (Math.log(S / K) + (r - q + 0.5*s*s)*T) / (s*sq), d2 = d1 - s*sq;
+  const eq = Math.exp(-q*T), er = Math.exp(-r*T), n1 = npdf(d1), c = kind === "call";
+  const price = bsPrice(S, K, T, r, s, kind, q);
+  const delta = c ? eq*ncdf(d1) : -eq*ncdf(-d1);
+  const gamma = eq*n1 / (S*s*sq);
+  const vega_u = S*eq*n1*sq;
+  const theta_y = c ? (-S*eq*n1*s/(2*sq) - r*K*er*ncdf(d2) + q*S*eq*ncdf(d1))
+                    : (-S*eq*n1*s/(2*sq) + r*K*er*ncdf(-d2) - q*S*eq*ncdf(-d1));
+  const rho_u = c ? K*T*er*ncdf(d2) : -K*T*er*ncdf(-d2);
+  const psi_u = c ? -T*S*eq*ncdf(d1) : T*S*eq*ncdf(-d1);
+  const vanna_u = -eq*n1*d2 / s;
+  const volga_u = vega_u * d1 * d2 / s;
+  const core = eq*n1*(2*(r-q)*T - d2*s*sq) / (2*T*s*sq);
+  const charm_y = c ? (q*eq*ncdf(d1) - core) : (-q*eq*ncdf(-d1) - core);
+  const veta_y = S*eq*n1*sq*(q + (r-q)*d1/(s*sq) - (1 + d1*d2)/(2*T));
+  const speed = -gamma/S * (d1/(s*sq) + 1);
+  const colour_y = eq*n1/(2*S*T*s*sq) * (2*q*T + 1 + (2*(r-q)*T - d2*s*sq)/(s*sq)*d1);
+  const zomma_u = gamma*(d1*d2 - 1)/s;
+  const ultima_u = -vega_u/(s*s) * (d1*d2*(1 - d1*d2) + d1*d1 + d2*d2);
+  return {
+    price, delta, gamma, theta: theta_y/365, vega: vega_u/100, rho: rho_u/100, psi: psi_u/100,
+    vanna: vanna_u/100, volga: volga_u/1e4, charm: charm_y/365, veta: veta_y/365/100,
+    speed, colour: colour_y/365, zomma: zomma_u/100, ultima: ultima_u/1e6
+  };
+}
+function fdGreeks(S, K, T, r, s, kind, q){
+  const h = 0.002*S, dv = 1e-4, dt = 1/365;
+  const P = (S_=S, T_=T, r_=r, s_=s, q_=q) => bsPrice(S_, K, T_, r_, s_, kind, q_);
+  const G = (k, S_=S, T_=T, s_=s) => bsGreeks(S_, K, T_, r, s_, kind, q)[k];
+  return {
+    delta: (P(S+h) - P(S-h)) / (2*h),
+    gamma: (P(S+h) - 2*P() + P(S-h)) / (h*h),
+    theta: P(S, Math.max(T - dt/2, 1e-7)) - P(S, T + dt/2),
+    vega: (P(S, T, r, s+dv) - P(S, T, r, s-dv)) / (2*dv) / 100,
+    rho: (P(S, T, r+1e-4) - P(S, T, r-1e-4)) / 2e-4 / 100,
+    psi: (P(S, T, r, s, q+1e-4) - P(S, T, r, s, q-1e-4)) / 2e-4 / 100,
+    vanna: (G("delta", S, T, s+dv) - G("delta", S, T, s-dv)) / (2*dv) / 100,
+    volga: (G("vega", S, T, s+dv) - G("vega", S, T, s-dv)) / (2*dv) / 100,
+    charm: G("delta", S, Math.max(T - dt/2, 1e-7)) - G("delta", S, T + dt/2),
+    veta: G("vega", S, Math.max(T - dt/2, 1e-7)) - G("vega", S, T + dt/2),
+    speed: (G("gamma", S+h/5) - G("gamma", S-h/5)) / (2*h/5),
+    colour: G("gamma", S, Math.max(T - dt/2, 1e-7)) - G("gamma", S, T + dt/2),
+    zomma: (G("gamma", S, T, s+dv) - G("gamma", S, T, s-dv)) / (2*dv) / 100,
+    ultima: (G("volga", S, T, s+dv) - G("volga", S, T, s-dv)) / (2*dv) / 100,
+  };
+}
+const META = [
+  ["delta","1st","per $1 move",4],["gamma","2nd (S)","Δdelta per $1",5],["theta","1st (t)","$ per calendar day",4],
+  ["vega","1st (σ)","$ per +1 vol pt",4],["rho","1st (r)","$ per +1% rate",4],["psi","1st (q)","$ per +1% div yield",4],
+  ["vanna","2nd (S,σ)","Δdelta per +1 vol pt",5],["volga","2nd (σ,σ)","Δvega per +1 vol pt",5],
+  ["charm","2nd (S,t)","Δdelta per day",5],["veta","2nd (σ,t)","Δvega per day",5],
+  ["speed","3rd (S³)","Δgamma per $1",6],["colour","3rd (S²,t)","Δgamma per day",6],
+  ["zomma","3rd (S²,σ)","Δgamma per +1 vol pt",5],["ultima","3rd (σ³)","Δvolga per +1 vol pt",6]
+];
+function preset(p){
+  const set=(k,S,K,d,iv,r,q)=>{document.getElementById("kind").value=k;document.getElementById("S").value=S;document.getElementById("K").value=K;document.getElementById("dte").value=d;document.getElementById("iv").value=iv;document.getElementById("r").value=r;document.getElementById("q").value=q;};
+  if(p==="ref") set("call",100,100,60,25,4.0,0.0);
+  if(p==="0dte") set("call",696.15,700,7,20,4.0,1.2);
+  if(p==="leaps") set("call",100,100,730,25,4.0,0.0);
+  if(p==="wing") set("call",100,115,60,25,4.0,0.0);
+  if(p==="put") set("put",696.15,670,45,20,4.0,1.2);
+  update();
+}
+function drawChart(xs, ys, curX, curY, xLab, yLab){
+  const cv = document.getElementById("cv"), ctx = cv.getContext("2d");
+  const W = cv.width, H = cv.height, pad = {l:72, r:26, t:22, b:46};
+  ctx.clearRect(0,0,W,H); ctx.fillStyle = "#161B27"; ctx.fillRect(0,0,W,H);
+  let yMin = Math.min(...ys, 0), yMax = Math.max(...ys, 0);
+  if(Math.abs(yMax - yMin) < 1e-9){ yMin -= 1; yMax += 1; }
+  const margin = (yMax - yMin) * 0.1; yMin -= margin; yMax += margin;
+  const xMin = xs[0], xMax = xs[xs.length-1];
+  const sx = x => pad.l + (x - xMin)/(xMax - xMin)*(W - pad.l - pad.r);
+  const sy = y => H - pad.b - (y - yMin)/(yMax - yMin)*(H - pad.t - pad.b);
+  ctx.strokeStyle = "#2A3045"; ctx.lineWidth = 1; ctx.font = "12px 'JetBrains Mono', monospace"; ctx.fillStyle = "#8892A4";
+  for(let i=0;i<=5;i++){
+    const yv = yMin + i*(yMax - yMin)/5, yy = sy(yv);
+    ctx.beginPath(); ctx.moveTo(pad.l, yy); ctx.lineTo(W - pad.r, yy); ctx.stroke();
+    ctx.textAlign = "right"; ctx.fillText(Math.abs(yv) < 0.01 ? yv.toFixed(4) : yv.toFixed(3), pad.l - 8, yy + 4);
+  }
+  for(let i=0;i<=6;i++){
+    const xv = xMin + i*(xMax - xMin)/6, xx = sx(xv);
+    ctx.beginPath(); ctx.moveTo(xx, pad.t); ctx.lineTo(xx, H - pad.b); ctx.stroke();
+    ctx.textAlign = "center"; ctx.fillText(xv.toFixed(xMax > 100 ? 0 : 1), xx, H - pad.b + 18);
+  }
+  if(yMin < 0 && yMax > 0){ ctx.strokeStyle = "#8892A4"; ctx.beginPath(); ctx.moveTo(pad.l, sy(0)); ctx.lineTo(W - pad.r, sy(0)); ctx.stroke(); }
+  ctx.strokeStyle = "#F59E0B"; ctx.lineWidth = 3; ctx.beginPath();
+  xs.forEach((x,i)=>{ const px = sx(x), py = sy(ys[i]); if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py); });
+  ctx.stroke();
+  if(curX >= xMin && curX <= xMax){
+    const cx = sx(curX), cy = sy(curY);
+    ctx.strokeStyle = "#22D3EE"; ctx.setLineDash([4,4]); ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(cx, pad.t); ctx.lineTo(cx, H - pad.b); ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle = "#22D3EE"; ctx.beginPath(); ctx.arc(cx, cy, 6, 0, Math.PI*2); ctx.fill();
+    ctx.fillStyle = "#F0F2F8"; ctx.textAlign = cx > W*0.7 ? "right" : "left";
+    ctx.fillText("Current: " + (Math.abs(curY) < 0.01 ? curY.toFixed(5) : curY.toFixed(4)), cx + (cx > W*0.7 ? -10 : 10), Math.max(pad.t + 16, cy - 10));
+  }
+  ctx.fillStyle = "#BCC5D6"; ctx.font = "13px 'DM Sans', sans-serif"; ctx.textAlign = "center"; ctx.fillText(xLab, (pad.l + W - pad.r)/2, H - 8);
+  ctx.save(); ctx.translate(16, (pad.t + H - pad.b)/2); ctx.rotate(-Math.PI/2); ctx.fillText(yLab, 0, 0); ctx.restore();
+}
+function update(){
+  const kind = document.getElementById("kind").value;
+  const S = Math.max(0.5, +document.getElementById("S").value || 100);
+  const K = Math.max(0.5, +document.getElementById("K").value || 100);
+  const dte = Math.max(1, +document.getElementById("dte").value || 60);
+  const iv = Math.max(1, +document.getElementById("iv").value || 25) / 100;
+  const r = (+document.getElementById("r").value || 0) / 100;
+  const q = Math.max(0, +document.getElementById("q").value || 0) / 100;
+  const T = dte / 365;
+  const g = bsGreeks(S, K, T, r, iv, kind, q), f = fdGreeks(S, K, T, r, iv, kind, q);
+  document.getElementById("cards").innerHTML = [
+    ["Option price", "$" + g.price.toFixed(2) + " ($" + (g.price*100).toFixed(0) + "/ct)"],
+    ["Delta", g.delta.toFixed(4)], ["Gamma", g.gamma.toFixed(4)],
+    ["Theta / day", g.theta.toFixed(4)], ["Vega / pt", g.vega.toFixed(4)], ["Rho / 1%", g.rho.toFixed(4)]
+  ].map(([k,v]) => '<div class="stat"><span class="lab">'+k+'</span><b>'+v+'</b></div>').join("");
+  document.getElementById("tbl").innerHTML = META.map(([k, ord, unit, dp]) => {
+    const av = g[k], fv = f[k], cls = av >= 0 ? "pos" : "neg";
+    return '<tr><td class="l"><b>'+k[0].toUpperCase()+k.slice(1)+'</b></td><td class="l muted">'+ord+'</td><td class="l muted">'+unit+'</td>'
+      + '<td class="mono '+cls+'">'+av.toFixed(dp)+'</td><td class="mono">'+fv.toFixed(dp)+'</td><td class="mono">'+(av*100).toFixed(Math.max(2,dp-2))+'</td></tr>';
+  }).join("");
+  const gk = document.getElementById("chartG").value, ax = document.getElementById("axisX").value;
+  const xs = [], ys = [];
+  if(ax === "S"){
+    for(let i=0;i<=120;i++){ const x = K*(0.7 + 0.6*i/120); xs.push(x); ys.push(bsGreeks(x, K, T, r, iv, kind, q)[gk]); }
+    drawChart(xs, ys, S, g[gk], "Share price S (US$)", gk);
+  } else if(ax === "dte"){
+    for(let d=1;d<=180;d++){ xs.push(d); ys.push(bsGreeks(S, K, d/365, r, iv, kind, q)[gk]); }
+    drawChart(xs, ys, dte, g[gk], "Days to expiry (calendar days)", gk);
+  } else {
+    for(let v=5;v<=80;v++){ xs.push(v); ys.push(bsGreeks(S, K, T, r, v/100, kind, q)[gk]); }
+    drawChart(xs, ys, iv*100, g[gk], "Implied volatility (%)", gk);
+  }
+}
+update();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes-Merton formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

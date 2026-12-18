@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Implied volatility and expected move calculator | Options21</title><meta name="description" content="Solve for implied volatility, convert it to an expected move and probabilities, rank IV and measure realised volatility">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<p class="muted"><a href="../index.html">Level 2: Pricing and volatility</a> &middot; Interactive tool &middot; Supports Modules 6, 7, 8 and 10</p>
+<div class="lab">Interactive tool</div><h1>Implied volatility and <em>expected move</em></h1>
+<p>Back out implied volatility from an option price, convert it into an expected move, estimate the risk-neutral probability of finishing in the money or touching a strike, rank today's implied volatility against its own history, and measure realised volatility from a list of closing prices. All calculations use the Black-Scholes-Merton model and are estimates.</p>
+<h2>1. Implied volatility solver</h2>
+<div class="panel"><div class="row">
+<label>Option type<select id="ik"><option value="call">Call</option><option value="put">Put</option></select></label>
+<label>Option price (per share)<input id="ip" type="number" value="3.10" step="0.01"></label>
+<label>Underlying S<input id="iS" type="number" value="100" step="0.5"></label>
+<label>Strike K<input id="iK" type="number" value="105" step="0.5"></label>
+<label>Days<input id="iD" type="number" value="60"></label>
+<label>Rate %<input id="ir" type="number" value="4" step="0.05"></label>
+<label>Dividend yield %<input id="iq" type="number" value="0" step="0.1"></label>
+<button onclick="solveIV()">Solve</button></div>
+<div id="ivout"></div></div>
+<h2>2. Expected move</h2>
+<div class="panel"><div class="row">
+<label>Underlying price<input id="eS" type="number" value="696.15" step="0.01"></label>
+<label>Implied volatility %<input id="ev" type="number" value="24" step="0.1"></label>
+<label>Days<input id="eD" type="number" value="30"></label>
+<label>Day count<select id="ec"><option value="365">Calendar days ÷ 365</option><option value="252">Trading days ÷ 252</option></select></label>
+<button onclick="em()">Calculate</button></div>
+<div id="emout"></div><canvas id="emc"></canvas></div>
+<h2>3. Probability of finishing in the money and of touching</h2>
+<div class="panel"><div class="row">
+<label>Underlying S<input id="pS" type="number" value="100"></label>
+<label>Strike or target<input id="pK" type="number" value="110"></label>
+<label>Days<input id="pD" type="number" value="60"></label>
+<label>Implied volatility %<input id="pv" type="number" value="25" step="0.5"></label>
+<label>Rate %<input id="pr" type="number" value="4" step="0.05"></label>
+<label>Dividend yield %<input id="pq" type="number" value="0" step="0.1"></label>
+<button onclick="prob()">Calculate</button></div>
+<div id="pout"></div><canvas id="pc"></canvas></div>
+<h2>4. IV rank and IV percentile</h2>
+<div class="panel"><div class="row">
+<label>Current IV (or index level)<input id="rc" type="number" value="23.77" step="0.01"></label>
+<label>52-week low<input id="rl" type="number" value="13.60" step="0.01"></label>
+<label>52-week high<input id="rh" type="number" value="35.89" step="0.01"></label>
+<button onclick="rank()">Calculate</button></div>
+<label class="lab" for="rhist">Optional: paste a year of daily IV readings (any separators) to compute the percentile</label>
+<textarea id="rhist" rows="3" style="width:100%;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;font-family:'JetBrains Mono',monospace"></textarea>
+<div id="rout"></div></div>
+<h2>5. Realised volatility from closing prices</h2>
+<div class="panel"><label class="lab" for="closes">Paste closing prices, oldest first (at least 3)</label>
+<textarea id="closes" rows="4" style="width:100%;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;font-family:'JetBrains Mono',monospace">100 101.2 100.4 102.1 101.5 103 102.2 101.1 102.8 104.1 103.5 104.9 104.2 103.1 105 106.2 105.4 104.8 106.1 107 106.3 107.5</textarea>
+<div class="row"><label>Annualise with<select id="ca"><option value="252">252 trading days</option><option value="365">365 (crypto, daily every day)</option></select></label><label>Compare with implied vol %<input id="civ" type="number" value="20" step="0.5"></label><button onclick="rv()">Calculate</button></div>
+<div id="cout"></div></div>
+
+<script>
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.5*x);var y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return s*y}
+function ncdf(x){return 0.5*(1+erf(x/Math.SQRT2))}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function d12(S,K,T,r,q,v){var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r-q+v*v/2)*T)/(v*sq);return [d1,d1-v*sq]}
+function bsm(S,K,T,r,q,v,kind){if(T<=0||v<=0){var f=S*Math.exp(-q*Math.max(T,0)),k=K*Math.exp(-r*Math.max(T,0));return kind==="call"?Math.max(f-k,0):Math.max(k-f,0)}var d=d12(S,K,T,r,q,v);return kind==="call"?S*Math.exp(-q*T)*ncdf(d[0])-K*Math.exp(-r*T)*ncdf(d[1]):K*Math.exp(-r*T)*ncdf(-d[1])-S*Math.exp(-q*T)*ncdf(-d[0])}
+function vegaF(S,K,T,r,q,v){var d=d12(S,K,T,r,q,v);return S*Math.exp(-q*T)*npdf(d[0])*Math.sqrt(T)}
+function fx(x,dp){return (dp===undefined?2:dp)<0?String(x):x.toLocaleString("en-AU",{minimumFractionDigits:dp===undefined?2:dp,maximumFractionDigits:dp===undefined?2:dp})}
+function usd(x,dp){return (x<0?"-US$":"US$")+fx(Math.abs(x),dp)}
+function pct(x,dp){return fx(100*x,dp===undefined?2:dp)+"%"}
+function $(id){return document.getElementById(id)}
+function num(id){return parseFloat($(id).value)}
+function setupCanvas(c,h){var dpr=window.devicePixelRatio||1,w=c.clientWidth||800;c.width=w*dpr;c.height=h*dpr;c.style.height=h+"px";var g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);return [g,w,h]}
+function nice(lo,hi,n){var span=hi-lo||1,step=Math.pow(10,Math.floor(Math.log10(span/n))),err=span/n/step;if(err>=7.5)step*=10;else if(err>=3.5)step*=5;else if(err>=1.5)step*=2;var a=[],s=Math.ceil(lo/step)*step;for(var v=s;v<=hi+1e-9;v+=step)a.push(+v.toFixed(10));return a}
+// series: [{x:[],y:[],color,label,dash,width,dots}] opts: {h,xlabel,ylabel,xfmt,yfmt,vlines:[{x,label,color}],hlines,ymin,ymax}
+function chart(c,series,o){o=o||{};var r=setupCanvas(c,o.h||330),g=r[0],W=r[1],H=r[2],L=64,R=16,T=18,B=46;var xs=[],ys=[];series.forEach(function(s){s.x.forEach(function(v,i){if(isFinite(s.y[i])){xs.push(v);ys.push(s.y[i])}})});var x0=o.xmin!==undefined?o.xmin:Math.min.apply(null,xs),x1=o.xmax!==undefined?o.xmax:Math.max.apply(null,xs),y0=o.ymin!==undefined?o.ymin:Math.min.apply(null,ys),y1=o.ymax!==undefined?o.ymax:Math.max.apply(null,ys);if(y1-y0<1e-9){y0-=1;y1+=1}var pad=(y1-y0)*0.06;if(o.ymin===undefined)y0-=pad;if(o.ymax===undefined)y1+=pad;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return H-B-(v-y0)/(y1-y0)*(H-T-B)}
+g.fillStyle="#161B27";g.fillRect(0,0,W,H);g.font="11px 'JetBrains Mono',monospace";g.strokeStyle="#2A3045";g.fillStyle="#8892A4";g.lineWidth=1;
+nice(y0,y1,5).forEach(function(v){g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.textAlign="right";g.fillText((o.yfmt||String)(v),L-6,Y(v)+4)});
+nice(x0,x1,7).forEach(function(v){g.beginPath();g.moveTo(X(v),T);g.lineTo(X(v),H-B);g.stroke();g.textAlign="center";g.fillText((o.xfmt||String)(v),X(v),H-B+16)});
+g.fillStyle="#BCC5D6";g.font="12px 'DM Sans',sans-serif";g.textAlign="center";if(o.xlabel)g.fillText(o.xlabel,L+(W-L-R)/2,H-8);if(o.ylabel){g.save();g.translate(13,T+(H-T-B)/2);g.rotate(-Math.PI/2);g.fillText(o.ylabel,0,0);g.restore()}
+(o.hlines||[]).forEach(function(h){g.strokeStyle=h.color||"#8892A4";g.setLineDash([4,4]);g.beginPath();g.moveTo(L,Y(h.y));g.lineTo(W-R,Y(h.y));g.stroke();g.setLineDash([])});
+(o.vlines||[]).forEach(function(h){g.strokeStyle=h.color||"#8892A4";g.setLineDash([4,4]);g.beginPath();g.moveTo(X(h.x),T);g.lineTo(X(h.x),H-B);g.stroke();g.setLineDash([]);if(h.label){g.fillStyle=h.color||"#8892A4";g.textAlign="left";g.font="11px 'JetBrains Mono',monospace";g.fillText(h.label,X(h.x)+4,T+12)}});
+series.forEach(function(s){g.strokeStyle=s.color;g.lineWidth=s.width||2;g.setLineDash(s.dash||[]);g.beginPath();var st=false;s.x.forEach(function(v,i){var y=s.y[i];if(!isFinite(y)){st=false;return}if(!st){g.moveTo(X(v),Y(y));st=true}else g.lineTo(X(v),Y(y))});g.stroke();g.setLineDash([]);if(s.dots){g.fillStyle=s.color;s.x.forEach(function(v,i){g.beginPath();g.arc(X(v),Y(s.y[i]),3,0,7);g.fill()})}});
+var lx=L+10,ly=T+8;g.font="12px 'DM Sans',sans-serif";g.textAlign="left";series.forEach(function(s){if(!s.label)return;g.fillStyle=s.color;g.fillRect(lx,ly,14,3);g.fillStyle="#F0F2F8";g.fillText(s.label,lx+20,ly+5);ly+=17});return {X:X,Y:Y,g:g}}
+
+function ivSolve(price,S,K,T,r,q,kind){var lo=1e-4,hi=5,f=function(v){return bsm(S,K,T,r,q,v,kind)-price};if(f(lo)>0||f(hi)<0)return NaN;for(var i=0;i<200;i++){var m=(lo+hi)/2;if(f(m)>0)hi=m;else lo=m;if(hi-lo<1e-9)break}return (lo+hi)/2}
+function solveIV(){var k=$("ik").value,P=num("ip"),S=num("iS"),K=num("iK"),T=num("iD")/365,r=num("ir")/100,q=num("iq")/100;var lower=k==="call"?Math.max(S*Math.exp(-q*T)-K*Math.exp(-r*T),0):Math.max(K*Math.exp(-r*T)-S*Math.exp(-q*T),0),upper=k==="call"?S*Math.exp(-q*T):K*Math.exp(-r*T);
+if(!(P>lower&&P<upper)){$("ivout").innerHTML="<p class=neg>The price must lie between the no-arbitrage bounds "+fx(lower,2)+" and "+fx(upper,2)+" (Module 2). No volatility can produce it.</p>";return}
+var iv=ivSolve(P,S,K,T,r,q,k),v=0.25,rows="";for(var i=0;i<6;i++){var pr=bsm(S,K,T,r,q,v,k),vg=vegaF(S,K,T,r,q,v);rows+="<tr><td>"+i+"</td><td class=mono>"+pct(v,3)+"</td><td class=mono>"+fx(pr,4)+"</td><td class=mono>"+fx(pr-P,4)+"</td><td class=mono>"+fx(vg/100,4)+"</td></tr>";if(Math.abs(pr-P)<1e-7)break;v=v-(pr-P)/vg;if(!(v>0))break}
+$("ivout").innerHTML="<div class=stats><div class=stat><span class=lab>Implied volatility</span><b>"+pct(iv,2)+"</b></div><div class=stat><span class=lab>Vega at that IV (per vol point)</span><b>"+fx(vegaF(S,K,T,r,q,iv)/100,4)+"</b></div><div class=stat><span class=lab>Moneyness K ÷ S</span><b>"+pct(K/S,1)+"</b></div></div><p class=lab>Newton-Raphson steps from a 25% starting guess (the bisection result above is the check)</p><table><thead><tr><th>Step</th><th>Vol guess</th><th>Model price</th><th>Error</th><th>Vega</th></tr></thead><tbody>"+rows+"</tbody></table>"}
+function em(){var S=num("eS"),v=num("ev")/100,D=num("eD"),base=+$("ec").value,t=D/base,m=S*v*Math.sqrt(t);
+$("emout").innerHTML="<div class=stats><div class=stat><span class=lab>One standard deviation</span><b>±"+usd(m)+"</b>"+pct(v*Math.sqrt(t))+"</div><div class=stat><span class=lab>1-SD range (about 68%)</span><b>"+fx(S-m)+" – "+fx(S+m)+"</b></div><div class=stat><span class=lab>2-SD range (about 95%)</span><b>"+fx(S-2*m)+" – "+fx(S+2*m)+"</b></div><div class=stat><span class=lab>ATM straddle approx. 0.8 × 1 SD</span><b>"+usd(0.798*m)+"</b></div><div class=stat><span class=lab>Daily move (÷ √252)</span><b>±"+usd(S*v/Math.sqrt(252))+"</b></div></div><p class=muted>Expected move = price × IV × √(time in years). The straddle approximation uses √(2/π) ≈ 0.798 (Module 6). Ranges assume a normal distribution of returns; real markets have fatter tails (Module 5).</p>";
+var xs=[],ys=[],sd=v*Math.sqrt(t),mu=-sd*sd/2;for(var i=0;i<=200;i++){var x=S*Math.exp(-4*sd+8*sd*i/200);xs.push(x);ys.push(npdf((Math.log(x/S)-mu)/sd)/(x*sd))}chart($("emc"),[{x:xs,y:ys,color:"#22D3EE",label:"Lognormal price distribution at expiry"}],{h:260,xlabel:"Price at expiry",yfmt:function(){return ""},vlines:[{x:S-m,label:"−1 SD",color:"#F59E0B"},{x:S+m,label:"+1 SD",color:"#F59E0B"},{x:S-2*m,label:"−2 SD",color:"#EF4444"},{x:S+2*m,label:"+2 SD",color:"#EF4444"}],xfmt:function(v){return fx(v,0)}})}
+function touch(S,H,T,r,q,v){var mu=r-q-v*v/2,s=v*Math.sqrt(T);if(H>S)return ncdf((Math.log(S/H)+mu*T)/s)+Math.pow(H/S,2*mu/(v*v))*ncdf((Math.log(S/H)-mu*T)/s);return ncdf((Math.log(H/S)-mu*T)/s)+Math.pow(H/S,2*mu/(v*v))*ncdf((Math.log(H/S)+mu*T)/s)}
+function prob(){var S=num("pS"),K=num("pK"),T=num("pD")/365,v=num("pv")/100,r=num("pr")/100,q=num("pq")/100,d=d12(S,K,T,r,q,v),up=K>=S,pitm=up?ncdf(d[1]):ncdf(-d[1]),dl=up?Math.exp(-q*T)*ncdf(d[0]):Math.exp(-q*T)*ncdf(-d[0]),pt=touch(S,K,T,r,q,v);
+$("pout").innerHTML="<div class=stats><div class=stat><span class=lab>P(finish beyond "+fx(K)+") = N("+(up?"d2":"−d2")+")</span><b>"+pct(pitm,1)+"</b></div><div class=stat><span class=lab>|Delta| of the "+(up?"call":"put")+" (a common proxy)</span><b>"+fx(dl,3)+"</b></div><div class=stat><span class=lab>P(touch "+fx(K)+" before expiry)</span><b>"+pct(pt,1)+"</b></div><div class=stat><span class=lab>Rule of thumb 2 × P(ITM)</span><b>"+pct(Math.min(1,2*pitm),1)+"</b></div></div><p class=muted>These are risk-neutral probabilities: they use the risk-free rate as the drift and the implied volatility, which includes a risk premium, so they are not forecasts (Module 6). The touch probability assumes continuous monitoring.</p>";
+var xs=[],a=[],b=[];for(var dd=1;dd<=Math.max(5,num("pD"));dd++){var t=dd/365,e=d12(S,K,t,r,q,v);xs.push(dd);a.push(100*(up?ncdf(e[1]):ncdf(-e[1])));b.push(100*touch(S,K,t,r,q,v))}chart($("pc"),[{x:xs,y:a,color:"#22D3EE",label:"P(finish beyond strike)"},{x:xs,y:b,color:"#F59E0B",label:"P(touch)"}],{h:260,xlabel:"Days to expiry",ylabel:"Probability (%)",ymin:0,yfmt:function(v){return v+"%"}})}
+function rank(){var c=num("rc"),l=num("rl"),h=num("rh"),r=(c-l)/(h-l),txt=$("rhist").value.match(/-?\d+(\.\d+)?/g),out="<div class=stats><div class=stat><span class=lab>IV rank (position in 52-week range)</span><b>"+fx(100*r,1)+"</b></div>";if(txt&&txt.length>=10){var arr=txt.map(Number),below=arr.filter(function(x){return x<c}).length;out+="<div class=stat><span class=lab>IV percentile ("+arr.length+" readings)</span><b>"+fx(100*below/arr.length,1)+"</b></div>"}else out+="<div class=stat><span class=lab>IV percentile</span><b class=muted>paste history</b></div>";$("rout").innerHTML=out+"</div><p class=muted>Rank = (current − low) ÷ (high − low). Percentile = share of days with a lower reading. A single spike can make rank look low while percentile is high (Module 8): for the VIX at 16 December 2026, rank was 45.6 and percentile 86.5.</p>"}
+function rv(){var p=($("closes").value.match(/\d+(\.\d+)?/g)||[]).map(Number),n=+$("ca").value;if(p.length<3){$("cout").textContent="Paste at least three prices.";return}var r=[];for(var i=1;i<p.length;i++)r.push(Math.log(p[i]/p[i-1]));var m=r.reduce(function(a,b){return a+b},0)/r.length,vr=r.reduce(function(a,b){return a+(b-m)*(b-m)},0)/(r.length-1),sd=Math.sqrt(vr),ann=sd*Math.sqrt(n),iv=num("civ")/100;
+$("cout").innerHTML="<div class=stats><div class=stat><span class=lab>Returns used</span><b>"+r.length+"</b></div><div class=stat><span class=lab>Daily standard deviation</span><b>"+pct(sd,3)+"</b></div><div class=stat><span class=lab>Annualised realised volatility</span><b>"+pct(ann,1)+"</b></div><div class=stat><span class=lab>Implied minus realised</span><b class='"+(iv-ann>=0?"pos":"neg")+"'>"+fx(100*(iv-ann),1)+" pts</b></div></div><p class=muted>Close-to-close estimator: standard deviation of daily log returns × √"+n+" (Module 7). A positive gap means options price more volatility than the stock has recently delivered: the volatility risk premium (Module 10).</p>"}
+function all(){solveIV();em();prob();rank();rv()}window.addEventListener("resize",function(){em();prob()});all();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

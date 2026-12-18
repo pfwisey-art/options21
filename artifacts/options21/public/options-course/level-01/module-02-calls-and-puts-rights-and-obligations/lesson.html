@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Calls and puts: rights and obligations | Options21</title>
+<meta name="description" content="The two types of option, who holds the rights and who carries the obligations, why writers are paid a premium, and how opening and closing trades drive open interest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 2</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 2 of 11</div><h1>Calls and puts: rights and obligations</h1><p class="lede">The two types of option, who holds the rights and who carries the obligations, why writers are paid a premium, and how opening and closing trades drive open interest.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:17</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Define call and put options</li><li>Distinguish holder (buyer) rights from writer (seller) obligations</li><li>Calculate premium in dollars using the multiplier</li><li>Classify orders as opening or closing and predict the effect on open interest</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m02-poster.png" playsinline><track kind="captions" src="media/m02-captions.vtt" srclang="en" label="English" default><source src="media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Buyer and writer · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>There are only two types of option. A call gives the buyer the right to buy. A put gives the buyer the right to sell. Both at a fixed strike price, until expiry.</p>
+<p>Here XYZ trades at ninety-eight dollars. You buy one one-hundred strike call for three dollars twenty. Each contract covers one hundred shares, so you pay three hundred and twenty dollars.</p>
+<p>The writer who sold you that call receives the three hundred and twenty dollars and keeps it, whatever happens. In exchange, they must sell you one hundred shares at one hundred dollars if you exercise.</p>
+<p>Watch what happens as the share price moves at expiry. Below one hundred, the call expires worthless: you lose three hundred and twenty, the writer keeps it.</p>
+<p>Above one hundred, the call has value. At one hundred and three dollars twenty you break even. Every dollar higher is one hundred dollars to you, and one hundred dollars out of the writer's pocket.</p>
+<p>Before costs, options are zero-sum. The buyer's profit line and the writer's profit line are exact mirror images.</p>
+<p>Remember: buy to open and sell to open create positions. Sell to close and buy to close remove them. Open interest only rises when both sides are opening.</p></details></div><h2 id="two-types-of-option">Two types of option</h2>
+<p>Every option is either a <strong>call</strong> or a <strong>put</strong>.</p>
+<ul>
+<li>A <strong>call option</strong> gives its buyer the <strong>right, but not the obligation, to buy</strong> the underlying at a fixed price, the <strong>strike price</strong> (also called the exercise price), on or before the expiration date.</li>
+<li>A <strong>put option</strong> gives its buyer the <strong>right, but not the obligation, to sell</strong> the underlying at the strike price on or before the expiration date <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+</ul>
+<p>The buyer of an option is also called the <strong>holder</strong>, or "long". In Australia the buyer is traditionally called the <em>taker</em>; US markets say <em>buyer</em> or <em>holder</em>, and this course uses the US terms. The seller of an option is called the <strong>writer</strong>, or "short".</p>
+<h2 id="rights-versus-obligations">Rights versus obligations</h2>
+<p>The holder has rights; the writer has obligations. That asymmetry is the most important idea in this module.</p>
+<figure><a href="images/m02-rights-obligations.png"><img src="images/m02-rights-obligations.png" alt="Rights and obligations matrix" loading="lazy"></a><figcaption>Who has the right, who has the obligation, and what each side hopes for, for calls and puts. <a href="images/m02-rights-obligations.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Position</th>
+<th>You pay or receive premium?</th>
+<th>Your right or obligation</th>
+<th>You want the underlying to...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Long call</strong> (buy a call)</td>
+<td>Pay</td>
+<td>Right to <strong>buy</strong> 100 shares at the strike</td>
+<td>Rise above the strike plus premium</td>
+</tr>
+<tr>
+<td><strong>Short call</strong> (write a call)</td>
+<td>Receive</td>
+<td>Obligation to <strong>sell</strong> 100 shares at the strike if assigned</td>
+<td>Stay at or below the strike</td>
+</tr>
+<tr>
+<td><strong>Long put</strong> (buy a put)</td>
+<td>Pay</td>
+<td>Right to <strong>sell</strong> 100 shares at the strike</td>
+<td>Fall below the strike minus premium</td>
+</tr>
+<tr>
+<td><strong>Short put</strong> (write a put)</td>
+<td>Receive</td>
+<td>Obligation to <strong>buy</strong> 100 shares at the strike if assigned</td>
+<td>Stay at or above the strike</td>
+</tr>
+</tbody>
+</table>
+<p>The holder decides whether to <strong>exercise</strong> (use the right). The writer has no say: if a holder exercises, OCC <strong>assigns</strong> the obligation to a writer, who must then deliver (for a call) or take delivery of (for a put) the shares at the strike price. Module 7 explains how that assignment is allocated.</p>
+<blockquote class="callout ex">
+<p><strong>Example.</strong> Suppose XYZ shares trade at US$98. You buy one XYZ 100-strike call expiring in two months for a premium of US$3.20. Because each standard US equity option covers 100 shares, you pay US$3.20 × 100 = <strong>US$320</strong> (plus commission). You now have the right to buy 100 XYZ shares at US$100 at any time up to expiry. The writer who sold you that call received US$320 and must sell you 100 shares at US$100 if you exercise, even if XYZ is trading at US$130.</p>
+</blockquote>
+<h2 id="premium-who-pays-who-receives-and-why">Premium: who pays, who receives, and why</h2>
+<p>The <strong>premium</strong> is the price of the option. The buyer pays it to the writer at the start of the trade (US options settle the next business day), and the writer keeps it whatever happens next.</p>
+<p>Why would anyone take on an obligation that might cost them far more than the premium? Because the premium is compensation for risk. The writer of the XYZ call above gives up any gain above US$100 and accepts the risk of having to supply shares worth much more; in return they are paid US$320 up front. If XYZ finishes below US$100 at expiry, the call expires worthless and the writer keeps the full US$320. Like an insurer, the writer is betting that over many contracts the premiums collected will exceed the payouts.</p>
+<p>Option premiums are quoted <strong>per share</strong>, so always multiply by the contract's multiplier (normally 100) to find the dollar amount. A quote of 3.20 means US$320 per contract; a quote of 0.05 means US$5.</p>
+<figure><a href="images/m02-premium-flow.png"><img src="images/m02-premium-flow.png" alt="Premium and obligation flow between buyer, writer and OCC" loading="lazy"></a><figcaption>The buyer pays premium; the writer receives it and takes on the obligation. OCC stands between them once the trade clears. <a href="images/m02-premium-flow.svg">SVG</a></figcaption></figure>
+<h2 id="opening-and-closing-transactions">Opening and closing transactions</h2>
+<p>Every options order is either <strong>opening</strong> or <strong>closing</strong>, and your broker's ticket will ask which:</p>
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Buy to open</strong></td>
+<td>Creates or adds to a long position (you become a holder)</td>
+</tr>
+<tr>
+<td><strong>Sell to open</strong></td>
+<td>Creates or adds to a short position (you become a writer)</td>
+</tr>
+<tr>
+<td><strong>Sell to close</strong></td>
+<td>Sells options you already hold, reducing a long position</td>
+</tr>
+<tr>
+<td><strong>Buy to close</strong></td>
+<td>Buys back options you previously wrote, cancelling the obligation</td>
+</tr>
+</tbody>
+</table>
+<p>Most listed options are never exercised. Holders usually take profits or cut losses by selling to close, and writers buy to close. OCC nets the positions so that once you have bought back a call you previously wrote, you no longer have any obligation, even though the person who bought your original call still holds theirs. Their contract is now matched against some other writer's position at OCC.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> The opening or closing label tells the market whether a trade creates a new contract, transfers an existing one or removes one. That is what drives open interest.</p>
+</blockquote>
+<h2 id="open-interest-explained">Open interest explained</h2>
+<p><strong>Open interest</strong> is the total number of option contracts in a particular series that are open (not yet closed out, exercised or expired) at the end of a trading day. It is published by OCC and the exchanges each morning, based on the previous day's activity.</p>
+<p>Open interest is different from <strong>volume</strong>, which counts every contract traded during the day. A contract traded back and forth ten times adds ten to volume but may not change open interest at all. What changes open interest is the combination of opening and closing on each side of a trade:</p>
+<table>
+<thead>
+<tr>
+<th>Buyer is...</th>
+<th>Seller is...</th>
+<th>Effect on open interest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Opening (buy to open)</td>
+<td>Opening (sell to open)</td>
+<td><strong>Rises</strong> by the number of contracts: new contracts created</td>
+</tr>
+<tr>
+<td>Opening (buy to open)</td>
+<td>Closing (sell to close)</td>
+<td><strong>Unchanged</strong>: an existing long position moves to a new holder</td>
+</tr>
+<tr>
+<td>Closing (buy to close)</td>
+<td>Opening (sell to open)</td>
+<td><strong>Unchanged</strong>: an existing short obligation moves to a new writer</td>
+</tr>
+<tr>
+<td>Closing (buy to close)</td>
+<td>Closing (sell to close)</td>
+<td><strong>Falls</strong>: contracts cancelled</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m02-open-interest.png"><img src="images/m02-open-interest.png" alt="How open interest changes through a sequence of trades" loading="lazy"></a><figcaption>Five days of trading in one option series: volume counts every contract traded, while open interest rises only when both sides open and falls when both sides close. <a href="images/m02-open-interest.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Day 1: Ann buys to open 10 contracts from Ben, who sells to open. Volume 10, open interest 10. Day 2: Cara buys to open 5 from Dan, who sells to open. Volume 5, open interest 15. Day 3: Ann sells to close 4 to Eve, who buys to open. Volume 4, open interest still 15 (a long position changed hands). Day 4: Ben buys to close 6 from Ann, who sells to close her last 6. Volume 6, open interest 9. Day 5: no trades. Volume 0, open interest 9.</p>
+</blockquote>
+<p>Traders watch open interest as a measure of <strong>liquidity</strong> and interest in a strike. High open interest usually goes with tighter bid-ask spreads and makes it easier to close a position. It does not tell you whether the open positions are bullish or bearish, because every long contract has a matching short.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A call is the right to buy; a put is the right to sell, at the strike price, until expiry.</li>
+<li>The holder (buyer) pays premium and has rights; the writer (seller) receives premium and has obligations if assigned.</li>
+<li>Premium is quoted per share; multiply by 100 for a standard US equity or ETF option.</li>
+<li>Orders are buy or sell, to open or to close. Open interest rises only when both sides open and falls only when both sides close.</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Using the payoff builder tool, add a long call and then a short call at the same strike and premium. Notice that the two payoff lines are mirror images: every dollar the holder makes, the writer loses, and vice versa (before costs).</p>
+</blockquote><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m02-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../../tools/payoff-builder.html">&#9881; Payoff diagram builder</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>What is an Option?</em>, <a href="https://www.optionseducation.org/optionsoverview/what-is-an-option">https://www.optionseducation.org/optionsoverview/what-is-an-option</a> (accessed 17 December 2026).</li><li id="src-2">US Securities and Exchange Commission (Investor.gov), <em>An Introduction to Options: Investor Bulletin</em>, <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63">https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-01-derivatives-and-the-listed-options-market/lesson.html">&larr; Module 1: Derivatives and the listed options market</a><a class="next" href="../module-03-contract-specifications/lesson.html">Module 3: Contract specifications &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

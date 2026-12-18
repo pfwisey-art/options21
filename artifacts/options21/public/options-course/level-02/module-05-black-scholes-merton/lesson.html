@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Black-Scholes-Merton | Options21</title>
+<meta name="description" content="The Black-Scholes-Merton formula term by term, its assumptions and where each breaks, Black-76 for options on futures, approximations for American options, and how to build your own pricer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 5 of 11</div><h1>Black-Scholes-Merton</h1><p class="lede">The Black-Scholes-Merton formula term by term, its assumptions and where each breaks, Black-76 for options on futures, approximations for American options, and how to build your own pricer.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:10</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate a Black-Scholes-Merton call and put value by hand</li><li>Interpret N(d1) and N(d2)</li><li>Explain each model assumption and how real markets depart from it</li><li>Apply Black-76 to options on futures and choose a method for American options</li><li>Build a pricer in Excel or Python</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Inside the Black-Scholes formula · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>In nineteen seventy-three Black, Scholes and Merton gave the market a formula for an option's value. Fifty years on, it's still the common language of options.</p>
+<p>The call is a stock leg minus a strike leg. For our reference option, fifty-four sixty minus fifty twenty-three gives four dollars thirty-six.</p>
+<p>N(d1) is the call's delta, the hedge ratio. N(d2) is the risk-neutral chance of finishing in the money.</p>
+<p>The model assumes constant volatility, no jumps and normally distributed returns. Real markets disagree. SPY had twenty-two days beyond four standard deviations, where the model expects almost none.</p>
+<p>That's why traders use the formula backwards. Feed in the market price and solve for volatility. The model's flaws show up as patterns in implied volatility.</p>
+<p>For options on futures, Black seventy-six swaps the stock for the futures price. For American options, use a tree or a fast approximation.</p>
+<p>Build a pricer yourself in Excel or Python. When your number matches the platform's, the model stops being a black box.</p></details></div><h2 id="the-formula-that-launched-modern-options-trading">The formula that launched modern options trading</h2>
+<p>In 1973, the same year the Chicago Board Options Exchange opened, Fischer Black and Myron Scholes published a formula for the value of a European option, and Robert Merton extended it, including to stocks paying a continuous dividend <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>. The <strong>Black-Scholes-Merton (BSM)</strong> model is still the common language of options: every broker's implied volatility and Greeks start from it.</p>
+<p>For a European call and put on a stock with continuous dividend yield q:</p>
+<ul>
+<li><strong>C = S·e^(−qT)·N(d1) − K·e^(−rT)·N(d2)</strong></li>
+<li><strong>P = K·e^(−rT)·N(−d2) − S·e^(−qT)·N(−d1)</strong></li>
+<li>d1 = [ln(S/K) + (r − q + σ²/2)·T] ÷ (σ√T), and d2 = d1 − σ√T</li>
+</ul>
+<p>N(·) is the cumulative standard normal distribution: N(x) is the probability that a standard normal variable is below x.</p>
+<h2 id="reading-the-formula">Reading the formula</h2>
+<p>The call formula has two parts. <strong>S·N(d1)</strong> is the present value of the shares you expect to receive if the call finishes in the money, weighted in a particular way; <strong>K·e^(−rT)·N(d2)</strong> is the present value of the strike you expect to pay. <strong>N(d1)</strong> is the call's delta, the number of shares in the replicating portfolio from Module 4. <strong>N(d2)</strong> is the risk-neutral probability that the call finishes in the money (Module 6).</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> For the reference XYZ option (S = 100, K = 100, 60 days, 25% volatility, 4% rate, no dividends): T = 60/365 = 0.1644, d1 = <strong>0.1156</strong>, d2 = <strong>0.0142</strong>, N(d1) = <strong>0.5460</strong> and N(d2) = <strong>0.5057</strong>. So C = 100 × 0.5460 − 100 × e^(−0.04 × 0.1644) × 0.5057 = 54.60 − 50.23 = <strong>US$4.36</strong>, matching Module 1. By put-call parity the put is <strong>US$3.71</strong>.</p>
+</blockquote>
+<figure><a href="images/m05-bsm-anatomy.png"><img src="images/m05-bsm-anatomy.png" alt="Anatomy of the Black-Scholes call" loading="lazy"></a><figcaption>The call value (gold) is the gap between S·N(d1), the stock leg (teal), and K·e^(−rT)·N(d2), the strike leg (violet). Far in the money both legs approach their maximum and the call approaches S − K·e^(−rT). <a href="images/m05-bsm-anatomy.svg">SVG</a></figcaption></figure>
+<h2 id="the-assumptions-and-where-each-one-breaks">The assumptions, and where each one breaks</h2>
+<p>BSM is derived by showing that a continuously adjusted hedge of shares and cash replicates the option. That requires assumptions, and knowing where they fail is as important as knowing the formula <sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<table>
+<thead>
+<tr>
+<th>Assumption</th>
+<th>Reality</th>
+<th>What it means for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Volatility is constant</td>
+<td>Volatility changes over time and differs by strike and expiry</td>
+<td>Each strike trades at its own IV: the volatility surface (Module 9)</td>
+</tr>
+<tr>
+<td>Prices move continuously (no jumps)</td>
+<td>Earnings, news and crashes cause gaps</td>
+<td>Out-of-the-money puts and short-dated options before events trade above flat-volatility prices</td>
+</tr>
+<tr>
+<td>Returns are normally distributed (prices lognormal)</td>
+<td>Real returns have fat tails</td>
+<td>Large moves happen far more often than the model says</td>
+</tr>
+<tr>
+<td>Trading is continuous and costless</td>
+<td>Hedging is discrete; spreads and commissions exist</td>
+<td>Hedges leave residual risk; market makers need a margin (Level 3, Module 9)</td>
+</tr>
+<tr>
+<td>Constant, known interest rate and dividends</td>
+<td>Both change, and dividends can be cut</td>
+<td>Long-dated options carry rate and dividend risk (rho, Level 3)</td>
+</tr>
+<tr>
+<td>European exercise</td>
+<td>US stock and ETF options are American</td>
+<td>Use a tree or an approximation for American options</td>
+</tr>
+</tbody>
+</table>
+<p>The fat-tail problem is easy to see in real data. From January 2016 to 16 December 2026, SPY had 2,754 daily returns with an annualised volatility of 17.6%. A normal distribution predicts about seven days with moves beyond three standard deviations and fewer than one beyond four. SPY actually had <strong>40</strong> beyond three and <strong>22</strong> beyond four, including an 11.4% fall on 16 March 2020 <sup class="cite"><a href="#src-5">[5]</a></sup>. Merton's 1976 jump-diffusion model was an early attempt to add such jumps <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<figure><a href="images/m05-fat-tails.png"><img src="images/m05-fat-tails.png" alt="SPY daily returns versus the normal curve" loading="lazy"></a><figcaption>Histogram of SPY daily log returns, January 2016 to 16 December 2026 (adjusted daily bars, historical data), against a normal curve with the same volatility. The real distribution is more peaked and has far fatter tails. <a href="images/m05-fat-tails.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Traders keep using Black-Scholes not because they believe its assumptions, but because it turns any option price into one number, implied volatility, and the departures from the assumptions show up as patterns in that number.</p>
+</blockquote>
+<h2 id="black-76-for-options-on-futures">Black-76 for options on futures</h2>
+<p>Fischer Black adapted the model in 1976 for options on futures and forwards <sup class="cite"><a href="#src-7">[7]</a></sup>. Because a futures contract costs nothing to enter, the futures price F replaces S·e^(−qT) and the drift disappears:</p>
+<ul>
+<li><strong>C = e^(−rT)·[F·N(d1) − K·N(d2)]</strong>, with d1 = [ln(F/K) + σ²T/2] ÷ (σ√T)</li>
+</ul>
+<p>This is the standard model for CME options on E-mini S&amp;P 500 futures, Treasury futures, crude oil and gold. It is also how SPX options are often analysed: price them against the implied forward rather than the index.</p>
+<blockquote class="callout ex">
+<p><strong>Example.</strong> An at-the-money option on a futures price of 7,000 with 30 days to expiry, 22% volatility and a 4.39% rate is worth <strong>175.47 points</strong> under Black-76 (illustrative).</p>
+</blockquote>
+<h2 id="approximations-for-american-options">Approximations for American options</h2>
+<p>There is no closed-form formula for an American put. Practitioners use trees (Module 4) or fast analytical approximations. The best known is <strong>Barone-Adesi and Whaley (1987)</strong>, which adds an early-exercise premium to the European value <sup class="cite"><a href="#src-8">[8]</a></sup><sup class="cite"><a href="#src-9">[9]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> One-year XYZ 100 put, 25% volatility, 4% rate. European (BSM): <strong>7.92</strong>. American by a 500-step tree: <strong>8.31</strong>. American by Barone-Adesi-Whaley: <strong>8.31</strong>. For a deeper put with the stock at 80, the tree gives 20.59 and the approximation 20.50, both well above the European 19.03.</p>
+</blockquote>
+<figure><a href="images/m05-american-approx.png"><img src="images/m05-american-approx.png" alt="American put approximations" loading="lazy"></a><figcaption>Early-exercise premium on a one-year XYZ 100 put: American value from a 500-step tree and from the Barone-Adesi-Whaley approximation, minus the European Black-Scholes value. The premium grows as the put goes deeper in the money. <a href="images/m05-american-approx.svg">SVG</a></figcaption></figure>
+<h2 id="building-your-own-pricer">Building your own pricer</h2>
+<p>You should build a pricer once, by hand, so that the numbers on your platform are never a black box. The Level 2 assessment asks you to do exactly this. In Excel, with S, K, T (years), r, q and σ in cells B1 to B6:</p>
+<pre><code>d1:   =(LN(B1/B2)+(B4-B5+B6^2/2)*B3)/(B6*SQRT(B3))
+d2:   =d1-B6*SQRT(B3)
+Call: =B1*EXP(-B5*B3)*NORM.S.DIST(d1,TRUE)-B2*EXP(-B4*B3)*NORM.S.DIST(d2,TRUE)
+Put:  =B2*EXP(-B4*B3)*NORM.S.DIST(-d2,TRUE)-B1*EXP(-B5*B3)*NORM.S.DIST(-d1,TRUE)
+</code></pre>
+<p>In Python, the same thing takes a few lines with scipy:</p>
+<pre><code>from math import log, sqrt, exp
+from scipy.stats import norm
+def bsm(S, K, T, r, sigma, kind="call", q=0.0):
+    d1 = (log(S/K) + (r - q + sigma**2/2)*T) / (sigma*sqrt(T)); d2 = d1 - sigma*sqrt(T)
+    if kind == "call": return S*exp(-q*T)*norm.cdf(d1) - K*exp(-r*T)*norm.cdf(d2)
+    return K*exp(-r*T)*norm.cdf(-d2) - S*exp(-q*T)*norm.cdf(-d1)
+</code></pre>
+<p>Test it: bsm(100, 100, 60/365, 0.04, 0.25) should return 4.36.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> The Black-Scholes and binomial pricer shows d1, d2, N(d1) and N(d2) for any inputs, and prices Black-76 and American options side by side.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Black-Scholes-Merton: C = S·e^(−qT)·N(d1) − K·e^(−rT)·N(d2); N(d1) is the call delta, N(d2) the risk-neutral probability of finishing in the money.</li>
+<li>Its assumptions (constant volatility, no jumps, lognormal prices, costless continuous hedging) all fail to some degree; real returns have fat tails.</li>
+<li>Traders use the model as a quoting device: deviations from its assumptions appear as the volatility surface.</li>
+<li>Black-76 prices options on futures; trees or Barone-Adesi-Whaley price American options.</li>
+<li>Build a pricer yourself in Excel or Python and check it against known values.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/bs-binomial-pricer.html">&#9881; Black-Scholes and binomial pricer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Fischer Black and Myron Scholes, <em>The Pricing of Options and Corporate Liabilities, Journal of Political Economy 81(3), 1973, pp. 637-654</em>, <a href="https://doi.org/10.1086/260062">https://doi.org/10.1086/260062</a> (accessed 17 December 2026).</li><li id="src-2">Robert C. Merton, <em>Theory of Rational Option Pricing, Bell Journal of Economics and Management Science 4(1), 1973</em>, <a href="https://doi.org/10.2307/3003143">https://doi.org/10.2307/3003143</a> (accessed 17 December 2026).</li><li id="src-3">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson)</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917</a> (accessed 17 December 2026).</li><li id="src-4">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034">https://search.worldcat.org/title/Option-volatility-and-pricing-:-advanced-trading-strategies-and-techniques/oclc/884631034</a> (accessed 17 December 2026).</li><li id="src-5">Alpaca Markets, <em>Historical Stock Data API (consolidated SIP daily bars used for the realised volatility examples)</em>, <a href="https://docs.alpaca.markets/docs/historical-stock-data-1">https://docs.alpaca.markets/docs/historical-stock-data-1</a> (accessed 17 December 2026).</li><li id="src-6">Robert C. Merton, <em>Option Pricing When Underlying Stock Returns Are Discontinuous, Journal of Financial Economics 3(1-2), 1976</em>, <a href="https://doi.org/10.1016/0304-405X(76)90022-2">https://doi.org/10.1016/0304-405X(76)90022-2</a> (accessed 17 December 2026).</li><li id="src-7">Fischer Black, <em>The Pricing of Commodity Contracts, Journal of Financial Economics 3(1-2), 1976, pp. 167-179</em>, <a href="https://doi.org/10.1016/0304-405X(76)90024-6">https://doi.org/10.1016/0304-405X(76)90024-6</a> (accessed 17 December 2026).</li><li id="src-8">Giovanni Barone-Adesi and Robert E. Whaley, <em>Efficient Analytic Approximation of American Option Values, Journal of Finance 42(2), 1987</em>, <a href="https://doi.org/10.1111/j.1540-6261.1987.tb02569.x">https://doi.org/10.1111/j.1540-6261.1987.tb02569.x</a> (accessed 17 December 2026).</li><li id="src-9">Espen Gaarder Haug, <em>The Complete Guide to Option Pricing Formulas, 2nd edition (McGraw-Hill)</em>, <a href="https://openlibrary.org/books/OL7299213M/The_Complete_Guide_to_Option_Pricing_Formulas">https://openlibrary.org/books/OL7299213M/The_Complete_Guide_to_Option_Pricing_Formulas</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-binomial-pricing/lesson.html">&larr; Module 4: Binomial pricing</a><a class="next" href="../module-06-probability-and-expected-move/lesson.html">Module 6: Probability and expected move &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

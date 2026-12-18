@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Moneyness and the two parts of premium | Options21</title>
+<meta name="description" content="In, at and out of the money for calls and puts; splitting premium into intrinsic and extrinsic value; and why extrinsic value always decays to zero by expiry.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 4</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 4 of 11</div><h1>Moneyness and the two parts of premium</h1><p class="lede">In, at and out of the money for calls and puts; splitting premium into intrinsic and extrinsic value; and why extrinsic value always decays to zero by expiry.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:08</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Classify calls and puts as ITM, ATM or OTM</li><li>Calculate intrinsic and extrinsic value from a premium</li><li>Explain where extrinsic value is largest and why</li><li>Describe the non-linear pattern of time decay</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m04-poster.png" playsinline><track kind="captions" src="media/m04-captions.vtt" srclang="en" label="English" default><source src="media/m04-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m04-animation.mp4">Download the video</a>.</video><div class="vcap">Time value melts away · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>An option's premium has two parts. Intrinsic value is what it would be worth if exercised right now. Extrinsic value, or time value, is everything else.</p>
+<p>The gold line is intrinsic value for a one-hundred strike call: zero below one hundred, then rising dollar for dollar. The teal curve is the option's full price, ninety days from expiry.</p>
+<p>The gap between them is extrinsic value: what buyers pay for the chance of a bigger move before expiry. It's largest right at the money, where the outcome is most uncertain.</p>
+<p>Now watch the clock run down. Sixty days. Thirty days. The curve sinks towards the intrinsic value line.</p>
+<p>Notice the decay isn't steady. It's slow at first, then accelerates in the final weeks and days. With a quarter of the time left, an at-the-money option still keeps about half its time value.</p>
+<p>At expiry, there's no time left, so every option is worth exactly its intrinsic value. Buyers lose the time value they paid for. Writers earn it, as long as the market stays calm.</p></details></div><h2 id="moneyness-where-the-strike-sits-relative-to-the-price">Moneyness: where the strike sits relative to the price</h2>
+<p><strong>Moneyness</strong> describes the relationship between an option's strike price and the current price of the underlying. It tells you whether the option would be worth anything if exercised right now.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>Call</strong> (right to buy at K)</th>
+<th><strong>Put</strong> (right to sell at K)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>In the money (ITM)</strong></td>
+<td>Underlying price <strong>above</strong> strike (S &gt; K)</td>
+<td>Underlying price <strong>below</strong> strike (S &lt; K)</td>
+</tr>
+<tr>
+<td><strong>At the money (ATM)</strong></td>
+<td>Underlying price at or very near the strike (S ≈ K)</td>
+<td>Underlying price at or very near the strike (S ≈ K)</td>
+</tr>
+<tr>
+<td><strong>Out of the money (OTM)</strong></td>
+<td>Underlying price <strong>below</strong> strike (S &lt; K)</td>
+<td>Underlying price <strong>above</strong> strike (S &gt; K)</td>
+</tr>
+</tbody>
+</table>
+<p>Calls and puts are mirror images. With SPY at US$600, a 580 call is in the money (you could buy at 580 something worth 600), while a 580 put is out of the money (nobody would choose to sell at 580 something worth 600). A strike far from the current price is described as <strong>deep</strong> in or out of the money. "Near the money" is used loosely for strikes close to the current price <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<figure><a href="images/m04-moneyness.png"><img src="images/m04-moneyness.png" alt="Moneyness map for calls and puts" loading="lazy"></a><figcaption>With the underlying at US$100, strikes below 100 are in the money for calls and out of the money for puts; strikes above 100 are the reverse. <a href="images/m04-moneyness.svg">SVG</a></figcaption></figure>
+<h2 id="the-two-parts-of-premium">The two parts of premium</h2>
+<p>Every option premium can be split into two pieces:</p>
+<p><strong>Premium = intrinsic value + extrinsic (time) value</strong></p>
+<p><strong>Intrinsic value</strong> is what the option would be worth if exercised immediately, and it can never be negative:</p>
+<ul>
+<li>Call intrinsic value = max(S − K, 0)</li>
+<li>Put intrinsic value = max(K − S, 0)</li>
+</ul>
+<p><strong>Extrinsic value</strong> (also called <strong>time value</strong>) is everything else: the amount buyers are willing to pay above intrinsic value for the <em>possibility</em> that the option becomes more valuable before expiry. It is never negative for a fairly priced option, and it is what makes an out-of-the-money option worth anything at all. (A deep in-the-money European put, or a European option on an underlying paying a large dividend, can trade slightly below intrinsic value. That is a Level 2 topic.)</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Suppose XYZ trades at US$105.
+- A 100 call trading at US$7.40 has intrinsic value of 105 − 100 = <strong>US$5.00</strong> and extrinsic value of 7.40 − 5.00 = <strong>US$2.40</strong>.
+- A 110 call trading at US$1.90 has <strong>zero</strong> intrinsic value (105 is below 110), so all <strong>US$1.90</strong> is extrinsic.
+- A 110 put trading at US$6.30 has intrinsic value of 110 − 105 = <strong>US$5.00</strong> and extrinsic value of <strong>US$1.30</strong>.
+In dollars per contract, the 100 call costs US$740, of which US$500 is intrinsic and US$240 is time value.</p>
+</blockquote>
+<figure><a href="images/m04-intrinsic-extrinsic.png"><img src="images/m04-intrinsic-extrinsic.png" alt="Intrinsic and extrinsic value across strikes" loading="lazy"></a><figcaption>Black-Scholes call prices across strikes with the stock at US$100, 45 days to expiry and 25% implied volatility. Gold is intrinsic value; teal is extrinsic value, which peaks at the money. <a href="images/m04-intrinsic-extrinsic.svg">SVG</a></figcaption></figure>
+<p>Three patterns are worth memorising, and the chart above shows all of them:</p>
+<ol>
+<li><strong>Extrinsic value is largest at the money.</strong> That is where the outcome is most uncertain: the option could finish worth a lot or nothing.</li>
+<li><strong>Deep in-the-money options are mostly intrinsic value.</strong> They behave much like the underlying itself.</li>
+<li><strong>Out-of-the-money options are all extrinsic value.</strong> Their price is entirely a bet on movement before expiry.</li>
+</ol>
+<h2 id="what-determines-extrinsic-value">What determines extrinsic value</h2>
+<p>Level 2 covers option pricing properly, but you should know the main drivers now:</p>
+<ul>
+<li><strong>Time to expiry.</strong> More time means more chance of a large move, so more extrinsic value.</li>
+<li><strong>Volatility.</strong> The more the market expects the underlying to move (its <strong>implied volatility</strong>), the more an option is worth.</li>
+<li><strong>Interest rates and dividends.</strong> Higher interest rates slightly raise call values and lower put values; expected dividends lower call values and raise put values.</li>
+</ul>
+<h2 id="why-extrinsic-value-decays-to-zero-at-expiry">Why extrinsic value decays to zero at expiry</h2>
+<p>At the moment of expiry there is no time left for anything to change, so an option is worth exactly its intrinsic value: max(S − K, 0) for a call, max(K − S, 0) for a put. Every cent of extrinsic value must therefore disappear by expiry. OCC's disclosure document describes options as wasting assets for exactly this reason <sup class="cite"><a href="#src-2">[2]</a></sup>. This erosion is called <strong>time decay</strong>, and it is measured by the Greek <strong>theta</strong> (Level 3).</p>
+<p>Time decay is not linear. For an at-the-money option, extrinsic value is roughly proportional to the <strong>square root</strong> of time remaining, so it shrinks slowly when expiry is months away and very quickly in the final weeks and days. Under Black-Scholes, an at-the-money option with a quarter of the time left is worth roughly half as much in extrinsic value, not a quarter.</p>
+<figure><a href="images/m04-time-decay.png"><img src="images/m04-time-decay.png" alt="Extrinsic value decaying to expiry" loading="lazy"></a><figcaption>Extrinsic value of 100-strike calls with the stock held at US$100 (ATM), US$108 (ITM) and US$92 (OTM), 25% volatility. Decay accelerates for the at-the-money option as expiry approaches. <a href="images/m04-time-decay.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Option buyers pay for extrinsic value and lose it as time passes unless the underlying moves enough. Option writers collect extrinsic value and earn it as time passes, but carry the risk of a large move. Every strategy in this course is a trade-off between those two sides.</p>
+</blockquote>
+<h2 id="moneyness-changes-with-the-market">Moneyness changes with the market</h2>
+<p>Moneyness is not a fixed feature of a contract. As the underlying moves, the same option can go from out of the money to at the money to in the money and back again. A call bought out of the money that ends in the money at expiry has intrinsic value; one that ends out of the money expires worthless, no matter how close it came along the way.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> In the option chain explorer tool, set the underlying to US$100 and 60 days to expiry. Note the extrinsic value of the 100 call. Then change days to expiry to 15, and then to 1. Compare how much extrinsic value disappeared in each step.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Calls are in the money when S &gt; K; puts are in the money when S &lt; K. At the money means S ≈ K.</li>
+<li>Premium = intrinsic value + extrinsic value. Intrinsic is max(S − K, 0) for calls and max(K − S, 0) for puts.</li>
+<li>Extrinsic value is largest at the money and falls to zero at expiry, accelerating as expiry nears.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m04-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../../tools/option-chain-explorer.html">&#9881; Option chain explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>What is an Option?</em>, <a href="https://www.optionseducation.org/optionsoverview/what-is-an-option">https://www.optionseducation.org/optionsoverview/what-is-an-option</a> (accessed 17 December 2026).</li><li id="src-2">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-03-contract-specifications/lesson.html">&larr; Module 3: Contract specifications</a><a class="next" href="../module-05-reading-an-option-chain/lesson.html">Module 5: Reading an option chain &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

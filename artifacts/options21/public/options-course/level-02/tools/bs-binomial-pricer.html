@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Black-Scholes and binomial pricer | Options21</title><meta name="description" content="Price European and American options with Black-Scholes-Merton, Black-76, a CRR binomial tree and the Barone-Adesi-Whaley approximation">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<p class="muted"><a href="../index.html">Level 2: Pricing and volatility</a> &middot; Interactive tool &middot; Supports Modules 1 to 5</p>
+<div class="lab">Interactive tool</div><h1>Black-Scholes and <em>binomial pricer</em></h1>
+<p>Price a European or American option with the Black-Scholes-Merton formula (or Black-76 for options on futures), a Cox-Ross-Rubinstein binomial tree and the Barone-Adesi-Whaley approximation. The tool shows d1, d2, N(d1) and N(d2), checks put-call parity, draws a small tree with its early-exercise nodes, and shows how the tree converges as you add steps. Prices are model values, not market quotes.</p>
+<div class="panel"><div class="row">
+<label>Model<select id="model"><option value="bsm">Black-Scholes-Merton (stock, index, ETF)</option><option value="b76">Black-76 (futures option)</option></select></label>
+<label id="slab">Underlying price S<input id="S" type="number" value="100" step="0.5"></label>
+<label>Strike K<input id="K" type="number" value="100" step="0.5"></label>
+<label>Days to expiry<input id="D" type="number" value="365" min="1"></label>
+<label>Risk-free rate %<input id="r" type="number" value="5" step="0.05"></label>
+<label id="qlab">Dividend yield %<input id="q" type="number" value="0" step="0.1"></label>
+<label>Implied volatility %<input id="v" type="number" value="20" step="0.5"></label>
+<label>Tree steps<input id="n" type="number" value="500" min="1" max="2000"></label>
+<button onclick="run()">Calculate</button>
+<button class="ghost" onclick="preset(1)">Hull test case</button><button class="ghost" onclick="preset(2)">Course XYZ (Module 1)</button><button class="ghost" onclick="preset(3)">SPX futures (Module 5)</button>
+</div></div>
+<h2>Prices</h2>
+<div class="panel"><table><thead><tr><th class="l">Method</th><th>Call</th><th>Put</th></tr></thead><tbody id="ptab"></tbody></table>
+<p class="muted" id="pnote"></p></div>
+<h2>Inside the formula</h2>
+<div class="stats" id="dstats"></div>
+<div class="panel" id="parity"></div>
+<h2>Binomial tree</h2>
+<div class="panel"><div class="row"><label>Tree shown<select id="kind"><option value="put">American put</option><option value="call">American call</option></select></label><label>Steps shown (1 to 8)<input id="ns" type="number" value="4" min="1" max="8"></label><button class="ghost" onclick="run()">Redraw</button></div>
+<p class="muted">Each node shows the underlying price (top) and option value (bottom). Gold nodes are where early exercise is optimal: the exercise value beats the value of holding.</p>
+<canvas id="tree"></canvas><p class="muted" id="tparams"></p></div>
+<h2>Convergence</h2>
+<div class="panel"><canvas id="conv"></canvas><p class="muted">European call value from the CRR tree with 1 to 200 steps, against the Black-Scholes value. The tree oscillates and settles towards the formula as steps increase (Module 4).</p></div>
+
+<script>
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.5*x);var y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return s*y}
+function ncdf(x){return 0.5*(1+erf(x/Math.SQRT2))}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function d12(S,K,T,r,q,v){var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r-q+v*v/2)*T)/(v*sq);return [d1,d1-v*sq]}
+function bsm(S,K,T,r,q,v,kind){if(T<=0||v<=0){var f=S*Math.exp(-q*Math.max(T,0)),k=K*Math.exp(-r*Math.max(T,0));return kind==="call"?Math.max(f-k,0):Math.max(k-f,0)}var d=d12(S,K,T,r,q,v);return kind==="call"?S*Math.exp(-q*T)*ncdf(d[0])-K*Math.exp(-r*T)*ncdf(d[1]):K*Math.exp(-r*T)*ncdf(-d[1])-S*Math.exp(-q*T)*ncdf(-d[0])}
+function vegaF(S,K,T,r,q,v){var d=d12(S,K,T,r,q,v);return S*Math.exp(-q*T)*npdf(d[0])*Math.sqrt(T)}
+function fx(x,dp){return (dp===undefined?2:dp)<0?String(x):x.toLocaleString("en-AU",{minimumFractionDigits:dp===undefined?2:dp,maximumFractionDigits:dp===undefined?2:dp})}
+function usd(x,dp){return (x<0?"-US$":"US$")+fx(Math.abs(x),dp)}
+function pct(x,dp){return fx(100*x,dp===undefined?2:dp)+"%"}
+function $(id){return document.getElementById(id)}
+function num(id){return parseFloat($(id).value)}
+function setupCanvas(c,h){var dpr=window.devicePixelRatio||1,w=c.clientWidth||800;c.width=w*dpr;c.height=h*dpr;c.style.height=h+"px";var g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);return [g,w,h]}
+function nice(lo,hi,n){var span=hi-lo||1,step=Math.pow(10,Math.floor(Math.log10(span/n))),err=span/n/step;if(err>=7.5)step*=10;else if(err>=3.5)step*=5;else if(err>=1.5)step*=2;var a=[],s=Math.ceil(lo/step)*step;for(var v=s;v<=hi+1e-9;v+=step)a.push(+v.toFixed(10));return a}
+// series: [{x:[],y:[],color,label,dash,width,dots}] opts: {h,xlabel,ylabel,xfmt,yfmt,vlines:[{x,label,color}],hlines,ymin,ymax}
+function chart(c,series,o){o=o||{};var r=setupCanvas(c,o.h||330),g=r[0],W=r[1],H=r[2],L=64,R=16,T=18,B=46;var xs=[],ys=[];series.forEach(function(s){s.x.forEach(function(v,i){if(isFinite(s.y[i])){xs.push(v);ys.push(s.y[i])}})});var x0=o.xmin!==undefined?o.xmin:Math.min.apply(null,xs),x1=o.xmax!==undefined?o.xmax:Math.max.apply(null,xs),y0=o.ymin!==undefined?o.ymin:Math.min.apply(null,ys),y1=o.ymax!==undefined?o.ymax:Math.max.apply(null,ys);if(y1-y0<1e-9){y0-=1;y1+=1}var pad=(y1-y0)*0.06;if(o.ymin===undefined)y0-=pad;if(o.ymax===undefined)y1+=pad;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return H-B-(v-y0)/(y1-y0)*(H-T-B)}
+g.fillStyle="#161B27";g.fillRect(0,0,W,H);g.font="11px 'JetBrains Mono',monospace";g.strokeStyle="#2A3045";g.fillStyle="#8892A4";g.lineWidth=1;
+nice(y0,y1,5).forEach(function(v){g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.textAlign="right";g.fillText((o.yfmt||String)(v),L-6,Y(v)+4)});
+nice(x0,x1,7).forEach(function(v){g.beginPath();g.moveTo(X(v),T);g.lineTo(X(v),H-B);g.stroke();g.textAlign="center";g.fillText((o.xfmt||String)(v),X(v),H-B+16)});
+g.fillStyle="#BCC5D6";g.font="12px 'DM Sans',sans-serif";g.textAlign="center";if(o.xlabel)g.fillText(o.xlabel,L+(W-L-R)/2,H-8);if(o.ylabel){g.save();g.translate(13,T+(H-T-B)/2);g.rotate(-Math.PI/2);g.fillText(o.ylabel,0,0);g.restore()}
+(o.hlines||[]).forEach(function(h){g.strokeStyle=h.color||"#8892A4";g.setLineDash([4,4]);g.beginPath();g.moveTo(L,Y(h.y));g.lineTo(W-R,Y(h.y));g.stroke();g.setLineDash([])});
+(o.vlines||[]).forEach(function(h){g.strokeStyle=h.color||"#8892A4";g.setLineDash([4,4]);g.beginPath();g.moveTo(X(h.x),T);g.lineTo(X(h.x),H-B);g.stroke();g.setLineDash([]);if(h.label){g.fillStyle=h.color||"#8892A4";g.textAlign="left";g.font="11px 'JetBrains Mono',monospace";g.fillText(h.label,X(h.x)+4,T+12)}});
+series.forEach(function(s){g.strokeStyle=s.color;g.lineWidth=s.width||2;g.setLineDash(s.dash||[]);g.beginPath();var st=false;s.x.forEach(function(v,i){var y=s.y[i];if(!isFinite(y)){st=false;return}if(!st){g.moveTo(X(v),Y(y));st=true}else g.lineTo(X(v),Y(y))});g.stroke();g.setLineDash([]);if(s.dots){g.fillStyle=s.color;s.x.forEach(function(v,i){g.beginPath();g.arc(X(v),Y(s.y[i]),3,0,7);g.fill()})}});
+var lx=L+10,ly=T+8;g.font="12px 'DM Sans',sans-serif";g.textAlign="left";series.forEach(function(s){if(!s.label)return;g.fillStyle=s.color;g.fillRect(lx,ly,14,3);g.fillStyle="#F0F2F8";g.fillText(s.label,lx+20,ly+5);ly+=17});return {X:X,Y:Y,g:g}}
+
+function crr(S,K,T,r,q,v,n,kind,amer,keep){var dt=T/n,u=Math.exp(v*Math.sqrt(dt)),d=1/u,p=(Math.exp((r-q)*dt)-d)/(u-d),df=Math.exp(-r*dt),V=[],i,j,nodes=[];for(j=0;j<=n;j++){var s=S*Math.pow(u,n-j)*Math.pow(d,j);V[j]=kind==="call"?Math.max(s-K,0):Math.max(K-s,0)}if(keep)nodes[n]=V.map(function(x,j){return {s:S*Math.pow(u,n-j)*Math.pow(d,j),v:x,ex:x>0}});for(i=n-1;i>=0;i--){var row=[];for(j=0;j<=i;j++){var s=S*Math.pow(u,i-j)*Math.pow(d,j),h=df*(p*V[j]+(1-p)*V[j+1]),e=kind==="call"?s-K:K-s,ex=amer&&e>h;V[j]=ex?e:h;if(keep)row.push({s:s,v:V[j],ex:ex})}if(keep)nodes[i]=row}return {v:V[0],u:u,d:d,p:p,nodes:nodes}}
+function baw(S,K,T,r,q,v,kind){var b=r-q,v2=v*v,M=2*r/v2,N=2*b/v2,KK=1-Math.exp(-r*T),e=bsm(S,K,T,r,q,v,kind);if(kind==="call"){if(q<=0)return e;var q2=(-(N-1)+Math.sqrt((N-1)*(N-1)+4*M/KK))/2,Ss=K;for(var i=0;i<100;i++){var d1=d12(Ss,K,T,r,q,v)[0],c=bsm(Ss,K,T,r,q,v,"call"),lhs=Ss-K,rhs=c+(1-Math.exp(-q*T)*ncdf(d1))*Ss/q2,bi=Math.exp(-q*T)*ncdf(d1)*(1-1/q2)+(1-Math.exp(-q*T)*npdf(d1)/(v*Math.sqrt(T)))/q2;Ss=(K+rhs-bi*Ss)/(1-bi);if(Math.abs(lhs-rhs)/K<1e-9)break}var A2=Ss/q2*(1-Math.exp(-q*T)*ncdf(d12(Ss,K,T,r,q,v)[0]));return S<Ss?e+A2*Math.pow(S/Ss,q2):S-K}else{var q1=(-(N-1)-Math.sqrt((N-1)*(N-1)+4*M/KK))/2,Ss=K;for(var i=0;i<100;i++){var d1=d12(Ss,K,T,r,q,v)[0],p=bsm(Ss,K,T,r,q,v,"put"),lhs=K-Ss,rhs=p-(1-Math.exp(-q*T)*ncdf(-d1))*Ss/q1,bi=-Math.exp(-q*T)*ncdf(-d1)*(1-1/q1)-(1+Math.exp(-q*T)*npdf(-d1)/(v*Math.sqrt(T)))/q1;Ss=(K-rhs+bi*Ss)/(1+bi);if(Math.abs(lhs-rhs)/K<1e-9)break}var A1=-Ss/q1*(1-Math.exp(-q*T)*ncdf(-d12(Ss,K,T,r,q,v)[0]));return S>Ss?e+A1*Math.pow(S/Ss,q1):K-S}}
+function preset(k){var P={1:[100,100,365,5,0,20,"bsm"],2:[100,100,60,4,0,25,"bsm"],3:[7000,7000,30,4.39,4.39,22,"b76"]}[k];["S","K","D","r","q","v"].forEach(function(id,i){$(id).value=P[i]});$("model").value=P[6];run()}
+function run(){var b76=$("model").value==="b76";$("slab").firstChild.textContent=b76?"Futures price F":"Underlying price S";if(b76)$("q").value=$("r").value;$("q").disabled=b76;
+var S=num("S"),K=num("K"),T=num("D")/365,r=num("r")/100,q=num("q")/100,v=num("v")/100,n=Math.max(1,Math.min(2000,Math.round(num("n"))));if(!(S>0&&K>0&&T>0&&v>0)){$("pnote").textContent="Enter positive values.";return}
+var c=bsm(S,K,T,r,q,v,"call"),p=bsm(S,K,T,r,q,v,"put"),tec=crr(S,K,T,r,q,v,n,"call",false),tep=crr(S,K,T,r,q,v,n,"put",false),tac=crr(S,K,T,r,q,v,n,"call",true),tap=crr(S,K,T,r,q,v,n,"put",true),bc=baw(S,K,T,r,q,v,"call"),bp=baw(S,K,T,r,q,v,"put");
+function row(a,x,y,note){return "<tr><td class=l>"+a+(note?" <span class=muted>"+note+"</span>":"")+"</td><td class=mono>"+fx(x,4)+"</td><td class=mono>"+fx(y,4)+"</td></tr>"}
+$("ptab").innerHTML=row(b76?"Black-76 (European)":"Black-Scholes-Merton (European)",c,p)+row("CRR tree, European",tec.v,tep.v,n+" steps")+row("CRR tree, American",tac.v,tap.v,n+" steps")+row("Barone-Adesi-Whaley, American",bc,bp,"approximation")+"<tr><td class=l>Early-exercise premium (tree American minus tree European)</td><td class=mono>"+fx(tac.v-tec.v,4)+"</td><td class=mono>"+fx(tap.v-tep.v,4)+"</td></tr>";
+$("pnote").textContent="Model values per unit of the underlying. For a standard US equity option multiply by the 100 multiplier: the BSM call is "+usd(100*c)+" per contract. With no dividends an American call is never worth more than the European call (Module 2).";
+var d=d12(S,K,T,r,q,v);var st=[["d1",fx(d[0],4)],["d2 = d1 − σ√T",fx(d[1],4)],["N(d1)",fx(ncdf(d[0]),4)],["N(d2): risk-neutral P(call ITM)",fx(ncdf(d[1]),4)],["Call delta e^(−qT)N(d1)",fx(Math.exp(-q*T)*ncdf(d[0]),4)],["PV of strike Ke^(−rT)",fx(K*Math.exp(-r*T),2)]];
+$("dstats").innerHTML=st.map(function(s){return "<div class=stat><span class=lab>"+s[0]+"</span><b>"+s[1]+"</b></div>"}).join("");
+var lhs=c-p,rhsv=S*Math.exp(-q*T)-K*Math.exp(-r*T);$("parity").innerHTML="<div class=lab>Put-call parity check (European)</div><p class=mono>C − P = "+fx(c,4)+" − "+fx(p,4)+" = "+fx(lhs,4)+"<br>S·e^(−qT) − K·e^(−rT) = "+fx(S*Math.exp(-q*T),4)+" − "+fx(K*Math.exp(-r*T),4)+" = "+fx(rhsv,4)+"<br>Difference: "+fx(lhs-rhsv,6)+" "+(Math.abs(lhs-rhsv)<1e-6?"<span class=pos>parity holds</span>":"<span class=neg>check inputs</span>")+"</p><p class=muted>American options satisfy only the inequality S·e^(−qT) − K ≤ C − P ≤ S − K·e^(−rT) (Module 3). Tree American: C − P = "+fx(tac.v-tap.v,4)+".</p>";
+drawTree(S,K,T,r,q,v);var xs=[],ys=[];for(var k=1;k<=200;k++){xs.push(k);ys.push(crr(S,K,T,r,q,v,k,"call",false).v)}chart($("conv"),[{x:xs,y:ys,color:"#22D3EE",label:"CRR tree, European call",width:1.5},{x:[1,200],y:[c,c],color:"#F59E0B",label:"Black-Scholes "+fx(c,4),dash:[6,4]}],{xlabel:"Number of steps",ylabel:"Call value",yfmt:function(v){return fx(v,2)}})}
+function drawTree(S,K,T,r,q,v){var ns=Math.max(1,Math.min(8,Math.round(num("ns")))),kind=$("kind").value,t=crr(S,K,T,r,q,v,ns,kind,true,true),R=setupCanvas($("tree"),60+ns*62),g=R[0],W=R[1],H=R[2];g.fillStyle="#161B27";g.fillRect(0,0,W,H);var cx=function(i){return 60+i*(W-120)/ns},cy=function(i,j){return H/2+(j-i/2)*Math.min(62,(H-50)/ns)};
+g.strokeStyle="#2A3045";for(var i=0;i<ns;i++)for(var j=0;j<=i;j++){g.beginPath();g.moveTo(cx(i),cy(i,j));g.lineTo(cx(i+1),cy(i+1,j));g.moveTo(cx(i),cy(i,j));g.lineTo(cx(i+1),cy(i+1,j+1));g.stroke()}
+g.textAlign="center";for(i=0;i<=ns;i++)for(j=0;j<=i;j++){var nd=t.nodes[i][j],ex=nd.ex&&i<ns;g.fillStyle=ex?"#F59E0B":"#1C2235";g.strokeStyle=ex?"#FBBF24":"#2A3045";g.beginPath();g.roundRect?g.roundRect(cx(i)-36,cy(i,j)-19,72,38,7):g.rect(cx(i)-36,cy(i,j)-19,72,38);g.fill();g.stroke();g.fillStyle=ex?"#111":"#BCC5D6";g.font="11px 'JetBrains Mono',monospace";g.fillText(fx(nd.s,2),cx(i),cy(i,j)-4);g.fillStyle=ex?"#111":"#22D3EE";g.fillText(fx(nd.v,2),cx(i),cy(i,j)+12)}
+$("tparams").textContent=ns+"-step tree: u = "+fx(t.u,4)+", d = "+fx(t.d,4)+", risk-neutral p = "+fx(t.p,4)+". American "+kind+" value "+fx(t.v,4)+" (a coarse tree: use more steps above for an accurate price)."}
+window.addEventListener("resize",run);run();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

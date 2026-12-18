@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Written assignment | Options21</title>
+<meta name="description" content="Written assignment">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; <a href="index.html">Assessment</a> &rsaquo; Written assignment</nav>
+<div class="kicker">Level 1: Foundations &middot; Assessment</div><h1 id="level-1-assessment-written-assignment-assignment-scenario">Level 1 assessment: written assignment (assignment scenario)</h1>
+<p><strong>Length:</strong> 600 to 900 words. <strong>Marks:</strong> 20. Answer in plain English as if explaining to a new client. General information only; do not give personal advice.</p>
+<h2 id="scenario">Scenario</h2>
+<p>Sophie lives in Perth and trades US-listed options through a broker that offers US markets. On Monday she holds:</p>
+<ol>
+<li><strong>200 shares of XYZ</strong>, bought at US$92, and <strong>2 short XYZ 100 calls</strong> (American-style) expiring on Friday, written for 3.10 each. XYZ is now trading at <strong>US$108.00</strong>. The calls are quoted 8.10 bid, 8.30 ask.</li>
+<li><strong>1 short XYZ 105 put</strong>, expiring the same Friday, written for 2.20.</li>
+</ol>
+<p>XYZ has announced a quarterly dividend of <strong>US$1.50 per share</strong>, with the ex-dividend date on <strong>Wednesday</strong>. On <strong>Friday</strong> XYZ closes at <strong>US$105.02</strong> at 4:00 pm ET and trades at US$104.90 in after-hours trading at 5:15 pm ET.</p>
+<h2 id="questions">Questions</h2>
+<ol>
+<li><strong>(4 marks)</strong> Explain, step by step, how an exercise of XYZ calls by a holder would lead to Sophie being assigned. Name the organisations involved and how the assigned party is chosen.</li>
+<li><strong>(4 marks)</strong> How likely is early assignment of Sophie's short calls before Wednesday's ex-dividend date, and why? Show the comparison you are making.</li>
+<li><strong>(4 marks)</strong> If both calls are assigned, what happens to Sophie's account? Include the cash and share movements and her overall profit or loss on the stock and calls (ignore fees and the dividend).</li>
+<li><strong>(4 marks)</strong> Explain the risk Sophie faces on her short 105 put at Friday's close. What would happen under OCC's exercise-by-exception rule, and why is the outcome uncertain?</li>
+<li><strong>(4 marks)</strong> In Perth time, when would Sophie realistically learn whether she has been assigned on the put, and what could she have done on Friday to avoid the uncertainty?</li>
+</ol>
+<hr />
+<h2 id="model-answer">Model answer</h2>
+<p><strong>1. How assignment works.</strong> A holder of XYZ 100 calls tells their broker to exercise. The broker, or the clearing firm it uses, submits an exercise notice to the Options Clearing Corporation (OCC). OCC does not match the holder to the original seller; it randomly assigns the exercise to one of the clearing members that has accounts short XYZ 100 calls of that expiry. That clearing member then allocates the assignment to one of its customers who is short the series, using either a random method or first-in, first-out, as approved under FINRA Rule 2360 and disclosed to customers. If Sophie's broker's allocation selects her, she must deliver 100 shares per contract at US$100. Stock settlement occurs on the first business day after exercise (T+1).</p>
+<p><strong>2. Early assignment before the ex-dividend date.</strong> A call holder does not receive the dividend unless they own the shares before the ex-date, so a holder may exercise on Tuesday (the last day before the ex-date) if the dividend is worth more than the time value they would give up. The calls are 8.00 in the money (108 − 100). At the mid-price of 8.20, their time value is only about <strong>0.20</strong>, far less than the <strong>US$1.50</strong> dividend. A holder could gain about 1.30 per share by exercising rather than holding, so early assignment of Sophie's calls at the end of Tuesday (US time) is <strong>highly likely</strong>. (More precisely, holders compare the dividend with the value of the equivalent put; with the 100 put far out of the money, that is close to the call's time value.)</p>
+<p><strong>3. If both calls are assigned.</strong> Sophie must deliver 200 shares and receives 200 × US$100 = <strong>US$20,000</strong>. She owns the shares, so the calls are covered and she simply ends up with no XYZ shares and no calls. On the shares bought at US$92 and effectively sold at US$100: +US$8 × 200 = <strong>US$1,600</strong>. She also keeps the call premium: 3.10 × 100 × 2 = <strong>US$620</strong>. Total: <strong>US$2,220</strong> before fees. She does not receive the US$1.50 dividend (US$300 on 200 shares) because she no longer holds the shares on the ex-date. Her covered calls capped her upside at US$100 per share, which is the trade-off she accepted when she wrote them.</p>
+<p><strong>4. Pin risk on the short 105 put.</strong> At the 4:00 pm close XYZ is US$105.02, so the 105 put is <strong>2 cents out of the money</strong>. Under exercise by exception, OCC automatically exercises equity options that are at least US$0.01 in the money, so this put would <strong>not</strong> be exercised automatically. However, holders can submit contrary exercise instructions until 5:30 pm ET (or their broker's earlier cut-off), and at 5:15 pm the stock is trading at US$104.90 after hours, which would make the put 10 cents in the money. Some holders may choose to exercise. Because assignment is random, Sophie cannot know whether she will be assigned. If she is, she must buy 100 shares at US$105 (US$10,500) and will start the next trading session long XYZ, exposed to any gap at the open. This is <strong>pin risk</strong>.</p>
+<p><strong>5. Timing in Perth and how to avoid it.</strong> During US standard time Perth is 13 hours ahead of US Eastern Time (12 hours during US daylight saving). The 4:00 pm ET close on Friday is 5:00 am Saturday in Perth, and the 5:30 pm ET instruction deadline is 6:30 am Saturday. OCC processes exercises and assignments after that, so Sophie would usually see any assignment in her account over the weekend, before the market reopens at 9:30 am ET Monday (10:30 pm Monday in Perth). To avoid the uncertainty she could have <strong>bought back the 105 put before the close on Friday</strong> (cheap with XYZ just above 105 and minutes to expiry), or rolled it to a later expiry. Closing near-the-money short options before expiry is the standard way to remove pin risk.</p>
+<h2 id="marking-rubric">Marking rubric</h2>
+<table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Full marks require</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Broker → OCC; random assignment to clearing members; random or FIFO allocation to customers; delivery at the strike; T+1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Time value ≈ 0.20 compared with the US$1.50 dividend; conclusion that early exercise on the day before the ex-date is likely; reason (holder captures the dividend)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Deliver 200 shares, receive US$20,000; +US$1,600 stock gain; +US$620 premium; total US$2,220; dividend forgone</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Put 2c OTM at close, not auto-exercised; holders can still exercise until 5:30 pm ET; after-hours price ITM; random assignment; resulting long stock and gap risk</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Correct Perth conversion (5:00 am and 6:30 am Saturday AWST in US standard time); assignment known over the weekend; close or roll the put before the close</td>
+</tr>
+</tbody>
+</table><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

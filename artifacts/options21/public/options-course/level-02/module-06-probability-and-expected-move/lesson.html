@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Probability and expected move | Options21</title>
+<meta name="description" content="Lognormal returns, N(d2) as the risk-neutral probability of finishing in the money, probability of touching versus probability at expiry, and the one-standard-deviation expected move the market prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 6</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 6 of 11</div><h1>Probability and expected move</h1><p class="lede">Lognormal returns, N(d2) as the risk-neutral probability of finishing in the money, probability of touching versus probability at expiry, and the one-standard-deviation expected move the market prices.</p><div class="meta"><span>About 17 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain lognormal price distributions and the σ√T rule</li><li>Interpret N(d2) and compare it with delta</li><li>Estimate the probability of touching a level and why it is about twice the expiry probability</li><li>Calculate a one-standard-deviation expected move and relate it to the straddle price</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">From volatility to expected move · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>An implied volatility describes a whole range of outcomes. Over any period, the typical move is volatility times the square root of time.</p>
+<p>Black-Scholes assumes returns are normal, which makes prices lognormal. They can't go below zero, and the right tail stretches further than the left.</p>
+<p>The area beyond a strike is N(d2), the risk-neutral chance of finishing in the money. For the XYZ one hundred and ten call with sixty days left, it's about eighteen percent.</p>
+<p>But the chance of touching one hundred and ten before expiry is about thirty-five percent, roughly double. Many paths touch and fall back.</p>
+<p>SPY closed at six hundred and ninety-six dollars. At twenty-four percent implied volatility, the thirty-day expected move is about forty-eight dollars either way.</p>
+<p>The at-the-money straddle prices about eighty percent of that move. And remember, these are the market's pricing probabilities, not a forecast.</p></details></div><h2 id="from-volatility-to-a-range-of-outcomes">From volatility to a range of outcomes</h2>
+<p>An implied volatility is more than a pricing input: it describes the range of prices the market is pricing in. This module turns volatility into the probabilities and expected moves traders use every day, and shows where those numbers can mislead.</p>
+<h2 id="lognormal-prices">Lognormal prices</h2>
+<p>Black-Scholes assumes that the stock's continuously compounded return over a period is normally distributed. A normal return means a <strong>lognormal</strong> price: prices can never fall below zero, and the distribution has a longer right tail than left. Over T years, with volatility σ, the standard deviation of the log return is <strong>σ√T</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>Two consequences follow. First, the most likely price (the median) is slightly below the average price. For the reference XYZ stock at US$100 with 25% volatility and 60 days to go, the risk-neutral median is US$100.14 while the mean is the forward price, US$100.66. Second, an equal percentage move up and down are not equally likely in dollar terms; the model allows bigger dollar gains than losses.</p>
+<figure><a href="images/m06-lognormal.png"><img src="images/m06-lognormal.png" alt="Lognormal distribution of XYZ at expiry" loading="lazy"></a><figcaption>Risk-neutral distribution of XYZ in 60 days (S=100, IV 25%, r=4%). The shaded area to the right of 110 is N(d2) for the 110 call, 17.7%. The teal band marks the one-standard-deviation range implied by 25% volatility. <a href="images/m06-lognormal.svg">SVG</a></figcaption></figure>
+<h2 id="nd2-the-probability-of-finishing-in-the-money">N(d2): the probability of finishing in the money</h2>
+<p>In the Black-Scholes formula, <strong>N(d2)</strong> is the risk-neutral probability that a call finishes in the money, and <strong>N(−d2)</strong> is the same for a put. For the XYZ 110 call with 60 days left, N(d2) = <strong>17.7%</strong>.</p>
+<p>Traders often use <strong>delta</strong> as a quick stand-in for that probability. It is close but not equal: the 110 call's delta (N(d1)) is <strong>0.205</strong>, a little higher than N(d2), because d1 is always larger than d2 by σ√T. The gap grows with volatility and time, so for long-dated or high-IV options delta overstates the probability noticeably. Level 3, Module 1 returns to this.</p>
+<table>
+<thead>
+<tr>
+<th>XYZ call strike (S = 100, 60 days, 25% IV)</th>
+<th>Delta N(d1)</th>
+<th>P(finish ITM) N(d2)</th>
+<th>P(touch before expiry)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90</td>
+<td>0.876</td>
+<td>85.4%</td>
+<td>29.4% (to fall to 90)</td>
+</tr>
+<tr>
+<td>100</td>
+<td>0.546</td>
+<td>50.6%</td>
+<td>100% (already there)</td>
+</tr>
+<tr>
+<td>105</td>
+<td>0.357</td>
+<td>32.0%</td>
+<td>63.5%</td>
+</tr>
+<tr>
+<td>110</td>
+<td>0.205</td>
+<td>17.7%</td>
+<td>35.2%</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> These are <strong>risk-neutral</strong> probabilities. They are what the option prices imply if the stock drifts at the risk-free rate; they are not forecasts. Real-world probabilities differ by the stock's expected return and, more importantly, by the volatility risk premium (Module 10). Use them as the market's pricing, not as your edge.</p>
+</blockquote>
+<h2 id="probability-of-touching-versus-probability-at-expiry">Probability of touching versus probability at expiry</h2>
+<p>A price that finishes above 110 must have touched 110 on the way, but plenty of paths touch 110 and then fall back. For a stock with little drift, the probability of touching a level before expiry is roughly <strong>twice</strong> the probability of finishing beyond it. For the 110 strike the continuous-time formula gives a touch probability of <strong>35.2%</strong> against 17.7% at expiry.</p>
+<p>This matters for anyone who uses stops or adjusts when a short strike is tested. If you sell the 110 call and plan to act whenever XYZ trades at 110, expect to act in about a third of cases, not one in six. Checking only daily closes lowers the figure: a 200,000-path simulation with one observation per day gave 31.5%.</p>
+<figure><a href="images/m06-touch.png"><img src="images/m06-touch.png" alt="Touch versus expiry probabilities" loading="lazy"></a><figcaption>For XYZ calls with 60 days left (S=100, IV 25%), the probability of the share price touching the strike before expiry (teal) is about twice the probability of finishing above it (gold, N(d2)). <a href="images/m06-touch.svg">SVG</a></figcaption></figure>
+<h2 id="the-one-standard-deviation-expected-move">The one-standard-deviation expected move</h2>
+<p>The most widely used rule in options is the <strong>expected move</strong>:</p>
+<p><strong>Expected 1-SD move ≈ S × σ_IV × √(days ÷ 365)</strong></p>
+<p>It gives the size of a one-standard-deviation move over the period, inside which the price finishes about 68% of the time under the model.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> SPY closed at US$696.15 on 16 December 2026 <sup class="cite"><a href="#src-2">[2]</a></sup>. With an implied volatility of 24% (close to the VIX close of 23.77 that day <sup class="cite"><a href="#src-3">[3]</a></sup>), the 30-day expected move is 696.15 × 0.24 × √(30/365) = <strong>US$47.90</strong>, a range of roughly 648 to 744. Over one week (7 days) it is <strong>US$23.14</strong>. The IV of 24% is an illustrative round figure, not a quote for a particular SPY option.</p>
+</blockquote>
+<p>Some traders use 252 trading days instead of 365 calendar days when estimating a one-day move: SPY's one-day move at 24% would be 696.15 × 0.24 ÷ √252 = <strong>US$10.52</strong>. Use calendar days with calendar-day IVs and trading days with trading-day IVs; mixing them overstates or understates the move.</p>
+<h2 id="the-markets-priced-range-the-straddle">The market's priced range: the straddle</h2>
+<p>A quick market-based estimate of the expected move is the price of the <strong>at-the-money straddle</strong> (the call plus the put at the same strike). Under Black-Scholes an ATM straddle is worth about <strong>0.8 × S × σ√T</strong>, because the average absolute move of a normal variable is about 0.8 standard deviations. For the SPY example, the model straddle is <strong>US$38.15</strong>, about 80% of the 47.90 one-SD move. Many platforms quote the straddle (or 85% of it) as the "expected move", so check which definition your platform uses.</p>
+<figure><a href="images/m06-expected-move.png"><img src="images/m06-expected-move.png" alt="SPY expected-move cone" loading="lazy"></a><figcaption>One and two standard-deviation ranges for SPY from its 16 December 2026 close of US$696.15, using an illustrative 24% implied volatility. The range widens with the square root of time, not linearly. <a href="images/m06-expected-move.svg">SVG</a></figcaption></figure>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US expiries settle in US Eastern Time. A weekly SPY expiry at 4:00 pm ET on a Friday is 5:00 am AWST on Saturday while the US is on standard time (November to March), and 4:00 am AWST during US daylight time.</p>
+<p><strong>Try it.</strong> In the implied volatility and expected move calculator, enter SPY at 696.15, 24% IV and 30 days. Compare the one-SD move, the straddle estimate, and the probabilities of finishing beyond and touching a strike 5% away.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Black-Scholes treats prices as lognormal; the one-SD log move over T years is σ√T.</li>
+<li>N(d2) is the risk-neutral probability of a call finishing in the money; delta is a slightly higher approximation.</li>
+<li>The probability of touching a level before expiry is roughly twice the probability of finishing beyond it.</li>
+<li>Expected 1-SD move ≈ S × IV × √(days ÷ 365); the ATM straddle prices about 0.8 of that move.</li>
+<li>These probabilities are risk-neutral pricing, not forecasts.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m06-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/iv-expected-move.html">&#9881; Implied volatility and expected move calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson)</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938/9780136939917</a> (accessed 17 December 2026).</li><li id="src-2">Alpaca Markets, <em>Historical Stock Data API (consolidated SIP daily bars used for the realised volatility examples)</em>, <a href="https://docs.alpaca.markets/docs/historical-stock-data-1">https://docs.alpaca.markets/docs/historical-stock-data-1</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>VIX Index historical data (daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VIX1Y files)</em>, <a href="https://www.cboe.com/tradable_products/vix/vix_historical_data/">https://www.cboe.com/tradable_products/vix/vix_historical_data/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-05-black-scholes-merton/lesson.html">&larr; Module 5: Black-Scholes-Merton</a><a class="next" href="../module-07-historical-realised-volatility/lesson.html">Module 7: Historical (realised) volatility &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Gamma | Options21</title>
+<meta name="description" content="Gamma is the rate at which delta changes: the source of convexity that lets long options gain on big moves either way, the spike at the money into expiry that makes 0DTE and weekly options so jumpy, and the difference between running a long gamma and a short gamma book.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 3: The Greeks</a> &rsaquo; Module 2</nav>
+<div class="kicker">Level 3: The Greeks &middot; Module 2 of 9</div><h1>Gamma</h1><p class="lede">Gamma is the rate at which delta changes: the source of convexity that lets long options gain on big moves either way, the spike at the money into expiry that makes 0DTE and weekly options so jumpy, and the difference between running a long gamma and a short gamma book.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:05</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain gamma as the change in delta per US$1 move and as convexity</li><li>Describe how gamma concentrates at the money as expiry approaches, including 0DTE and weekly options</li><li>Calculate dollar gamma and the gamma P&amp;L of a move</li><li>Compare long gamma and short gamma positions and outline gamma scalping</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m02-poster.png" playsinline><track kind="captions" src="media/m02-captions.vtt" srclang="en" label="English" default><source src="media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Gamma: the curve in the line · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Delta tells you the slope. Gamma tells you how fast that slope changes. It's the curve in the line.</p>
+<p>Our reference call has a gamma of zero point zero three nine. After a one dollar rise, its delta climbs from zero point five five to zero point five eight five.</p>
+<p>That curvature is why a long option gains on big moves in either direction. The extra profit is one half times gamma times the move squared.</p>
+<p>Gamma is highest at the money, and it spikes as expiry approaches. A one-day at-the-money option has about eight times the gamma of a sixty-day one.</p>
+<p>That's why 0DTE options are so jumpy. An at-the-money SPY call with one day left swings its delta by about thirty-three shares per contract on a one percent move.</p>
+<p>Long gamma books gain from movement and pay theta to wait. Short gamma books collect theta and lose when markets move fast.</p>
+<p>Gamma scalping means trading the underlying to stay delta neutral, locking in gains from movement. It's the subject of Level ten.</p></details></div><h2 id="gamma-the-rate-of-change-of-delta">Gamma: the rate of change of delta</h2>
+<p><strong>Gamma</strong> is the change in an option's delta for a US$1 move in the underlying. If delta is the slope of the option's value curve, gamma is its curvature <sup class="cite"><a href="#src-1">[1]</a></sup>. Under Black-Scholes-Merton, gamma = e^(−qT)·N′(d1) ÷ (S·σ·√T), where N′ is the standard normal density. Calls and puts with the same strike and expiry have the same gamma, because their deltas differ by a constant <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> The reference XYZ 100 call (stock 100, 60 days, IV 25%, r = 4%) has delta 0.546 and gamma 0.0391. If XYZ rises to 101, delta becomes about 0.546 + 0.039 = 0.585 (the full model gives 0.5846). If XYZ falls to 99, delta drops to about 0.507. One contract's share-equivalent exposure moves from 55 shares to 58 or 51 shares as the stock moves a dollar.</p>
+</blockquote>
+<p>Long options (calls or puts) always have <strong>positive gamma</strong>; short options have <strong>negative gamma</strong>. Shares have zero gamma: their delta is always 1.</p>
+<h2 id="convexity-why-long-options-gain-on-big-moves-either-way">Convexity: why long options gain on big moves either way</h2>
+<p>Gamma is what makes an option's payoff curved. Because a long call's delta rises as the stock rises and falls as it falls, the position gets longer when it is winning and shorter when it is losing. Over a move ΔS, the gain beyond the delta estimate is about <strong>½·gamma·ΔS²</strong>, and because ΔS is squared that term is positive whichever way the stock moves.</p>
+<figure><a href="images/m02-convexity.png"><img src="images/m02-convexity.png" alt="Convexity: long gamma versus short gamma" loading="lazy"></a><figcaption>Left: a long XYZ 100 call gains more than the delta-only line on a rise and loses less on a fall; the shaded gap is the gamma effect. Right: the short call is the mirror image, losing more than delta predicts in both directions. <a href="images/m02-convexity.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> For one reference contract, the gamma P&amp;L of a US$1 move is ½ × 0.0391 × 1² × 100 = <strong>US$1.96</strong>; for a US$5 move it is ½ × 0.0391 × 25 × 100 = <strong>US$48.87</strong>. Gamma P&amp;L grows with the square of the move: five times the move gives 25 times the gamma P&amp;L.</p>
+</blockquote>
+<p>Nothing comes free. The same model that gives long options positive gamma charges for it through time decay. Module 3 shows that, for an option hedged to delta neutral, theta and gamma are two sides of one trade.</p>
+<h2 id="the-gamma-spike-at-the-money-into-expiry">The gamma spike at the money into expiry</h2>
+<p>Gamma is concentrated around the strike. Far in or out of the money, delta is already near 1 or 0 and barely changes. At the money, delta is most sensitive, and that sensitivity grows as expiry approaches, roughly with 1 ÷ √T.</p>
+<figure><a href="images/m02-gamma-curves.png"><img src="images/m02-gamma-curves.png" alt="Gamma lives at the money, and grows into expiry" loading="lazy"></a><figcaption>Gamma of XYZ 100 options at four times to expiry. With 90 days left gamma is low and spread out; with one day left it is a tall spike within a few dollars of the strike. Near expiry, small moves around the strike swing delta violently. <a href="images/m02-gamma-curves.svg">SVG</a></figcaption></figure>
+<figure><a href="images/m02-gamma-spike.png"><img src="images/m02-gamma-spike.png" alt="The gamma spike at the money" loading="lazy"></a><figcaption>ATM gamma of the XYZ 100 option by days to expiry. It is 0.039 at 60 days, 0.055 at 30, 0.115 at 7 and 0.305 with one day left, about eight times the 60-day value. <a href="images/m02-gamma-spike.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Days to expiry</th>
+<th>ATM gamma</th>
+<th>Delta change on a US$1 move</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>365</td>
+<td>0.015</td>
+<td>1.5 shares per contract</td>
+</tr>
+<tr>
+<td>90</td>
+<td>0.032</td>
+<td>3.2 shares</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.055</td>
+<td>5.5 shares</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.115</td>
+<td>11.5 shares</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0.305</td>
+<td>30.5 shares</td>
+</tr>
+</tbody>
+</table>
+<p>This matters because short-dated trading now dominates US index options. Zero-days-to-expiry (<strong>0DTE</strong>) options made up a record 66.2% of SPX options volume in July 2026 <sup class="cite"><a href="#src-3">[3]</a></sup>. Cboe lists SPX expiries every trading day, and weekly options on many stocks and ETFs, so very high-gamma options are always available.</p>
+<p>High gamma cuts both ways. A long 0DTE option can multiply in value on a modest move; a short one can turn from a small profit into a large loss within minutes. Market commentary often blames dealers' 0DTE gamma hedging for intraday swings. Cboe's own 2023 analysis found customer 0DTE flow was fairly balanced, leaving market makers with net gamma of roughly US$170 million to US$670 million through the day, about 0.04% to 0.17% of daily S&amp;P 500 futures liquidity <sup class="cite"><a href="#src-4">[4]</a></sup>. Positioning can change, so treat any single headline estimate of "dealer gamma" with caution.</p>
+<h2 id="dollar-gamma">Dollar gamma</h2>
+<p>Gamma per US$1 does not compare well across products: a US$1 move means a lot more for a US$100 stock than for SPY at nearly US$700. Traders therefore restate gamma for a 1% move:</p>
+<ul>
+<li><strong>Delta change per 1% move</strong> (shares per contract) = gamma × (1% × S) × 100.</li>
+<li><strong>Gamma P&amp;L of a 1% move</strong> (US$ per contract) = ½ × gamma × (1% × S)² × 100.</li>
+</ul>
+<figure><a href="images/m02-spy-dollar-gamma.png"><img src="images/m02-spy-dollar-gamma.png" alt="What gamma means in dollars on SPY" loading="lazy"></a><figcaption>One SPY 700 call at four expiries, with SPY at its 16 December 2026 close of 696.15 and an illustrative 20% IV. Left: how many shares delta changes by on a 1% move. Right: the gamma P&amp;L of a 1% move against one day of theta. <a href="images/m02-spy-dollar-gamma.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> With SPY at 696.15 <sup class="cite"><a href="#src-5">[5]</a></sup>, a 1% move is US$6.96. An SPY 700 call with one day left and 20% IV (illustrative) has gamma 0.048, so its delta changes by 0.048 × 6.96 × 100 = <strong>33 shares per contract</strong> on a 1% move, and the gamma P&amp;L of that move is about <strong>US$116</strong>. Its theta is about −US$130 a day. The 30-day call changes by only 7 shares and earns US$24 from the same move, while costing US$30 a day.</p>
+</blockquote>
+<p>In every case the day's theta is close to the gamma P&amp;L of a 1% move, because SPY's daily standard deviation at 20% IV is 20% ÷ √365 ≈ 1.05%. That is not a coincidence, and Module 3 explains why.</p>
+<h2 id="long-gamma-and-short-gamma-books">Long gamma and short gamma books</h2>
+<p>A <strong>book</strong> is a trader's whole collection of positions. Its net gamma describes how it behaves when markets move.</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Long gamma book</th>
+<th>Short gamma book</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Built from</td>
+<td>Bought options (long straddles, long calls or puts, backspreads)</td>
+<td>Sold options (short straddles, iron condors, covered calls, cash-secured puts)</td>
+</tr>
+<tr>
+<td>Big move</td>
+<td>Gains, and delta grows in the winning direction</td>
+<td>Loses, and delta grows in the losing direction</td>
+</tr>
+<tr>
+<td>Quiet market</td>
+<td>Loses theta every day</td>
+<td>Earns theta every day</td>
+</tr>
+<tr>
+<td>Hedging flow</td>
+<td>Sells rallies and buys dips to stay neutral</td>
+<td>Buys rallies and sells dips to stay neutral</td>
+</tr>
+<tr>
+<td>Main danger</td>
+<td>Paying more theta than the market's movement repays</td>
+<td>Gaps and fast markets, where losses accelerate</td>
+</tr>
+</tbody>
+</table>
+<p>The hedging row matters for markets as a whole. A long gamma hedger trades against the move and tends to dampen it; a short gamma hedger trades with the move and can add to it <sup class="cite"><a href="#src-6">[6]</a></sup>. For a retail trader the practical lesson is simpler: short gamma positions need size limits and exit rules decided before the trade, because losses grow faster than the move.</p>
+<h2 id="gamma-scalping-in-brief">Gamma scalping, in brief</h2>
+<p><strong>Gamma scalping</strong> is running a long gamma position (for example a long straddle) hedged to delta neutral, and re-hedging as the stock moves: selling shares after a rise, buying after a fall. Each re-hedge locks in part of the gamma P&amp;L. The trade profits if the movement actually realised exceeds what the option's implied volatility charged in theta, and loses otherwise <sup class="cite"><a href="#src-7">[7]</a></sup>. Level 10 covers the mechanics, hedge frequency and costs in full; Module 9 of this level explains the hedging error that comes from re-hedging only at intervals <sup class="cite"><a href="#src-8">[8]</a></sup>.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> In the <a href="../tools/greeks-explorer.html">Greeks explorer</a>, chart <strong>gamma</strong> against days to expiry and against share price, then switch to the 1-day setting to see the spike.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Gamma is the change in delta per US$1 move; long options have positive gamma, short options negative.</li>
+<li>The gamma P&amp;L of a move is about ½·gamma·ΔS², positive for long options either way.</li>
+<li>Gamma peaks at the money and rises sharply into expiry; a one-day ATM option has about eight times the gamma of a 60-day one.</li>
+<li>Restate gamma per 1% move (dollar gamma) to compare products such as SPY and individual stocks.</li>
+<li>Long gamma books gain from movement and pay theta; short gamma books earn theta and lose on fast moves.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m02-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/greeks-explorer.html">&#9881; Greeks explorer (gamma by strike and time)</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson), chapter on the Greek letters</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Volatility and the Greeks</em>, <a href="https://www.optionseducation.org/advancedconcepts/volatility-the-greeks">https://www.optionseducation.org/advancedconcepts/volatility-the-greeks</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Market Metrics That Matter: Derivatives July 2026 Volume Highlights</em>, <a href="https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/">https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets (Mandy Xu), <em>Volatility Insights: Much Ado About 0DTEs, Evaluating the Market Impact of SPX 0DTE Options (8 September 2023)</em>, <a href="https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options">https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options</a> (accessed 17 December 2026).</li><li id="src-5">Alpaca Markets, <em>Historical Stock Data API (consolidated SIP daily bars used for prices and betas)</em>, <a href="https://docs.alpaca.markets/docs/historical-stock-data-1">https://docs.alpaca.markets/docs/historical-stock-data-1</a> (accessed 17 December 2026).</li><li id="src-6">Nassim Nicholas Taleb, <em>Dynamic Hedging: Managing Vanilla and Exotic Options (Wiley, 1997)</em>, <a href="https://www.wiley.com/en-us/shop/general-finance-investments/dynamic-hedging-managing-vanilla-and-exotic-options-p-9780471152804">https://www.wiley.com/en-us/shop/general-finance-investments/dynamic-hedging-managing-vanilla-and-exotic-options-p-9780471152804</a> (accessed 17 December 2026).</li><li id="src-7">Euan Sinclair, <em>Volatility Trading, 2nd edition (Wiley)</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730</a> (accessed 17 December 2026).</li><li id="src-8">Phelim P. Boyle and David Emanuel, <em>Discretely Adjusted Option Hedges, Journal of Financial Economics 8(3), 1980, pp. 259-282</em>, <a href="https://doi.org/10.1016/0304-405X(80)90003-3">https://doi.org/10.1016/0304-405X(80)90003-3</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-01-delta/lesson.html">&larr; Module 1: Delta</a><a class="next" href="../module-03-theta/lesson.html">Module 3: Theta &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

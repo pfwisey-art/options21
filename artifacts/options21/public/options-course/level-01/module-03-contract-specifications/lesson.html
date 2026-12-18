@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Contract specifications | Options21</title>
+<meta name="description" content="What one contract represents: underlying, multiplier, strikes, expiry cycles and times, American versus European exercise, physical versus cash settlement, and how to read an OCC option symbol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 3</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 3 of 11</div><h1>Contract specifications</h1><p class="lede">What one contract represents: underlying, multiplier, strikes, expiry cycles and times, American versus European exercise, physical versus cash settlement, and how to read an OCC option symbol.</p><div class="meta"><span>About 19 minutes</span><span>Video 1:08</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Identify the underlying, multiplier and notional value of a US option</li><li>Describe US expiry cycles, including weekly and daily expirations</li><li>Distinguish American and European exercise, and physical and cash settlement</li><li>Decode and build 21-character OCC option symbols</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m03-poster.png" playsinline><track kind="captions" src="media/m03-captions.vtt" srclang="en" label="English" default><source src="media/m03-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m03-animation.mp4">Download the video</a>.</video><div class="vcap">Decoding an OCC symbol · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Every US-listed option has a unique twenty-one character code, set by the Options Clearing Corporation. Learn to read it and you can identify any contract on any platform.</p>
+<p>The first six characters are the root symbol, usually the stock or ETF ticker, padded with spaces. Here, AAPL for Apple.</p>
+<p>The next six are the expiry date, written year, month, day. Two seven, zero one, one five means the fifteenth of January, 2027: the third Friday of the month.</p>
+<p>Then one letter: C for call, or P for put.</p>
+<p>The last eight digits are the strike price times one thousand. Zero zero two three zero, zero zero zero is two hundred and thirty dollars.</p>
+<p>Each standard stock or ETF contract covers one hundred shares, is American style, and settles by delivering shares, one business day after exercise.</p>
+<p>SPX index options are different: European style, and settled in cash at one hundred dollars per index point. Always check the specification before you trade.</p></details></div><h2 id="why-the-contract-specification-matters">Why the contract specification matters</h2>
+<p>Before trading any option, you must know exactly what one contract represents: what you could buy or sell, how much of it, at what price, until when, and how the contract is settled. These details are fixed by the listing exchange and OCC and are set out in each product's specification sheet <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>. Getting one wrong, such as confusing a cash-settled SPX option with a share-settled SPY option, can be expensive.</p>
+<h2 id="the-underlying">The underlying</h2>
+<p>US-listed options are available on three main types of underlying:</p>
+<ul>
+<li><strong>Individual stocks</strong> such as Apple (AAPL), Microsoft (MSFT) and Tesla (TSLA). Options exist on several thousand US-listed stocks and American depositary receipts.</li>
+<li><strong>Exchange-traded funds (ETFs)</strong>, such as SPY (S&amp;P 500), QQQ (Nasdaq-100), IWM (Russell 2000), GLD (gold) and TLT (long-term Treasuries). ETF options behave like stock options: they are American-style and physically settled in ETF units <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+<li><strong>Indices</strong>, such as the S&amp;P 500 (SPX and the Mini-SPX, XSP), the Nasdaq-100 (NDX) and the Russell 2000 (RUT). You cannot own an index directly, so index options are <strong>cash-settled</strong> <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+</ul>
+<h2 id="contract-size-and-multiplier">Contract size and multiplier</h2>
+<p>A standard US equity or ETF option covers <strong>100 shares</strong> of the underlying, so the <strong>multiplier is 100</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>. Index options also use a multiplier of <strong>US$100 per index point</strong>. An SPX option quoted at 25.00 costs US$2,500; with the S&amp;P 500 at 6,000, one SPX contract controls a notional value of 6,000 × US$100 = US$600,000. The Mini-SPX (XSP) is one-tenth the size of SPX (the index level divided by 10), also with a US$100 multiplier, so one XSP contract on the same index level has a notional value of about US$60,000 <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Premium (dollars) = quoted price × multiplier × number of contracts. Notional exposure = underlying price × multiplier × number of contracts. Always check the multiplier: after some corporate actions it is no longer 100 (Module 10).</p>
+</blockquote>
+<h2 id="strike-prices-and-how-new-strikes-are-listed">Strike prices and how new strikes are listed</h2>
+<p>Exchanges list a range of strike prices around the current price of the underlying and add new strikes as the price moves, so there are always strikes near the money. The traditional intervals for equity options are <strong>US$2.50</strong> for strikes up to US$25, <strong>US$5</strong> above US$25 and <strong>US$10</strong> above US$200. In practice most actively traded stocks have much finer strikes through exchange programs such as the US$1 Strike Program and US$2.50 Program, and very liquid underlyings such as SPY and QQQ have US$1 strikes (and narrower near the money in some expiries) <sup class="cite"><a href="#src-5">[5]</a></sup>. SPX has 5-point strikes near the money, with wider spacing further out. Your broker's option chain shows which strikes actually exist.</p>
+<h2 id="expiry-cycles">Expiry cycles</h2>
+<p>US options now have a dense set of expiration dates:</p>
+<ul>
+<li><strong>Standard monthly options</strong> expire on the <strong>third Friday</strong> of the month. Since February 2015 the official expiration date has been the Friday itself rather than the following Saturday <sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+<li><strong>Weekly options</strong> ("Weeklys") expire on other Fridays and are listed for many stocks and ETFs.</li>
+<li><strong>Daily expirations.</strong> SPX, XSP, SPY and QQQ have expirations every trading day, Monday to Friday, which is why "0DTE" (zero days to expiry) trading is possible every day <sup class="cite"><a href="#src-2">[2]</a></sup>. Since January 2026, Nasdaq has also listed Monday and Wednesday expirations on a short list of qualifying stocks and ETFs (in the second quarter of 2026: AAPL, AMZN, AVGO, GOOGL, IBIT, META, MSFT, NVDA and TSLA) <sup class="cite"><a href="#src-7">[7]</a></sup>.</li>
+<li><strong>Quarterly and end-of-month options</strong> on index and ETF products expire on the last trading day of the quarter or month.</li>
+<li><strong>LEAPS</strong> (long-term equity anticipation securities) are options with expiries more than nine months and up to about three years away.</li>
+</ul>
+<figure><a href="images/m03-expiry-calendar.png"><img src="images/m03-expiry-calendar.png" alt="A month of expirations" loading="lazy"></a><figcaption>January 2027 as an example: SPX and SPY have an expiration every trading day; the standard monthly expiry is the third Friday (15 January); weekly expiries fall on the other Fridays. <a href="images/m03-expiry-calendar.svg">SVG</a></figcaption></figure>
+<h3 id="expiry-day-and-time">Expiry day and time</h3>
+<p>For standard stock and ETF options, trading in an expiring series <strong>stops at 4:00 pm US Eastern Time</strong> on expiration day. Options on certain broad-based ETFs continue trading until <strong>4:15 pm ET</strong> <sup class="cite"><a href="#src-8">[8]</a></sup>. Holders who want to exercise or prevent automatic exercise must give instructions by <strong>5:30 pm ET</strong>, and brokers often set an earlier cut-off (Module 7) <sup class="cite"><a href="#src-9">[9]</a></sup>.</p>
+<p>SPX is different. <strong>Standard (third-Friday) SPX options are AM-settled</strong>: trading stops at the close on the business day before (usually Thursday), and the settlement value is the Special Opening Quotation (SOQ), calculated from the opening prices of the S&amp;P 500 stocks on Friday morning. <strong>SPX Weeklys and dailies (trading symbol SPXW) are PM-settled</strong> on the closing index value on expiration day <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-10">[10]</a></sup>.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US Eastern Time is 13 hours behind Perth (AWST) when the US is on standard time (early November to mid-March) and 12 hours behind during US daylight saving time. A 4:00 pm ET close is 5:00 am AWST the next morning in the northern winter and 4:00 am AWST in the northern summer; for Sydney and Melbourne add the eastern-state offset. Always check the current offset.</p>
+</blockquote>
+<h2 id="exercise-style-american-versus-european">Exercise style: American versus European</h2>
+<ul>
+<li><strong>American-style</strong> options can be exercised on any business day up to and including expiry. <strong>All standard US stock and ETF options are American-style</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li><strong>European-style</strong> options can be exercised only at expiry. <strong>SPX, XSP, NDX and RUT options are European-style</strong> <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup><sup class="cite"><a href="#src-11">[11]</a></sup>.</li>
+</ul>
+<p>European exercise removes the risk of early assignment for writers, which is one reason institutions favour index options for hedging and income strategies.</p>
+<h2 id="settlement-physical-versus-cash">Settlement: physical versus cash</h2>
+<p><strong>Physical delivery.</strong> When a stock or ETF option is exercised, shares actually change hands. A call holder who exercises pays the strike price × 100 and receives 100 shares; the assigned writer delivers them. Since 28 May 2024, stock delivery from exercise and assignment settles on the <strong>first business day after exercise (T+1)</strong>, in line with the US stock market <sup class="cite"><a href="#src-12">[12]</a></sup><sup class="cite"><a href="#src-13">[13]</a></sup>.</p>
+<p><strong>Cash settlement.</strong> When an index option is exercised, no shares change hands. The holder receives the difference between the settlement value and the strike price, multiplied by US$100, and the writer pays it. An SPX 6,000 call settled at 6,042.50 pays (6,042.50 − 6,000) × US$100 = <strong>US$4,250</strong>.</p>
+<figure><a href="images/m03-settlement.png"><img src="images/m03-settlement.png" alt="Physical settlement versus cash settlement" loading="lazy"></a><figcaption>A SPY call exercise delivers 100 ETF units for the strike price. An SPX call exercise pays the in-the-money amount in cash. <a href="images/m03-settlement.svg">SVG</a></figcaption></figure>
+<h3 id="three-ways-to-trade-the-sp-500">Three ways to trade the S&amp;P 500</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>SPY</strong></th>
+<th><strong>SPX</strong></th>
+<th><strong>XSP</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Underlying</td>
+<td>SPDR S&amp;P 500 ETF Trust</td>
+<td>S&amp;P 500 index</td>
+<td>S&amp;P 500 index ÷ 10</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>100 ETF units (about 1/10 of index level per unit)</td>
+<td>US$100 × index</td>
+<td>US$100 × (index ÷ 10)</td>
+</tr>
+<tr>
+<td>Exercise style</td>
+<td>American</td>
+<td>European</td>
+<td>European</td>
+</tr>
+<tr>
+<td>Settlement</td>
+<td>Physical (ETF units)</td>
+<td>Cash</td>
+<td>Cash</td>
+</tr>
+<tr>
+<td>Expiries</td>
+<td>Daily, weekly, monthly, quarterly</td>
+<td>AM-settled monthly (SPX); PM-settled daily, weekly, month-end (SPXW)</td>
+<td>PM-settled daily, weekly, month-end</td>
+</tr>
+<tr>
+<td>Dividends</td>
+<td>Affect early-exercise decisions</td>
+<td>No early exercise</td>
+<td>No early exercise</td>
+</tr>
+</tbody>
+</table>
+<p>Sources: Cboe S&amp;P 500 options comparison <sup class="cite"><a href="#src-2">[2]</a></sup>, XSP fact sheet <sup class="cite"><a href="#src-4">[4]</a></sup>. US tax treatment of these products differs; see the US regulatory, tax and practical module.</p>
+<h2 id="identifying-a-series-occ-option-symbology">Identifying a series: OCC option symbology</h2>
+<p>Every listed option series in the US is identified by an OCC symbol under the <strong>Options Symbology Initiative (OSI)</strong>, introduced in February 2010 <sup class="cite"><a href="#src-14">[14]</a></sup>. The full OSI symbol has 21 characters:</p>
+<ol>
+<li><strong>Root symbol</strong> (up to 6 characters, padded with spaces), normally the stock or ETF ticker, such as AAPL or SPY. Some products have special roots, such as SPXW for PM-settled S&amp;P 500 weeklies.</li>
+<li><strong>Expiration date</strong> in YYMMDD format.</li>
+<li><strong>Option type</strong>: C for call or P for put.</li>
+<li><strong>Strike price</strong> × 1,000, as eight digits (five for dollars, three for decimals).</li>
+</ol>
+<figure><a href="images/m03-occ-symbol.png"><img src="images/m03-occ-symbol.png" alt="Anatomy of an OCC option symbol" loading="lazy"></a><figcaption>AAPL  270115C00230000 decoded: Apple, expiring 15 January 2027, call, US$230 strike. <a href="images/m03-occ-symbol.svg">SVG</a></figcaption></figure>
+<p>So <code>AAPL  270115C00230000</code> is an Apple call with a strike of US$230.00 expiring on 15 January 2027, and <code>SPXW  261218P05800000</code> is a PM-settled S&amp;P 500 put with a strike of 5,800 expiring on 18 December 2026. Broker platforms usually display a friendlier version, such as "AAPL Jan 15 '27 230 Call", but the OSI code is what appears on trade confirmations and data feeds. When a contract is adjusted for a corporate action, a numeral is added to the root (for example AAPL1) to show that its deliverable is non-standard (Module 10) <sup class="cite"><a href="#src-15">[15]</a></sup>.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the OCC symbol decoder tool and decode <code>QQQ   270319P00500000</code>. Then build the symbol for a SPY 600 call expiring on 30 June 2027.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Standard US equity and ETF options cover 100 shares (multiplier 100); index options pay US$100 per index point.</li>
+<li>Monthly options expire on the third Friday; many products also have weekly and daily expirations.</li>
+<li>Stock and ETF options are American-style and physically settled (T+1). SPX, XSP, NDX and RUT options are European-style and cash-settled.</li>
+<li>Standard SPX options are AM-settled on the SOQ; SPXW options are PM-settled on the close.</li>
+<li>The 21-character OCC symbol encodes root, expiry (YYMMDD), call or put, and strike × 1,000.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m03-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../../tools/occ-symbol-decoder.html">&#9881; OCC option symbol decoder</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">The Options Clearing Corporation, <em>Equity Options product specifications</em>, <a href="https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications">https://www.theocc.com/clearance-and-settlement/clearing/equity-options-product-specifications</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>SPX Index Options fact sheet (comparison of S&amp;P 500 option products)</em>, <a href="https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf">https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf</a> (accessed 17 December 2026).</li><li id="src-3">The Options Clearing Corporation, <em>ETF Options</em>, <a href="https://www.theocc.com/clearance-and-settlement/clearing/etf-options">https://www.theocc.com/clearance-and-settlement/clearing/etf-options</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>XSP Index Options fact sheet</em>, <a href="https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf">https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Cboe Options Exchange rules on strike price intervals ($1 and $2.50 strike programs), via SEC rule filings</em>, <a href="https://www.sec.gov/files/rules/sro/cboe/2021/34-93819-ex5.pdf">https://www.sec.gov/files/rules/sro/cboe/2021/34-93819-ex5.pdf</a> (accessed 17 December 2026).</li><li id="src-6">US Securities and Exchange Commission, <em>Release 34-69767: OCC advance notice to change the expiration date for most option contracts to the third Friday</em>, <a href="https://www.sec.gov/files/rules/sro/occ-an/2013/34-69767.pdf">https://www.sec.gov/files/rules/sro/occ-an/2013/34-69767.pdf</a> (accessed 17 December 2026).</li><li id="src-7">Nasdaq, <em>Nasdaq Lists New Options Expiries: What This Means and Why It Matters</em>, <a href="https://www.nasdaq.com/newsroom/nasdaq-lists-new-options-expiries-what-means-and-why-it-matters">https://www.nasdaq.com/newsroom/nasdaq-lists-new-options-expiries-what-means-and-why-it-matters</a> (accessed 17 December 2026).</li><li id="src-8">Cboe Global Markets, <em>Hours and Holidays: US options</em>, <a href="https://www.cboe.com/about/hours/us-options">https://www.cboe.com/about/hours/us-options</a> (accessed 17 December 2026).</li><li id="src-9">FINRA, <em>Information Notice, 3 February 2021: options expiration and exercise cut-off times</em>, <a href="https://www.finra.org/rules-guidance/notices/information-notice-020321">https://www.finra.org/rules-guidance/notices/information-notice-020321</a> (accessed 17 December 2026).</li><li id="src-10">Cboe Global Markets, <em>S&amp;P 500 Weeklys options specifications</em>, <a href="https://www.cboe.com/tradable_products/sp_500/spx_weekly_options/specifications/">https://www.cboe.com/tradable_products/sp_500/spx_weekly_options/specifications/</a> (accessed 17 December 2026).</li><li id="src-11">Nasdaq, <em>Nasdaq-100 Index Options (NDX) fact sheet</em>, <a href="https://www.nasdaq.com/NDX_NDXP_Factsheet">https://www.nasdaq.com/NDX_NDXP_Factsheet</a> (accessed 17 December 2026).</li><li id="src-12">The Options Clearing Corporation, <em>Information Memo #54618: Elimination of Late Exercise Process (T+1)</em>, <a href="https://infomemo.theocc.com/infomemos?number=54618">https://infomemo.theocc.com/infomemos?number=54618</a> (accessed 17 December 2026).</li><li id="src-13">Options Industry Council, <em>The Impact of T+1 on Options</em>, <a href="https://www.optionseducation.org/news/understanding-t-1-conversion">https://www.optionseducation.org/news/understanding-t-1-conversion</a> (accessed 17 December 2026).</li><li id="src-14">The Options Clearing Corporation, <em>Information Memo #25222: Options Symbology Implementation Date February 12, 2010</em>, <a href="https://infomemo.theocc.com/infomemos?number=25222">https://infomemo.theocc.com/infomemos?number=25222</a> (accessed 17 December 2026).</li><li id="src-15">The Options Clearing Corporation, <em>Information Memo #26853: Contract Adjustments and the Options Symbology Initiative</em>, <a href="https://infomemo.theocc.com/infomemos?number=26853">https://infomemo.theocc.com/infomemos?number=26853</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-02-calls-and-puts-rights-and-obligations/lesson.html">&larr; Module 2: Calls and puts: rights and obligations</a><a class="next" href="../module-04-moneyness-and-the-two-parts-of-premium/lesson.html">Module 4: Moneyness and the two parts of premium &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Reading an option chain | Options21</title>
+<meta name="description" content="Every column of a US option chain explained, the bid-ask spread as a real trading cost, the mid-price, and the difference between theoretical value and market price.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 5 of 11</div><h1>Reading an option chain</h1><p class="lede">Every column of a US option chain explained, the bid-ask spread as a real trading cost, the mid-price, and the difference between theoretical value and market price.</p><div class="meta"><span>About 16 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain bid, ask, last, volume, open interest, IV and Greeks columns</li><li>Calculate the dollar and percentage cost of the bid-ask spread</li><li>Use the mid-price and limit orders sensibly</li><li>Distinguish a model&#x27;s theoretical value from the market price</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Reading the chain · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>This is an option chain for SPY, the S&amp;P 500 ETF. Calls are on the left, puts on the right, and the strikes run down the middle.</p>
+<p>Shaded rows are in the money. For calls, that's strikes below the share price. For puts, strikes above it.</p>
+<p>The bid is the best price someone will pay. It's what you can sell at. The ask is the best price someone will sell at. It's what you must pay to buy.</p>
+<p>The gap between them, the bid-ask spread, is a real cost. Buy at the ask and sell straight back at the bid, and you've lost the spread, even though nothing in the market changed.</p>
+<p>The mid-price, halfway between bid and ask, is a fair estimate of value. Use a limit order near the mid rather than paying the ask with a market order.</p>
+<p>Finally, check volume and open interest. Liquidity clusters near the money and at round-number strikes, and that's where spreads are tightest.</p></details></div><h2 id="what-an-option-chain-is">What an option chain is</h2>
+<p>An <strong>option chain</strong> (or option matrix) is the table your broker or data provider uses to show every listed series for one underlying and one expiry. Calls are usually on the left, puts on the right, and strikes run down the middle. Learning to read it quickly is the practical skill that unlocks everything else in this course.</p>
+<figure><a href="images/m05-chain-anatomy.png"><img src="images/m05-chain-anatomy.png" alt="Anatomy of an option chain" loading="lazy"></a><figcaption>An illustrative SPY option chain (prices computed with Black-Scholes for teaching; not live market data). Calls are on the left, puts on the right, strikes in the centre. In-the-money options are shaded. <a href="images/m05-chain-anatomy.svg">SVG</a></figcaption></figure>
+<h2 id="the-columns">The columns</h2>
+<table>
+<thead>
+<tr>
+<th>Column</th>
+<th>What it means</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strike</strong></td>
+<td>The exercise price of the series</td>
+<td>Sets moneyness</td>
+</tr>
+<tr>
+<td><strong>Bid</strong></td>
+<td>The highest price someone is currently willing to pay</td>
+<td>The price you can <strong>sell</strong> at immediately</td>
+</tr>
+<tr>
+<td><strong>Ask</strong> (offer)</td>
+<td>The lowest price someone is currently willing to sell at</td>
+<td>The price you can <strong>buy</strong> at immediately</td>
+</tr>
+<tr>
+<td><strong>Last</strong></td>
+<td>Price of the most recent trade</td>
+<td>May be hours old in an illiquid series; do not rely on it</td>
+</tr>
+<tr>
+<td><strong>Change</strong></td>
+<td>Last price versus the previous close</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Volume</strong></td>
+<td>Contracts traded today</td>
+<td>Activity today</td>
+</tr>
+<tr>
+<td><strong>Open interest (OI)</strong></td>
+<td>Contracts open at the end of the previous day</td>
+<td>Depth of interest; see Module 2</td>
+</tr>
+<tr>
+<td><strong>Implied volatility (IV)</strong></td>
+<td>The volatility that, plugged into a pricing model, gives the option's market price</td>
+<td>The market's expected movement, in annualised % terms (Level 2)</td>
+</tr>
+<tr>
+<td><strong>Delta</strong></td>
+<td>How much the option price changes for a US$1 move in the underlying; roughly the probability of finishing in the money</td>
+<td>The most-used Greek (Level 3)</td>
+</tr>
+<tr>
+<td><strong>Gamma, theta, vega</strong></td>
+<td>Rate of change of delta; time decay per day; sensitivity to a 1-point change in IV</td>
+<td>Level 3</td>
+</tr>
+</tbody>
+</table>
+<p>Most platforms let you choose which columns to show, how many strikes to display, and whether to show calls and puts side by side or stacked. The quoted prices are per share: multiply by 100 for the contract value.</p>
+<p>US option quotes come from all the US options exchanges and are consolidated by the <strong>Options Price Reporting Authority (OPRA)</strong>, so the bid and ask you see is normally the <strong>national best bid and offer (NBBO)</strong> across all venues <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="the-bid-ask-spread-is-a-cost">The bid-ask spread is a cost</h2>
+<p>You buy at the ask and sell at the bid. The difference, the <strong>bid-ask spread</strong>, is paid to the liquidity providers (usually market makers) who quote both sides. It is a real trading cost, as real as commission.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> A SPY call is quoted 4.10 bid, 4.20 ask. If you buy one contract at the ask and immediately sell it at the bid, you lose 0.10 × 100 = <strong>US$10</strong> even though nothing in the market changed. On a US$420 position that is 2.4% gone on the round trip. A thinly traded stock option quoted 1.60 bid, 2.00 ask would cost US$40 on a US$200 position, or 20%.</p>
+</blockquote>
+<p>Options have much wider percentage spreads than the underlying shares, especially in low-priced, far-out-of-the-money or illiquid series. Spreads are constrained by minimum price increments: in the <strong>Penny Interval Program</strong>, options trade in <strong>1-cent</strong> increments below US$3.00 and <strong>5-cent</strong> increments at US$3.00 and above; other classes trade in 5-cent increments below US$3.00 and 10-cent increments above <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m05-spread-cost.png"><img src="images/m05-spread-cost.png" alt="The cost of crossing the spread" loading="lazy"></a><figcaption>Round-trip cost of buying at the ask and selling at the bid, as a percentage of the mid-price, for different quotes. Tight, liquid quotes cost a fraction of wide ones. <a href="images/m05-spread-cost.svg">SVG</a></figcaption></figure>
+<h2 id="mid-price-and-how-to-use-it">Mid-price and how to use it</h2>
+<p>The <strong>mid-price</strong> (or mark) is halfway between the bid and the ask: (4.10 + 4.20) ÷ 2 = 4.15. It is a fair estimate of value and is what most platforms use to value your positions. You can try to trade at or near the mid by placing a <strong>limit order</strong> there rather than paying the ask; in liquid series it is often filled, especially if you are patient. Module 8 covers order types.</p>
+<h2 id="theoretical-value-versus-market-price">Theoretical value versus market price</h2>
+<p>A pricing model such as Black-Scholes produces a <strong>theoretical value</strong> from the stock price, strike, time, interest rate, dividends and a volatility input. The <strong>market price</strong> is whatever buyers and sellers agree on. When the chain shows implied volatility, it is working backwards: it asks what volatility would make the model price equal the market price.</p>
+<p>So if a platform shows a "theo" value different from the market mid, it is usually because the platform's volatility assumption differs from the market's. It does not by itself mean the option is cheap or expensive. Judging that requires comparing implied volatility with your own view of future volatility, which is Level 2 and Level 6 material.</p>
+<h2 id="a-checklist-for-reading-a-chain">A checklist for reading a chain</h2>
+<ol>
+<li><strong>Confirm the underlying, expiry and settlement type.</strong> Is it SPX (cash, European) or SPY (shares, American)? Is it a PM-settled SPXW or an AM-settled SPX?</li>
+<li><strong>Find the at-the-money strike.</strong> It is the one nearest the current underlying price; implied volatility and extrinsic value are typically centred there.</li>
+<li><strong>Check liquidity:</strong> volume, open interest and the width of the bid-ask spread. Prefer series with tight spreads and solid open interest.</li>
+<li><strong>Read the price per share and convert to dollars per contract.</strong></li>
+<li><strong>Note implied volatility and delta</strong> to gauge what the market is pricing.</li>
+</ol>
+<figure><a href="images/m05-volume-oi.png"><img src="images/m05-volume-oi.png" alt="Volume and open interest by strike" loading="lazy"></a><figcaption>An illustrative distribution of open interest and volume by strike: liquidity clusters near the money and at round-number strikes. <a href="images/m05-volume-oi.svg">SVG</a></figcaption></figure>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the option chain explorer tool. Set the underlying to US$600 and implied volatility to 18%. Find the at-the-money strike, then compare the bid-ask spread in dollars and in percentage terms for a call 5% out of the money and a call 5% in the money.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>An option chain lists every strike for one expiry: calls on one side, puts on the other.</li>
+<li>Buy at the ask, sell at the bid. The spread is a cost; the mid-price is a fair estimate of value.</li>
+<li>Last price can be stale. Volume shows today's activity; open interest shows depth.</li>
+<li>Implied volatility is the volatility implied by the market price; a model's theoretical value is only as good as its inputs.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../../tools/option-chain-explorer.html">&#9881; Option chain explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Price Reporting Authority, <em>OPRA FAQs</em>, <a href="https://www.opraplan.com/faqs">https://www.opraplan.com/faqs</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>Penny Interval Program, effective 1 July 2020</em>, <a href="https://cdn.cboe.com/resources/product_update/2020/Penny-Interval-Program-.pdf">https://cdn.cboe.com/resources/product_update/2020/Penny-Interval-Program-.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-moneyness-and-the-two-parts-of-premium/lesson.html">&larr; Module 4: Moneyness and the two parts of premium</a><a class="next" href="../module-06-expiry-payoffs-and-pl-diagrams/lesson.html">Module 6: Expiry payoffs and P&amp;L diagrams &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

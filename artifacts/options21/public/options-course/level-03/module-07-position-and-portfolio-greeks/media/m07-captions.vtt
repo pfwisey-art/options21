@@ -1,0 +1,77 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.907
+A single option's Greeks are easy to read.
+
+2
+00:00:02.907 --> 00:00:08.030
+A real trading account holds spreads, stock, and several expiries at once.
+
+3
+00:00:08.030 --> 00:00:11.976
+Fortunately, Greeks on the same underlying simply add up.
+
+4
+00:00:12.576 --> 00:00:17.480
+Take a five-contract iron condor on XYZ: short the ninety-five put and
+
+5
+00:00:17.480 --> 00:00:21.823
+one-oh-five call, hedged with the ninety put and one-ten call.
+
+6
+00:00:21.823 --> 00:00:25.536
+Each leg brings its own delta, gamma, theta and vega.
+
+7
+00:00:26.136 --> 00:00:30.842
+When we sum the four legs, net delta is near zero, gamma is minus fifteen,
+
+8
+00:00:30.842 --> 00:00:33.068
+theta is plus twelve dollars a day,
+
+9
+00:00:33.068 --> 00:00:36.312
+and vega is minus forty-four dollars per vol point.
+
+10
+00:00:36.912 --> 00:00:41.589
+The expiry payoff is a flat-topped tent, but you don't live at expiry.
+
+11
+00:00:41.589 --> 00:00:44.796
+Today's T plus zero curve is smooth and shallow,
+
+12
+00:00:44.796 --> 00:00:47.736
+rising gently towards the tent as days pass.
+
+13
+00:00:48.336 --> 00:00:52.353
+Now watch what happens if implied volatility jumps ten points today.
+
+14
+00:00:52.353 --> 00:00:54.362
+The whole T plus zero curve drops,
+
+15
+00:00:54.362 --> 00:00:58.734
+costing about three hundred and fifty dollars even though the stock hasn't
+
+16
+00:00:58.734 --> 00:00:59.088
+moved.
+
+17
+00:00:59.688 --> 00:01:04.012
+Stress tests answer the question that matters most: what if the stock gaps
+
+18
+00:01:04.012 --> 00:01:07.167
+ten percent and volatility spikes ten points together?
+
+19
+00:01:07.167 --> 00:01:10.848
+Never trust a calm set of Greeks until you have run the matrix.

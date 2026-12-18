@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 11: Volatility indices | Options21</title>
+<meta name="description" content="How the VIX is calculated from a strip of SPX options, what it does and does not tell you, the VIX family and term structure, related indices, and CME CVOL with its skew measures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 11</nav>
+<div class="kicker">Level 2: Pricing and volatility &middot; Module 11 of 11</div><h1>Volatility indices</h1><p class="lede">How the VIX is calculated from a strip of SPX options, what it does and does not tell you, the VIX family and term structure, related indices, and CME CVOL with its skew measures.</p><div class="meta"><span>About 17 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain how the VIX is calculated from out-of-the-money SPX options</li><li>Interpret a VIX level as an expected move and explain why it exceeds at-the-money IV</li><li>Read the VIX term structure using VIX1D to VIX1Y</li><li>Describe CME CVOL and its UpVar, DnVar and Skew measures</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m11-poster.png" playsinline><track kind="captions" src="media/m11-captions.vtt" srclang="en" label="English" default><source src="media/m11-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m11-animation.mp4">Download the video</a>.</video><div class="vcap">How the VIX is built · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>The VIX measures the market's expectation of S&amp;P 500 volatility over the next thirty days, using SPX option prices.</p>
+<p>It takes every out-of-the-money option: puts below the forward, calls above it. Each is weighted by its strike spacing divided by the strike squared.</p>
+<p>Because the cheap-looking downside puts carry real weight, the VIX includes the skew. In our example it reads twenty point three, against at-the-money volatility of nineteen point seven.</p>
+<p>A VIX of about twenty-four implies a thirty-day move of about seven percent in the S&amp;P 500. And it usually jumps when stocks fall.</p>
+<p>The family runs from one day to one year. When the short end rises above the long end, the market is pricing near-term stress.</p>
+<p>CME's CVOL indexes do the same for futures options, and publish up variance, down variance and skew, so you can compare markets on one scale.</p></details></div><h2 id="the-vix-the-markets-30-day-volatility-forecast">The VIX: the market's 30-day volatility forecast</h2>
+<p>The <strong>Cboe Volatility Index (VIX)</strong> is the most quoted number in options. It measures the market's expectation of S&amp;P 500 volatility over the next 30 days, derived from SPX option prices. Cboe introduced it in 1993 using at-the-money S&amp;P 100 options, and relaunched it in its current form on 22 September 2003, with history calculated back to January 1990 <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>A VIX of 23.77, its close on 16 December 2026 <sup class="cite"><a href="#src-2">[2]</a></sup>, says the options market is pricing S&amp;P 500 volatility of about 23.8% a year over the next month. Using the expected-move rule from Module 6, that is a one-standard-deviation 30-day move of about 23.77% × √(30/365) = <strong>6.8%</strong>.</p>
+<h2 id="how-the-vix-is-calculated">How the VIX is calculated</h2>
+<p>The VIX is not an average of implied volatilities, and it does not use Black-Scholes. It uses a formula from the theory of variance swaps that combines the prices of a whole strip of out-of-the-money options <sup class="cite"><a href="#src-1">[1]</a></sup>:</p>
+<p><strong>σ² = (2/T) × Σ (ΔKᵢ ÷ Kᵢ²) × e^(RT) × Q(Kᵢ) − (1/T) × (F/K₀ − 1)²</strong></p>
+<p>The main steps in Cboe's methodology:</p>
+<ol>
+<li><strong>Select two expiries</strong> that bracket 30 days, using standard (AM-settled) SPX and weekly (PM-settled) SPXW options.</li>
+<li><strong>Find the forward index level F</strong> from put-call parity at the strike where call and put prices are closest, and set <strong>K₀</strong> as the first strike at or below F.</li>
+<li><strong>Take out-of-the-money options only</strong>: puts below K₀, calls above K₀, and the average of both at K₀, using bid-ask mid-prices and dropping options with no bid.</li>
+<li><strong>Weight each option by ΔK ÷ K²</strong>, where ΔK is the strike spacing. Lower strikes get more weight per dollar of premium.</li>
+<li><strong>Compute a variance for each expiry</strong>, interpolate to exactly 30 days, take the square root and multiply by 100.</li>
+</ol>
+<p>The index is recalculated about every 15 seconds during trading hours <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example (illustrative).</strong> We built a strip of model SPX option prices for a single 30-day expiry with the forward at 6,960, using the illustrative equity skew from Module 9, in which at-the-money IV is <strong>19.7%</strong>. Applying the formula above to 121 out-of-the-money strikes gives a VIX-style value of <strong>20.3</strong>. It is higher than at-the-money IV because the strip includes the expensive downside puts, which supply <strong>55%</strong> of the total variance. This is why the VIX usually sits a little above SPX at-the-money implied volatility.</p>
+</blockquote>
+<figure><a href="images/m11-vix-strip.png"><img src="images/m11-vix-strip.png" alt="Contributions to a VIX-style calculation" loading="lazy"></a><figcaption>Contribution of each strike to an illustrative single-expiry VIX-style variance calculation (forward 6,960, 30 days, model prices with equity skew). Out-of-the-money puts (teal) below the forward contribute more than calls (gold); the strip gives 20.3 against an at-the-money IV of 19.7. <a href="images/m11-vix-strip.svg">SVG</a></figcaption></figure>
+<h2 id="what-the-vix-is-and-is-not">What the VIX is and is not</h2>
+<ul>
+<li><strong>It is a variance measure.</strong> Because it comes from the full strip, it reflects the skew and the tails, not just at-the-money options.</li>
+<li><strong>It is forward-looking and risk-neutral.</strong> It includes the volatility risk premium (Module 10), so it has historically tended to exceed the volatility that followed.</li>
+<li><strong>It moves inversely with the market, most of the time.</strong> Falling stocks usually mean rising VIX, and the relationship is asymmetric: falls lift the VIX more than rallies push it down.</li>
+<li><strong>It is not directly tradable.</strong> You cannot buy the spot VIX. VIX futures and options trade on a forward VIX for their own settlement dates, which can be far from the spot index. Level 7 covers them.</li>
+</ul>
+<figure><a href="images/m11-vix-vs-spy.png"><img src="images/m11-vix-vs-spy.png" alt="VIX and SPY in 2026" loading="lazy"></a><figcaption>SPY closing price (gold, left axis) and the VIX (teal, right axis) through 2026 to 16 December (historical data). Sharp falls in SPY coincide with VIX spikes, such as the late-November 2026 jump to 35.89. <a href="images/m11-vix-vs-spy.svg">SVG</a></figcaption></figure>
+<h2 id="the-vix-family-and-term-structure">The VIX family and term structure</h2>
+<p>Cboe publishes the same calculation at other horizons, which together trace out the S&amp;P 500 term structure (Module 9) <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>:</p>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Horizon</th>
+<th>16 December 2026 close</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VIX1D</td>
+<td>Current trading day (launched 24 April 2023)</td>
+<td>22.95</td>
+</tr>
+<tr>
+<td>VIX9D</td>
+<td>9 days</td>
+<td>23.25</td>
+</tr>
+<tr>
+<td>VIX</td>
+<td>30 days</td>
+<td>23.77</td>
+</tr>
+<tr>
+<td>VIX3M</td>
+<td>3 months</td>
+<td>24.51</td>
+</tr>
+<tr>
+<td>VIX6M</td>
+<td>6 months</td>
+<td>25.09</td>
+</tr>
+<tr>
+<td>VIX1Y</td>
+<td>1 year</td>
+<td>24.99</td>
+</tr>
+</tbody>
+</table>
+<p>When the shorter indices are below the longer ones, the curve is in contango, the normal calm-market shape. When VIX9D and VIX rise above VIX3M, the market is pricing near-term stress. Many traders watch the <strong>VIX ÷ VIX3M ratio</strong> for exactly that inversion. On 16 December 2026 it was 23.77 ÷ 24.51 = <strong>0.97</strong>, just below 1.</p>
+<p>Related indices apply the method to other underlyings and to volatility itself. On 16 December 2026: <strong>VXN</strong> (Nasdaq-100) closed at 30.50, <strong>RVX</strong> (Russell 2000) at 24.23, <strong>GVZ</strong> (gold ETF) at 29.34, <strong>OVX</strong> (crude oil ETF) at 38.91, and <strong>VVIX</strong>, the volatility of the VIX itself, at 99.89 <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m11-family.png"><img src="images/m11-family.png" alt="The volatility index family on 16 December 2026" loading="lazy"></a><figcaption>Closing values of Cboe volatility indices on 16 December 2026 (historical data): the S&amp;P 500 term structure from VIX1D to VIX1Y, and the equivalent 30-day measures for the Nasdaq-100, Russell 2000, gold and crude oil. <a href="images/m11-family.svg">SVG</a></figcaption></figure>
+<h2 id="cme-cvol-and-its-skew-measures">CME CVOL and its skew measures</h2>
+<p>CME Group publishes <strong>CVOL</strong> indexes for its futures options across interest rates, equities, currencies, energy, metals and agriculture. CVOL uses a "simple variance" method that weights strikes equally across the whole implied-volatility curve and centres on 30 days <sup class="cite"><a href="#src-4">[4]</a></sup>. Alongside the headline index it publishes:</p>
+<ul>
+<li><strong>UpVar</strong>: the variance measure using only out-of-the-money calls (doubled to be comparable).</li>
+<li><strong>DnVar</strong>: the same using only out-of-the-money puts.</li>
+<li><strong>Skew</strong>: UpVar minus DnVar. Negative values mean puts are priced richer than calls. A second version, the <strong>Skew Ratio</strong>, divides UpVar by DnVar, so a value below 1.0 means puts are richer.</li>
+<li><strong>ATM</strong> and <strong>Convexity</strong>: at-the-money volatility, and the ratio of CVOL to ATM, a measure of the smile's curvature.</li>
+</ul>
+<p>These measures let you compare skew across very different markets, for example the put skew in equity index futures options with the call skew often seen in crude oil or grains (Module 9).</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> The VIX's regular-hours values run from 9:30 am to 4:15 pm ET, which is 10:30 pm to 5:15 am AWST during US standard time (November to March) and 9:30 pm to 4:15 am AWST during US daylight time. Cboe also publishes values in the global trading hours session <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p><strong>Try it.</strong> In the volatility surface and skew viewer, apply a steeper put skew to the equity preset and note how the out-of-the-money put wing rises. A VIX-style calculation on that surface would rise even if at-the-money IV stayed the same.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The VIX measures 30-day expected S&amp;P 500 volatility from a strip of out-of-the-money SPX and SPXW options, weighted by ΔK/K².</li>
+<li>It is a variance measure, so it includes skew and tends to sit above at-the-money IV; it is risk-neutral, so it includes the volatility risk premium.</li>
+<li>VIX1D, VIX9D, VIX3M, VIX6M and VIX1Y trace the S&amp;P 500 term structure; VIX ÷ VIX3M above 1 signals near-term stress.</li>
+<li>VXN, RVX, GVZ, OVX and VVIX apply the method to other markets and to the VIX itself.</li>
+<li>CME CVOL publishes UpVar, DnVar and Skew (UpVar − DnVar) to compare skew across futures markets.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m11-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/vol-surface-viewer.html">&#9881; Volatility surface and skew viewer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Cboe Global Markets, <em>Cboe Volatility Index (VIX) Mathematics Methodology</em>, <a href="https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf">https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>VIX Index historical data (daily VIX, VIX1D, VIX9D, VIX3M, VIX6M, VIX1Y files)</em>, <a href="https://www.cboe.com/tradable_products/vix/vix_historical_data/">https://www.cboe.com/tradable_products/vix/vix_historical_data/</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Cboe Global Markets Launches 1-Day Volatility Index (24 April 2023)</em>, <a href="https://ir.cboe.com/news/news-details/2023/Cboe-Global-Markets-Launches-1-Day-Volatility-Index-Designed-to-Measure-Volatility-Over-Current-Trading-Day-04-24-2023/default.aspx">https://ir.cboe.com/news/news-details/2023/Cboe-Global-Markets-Launches-1-Day-Volatility-Index-Designed-to-Measure-Volatility-Over-Current-Trading-Day-04-24-2023/default.aspx</a> (accessed 17 December 2026).</li><li id="src-4">CME Group, <em>CME Group Volatility Indexes (CVOL): FAQ</em>, <a href="https://www.cmegroup.com/market-data/cme-group-benchmark-administration/cme-group-volatility-indexes-faq.html">https://www.cmegroup.com/market-data/cme-group-benchmark-administration/cme-group-volatility-indexes-faq.html</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-10-the-volatility-risk-premium/lesson.html">&larr; Module 10: The volatility risk premium</a><a class="next" href="../assessment/index.html">Level 2 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

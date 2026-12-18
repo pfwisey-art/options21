@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Vega | Options21</title>
+<meta name="description" content="Vega measures sensitivity to implied volatility: why longer-dated options carry far more vega than short-dated ones, how spreads cancel or concentrate vega, and why term-structure-weighted vega stops calendar traders getting blindsided when front-month IV moves more than back-month IV.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 3: The Greeks</a> &rsaquo; Module 4</nav>
+<div class="kicker">Level 3: The Greeks &middot; Module 4 of 9</div><h1>Vega</h1><p class="lede">Vega measures sensitivity to implied volatility: why longer-dated options carry far more vega than short-dated ones, how spreads cancel or concentrate vega, and why term-structure-weighted vega stops calendar traders getting blindsided when front-month IV moves more than back-month IV.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:13</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate option P&amp;L from a change in implied volatility using vega</li><li>Explain why vega peaks at the money and grows with the square root of time to expiry</li><li>Analyse net vega in vertical spreads, straddles, calendars and diagonals</li><li>Compute term-structure-weighted vega and explain why front-month IV moves more than back-month IV</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m04-poster.png" playsinline><track kind="captions" src="media/m04-captions.vtt" srclang="en" label="English" default><source src="media/m04-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m04-animation.mp4">Download the video</a>.</video><div class="vcap">Vega across strikes and expiries · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Vega is the Greek for implied volatility. It tells you how much an option's value changes when implied volatility rises by one volatility point.</p>
+<p>Our sixty-day reference call has a vega of zero point one six. If implied volatility jumps from twenty-five percent to thirty percent, the call gains about eighty cents, or eighty dollars a contract.</p>
+<p>Unlike gamma and theta, vega grows with time to expiry, roughly with the square root of time. A one-year option has more than three times the vega of a thirty-day option.</p>
+<p>In a vertical spread, the long leg and short leg largely cancel each other's vega. A calendar spread does the opposite: it is long back-month vega and short front-month vega.</p>
+<p>Here's the catch. Raw vega assumes every expiry moves by the same number of points. In real markets, front-month implied volatility moves much more than back-month.</p>
+<p>Weight each expiry's vega by the square root of thirty divided by its days to expiry. A calendar that looked nicely long vega on raw numbers is nearly flat once weighted.</p>
+<p>Always check weighted vega before trading calendars, diagonals or any multi-expiry book.</p></details></div><h2 id="what-vega-measures">What vega measures</h2>
+<p><strong>Vega</strong> is the change in an option's value for a one-percentage-point (1 vol point) rise in implied volatility, for instance from 25% to 26% <sup class="cite"><a href="#src-1">[1]</a></sup>. (Vega is not actually a Greek letter, though it sits with the Greeks and is often written as ν.) Under Black-Scholes-Merton, <strong>vega = S·e^(−qT)·N′(d1)·√T ÷ 100</strong>. Because the formula does not depend on whether the option is a call or a put, a call and a put at the same strike and expiry have identical vega <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p>Long options always have <strong>positive vega</strong> (higher IV helps the holder); short options always have <strong>negative vega</strong> (higher IV hurts the writer). Shares have zero vega.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> The reference XYZ 100 call (stock 100, 60 days, IV 25%, r = 4%, illustrative) has vega <strong>0.161</strong> per share, or <strong>US$16.07 per contract</strong>. If IV jumps from 25% to 30% (+5 vol points) with the stock unchanged, vega estimates a gain of 5 × 0.161 = US$0.80 per share (US$80 per contract). Full revaluation gives 5.17 − 4.36 = US$0.803, almost identical because at-the-money options are nearly linear in volatility.</p>
+</blockquote>
+<h2 id="why-longer-dated-options-carry-more-vega">Why longer-dated options carry more vega</h2>
+<p>Gamma and theta concentrate in short-dated options. <strong>Vega does the opposite</strong>: at the money it grows roughly with <strong>√T</strong>, the square root of time to expiry <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m04-vega-curves.png"><img src="images/m04-vega-curves.png" alt="Vega peaks at the money and grows with time" loading="lazy"></a><figcaption>Vega of XYZ 100 options across share prices for four expiries. Vega peaks near the strike for every expiry, and the 365-day curve towers over the 7-day curve. <a href="images/m04-vega-curves.svg">SVG</a></figcaption></figure>
+<figure><a href="images/m04-vega-by-time.png"><img src="images/m04-vega-by-time.png" alt="ATM vega scales roughly with the square root of time" loading="lazy"></a><figcaption>At-the-money vega of an XYZ 100 option from 1 to 365 days. A one-year option carries more than three times the vega of a 30-day option and nearly seven times that of a 7-day option. <a href="images/m04-vega-by-time.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Days to expiry</th>
+<th>ATM vega (US$/share)</th>
+<th>Per contract (US$ per +1 vol pt)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>7</td>
+<td>0.055</td>
+<td>US$5.52</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.114</td>
+<td>US$11.40</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0.161</td>
+<td>US$16.07</td>
+</tr>
+<tr>
+<td>90</td>
+<td>0.196</td>
+<td>US$19.61</td>
+</tr>
+<tr>
+<td>180</td>
+<td>0.275</td>
+<td>US$27.46</td>
+</tr>
+<tr>
+<td>365</td>
+<td>0.383</td>
+<td>US$38.31</td>
+</tr>
+</tbody>
+</table>
+<p>The intuition is straightforward: volatility is a rate of movement per year. Raising that rate by one point changes the range of possible ending prices far more over a whole year than over a single week. That is why 0DTE options are almost pure gamma-theta trades with tiny vega, whereas LEAPS (options expiring more than a year out) are heavily exposed to shifts in long-term implied volatility.</p>
+<h2 id="vega-in-spreads-calendars-and-diagonals">Vega in spreads, calendars and diagonals</h2>
+<p>Combining legs changes a position's vega dramatically:</p>
+<figure><a href="images/m04-spread-vega.png"><img src="images/m04-spread-vega.png" alt="Net vega in vertical and calendar spreads" loading="lazy"></a><figcaption>Left: a 60-day XYZ 100/105 bull call spread has almost zero vega around the midpoint, slightly positive below 100 and slightly negative above 105. Right: a long 100-strike calendar spread (short 30 days, long 90 days) has positive raw vega peaking at the strike. <a href="images/m04-spread-vega.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Vertical spreads.</strong> Buying the 60-day 100 call (vega 0.161) and selling the 105 call (vega 0.158) leaves net vega of just +0.003 per share (US$0.30 per contract) with the stock at 100. Vertical spreads are largely insulated from parallel IV shifts, though net vega flips sign as the stock moves from the long strike to the short strike.</li>
+<li><strong>Straddles and strangles.</strong> Buying both a call and a put doubles vega; selling them doubles negative vega. A short 60-day XYZ 100 straddle has −US$32.13 of vega per straddle.</li>
+<li><strong>Calendar spreads.</strong> Selling a 30-day 100 call (vega −0.114) and buying a 90-day 100 call (vega +0.196) gives <strong>+US$8.21</strong> of raw net vega per contract. Traders therefore call long calendars "long vega" trades.</li>
+<li><strong>Diagonal spreads.</strong> A diagonal combines different strikes and different expiries (for example, long a 90-day 95 call and short a 30-day 105 call). Its net vega is usually positive like a calendar, but skewed towards the back-month strike.</li>
+</ul>
+<h2 id="term-structure-weighted-vega">Term-structure-weighted vega</h2>
+<p>Raw vega has a serious blind spot when a position spans more than one expiry: it adds a 30-day vega dollar and a 90-day vega dollar as if both implied volatilities move by the same number of points. In real markets they do not <sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<p>Short-dated implied volatility reacts far more violently to news and sell-offs than long-dated implied volatility, because a one-week shock is averaged over 30 days in a front-month option and over 180 days in a six-month option. You can see this in Cboe's own volatility indices from January 2016 to December 2026 <sup class="cite"><a href="#src-5">[5]</a></sup>: the daily standard deviation of changes was <strong>3.12 vol points</strong> for VIX9D (9-day), <strong>1.97</strong> for VIX (30-day), and <strong>1.32</strong> for VIX3M (3-month).</p>
+<figure><a href="images/m04-weighted-vega.png"><img src="images/m04-weighted-vega.png" alt="Front-month IV moves more: raw versus weighted vega" loading="lazy"></a><figcaption>Left: standard deviation of daily vol-point changes in VIX9D, VIX and VIX3M from 2016 to 2026 (Cboe data). Right: a 30d/90d XYZ 100 calendar looks +US$8.21 long on raw vega, but is essentially flat (−US$0.08) once weighted by √(30 ÷ DTE). <a href="images/m04-weighted-vega.svg">SVG</a></figcaption></figure>
+<p>To compare vega across expiries on an equal footing, traders compute <strong>term-structure-weighted vega</strong>, usually anchored to a 30-day reference expiry <sup class="cite"><a href="#src-4">[4]</a></sup>:</p>
+<p><strong>Weighted vega = raw vega × √(30 ÷ DTE)</strong></p>
+<table>
+<thead>
+<tr>
+<th>Leg</th>
+<th>DTE</th>
+<th>Raw vega (US$)</th>
+<th>Weight √(30 ÷ DTE)</th>
+<th>Weighted vega (US$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Short 30-day 100 call</td>
+<td>30</td>
+<td>−11.40</td>
+<td>1.000</td>
+<td>−11.40</td>
+</tr>
+<tr>
+<td>Long 90-day 100 call</td>
+<td>90</td>
+<td>+19.61</td>
+<td>0.577</td>
+<td>+11.32</td>
+</tr>
+<tr>
+<td><strong>Net calendar</strong></td>
+<td>—</td>
+<td><strong>+8.21</strong></td>
+<td>—</td>
+<td><strong>−0.08</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Suppose volatility spikes in a realistic term-structure pattern: 30-day IV rises +5 vol points (to 30%) while 90-day IV rises only +2.5 vol points (to 27.5%). Despite its +US$8.21 raw vega, the calendar actually <strong>loses about US$8 per contract</strong> (the short 30-day call loses US$57 while the long 90-day call gains only US$49). Under a flat +3-point parallel move, it would gain US$25. Weighted vega warned you in advance that the spread had almost no true net exposure to a typical volatility shock.</p>
+</blockquote>
+<p>The √(30 ÷ DTE) formula is a rule of thumb rather than a law of nature—earnings events create sharp kinks in front-month IV that move far more than any smooth rule predicts—but weighting vega by expiry is essential whenever you run calendars, diagonals or a book with mixed tenors <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the <a href="../tools/greeks-explorer.html">Greeks explorer</a>, select <strong>vega</strong>, and chart it against days to expiry and against share price.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Vega is the change in option value per +1 vol point in IV; calls and puts at the same strike and expiry have identical vega.</li>
+<li>At the money, vega grows roughly with √T, so LEAPS carry heavy vega while 0DTE options carry very little.</li>
+<li>Vertical spreads largely cancel vega; straddles double it; long calendars are long raw vega.</li>
+<li>Front-month IV moves more than back-month IV, as real VIX9D, VIX and VIX3M data confirm.</li>
+<li>Weight vega by √(30 ÷ DTE) when comparing or hedging positions across different expiries.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m04-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/greeks-explorer.html">&#9881; Greeks explorer (vega by time and vol)</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Volatility and the Greeks</em>, <a href="https://www.optionseducation.org/advancedconcepts/volatility-the-greeks">https://www.optionseducation.org/advancedconcepts/volatility-the-greeks</a> (accessed 17 December 2026).</li><li id="src-2">John C. Hull, <em>Options, Futures, and Other Derivatives, 11th edition (Pearson), chapter on the Greek letters</em>, <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938">https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938</a> (accessed 17 December 2026).</li><li id="src-3">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill)</em>, <a href="https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa">https://www.mhprofessional.com/option-volatility-and-pricing-advanced-trading-strategies-and-techniques-2nd-edition-9780071818773-usa</a> (accessed 17 December 2026).</li><li id="src-4">Euan Sinclair, <em>Volatility Trading, 2nd edition (Wiley)</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118416730</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>VIX Index historical data (daily VIX, VIX9D, VIX3M, VIX6M)</em>, <a href="https://www.cboe.com/tradable-products/vix/vix-historical-data/">https://www.cboe.com/tradable-products/vix/vix-historical-data/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-03-theta/lesson.html">&larr; Module 3: Theta</a><a class="next" href="../module-05-rho-and-dividends/lesson.html">Module 5: Rho and dividend sensitivity &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

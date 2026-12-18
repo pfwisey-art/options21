@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 11: Disclosure documents | Options21</title>
+<meta name="description" content="The OCC&#x27;s Characteristics and Risks of Standardized Options, how a US options account is approved, broker approval levels, and the other documents to read before you trade.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 11</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 11 of 11</div><h1>Disclosure documents</h1><p class="lede">The OCC&#x27;s Characteristics and Risks of Standardized Options, how a US options account is approved, broker approval levels, and the other documents to read before you trade.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:02</span><span>1 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain what the ODD is and when it must be delivered</li><li>Describe the options account approval process under FINRA Rule 2360</li><li>Explain broker-defined approval levels</li><li>Identify other authoritative education and disclosure sources</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m11-poster.png" playsinline><track kind="captions" src="media/m11-captions.vtt" srclang="en" label="English" default><source src="media/m11-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m11-animation.mp4">Download the video</a>.</video><div class="vcap">Getting approved to trade · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Before you can trade US options, your broker must give you a document called Characteristics and Risks of Standardized Options, published by the Options Clearing Corporation.</p>
+<p>It's often called the ODD, the Options Disclosure Document. The current edition is dated June 2024, and you can download it free from OCC's website.</p>
+<p>Next, the broker gathers information about you: your objectives, income, net worth, age and experience. That's required under FINRA Rule 2360.</p>
+<p>A registered options principal then approves your account for a specific level of trading. Each broker sets its own levels, from covered calls up to uncovered writing.</p>
+<p>Within fifteen days the broker verifies your details and you sign an options agreement. Australian residents will usually also complete a W-8BEN form.</p>
+<p>Read the ODD in full. It's written by the people who run the market, and it's the best summary of the risks you're taking on.</p></details></div><h2 id="the-options-disclosure-document">The Options Disclosure Document</h2>
+<p>Every investor opening a US options account must receive the <strong>Options Disclosure Document (ODD)</strong>, <em>Characteristics and Risks of Standardized Options</em>, published by OCC on behalf of the US options exchanges <sup class="cite"><a href="#src-1">[1]</a></sup>. FINRA Rule 2360 requires a broker to deliver the ODD to a customer at or before the time the account is approved for options trading <sup class="cite"><a href="#src-2">[2]</a></sup>. The current edition is dated <strong>June 2024</strong>; it incorporated the move to T+1 settlement of physically settled stock options and added MEMX as an options market <sup class="cite"><a href="#src-3">[3]</a></sup>. OCC says that future changes will be incorporated into new editions of the full document rather than issued as separate supplements.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> The ODD is free to download from OCC's website. It is written by the people who run the market, and it is the single most important document to read before trading US-listed options.</p>
+</blockquote>
+<h3 id="what-the-odd-covers">What the ODD covers</h3>
+<table>
+<thead>
+<tr>
+<th>Chapter (summary)</th>
+<th>What you will learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction and the options markets</td>
+<td>What standardised options are, the exchanges that list them, the role of OCC</td>
+</tr>
+<tr>
+<td>Options terminology and mechanics</td>
+<td>Calls and puts, strikes, expiry, American and European style, physical and cash settlement, exercise and assignment</td>
+</tr>
+<tr>
+<td>Stock, index, ETF and other option types</td>
+<td>Product-specific features of each class of option</td>
+</tr>
+<tr>
+<td>Principal risks</td>
+<td>The risks for buyers and writers, including uncovered writing, early assignment, market disruptions and the effect of trading halts</td>
+</tr>
+<tr>
+<td>Transaction costs, margin and tax</td>
+<td>Why costs matter, how margin works, and that tax treatment can be complex</td>
+</tr>
+<tr>
+<td>Glossary</td>
+<td>Definitions used throughout</td>
+</tr>
+</tbody>
+</table>
+<p>Reading the whole document takes a few hours. It is dense but precise, and it covers several issues this level has introduced: the risk that an exchange halts trading in an option, the possibility of losing more than your investment when writing options, and the fact that OCC's rules, not the exchange's, govern exercise and settlement.</p>
+<figure><a href="images/m11-account-approval.png"><img src="images/m11-account-approval.png" alt="The path to an approved options account" loading="lazy"></a><figcaption>Before you can trade, your broker must deliver the ODD, collect information about you, and approve your account for a specific level of options trading. <a href="images/m11-account-approval.svg">SVG</a></figcaption></figure>
+<h2 id="opening-an-options-account">Opening an options account</h2>
+<p>Under FINRA Rule 2360, a broker must perform due diligence before approving a customer to trade options, gathering information including the customer's <strong>investment objectives, employment, income, net worth, liquid net worth, age, dependents and investment experience</strong> <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup>. A registered options principal (or similarly qualified supervisor) must approve or deny the account in writing, specifying which kinds of options trading are permitted. The broker must verify the background and financial information with the customer, and obtain a signed options agreement, within 15 days of approval.</p>
+<h3 id="options-approval-levels">Options approval levels</h3>
+<p>FINRA does not set standard "levels". Each broker defines its own approval tiers, typically something like:</p>
+<table>
+<thead>
+<tr>
+<th>Typical tier</th>
+<th>Usually permits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Level 1</td>
+<td>Covered calls and cash-secured puts</td>
+</tr>
+<tr>
+<td>Level 2</td>
+<td>Plus buying calls and puts (long options)</td>
+</tr>
+<tr>
+<td>Level 3</td>
+<td>Plus spreads (defined-risk multi-leg strategies); needs a margin account</td>
+</tr>
+<tr>
+<td>Level 4</td>
+<td>Plus uncovered (naked) writing of puts and calls; strictest requirements</td>
+</tr>
+</tbody>
+</table>
+<p>The names, numbering and exact permissions differ between brokers; some use letters, and some split uncovered puts and uncovered calls into separate tiers. Your broker's options agreement and approval letter are the definitive statement of what you may do.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australian residents opening an account with a US-access broker will also usually complete a <strong>W-8BEN</strong> form to certify non-US tax status. The US regulatory, tax and practical module covers W-8BEN, currency conversion, broker access and high-level Australian tax treatment, as general information.</p>
+</blockquote>
+<h2 id="other-disclosure-and-educational-resources">Other disclosure and educational resources</h2>
+<ul>
+<li><strong>SEC Investor Bulletins</strong>, <em>An Introduction to Options</em> and <em>Opening an Options Account</em>, plain-English guides from the US regulator <sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+<li><strong>The Options Industry Council (OIC)</strong>, OCC's free education arm, with courses, videos and strategy guides <sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+<li><strong>Product specifications</strong> from the listing exchange, such as Cboe's SPX and XSP specifications, for product-level details including settlement <sup class="cite"><a href="#src-7">[7]</a></sup>.</li>
+<li><strong>OCC Information Memos</strong> for contract adjustments and expiration-related notices (Module 10).</li>
+<li><strong>Your broker's</strong> options agreement, margin disclosure and order-routing disclosures.</li>
+</ul>
+<h2 id="reading-list-for-level-1">Reading list for Level 1</h2>
+<ul>
+<li>OCC, <em>Characteristics and Risks of Standardized Options</em> (June 2024), in full.</li>
+<li>Lawrence G. McMillan, <em>Options as a Strategic Investment</em>, the opening chapters on definitions, calls and puts (the book is the course's core reference for Levels 1 to 8).</li>
+<li>OIC Options Academy, the introductory course, as a free supplement.</li>
+</ul>
+<h2 id="level-1-checklist">Level 1 checklist</h2>
+<p>Before moving on to Level 2, you should be able to:</p>
+<ol>
+<li>Explain the difference between a forward, a future, an option and a warrant.</li>
+<li>State the rights and obligations of call and put holders and writers.</li>
+<li>Read a contract specification and identify the underlying, multiplier, strike, expiry, exercise style and settlement method.</li>
+<li>Decode any OCC option symbol.</li>
+<li>Split a premium into intrinsic and extrinsic value and explain why extrinsic value decays to zero.</li>
+<li>Read an option chain and calculate the cost of the bid-ask spread.</li>
+<li>Draw the long call, long put, short call and short put profit diagrams, with break-evens and maximum profit and loss.</li>
+<li>Describe how exercise and assignment flow through OCC, and explain automatic exercise and pin risk.</li>
+<li>Describe the roles of brokers, exchanges, market makers and OCC, and choose an appropriate order type.</li>
+<li>List the main uses and risks of options.</li>
+<li>Explain how a split, special dividend or merger changes an option contract.</li>
+<li>Explain what the ODD is and why your broker must give it to you.</li>
+</ol>
+<p>Then complete the Level 1 assessment.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The ODD, <em>Characteristics and Risks of Standardized Options</em> (current edition June 2024), must be delivered by your broker at or before options account approval.</li>
+<li>Brokers must do due diligence and approve each account for specific types of options trading; approval levels are broker-defined.</li>
+<li>Supplement the ODD with SEC investor bulletins, OIC education, exchange product specifications and OCC information memos.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m11-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-2">FINRA, <em>Rule 2360. Options</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360">https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360</a> (accessed 17 December 2026).</li><li id="src-3">The Options Clearing Corporation, <em>June 2024 ODD amendment: T+1 settlement and new exchange</em>, <a href="https://www.theocc.com/getcontentasset/31a1f0fc-f7e7-477c-9c03-f84d1dd05cf6/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/june_2024_supplement.pdf">https://www.theocc.com/getcontentasset/31a1f0fc-f7e7-477c-9c03-f84d1dd05cf6/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/june_2024_supplement.pdf</a> (accessed 17 December 2026).</li><li id="src-4">US Securities and Exchange Commission (Investor.gov), <em>Opening an Options Account: Investor Bulletin</em>, <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-77">https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-77</a> (accessed 17 December 2026).</li><li id="src-5">US Securities and Exchange Commission (Investor.gov), <em>An Introduction to Options: Investor Bulletin</em>, <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63">https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-63</a> (accessed 17 December 2026).</li><li id="src-6">Options Industry Council, <em>What is an Option?</em>, <a href="https://www.optionseducation.org/optionsoverview/what-is-an-option">https://www.optionseducation.org/optionsoverview/what-is-an-option</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>SPX Index Options fact sheet (comparison of S&amp;P 500 option products)</em>, <a href="https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf">https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-10-contract-adjustments-for-corporate-actions/lesson.html">&larr; Module 10: Contract adjustments for corporate actions</a><a class="next" href="../assessment/index.html">Level 1 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

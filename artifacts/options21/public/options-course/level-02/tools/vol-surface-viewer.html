@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility surface and skew viewer | Options21</title><meta name="description" content="Build and slice an implied volatility surface, compare equity, earnings, commodity and currency shapes, and see sticky strike versus sticky delta">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<p class="muted"><a href="../index.html">Level 2: Pricing and volatility</a> &middot; Interactive tool &middot; Supports Modules 9 to 11</p>
+<div class="lab">Interactive tool</div><h1>Volatility surface and <em>skew viewer</em></h1>
+<p>Build an implied volatility surface from a few parameters, then slice it by expiry (the smile or skew) and by moneyness (the term structure). Presets reproduce the typical shapes of an equity index, a single stock into earnings, a commodity with call skew and a currency pair with a symmetric smile. The last panel shows how the smile moves when the underlying moves under the sticky-strike and sticky-delta rules. Surfaces are parametric illustrations, not market data.</p>
+<div class="panel"><div class="row">
+<label>Preset<select id="pre" onchange="preset()"><option value="eq">Equity index (put skew)</option><option value="earn">Single stock into earnings</option><option value="cmd">Commodity (call skew)</option><option value="fx">Currency pair (smile)</option><option value="stress">Market stress (inverted term)</option></select></label>
+<label>Short-term ATM vol %<input id="a0" type="number" step="0.5"></label>
+<label>Long-term ATM vol %<input id="a1" type="number" step="0.5"></label>
+<label>Skew (vol pts per SD)<input id="sk" type="number" step="0.1"></label>
+<label>Curvature (vol pts per SD²)<input id="cv" type="number" step="0.1"></label>
+<label>Event move % (earnings)<input id="ev" type="number" step="0.5"></label>
+<label>Event in days<input id="ed" type="number" step="1"></label>
+<button onclick="draw()">Update</button></div></div>
+<h2>The surface</h2>
+<div class="panel"><canvas id="heat"></canvas><p class="muted" id="hover">Hover over the surface to read implied volatility.</p></div>
+<h2>Slices</h2>
+<div class="panel"><div class="row"><label>Expiry for smile (days)<input id="sd" type="number" value="30"></label><label>Moneyness for term structure (% of forward)<input id="sm" type="number" value="100"></label><button class="ghost" onclick="draw()">Update</button></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:12px;margin-top:10px"><canvas id="smile"></canvas><canvas id="term"></canvas></div>
+<div id="tab" style="overflow-x:auto;margin-top:10px"></div></div>
+<h2>Sticky strike versus sticky delta</h2>
+<div class="panel"><div class="row"><label>Starting price<input id="s0" type="number" value="100"></label><label>Underlying move %<input id="mv" type="range" min="-15" max="15" step="1" value="-8" oninput="sticky()"></label><span class="mono" id="mvl"></span></div>
+<canvas id="stk"></canvas><div id="stko"></div></div>
+
+<script>
+function erf(x){var s=x<0?-1:1;x=Math.abs(x);var t=1/(1+0.5*x);var y=1-t*Math.exp(-x*x-1.26551223+t*(1.00002368+t*(0.37409196+t*(0.09678418+t*(-0.18628806+t*(0.27886807+t*(-1.13520398+t*(1.48851587+t*(-0.82215223+t*0.17087277)))))))));return s*y}
+function ncdf(x){return 0.5*(1+erf(x/Math.SQRT2))}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function d12(S,K,T,r,q,v){var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r-q+v*v/2)*T)/(v*sq);return [d1,d1-v*sq]}
+function bsm(S,K,T,r,q,v,kind){if(T<=0||v<=0){var f=S*Math.exp(-q*Math.max(T,0)),k=K*Math.exp(-r*Math.max(T,0));return kind==="call"?Math.max(f-k,0):Math.max(k-f,0)}var d=d12(S,K,T,r,q,v);return kind==="call"?S*Math.exp(-q*T)*ncdf(d[0])-K*Math.exp(-r*T)*ncdf(d[1]):K*Math.exp(-r*T)*ncdf(-d[1])-S*Math.exp(-q*T)*ncdf(-d[0])}
+function vegaF(S,K,T,r,q,v){var d=d12(S,K,T,r,q,v);return S*Math.exp(-q*T)*npdf(d[0])*Math.sqrt(T)}
+function fx(x,dp){return (dp===undefined?2:dp)<0?String(x):x.toLocaleString("en-AU",{minimumFractionDigits:dp===undefined?2:dp,maximumFractionDigits:dp===undefined?2:dp})}
+function usd(x,dp){return (x<0?"-US$":"US$")+fx(Math.abs(x),dp)}
+function pct(x,dp){return fx(100*x,dp===undefined?2:dp)+"%"}
+function $(id){return document.getElementById(id)}
+function num(id){return parseFloat($(id).value)}
+function setupCanvas(c,h){var dpr=window.devicePixelRatio||1,w=c.clientWidth||800;c.width=w*dpr;c.height=h*dpr;c.style.height=h+"px";var g=c.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);return [g,w,h]}
+function nice(lo,hi,n){var span=hi-lo||1,step=Math.pow(10,Math.floor(Math.log10(span/n))),err=span/n/step;if(err>=7.5)step*=10;else if(err>=3.5)step*=5;else if(err>=1.5)step*=2;var a=[],s=Math.ceil(lo/step)*step;for(var v=s;v<=hi+1e-9;v+=step)a.push(+v.toFixed(10));return a}
+// series: [{x:[],y:[],color,label,dash,width,dots}] opts: {h,xlabel,ylabel,xfmt,yfmt,vlines:[{x,label,color}],hlines,ymin,ymax}
+function chart(c,series,o){o=o||{};var r=setupCanvas(c,o.h||330),g=r[0],W=r[1],H=r[2],L=64,R=16,T=18,B=46;var xs=[],ys=[];series.forEach(function(s){s.x.forEach(function(v,i){if(isFinite(s.y[i])){xs.push(v);ys.push(s.y[i])}})});var x0=o.xmin!==undefined?o.xmin:Math.min.apply(null,xs),x1=o.xmax!==undefined?o.xmax:Math.max.apply(null,xs),y0=o.ymin!==undefined?o.ymin:Math.min.apply(null,ys),y1=o.ymax!==undefined?o.ymax:Math.max.apply(null,ys);if(y1-y0<1e-9){y0-=1;y1+=1}var pad=(y1-y0)*0.06;if(o.ymin===undefined)y0-=pad;if(o.ymax===undefined)y1+=pad;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return H-B-(v-y0)/(y1-y0)*(H-T-B)}
+g.fillStyle="#161B27";g.fillRect(0,0,W,H);g.font="11px 'JetBrains Mono',monospace";g.strokeStyle="#2A3045";g.fillStyle="#8892A4";g.lineWidth=1;
+nice(y0,y1,5).forEach(function(v){g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-R,Y(v));g.stroke();g.textAlign="right";g.fillText((o.yfmt||String)(v),L-6,Y(v)+4)});
+nice(x0,x1,7).forEach(function(v){g.beginPath();g.moveTo(X(v),T);g.lineTo(X(v),H-B);g.stroke();g.textAlign="center";g.fillText((o.xfmt||String)(v),X(v),H-B+16)});
+g.fillStyle="#BCC5D6";g.font="12px 'DM Sans',sans-serif";g.textAlign="center";if(o.xlabel)g.fillText(o.xlabel,L+(W-L-R)/2,H-8);if(o.ylabel){g.save();g.translate(13,T+(H-T-B)/2);g.rotate(-Math.PI/2);g.fillText(o.ylabel,0,0);g.restore()}
+(o.hlines||[]).forEach(function(h){g.strokeStyle=h.color||"#8892A4";g.setLineDash([4,4]);g.beginPath();g.moveTo(L,Y(h.y));g.lineTo(W-R,Y(h.y));g.stroke();g.setLineDash([])});
+(o.vlines||[]).forEach(function(h){g.strokeStyle=h.color||"#8892A4";g.setLineDash([4,4]);g.beginPath();g.moveTo(X(h.x),T);g.lineTo(X(h.x),H-B);g.stroke();g.setLineDash([]);if(h.label){g.fillStyle=h.color||"#8892A4";g.textAlign="left";g.font="11px 'JetBrains Mono',monospace";g.fillText(h.label,X(h.x)+4,H-B-8)}});
+series.forEach(function(s){g.strokeStyle=s.color;g.lineWidth=s.width||2;g.setLineDash(s.dash||[]);g.beginPath();var st=false;s.x.forEach(function(v,i){var y=s.y[i];if(!isFinite(y)){st=false;return}if(!st){g.moveTo(X(v),Y(y));st=true}else g.lineTo(X(v),Y(y))});g.stroke();g.setLineDash([]);if(s.dots){g.fillStyle=s.color;s.x.forEach(function(v,i){g.beginPath();g.arc(X(v),Y(s.y[i]),3,0,7);g.fill()})}});
+var lx=o.legendRight?W-R-360:L+10,ly=T+8;g.font="12px 'DM Sans',sans-serif";g.textAlign="left";series.forEach(function(s){if(!s.label)return;g.fillStyle=s.color;g.fillRect(lx,ly,14,3);g.fillStyle="#F0F2F8";g.fillText(s.label,lx+20,ly+5);ly+=17});return {X:X,Y:Y,g:g}}
+
+var PR={eq:[17,22,-2.6,0.6,0,0],earn:[30,32,-1.4,0.9,7,9],cmd:[30,27,1.6,0.9,0,0],fx:[8.5,9.5,-0.3,1.1,0,0],stress:[45,30,-3.5,0.8,0,0]};
+function preset(){var p=PR[$("pre").value];["a0","a1","sk","cv","ev","ed"].forEach(function(id,i){$(id).value=p[i]});draw()}
+function par(){return {a0:num("a0")/100,a1:num("a1")/100,sk:num("sk")/100,cv:num("cv")/100,ev:num("ev")/100,ed:num("ed")}}
+function atm(T,P){var base=P.a1+(P.a0-P.a1)*Math.exp(-T/0.35),tot=base*base*T;if(P.ev>0&&T*365>=P.ed)tot+=P.ev*P.ev;return Math.sqrt(tot/T)}
+function iv(m,days,P){var T=days/365,a=atm(T,P),z=Math.log(m)/(a*Math.sqrt(T));z=Math.max(-3,Math.min(3,z));return Math.max(0.03,a+P.sk*z+P.cv*z*z)}
+function col(t){var st=[[13,8,60],[84,24,140],[170,50,120],[235,110,60],[252,200,80],[252,250,190]];t=Math.max(0,Math.min(1,t))*(st.length-1);var i=Math.min(st.length-2,Math.floor(t)),f=t-i,a=st[i],b=st[i+1];return "rgb("+[0,1,2].map(function(k){return Math.round(a[k]+(b[k]-a[k])*f)}).join(",")+")"}
+var M0=0.8,M1=1.2,D0=7,D1=365;
+function draw(){var P=par(),R=setupCanvas($("heat"),380),g=R[0],W=R[1],H=R[2],L=60,Rr=90,T=14,B=44,nx=80,ny=60,lo=1e9,hi=-1e9,grid=[];for(var j=0;j<ny;j++){grid[j]=[];for(var i=0;i<nx;i++){var m=M0+(M1-M0)*(i+0.5)/nx,d=D0+(D1-D0)*(j+0.5)/ny,v=iv(m,d,P);grid[j][i]=v;lo=Math.min(lo,v);hi=Math.max(hi,v)}}
+g.fillStyle="#161B27";g.fillRect(0,0,W,H);var cw=(W-L-Rr)/nx,ch=(H-T-B)/ny;for(j=0;j<ny;j++)for(i=0;i<nx;i++){g.fillStyle=col((grid[j][i]-lo)/(hi-lo||1));g.fillRect(L+i*cw,H-B-(j+1)*ch,cw+1,ch+1)}
+g.fillStyle="#8892A4";g.font="11px 'JetBrains Mono',monospace";g.textAlign="center";[80,90,100,110,120].forEach(function(m){g.fillText(m+"%",L+(m/100-M0)/(M1-M0)*(W-L-Rr),H-B+16)});g.textAlign="right";[7,90,180,270,365].forEach(function(d){g.fillText(d+"d",L-6,H-B-(d-D0)/(D1-D0)*(H-T-B)+4)});
+g.fillStyle="#BCC5D6";g.font="12px 'DM Sans',sans-serif";g.textAlign="center";g.fillText("Strike as % of forward",L+(W-L-Rr)/2,H-8);g.save();g.translate(14,T+(H-T-B)/2);g.rotate(-Math.PI/2);g.fillText("Days to expiry",0,0);g.restore();
+for(var k=0;k<=50;k++){g.fillStyle=col(k/50);g.fillRect(W-Rr+22,H-B-(k+1)*(H-T-B)/51,18,(H-T-B)/51+1)}g.fillStyle="#8892A4";g.font="11px 'JetBrains Mono',monospace";g.textAlign="left";g.fillText(pct(hi,1),W-Rr+44,T+8);g.fillText(pct(lo,1),W-Rr+44,H-B);
+$("heat").onmousemove=function(e){var rc=$("heat").getBoundingClientRect(),x=e.clientX-rc.left,y=e.clientY-rc.top;if(x<L||x>W-Rr||y<T||y>H-B)return;var m=M0+(M1-M0)*(x-L)/(W-L-Rr),d=D0+(D1-D0)*(H-B-y)/(H-T-B);$("hover").textContent="Strike "+fx(100*m,1)+"% of forward, "+Math.round(d)+" days: implied volatility "+pct(iv(m,d,P),1)};
+var sd=Math.max(1,num("sd")),sm=num("sm")/100,xs=[],ys=[];for(var m=0.8;m<=1.2001;m+=0.005){xs.push(100*m);ys.push(100*iv(m,sd,P))}chart($("smile"),[{x:xs,y:ys,color:"#22D3EE",label:"Smile at "+sd+" days"}],{h:280,xlabel:"Strike as % of forward",ylabel:"Implied volatility (%)",xfmt:function(v){return v+"%"},vlines:[{x:100,label:"ATM"}]});
+var tx=[],ty=[],ta=[];for(var d=3;d<=365;d+=2){tx.push(d);ty.push(100*iv(sm,d,P));ta.push(100*iv(1,d,P))}chart($("term"),[{x:tx,y:ty,color:"#F59E0B",label:"Term structure at "+fx(100*sm,0)+"% strike"},{x:tx,y:ta,color:"#8892A4",label:"At the money",dash:[5,4]}],{h:280,xlabel:"Days to expiry",ylabel:"Implied volatility (%)",vlines:P.ev>0?[{x:P.ed,label:"event",color:"#EF4444"}]:[]});
+var ms=[80,90,95,100,105,110,120],ds=[7,30,60,90,180,365],h="<table><thead><tr><th class=l>Days \\ strike</th>"+ms.map(function(m){return "<th>"+m+"%</th>"}).join("")+"</tr></thead><tbody>";ds.forEach(function(d){h+="<tr><td class=l>"+d+"</td>"+ms.map(function(m){return "<td class=mono>"+fx(100*iv(m/100,d,P),1)+"</td>"}).join("")+"</tr>"});$("tab").innerHTML=h+"</tbody></table>";sticky()}
+function sticky(){var P=par(),S0=num("s0"),mv=num("mv"),S1=S0*(1+mv/100),d=30;$("mvl").textContent=(mv>0?"+":"")+mv+"%  →  "+fx(S1);var xs=[],a=[],b=[],c=[];for(var K=S0*0.8;K<=S0*1.2001;K+=S0*0.005){xs.push(K);a.push(100*iv(K/S0,d,P));b.push(100*iv(K/S0,d,P));c.push(100*iv(K/S1,d,P))}
+chart($("stk"),[{x:xs,y:a,color:"#22D3EE",label:"Before move, and sticky strike after (unchanged by strike)",width:3},{x:xs,y:c,color:"#F59E0B",label:"Sticky delta after: smile moves with the price",dash:[6,4]}],{h:300,legendRight:true,xlabel:"Strike (30-day options)",ylabel:"Implied volatility (%)",vlines:[{x:S0,label:"start"},{x:S1,label:"new price",color:"#F59E0B"}],xfmt:function(v){return fx(v,0)}});
+var atmS=iv(S1/S0,d,P),atmD=iv(1,d,P);$("stko").innerHTML="<div class=stats><div class=stat><span class=lab>New at-the-money IV, sticky strike</span><b>"+pct(atmS,1)+"</b></div><div class=stat><span class=lab>New at-the-money IV, sticky delta</span><b>"+pct(atmD,1)+"</b></div><div class=stat><span class=lab>Starting at-the-money IV</span><b>"+pct(iv(1,d,P),1)+"</b></div></div><p class=muted>Under sticky strike each strike keeps its volatility, so after a fall the new at-the-money option sits on the higher, put-side part of the curve. Under sticky delta the whole smile travels with the price and at-the-money volatility is unchanged. Real markets often behave between the two, and in a sell-off the entire curve often lifts as well (Module 9).</p>"}
+window.addEventListener("resize",draw);preset();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

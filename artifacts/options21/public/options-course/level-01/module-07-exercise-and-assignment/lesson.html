@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7: Exercise and assignment | Options21</title>
+<meta name="description" content="How exercise notices flow through OCC and are randomly assigned, automatic exercise at expiry, pin risk, what you are left holding after assignment, and the basics of early exercise.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Module 7</nav>
+<div class="kicker">Level 1: Foundations &middot; Module 7 of 11</div><h1>Exercise and assignment</h1><p class="lede">How exercise notices flow through OCC and are randomly assigned, automatic exercise at expiry, pin risk, what you are left holding after assignment, and the basics of early exercise.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:02</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Trace an exercise notice from holder to assigned writer</li><li>Explain OCC exercise by exception and contrary instructions</li><li>Describe pin risk and how to manage it</li><li>Identify when early exercise is most likely</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m07-poster.png" playsinline><track kind="captions" src="media/m07-captions.vtt" srclang="en" label="English" default><source src="media/m07-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m07-animation.mp4">Download the video</a>.</video><div class="vcap">From exercise to assignment · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>When an option holder exercises, the instruction goes first to their broker, which passes an exercise notice to the Options Clearing Corporation.</p>
+<p>OCC doesn't know which individual sold that option. Instead it randomly assigns the exercise to a clearing firm that has customers short the same series.</p>
+<p>That firm then allocates the assignment to one of its customers, either at random or first in, first out, using a method approved under FINRA rules.</p>
+<p>For stock and ETF options, shares and cash change hands one business day later. For index options like SPX, the in-the-money amount is paid in cash.</p>
+<p>At expiry, OCC automatically exercises any equity option that's at least one cent in the money, unless the holder says otherwise by five thirty pm Eastern time.</p>
+<p>If the stock closes right at the strike, a writer can't know whether they'll be assigned. That's pin risk. The simple fix: close near-the-money short options before the final bell.</p></details></div><h2 id="exercise-and-assignment-in-one-sentence">Exercise and assignment in one sentence</h2>
+<p>When an option holder <strong>exercises</strong>, OCC <strong>assigns</strong> a writer of the same series, who must then fulfil the contract: deliver shares (short call), take delivery of shares (short put), or pay cash (short index option).</p>
+<h2 id="how-an-exercise-notice-flows-through-the-system">How an exercise notice flows through the system</h2>
+<ol>
+<li><strong>The holder instructs their broker</strong> to exercise, or the option is exercised automatically at expiry (see below).</li>
+<li><strong>The broker (or its clearing firm) submits an exercise notice to OCC.</strong> Only OCC clearing members deal directly with OCC; if your broker is not a clearing member, it clears through one.</li>
+<li><strong>OCC assigns the exercise to clearing members</strong> that have customer or firm accounts short that series, using a <strong>random</strong> allocation procedure <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li><strong>Each assigned clearing member allocates the assignment to one of its customers</strong> who is short the series, using either a <strong>random</strong> method or <strong>first-in, first-out (FIFO)</strong>. FINRA Rule 2360 requires firms to use an approved, fixed method and to tell customers how it works <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+<li><strong>Settlement.</strong> For stock and ETF options, shares and cash change hands through the National Securities Clearing Corporation on the first business day after exercise (T+1) <sup class="cite"><a href="#src-4">[4]</a></sup>. For index options, cash equal to the in-the-money amount × US$100 is debited and credited.</li>
+</ol>
+<figure><a href="images/m07-exercise-flow.png"><img src="images/m07-exercise-flow.png" alt="Exercise and assignment flow through OCC" loading="lazy"></a><figcaption>An exercise notice travels from the holder's broker to OCC, which randomly assigns a clearing member with a short position; that firm allocates the assignment to a customer by a random or FIFO method. <a href="images/m07-exercise-flow.svg">SVG</a></figcaption></figure>
+<p>Because assignment is random, a writer cannot know in advance whether they will be the one assigned, and assignment can arrive on any business day for an American-style option. Writers usually find out the next morning (Australian residents: often before their working day starts, given the time difference).</p>
+<h3 id="what-each-side-ends-up-with">What each side ends up with</h3>
+<table>
+<thead>
+<tr>
+<th>Position exercised or assigned</th>
+<th>Stock or ETF option (physical)</th>
+<th>Index option (cash)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Long call, exercised</strong></td>
+<td>Pay strike × 100, receive 100 shares</td>
+<td>Receive (settlement − strike) × US$100</td>
+</tr>
+<tr>
+<td><strong>Short call, assigned</strong></td>
+<td>Deliver 100 shares, receive strike × 100. If you did not own the shares you are now <strong>short</strong> 100 shares</td>
+<td>Pay (settlement − strike) × US$100</td>
+</tr>
+<tr>
+<td><strong>Long put, exercised</strong></td>
+<td>Deliver 100 shares, receive strike × 100. If you did not own them you are now short</td>
+<td>Receive (strike − settlement) × US$100</td>
+</tr>
+<tr>
+<td><strong>Short put, assigned</strong></td>
+<td>Pay strike × 100, receive 100 shares (now <strong>long</strong> the stock)</td>
+<td>Pay (strike − settlement) × US$100</td>
+</tr>
+</tbody>
+</table>
+<p>These positions after exercise and assignment are called <strong>deliverables</strong>. A short call assigned without owning the stock leaves you with a short stock position that carries borrowing costs and unlimited risk, and your broker may close it for you if you lack margin.</p>
+<h2 id="automatic-exercise-at-expiry-exercise-by-exception">Automatic exercise at expiry: exercise by exception</h2>
+<p>At expiry OCC applies <strong>exercise by exception</strong> ("ex-by-ex"): any expiring equity or ETF option that is <strong>in the money by at least US$0.01</strong> per share, based on the closing price, is exercised automatically unless the clearing member instructs otherwise. Options in the money by less than that are not exercised automatically <sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<p>Holders can override ex-by-ex by giving their broker a <strong>contrary exercise advice (CEA)</strong>: either "do not exercise" an option that would be auto-exercised, or "exercise" one that would not be. The industry deadline for final exercise decisions is <strong>5:30 pm ET</strong> on expiration day; many brokers set an earlier internal deadline <sup class="cite"><a href="#src-5">[5]</a></sup>. Since the move to T+1, OCC no longer accepts late exercise submissions <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Automatic exercise can create a large share position you did not plan for. An in-the-money XYZ 100 call auto-exercised at expiry means paying US$10,000 for 100 shares. If you do not have the cash or margin, your broker may sell positions to cover, possibly at a bad price on Monday's open. Close or roll in-the-money options before expiry unless you intend to exercise.</p>
+</blockquote>
+<figure><a href="images/m07-expiry-timeline.png"><img src="images/m07-expiry-timeline.png" alt="Expiration-day timeline in US Eastern and Perth time" loading="lazy"></a><figcaption>Key expiration-day times for standard US equity options, shown in US Eastern Time and the equivalent Perth (AWST) time during US standard time. <a href="images/m07-expiry-timeline.svg">SVG</a></figcaption></figure>
+<h2 id="pin-risk">Pin risk</h2>
+<p><strong>Pin risk</strong> arises when the underlying closes at or very near a short option's strike on expiration day. The writer cannot know whether holders will exercise, because:</p>
+<ul>
+<li>the closing price can move in after-hours trading before the 5:30 pm ET decision deadline, and news after the close can change holders' decisions;</li>
+<li>holders can submit contrary instructions, so an option slightly out of the money may still be exercised and one slightly in the money may be abandoned.</li>
+</ul>
+<p>The writer may discover over the weekend that they hold an unexpected long or short stock position, and the stock can gap when the market reopens on Monday (late Monday night or early Tuesday morning in Perth). Cash-settled European index options such as SPX do not carry this physical-delivery pin risk, though a PM-settled index option can still finish just in or out of the money.</p>
+<figure><a href="images/m07-pin-risk.png"><img src="images/m07-pin-risk.png" alt="Pin risk near the strike" loading="lazy"></a><figcaption>When the stock closes within a few cents of the strike, assignment is uncertain until after the decision deadline. The safest approach is to close short options before expiry. <a href="images/m07-pin-risk.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> The cheapest way to manage pin risk is to buy back short options that are near the money before the close on expiration day, even if they look likely to expire worthless.</p>
+</blockquote>
+<h2 id="early-exercise-basics">Early exercise basics</h2>
+<p>Because US stock and ETF options are American-style, a holder can exercise any time before expiry. Usually that makes no sense: exercising throws away the option's extrinsic value, and selling the option would raise more money. Early exercise is rational mainly in two situations:</p>
+<ul>
+<li><strong>Calls just before an ex-dividend date.</strong> A call holder does not receive the dividend. If the dividend exceeds the remaining extrinsic value of an in-the-money call (more precisely, the value of the equivalent put), it can pay to exercise the day before the stock goes ex-dividend to capture it. Call writers on dividend-paying stocks therefore face higher early assignment risk on the last trading day before the ex-date.</li>
+<li><strong>Deep in-the-money puts.</strong> A deep ITM put has little extrinsic value. Exercising early gets the strike price in cash now, which can then earn interest. When interest rates are meaningful, this interest can outweigh the remaining time value.</li>
+</ul>
+<p>Level 2 covers the maths of early exercise. For now remember: <strong>if you write American-style options, assignment can happen at any time</strong>, most often when the option is deep in the money with little time value left or just before an ex-dividend date.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Exercise notices go from broker to OCC; OCC randomly assigns clearing members, which allocate to customers by a random or FIFO method.</li>
+<li>At expiry, equity options at least US$0.01 in the money are exercised automatically unless a contrary instruction is given by the 5:30 pm ET deadline (or the broker's earlier cut-off).</li>
+<li>Pin risk is the uncertainty of assignment when the stock closes near the strike; close near-the-money short options before expiry.</li>
+<li>Early exercise is mainly a concern for calls before ex-dividend dates and deep in-the-money puts.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m07-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-2">FINRA, <em>Rule 2360. Options</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360">https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360</a> (accessed 17 December 2026).</li><li id="src-3">FINRA, <em>Options Allocation of Exercise Assignment Notices</em>, <a href="https://www.finra.org/filing-reporting/regulatory-filing-systems/options-allocation-exercise-assignment-notices">https://www.finra.org/filing-reporting/regulatory-filing-systems/options-allocation-exercise-assignment-notices</a> (accessed 17 December 2026).</li><li id="src-4">The Options Clearing Corporation, <em>Information Memo #54618: Elimination of Late Exercise Process (T+1)</em>, <a href="https://infomemo.theocc.com/infomemos?number=54618">https://infomemo.theocc.com/infomemos?number=54618</a> (accessed 17 December 2026).</li><li id="src-5">FINRA, <em>Information Notice, 3 February 2021: options expiration and exercise cut-off times</em>, <a href="https://www.finra.org/rules-guidance/notices/information-notice-020321">https://www.finra.org/rules-guidance/notices/information-notice-020321</a> (accessed 17 December 2026).</li><li id="src-6">The Options Clearing Corporation, <em>OCC Rules, Rule 805 (expiration exercise procedure)</em>, <a href="https://www.theocc.com/getcontentasset/9d3854cd-b782-450f-bcf7-33169b0576ce/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/occrules.pdf">https://www.theocc.com/getcontentasset/9d3854cd-b782-450f-bcf7-33169b0576ce/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/occrules.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-06-expiry-payoffs-and-pl-diagrams/lesson.html">&larr; Module 6: Expiry payoffs and P&amp;L diagrams</a><a class="next" href="../module-08-market-structure-and-order-handling/lesson.html">Module 8: Market structure and order handling &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US Options Course | Options21</title>
+<meta name="description" content="Options21 course on US listed options for Australian traders">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+<style>.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}.stat{background:var(--p1);border:1px solid var(--bd);border-top:3px solid var(--gold);border-radius:10px;padding:14px 12px;text-align:center}.stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold2);line-height:1.1}.stat span{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--g1)}a.card{display:block;color:var(--tx);transition:border-color .15s}a.card:hover{text-decoration:none;border-color:var(--gold)}a.card h3{color:var(--gold2)}</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+
+<div class="kicker">Options21 &middot; Options course</div><h1>US listed options, <em>from first call to professional volatility trading</em></h1><p class="lede">A structured course in ten levels, plus a US regulatory, tax and practical module and a capstone: roughly 140 to 170 learning hours. Built for Australian traders using the world's deepest options market: US-listed stock, ETF and index options cleared by OCC and traded on Cboe and other US exchanges. Every level includes written lessons, colourful diagrams, narrated explainer videos, slides with speaker notes and an assessment.</p>
+<h2>Course at a glance</h2><div class="stats"><div class="stat"><b>98</b><span>modules</span></div><div class="stat"><b>514</b><span>diagrams</span></div><div class="stat"><b>99</b><span>narrated videos</span></div><div class="stat"><b>12</b><span>AI presenter intros</span></div><div class="stat"><b>821</b><span>slides</span></div><div class="stat"><b>80</b><span>strategy cards</span></div><div class="stat"><b>34</b><span>interactive tools</span></div><div class="stat"><b>360</b><span>quiz and exam questions</span></div><div class="stat"><b>65</b><span>worked exercises</span></div><div class="stat"><b>150,000+</b><span>words</span></div></div>
+<h2>Levels</h2><div class="cards"><a class="card" href="level-01/index.html"><div class="kicker">Level 1 &middot; Foundation &middot; 10-12 hours</div><h3>Foundations</h3><p>Read a US option contract and an option chain, decode OCC symbols, draw expiry payoffs, and explain exercise and assignment.</p></a><a class="card" href="level-02/index.html"><div class="kicker">Level 2 &middot; Foundation &middot; 14-16 hours</div><h3>Pricing and volatility</h3><p>Explain every pricing input, apply put-call parity, price options on a binomial tree and with Black-Scholes, and read a volatility surface and the VIX.</p></a><a class="card" href="level-03/index.html"><div class="kicker">Level 3 &middot; Intermediate &middot; 18-22 hours</div><h3>The Greeks</h3><p>Compute and interpret first, second and third order Greeks for a single option and a whole book, and decompose P&amp;L into Greek contributions.</p></a><a class="card" href="level-04/index.html"><div class="kicker">Level 4 &middot; Intermediate &middot; 12-14 hours</div><h3>Single-leg and stock-plus-option strategies</h3><p>Run long and short calls and puts, covered calls, cash-secured puts, protective puts and collars end to end, taught on a common 10-point strategy card.</p></a><a class="card" href="level-05/index.html"><div class="kicker">Level 5 &middot; Intermediate &middot; 12-14 hours</div><h3>Vertical and directional spreads</h3><p>Build, price and manage debit, credit, ratio and backspreads, and place them as US complex orders.</p></a><a class="card" href="level-06/index.html"><div class="kicker">Level 6 &middot; Advanced &middot; 16-18 hours</div><h3>Volatility and time strategies</h3><p>Trade straddles, strangles, butterflies, condors, calendars and diagonals against an implied-volatility view.</p></a><a class="card" href="level-07/index.html"><div class="kicker">Level 7 &middot; Advanced &middot; 18-22 hours</div><h3>Advanced and specialist structures</h3><p>Use arbitrage structures, skew and term structure trades, and index, ETF, futures, VIX, long-dated and FLEX options.</p></a><a class="card" href="level-08/index.html"><div class="kicker">Level 8 &middot; Advanced &middot; 16-20 hours</div><h3>Options in investment portfolios</h3><p>Design overwriting, put-writing, hedging, stock replacement and exposure-management programs for a whole portfolio, benchmarked to Cboe strategy indices.</p></a><a class="card" href="level-09/index.html"><div class="kicker">Level 9 &middot; Advanced &middot; 14-18 hours</div><h3>Trade management, margin and risk</h3><p>Write a trading plan; size, adjust, roll and margin positions under Reg T, FINRA Rule 4210 and portfolio margin; stress-test a book.</p></a><a class="card" href="level-10/index.html"><div class="kicker">Level 10 &middot; Professional &middot; 14-18 hours</div><h3>Professional volatility trading and market structure</h3><p>Gamma scalp, read dealer positioning and flow, model and arbitrage a volatility surface, and backtest strategies.</p></a><a class="card" href="module-us/index.html"><div class="kicker">US module &middot; All stages &middot; 6-8 hours</div><h3>US regulatory, tax and practical module</h3><p>Apply US product specifications, options approval levels, Reg T, intraday and portfolio margin and FINRA rules, plus the practicalities and high-level tax points for Australian residents.</p></a><a class="card" href="capstone/index.html"><div class="kicker">Capstone &middot; Professional &middot; 10-15 hours</div><h3>Capstone and final assessment</h3><p>Present a full portfolio overlay plan with a 10-year backtest, a 12-week paper trading record and an oral defence, and sit the 40-question final exam.</p></a></div>
+<h2>How to use the course</h2><p>Start with Level 1 and work through the levels in order. Study the US regulatory, tax and practical module alongside Levels 1 to 9, and finish with the capstone and final assessment. Each level opens with a short AI-generated presenter introduction, and each module has a narrated video and downloadable slides.</p>
+<h2>Interactive tools</h2><p>Each level has its own interactive tools, linked from its level page. These Level 1 tools are also available from the course home:</p><div class="resources"><a href="tools/occ-symbol-decoder.html">&#9881; OCC symbol decoder</a><a href="tools/payoff-builder.html">&#9881; Payoff diagram builder</a><a href="tools/option-chain-explorer.html">&#9881; Option chain explorer</a></div>
+<h2>Before you start</h2><p>Options are complex and risky. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document"><em>Characteristics and Risks of Standardized Options</em></a> alongside Level 1. Recommended core text: Lawrence G. McMillan, <em>Options as a Strategic Investment</em>.</p><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

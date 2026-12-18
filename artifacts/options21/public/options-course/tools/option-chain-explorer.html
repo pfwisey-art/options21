@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Option chain explorer | Options21</title><meta name="description" content="An illustrative option chain priced with Black-Scholes: explore moneyness, intrinsic and extrinsic value, spreads and OCC symbols">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+
+<div class="lab">Interactive tool</div><h1>Option chain <em>explorer</em></h1>
+<p>This chain is generated from the Black-Scholes model with the inputs you choose, so you can see how moneyness, time and volatility drive prices. It is a teaching model, not market data: real chains have volatility skews, dividends and wider spreads in illiquid series. Click any row to decode it.</p>
+<div class="panel"><div class="row">
+<label>Root<input id="root" value="SPY" size="6" class="mono"></label><label>Underlying price<input id="S" type="number" value="600" step="0.5" style="width:100px"></label>
+<label>Days to expiry<input id="days" type="number" value="30" min="0" style="width:80px"></label><label>Implied vol %<input id="iv" type="number" value="18" step="0.5" style="width:80px"></label>
+<label>Rate %<input id="r" type="number" value="4" step="0.05" style="width:80px"></label><label>Strike step<input id="step" type="number" value="5" step="0.5" style="width:80px"></label>
+<label>Half-spread % of mid<input id="hs" type="number" value="0.5" step="0.1" style="width:80px"></label><label><span><input id="skew" type="checkbox" checked> Typical index skew</span></label></div></div>
+<div class="panel" style="overflow-x:auto"><table id="chain"></table></div>
+<div class="panel" id="detail"><p class="muted">Click a call or put price to see its details.</p></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function bs(S,K,T,r,v,kind,q){q=q||0;if(T<=0){return kind==="call"?Math.max(S-K,0):Math.max(K-S,0)}var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r-q+v*v/2)*T)/(v*sq),d2=d1-v*sq;
+ if(kind==="call")return S*Math.exp(-q*T)*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2);return K*Math.exp(-r*T)*ncdf(-d2)-S*Math.exp(-q*T)*ncdf(-d1)}
+function bsDelta(S,K,T,r,v,kind){if(T<=0)return kind==="call"?(S>K?1:0):(S<K?-1:0);var d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*Math.sqrt(T));return kind==="call"?ncdf(d1):ncdf(d1)-1}
+function money(x,dp){dp=dp===undefined?0:dp;var s=Math.abs(x).toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp});return (x<0?"-$":"$")+s}
+function pad(n,w){n=String(n);while(n.length<w)n="0"+n;return n}
+
+function iv(K,S){var base=(+document.getElementById("iv").value||18)/100;if(!document.getElementById("skew").checked)return base;var m=K/S-1;return Math.max(0.03,base-0.35*m+1.2*m*m)}
+function tick(p){return p<3?0.01:0.05}
+function q(mid){var hs=Math.max(0.01,mid*(+document.getElementById("hs").value||0)/100);var t=tick(mid);var b=Math.max(0,Math.floor((mid-hs)/t)*t),a=Math.ceil((mid+hs)/t)*t;if(a<=b)a=b+t;return [b,a]}
+var rows=[];
+function gen(){var S=+document.getElementById("S").value,d=+document.getElementById("days").value,r=(+document.getElementById("r").value||0)/100,st=+document.getElementById("step").value||5,T=d/365;
+ var c0=Math.round(S/st)*st;rows=[];for(var i=-8;i<=8;i++){var K=c0+i*st;if(K<=0)continue;var v=iv(K,S),row={K:K,v:v};
+ ["call","put"].forEach(function(k){var mid=bs(S,K,T,r,v,k),ba=q(mid);row[k]={mid:mid,bid:ba[0],ask:ba[1],delta:bsDelta(S,K,T,r,v,k),intr:k==="call"?Math.max(S-K,0):Math.max(K-S,0)}});rows.push(row)}
+ var h='<thead><tr><th>Delta</th><th>Bid</th><th>Ask</th><th>Intrinsic</th><th>Extrinsic</th><th style="text-align:center">Strike</th><th>Bid</th><th>Ask</th><th>Intrinsic</th><th>Extrinsic</th><th>Delta</th><th>IV</th></tr></thead><tbody>';
+ rows.forEach(function(rw,i){var c=rw.call,p=rw.put,cs=rw.K<S?' style="background:rgba(34,197,94,.10)"':"",ps=rw.K>S?' style="background:rgba(34,197,94,.10)"':"";
+  h+='<tr><td'+cs+'>'+c.delta.toFixed(2)+'</td><td'+cs+'><a href="#" data-i="'+i+'" data-k="call">'+c.bid.toFixed(2)+'</a></td><td'+cs+'><a href="#" data-i="'+i+'" data-k="call">'+c.ask.toFixed(2)+'</a></td><td'+cs+'>'+c.intr.toFixed(2)+'</td><td'+cs+'>'+Math.max(c.mid-c.intr,0).toFixed(2)+'</td><td style="text-align:center;color:#F59E0B;font-weight:600">'+rw.K+'</td><td'+ps+'><a href="#" data-i="'+i+'" data-k="put">'+p.bid.toFixed(2)+'</a></td><td'+ps+'><a href="#" data-i="'+i+'" data-k="put">'+p.ask.toFixed(2)+'</a></td><td'+ps+'>'+p.intr.toFixed(2)+'</td><td'+ps+'>'+Math.max(p.mid-p.intr,0).toFixed(2)+'</td><td'+ps+'>'+p.delta.toFixed(2)+'</td><td>'+(rw.v*100).toFixed(1)+'%</td></tr>'});
+ document.getElementById("chain").innerHTML=h+'</tbody>'}
+document.getElementById("chain").addEventListener("click",function(e){var a=e.target.closest("a");if(!a)return;e.preventDefault();var rw=rows[+a.dataset.i],k=a.dataset.k,o=rw[k],S=+document.getElementById("S").value,d=+document.getElementById("days").value;
+ var exp=new Date();exp.setDate(exp.getDate()+d);var root=(document.getElementById("root").value.toUpperCase()+"      ").slice(0,6);
+ var sym=root+pad(exp.getFullYear()%100,2)+pad(exp.getMonth()+1,2)+pad(exp.getDate(),2)+(k==="call"?"C":"P")+pad(Math.round(rw.K*1000),8);
+ var mny=Math.abs(rw.K-S)<1e-9?"At the money":((k==="call"?S>rw.K:S<rw.K)?"In the money":"Out of the money");var mid=(o.bid+o.ask)/2,spr=o.ask-o.bid;
+ document.getElementById("detail").innerHTML='<h2 style="margin-top:0">'+document.getElementById("root").value.toUpperCase()+" "+rw.K+" "+k+'</h2><div class="stats"><div class="stat"><span class="lab">OCC symbol</span><b style="font-size:15px">'+sym.replace(/ /g,"&nbsp;")+'</b></div><div class="stat"><span class="lab">Moneyness</span><b>'+mny+'</b></div><div class="stat"><span class="lab">Mid (per contract)</span><b>'+money(mid*100)+'</b></div><div class="stat"><span class="lab">Intrinsic / extrinsic</span><b>'+o.intr.toFixed(2)+" / "+Math.max(mid-o.intr,0).toFixed(2)+'</b></div><div class="stat"><span class="lab">Spread cost (round trip)</span><b>'+money(spr*100)+" ("+(spr/mid*100).toFixed(1)+'%)</b></div><div class="stat"><span class="lab">Delta</span><b>'+o.delta.toFixed(3)+'</b></div></div><p class="muted">Expiry date assumes '+d+' calendar days from today; real expiries fall on listed dates (usually Fridays, or daily for SPX/SPY/QQQ). Buying at the ask and selling at the bid immediately would cost the spread.</p>'});
+document.addEventListener("input",gen);document.addEventListener("change",gen);gen();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>
