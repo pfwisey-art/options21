@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamma scalping simulator | Options21</title><meta name="description" content="Simulate delta-hedged long or short straddles and compare the P&L with the realised-versus-implied identity">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; Level 10, Module 2</div><h1>Gamma <em>scalping</em> simulator</h1>
+<p>Buy (or sell) at-the-money straddles at one implied volatility, let the stock move at another, and hedge delta on a schedule or a delta band. The simulator runs many random months and compares the hedged P&L with the identity &frac12;&Gamma;S&sup2;(&sigma;&sup2;<sub>realised</sub> &minus; &sigma;&sup2;<sub>implied</sub>)&Delta;t. Illustrative, zero interest rate.</p>
+<div class="panel"><div class="row">
+<label>Position<select id="side"><option value="1">Long straddles</option><option value="-1">Short straddles</option></select></label>
+<label>Stock price<input id="S" type="number" value="100"></label><label>Implied vol %<input id="iv" type="number" value="20"></label><label>Realised vol %<input id="rv" type="number" value="30"></label>
+<label>Trading days<input id="days" type="number" value="21"></label><label>Straddles<input id="n" type="number" value="10"></label>
+<label>Hedging rule<select id="rule"><option value="time">Fixed times per day</option><option value="band">Delta band</option></select></label>
+<label>Hedges per day<input id="hpd" type="number" value="1" min="1" max="16"></label><label>Delta band (shares)<input id="band" type="number" value="50"></label>
+<label>Cost per share traded $<input id="cost" type="number" value="0.01" step="0.005"></label><label>Paths<input id="paths" type="number" value="300" max="2000"></label>
+<button onclick="run()">Run</button></div></div>
+<div class="stats" id="stats"></div><div class="panel"><canvas id="c1" width="900" height="320" style="width:100%;max-width:900px"></canvas></div><div class="panel"><canvas id="c2" width="900" height="320" style="width:100%;max-width:900px"></canvas></div><p class="muted" id="note"></p>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function d1f(S,K,T,r,v){return (Math.log(S/K)+(r+v*v/2)*T)/(v*Math.sqrt(T))}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=d1f(S,K,T,r,v),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function delta(S,K,T,r,v,kind){if(T<=0)return kind==="call"?(S>K?1:0):(S<K?-1:0);var d=ncdf(d1f(S,K,T,r,v));return kind==="call"?d:d-1}
+function gamma(S,K,T,r,v){if(T<=0)return 0;return npdf(d1f(S,K,T,r,v))/(S*v*Math.sqrt(T))}
+function money(x,dp){dp=dp||0;return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+function $(id){return document.getElementById(id)}
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(u){var a=u(),b=u();return Math.sqrt(-2*Math.log(a||1e-12))*Math.cos(2*Math.PI*b)}
+var COLS={gold:"#e0b252",teal:"#3fb8af",red:"#e0605a",green:"#62c370",violet:"#a98be0",grey:"#8a93a6"};
+function plot(id,series,o){o=o||{};var c=$(id),x=c.getContext("2d"),W=c.width,H=c.height,L=64,R=16,Tp=16,B=40;x.clearRect(0,0,W,H);
+var xs=[],ys=[];series.forEach(function(s){s.x.forEach(function(v){xs.push(v)});s.y.forEach(function(v){if(isFinite(v))ys.push(v)})});(o.hy||[]).forEach(function(v){ys.push(v)});
+var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);if(y0===y1){y0-=1;y1+=1}var pad=(y1-y0)*0.06;y0-=pad;y1+=pad;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return H-B-(v-y0)/(y1-y0)*(H-B-Tp)}
+x.strokeStyle="#39404f";x.fillStyle="#9aa3b5";x.font="12px sans-serif";x.lineWidth=1;
+for(var i=0;i<=4;i++){var yv=y0+(y1-y0)*i/4;x.beginPath();x.moveTo(L,Y(yv));x.lineTo(W-R,Y(yv));x.stroke();x.fillText((o.fy||function(v){return v.toFixed(2)})(yv),4,Y(yv)+4)}
+for(i=0;i<=4;i++){var xv=x0+(x1-x0)*i/4;x.fillText((o.fx||function(v){return v.toFixed(2)})(xv),X(xv)-14,H-B+18)}
+if(o.xl)x.fillText(o.xl,W/2-40,H-6);
+(o.hy||[]).forEach(function(v){x.strokeStyle=COLS.grey;x.setLineDash([4,4]);x.beginPath();x.moveTo(L,Y(v));x.lineTo(W-R,Y(v));x.stroke();x.setLineDash([])});
+(o.vx||[]).forEach(function(v){x.strokeStyle=COLS.teal;x.setLineDash([4,4]);x.beginPath();x.moveTo(X(v),Tp);x.lineTo(X(v),H-B);x.stroke();x.setLineDash([])});
+series.forEach(function(s,j){x.strokeStyle=x.fillStyle=COLS[s.c]||s.c;x.lineWidth=2;if(s.bar){var w=(W-L-R)/s.x.length*0.9;s.x.forEach(function(v,i){x.fillRect(X(v)-w/2,Y(Math.max(s.y[i],0)),w,Math.abs(Y(s.y[i])-Y(0)))})}else{x.beginPath();s.x.forEach(function(v,i){if(i)x.lineTo(X(v),Y(s.y[i]));else x.moveTo(X(v),Y(s.y[i]))});x.stroke()}
+if(s.n){x.fillText(s.n,L+10+j*190,Tp+14)}})}
+function sim(u,o,keep){var K=o.S,T=o.days/252,steps=o.days*16,dt=T/steps,S=o.S,iv=o.iv,q=o.n*100*o.side;
+var prem=(bs(S,K,T,0,iv,"call")+bs(S,K,T,0,iv,"put"))*q,hedge=-(delta(S,K,T,0,iv,"call")+delta(S,K,T,0,iv,"put"))*q,cash=-prem-hedge*S,costs=Math.abs(hedge)*o.cost,pred=0,path=[0],pp=[0],every=16/o.hpd;
+for(var i=1;i<=steps;i++){var tl=T-(i-1)*dt,g=gamma(S,K,tl,0,iv)*2*q,S1=S*Math.exp(-0.5*o.rv*o.rv*dt+o.rv*Math.sqrt(dt)*gauss(u)),ret=Math.log(S1/S);pred+=0.5*g*S*S*(ret*ret-iv*iv*dt);S=S1;var tr=T-i*dt;
+var tgt=-(delta(S,K,tr,0,iv,"call")+delta(S,K,tr,0,iv,"put"))*q;var doit=o.rule==="time"?(i%Math.round(every)===0):(Math.abs(tgt-hedge)>o.band);
+if(doit||i===steps){cash-=(tgt-hedge)*S;costs+=Math.abs(tgt-hedge)*o.cost;hedge=tgt}
+if(keep&&i%16===0){var val=(bs(S,K,tr,0,iv,"call")+bs(S,K,tr,0,iv,"put"))*q;path.push(cash+hedge*S+val-costs);pp.push(pred)}}
+var fin=(Math.max(S-K,0)+Math.max(K-S,0))*q+cash+hedge*S-costs;return {pnl:fin,pred:pred,costs:costs,path:path,pp:pp,prem:prem}}
+function run(){var o={side:+$("side").value,S:+$("S").value,iv:$("iv").value/100,rv:$("rv").value/100,days:+$("days").value,n:+$("n").value,rule:$("rule").value,hpd:+$("hpd").value,band:+$("band").value,cost:+$("cost").value};
+var N=Math.min(+$("paths").value,2000),u=rng(42),res=[];for(var i=0;i<N;i++)res.push(sim(u,o,i===0));
+var p=res.map(function(r){return r.pnl}),m=p.reduce(function(a,b){return a+b},0)/N,sd=Math.sqrt(p.reduce(function(a,b){return a+(b-m)*(b-m)},0)/N),pr=res.reduce(function(a,r){return a+r.pred},0)/N,co=res.reduce(function(a,r){return a+r.costs},0)/N,win=p.filter(function(v){return v>0}).length/N;
+var g0=gamma(o.S,o.S,o.days/252,0,o.iv)*2*o.n*100*o.side,d0=0.5*g0*o.S*o.S*(o.rv*o.rv-o.iv*o.iv)/252;
+$("stats").innerHTML="<div class=stat>Premium "+(o.side>0?"paid":"received")+"<b>"+money(Math.abs(res[0].prem))+"</b></div><div class=stat>Identity, day 1<b>"+money(d0)+"</b></div><div class=stat>Average hedged P&L<b>"+money(m)+"</b></div><div class=stat>Std deviation<b>"+money(sd)+"</b></div><div class=stat>Average identity total<b>"+money(pr)+"</b></div><div class=stat>Average costs<b>"+money(co)+"</b></div><div class=stat>Share of paths profitable<b>"+(win*100).toFixed(0)+"%</b></div>";
+var days=res[0].path.map(function(_,i){return i});plot("c1",[{x:days,y:res[0].path,c:"teal",n:"Hedged P&L, path 1"},{x:days,y:res[0].pp,c:"violet",n:"Identity (cumulative)"}],{xl:"Trading day",fx:function(v){return v.toFixed(0)},fy:function(v){return money(v)},hy:[0]});
+var lo=Math.min.apply(null,p),hi=Math.max.apply(null,p),nb=30,w=(hi-lo)/nb||1,h=new Array(nb).fill(0);p.forEach(function(v){h[Math.min(nb-1,Math.floor((v-lo)/w))]++});
+plot("c2",[{x:h.map(function(_,i){return lo+(i+0.5)*w}),y:h,c:"gold",bar:true,n:"Distribution of month-end hedged P&L"}],{xl:"P&L ($)",fx:function(v){return money(v)},fy:function(v){return v.toFixed(0)},vx:[0]});
+$("note").textContent="Paths simulated at "+(o.rv*100)+"% volatility with 16 time steps per day; the identity is summed over each step using that path's squared returns. Random seed fixed, so results repeat."}
+run();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

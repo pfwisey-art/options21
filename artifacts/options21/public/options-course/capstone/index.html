@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone &amp; Final Assessment | Options21</title>
+<meta name="description" content="Options21 US Listed Options Course Capstone: portfolio overlay policy, 10-year backtest, 12-week paper trading journal, oral defence, and 40-question final exam.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../index.html">Course</a> &rsaquo; Capstone</nav>
+<div class="kicker">Professional Stage &middot; 10-15 Hours &middot; Graduation Assessment</div><h1>Capstone &amp; <em>Final Assessment</em></h1><p class="lede">Graduation proves you can both design an institutional-grade US equity option overlay policy and manage a 12-week volatility trading book reconciled to the Greeks under a written plan.</p><div class="objectives"><h3>Graduation Requirements</h3><ul><li><strong>Part 1 (35 marks):</strong> Written portfolio overlay policy &amp; 10-year backtest for a US$1M US equity portfolio held by an Australian investor, benchmarked against Cboe strategy indices and SPX (price-index only).</li><li><strong>Part 2 (35 marks):</strong> 12-week paper trading record (&ge;30 closed trades across Levels 4-7) with daily-integrated Greek P&amp;L attribution, Cboe/FINRA Rule 4210 margin tracking, and adjustment log.</li><li><strong>Part 3 (15 marks):</strong> 20-minute oral defence of 3 trades (including 1 losing trade) evaluated on decision quality and Greeks.</li><li><strong>Part 4 (15 marks):</strong> Comprehensive 40-question final exam spanning all levels (80% pass mark: 32/40).</li></ul></div><h2>Presenter Introduction <span style="font-size:14px;color:var(--muted);font-family:DM Sans,sans-serif">(AI-generated presenter)</span></h2><p style="font-size:14px;color:var(--muted)">Disclosure: The 15-second presenter introduction clip below features an <strong>AI-generated presenter</strong>. A full <a href="presenter-script.md">human presenter script</a> is also included.</p><div class="video"><video controls preload="metadata" poster="media/presenter-poster.png" playsinline><source src="media/presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Capstone Presenter Introduction (15 seconds) · AI-generated presenter</div></div><h2>Animated Capstone Walkthrough</h2><div class="video"><video controls preload="metadata" poster="media/capstone-poster.png" playsinline><track kind="captions" src="media/capstone-captions.vtt" srclang="en" label="English" default><source src="media/capstone-walkthrough.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/capstone-walkthrough.mp4">Download the video</a>.</video><div class="vcap">Completing the Options21 Capstone · Narrated animated walkthrough with captions</div><details class="transcript"><summary>Read the transcript</summary><h1 id="narration-script-capstone-overview-walkthrough">Narration script: Capstone Overview Walkthrough</h1>
+<p>Voice-over for the animated explainer <em>Completing the Options21 Capstone</em> (media/capstone-walkthrough.mp4). Total running time 105 seconds. Narration recorded with Microsoft Edge neural TTS (en-AU-WilliamNeural).</p>
+<table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Scene</th>
+<th>Narration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00</td>
+<td>1</td>
+<td>Welcome to the Options21 Capstone. Graduation proves two professional skills: designing a portfolio option overlay policy, and running a disciplined twelve-week volatility trading book.</td>
+</tr>
+<tr>
+<td>0:12</td>
+<td>2</td>
+<td>The Capstone has four assessed parts: thirty-five marks for the portfolio overlay plan and ten-year backtest, thirty-five for the twelve-week paper trading journal, fifteen for a twenty-minute oral defence, and fifteen for the forty-question final exam.</td>
+</tr>
+<tr>
+<td>0:27</td>
+<td>3</td>
+<td>In Part One, you write an institutional-style overlay policy for a one-million-dollar US equity portfolio held by an Australian investor, using Cboe XSP index options, and backtest it over ten years against Cboe benchmarks.</td>
+</tr>
+<tr>
+<td>0:42</td>
+<td>4</td>
+<td>In our worked model from December 2016 to December 2026, combining a fifty percent monthly thirty-delta call overwrite with quarterly ten percent out-of-the-money puts cut maximum drawdown from minus thirty-three point nine percent to minus twenty-three point three percent.</td>
+</tr>
+<tr>
+<td>0:58</td>
+<td>5</td>
+<td>For an Australian investor holding unhedged US equities, a weaker Australian dollar added one point two two percent per year and cushioned equity selloffs. Remember: SPX is a price index excluding dividends, whereas Cboe strategy indices reinvest dividends.</td>
+</tr>
+<tr>
+<td>1:15</td>
+<td>6</td>
+<td>In Part Two, you log at least thirty paper trades across Levels Four to Seven over twelve weeks, reconciling daily Greek P&amp;L attribution and staying inside Cboe and FINRA Rule 4210 margin limits.</td>
+</tr>
+<tr>
+<td>1:29</td>
+<td>7</td>
+<td>In Part Three, you defend three trades—including one loss—in terms of decision quality and Greeks, then pass the forty-question final exam at eighty percent or higher. Download the templates, explore the model submission, and begin.</td>
+</tr>
+</tbody>
+</table></details></div><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint, 13 slides)</a><a href="media/capstone-narration.mp3">&#9835; Narration Audio (MP3)</a><a href="narration.md">Narration Script</a><a href="presenter-script.md">Presenter Script</a><a href="tools/overlay-backtest-explorer.html">&#9881; Overlay &amp; XSP Explorer</a></div><h2>Capstone Components &amp; Final Exam</h2><div class="cards"><a class="card" href="overlay-plan-brief.html"><h3>Part 1-3 · Capstone Brief</h3><p>Complete instructions for the US$1M portfolio overlay policy, 10-year Cboe benchmark backtest, 12-week paper trading record (30+ trades across Levels 4-7), and 20-minute oral defence.</p></a><a class="card" href="model-submission.html"><h3>Worked Model Submission</h3><p>Full Distinction-standard submission built on real Cboe &amp; FRED data to 16 Dec 2026: 10-year overlay backtest, 32 reconciled XSP trades, Greek attribution waterfall, and 3-trade oral defence.</p></a><a class="card" href="rubric.html"><h3>Marking Rubric (100 Marks)</h3><p>Detailed grading bands, criteria across all 4 parts (35 / 35 / 15 / 15), automatic red-flag failure triggers, and oral defence examiner question bank.</p></a><a class="card" href="final-exam.html"><h3>Part 4 · Final Exam (40 Questions)</h3><p>Interactive 40-question exam spanning Levels 1-10 and the US Regulation &amp; Tax module, with 80% pass mark (32/40), level breakdown, and full worked explanations.</p></a><a class="card" href="tools/overlay-backtest-explorer.html"><h3>Interactive Tool · Overlay &amp; XSP Explorer</h3><p>Explore 10 years of real Cboe strategy indices (BXM, BXMD, PUT, PPUT, CLL) vs SPX in USD or AUD, and calculate beta-weighted XSP contract counts.</p></a><a class="card" href="templates/overlay-plan-template.html"><h3>Overlay Plan Fill-in Template</h3><p>Printable &amp; editable HTML policy form, paired with downloadable Word (.docx) and Excel (.xlsx with live sizing &amp; stress-test formulas) templates.</p></a><a class="card" href="templates/paper-trading-journal.html"><h3>12-Week Paper Trading Journal</h3><p>Printable HTML trade log plus downloadable 6-tab Excel workbook (.xlsx with live P&amp;L, Greek attribution, margin &amp; reconciliation formulas) and CSV starter.</p></a></div><h2>Downloadable Templates &amp; Worked Workbooks</h2><div class="resources"><a href="templates/overlay-plan-template.docx">&#128196; Overlay Plan Template (.docx)</a><a href="templates/overlay-plan-template.xlsx">&#128202; Overlay Plan Calculator (.xlsx)</a><a href="templates/overlay-plan-template.html">&#128424; Overlay Plan Form (Printable HTML)</a><a href="templates/paper-trading-journal.xlsx">&#128202; Blank 12-Week Journal (.xlsx, formulas)</a><a href="templates/model-paper-trading-journal.xlsx">&#9989; Worked Model Journal (.xlsx, 32 trades)</a><a href="templates/paper-trading-journal.csv">&#128203; Blank Journal (.csv)</a><a href="templates/model-paper-trading-journal.csv">&#128203; Worked Model Data (.csv)</a><a href="templates/paper-trading-journal.html">&#128424; Printable 12-Week Journal (HTML)</a></div><figure><img src="images/cap-architecture.png" alt="Options21 Capstone graduation architecture flowchart showing the four assessed components"><figcaption>Figure: Capstone 4-part graduation structure (80/100 overall pass mark, no part below 70%).</figcaption></figure><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

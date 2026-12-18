@@ -1,0 +1,73 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:01.867
+Buy an option, hedge its delta,
+
+2
+00:00:01.867 --> 00:00:04.819
+and you no longer care which way the market goes.
+
+3
+00:00:04.819 --> 00:00:09.096
+You care how much it moves compared with what the option price implied.
+
+4
+00:00:09.696 --> 00:00:13.329
+Each time the price moves, gamma changes your delta.
+
+5
+00:00:13.329 --> 00:00:17.521
+Re-hedging means selling after rises and buying after falls.
+
+6
+00:00:17.521 --> 00:00:19.128
+That is gamma scalping.
+
+7
+00:00:19.728 --> 00:00:23.988
+Over a short interval the hedged profit is about one half gamma times S
+
+8
+00:00:23.988 --> 00:00:28.608
+squared, times realised variance minus implied variance, times the time step.
+
+9
+00:00:29.208 --> 00:00:33.169
+Here we are long ten straddles on a one hundred dollar stock at twenty
+
+10
+00:00:33.169 --> 00:00:34.697
+percent implied volatility.
+
+11
+00:00:34.697 --> 00:00:36.395
+If it realises thirty percent,
+
+12
+00:00:36.395 --> 00:00:40.752
+the identity predicts about one hundred and forty dollars a day at the start.
+
+13
+00:00:41.352 --> 00:00:45.071
+Run the simulation and the daily hedged profit tracks the identity,
+
+14
+00:00:45.071 --> 00:00:46.902
+with noise from discrete hedging.
+
+15
+00:00:46.902 --> 00:00:50.232
+The month's total is near the prediction, but not identical.
+
+16
+00:00:50.832 --> 00:00:54.177
+Hedge more often and the noise falls, but costs rise.
+
+17
+00:00:54.177 --> 00:00:56.512
+And gamma is largest near the strike,
+
+18
+00:00:56.512 --> 00:01:01.056
+so a big move far from the strike earns less than the same move near it.

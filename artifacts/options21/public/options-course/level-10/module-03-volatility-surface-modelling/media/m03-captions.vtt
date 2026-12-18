@@ -1,0 +1,65 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:04.802
+An option chain gives you one implied volatility per strike and expiry.
+
+2
+00:00:04.802 --> 00:00:08.928
+Plot them and you get a smile, or for equity indices, a skew.
+
+3
+00:00:09.528 --> 00:00:12.795
+Raw quotes are noisy, so we fit a smooth curve.
+
+4
+00:00:12.795 --> 00:00:15.993
+SVI, the stochastic volatility inspired model,
+
+5
+00:00:15.993 --> 00:00:20.928
+uses five parameters to describe total implied variance across strikes.
+
+6
+00:00:21.528 --> 00:00:23.197
+Where do smiles come from?
+
+7
+00:00:23.197 --> 00:00:27.948
+Stochastic volatility models like Heston let volatility move and correlate
+
+8
+00:00:27.948 --> 00:00:31.608
+negatively with price, which tilts the smile into a skew.
+
+9
+00:00:32.208 --> 00:00:36.326
+Jump models add sudden gaps, which steepen short-dated smiles.
+
+10
+00:00:36.326 --> 00:00:41.109
+Local volatility finds the one volatility function that reproduces every
+
+11
+00:00:41.109 --> 00:00:42.504
+quoted price exactly.
+
+12
+00:00:43.104 --> 00:00:46.232
+A usable surface must be free of arbitrage.
+
+13
+00:00:46.232 --> 00:00:51.396
+Across strikes, the implied probability density must never be negative.
+
+14
+00:00:51.396 --> 00:00:54.888
+Across expiries, total variance must never fall.
+
+15
+00:00:55.488 --> 00:01:00.500
+Here our SVI fit passes both tests: the density stays positive and longer
+
+16
+00:01:00.500 --> 00:01:03.384
+expiries always carry more total variance.

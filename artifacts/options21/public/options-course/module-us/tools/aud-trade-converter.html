@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AUD/USD trade converter | Options21</title><meta name="description" content="Translate US option trades into Australian dollars at the exchange rate on each date">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; US module, Modules 5 and 6</div><h1>AUD/USD <em>trade converter</em></h1>
+<p>List each cash flow of a US options trade in US dollars with the AUD/USD rate for its date (US dollars per A$1). The tool converts each amount to Australian dollars and totals them, as you would for your records. The example loads the covered call from Module 6. General information only: confirm treatment with a registered tax agent.</p>
+<div class="panel"><table id="tbl"><thead><tr><th class=l>Date</th><th class=l>Description</th><th>US$ (+ in, − out)</th><th>AUD/USD</th><th>A$</th><th></th></tr></thead><tbody id="rows"></tbody></table>
+<p><button onclick="add()">Add row</button> <button class="ghost" onclick="example()">Load covered call example</button> <button class="ghost" onclick="clearRows()">Clear</button></p></div>
+<div class="stats" id="stats"></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function money(x,dp){dp=dp||0;return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+function $(id){return document.getElementById(id)}
+function row(d,desc,usd,fx){var tr=document.createElement("tr");tr.innerHTML='<td class=l><input type=date value="'+(d||"")+'"></td><td class=l><input value="'+(desc||"")+'" style="width:100%"></td><td><input type=number step=0.01 value="'+(usd||0)+'" style="width:120px"></td><td><input type=number step=0.0001 value="'+(fx||0.65)+'" style="width:90px"></td><td class=mono></td><td><button class=ghost onclick="this.closest(\'tr\').remove();calc()">×</button></td>';tr.querySelectorAll("input").forEach(function(i){i.oninput=calc});$("rows").appendChild(tr);calc()}
+function add(){row("","",0,0.65)}function clearRows(){$("rows").innerHTML="";calc()}
+function calc(){var tot=0,tu=0;document.querySelectorAll("#rows tr").forEach(function(tr){var i=tr.querySelectorAll("input"),u=+i[2].value,f=+i[3].value,a=f>0?u/f:0;tot+=a;tu+=u;tr.children[4].textContent=money(a,2).replace("$","A$")});
+$("stats").innerHTML="<div class=stat>Net US$<b>"+money(tu,2)+"</b></div><div class=stat>Net A$ (sum of converted flows)<b>"+money(tot,2).replace("$","A$")+"</b></div>"}
+function example(){clearRows();row("2025-08-04","Buy 100 XYZ @ $50",-5000,0.65);row("2026-10-05","Write 1 XYZ 55 call @ 1.60",160,0.66);row("2026-11-12","Dividend US$25 less 15% withholding",21.25,0.65);row("2026-12-11","Assigned: sell 100 XYZ @ $55",5500,0.64)}
+example();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

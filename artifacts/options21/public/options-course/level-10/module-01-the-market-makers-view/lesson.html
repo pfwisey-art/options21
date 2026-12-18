@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: The market maker&#x27;s view | Options21</title>
+<meta name="description" content="Market makers earn a theoretical edge on each trade and then manage the inventory that edge leaves behind. Seeing the market through their eyes explains bid-ask spreads, skew and why dealer gamma matters.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 10: Professional volatility trading and market structure</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 10: Professional volatility trading and market structure &middot; Module 1 of 7</div><h1>The market maker&#x27;s view</h1><p class="lede">Market makers earn a theoretical edge on each trade and then manage the inventory that edge leaves behind. Seeing the market through their eyes explains bid-ask spreads, skew and why dealer gamma matters.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:00</span><span>2 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Define theoretical edge and explain how a market maker captures it</li><li>Explain why inventory risk forces delta hedging</li><li>Describe how market makers manage skew and adjust quotes to flow</li><li>Explain why dealers can be short gamma near popular strikes</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">Edge, inventory and the hedge · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A market maker does not try to predict the market. It quotes both sides, around its own theoretical value, and tries to buy a little below and sell a little above.</p>
+<p>That gap is theoretical edge. Collect five cents of edge on thousands of contracts and it adds up, but only if the inventory left behind does not swamp it.</p>
+<p>Every trade leaves inventory. Unhedged, a few hundred dollars of edge sits on top of thousands of dollars of directional risk.</p>
+<p>So the market maker hedges delta straight away, usually with the underlying or futures. The hedged book's profit clusters around the edge it collected.</p>
+<p>When customers persistently buy one kind of option, such as index puts for protection, dealers end up short them and raise those volatilities. That is part of the skew.</p>
+<p>And when customers sell options at popular strikes, dealers end up long gamma there. When customers buy, dealers are short gamma and must chase the market to stay hedged.</p></details></div><h2 id="why-the-professionals-view-matters">Why the professional's view matters</h2>
+<p>Every listed option trade you place has someone on the other side. Most of the time that someone is a <strong>market maker</strong>: a firm that has committed to the exchange to quote bids and offers continuously in a set of option classes. Cboe's rules require appointed market makers to keep quoting within defined widths and for a set share of the trading day <sup class="cite"><a href="#src-1">[1]</a></sup>. Understanding how that firm thinks explains a great deal about option prices: why spreads widen, why skew exists, and why option sellers as a group have tended to be paid.</p>
+<p>A market maker is not trying to predict direction. Its business has three parts:</p>
+<ol>
+<li><strong>Quote around theoretical value.</strong> It prices every series off a volatility surface, then shows a bid a little below and an offer a little above that value.</li>
+<li><strong>Collect theoretical edge.</strong> Each fill at the bid or offer locks in a small expected profit relative to its model, called <strong>edge</strong>.</li>
+<li><strong>Manage the inventory.</strong> Whatever it is filled on becomes a position with delta, gamma, vega and theta. Those risks have to be hedged, offset or priced away.</li>
+</ol>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A market maker's profit comes from edge times volume, less the cost of carrying inventory risk. Direction is a risk to manage, not a bet.</p>
+</blockquote>
+<h2 id="edge-is-small-inventory-risk-is-large">Edge is small; inventory risk is large</h2>
+<p>Take one fill (illustrative, not market data): a customer sells <strong>10 XYZ 100 calls</strong> with XYZ at $100, 30 days to expiry, implied volatility 20%. The market maker buys them <strong>$0.05 below Black-Scholes value</strong>. Its theoretical edge is 0.05 × 100 shares × 10 contracts = <strong>$50</strong>.</p>
+<p>Now ask what one day of price movement does to that $50. We simulated 20,000 one-day outcomes for XYZ at 20% volatility and revalued the position.</p>
+<figure><a href="images/m01-hedged-vs-unhedged.png"><img src="images/m01-hedged-vs-unhedged.png" alt="Histogram comparing one-day P&amp;L of the unhedged and delta-hedged call position" loading="lazy"></a><figcaption>Unhedged, the $50 of edge is swamped by a one-day standard deviation of about $539. Delta-hedged with shares, the spread of outcomes shrinks to about $55 and the average stays near the $50 edge. <a href="images/m01-hedged-vs-unhedged.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Unhedged</strong>, the average one-day result was about $48, but the standard deviation was about <strong>$539</strong>. The edge is invisible inside the noise.</li>
+<li><strong>Delta-hedged</strong> by selling shares against the calls, the average was about $50 and the standard deviation fell to about <strong>$55</strong>.</li>
+</ul>
+<p>That is the market maker's whole method in one chart. Hedging does not create the profit; the edge does. Hedging removes enough of the directional noise that the edge can be collected reliably across thousands of trades <sup class="cite"><a href="#src-2">[2]</a></sup> <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Delta of a 30-day at-the-money call at 20% volatility is about 0.53. Ten contracts carry 0.53 × 100 × 10 ≈ 530 deltas. The market maker sells about 530 XYZ shares. What remains is mostly gamma and vega risk, which it manages at the book level rather than trade by trade.</p>
+</blockquote>
+<h2 id="what-the-remaining-risks-cost">What the remaining risks cost</h2>
+<p>After delta hedging, a market maker still carries:</p>
+<ul>
+<li><strong>Gamma.</strong> Long options gain from movement; short options lose from it. A book that is net short gamma must buy after rallies and sell after falls to stay hedged, locking in small losses each time.</li>
+<li><strong>Vega.</strong> A book that is net short options loses when implied volatility rises, often at exactly the moment markets fall.</li>
+<li><strong>Pin and jump risk.</strong> Overnight gaps and expiry-day pinning cannot be hedged continuously.</li>
+</ul>
+<p>Because these risks are real, a market maker who keeps getting filled on one side will <strong>move its quotes</strong>. If customers keep buying puts, the dealer becomes short puts, short gamma and short vega. It raises its implied volatility for those strikes to slow the buying and to be paid for the risk.</p>
+<h2 id="demand-shapes-the-smile">Demand shapes the smile</h2>
+<p>Garleanu, Pedersen and Poteshman showed this formally. When market makers cannot hedge perfectly, end-user demand for an option raises its price in proportion to the unhedgeable risk it adds to dealer books. In index options, end users are net buyers, especially of out-of-the-money puts, and that demand helps explain both the expensiveness of index options and the steepness of the downside skew <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<p>Bakshi and Kapadia found the same pattern from the other direction: delta-hedged long index option positions lose money on average, consistent with a <strong>negative volatility risk premium</strong> <sup class="cite"><a href="#src-5">[5]</a></sup>. Module 4 measures that premium directly in Cboe data.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> On the ASX, exchange-traded options are also quoted by market makers under ASX market-making arrangements, but liquidity in most single-stock options is far thinner than in US index options. Wider spreads mean the edge the market maker charges you is larger, so the cost of trading is a bigger share of any strategy's expected return.</p>
+</blockquote>
+<h2 id="who-is-short-gamma">Who is short gamma?</h2>
+<p>The direction of dealer hedging depends on what customers have done.</p>
+<figure><a href="images/m01-dealer-gamma.png"><img src="images/m01-dealer-gamma.png" alt="Dealer position gamma across underlying prices under two customer-flow scenarios" loading="lazy"></a><figcaption>If customers sold the options, dealers are long gamma and their hedging sells rallies and buys dips. If customers bought them, dealers are short gamma and hedge in the same direction as the move. <a href="images/m01-dealer-gamma.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Customers sold options (dealers long gamma).</strong> Dealers' hedging sells into rises and buys into falls. That can <strong>dampen</strong> moves.</li>
+<li><strong>Customers bought options (dealers short gamma).</strong> Dealers must buy as prices rise and sell as they fall. That can <strong>amplify</strong> moves.</li>
+</ul>
+<p>This idea is the foundation of the gamma exposure analysis in Module 5. Treat it with care: we rarely know dealer positions directly; we infer them from assumptions about who traded.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Retail commentary often states dealer positioning as fact. Public open interest does not show who is long and who is short. Any estimate depends on a model of customer behaviour.</p>
+</blockquote>
+<h2 id="what-this-means-for-your-own-trading">What this means for your own trading</h2>
+<ul>
+<li><strong>You pay the edge.</strong> Every time you cross the spread you give the market maker its expected profit. Limit orders near the mid and liquid series reduce that cost.</li>
+<li><strong>Skew is not a mistake.</strong> Expensive downside puts reflect real demand and real dealer risk. Selling them can be rewarded on average, but you are taking the risk dealers are being paid to avoid.</li>
+<li><strong>Think in Greeks at portfolio level.</strong> Professionals net their exposures across positions before hedging. Level 9's portfolio Greeks are the starting point.</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Pick a liquid SPX expiry and an illiquid single-stock series. Write down the bid, offer and mid for an at-the-money option on each. Express the half-spread as a percentage of the mid. That percentage is roughly the edge you hand over on every entry and exit.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Market makers quote around model value, collect small edge, and hedge the resulting inventory.</li>
+<li>In our example, $50 of edge sits inside a one-day unhedged standard deviation of about $539; delta hedging cuts that to about $55.</li>
+<li>Remaining gamma and vega risk is priced into quotes, so persistent customer demand moves implied volatility.</li>
+<li>Demand-based pricing helps explain expensive index puts and downside skew.</li>
+<li>Whether dealers dampen or amplify moves depends on whether they are long or short gamma, which is usually inferred, not observed.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Cboe Global Markets, <em>Regulatory Circular RG19-032: Market-Maker Appointments and Quoting Obligations</em>, <a href="https://cdn.cboe.com/resources/regulation/circulars/regulatory/RG19-032.pdf">https://cdn.cboe.com/resources/regulation/circulars/regulatory/RG19-032.pdf</a> (accessed 17 December 2026).</li><li id="src-2">Sheldon Natenberg, <em>Option Volatility and Pricing, 2nd edition (McGraw-Hill, 2015)</em>, <a href="https://www.mheducation.com/highered/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition-natenberg/9780071818773.html">https://www.mheducation.com/highered/product/option-volatility-pricing-advanced-trading-strategies-techniques-2nd-edition-natenberg/9780071818773.html</a> (accessed 17 December 2026).</li><li id="src-3">Nassim Nicholas Taleb, <em>Dynamic Hedging: Managing Vanilla and Exotic Options (Wiley, 1997)</em>, <a href="https://www.wiley.com/en-us/Dynamic+Hedging%3A+Managing+Vanilla+and+Exotic+Options-p-9780471152804">https://www.wiley.com/en-us/Dynamic+Hedging%3A+Managing+Vanilla+and+Exotic+Options-p-9780471152804</a> (accessed 17 December 2026).</li><li id="src-4">Garleanu, Pedersen and Poteshman (Review of Financial Studies, 2009), <em>Demand-Based Option Pricing</em>, <a href="https://doi.org/10.1093/rfs/hhp005">https://doi.org/10.1093/rfs/hhp005</a> (accessed 17 December 2026).</li><li id="src-5">Bakshi and Kapadia (Review of Financial Studies, 2003), <em>Delta-Hedged Gains and the Negative Market Volatility Risk Premium</em>, <a href="https://doi.org/10.1093/rfs/hhg002">https://doi.org/10.1093/rfs/hhg002</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 10 overview</a><a class="next" href="../module-02-trading-realised-versus-implied-volatility/lesson.html">Module 2: Trading realised versus implied volatility &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

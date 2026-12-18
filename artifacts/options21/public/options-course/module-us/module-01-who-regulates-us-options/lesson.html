@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Who regulates US options | Options21</title>
+<meta name="description" content="The SEC, FINRA, the options exchanges and OCC each do a different job. Knowing who does what tells you where the rules come from and where your protections stop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">US regulatory, tax and practical module</a> &rsaquo; Module 1</nav>
+<div class="kicker">US regulatory, tax and practical module &middot; Module 1 of 7</div><h1>Who regulates US options</h1><p class="lede">The SEC, FINRA, the options exchanges and OCC each do a different job. Knowing who does what tells you where the rules come from and where your protections stop.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:02</span><span>2 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Describe the roles of the SEC, FINRA, the exchanges and OCC</li><li>Explain how OCC clearing protects both sides of a trade</li><li>Distinguish SIPC protection from protection against market losses</li><li>Check a US broker&#x27;s registration on FINRA BrokerCheck</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">Four layers of oversight · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>When you trade a US listed option from Perth, four kinds of organisation stand behind that trade. Each one does a different job.</p>
+<p>At the top is the SEC, the federal regulator. It oversees the exchanges, the clearing house and brokers, and it approves their rule changes.</p>
+<p>FINRA is the self-regulatory organisation for brokers. Its rules cover how brokers open options accounts, supervise them and set margin.</p>
+<p>The options exchanges, such as Cboe and Nasdaq, list the contracts and run the markets. Their rules set things like trading hours and exercise limits.</p>
+<p>Then OCC clears every trade. After novation it is the buyer to every seller and the seller to every buyer, backed by member margin and a clearing fund.</p>
+<p>Finally, S I P C protects customers if a member broker fails, up to five hundred thousand dollars including a two hundred and fifty thousand dollar cash limit. It never protects you from trading losses.</p></details></div><h2 id="four-layers-behind-every-trade">Four layers behind every trade</h2>
+<p>When you buy an SPX put or sell an AAPL covered call from Perth, your trade sits inside a layered system of US regulation. Each layer does a different job, and knowing which is which tells you where a rule comes from, who enforces it, and where your protection stops.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Organisation</th>
+<th>What it does for you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Federal regulator</td>
+<td><strong>Securities and Exchange Commission (SEC)</strong></td>
+<td>Oversees exchanges, clearing agencies and brokers; approves their rules</td>
+</tr>
+<tr>
+<td>Self-regulatory organisation</td>
+<td><strong>FINRA</strong> (Financial Industry Regulatory Authority)</td>
+<td>Writes and enforces rules for broker-dealers: account opening, supervision, margin</td>
+</tr>
+<tr>
+<td>Markets</td>
+<td>The <strong>options exchanges</strong> (Cboe, Nasdaq, NYSE and others)</td>
+<td>List contracts and set trading rules, hours, position and exercise limits</td>
+</tr>
+<tr>
+<td>Clearing</td>
+<td><strong>The Options Clearing Corporation (OCC)</strong></td>
+<td>Clears and guarantees every US listed option</td>
+</tr>
+<tr>
+<td>Broker failure</td>
+<td><strong>SIPC</strong></td>
+<td>Restores customer securities and cash if a member broker fails</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m01-regulator-map.png"><img src="images/m01-regulator-map.png" alt="Flowchart of the SEC overseeing FINRA, the exchanges and OCC, with your broker and you underneath" loading="lazy"></a><figcaption>Read top to bottom: the SEC oversees the self-regulators and the clearing house; FINRA examines your broker; your trades go to an exchange and are cleared by OCC. <a href="images/m01-regulator-map.svg">SVG</a></figcaption></figure>
+<h2 id="the-sec-the-federal-regulator">The SEC: the federal regulator</h2>
+<p>The <strong>SEC</strong> is the US federal agency responsible for protecting investors, maintaining fair, orderly and efficient markets, and facilitating capital formation <sup class="cite"><a href="#src-1">[1]</a></sup>. For options traders its most important role is indirect: every exchange rule, FINRA rule and OCC rule change is filed with the SEC, and the SEC approves it or lets it take effect. When we cite an exchange or FINRA rule in this course, the SEC sits behind it.</p>
+<p>The SEC's investor education site, Investor.gov, also publishes plain-language bulletins on options, including what to expect when opening an options account <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="finra-the-rules-your-broker-lives-by">FINRA: the rules your broker lives by</h2>
+<p><strong>FINRA</strong> is a self-regulatory organisation that writes and enforces rules for the broker-dealers that deal with the public, and examines them for compliance <sup class="cite"><a href="#src-3">[3]</a></sup>. Two FINRA rules shape your day-to-day experience more than any other:</p>
+<ul>
+<li><strong>Rule 2360 (Options)</strong> covers how a firm opens and approves an options account, delivers the Options Disclosure Document, and supervises options trading <sup class="cite"><a href="#src-4">[4]</a></sup>. Module 2 unpacks it.</li>
+<li><strong>Rule 4210 (Margin Requirements)</strong> sets maintenance margin, the margin on uncovered options, portfolio margin and, since 4 June 2026, the new intraday margin standard <sup class="cite"><a href="#src-5">[5]</a></sup>. Module 3 covers it.</li>
+</ul>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Approval levels and margin calls are not your broker being difficult. They flow from FINRA rules your broker must follow, and a broker may always set stricter house requirements on top.</p>
+</blockquote>
+<h2 id="the-exchanges-where-the-contracts-live">The exchanges: where the contracts live</h2>
+<p>US options trade on many competing exchanges, all quoting the same standardised contracts. The exchanges decide which classes and series are listed, the strike intervals and expiry cycles, trading hours and the rules for market makers. They also set <strong>position limits</strong> and <strong>exercise limits</strong>, the maximum number of contracts one person can hold or exercise on the same side of the market. Index products such as SPX are listed only on Cboe; most stock and ETF options trade on many venues at once.</p>
+<h2 id="occ-the-guarantee-behind-every-contract">OCC: the guarantee behind every contract</h2>
+<p>The <strong>Options Clearing Corporation</strong> is the clearing house for all US listed options <sup class="cite"><a href="#src-6">[6]</a></sup>. Once a trade is matched, OCC becomes the buyer to every seller and the seller to every buyer, a process called <strong>novation</strong>. Your contract is then with OCC, not with the stranger who took the other side. OCC protects that guarantee with margin collected from its clearing members and a clearing fund.</p>
+<p>OCC also publishes the document every options trader must receive, <em>Characteristics and Risks of Standardized Options</em>, often called the <strong>ODD</strong> <sup class="cite"><a href="#src-7">[7]</a></sup>. It describes how options work, exercise and assignment, and the risks of each type of position.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> OCC guarantees the performance of the contract between clearing members. It does not guarantee your broker, and it does not protect you from losing money on a trade.</p>
+</blockquote>
+<h2 id="sipc-and-what-it-does-not-cover">SIPC and what it does not cover</h2>
+<p>The <strong>Securities Investor Protection Corporation (SIPC)</strong> steps in when a member broker fails and customer assets are missing. Its protection is limited to US$500,000 per customer, which includes a US$250,000 limit for cash, and there is no requirement that a customer live in or be a citizen of the United States <sup class="cite"><a href="#src-8">[8]</a></sup>.</p>
+<figure><a href="images/m01-protection-layers.png"><img src="images/m01-protection-layers.png" alt="Four cards showing OCC clearing, customer protection, SIPC limits and the risks no one covers" loading="lazy"></a><figcaption>Each layer covers a different failure. Notice the red card: market losses, assignment and margin calls are never covered by anyone. <a href="images/m01-protection-layers.svg">SVG</a></figcaption></figure>
+<p>SIPC does not protect against a fall in the value of your positions, bad advice or a trade that goes wrong. It is protection against broker failure, not market risk.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Many brokers that serve Australians operate through an Australian entity that introduces your account to a US broker-dealer. Your protections then depend on both: Australian licensing and client money rules for the local entity (Module 6), and US rules, including SIPC, for the US firm that holds your assets. Read the account agreement to see which entity holds your assets.</p>
+</blockquote>
+<h2 id="checking-a-us-firm-brokercheck">Checking a US firm: BrokerCheck</h2>
+<p><strong>FINRA BrokerCheck</strong> is a free search of registered broker-dealers and their representatives, including disciplinary history <sup class="cite"><a href="#src-9">[9]</a></sup>. Before you open an account, search the US firm named in your account agreement and confirm it is a FINRA member and, from its own disclosures, a SIPC member.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Find the US clearing or carrying broker named in your current or intended broker's client agreement and look it up on BrokerCheck. Note its CRD number, its registration status and any disclosures.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>The SEC is the federal regulator and approves the rules of FINRA, the exchanges and OCC.</li>
+<li>FINRA Rule 2360 governs options account opening and supervision; Rule 4210 governs margin.</li>
+<li>The exchanges list contracts and set trading rules, hours and position and exercise limits.</li>
+<li>OCC is the central counterparty to every US listed option and publishes the ODD.</li>
+<li>SIPC covers up to US$500,000 (including US$250,000 cash) if a member broker fails; nothing covers market losses.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">US Securities and Exchange Commission, <em>About the SEC: mission</em>, <a href="https://www.sec.gov/about/mission">https://www.sec.gov/about/mission</a> (accessed 17 December 2026).</li><li id="src-2">US Securities and Exchange Commission (Investor.gov), <em>Opening an Options Account: Investor Bulletin</em>, <a href="https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-77">https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-77</a> (accessed 17 December 2026).</li><li id="src-3">FINRA, <em>About FINRA</em>, <a href="https://www.finra.org/about">https://www.finra.org/about</a> (accessed 17 December 2026).</li><li id="src-4">FINRA, <em>Rule 2360. Options</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360">https://www.finra.org/rules-guidance/rulebooks/finra-rules/2360</a> (accessed 17 December 2026).</li><li id="src-5">FINRA, <em>Rule 4210. Margin Requirements (including paragraph (g) portfolio margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 17 December 2026).</li><li id="src-6">The Options Clearing Corporation, <em>About OCC</em>, <a href="https://www.theocc.com/company-information/about-occ">https://www.theocc.com/company-information/about-occ</a> (accessed 17 December 2026).</li><li id="src-7">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-8">Securities Investor Protection Corporation, <em>What SIPC Protects</em>, <a href="https://www.sipc.org/for-investors/what-sipc-protects">https://www.sipc.org/for-investors/what-sipc-protects</a> (accessed 17 December 2026).</li><li id="src-9">FINRA, <em>BrokerCheck</em>, <a href="https://brokercheck.finra.org/">https://brokercheck.finra.org/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; US module overview</a><a class="next" href="../module-02-opening-an-options-account-and-approval-levels/lesson.html">Module 2: Opening an options account and approval levels &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

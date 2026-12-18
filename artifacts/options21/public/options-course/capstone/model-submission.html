@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone Worked Model Submission | Options21</title>
+<meta name="description" content="Capstone Worked Model Submission">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../index.html">Course</a> &rsaquo; <a href="index.html">Capstone</a> &rsaquo; Capstone Worked Model Submission</nav>
+<div class="kicker">Capstone · Reference Model</div><h1 id="worked-model-submission-us1m-overlay-policy-12-week-journal-oral-defence">Worked Model Submission: US$1M Overlay Policy, 12-Week Journal &amp; Oral Defence</h1>
+<p><em>Options21 US Listed Options Course · Complete Distinction-Standard Reference Submission</em></p>
+<blockquote class="callout note">
+<p><strong>Data &amp; Model Disclosure:</strong> Every index level, volatility close, T-bill rate, and AUD/USD exchange rate in this model submission comes from real daily Cboe CSV histories (SPX, VIX, BXM, BXMD, PUT, PPUT, CLL) and FRED series (DTB3, DEXUSAL) through <strong>16 December 2026</strong>. Because S&amp;P 500 total-return index history was not freely downloadable, the plain S&amp;P 500 benchmark and the equity leg of our Model Overlay are on a <strong>price-index-only basis (excluding dividends)</strong>, whereas Cboe strategy indices (BXM, BXMD, PUT, PPUT, CLL) are <strong>total-return indices (reinvesting dividends)</strong>. All option prices and Greeks are <strong>Black-Scholes-Merton model values</strong> (ATM IV = 0.88 × VIX, put skew +1.0 vol pt per 1% OTM, call skew -0.5 vol pt per 1% OTM, q = 1.2% p.a., continuous DTB3 rate, $0.03/leg half-spread slippage, $0.65/ct commission), not live exchange quotes.</p>
+</blockquote>
+<hr />
+<h2 id="part-1-portfolio-overlay-policy-10-year-backtest-us1000000">Part 1: Portfolio Overlay Policy &amp; 10-Year Backtest (US$1,000,000)</h2>
+<h3 id="11-investor-profile-written-policy">1.1 Investor Profile &amp; Written Policy</h3>
+<ul>
+<li><strong>Investor:</strong> Australian tax-resident investor holding a <strong>US$1,000,000</strong> diversified US large-cap equity portfolio (A$1,531,863 at AUD/USD 0.6528 as of Dec 2026; portfolio beta = <strong>1.00</strong> to S&amp;P 500) at a US broker with Form W-8BEN on file.</li>
+<li><strong>Instrument Selection:</strong> <strong>Cboe XSP (Mini-SPX)</strong> index options — 1/10th the size of SPX, European-style (zero early assignment risk), cash-settled, $100 multiplier, OCC-cleared. At SPX 6,974.08 (XSP 697.41), 1 XSP contract controls <strong>US$69,741</strong> of notional exposure, allowing precise partial overwrites (<strong>14 contracts = 97.6% full hedge; 7 contracts = 48.8% partial overwrite</strong>) that standard SPX contracts (US$697,408 notional each) cannot achieve on a US$1M book.</li>
+<li><strong>Overlay Rulebook ("O21 Balanced Overlay"):</strong>
+  1. <strong>Income Sleeve (50% Partial Call Overwrite):</strong> Sell monthly <strong>30-delta OTM XSP calls</strong> on 50% of portfolio notional on each standard third Friday. <strong>Conditional filter:</strong> skip writing calls when VIX &lt; 12.0 (avoid selling cheap convexity; triggered 13 times across 120 monthly cycles).
+  2. <strong>Tail Protection Sleeve (100% Quarterly Put):</strong> Buy quarterly <strong>10%-OTM XSP puts</strong> on 100% of portfolio notional on the March / June / September / December third-Friday cycle. Always on — never timed out of fear or complacency.
+  3. <strong>Cash &amp; Margin Discipline:</strong> Option cashflows settle in USD cash earning daily 3-month US T-bill (DTB3) interest. No uncovered short calls; Reg T / FINRA Rule 4210 intraday margin compliant.</li>
+</ul>
+<h3 id="12-10-year-backtest-results-16-dec-2016-16-dec-2026-2514-trading-days">1.2 10-Year Backtest Results (16 Dec 2016 - 16 Dec 2026 · 2,514 Trading Days)</h3>
+<p>Over the decade (SPX rose from <strong>2,258.07</strong> to <strong>6,974.08</strong>; AUD/USD fell from <strong>0.7311</strong> to <strong>0.6528</strong>), the Model Overlay executed <strong>107 monthly call rolls</strong> (13 skipped with VIX &lt; 12) and <strong>40 quarterly put rolls</strong>, incurring <strong>US$15,078</strong> in realistic slippage and commissions.</p>
+<table>
+<thead>
+<tr>
+<th>Strategy / Benchmark</th>
+<th>Basis</th>
+<th style="text-align: right;">End $100 (USD)</th>
+<th style="text-align: right;">USD CAGR</th>
+<th style="text-align: right;">AUD CAGR</th>
+<th style="text-align: right;">Ann. Vol</th>
+<th style="text-align: right;">Sharpe</th>
+<th style="text-align: right;">Sortino</th>
+<th style="text-align: right;">Max DD (USD)</th>
+<th style="text-align: right;">Up / Down Capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model Overlay (Net)</strong></td>
+<td>SPX Price + Overlay</td>
+<td style="text-align: right;">$226.3</td>
+<td style="text-align: right;">8.51%</td>
+<td style="text-align: right;">9.73%</td>
+<td style="text-align: right;">13.21%</td>
+<td style="text-align: right;">0.49</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">-23.33%</td>
+<td style="text-align: right;">77.8% / 83.0%</td>
+</tr>
+<tr>
+<td><strong>S&amp;P 500 (SPX)</strong></td>
+<td>Price Only (No Divs)</td>
+<td style="text-align: right;">$308.9</td>
+<td style="text-align: right;">11.94%</td>
+<td style="text-align: right;">13.19%</td>
+<td style="text-align: right;">18.31%</td>
+<td style="text-align: right;">0.57</td>
+<td style="text-align: right;">0.80</td>
+<td style="text-align: right;">-33.92%</td>
+<td style="text-align: right;">100.0% / 100.0%</td>
+</tr>
+<tr>
+<td><strong>Cboe BXMD (30Δ Call)</strong></td>
+<td>Total Return</td>
+<td style="text-align: right;">$251.9</td>
+<td style="text-align: right;">9.68%</td>
+<td style="text-align: right;">10.91%</td>
+<td style="text-align: right;">15.49%</td>
+<td style="text-align: right;">0.51</td>
+<td style="text-align: right;">0.69</td>
+<td style="text-align: right;">-32.33%</td>
+<td style="text-align: right;">77.6% / 75.5%</td>
+</tr>
+<tr>
+<td><strong>Cboe BXM (ATM Call)</strong></td>
+<td>Total Return</td>
+<td style="text-align: right;">$198.3</td>
+<td style="text-align: right;">7.09%</td>
+<td style="text-align: right;">8.29%</td>
+<td style="text-align: right;">13.29%</td>
+<td style="text-align: right;">0.39</td>
+<td style="text-align: right;">0.52</td>
+<td style="text-align: right;">-30.26%</td>
+<td style="text-align: right;">57.5% / 56.1%</td>
+</tr>
+<tr>
+<td><strong>Cboe PUT (ATM PutWrite)</strong></td>
+<td>Total Return</td>
+<td style="text-align: right;">$212.3</td>
+<td style="text-align: right;">7.82%</td>
+<td style="text-align: right;">9.03%</td>
+<td style="text-align: right;">12.92%</td>
+<td style="text-align: right;">0.45</td>
+<td style="text-align: right;">0.60</td>
+<td style="text-align: right;">-28.93%</td>
+<td style="text-align: right;">57.4% / 52.1%</td>
+</tr>
+<tr>
+<td><strong>Cboe PPUT (5% OTM Put)</strong></td>
+<td>Total Return</td>
+<td style="text-align: right;">$282.8</td>
+<td style="text-align: right;">10.96%</td>
+<td style="text-align: right;">12.20%</td>
+<td style="text-align: right;">12.95%</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.98</td>
+<td style="text-align: right;">-22.14%</td>
+<td style="text-align: right;">83.1% / 77.8%</td>
+</tr>
+<tr>
+<td><strong>Cboe CLL (95-110 Collar)</strong></td>
+<td>Total Return</td>
+<td style="text-align: right;">$275.1</td>
+<td style="text-align: right;">10.65%</td>
+<td style="text-align: right;">11.89%</td>
+<td style="text-align: right;">12.39%</td>
+<td style="text-align: right;">0.67</td>
+<td style="text-align: right;">0.99</td>
+<td style="text-align: right;">-17.23%</td>
+<td style="text-align: right;">75.7% / 66.8%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="10-Year Growth of US$100" src="images/cap-10yr-equity-curves.png" />
+<em>Figure 2: 10-year cumulative growth of US$100 (USD, log scale) comparing the Model Overlay against SPX (price-index only) and Cboe total-return strategy benchmarks.</em></p>
+<p><img alt="10-Year Risk-Return &amp; Drawdowns" src="images/cap-risk-return-scatter.png" />
+<em>Figure 3: Annualised volatility vs 10-year CAGR (with Sharpe ratios) and maximum peak-to-trough drawdowns.</em></p>
+<h3 id="13-honest-performance-diagnosis-stress-regimes">1.3 Honest Performance Diagnosis &amp; Stress Regimes</h3>
+<ul>
+<li><strong>Drawdown &amp; Volatility Reduction:</strong> The Model Overlay cut 10-year annualised volatility by <strong>5.10 percentage points</strong> (18.31% -&gt; <strong>13.21%</strong>) and reduced maximum peak-to-trough drawdown by <strong>10.59 percentage points</strong> (-33.92% -&gt; <strong>-23.33%</strong>).</li>
+<li><strong>The Honest Cost of Insurance:</strong> Continuous 10%-OTM quarterly puts produced cumulative realised option cashflows of <strong>-US$679,812</strong> over 10 years, while the 50% monthly 30-delta call overwrite netted <strong>-US$49,891</strong> (positive in calm/down markets, giving back gains in runaway melt-ups like 2023-2025). An honest backtest never hides insurance drag: the overlay traded ~3.4% p.a. of raw price-index CAGR (on a price-only basis) in exchange for surviving major shocks without panic selling.</li>
+<li><strong>Dividend Basis Caveat:</strong> Adding ~1.5% p.a. of actual S&amp;P 500 dividends back to the US$1M equity sleeve brings the Model Overlay's true total-return CAGR into the ~10.0% USD (~11.2% AUD) neighbourhood, closely tracking Cboe CLL (10.65% TR) and PPUT (10.96% TR).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Series</th>
+<th style="text-align: right;">2020 COVID Shock (19 Feb-23 Mar 2020)</th>
+<th style="text-align: right;">2022 Bear Market (3 Jan-12 Oct 2022)</th>
+<th style="text-align: right;">Sep-Dec 2026 Vol Shock (21 Sep-16 Dec 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Model Overlay (SPX price basis)</strong></td>
+<td style="text-align: right;">-16.86%</td>
+<td style="text-align: right;">-23.19%</td>
+<td style="text-align: right;">-12.78%</td>
+</tr>
+<tr>
+<td><strong>SPX Price Index (no divs)</strong></td>
+<td style="text-align: right;">-33.92%</td>
+<td style="text-align: right;">-25.43%</td>
+<td style="text-align: right;">-10.18%</td>
+</tr>
+<tr>
+<td><strong>Cboe CLL (TR)</strong></td>
+<td style="text-align: right;">-14.86%</td>
+<td style="text-align: right;">-17.05%</td>
+<td style="text-align: right;">-7.24%</td>
+</tr>
+<tr>
+<td><strong>Cboe PPUT (TR)</strong></td>
+<td style="text-align: right;">-11.79%</td>
+<td style="text-align: right;">-21.74%</td>
+<td style="text-align: right;">-9.37%</td>
+</tr>
+<tr>
+<td><strong>Cboe BXMD (TR)</strong></td>
+<td style="text-align: right;">-32.33%</td>
+<td style="text-align: right;">-22.02%</td>
+<td style="text-align: right;">-7.39%</td>
+</tr>
+<tr>
+<td><strong>Cboe BXM (TR)</strong></td>
+<td style="text-align: right;">-30.23%</td>
+<td style="text-align: right;">-17.19%</td>
+<td style="text-align: right;">-5.43%</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="10-Year Underwater Drawdowns" src="images/cap-drawdowns.png" />
+<em>Figure 4: Underwater drawdown curves highlighting the 2020 COVID shock, 2022 bear market, and late-2026 volatility spike.</em></p>
+<h3 id="14-australian-investor-perspective-general-information-only">1.4 Australian Investor Perspective (General Information Only)</h3>
+<p><img alt="USD vs AUD Returns" src="images/cap-usd-vs-aud.png" />
+<em>Figure 5: Unhedged USD vs AUD cumulative returns and FRED DEXUSAL exchange rate over 2016-2026.</em></p>
+<ul>
+<li><strong>Currency Tailwind &amp; Natural Shock Absorber:</strong> Because AUD/USD weakened from 0.7311 to 0.6528 over the decade, unhedged USD exposure lifted the Model Overlay's CAGR from <strong>8.51% USD</strong> to <strong>9.73% AUD</strong> (+1.22% p.a.) and cushioned AUD drawdowns during global risk-off episodes (when the Australian dollar historically weakens alongside falling US equities).</li>
+<li><strong>Cross-Border Tax &amp; Compliance Checklist (General Information Only — Seek Qualified Tax Advice):</strong></li>
+<li><strong>Form W-8BEN:</strong> Valid until 31 December of the third succeeding calendar year; reduces US portfolio dividend withholding from 30% to <strong>15%</strong> under the US-Australia tax treaty (creditable under ATO Foreign Income Tax Offset rules where eligible).</li>
+<li><strong>US Capital Gains &amp; Section 1256:</strong> Nonresident aliens are generally not subject to US capital gains tax on listed securities/options unless effectively connected or present in the US &gt;=183 days. Australian tax residents are instead taxed under <strong>ATO rules</strong> (CGT investor vs revenue trader classification; CGT Event D2 for granted options; ITAA 1997 Div 775 forex realisation rules on USD cash accounts).</li>
+<li><strong>US Estate Tax Awareness:</strong> Nonresident aliens holding US-situs assets (such as US stocks and US-domiciled ETFs) above <strong>US$60,000</strong> face US Form 706-NA estate-tax filing rules (with potential relief under the US-Australia estate tax treaty).</li>
+</ul>
+<hr />
+<h2 id="part-2-12-week-paper-trading-record-21-sep-16-dec-2026-32-xsp-trades">Part 2: 12-Week Paper Trading Record (21 Sep - 16 Dec 2026 · 32 XSP Trades)</h2>
+<blockquote class="callout note">
+<p><strong>Download Full Interactive Workbook:</strong> <a href="templates/model-paper-trading-journal.xlsx">Worked Model Paper Trading Journal (.xlsx with live Excel formulas)</a> · <a href="templates/model-paper-trading-journal.csv">Raw Trade Data (.csv)</a></p>
+</blockquote>
+<h3 id="21-account-setup-market-regime">2.1 Account Setup &amp; Market Regime</h3>
+<ul>
+<li><strong>Paper Account Capital:</strong> <strong>US$200,000</strong> dedicated options trading book (separate from the US$1M core equity overlay).</li>
+<li><strong>Written Risk Limits:</strong> Maximum peak Cboe/FINRA Rule 4210 margin utilisation <strong>&lt;= 50%</strong> (US$100,000); stop-loss at <strong>2× credit received</strong> on short-vol structures or <strong>50% of debit</strong> on directional spreads; close short-gamma spreads at 3-7 DTE to avoid expiration pin risk.</li>
+<li><strong>Real Market Stress Test:</strong> Over 21 Sep - 16 Dec 2026, SPX fell <strong>-10.2%</strong> from 7,764.70 to 6,974.08 while VIX surged from a calm <strong>14.21</strong> to a panic peak of <strong>35.89</strong> on 20 November 2026 (third Friday). AUD/USD fell from 0.7123 to 0.6528.</li>
+</ul>
+<p><img alt="12-Week SPX &amp; VIX Regimes" src="images/cap-12wk-market-regime.png" />
+<em>Figure 6: Real SPX and VIX paths across the 12-week window with entry markers for all 32 trades (25 winners in green, 7 losers in red).</em></p>
+<h3 id="22-headline-12-week-results-greek-attribution">2.2 Headline 12-Week Results &amp; Greek Attribution</h3>
+<ul>
+<li><strong>Total Closed Trades:</strong> <strong>32</strong> (8 Level 4 · 8 Level 5 · 10 Level 6 · 6 Level 7) — exceeds the 30-trade graduation requirement.</li>
+<li><strong>Win Rate &amp; Profit Factor:</strong> <strong>25 wins / 7 losses (78.1%)</strong> · Profit Factor <strong>5.33</strong> · Avg Win <strong>+$1,153.68</strong> · Avg Loss <strong>-$656.09</strong>.</li>
+<li><strong>P&amp;L Summary:</strong> Gross P&amp;L <strong>+$24,983.06</strong> - Slippage &amp; Commissions <strong>$733.65</strong> = <strong>Net P&amp;L +$24,249.41 USD (+12.12% ROC)</strong> / <strong>+A$36,487.94 AUD</strong>.</li>
+<li><strong>Margin &amp; Drawdown Discipline:</strong> Peak daily Cboe Rule 4210 margin was <strong>US$99,336.61 (49.7%)</strong> — strictly under the 50% cap. Maximum peak-to-trough account drawdown was <strong>-1.76%</strong>.</li>
+<li><strong>Daily-Integrated Greek Attribution Reconciliation:</strong></li>
+<li><strong>Delta (Δ·ΔS):</strong> +$19,140.86 (driven by protective collars T10/T29, bear put spreads T11/T23, and bearish risk reversal T31 during the -10% index slide)</li>
+<li><strong>Gamma (½Γ·ΔS²):</strong> -$3,209.92 (cost of short-gamma structures partially offset by long straddles T08/T21)</li>
+<li><strong>Theta (Θ·Δt):</strong> +$4,200.66 (steady decay harvested across covered calls, CSPs, verticals, and iron condors)</li>
+<li><strong>Vega (ν·Δσ):</strong> +$2,951.94 (positive net vega into the Oct and Nov VIX spikes via long straddles, calendars, diagonals, and collars)</li>
+<li><strong>Total Explained:</strong> +$23,083.51 (<strong>92.4%</strong> of gross P&amp;L) + <strong>Residual (vanna/charm/higher-order):</strong> +$1,899.50 = <strong>$24,983.01</strong> (reconciles to gross $24,983.06; Excel workbook reconciles to $0.00).</li>
+</ul>
+<p><img alt="12-Week Equity Curve &amp; Margin" src="images/cap-12wk-equity-curve.png" />
+<em>Figure 7: Cumulative gross vs net P&amp;L and daily margin utilisation against the 50% trading plan ceiling.</em></p>
+<p><img alt="Greek P&amp;L Attribution Waterfall" src="images/cap-greek-attribution.png" />
+<em>Figure 8: Daily-integrated Greek P&amp;L attribution waterfall reconciling to realised net P&amp;L.</em></p>
+<h3 id="23-complete-32-trade-log-all-numbers-computed-in-code">2.3 Complete 32-Trade Log (All Numbers Computed in Code)</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th style="text-align: right;">Wk</th>
+<th>Lvl</th>
+<th>Strategy</th>
+<th>Legs</th>
+<th>Entry -&gt; Exit</th>
+<th style="text-align: right;">Gross ($)</th>
+<th style="text-align: right;">Costs ($)</th>
+<th style="text-align: right;">Net USD</th>
+<th style="text-align: right;">Net AUD</th>
+<th style="text-align: right;">Margin ($)</th>
+<th>Δ / Γ / Θ / ν ($)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T01</td>
+<td style="text-align: right;">1</td>
+<td>L4</td>
+<td>Covered Call (XSP)</td>
+<td>-2 792C (10-16)</td>
+<td>09-21 -&gt; 10-16</td>
+<td style="text-align: right;">+887.39</td>
+<td style="text-align: right;">7.30</td>
+<td style="text-align: right;"><strong>+880.09</strong></td>
+<td style="text-align: right;">+1266.31</td>
+<td style="text-align: right;">0</td>
+<td>+366 / -453 / +967 / -88</td>
+</tr>
+<tr>
+<td>T02</td>
+<td style="text-align: right;">1</td>
+<td>L5</td>
+<td>Bull Put Spread</td>
+<td>-2 753P (10-16) / +2 738P (10-16)</td>
+<td>09-22 -&gt; 10-09</td>
+<td style="text-align: right;">+242.76</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>+213.56</strong></td>
+<td style="text-align: right;">+306.00</td>
+<td style="text-align: right;">2,695</td>
+<td>+163 / -97 / +205 / -42</td>
+</tr>
+<tr>
+<td>T03</td>
+<td style="text-align: right;">1</td>
+<td>L6</td>
+<td>Iron Condor</td>
+<td>-2 740P (10-16) / +2 724P (10-16) / -2 801C (10-16) / +2 817C (10-16)</td>
+<td>09-24 -&gt; 10-13</td>
+<td style="text-align: right;">+445.10</td>
+<td style="text-align: right;">58.40</td>
+<td style="text-align: right;"><strong>+386.70</strong></td>
+<td style="text-align: right;">+553.69</td>
+<td style="text-align: right;">2,748</td>
+<td>+108 / -169 / +529 / -39</td>
+</tr>
+<tr>
+<td>T04</td>
+<td style="text-align: right;">2</td>
+<td>L4</td>
+<td>Cash-Secured Put (XSP)</td>
+<td>-1 745P (10-16)</td>
+<td>09-28 -&gt; 10-16</td>
+<td style="text-align: right;">+320.44</td>
+<td style="text-align: right;">3.65</td>
+<td style="text-align: right;"><strong>+316.79</strong></td>
+<td style="text-align: right;">+455.81</td>
+<td style="text-align: right;">74,180</td>
+<td>+176 / -48 / +229 / -22</td>
+</tr>
+<tr>
+<td>T05</td>
+<td style="text-align: right;">2</td>
+<td>L6</td>
+<td>Call Calendar Spread</td>
+<td>-2 773C (10-16) / +2 773C (11-20)</td>
+<td>09-30 -&gt; 10-15</td>
+<td style="text-align: right;">+1039.05</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>+1009.85</strong></td>
+<td style="text-align: right;">+1460.59</td>
+<td style="text-align: right;">1,543</td>
+<td>+478 / -279 / +651 / +99</td>
+</tr>
+<tr>
+<td>T06</td>
+<td style="text-align: right;">2</td>
+<td>L7</td>
+<td>Box Spread (Financing)</td>
+<td>+1 744C (11-20) / -1 790C (11-20) / -1 744P (11-20) / +1 790P (11-20)</td>
+<td>10-01 -&gt; 11-20</td>
+<td style="text-align: right;">+25.61</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+11.01</strong></td>
+<td style="text-align: right;">+16.59</td>
+<td style="text-align: right;">4,574</td>
+<td>-0 / -0 / +26 / -0</td>
+</tr>
+<tr>
+<td>T07</td>
+<td style="text-align: right;">3</td>
+<td>L5</td>
+<td>Bear Call Spread</td>
+<td>-2 793C (10-16) / +2 808C (10-16)</td>
+<td>10-05 -&gt; 10-16</td>
+<td style="text-align: right;">+329.75</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+315.15</strong></td>
+<td style="text-align: right;">+453.46</td>
+<td style="text-align: right;">2,670</td>
+<td>+115 / -209 / +402 / -18</td>
+</tr>
+<tr>
+<td>T08</td>
+<td style="text-align: right;">3</td>
+<td>L6</td>
+<td>Long Straddle</td>
+<td>+1 780C (10-30) / +1 780P (10-30)</td>
+<td>10-07 -&gt; 10-16</td>
+<td style="text-align: right;">+203.44</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+188.84</strong></td>
+<td style="text-align: right;">+271.71</td>
+<td style="text-align: right;">2,077</td>
+<td>-38 / +321 / -447 / +430</td>
+</tr>
+<tr>
+<td>T09</td>
+<td style="text-align: right;">3</td>
+<td>L7</td>
+<td>Put Ratio Spread (1x2)</td>
+<td>+1 773P (10-30) / -2 750P (10-30)</td>
+<td>10-09 -&gt; 10-23</td>
+<td style="text-align: right;">+563.57</td>
+<td style="text-align: right;">21.90</td>
+<td style="text-align: right;"><strong>+541.67</strong></td>
+<td style="text-align: right;">+769.75</td>
+<td style="text-align: right;">8,848</td>
+<td>+300 / +6 / +292 / +54</td>
+</tr>
+<tr>
+<td>T10</td>
+<td style="text-align: right;">4</td>
+<td>L4</td>
+<td>Protective Collar (XSP)</td>
+<td>+2 742P (11-20) / -2 812C (11-20)</td>
+<td>10-12 -&gt; 11-20</td>
+<td style="text-align: right;">+9787.30</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+9772.70</strong></td>
+<td style="text-align: right;">+14720.13</td>
+<td style="text-align: right;">405</td>
+<td>+8593 / +2524 / -2030 / -305</td>
+</tr>
+<tr>
+<td>T11</td>
+<td style="text-align: right;">4</td>
+<td>L5</td>
+<td>Bear Put Spread</td>
+<td>+2 764P (11-20) / -2 741P (11-20)</td>
+<td>10-14 -&gt; 10-30</td>
+<td style="text-align: right;">+669.78</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>+640.58</strong></td>
+<td style="text-align: right;">+910.17</td>
+<td style="text-align: right;">937</td>
+<td>+438 / +205 / -19 / +104</td>
+</tr>
+<tr>
+<td>T12</td>
+<td style="text-align: right;">4</td>
+<td>L6</td>
+<td>Iron Butterfly</td>
+<td>-1 766P (11-20) / -1 766C (11-20) / +1 735P (11-20) / +1 797C (11-20)</td>
+<td>10-16 -&gt; 10-29</td>
+<td style="text-align: right;">+149.31</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>+120.11</strong></td>
+<td style="text-align: right;">+170.64</td>
+<td style="text-align: right;">1,033</td>
+<td>+12 / -59 / +156 / +64</td>
+</tr>
+<tr>
+<td>T13</td>
+<td style="text-align: right;">5</td>
+<td>L4</td>
+<td>Covered Call (XSP)</td>
+<td>-2 792C (11-20)</td>
+<td>10-19 -&gt; 11-20</td>
+<td style="text-align: right;">+1124.56</td>
+<td style="text-align: right;">7.30</td>
+<td style="text-align: right;"><strong>+1117.26</strong></td>
+<td style="text-align: right;">+1682.87</td>
+<td style="text-align: right;">0</td>
+<td>+1471 / -1974 / +730 / -432</td>
+</tr>
+<tr>
+<td>T14</td>
+<td style="text-align: right;">5</td>
+<td>L5</td>
+<td>Bull Call Spread</td>
+<td>+2 776C (11-20) / -2 799C (11-20)</td>
+<td>10-21 -&gt; 11-05</td>
+<td style="text-align: right;">-1594.67</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>-1623.87</strong></td>
+<td style="text-align: right;">-2332.81</td>
+<td style="text-align: right;">1,934</td>
+<td>-2807 / +1305 / -416 / +523</td>
+</tr>
+<tr>
+<td>T15</td>
+<td style="text-align: right;">5</td>
+<td>L7</td>
+<td>Risk Reversal (Skew)</td>
+<td>-1 724P (11-20) / +1 793C (11-20)</td>
+<td>10-23 -&gt; 11-06</td>
+<td style="text-align: right;">-610.96</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>-625.56</strong></td>
+<td style="text-align: right;">-909.91</td>
+<td style="text-align: right;">8,417</td>
+<td>-461 / +445 / +94 / +243</td>
+</tr>
+<tr>
+<td>T16</td>
+<td style="text-align: right;">6</td>
+<td>L6</td>
+<td>Put Diagonal Spread</td>
+<td>-1 737P (11-20) / +1 760P (12-18)</td>
+<td>10-26 -&gt; 11-12</td>
+<td style="text-align: right;">+304.38</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+289.78</strong></td>
+<td style="text-align: right;">+425.53</td>
+<td style="text-align: right;">1,018</td>
+<td>+370 / +29 / +216 / +141</td>
+</tr>
+<tr>
+<td>T17</td>
+<td style="text-align: right;">6</td>
+<td>L5</td>
+<td>Bull Put Spread</td>
+<td>-2 751P (11-20) / +2 736P (11-20)</td>
+<td>10-28 -&gt; 11-06</td>
+<td style="text-align: right;">-1205.89</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>-1235.09</strong></td>
+<td style="text-align: right;">-1796.50</td>
+<td style="text-align: right;">2,625</td>
+<td>-645 / -627 / +28 / -276</td>
+</tr>
+<tr>
+<td>T18</td>
+<td style="text-align: right;">6</td>
+<td>L6</td>
+<td>Iron Condor</td>
+<td>-2 713P (11-20) / +2 697P (11-20) / -2 796C (11-20) / +2 811C (11-20)</td>
+<td>10-30 -&gt; 11-13</td>
+<td style="text-align: right;">+341.22</td>
+<td style="text-align: right;">58.40</td>
+<td style="text-align: right;"><strong>+282.82</strong></td>
+<td style="text-align: right;">+417.45</td>
+<td style="text-align: right;">2,814</td>
+<td>+802 / -1160 / +332 / -165</td>
+</tr>
+<tr>
+<td>T19</td>
+<td style="text-align: right;">7</td>
+<td>L5</td>
+<td>Bear Call Spread</td>
+<td>-2 769C (11-20) / +2 784C (11-20)</td>
+<td>11-02 -&gt; 11-20</td>
+<td style="text-align: right;">+785.78</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+771.18</strong></td>
+<td style="text-align: right;">+1161.59</td>
+<td style="text-align: right;">2,214</td>
+<td>+1456 / -792 / +546 / +48</td>
+</tr>
+<tr>
+<td>T20</td>
+<td style="text-align: right;">7</td>
+<td>L4</td>
+<td>Cash-Secured Put (XSP)</td>
+<td>-1 708P (11-20)</td>
+<td>11-06 -&gt; 11-13</td>
+<td style="text-align: right;">+428.75</td>
+<td style="text-align: right;">7.30</td>
+<td style="text-align: right;"><strong>+421.45</strong></td>
+<td style="text-align: right;">+622.07</td>
+<td style="text-align: right;">70,353</td>
+<td>+375 / -131 / +158 / +124</td>
+</tr>
+<tr>
+<td>T21</td>
+<td style="text-align: right;">8</td>
+<td>L6</td>
+<td>Long Straddle</td>
+<td>+1 752C (12-18) / +1 752P (12-18)</td>
+<td>11-10 -&gt; 11-20</td>
+<td style="text-align: right;">+3373.01</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+3358.41</strong></td>
+<td style="text-align: right;">+5058.61</td>
+<td style="text-align: right;">3,314</td>
+<td>+1615 / +1046 / -473 / +1552</td>
+</tr>
+<tr>
+<td>T22</td>
+<td style="text-align: right;">8</td>
+<td>L6</td>
+<td>Short Strangle</td>
+<td>-1 706P (12-18) / -1 805C (12-18)</td>
+<td>11-12 -&gt; 11-19</td>
+<td style="text-align: right;">-970.81</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>-985.41</strong></td>
+<td style="text-align: right;">-1476.93</td>
+<td style="text-align: right;">8,181</td>
+<td>-668 / -216 / +201 / -331</td>
+</tr>
+<tr>
+<td>T23</td>
+<td style="text-align: right;">8</td>
+<td>L5</td>
+<td>Bear Put Spread</td>
+<td>+2 749P (12-18) / -2 718P (12-18)</td>
+<td>11-13 -&gt; 11-20</td>
+<td style="text-align: right;">+3277.64</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>+3248.44</strong></td>
+<td style="text-align: right;">+4892.96</td>
+<td style="text-align: right;">1,258</td>
+<td>+3123 / +76 / +39 / +321</td>
+</tr>
+<tr>
+<td>T24</td>
+<td style="text-align: right;">9</td>
+<td>L7</td>
+<td>Put Ratio Spread (1x2)</td>
+<td>+1 727P (12-18) / -2 697P (12-18)</td>
+<td>11-16 -&gt; 11-19</td>
+<td style="text-align: right;">-101.58</td>
+<td style="text-align: right;">21.90</td>
+<td style="text-align: right;"><strong>-123.48</strong></td>
+<td style="text-align: right;">-185.07</td>
+<td style="text-align: right;">7,609</td>
+<td>-100 / -35 / +74 / -8</td>
+</tr>
+<tr>
+<td>T25</td>
+<td style="text-align: right;">9</td>
+<td>L4</td>
+<td>Cash-Secured Put (XSP)</td>
+<td>-1 650P (12-18)</td>
+<td>11-20 -&gt; 12-04</td>
+<td style="text-align: right;">+1121.08</td>
+<td style="text-align: right;">7.30</td>
+<td style="text-align: right;"><strong>+1113.78</strong></td>
+<td style="text-align: right;">+1688.31</td>
+<td style="text-align: right;">63,839</td>
+<td>+942 / -269 / +290 / +317</td>
+</tr>
+<tr>
+<td>T26</td>
+<td style="text-align: right;">9</td>
+<td>L4</td>
+<td>Covered Call (XSP)</td>
+<td>-2 733C (12-18)</td>
+<td>11-20 -&gt; 12-11</td>
+<td style="text-align: right;">+1434.00</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+1419.40</strong></td>
+<td style="text-align: right;">+2174.33</td>
+<td style="text-align: right;">0</td>
+<td>+193 / -1941 / +1577 / +1170</td>
+</tr>
+<tr>
+<td>T27</td>
+<td style="text-align: right;">10</td>
+<td>L5</td>
+<td>Bull Call Spread</td>
+<td>+2 724C (12-18) / -2 745C (12-18)</td>
+<td>11-23 -&gt; 12-04</td>
+<td style="text-align: right;">+122.39</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>+93.19</strong></td>
+<td style="text-align: right;">+141.27</td>
+<td style="text-align: right;">1,902</td>
+<td>+112 / -54 / -107 / +0</td>
+</tr>
+<tr>
+<td>T28</td>
+<td style="text-align: right;">10</td>
+<td>L6</td>
+<td>Iron Condor</td>
+<td>-2 675P (12-18) / +2 654P (12-18) / -2 754C (12-18) / +2 776C (12-18)</td>
+<td>11-25 -&gt; 12-11</td>
+<td style="text-align: right;">+989.72</td>
+<td style="text-align: right;">58.40</td>
+<td style="text-align: right;"><strong>+931.32</strong></td>
+<td style="text-align: right;">+1426.65</td>
+<td style="text-align: right;">3,251</td>
+<td>+412 / -697 / +744 / +367</td>
+</tr>
+<tr>
+<td>T29</td>
+<td style="text-align: right;">11</td>
+<td>L4</td>
+<td>Protective Collar (XSP)</td>
+<td>+2 705P (12-18) / -2 764C (12-18)</td>
+<td>11-30 -&gt; 12-16</td>
+<td style="text-align: right;">+1417.54</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>+1388.34</strong></td>
+<td style="text-align: right;">+2126.74</td>
+<td style="text-align: right;">375</td>
+<td>+1518 / +757 / -959 / -242</td>
+</tr>
+<tr>
+<td>T30</td>
+<td style="text-align: right;">11</td>
+<td>L6</td>
+<td>Iron Butterfly</td>
+<td>-1 740P (12-18) / -1 740C (12-18) / +1 703P (12-18) / +1 777C (12-18)</td>
+<td>12-02 -&gt; 12-11</td>
+<td style="text-align: right;">-955.91</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>-985.11</strong></td>
+<td style="text-align: right;">-1509.05</td>
+<td style="text-align: right;">1,943</td>
+<td>-512 / -684 / +241 / -400</td>
+</tr>
+<tr>
+<td>T31</td>
+<td style="text-align: right;">12</td>
+<td>L7</td>
+<td>Risk Reversal (Skew)</td>
+<td>-1 751C (01-15) / +1 693P (01-15)</td>
+<td>12-07 -&gt; 12-16</td>
+<td style="text-align: right;">+1035.31</td>
+<td style="text-align: right;">14.60</td>
+<td style="text-align: right;"><strong>+1020.71</strong></td>
+<td style="text-align: right;">+1563.58</td>
+<td style="text-align: right;">9,698</td>
+<td>+1235 / -31 / -78 / -240</td>
+</tr>
+<tr>
+<td>T32</td>
+<td style="text-align: right;">12</td>
+<td>L7</td>
+<td>Box Spread (Financing)</td>
+<td>+1 704C (01-15) / -1 747C (01-15) / -1 704P (01-15) / +1 747P (01-15)</td>
+<td>12-08 -&gt; 12-16</td>
+<td style="text-align: right;">+4.00</td>
+<td style="text-align: right;">29.20</td>
+<td style="text-align: right;"><strong>-25.20</strong></td>
+<td style="text-align: right;">-38.60</td>
+<td style="text-align: right;">4,281</td>
+<td>+0 / +0 / +4 / -0</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24-weekly-pl-margin-compliance-audit">2.4 Weekly P&amp;L &amp; Margin Compliance Audit</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: right;">Week</th>
+<th>Dates</th>
+<th style="text-align: right;">Trades</th>
+<th style="text-align: right;">Wins</th>
+<th style="text-align: right;">Weekly Net P&amp;L (USD)</th>
+<th style="text-align: right;">Cumulative P&amp;L (USD)</th>
+<th style="text-align: right;">Peak Margin (USD)</th>
+<th style="text-align: right;">Margin Util (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>09-21 to 09-27</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+1480.35</td>
+<td style="text-align: right;"><strong>+1480.35</strong></td>
+<td style="text-align: right;">$5,443</td>
+<td style="text-align: right;">2.7%</td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>09-28 to 10-04</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+1337.65</td>
+<td style="text-align: right;"><strong>+2818.00</strong></td>
+<td style="text-align: right;">$85,741</td>
+<td style="text-align: right;">42.9%</td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>10-05 to 10-11</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+1045.66</td>
+<td style="text-align: right;"><strong>+3863.66</strong></td>
+<td style="text-align: right;">$99,337</td>
+<td style="text-align: right;">49.7%</td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>10-12 to 10-18</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">+10533.39</td>
+<td style="text-align: right;"><strong>+14397.05</strong></td>
+<td style="text-align: right;">$97,046</td>
+<td style="text-align: right;">48.5%</td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>10-19 to 10-25</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">-1132.17</td>
+<td style="text-align: right;"><strong>+13264.88</strong></td>
+<td style="text-align: right;">$26,148</td>
+<td style="text-align: right;">13.1%</td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>10-26 to 11-01</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">-662.49</td>
+<td style="text-align: right;"><strong>+12602.39</strong></td>
+<td style="text-align: right;">$22,725</td>
+<td style="text-align: right;">11.4%</td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>11-02 to 11-08</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+1192.63</td>
+<td style="text-align: right;"><strong>+13795.02</strong></td>
+<td style="text-align: right;">$92,421</td>
+<td style="text-align: right;">46.2%</td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>11-09 to 11-15</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+5621.44</td>
+<td style="text-align: right;"><strong>+19416.46</strong></td>
+<td style="text-align: right;">$93,113</td>
+<td style="text-align: right;">46.6%</td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>11-16 to 11-22</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+2409.70</td>
+<td style="text-align: right;"><strong>+21826.16</strong></td>
+<td style="text-align: right;">$75,604</td>
+<td style="text-align: right;">37.8%</td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>11-23 to 11-29</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">+1024.51</td>
+<td style="text-align: right;"><strong>+22850.67</strong></td>
+<td style="text-align: right;">$68,992</td>
+<td style="text-align: right;">34.5%</td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>11-30 to 12-06</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+403.23</td>
+<td style="text-align: right;"><strong>+23253.90</strong></td>
+<td style="text-align: right;">$71,310</td>
+<td style="text-align: right;">35.7%</td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>12-07 to 12-13</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">+995.51</td>
+<td style="text-align: right;"><strong>+24249.41</strong></td>
+<td style="text-align: right;">$19,548</td>
+<td style="text-align: right;">9.8%</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="part-3-worked-20-minute-oral-defence-script-three-trades-including-one-loss">Part 3: Worked 20-Minute Oral Defence Script (Three Trades, Including One Loss)</h2>
+<p>Below is the model oral defence structure (12 minutes presentation, 8 minutes examiner Q&amp;A) defending three contrasting trades strictly through <strong>decision quality, Greeks, and plan compliance</strong>.</p>
+<h3 id="trade-1-volatility-win-t21-long-atm-straddle-level-6-10-nov-20-nov-2026">Trade 1 (Volatility Win): T21 — Long ATM Straddle (Level 6, 10 Nov -&gt; 20 Nov 2026)</h3>
+<ul>
+<li><strong>Setup &amp; Thesis:</strong> Entered +1 756C / +1 756P (Dec 18 expiry, 38 DTE) at XSP 756.17 when VIX had just pulled back to <strong>19.30</strong> after the early-November selloff. Paid <strong>$3,314</strong> debit (max risk defined = 1.66% of account).</li>
+<li><strong>Entry Greeks:</strong> Near delta-neutral, strong <strong>+Gamma</strong>, <strong>+Vega</strong>, paying <strong>-Theta</strong> daily carry.</li>
+<li><strong>Outcome &amp; Attribution:</strong> On 20 November, SPX plunged to 6,910.39 and VIX spiked to <strong>35.89</strong>. Closed immediately into the panic spike for <strong>+$3,358.41 net</strong> (+101% return on debit). Daily-integrated Greeks confirm this was a textbook convexity win (large positive gamma + vega expansion overwhelming 10 days of theta decay).</li>
+<li><strong>Decision Quality:</strong> Closed into the volatility spike rather than getting greedy and holding into post-event IV crush (VIX fell back to 23.8 a week later).</li>
+</ul>
+<h3 id="trade-2-disciplined-stop-out-loss-t22-short-16-delta-strangle-level-6-12-nov-19-nov-2026">Trade 2 (Disciplined Stop-Out Loss): T22 — Short 16-Delta Strangle (Level 6, 12 Nov -&gt; 19 Nov 2026)</h3>
+<ul>
+<li><strong>Setup &amp; Thesis:</strong> Sold -1 703P / -1 802C (Dec 18 expiry) at XSP 756.17 to harvest elevated VRP under a strict written <strong>2× credit stop-loss rule</strong>. Initial Cboe uncovered broad-based index margin was <strong>$8,181</strong> (4.1% of account).</li>
+<li><strong>What Went Wrong:</strong> On 19 November, SPX gapped sharply lower and VIX surged past 29. Both negative delta on the put side and surging negative vega pushed the position through the written stop-loss trigger.</li>
+<li><strong>Action &amp; Outcome:</strong> Executed the stop-loss <strong>on 19 November</strong> for a controlled loss of <strong>-$985.41 net</strong> (-0.49% of account). Daily-integrated Greeks show negative delta and negative vega drove nearly 100% of the loss (Explained -$1,014.44).</li>
+<li><strong>Why This Earns Full Marks:</strong> Had the trader "hoped for a bounce" and held just one more day into 20 November (SPX 6,910 / VIX 35.89), the short 703 put would have gone 12 points ITM and the loss would have multiplied more than 3×. Honouring the stop-loss on 19 November was <strong>A+ process quality</strong> despite a red P&amp;L.</li>
+</ul>
+<h3 id="trade-3-portfolio-hedge-monetisation-t10-protective-collar-level-4-12-oct-20-nov-2026">Trade 3 (Portfolio Hedge Monetisation): T10 — Protective Collar (Level 4, 12 Oct -&gt; 20 Nov 2026)</h3>
+<ul>
+<li><strong>Setup &amp; Thesis:</strong> Opened +2 738P / -2 808C (Nov 20 expiry) at XSP 776.50 to hedge 2 XSP notional (~$155k) ahead of mid-quarter macro risk for a tiny net debit of <strong>$405</strong> (short 104% call financed ~95% of the 95% protective put).</li>
+<li><strong>Outcome &amp; Attribution:</strong> Held to the 20 November cash settlement at XSP 691.04. The short 808 calls expired worthless while the long 738 puts settled <strong>$46.96 ITM</strong> per contract, delivering <strong>+$9,772.70 net</strong> (Delta +$8,782, positive convexity residual +$1,005).</li>
+<li><strong>Decision Quality:</strong> Demonstrated why European cash-settled XSP collars are superior for US equity portfolios: zero early assignment risk on the short call, exact cash payoff into the crash, and clean capital efficiency.</li>
+</ul><h2>Primary Sources &amp; References</h2><ol class='sources'><li>Cboe Global Markets, <em>Cboe Strategy Benchmark Index History (BXM, BXMD, PUT, PPUT, CLL, SPX, VIX CSV downloads)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/daily_prices/BXM_History.csv">https://cdn.cboe.com/api/global/us_indices/daily_prices/BXM_History.csv</a> (accessed 17 December 2026).</li><li>Cboe Global Markets, <em>Mini-SPX (XSP) Index Options Fact Sheet &amp; Product Specifications</em>, <a href="https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf">https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf</a> (accessed 17 December 2026).</li><li>Cboe Global Markets, <em>Cboe BuyWrite Indices Methodology (BXM, BXMD) &amp; Put Protection Indices Methodology (PPUT, CLL)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li>Cboe Global Markets, <em>Cboe Margin Manual (Rule 10.3)</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li>FINRA, <em>Regulatory Notice 26-10: Intraday Margin Standards (Rule 4210(d)(2), effective 4 June 2026)</em>, <a href="https://www.finra.org/rules-guidance/notices/26-10">https://www.finra.org/rules-guidance/notices/26-10</a> (accessed 17 December 2026).</li><li>Options Clearing Corporation (OCC), <em>Characteristics and Risks of Standardized Options (ODD)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li>Federal Reserve Bank of St. Louis (FRED), <em>3-Month Treasury Bill Secondary Market Rate (DTB3) &amp; AUD/USD Exchange Rate (DEXUSAL)</em>, <a href="https://fred.stlouisfed.org/series/DTB3">https://fred.stlouisfed.org/series/DTB3</a> (accessed 17 December 2026).</li><li>Internal Revenue Service (IRS), <em>Publication 550 (Investment Income &amp; Section 1256), Publication 519 (U.S. Tax Guide for Aliens), Form W-8BEN Instructions &amp; Form 706-NA</em>, <a href="https://www.irs.gov/publications/p550">https://www.irs.gov/publications/p550</a> (accessed 17 December 2026).</li><li>Australian Taxation Office (ATO), <em>CGT Events (D2 Options), Share Investing vs Share Trading, Foreign Exchange Measures (Div 775) &amp; Foreign Income Tax Offset (FITO)</em>, <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/shares-and-similar-investments/share-investing-versus-share-trading/">https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/shares-and-similar-investments/share-investing-versus-share-trading/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

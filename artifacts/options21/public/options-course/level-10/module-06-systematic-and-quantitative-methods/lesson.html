@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Systematic and quantitative methods | Options21</title>
+<meta name="description" content="Backtests and simulations are where professional option strategies are designed and where most of them fail. This module covers data quality, realistic costs, survivorship and look-ahead bias, Monte Carlo and automated Greek risk reports.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 10: Professional volatility trading and market structure</a> &rsaquo; Module 6</nav>
+<div class="kicker">Level 10: Professional volatility trading and market structure &middot; Module 6 of 7</div><h1>Systematic and quantitative methods</h1><p class="lede">Backtests and simulations are where professional option strategies are designed and where most of them fail. This module covers data quality, realistic costs, survivorship and look-ahead bias, Monte Carlo and automated Greek risk reports.</p><div class="meta"><span>About 17 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Identify the main biases in option backtests</li><li>Quantify the effect of bid-ask costs on a systematic option strategy</li><li>Run a Monte Carlo simulation of strategy outcomes under different return models</li><li>Describe an automated daily Greek risk report</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">Why most option backtests lie · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A backtest is only as good as its data. Option quotes are wide, stale and full of gaps, and closing prices are often not prices you could trade at.</p>
+<p>Assume you trade at the mid and an option-selling strategy looks wonderful. Pay half the spread on every leg and much of the edge can disappear.</p>
+<p>Survivorship bias hides the stocks that delisted. Look-ahead bias uses information you would not have had, such as tomorrow's settlement price or a revised index list.</p>
+<p>Test enough parameter combinations and one will look brilliant by chance. That is backtest overfitting, and it is the norm, not the exception.</p>
+<p>Monte Carlo simulation shows the range of outcomes, not just one history. Add jumps to the return model and the short strangle's left tail grows dramatically.</p>
+<p>Professionals automate a daily risk report: position Greeks, scenario P&amp;L and limits, produced the same way every day before the open.</p></details></div><h2 id="systematic-thinking-about-options">Systematic thinking about options</h2>
+<p>A systematic approach writes a strategy down as rules, tests the rules on history, and then follows them. Options make this harder than for shares: data are messier, costs are larger, and the risk of a strategy is often hidden in rare events <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="option-data-and-its-traps">Option data and its traps</h2>
+<p>Historical option data has problems that share data does not:</p>
+<ul>
+<li><strong>Wide spreads.</strong> Many series trade with spreads that are a large share of the price, so the "price" depends on whether you assume the bid, the offer or the mid.</li>
+<li><strong>Stale quotes.</strong> A closing quote may not have been tradable at the same time as the underlying's close.</li>
+<li><strong>Gaps.</strong> Strikes and expiries appear and disappear; some days have no quote at all.</li>
+<li><strong>Corporate actions.</strong> Splits, special dividends and mergers create adjusted contracts with non-standard deliverables.</li>
+</ul>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A backtest that trades at the mid of the closing quote is testing a market that did not exist. Model the cost of crossing at least part of the spread on every leg.</p>
+</blockquote>
+<h2 id="costs-decide-systematic-option-strategies">Costs decide systematic option strategies</h2>
+<p>To show how much costs matter, we tested a simple <strong>monthly at-the-money S&amp;P 500 put-write</strong>: sell a one-month ATM put on the first trading day of each month, hold the collateral in Treasury bills, and let the put settle. We priced the puts with Black-Scholes using VIX as the implied volatility and the 3-month Treasury bill rate as the collateral yield, with real Cboe and FRED data from 2007 to 2026 <sup class="cite"><a href="#src-2">[2]</a></sup> <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m06-cost-drag.png"><img src="images/m06-cost-drag.png" alt="Growth of $1 for a modelled put-write at three cost levels against the Cboe PUT index" loading="lazy"></a><figcaption>With no costs the model earned about 10.4% a year. Costs of 3% and 6% of premium cut that to about 9.5% and 8.6%. The real Cboe PUT index earned about 7.0% a year over the same period. <a href="images/m06-cost-drag.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>No costs:</strong> about <strong>10.4%</strong> a year.</li>
+<li><strong>Costs of 3% of premium:</strong> about <strong>9.5%</strong>.</li>
+<li><strong>Costs of 6% of premium:</strong> about <strong>8.6%</strong>.</li>
+<li><strong>Cboe PUT index (real, published):</strong> about <strong>7.0%</strong>.</li>
+</ul>
+<p>The gap between the model and the real PUT index is itself a lesson. VIX measures a whole strip of options, weighted towards expensive downside puts, so it sits above at-the-money implied volatility (Module 4). Using it to price an ATM put <strong>overstates the premium collected</strong>. A model with one optimistic input beat the real benchmark by more than three points a year. Always compare a backtest with a published benchmark where one exists.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Suppose a strategy collects a premium of 2% of notional a month. Costs of 3% of premium are 0.06% a month, or about 0.7% a year. That looks small, but it is a large share of a strategy whose excess return over cash might be only a few per cent a year.</p>
+</blockquote>
+<h2 id="biases-that-flatter-backtests">Biases that flatter backtests</h2>
+<ul>
+<li><strong>Survivorship bias.</strong> Testing only today's index members ignores companies that failed or were taken over.</li>
+<li><strong>Look-ahead bias.</strong> Using data that were not available at the time, such as a settlement price before it was published, or a revised index list.</li>
+<li><strong>Overfitting.</strong> Bailey, Borwein, López de Prado and Zhu show that if you try enough parameter combinations, the best one is likely to look good purely by chance, and to fail out of sample <sup class="cite"><a href="#src-4">[4]</a></sup>. The more variations you test, the higher the bar a result must clear.</li>
+</ul>
+<p><strong>Defences:</strong></p>
+<ol>
+<li>Write the hypothesis before looking at results.</li>
+<li>Keep an untouched out-of-sample period and test on it once.</li>
+<li>Report every variation you tried, not just the best.</li>
+<li>Prefer rules with an economic reason, such as the variance risk premium, over rules found by searching.</li>
+</ol>
+<h2 id="monte-carlo-the-model-sets-the-tail">Monte Carlo: the model sets the tail</h2>
+<p>History is one path. <strong>Monte Carlo simulation</strong> draws thousands of possible paths from a model, so you can see the range of outcomes. The answer depends heavily on the model.</p>
+<p>We sold an XYZ 92/108 strangle with 30 days to expiry at 20% implied volatility for about <strong>$42.65</strong> per strangle, then simulated 10,000 outcomes under two models:</p>
+<figure><a href="images/m06-mc-tails.png"><img src="images/m06-mc-tails.png" alt="Histograms of strangle P&amp;L under a lognormal model and a model with Merton jumps" loading="lazy"></a><figcaption>Adding jumps (one a year, averaging −8%) barely changes the win rate but makes the left tail much worse: the 1st percentile loss grows from about $514 to about $807. <a href="images/m06-mc-tails.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Lognormal, vol 18%</th>
+<th>With jumps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Win rate</td>
+<td>about 89%</td>
+<td>about 86%</td>
+</tr>
+<tr>
+<td>Average P&amp;L</td>
+<td>about +$13</td>
+<td>about −$6</td>
+</tr>
+<tr>
+<td>1st percentile</td>
+<td>about −$514</td>
+<td>about −$807</td>
+</tr>
+</tbody>
+</table>
+<p>The strangle's average profit turns negative once jumps are included, and its 1st percentile loss grows by more than half, while the win rate barely moves. A high win rate says almost nothing about whether a short-option strategy has positive expectancy <sup class="cite"><a href="#src-5">[5]</a></sup> <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<h2 id="the-daily-risk-report">The daily risk report</h2>
+<p>Professional desks produce the same risk report every day before the open. A minimal version has:</p>
+<ul>
+<li><strong>Greeks by underlying:</strong> net delta, gamma, vega and theta.</li>
+<li><strong>Scenario grid:</strong> P&amp;L for a range of price moves and implied volatility changes.</li>
+<li><strong>Limits:</strong> maximum loss per scenario, vega and margin, with breaches flagged.</li>
+</ul>
+<figure><a href="images/m06-risk-report.png"><img src="images/m06-risk-report.png" alt="Scenario grid of P&amp;L for a short SPX strangle hedged with long puts" loading="lazy"></a><figcaption>Scenario P&amp;L for 10 short SPX 5,700/6,300 strangles hedged with 10 long 5,400 puts. The worst cell, a 10% fall with volatility up 8 points, loses about US$357,000. <a href="images/m06-risk-report.svg">SVG</a></figcaption></figure>
+<p>In our example the worst scenario, a 10% fall with implied volatility up 8 points, loses about <strong>US$357,000</strong>. Seeing that number before the fact is the point of the report: if it is larger than you can bear, the position is too big, whatever its expected return.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> If you run systematic strategies for clients rather than yourself, that may be a financial service requiring an AFSL or authorisation. Personal backtesting and trading of your own money is not.</p>
+<p><strong>Try it.</strong> Take one rule-based strategy you trade. List every parameter in it. For each, write down whether you chose it before or after looking at results. Anything chosen afterwards needs out-of-sample testing.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Option data have wide spreads, stale quotes and gaps; model costs on every leg.</li>
+<li>A modelled SPX put-write earned 10.4% a year with no costs, 8.6% with costs of 6% of premium; the real Cboe PUT index earned 7.0%.</li>
+<li>Survivorship, look-ahead and overfitting flatter backtests; test out of sample.</li>
+<li>Monte Carlo results depend on the model; adding jumps worsened a strangle's 1st percentile from about −$514 to about −$807.</li>
+<li>A daily risk report of Greeks, scenarios and limits shows the loss you could face before it happens.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m06-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Euan Sinclair, <em>Positional Option Trading (Wiley, 2020)</em>, <a href="https://www.wiley.com/en-us/Positional+Option+Trading%3A+An+Advanced+Guide-p-9781119583516">https://www.wiley.com/en-us/Positional+Option+Trading%3A+An+Advanced+Guide-p-9781119583516</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>VIX and SPX daily index history (CSV downloads)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv">https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Cboe strategy benchmark index history: BXM and PUT (CSV downloads)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/daily_prices/BXM_History.csv">https://cdn.cboe.com/api/global/us_indices/daily_prices/BXM_History.csv</a> (accessed 17 December 2026).</li><li id="src-4">Bailey, Borwein, Lopez de Prado and Zhu (SSRN), <em>The Probability of Backtest Overfitting</em>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2326253">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=2326253</a> (accessed 17 December 2026).</li><li id="src-5">Robert C. Merton (Journal of Financial Economics, 1976), <em>Option pricing when underlying stock returns are discontinuous</em>, <a href="https://doi.org/10.1016/0304-405X(76)90022-2">https://doi.org/10.1016/0304-405X(76)90022-2</a> (accessed 17 December 2026).</li><li id="src-6">Nassim Nicholas Taleb, <em>Dynamic Hedging: Managing Vanilla and Exotic Options (Wiley, 1997)</em>, <a href="https://www.wiley.com/en-us/Dynamic+Hedging%3A+Managing+Vanilla+and+Exotic+Options-p-9780471152804">https://www.wiley.com/en-us/Dynamic+Hedging%3A+Managing+Vanilla+and+Exotic+Options-p-9780471152804</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-05-flow-and-positioning-analysis/lesson.html">&larr; Module 5: Flow and positioning analysis</a><a class="next" href="../module-07-integrating-technical-analysis-with-volatility/lesson.html">Module 7: Integrating technical analysis with volatility &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

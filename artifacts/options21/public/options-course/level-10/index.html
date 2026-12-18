@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 10: Professional volatility trading and market structure | Options21</title>
+<meta name="description" content="Level 10 teaches how professionals see the market: as a volatility surface to be priced, hedged and traded, with flows that move the underlying. Every model in this level is computed from first principles in code, and every claim about market structure is checked against exchange data and peer-reviewed research.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../index.html">Course</a> &rsaquo; Level 10: Professional volatility trading and market structure</nav>
+<div class="kicker">Professional stage &middot; 14-18 hours</div><h1>Level 10: Professional volatility trading and market structure</h1><p class="lede">Level 10 teaches how professionals see the market: as a volatility surface to be priced, hedged and traded, with flows that move the underlying. Every model in this level is computed from first principles in code, and every claim about market structure is checked against exchange data and peer-reviewed research.</p><div class="objectives"><h3>By the end of this part you can</h3><p>Gamma scalp and reconcile the P&amp;L to the realised-versus-implied identity, read dealer positioning, fit and arbitrage-check a volatility surface, trade relative value volatility, backtest honestly and combine price structure with volatility regimes.</p></div><h2>Modules</h2><div class="cards"><a class="card" href="module-01-the-market-makers-view/lesson.html"><div class="kicker">Module 1 &middot; about 17 min</div><h3>The market maker&#x27;s view</h3><p>Market makers earn a theoretical edge on each trade and then manage the inventory that edge leaves behind. Seeing the market through their eyes explains bid-ask spreads, skew and why dealer gamma matters.</p></a><a class="card" href="module-02-trading-realised-versus-implied-volatility/lesson.html"><div class="kicker">Module 2 &middot; about 17 min</div><h3>Trading realised versus implied volatility</h3><p>Buying an option and hedging its delta turns it into a bet on realised versus implied volatility. This module derives the gamma scalping P&amp;L identity and shows how hedging frequency, costs and path decide what you actually earn.</p></a><a class="card" href="module-03-volatility-surface-modelling/lesson.html"><div class="kicker">Module 3 &middot; about 16 min</div><h3>Volatility surface modelling</h3><p>Implied volatility varies by strike and expiry. Professionals parameterise that surface, check it for arbitrage and understand the models behind it: SVI, local volatility, Heston stochastic volatility and jumps.</p></a><a class="card" href="module-04-relative-value-volatility/lesson.html"><div class="kicker">Module 4 &middot; about 16 min</div><h3>Relative value volatility</h3><p>Professionals rarely ask whether volatility is high or low in isolation. They compare it: implied versus realised, one expiry versus another, the index versus its components, and spot VIX versus its futures.</p></a><a class="card" href="module-05-flow-and-positioning-analysis/lesson.html"><div class="kicker">Module 5 &middot; about 17 min</div><h3>Flow and positioning analysis</h3><p>Open interest, volume and dealer hedging leave footprints in the market. This module separates what the evidence supports, such as pinning and the dampening effect of dealer long gamma, from popular folklore.</p></a><a class="card" href="module-06-systematic-and-quantitative-methods/lesson.html"><div class="kicker">Module 6 &middot; about 17 min</div><h3>Systematic and quantitative methods</h3><p>Backtests and simulations are where professional option strategies are designed and where most of them fail. This module covers data quality, realistic costs, survivorship and look-ahead bias, Monte Carlo and automated Greek risk reports.</p></a><a class="card" href="module-07-integrating-technical-analysis-with-volatility/lesson.html"><div class="kicker">Module 7 &middot; about 16 min</div><h3>Integrating technical analysis with volatility</h3><p>Price structure tells you where; volatility tells you how far and how expensive. Combining support, resistance and trend with volatility regimes gives better strike and expiry choices than either alone.</p></a><a class="card" href="assessment/index.html"><div class="kicker">Assessment</div><h3>Level 10 assessment</h3><p>25-question quiz, a 4-week paper gamma scalp reconciled to the P&amp;L identity (template plus worked example), and a Level 8 overlay backtest with realistic costs, with model answers and rubrics.</p></a></div><h2>Interactive tools</h2><div class="resources"><a href="tools/gamma-scalp-simulator.html">&#9881; Gamma scalping simulator</a><a href="tools/svi-smile-explorer.html">&#9881; SVI smile explorer</a><a href="tools/gex-calculator.html">&#9881; Dealer gamma (GEX) calculator</a><a href="tools/expected-move-ivrank.html">&#9881; Expected move and IV rank calculator</a></div><h2>How each module works</h2><p>Every module has a written lesson with diagrams, a narrated animated explainer with captions, downloadable slides with speaker notes, and narration and presenter scripts. Work through the modules in order, try the tools, then complete the assessment.</p><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

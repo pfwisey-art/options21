@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gamma exposure (GEX) calculator | Options21</title><meta name="description" content="Estimate dealer gamma exposure by strike and find the zero-gamma level under your own positioning assumption">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; Level 10, Module 5</div><h1>Gamma exposure <em>calculator</em></h1>
+<p>Enter open interest by strike. The calculator estimates dealer gamma exposure in dollars per 1% move, &Gamma; &times; open interest &times; multiplier &times; S&sup2; &times; 1%, summed across strikes, and finds where it changes sign. The result depends entirely on the assumption about which side dealers hold: change it and watch the zero-gamma level move.</p>
+<div class="panel"><div class="row"><label>Index level<input id="S" type="number" value="6000"></label><label>Days to expiry<input id="days" type="number" value="10"></label><label>Multiplier<input id="mult" type="number" value="100"></label>
+<label>ATM implied vol %<input id="iv" type="number" value="16"></label><label>Skew (vol pts per 10% lower strike)<input id="sk" type="number" value="3.5" step="0.5"></label>
+<label>Dealer calls<select id="dc"><option value="1">Long (customers sold calls)</option><option value="-1">Short (customers bought calls)</option></select></label>
+<label>Dealer puts<select id="dp"><option value="-1">Short (customers bought puts)</option><option value="1">Long (customers sold puts)</option></select></label></div>
+<table><thead><tr><th>Strike</th><th>Call OI</th><th>Put OI</th><th>GEX at spot ($m per 1%)</th></tr></thead><tbody id="rows"></tbody></table><p><button onclick="addRow(0,0,0)">Add strike</button> <button onclick="run()">Calculate</button></p></div>
+<div class="stats" id="stats"></div><div class="panel"><canvas id="c1" width="900" height="320" style="width:100%;max-width:900px"></canvas></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function d1f(S,K,T,r,v){return (Math.log(S/K)+(r+v*v/2)*T)/(v*Math.sqrt(T))}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=d1f(S,K,T,r,v),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function delta(S,K,T,r,v,kind){if(T<=0)return kind==="call"?(S>K?1:0):(S<K?-1:0);var d=ncdf(d1f(S,K,T,r,v));return kind==="call"?d:d-1}
+function gamma(S,K,T,r,v){if(T<=0)return 0;return npdf(d1f(S,K,T,r,v))/(S*v*Math.sqrt(T))}
+function money(x,dp){dp=dp||0;return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+function $(id){return document.getElementById(id)}
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(u){var a=u(),b=u();return Math.sqrt(-2*Math.log(a||1e-12))*Math.cos(2*Math.PI*b)}
+var COLS={gold:"#e0b252",teal:"#3fb8af",red:"#e0605a",green:"#62c370",violet:"#a98be0",grey:"#8a93a6"};
+function plot(id,series,o){o=o||{};var c=$(id),x=c.getContext("2d"),W=c.width,H=c.height,L=64,R=16,Tp=16,B=40;x.clearRect(0,0,W,H);
+var xs=[],ys=[];series.forEach(function(s){s.x.forEach(function(v){xs.push(v)});s.y.forEach(function(v){if(isFinite(v))ys.push(v)})});(o.hy||[]).forEach(function(v){ys.push(v)});
+var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);if(y0===y1){y0-=1;y1+=1}var pad=(y1-y0)*0.06;y0-=pad;y1+=pad;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return H-B-(v-y0)/(y1-y0)*(H-B-Tp)}
+x.strokeStyle="#39404f";x.fillStyle="#9aa3b5";x.font="12px sans-serif";x.lineWidth=1;
+for(var i=0;i<=4;i++){var yv=y0+(y1-y0)*i/4;x.beginPath();x.moveTo(L,Y(yv));x.lineTo(W-R,Y(yv));x.stroke();x.fillText((o.fy||function(v){return v.toFixed(2)})(yv),4,Y(yv)+4)}
+for(i=0;i<=4;i++){var xv=x0+(x1-x0)*i/4;x.fillText((o.fx||function(v){return v.toFixed(2)})(xv),X(xv)-14,H-B+18)}
+if(o.xl)x.fillText(o.xl,W/2-40,H-6);
+(o.hy||[]).forEach(function(v){x.strokeStyle=COLS.grey;x.setLineDash([4,4]);x.beginPath();x.moveTo(L,Y(v));x.lineTo(W-R,Y(v));x.stroke();x.setLineDash([])});
+(o.vx||[]).forEach(function(v){x.strokeStyle=COLS.teal;x.setLineDash([4,4]);x.beginPath();x.moveTo(X(v),Tp);x.lineTo(X(v),H-B);x.stroke();x.setLineDash([])});
+series.forEach(function(s,j){x.strokeStyle=x.fillStyle=COLS[s.c]||s.c;x.lineWidth=2;if(s.bar){var w=(W-L-R)/s.x.length*0.9;s.x.forEach(function(v,i){x.fillRect(X(v)-w/2,Y(Math.max(s.y[i],0)),w,Math.abs(Y(s.y[i])-Y(0)))})}else{x.beginPath();s.x.forEach(function(v,i){if(i)x.lineTo(X(v),Y(s.y[i]));else x.moveTo(X(v),Y(s.y[i]))});x.stroke()}
+if(s.n){x.fillText(s.n,L+10+j*190,Tp+14)}})}
+var EX=[[5700,3000,16000],[5800,4000,16000],[5900,6000,13000],[5950,8000,12000],[6000,22000,15000],[6050,9000,6000],[6100,16000,4000],[6200,12000,2000]];
+function addRow(k,c,p){var tr=document.createElement("tr");tr.innerHTML='<td><input type=number value="'+k+'" style="width:90px"></td><td><input type=number value="'+c+'" style="width:90px"></td><td><input type=number value="'+p+'" style="width:90px"></td><td class=mono></td>';$("rows").appendChild(tr)}
+EX.forEach(function(r){addRow(r[0],r[1],r[2])});
+function run(){var S0=+$("S").value,T=$("days").value/365,M=+$("mult").value,iv=$("iv").value/100,sk=$("sk").value/100,dc=+$("dc").value,dp=+$("dp").value;
+var rows=[];document.querySelectorAll("#rows tr").forEach(function(tr){var i=tr.querySelectorAll("input");rows.push({tr:tr,K:+i[0].value,c:+i[1].value,p:+i[2].value})});
+function vol(K){return Math.max(0.03,iv-sk*Math.log(K/S0)/0.10)}
+function gex(S){var t=0;rows.forEach(function(r){var g=gamma(S,r.K,T,0.04,vol(r.K));t+=(dc*r.c+dp*r.p)*g*M*S*S*0.01});return t}
+rows.forEach(function(r){var g=gamma(S0,r.K,T,0.04,vol(r.K));r.tr.children[3].textContent=((dc*r.c+dp*r.p)*g*M*S0*S0*0.01/1e6).toFixed(1)});
+var xs=[],ys=[],zs=[];for(var i=0;i<=300;i++){var S=S0*(0.9+0.2*i/300);xs.push(S);ys.push(gex(S)/1e9);if(i&&Math.sign(ys[i])!==Math.sign(ys[i-1]))zs.push(S)}
+var g0=gex(S0)/1e9;$("stats").innerHTML="<div class=stat>GEX at spot<b class="+(g0>=0?"pos":"neg")+">"+(g0>=0?"+":"")+"$"+g0.toFixed(2)+"bn per 1%</b></div><div class=stat>Zero-gamma level(s)<b>"+(zs.length?zs.map(function(z){return Math.round(z).toLocaleString("en-AU")}).join(", "):"none in range")+"</b></div><div class=stat>Regime at spot<b>"+(g0>=0?"Dampening (dealers long gamma)":"Amplifying (dealers short gamma)")+"</b></div>";
+plot("c1",[{x:xs,y:ys,c:"gold",n:"Estimated dealer GEX ($bn per 1% move)"}],{xl:"Index level",fx:function(v){return v.toFixed(0)},fy:function(v){return v.toFixed(2)},hy:[0],vx:[S0]})}
+run();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Relative value volatility | Options21</title>
+<meta name="description" content="Professionals rarely ask whether volatility is high or low in isolation. They compare it: implied versus realised, one expiry versus another, the index versus its components, and spot VIX versus its futures.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 10: Professional volatility trading and market structure</a> &rsaquo; Module 4</nav>
+<div class="kicker">Level 10: Professional volatility trading and market structure &middot; Module 4 of 7</div><h1>Relative value volatility</h1><p class="lede">Professionals rarely ask whether volatility is high or low in isolation. They compare it: implied versus realised, one expiry versus another, the index versus its components, and spot VIX versus its futures.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:04</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Measure the variance risk premium with real VIX and SPX data</li><li>Explain skew and term structure relative value trades</li><li>Explain dispersion trading and implied correlation</li><li>Describe variance swaps, volatility swaps and VIX futures curve trades</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m04-poster.png" playsinline><track kind="captions" src="media/m04-captions.vtt" srclang="en" label="English" default><source src="media/m04-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m04-animation.mp4">Download the video</a>.</video><div class="vcap">Comparing volatility, not predicting it · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>The most persistent relationship in volatility is that implied usually exceeds what is later realised. Investors pay a premium for protection.</p>
+<p>Using Cboe data since nineteen ninety, VIX has been above the S&amp;P 500's subsequent thirty day realised volatility most of the time. But not always, and the exceptions are violent.</p>
+<p>Index volatility depends on the volatilities of its members and how correlated they are. When implied correlation is high, index options are expensive relative to single stocks.</p>
+<p>A dispersion trade sells index volatility and buys component volatility. It profits if stocks move more independently than the market priced.</p>
+<p>A variance swap pays realised variance minus a fixed strike. It can be replicated with a strip of options weighted by one over strike squared, which is how VIX is calculated.</p>
+<p>VIX futures usually trade above spot in calm markets, a contango that rolls down as expiry nears. In a crisis the curve inverts.</p></details></div><h2 id="trading-volatility-against-volatility">Trading volatility against volatility</h2>
+<p>Relative value volatility trading compares one volatility with another: implied against realised, index against its components, one point on the curve against another. The aim is to isolate a spread that is mispriced, rather than to forecast volatility outright <sup class="cite"><a href="#src-1">[1]</a></sup> <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="the-variance-risk-premium-in-real-data">The variance risk premium in real data</h2>
+<p>The most persistent relative value relationship is between implied and subsequently realised volatility. We used Cboe's daily VIX and S&amp;P 500 index histories to compare each day's VIX close with the S&amp;P 500's realised volatility over the following 21 trading days <sup class="cite"><a href="#src-3">[3]</a></sup> <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<figure><a href="images/m04-vrp.png"><img src="images/m04-vrp.png" alt="VIX against subsequent 21-day realised S&amp;P 500 volatility, 1990 to 2026" loading="lazy"></a><figcaption>Over 9,283 trading days from January 1990 to November 2026, VIX was above the volatility the S&amp;P 500 went on to realise about 86% of the time, by an average of about 4.1 points. <a href="images/m04-vrp.svg">SVG</a></figcaption></figure>
+<p>Over 9,283 trading days, VIX was above subsequent realised volatility on about <strong>86%</strong> of days, and on average by about <strong>4.1 vol points</strong>. That gap is the <strong>variance risk premium</strong>. Carr and Wu documented it rigorously using synthetic variance swap rates <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<p>The other 14% of days matter. The highest 21-day realised volatility in the sample, about <strong>96%</strong>, came in the window starting 6 March 2020. A seller collecting four points a month can give back years of premium in one such window.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Implied volatility has usually been above realised, but the shortfall is concentrated in crises. A volatility seller is paid for providing insurance against exactly those events.</p>
+</blockquote>
+<h2 id="variance-swaps">Variance swaps</h2>
+<p>A <strong>variance swap</strong> pays the difference between realised variance over its life and a strike agreed at the start, multiplied by a notional. It gives pure exposure to realised variance with no delta hedging.</p>
+<p>Demeterfi, Derman, Kamal and Zou showed that a variance swap can be replicated with a static portfolio of out-of-the-money options across all strikes, each weighted in proportion to <strong>1/K²</strong>, plus a dynamic futures hedge <sup class="cite"><a href="#src-6">[6]</a></sup>. The same idea underlies the VIX calculation <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<figure><a href="images/m04-varswap.png"><img src="images/m04-varswap.png" alt="Bar chart of option weights in a variance swap replicating strip" loading="lazy"></a><figcaption>Each out-of-the-money option is weighted 2ΔK/K². Lower strikes get more weight, and skew makes those puts expensive, so the fair variance strike (about 21.7% in volatility terms) sits above at-the-money implied volatility (20%). <a href="images/m04-varswap.svg">SVG</a></figcaption></figure>
+<p>In our illustrative skewed smile, the fair variance swap strike was about <strong>21.7%</strong> in volatility terms against an at-the-money implied volatility of <strong>20%</strong>. The difference comes from the 1/K² weighting: expensive downside puts count for more. This is why VIX is usually above at-the-money S&amp;P 500 implied volatility.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> A variance swap with vega notional US$10,000 and a strike of 20 vol has variance notional 10,000 ÷ (2 × 20) = 250 per variance point. If realised volatility is 25, the payoff to the buyer is 250 × (25² − 20²) = 250 × 225 = <strong>US$56,250</strong>. If realised is 15, the buyer pays 250 × (400 − 225) = <strong>US$43,750</strong>. The payoff is convex in volatility.</p>
+</blockquote>
+<h2 id="dispersion-and-correlation">Dispersion and correlation</h2>
+<p>The volatility of an index depends on its components' volatilities and on how correlated they are. For n equally weighted stocks each with volatility σ and average pairwise correlation ρ:</p>
+<p><strong>σ²index = σ² × (ρ + (1 − ρ)/n)</strong></p>
+<figure><a href="images/m04-dispersion.png"><img src="images/m04-dispersion.png" alt="Index volatility against average correlation for 10, 50 and 500 equal-weight stocks at 30% volatility" loading="lazy"></a><figcaption>With every stock at 30% volatility, the index's volatility rises from near zero towards 30% as average correlation moves from 0 to 1. Correlation, not stock volatility, sets most of the index level. <a href="images/m04-dispersion.svg">SVG</a></figcaption></figure>
+<p><strong>Implied correlation</strong> is the correlation that makes this formula match index implied volatility given component implied volatilities. Cboe publishes implied correlation indices for the S&amp;P 500 <sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<p>A <strong>dispersion trade</strong> sells index volatility and buys component volatility. It profits if stocks move more independently than the index options imply, that is if realised correlation comes in below implied correlation. Driessen, Maenhout and Vilkov found that index options are expensive relative to individual stock options because they carry a <strong>correlation risk premium</strong>: correlations rise in crises, and investors pay to hedge that <sup class="cite"><a href="#src-8">[8]</a></sup>.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Dispersion trades lose heavily when correlations spike, which is exactly when markets fall. They need many option legs, so costs and margin are high. This is an institutional trade; for an individual the lesson is mainly about why index options are priced richly.</p>
+</blockquote>
+<h2 id="vix-futures-and-term-structure">VIX futures and term structure</h2>
+<p>VIX itself is not tradable. <strong>VIX futures</strong> settle to a special opening quotation of VIX on their expiry date <sup class="cite"><a href="#src-9">[9]</a></sup>. In calm markets the futures curve is usually in <strong>contango</strong>: longer-dated futures above spot VIX, because VIX is expected to drift back up towards its long-run mean. Long VIX futures positions then lose as futures roll down to spot.</p>
+<p>In a crisis the curve flips into <strong>backwardation</strong>: spot VIX above the futures, because the market expects the spike to fade.</p>
+<ul>
+<li><strong>Term structure trades</strong> sell rich parts of the curve and buy cheap parts, for example a calendar spread between the first and second month.</li>
+<li><strong>Roll yield</strong> explains why long-volatility ETPs have lost most of their value over long periods.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> The ASX publishes the S&amp;P/ASX 200 VIX (ticker XVI), but there is no liquid futures market on it. Australian investors seeking volatility exposure usually use US-listed VIX futures or options, which bring the US account, tax and currency issues covered in the US module.</p>
+<p><strong>Try it.</strong> Find today's VIX close and the first two VIX futures settlement prices on Cboe's website. Is the curve in contango or backwardation? Estimate how much the front future would roll down over the next week if spot VIX stayed unchanged.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Relative value trades compare one volatility with another rather than forecasting volatility outright.</li>
+<li>In Cboe data from 1990 to 2026, VIX exceeded subsequent 21-day realised volatility about 86% of the time, by about 4.1 points on average, with large reversals in crises.</li>
+<li>Variance swaps replicate with options weighted 1/K²; skew lifts the fair strike above at-the-money volatility.</li>
+<li>Index volatility depends heavily on correlation; dispersion trades sell the correlation risk premium.</li>
+<li>VIX futures usually sit in contango in calm markets and backwardation in crises.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m04-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew (2014)</em>, <a href="https://www.amazon.com/Trading-Volatility-Correlation-Term-Structure/dp/1461108756">https://www.amazon.com/Trading-Volatility-Correlation-Term-Structure/dp/1461108756</a> (accessed 17 December 2026).</li><li id="src-2">Euan Sinclair, <em>Volatility Trading, 2nd edition (Wiley, 2013)</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>VIX and SPX daily index history (CSV downloads)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv">https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>Cboe Volatility Index (VIX) Methodology</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/VIX_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/VIX_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-5">Carr and Wu (Review of Financial Studies, 2009), <em>Variance Risk Premiums</em>, <a href="https://doi.org/10.1093/rfs/hhn038">https://doi.org/10.1093/rfs/hhn038</a> (accessed 17 December 2026).</li><li id="src-6">Demeterfi, Derman, Kamal and Zou (Goldman Sachs Quantitative Strategies, 1999), <em>More Than You Ever Wanted to Know About Volatility Swaps</em>, <a href="https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf">https://emanuelderman.com/wp-content/uploads/1999/02/gs-volatility_swaps.pdf</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>Cboe Implied Correlation Indices</em>, <a href="https://ww2.cboe.com/us/indices/implied/">https://ww2.cboe.com/us/indices/implied/</a> (accessed 17 December 2026).</li><li id="src-8">Driessen, Maenhout and Vilkov (Journal of Finance, 2009), <em>The Price of Correlation Risk: Evidence from Equity Options</em>, <a href="https://doi.org/10.1111/j.1540-6261.2009.01462.x">https://doi.org/10.1111/j.1540-6261.2009.01462.x</a> (accessed 17 December 2026).</li><li id="src-9">Cboe Global Markets, <em>VIX futures (VX) contract specifications</em>, <a href="https://www.cboe.com/tradable_products/vix/vix_futures/specifications">https://www.cboe.com/tradable_products/vix/vix_futures/specifications</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-03-volatility-surface-modelling/lesson.html">&larr; Module 3: Volatility surface modelling</a><a class="next" href="../module-05-flow-and-positioning-analysis/lesson.html">Module 5: Flow and positioning analysis &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

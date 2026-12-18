@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin comparison calculator | Options21</title><meta name="description" content="Compare cash-secured, Reg T and portfolio-margin style requirements for a short option">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; US module, Module 3</div><h1>Margin <em>comparison</em></h1>
+<p>Enter a short (written) option to compare the capital it ties up in a cash account, under the Reg T strategy-based formula, and under a portfolio-margin style stress test. Implied volatility is solved from the premium you enter, then the position is revalued at eleven points across the FINRA stress range. Brokers can set higher house requirements.</p>
+<div class="panel"><div class="row">
+<label>Option<select id="kind"><option value="put">Short put</option><option value="call">Short call (uncovered)</option></select></label>
+<label>Underlying<select id="cls"><option value="eq">Stock or ETF (20%, ±15%)</option><option value="hc">Major broad index, e.g. SPX (15%, +6%/−8%)</option><option value="bb">Other broad index (15%, ±10%)</option></select></label>
+<label>Underlying price<input id="S" type="number" value="100" step="0.01"></label><label>Strike<input id="K" type="number" value="95" step="0.5"></label>
+<label>Premium (per share)<input id="prem" type="number" value="2.50" step="0.01"></label><label>Days to expiry<input id="days" type="number" value="30"></label>
+<label>Contracts<input id="n" type="number" value="1" min="1"></label><label>Multiplier<input id="mult" type="number" value="100"></label>
+<button onclick="run()">Calculate</button></div></div>
+<div class="stats" id="stats"></div><div class="panel"><table id="tbl"></table></div><p class="muted" id="note"></p>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function money(x,dp){dp=dp||0;return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+function $(id){return document.getElementById(id)}
+function iv(S,K,T,r,p,kind){var lo=0.01,hi=3;for(var i=0;i<100;i++){var m=(lo+hi)/2;if(bs(S,K,T,r,m,kind)>p)hi=m;else lo=m}return (lo+hi)/2}
+function run(){var kind=$("kind").value,cls=$("cls").value,S=+$("S").value,K=+$("K").value,p=+$("prem").value,T=+$("days").value/365,n=+$("n").value,M=+$("mult").value,r=0.04;
+var pct=cls==="eq"?0.20:0.15;var otm=kind==="put"?Math.max(S-K,0):Math.max(K-S,0);var floor=kind==="put"?0.10*K:0.10*S;
+var regt=(p+Math.max(pct*S-otm,floor))*M*n;var cash=kind==="put"?(K-p)*M*n:NaN;
+var v=iv(S,K,T,r,p,kind);var rng=cls==="eq"?[-0.15,0.15]:cls==="hc"?[-0.08,0.06]:[-0.10,0.10];var rows="<tr><th class=l>Move</th><th>Underlying</th><th>Option value</th><th>Writer P&L</th></tr>",worst=0;
+for(var i=0;i<=10;i++){var x=rng[0]+(rng[1]-rng[0])*i/10,Si=S*(1+x),val=bs(Si,K,T,r,v,kind),pl=(p-val)*M*n;worst=Math.min(worst,pl);rows+="<tr><td class=l>"+(x*100).toFixed(1)+"%</td><td>"+Si.toFixed(2)+"</td><td>"+val.toFixed(2)+"</td><td class="+(pl<0?"neg":"pos")+">"+money(pl)+"</td></tr>"}
+var pm=Math.max(-worst,0.375*M*n);$("tbl").innerHTML=rows;
+$("stats").innerHTML="<div class=stat>Cash-secured<b>"+(isNaN(cash)?"n/a":money(cash))+"</b></div><div class=stat>Reg T (strategy-based)<b>"+money(regt)+"</b></div><div class=stat>Portfolio margin style<b>"+money(pm)+"</b></div><div class=stat>Implied volatility<b>"+(v*100).toFixed(1)+"%</b></div>";
+$("note").textContent="Reg T: premium + "+(pct*100)+"% of underlying value − out-of-the-money amount, minimum premium + 10% of "+(kind==="put"?"strike":"underlying")+" value (Cboe Margin Manual). Portfolio margin: worst Black-Scholes loss at 11 points across the FINRA Rule 4210(g) range, minimum $0.375 × multiplier per contract. An uncovered call cannot be cash-secured; a covered call uses the shares instead."}
+run();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

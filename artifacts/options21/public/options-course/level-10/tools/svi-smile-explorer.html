@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SVI smile explorer | Options21</title><meta name="description" content="Adjust the five raw SVI parameters and check the smile for butterfly arbitrage">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; Level 10, Module 3</div><h1>SVI <em>smile</em> explorer</h1>
+<p>Raw SVI gives total implied variance w(k) = a + b(&rho;(k &minus; m) + &radic;((k &minus; m)&sup2; + &sigma;&sup2;)) for log-moneyness k = ln(K/F). Move the sliders to see the implied volatility smile and the Gatheral-Jacquier density function g(k), which must stay at or above zero for the smile to be free of butterfly arbitrage.</p>
+<div class="panel"><div class="row">
+<label>a <span id="va"></span><input id="a" type="range" min="-0.01" max="0.03" step="0.0005" value="0.0014"></label>
+<label>b <span id="vb"></span><input id="b" type="range" min="0.001" max="0.15" step="0.001" value="0.008"></label>
+<label>&rho; <span id="vr"></span><input id="r" type="range" min="-0.999" max="0.999" step="0.001" value="-0.7"></label>
+<label>m <span id="vm"></span><input id="m" type="range" min="-0.2" max="0.2" step="0.005" value="0.05"></label>
+<label>&sigma; <span id="vs"></span><input id="s" type="range" min="0.005" max="0.3" step="0.001" value="0.03"></label>
+<label>Days to expiry<input id="days" type="number" value="30"></label></div></div>
+<div class="stats" id="stats"></div><div class="panel"><canvas id="c1" width="900" height="320" style="width:100%;max-width:900px"></canvas></div><div class="panel"><canvas id="c2" width="900" height="320" style="width:100%;max-width:900px"></canvas></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function npdf(x){return Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)}
+function d1f(S,K,T,r,v){return (Math.log(S/K)+(r+v*v/2)*T)/(v*Math.sqrt(T))}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=d1f(S,K,T,r,v),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function delta(S,K,T,r,v,kind){if(T<=0)return kind==="call"?(S>K?1:0):(S<K?-1:0);var d=ncdf(d1f(S,K,T,r,v));return kind==="call"?d:d-1}
+function gamma(S,K,T,r,v){if(T<=0)return 0;return npdf(d1f(S,K,T,r,v))/(S*v*Math.sqrt(T))}
+function money(x,dp){dp=dp||0;return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{minimumFractionDigits:dp,maximumFractionDigits:dp})}
+function $(id){return document.getElementById(id)}
+function rng(seed){var s=seed>>>0;return function(){s=(s*1664525+1013904223)>>>0;return s/4294967296}}
+function gauss(u){var a=u(),b=u();return Math.sqrt(-2*Math.log(a||1e-12))*Math.cos(2*Math.PI*b)}
+var COLS={gold:"#e0b252",teal:"#3fb8af",red:"#e0605a",green:"#62c370",violet:"#a98be0",grey:"#8a93a6"};
+function plot(id,series,o){o=o||{};var c=$(id),x=c.getContext("2d"),W=c.width,H=c.height,L=64,R=16,Tp=16,B=40;x.clearRect(0,0,W,H);
+var xs=[],ys=[];series.forEach(function(s){s.x.forEach(function(v){xs.push(v)});s.y.forEach(function(v){if(isFinite(v))ys.push(v)})});(o.hy||[]).forEach(function(v){ys.push(v)});
+var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys);if(y0===y1){y0-=1;y1+=1}var pad=(y1-y0)*0.06;y0-=pad;y1+=pad;
+function X(v){return L+(v-x0)/(x1-x0)*(W-L-R)}function Y(v){return H-B-(v-y0)/(y1-y0)*(H-B-Tp)}
+x.strokeStyle="#39404f";x.fillStyle="#9aa3b5";x.font="12px sans-serif";x.lineWidth=1;
+for(var i=0;i<=4;i++){var yv=y0+(y1-y0)*i/4;x.beginPath();x.moveTo(L,Y(yv));x.lineTo(W-R,Y(yv));x.stroke();x.fillText((o.fy||function(v){return v.toFixed(2)})(yv),4,Y(yv)+4)}
+for(i=0;i<=4;i++){var xv=x0+(x1-x0)*i/4;x.fillText((o.fx||function(v){return v.toFixed(2)})(xv),X(xv)-14,H-B+18)}
+if(o.xl)x.fillText(o.xl,W/2-40,H-6);
+(o.hy||[]).forEach(function(v){x.strokeStyle=COLS.grey;x.setLineDash([4,4]);x.beginPath();x.moveTo(L,Y(v));x.lineTo(W-R,Y(v));x.stroke();x.setLineDash([])});
+(o.vx||[]).forEach(function(v){x.strokeStyle=COLS.teal;x.setLineDash([4,4]);x.beginPath();x.moveTo(X(v),Tp);x.lineTo(X(v),H-B);x.stroke();x.setLineDash([])});
+series.forEach(function(s,j){x.strokeStyle=x.fillStyle=COLS[s.c]||s.c;x.lineWidth=2;if(s.bar){var w=(W-L-R)/s.x.length*0.9;s.x.forEach(function(v,i){x.fillRect(X(v)-w/2,Y(Math.max(s.y[i],0)),w,Math.abs(Y(s.y[i])-Y(0)))})}else{x.beginPath();s.x.forEach(function(v,i){if(i)x.lineTo(X(v),Y(s.y[i]));else x.moveTo(X(v),Y(s.y[i]))});x.stroke()}
+if(s.n){x.fillText(s.n,L+10+j*190,Tp+14)}})}
+function w(k,p){var d=k-p.m;return p.a+p.b*(p.r*d+Math.sqrt(d*d+p.s*p.s))}
+function g(k,p){var d=k-p.m,q=Math.sqrt(d*d+p.s*p.s),W=w(k,p),w1=p.b*(p.r+d/q),w2=p.b*p.s*p.s/(q*q*q);return Math.pow(1-k*w1/(2*W),2)-w1*w1/4*(1/W+0.25)+w2/2}
+function run(){var p={a:+$("a").value,b:+$("b").value,r:+$("r").value,m:+$("m").value,s:+$("s").value},T=$("days").value/365;["a","b","r","m","s"].forEach(function(k){$("v"+k).textContent=(+$(k).value).toFixed(4)});
+var ks=[],iv=[],gs=[],ok=true,minw=1e9,ming=1e9;for(var i=0;i<=200;i++){var k=-0.4+0.6*i/200,W=w(k,p);ks.push(k);minw=Math.min(minw,W);iv.push(W>0?Math.sqrt(W/T)*100:NaN);var G=W>0?g(k,p):-1;gs.push(G);ming=Math.min(ming,G)}
+var minVar=p.a+p.b*p.s*Math.sqrt(1-p.r*p.r);
+$("stats").innerHTML="<div class=stat>ATM implied vol<b>"+(w(0,p)>0?(Math.sqrt(w(0,p)/T)*100).toFixed(2)+"%":"invalid")+"</b></div><div class=stat>Minimum total variance<b>"+minVar.toFixed(5)+"</b></div><div class=stat>Minimum g(k)<b class="+(ming>=0?"pos":"neg")+">"+ming.toFixed(3)+"</b></div><div class=stat>Butterfly test<b class="+(ming>=0&&minw>0?"pos":"neg")+">"+(ming>=0&&minw>0?"Passed":"Failed")+"</b></div>";
+plot("c1",[{x:ks.map(function(k){return 100*Math.exp(k)}),y:iv,c:"gold",n:"Implied volatility (%) by strike, forward = 100"}],{xl:"Strike",fx:function(v){return v.toFixed(0)},fy:function(v){return v.toFixed(1)+"%"},vx:[100]});
+plot("c2",[{x:ks,y:gs,c:ming>=0?"teal":"red",n:"Density function g(k): must stay at or above zero"}],{xl:"Log-moneyness k",hy:[0]})}
+document.querySelectorAll("input").forEach(function(e){e.addEventListener("input",run)});run();
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Flow and positioning analysis | Options21</title>
+<meta name="description" content="Open interest, volume and dealer hedging leave footprints in the market. This module separates what the evidence supports, such as pinning and the dampening effect of dealer long gamma, from popular folklore.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 10: Professional volatility trading and market structure</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 10: Professional volatility trading and market structure &middot; Module 5 of 7</div><h1>Flow and positioning analysis</h1><p class="lede">Open interest, volume and dealer hedging leave footprints in the market. This module separates what the evidence supports, such as pinning and the dampening effect of dealer long gamma, from popular folklore.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:00</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Read an open interest map and a put/call ratio critically</li><li>Calculate dealer gamma exposure (GEX) under stated assumptions</li><li>Explain vanna and charm flows into expiry</li><li>Evaluate max pain, pinning and 0DTE impact against the evidence</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Reading the footprints of dealer hedging · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Open interest shows where positions sit. Big clusters at round strikes are where hedging flows concentrate as expiry approaches.</p>
+<p>Gamma exposure, or GEX, estimates how much dealers must buy or sell for a one percent move. It rests on a big assumption: guessing which side dealers are on.</p>
+<p>Positive dealer gamma means hedging against the move, which tends to dampen volatility. Negative gamma means hedging with the move, which can amplify it.</p>
+<p>Into expiry, charm shifts deltas as time passes and vanna shifts them as implied volatility moves. Both create predictable hedging flows.</p>
+<p>Research does find that optionable stocks cluster at strikes on expiry dates. But max pain as a forecasting tool has far weaker support.</p>
+<p>And 0DTE? Cboe's own data show customer flow is balanced, leaving market makers with small net gamma relative to S&amp;P futures volume.</p></details></div><h2 id="reading-the-positioning-behind-prices">Reading the positioning behind prices</h2>
+<p>Option open interest and volume describe where risk sits in the market. Because market makers hedge that risk, positioning can create predictable flows in the underlying, especially around expiry. This module covers the tools traders use to read those flows, and how strong the evidence is for each <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="open-interest-and-volume">Open interest and volume</h2>
+<p><strong>Open interest</strong> is the number of contracts outstanding at the end of a day. <strong>Volume</strong> is the number traded during the day. Rising open interest with high volume means new positions are being opened; falling open interest means positions are being closed.</p>
+<figure><a href="images/m05-oi-map.png"><img src="images/m05-oi-map.png" alt="Open interest by strike for a hypothetical SPX expiry" loading="lazy"></a><figcaption>Open interest clusters at round strikes. Here call interest peaks at 6,000 and put interest is spread across lower strikes, with a put/call open interest ratio of about 1.06. <a href="images/m05-oi-map.svg">SVG</a></figcaption></figure>
+<p>On an open interest map, look for:</p>
+<ul>
+<li><strong>Clusters at round strikes.</strong> These are where the largest hedges sit and where expiry-day flows concentrate.</li>
+<li><strong>Put walls and call walls.</strong> Large put interest below the market and call interest above are often described as support and resistance. Treat that as a hypothesis, not a fact.</li>
+<li><strong>Put/call ratios.</strong> Cboe publishes daily put/call volume ratios <sup class="cite"><a href="#src-2">[2]</a></sup>. They are noisy and best read as an extreme-sentiment gauge rather than a timing signal.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Open interest does not show who is long and who is short. A large position at one strike might be customers long, customers short, or both sides of a spread.</p>
+</blockquote>
+<h2 id="gamma-exposure-gex">Gamma exposure (GEX)</h2>
+<p><strong>Gamma exposure</strong> estimates the dollar amount of the underlying that dealers would need to buy or sell to stay hedged after a 1% move. For each strike:</p>
+<p><strong>GEX = Γ × open interest × 100 × S² × 1%</strong></p>
+<p>summed across strikes, with a sign that depends on whether dealers are assumed to be long or short each option. The common convention, popularised by SqueezeMetrics, assumes customers <strong>sell calls</strong> (so dealers are long calls) and <strong>buy puts</strong> (so dealers are short puts) <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m05-gex-profile.png"><img src="images/m05-gex-profile.png" alt="Dealer GEX profile across index levels for a hypothetical SPX expiry" loading="lazy"></a><figcaption>Under the usual assumptions, dealer gamma is positive above about 5,975 and negative below it. With the index at 6,000, estimated GEX is about +US$0.66 billion per 1% move. <a href="images/m05-gex-profile.svg">SVG</a></figcaption></figure>
+<p>In this hypothetical book, GEX is positive above the <strong>zero-gamma level</strong> of about <strong>5,975</strong> and negative below it. At 6,000 the estimate is about <strong>+US$0.66 billion per 1% move</strong>: a 1% rally would require dealers to sell about that much, and a 1% fall to buy about that much.</p>
+<p><strong>Why it might matter.</strong></p>
+<ul>
+<li><strong>Positive GEX:</strong> dealers hedge against the move, which tends to dampen volatility.</li>
+<li><strong>Negative GEX:</strong> dealers hedge with the move, which can amplify it.</li>
+</ul>
+<p>Barbon and Buraschi found that when dealer gamma is negative, intraday momentum and volatility tend to be higher, consistent with hedging amplifying moves <sup class="cite"><a href="#src-4">[4]</a></sup>. Baltussen and co-authors found that hedging demand from options and leveraged ETFs predicts end-of-day momentum across many markets <sup class="cite"><a href="#src-5">[5]</a></sup>.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> GEX is a model output built on an assumption about who holds what. It can be a useful context variable for volatility. It is not a precise level where the market must turn.</p>
+</blockquote>
+<h2 id="charm-and-vanna-flows">Charm and vanna flows</h2>
+<p>Two second-order Greeks drive hedging flows into expiry.</p>
+<ul>
+<li><strong>Charm</strong> is the change in delta as time passes. Out-of-the-money option deltas shrink towards zero and in-the-money deltas move towards one as expiry approaches, even if price does not move.</li>
+<li><strong>Vanna</strong> is the change in delta when implied volatility changes. When implied volatility falls, out-of-the-money option deltas fall.</li>
+</ul>
+<figure><a href="images/m05-charm.png"><img src="images/m05-charm.png" alt="Delta of an SPX 6,050 call at 20, 10, 3 and 1 days to expiry" loading="lazy"></a><figcaption>As expiry nears, the call's delta curve steepens: below the strike delta falls towards zero, above it delta rises towards one. Dealers who hedged those deltas must unwind as time passes. <a href="images/m05-charm.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Dealers are short customer-bought SPX puts, hedged by being short futures. Over the final week, if the index stays put and implied volatility drifts lower, both charm and vanna shrink the puts' deltas. Dealers then buy back futures. That is one explanation offered for the tendency of markets to drift higher into some monthly expiries. The effect is debated and should be tested, not assumed.</p>
+</blockquote>
+<h2 id="pinning-and-max-pain">Pinning and max pain</h2>
+<p><strong>Pinning</strong> is the tendency of a stock to close near a heavily traded strike on expiry. Ni, Pearson and Poteshman found that optionable stocks' closing prices cluster at strike prices on expiry dates, with the effect linked to hedge rebalancing by delta-hedged positions and to possible manipulation by option writers <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<p><strong>Max pain</strong> is the strike at which option holders' total payoff would be smallest. Retail sites often present it as a price magnet. The research support for max pain as a forecasting tool is far weaker than for pinning itself, and the two should not be confused.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Pinning is a small effect concentrated in the last hours before expiry in stocks with large open interest. It is not a reason to expect a stock to travel to a given strike over days.</p>
+</blockquote>
+<h2 id="zero-days-to-expiry-0dte-options">Zero-days-to-expiry (0DTE) options</h2>
+<p>0DTE options now dominate SPX trading. Cboe reported that 0DTE options made up <strong>66.2%</strong> of SPX options volume in July 2026 <sup class="cite"><a href="#src-7">[7]</a></sup>.</p>
+<p>Many commentators warned that 0DTE hedging could destabilise the index. Cboe's own analysis of customer 0DTE flow found it broadly balanced between buying and selling, leaving market makers with a net gamma position estimated at about <strong>US$170 million to US$670 million</strong>, or roughly <strong>0.04% to 0.17%</strong> of daily S&amp;P 500 futures liquidity <sup class="cite"><a href="#src-8">[8]</a></sup>. Dim, Eraker and Vilkov likewise found no evidence that 0DTE trading increased volatility on average <sup class="cite"><a href="#src-9">[9]</a></sup>.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Positioning data for ASX options is far sparser than for US index options, and the market is small enough that a single institution's position can dominate a strike. GEX-style analysis built for SPX does not translate directly to the ASX.</p>
+<p><strong>Try it.</strong> Open the GEX calculator in this level's tools. Enter open interest for five strikes, then flip the dealer-side assumption for calls. Note how far the zero-gamma level moves. That sensitivity is the main thing to remember about GEX.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Open interest shows where positions sit; it does not show who is long or short.</li>
+<li>GEX estimates dealer hedging per 1% move; in our hypothetical book it was about +US$0.66 billion at 6,000, with zero gamma near 5,975.</li>
+<li>Negative dealer gamma is associated with stronger intraday momentum and volatility in research, but GEX levels are model-dependent.</li>
+<li>Charm and vanna create hedging flows into expiry; pinning near large strikes is documented, max pain much less so.</li>
+<li>0DTE options were 66.2% of SPX volume in July 2026, but Cboe's analysis finds small net market-maker gamma.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/gex-calculator.html">&#9881; Dealer gamma (GEX) calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew (2014)</em>, <a href="https://www.amazon.com/Trading-Volatility-Correlation-Term-Structure/dp/1461108756">https://www.amazon.com/Trading-Volatility-Correlation-Term-Structure/dp/1461108756</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>US Options Market Statistics (volume and put/call ratios)</em>, <a href="https://www.cboe.com/markets/us/options/market-statistics">https://www.cboe.com/markets/us/options/market-statistics</a> (accessed 17 December 2026).</li><li id="src-3">SqueezeMetrics Research, <em>Gamma Exposure (GEX): Quantifying hedge rebalancing in SPX options (2016, revised 2017)</em>, <a href="https://squeezemetrics.com/download/white_paper.pdf">https://squeezemetrics.com/download/white_paper.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Barbon and Buraschi (SSRN working paper), <em>Gamma Fragility</em>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3725454</a> (accessed 17 December 2026).</li><li id="src-5">Baltussen, Da, Lammers and Martens (Journal of Financial Economics, 2021), <em>Hedging demand and market intraday momentum</em>, <a href="https://doi.org/10.1016/j.jfineco.2021.04.029">https://doi.org/10.1016/j.jfineco.2021.04.029</a> (accessed 17 December 2026).</li><li id="src-6">Ni, Pearson and Poteshman (Journal of Financial Economics, 2005), <em>Stock price clustering on option expiration dates</em>, <a href="https://doi.org/10.1016/j.jfineco.2004.08.005">https://doi.org/10.1016/j.jfineco.2004.08.005</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>Market Metrics That Matter: Derivatives July 2026 Volume Highlights</em>, <a href="https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/">https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/</a> (accessed 17 December 2026).</li><li id="src-8">Cboe Global Markets, <em>Volatility Insights: Much Ado About 0DTEs, Evaluating the Market Impact of SPX 0DTE Options</em>, <a href="https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/">https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/</a> (accessed 17 December 2026).</li><li id="src-9">Dim, Eraker and Vilkov (SSRN working paper), <em>0DTEs: Trading, Gamma Risk and Volatility Propagation</em>, <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4692190">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4692190</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-relative-value-volatility/lesson.html">&larr; Module 4: Relative value volatility</a><a class="next" href="../module-06-systematic-and-quantitative-methods/lesson.html">Module 6: Systematic and quantitative methods &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone Marking Rubric | Options21</title>
+<meta name="description" content="Capstone Marking Rubric">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../index.html">Course</a> &rsaquo; <a href="index.html">Capstone</a> &rsaquo; Capstone Marking Rubric</nav>
+<div class="kicker">Capstone · Assessment Standards</div><h1 id="capstone-marking-rubric-graduation-standards">Capstone Marking Rubric &amp; Graduation Standards</h1>
+<p><em>Options21 US Listed Options Course · 100-Point Assessment Framework</em></p>
+<p>To graduate, a candidate must achieve <strong>at least 80 / 100 overall</strong>, score <strong>at least 70% on each of the four individual parts</strong>, and incur <strong>zero automatic red-flag breaches</strong>.</p>
+<h2 id="grade-bands">Grade Bands</h2>
+<table>
+<thead>
+<tr>
+<th>Band</th>
+<th style="text-align: right;">Total Score</th>
+<th>Standard Achieved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Distinction</strong></td>
+<td style="text-align: right;">90 - 100</td>
+<td>Institutional-grade policy, honest cost-adjusted backtest, tight Greek reconciliation (&lt;10% residual), disciplined risk actions, and authoritative oral defence.</td>
+</tr>
+<tr>
+<td><strong>Pass (Graduation)</strong></td>
+<td style="text-align: right;">80 - 89</td>
+<td>Complete, accurate, rule-compliant submission across all four parts with sound risk controls and clear Greek attribution.</td>
+</tr>
+<tr>
+<td><strong>Conditional Resubmit</strong></td>
+<td style="text-align: right;">70 - 79</td>
+<td>Core understanding demonstrated, but one section has material gaps (e.g., incomplete attribution, missing costs, or &lt;30 trades). One targeted resubmission permitted.</td>
+</tr>
+<tr>
+<td><strong>Fail</strong></td>
+<td style="text-align: right;">&lt; 70</td>
+<td>Major conceptual errors in pricing, margin, or Greeks, unverified data, or any red-flag breach.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="detailed-criteria-100-marks-total">Detailed Criteria (100 Marks Total)</h2>
+<h3 id="part-1-portfolio-overlay-proposal-10-year-backtest-35-marks">Part 1: Portfolio Overlay Proposal &amp; 10-Year Backtest (35 Marks)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Max</th>
+<th>Distinction Standard (90-100%)</th>
+<th>Pass Standard (80-89%)</th>
+<th>Below Standard (&lt;70%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1A. Mandate, Instruments &amp; Sizing</strong></td>
+<td style="text-align: right;">8</td>
+<td>Exact beta-weighted XSP/SPX contract formula, clear Reg T / FINRA 4210 margin regime, unambiguous roll &amp; strike rules.</td>
+<td>Sound instrument choice and sizing math with minor rounding or rule ambiguity.</td>
+<td>Uses wrong multiplier, ASX symbols, or unhedged/unmargined sizing errors.</td>
+</tr>
+<tr>
+<td><strong>1B. Backtest Rigour &amp; Costs</strong></td>
+<td style="text-align: right;">10</td>
+<td>10-year real daily data, explicit model assumptions (IV surface, rate, div yield), realistic slippage &amp; commissions deducted, zero look-ahead bias.</td>
+<td>10-year real data with reasonable cost estimates and reproducible methodology.</td>
+<td>Curve-fitted parameters, zero transaction costs, or fabricated prices.</td>
+</tr>
+<tr>
+<td><strong>1C. Benchmark &amp; Dividend Basis</strong></td>
+<td style="text-align: right;">7</td>
+<td>Benchmarked against SPX + Cboe BXM/BXMD/PUT/PPUT/CLL; explicitly distinguishes SPX price-index-only from total-return Cboe indices.</td>
+<td>Compares against at least 3 Cboe benchmarks and notes dividend basis.</td>
+<td>Treats SPX price index as total return or omits Cboe benchmarks.</td>
+</tr>
+<tr>
+<td><strong>1D. Stress Regimes &amp; AU Context</strong></td>
+<td style="text-align: right;">10</td>
+<td>Audits 2020 COVID, 2022 bear, &amp; recent vol shock; translates USD to AUD; covers W-8BEN (15%), ATO CGT/Div 775 &amp; general-information framing.</td>
+<td>Covers stress periods, AUD conversion, and basic cross-border caveats.</td>
+<td>Ignores FX impact, crash drawdowns, or gives personal tax advice.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="part-2-12-week-paper-trading-record-greek-attribution-35-marks">Part 2: 12-Week Paper Trading Record &amp; Greek Attribution (35 Marks)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Max</th>
+<th>Distinction Standard (90-100%)</th>
+<th>Pass Standard (80-89%)</th>
+<th>Below Standard (&lt;70%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2A. Breadth &amp; Strategy Mix</strong></td>
+<td style="text-align: right;">7</td>
+<td>&gt;=30 closed trades evenly spanning Levels 4, 5, 6 and 7 across multiple volatility regimes over 12 full weeks.</td>
+<td>&gt;=30 trades covering all four levels (L4-L7).</td>
+<td>Fewer than 30 trades or concentrated in only 1-2 strategies.</td>
+</tr>
+<tr>
+<td><strong>2B. Greek P&amp;L Attribution</strong></td>
+<td style="text-align: right;">12</td>
+<td>Daily-integrated Δ, Γ, Θ, ν attribution reconciling Gross = Explained + Residual to $0.00 error; explains residual (vanna/charm/costs).</td>
+<td>Accurate trade-level Greek attribution with minor approximation gaps.</td>
+<td>Missing Greeks, sign errors, or unreconciled P&amp;L totals.</td>
+</tr>
+<tr>
+<td><strong>2C. Margin &amp; Risk Discipline</strong></td>
+<td style="text-align: right;">9</td>
+<td>Accurate Cboe Rule 10.3 / FINRA 4210 initial margin on every trade; peak utilisation strictly within written ceiling; stops honoured.</td>
+<td>Correct margin math with at most one minor temporary breach documented and corrected.</td>
+<td>Ignores margin rules, exceeds buying power, or removes stop-losses.</td>
+</tr>
+<tr>
+<td><strong>2D. Adjustment Log &amp; Self-Review</strong></td>
+<td style="text-align: right;">7</td>
+<td>Every stop, roll, or early exit logged with pre/post rationale; candid self-review citing exact trade IDs and process improvements.</td>
+<td>Clear adjustment notes and honest end-of-period review.</td>
+<td>No adjustment log or purely outcome-biased commentary ("got unlucky").</td>
+</tr>
+</tbody>
+</table>
+<h3 id="part-3-20-minute-oral-defence-15-marks">Part 3: 20-Minute Oral Defence (15 Marks)</h3>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th style="text-align: right;">Max</th>
+<th>Distinction Standard (90-100%)</th>
+<th>Pass Standard (80-89%)</th>
+<th>Below Standard (&lt;70%)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>3A. Trade Selection &amp; Structure</strong></td>
+<td style="text-align: right;">4</td>
+<td>Clear 12-min presentation of 3 contrasting trades (including 1 loss) with exact entry/exit Greeks and market context.</td>
+<td>Covers 3 trades including 1 loss within time limit.</td>
+<td>Omits a losing trade or gives vague narrative without numbers.</td>
+</tr>
+<tr>
+<td><strong>3B. Greek &amp; Volatility Diagnosis</strong></td>
+<td style="text-align: right;">6</td>
+<td>Explains exact P&amp;L drivers (e.g., vega surge vs theta decay, gamma shock) and accurately answers examiner "what-if" scenarios.</td>
+<td>Correctly identifies primary Greek drivers on all 3 trades.</td>
+<td>Confuses delta/gamma/vega signs or misstates expiry payoff.</td>
+</tr>
+<tr>
+<td><strong>3C. Decision Quality &amp; Plan Adherence</strong></td>
+<td style="text-align: right;">5</td>
+<td>Separates process quality from outcome; defends losing trade as good risk management (or identifies exact rule fix).</td>
+<td>Demonstrates plan awareness and disciplined stop execution.</td>
+<td>Defends rule-breaking because a trade ended profitably.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="part-4-comprehensive-final-exam-15-marks">Part 4: Comprehensive Final Exam (15 Marks)</h3>
+<ul>
+<li><strong>40 multiple-choice questions</strong> spanning Levels 1-10 and the US Regulation &amp; Tax module.</li>
+<li><strong>Pass mark:</strong> 32 / 40 (80%%). Score maps proportionally into the 15-mark Capstone weighting (Score / 40 × 15).</li>
+</ul>
+<h2 id="automatic-fail-red-flag-breaches">Automatic Fail / Red-Flag Breaches</h2>
+<p>Any of the following triggers an automatic fail regardless of numerical score:
+1. <strong>Fabricated fills or manipulated backtest data</strong> (e.g., cherry-picking intraday highs/lows or omitting losing trades).
+2. <strong>Undisclosed personal advice or performance guarantees</strong> breaching AFSL 247412 general-information standards.
+3. <strong>Unmargined / reckless naked exposure</strong> violating broker Reg T / FINRA Rule 4210 buying-power limits without disclosure.
+4. <strong>Unreconciled accounting</strong> where trade-level P&amp;L, costs, and Greek attribution fail basic arithmetic checks.</p>
+<h2 id="examiner-question-bank-oral-defence">Examiner Question Bank (Oral Defence)</h2>
+<ol>
+<li><em>"On your losing trade, if implied volatility had jumped another 10 points overnight while you waited for a bounce, what would your Greek P&amp;L and margin requirement have been?"</em></li>
+<li><em>"Why did you choose XSP over SPY or SPX for your overlay, and how does early assignment risk change around an ex-dividend date?"</em></li>
+<li><em>"Your Greek attribution shows a residual of $X. Which second-order Greek caused most of that gap on your largest move day?"</em></li>
+<li><em>"If your US equity portfolio had a beta of 1.35 instead of 1.00, how would your hedge ratio and basis risk change?"</em></li>
+<li><em>"Explain why the plain SPX price index is not a like-for-like benchmark against Cboe BXM or CLL."</em></li>
+</ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

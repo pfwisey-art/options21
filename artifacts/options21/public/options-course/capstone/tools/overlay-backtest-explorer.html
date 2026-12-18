@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlay Backtest &amp; XSP Sizing Explorer | Options21</title>
+<meta name="description" content="Interactive 10-year Cboe benchmark explorer and beta-weighted XSP contract sizing calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Capstone</a> &rsaquo; Overlay Explorer</nav>
+
+<style>
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.ctrl{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+.ctrl label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.05em}
+.ctrl input,.ctrl select{width:100%;background:var(--p2);color:var(--ink);border:1px solid var(--bd);border-radius:6px;padding:7px 9px;font:inherit;font-size:14px}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+.kpi .k{font-size:12px;color:var(--muted);text-transform:uppercase}
+.kpi .v{font-family:'JetBrains Mono',monospace;font-size:20px;color:var(--gold);margin-top:4px}
+.chart-box{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:14px;margin:16px 0}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin-bottom:8px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+</style>
+
+<div class="kicker">Capstone · Interactive Tool</div>
+<h1>Overlay Backtest &amp; <em>XSP Sizing Explorer</em></h1>
+<p class="lede">Explore 10 years of real Cboe strategy benchmark indices (Dec 2016 – Dec 2026) in USD or AUD, and calculate beta-weighted XSP contract counts for any US equity portfolio.</p>
+
+<h2>1. Beta-Weighted XSP Overlay Sizing Calculator</h2>
+<div class="tool-grid">
+  <div class="ctrl"><label>Portfolio Value (USD)</label><input id="portUsd" type="number" value="1000000" step="50000"></div>
+  <div class="ctrl"><label>Portfolio Beta vs SPX</label><input id="beta" type="number" value="1.00" step="0.05" min="0.2" max="2.5"></div>
+  <div class="ctrl"><label>SPX Level (XSP = SPX/10)</label><input id="spxLvl" type="number" value="6974.08" step="10"></div>
+  <div class="ctrl"><label>AUD/USD Rate</label><input id="audusd" type="number" value="0.6528" step="0.005"></div>
+  <div class="ctrl"><label>Call Overwrite Coverage (%)</label><input id="callCov" type="number" value="50" step="5" min="0" max="100"></div>
+  <div class="ctrl"><label>Protective Put Coverage (%)</label><input id="putCov" type="number" value="100" step="5" min="0" max="100"></div>
+</div>
+<div class="kpi-row" id="sizeKpis"></div>
+
+<h2>2. 10-Year Benchmark &amp; Regime Explorer (Real Cboe Data)</h2>
+<div class="tool-grid">
+  <div class="ctrl"><label>Regime / Sub-Period</label>
+    <select id="period">
+      <option value="all">Full 10 Years (Dec 2016 – Dec 2026)</option>
+      <option value="covid">2020 COVID Shock &amp; Recovery (Dec 2019 – Dec 2020)</option>
+      <option value="bear22">2022 Bear Market (Dec 2021 – Dec 2022)</option>
+      <option value="recent">Recent Vol Cycle (Dec 2023 – Dec 2026)</option>
+    </select>
+  </div>
+  <div class="ctrl"><label>Reporting Currency</label>
+    <select id="ccy">
+      <option value="USD">USD (US Dollars)</option>
+      <option value="AUD">AUD (Unhedged Australian Investor via FRED DEXUSAL)</option>
+    </select>
+  </div>
+  <div class="ctrl"><label>Compare Benchmark</label>
+    <select id="bench">
+      <option value="CLL">Cboe CLL (95-110 Collar, Total Return)</option>
+      <option value="PPUT">Cboe PPUT (5%-OTM Put Protection, Total Return)</option>
+      <option value="BXMD">Cboe BXMD (30-Delta BuyWrite, Total Return)</option>
+      <option value="BXM">Cboe BXM (ATM BuyWrite, Total Return)</option>
+      <option value="PUT">Cboe PUT (ATM PutWrite, Total Return)</option>
+    </select>
+  </div>
+</div>
+
+<div class="chart-box">
+  <div class="leg" id="legend"></div>
+  <svg id="chart" viewBox="0 0 900 330" style="width:100%;height:auto;display:block"></svg>
+  <p style="font-size:12px;color:var(--muted);margin:8px 0 0">Note: SPX and the Model Overlay are price-index only (excluding equity dividends). Cboe strategy indices (BXM, BXMD, PUT, PPUT, CLL) are total return (reinvesting dividends).</p>
+</div>
+
+<table><thead><tr><th>Series</th><th>Return Basis</th><th>Period Return</th><th>Annualised (CAGR)</th><th>Ann. Vol (Monthly)</th><th>Max Drawdown</th></tr></thead>
+<tbody id="bmTable"></tbody></table>
+
+<script>
+const M = {"dates":["2016-12-31","2017-01-31","2017-02-28","2017-03-31","2017-04-30","2017-05-31","2017-06-30","2017-07-31","2017-08-31","2017-09-30","2017-10-31","2017-11-30","2017-12-31","2018-01-31","2018-02-28","2018-03-31","2018-04-30","2018-05-31","2018-06-30","2018-07-31","2018-08-31","2018-09-30","2018-10-31","2018-11-30","2018-12-31","2019-01-31","2019-02-28","2019-03-31","2019-04-30","2019-05-31","2019-06-30","2019-07-31","2019-08-31","2019-09-30","2019-10-31","2019-11-30","2019-12-31","2020-01-31","2020-02-29","2020-03-31","2020-04-30","2020-05-31","2020-06-30","2020-07-31","2020-08-31","2020-09-30","2020-10-31","2020-11-30","2020-12-31","2021-01-31","2021-02-28","2021-03-31","2021-04-30","2021-05-31","2021-06-30","2021-07-31","2021-08-31","2021-09-30","2021-10-31","2021-11-30","2021-12-31","2022-01-31","2022-02-28","2022-03-31","2022-04-30","2022-05-31","2022-06-30","2022-07-31","2022-08-31","2022-09-30","2022-10-31","2022-11-30","2022-12-31","2023-01-31","2023-02-28","2023-03-31","2023-04-30","2023-05-31","2023-06-30","2023-07-31","2023-08-31","2023-09-30","2023-10-31","2023-11-30","2023-12-31","2024-01-31","2024-02-29","2024-03-31","2024-04-30","2024-05-31","2024-06-30","2024-07-31","2024-08-31","2024-09-30","2024-10-31","2024-11-30","2024-12-31","2025-01-31","2025-02-28","2025-03-31","2025-04-30","2025-05-31","2025-06-30","2025-07-31","2025-08-31","2025-09-30","2025-10-31","2025-11-30","2025-12-31","2026-01-31","2026-02-28","2026-03-31","2026-04-30","2026-05-31","2026-06-30","2026-07-31","2026-08-31","2026-09-30","2026-10-31","2026-11-30","2026-12-31"],"VIX":[14.04,11.99,12.92,12.37,10.82,10.41,11.18,10.26,10.59,9.51,10.18,11.28,11.04,13.54,19.85,19.97,15.93,15.43,16.09,12.83,12.86,12.12,21.23,18.07,25.42,16.57,14.78,13.71,13.12,18.71,15.08,16.12,18.98,16.24,13.22,12.62,13.78,18.84,40.11,53.54,34.15,27.51,30.43,24.46,26.41,26.37,38.02,20.57,22.75,33.09,27.95,19.4,18.61,16.76,15.83,18.24,16.48,23.14,16.26,27.19,17.22,24.83,30.15,20.56,33.4,26.19,28.71,21.33,25.87,31.62,25.88,20.58,21.67,19.4,20.7,18.7,15.78,17.94,13.59,13.63,13.57,17.52,18.14,12.92,12.45,14.35,13.4,13.01,15.65,12.92,12.44,16.36,15.0,16.73,23.16,13.51,17.35,16.43,19.63,22.28,24.7,18.57,16.73,16.72,15.36,16.28,17.44,16.35,14.95,17.44,19.86,25.25,16.89,15.32,16.45,15.99,14.92,16.34,19.42,21.85,23.77],"AUDUSD":[0.723,0.7582,0.7686,0.7638,0.7475,0.7437,0.7676,0.7988,0.7932,0.784,0.7668,0.7572,0.7815,0.8069,0.7801,0.7672,0.7543,0.757,0.7399,0.7438,0.7192,0.7238,0.709,0.7311,0.7046,0.7282,0.7099,0.7104,0.704,0.693,0.7009,0.6888,0.673,0.6746,0.6888,0.6762,0.703,0.6699,0.6495,0.6139,0.6523,0.6642,0.6893,0.7159,0.7388,0.716,0.7023,0.7351,0.7709,0.7661,0.772,0.7613,0.7716,0.7706,0.7496,0.7351,0.7307,0.7228,0.751,0.7088,0.726,0.7064,0.7261,0.7499,0.7101,0.7188,0.6905,0.6985,0.6866,0.6437,0.6394,0.6717,0.6805,0.705,0.6744,0.6704,0.6617,0.6473,0.6663,0.673,0.6468,0.6451,0.6332,0.6614,0.6828,0.66,0.6503,0.6525,0.649,0.664,0.6677,0.6535,0.6765,0.6934,0.655,0.6513,0.6185,0.6242,0.6211,0.6236,0.6399,0.6434,0.6573,0.643,0.6545,0.6614,0.6546,0.6552,0.6669,0.6995,0.7121,0.6855,0.7184,0.7191,0.6915,0.7026,0.7166,0.6952,0.7038,0.6605,0.6528],"OVERLAY":[100.0,101.28,104.84,104.71,105.07,106.39,106.82,108.44,108.2,109.82,111.98,115.06,116.17,122.43,117.65,115.62,114.89,116.92,117.62,120.88,124.23,124.78,117.52,118.03,114.8,119.36,122.58,124.61,128.31,120.61,128.34,129.7,127.05,129.18,130.85,133.85,137.07,135.97,126.96,126.5,131.13,135.21,136.67,142.01,149.67,144.58,141.41,153.39,158.57,158.01,160.44,166.53,171.34,172.19,174.6,178.04,183.44,176.0,184.88,182.11,188.42,179.07,173.44,178.08,165.37,159.31,158.2,168.29,159.26,145.89,153.57,160.52,150.76,159.1,155.73,158.5,160.57,161.44,170.64,175.69,171.49,164.35,160.14,171.33,177.72,180.72,189.64,195.64,187.2,192.87,200.71,203.51,208.04,213.28,211.6,222.94,217.86,223.28,219.89,205.57,199.22,204.36,213.77,217.63,222.82,231.8,237.03,236.68,238.16,241.98,239.2,222.89,240.54,253.91,251.46,250.53,258.52,257.56,255.07,241.2,227.84],"SPX":[100.0,101.79,105.57,105.53,106.49,107.73,108.24,110.34,110.4,112.53,115.03,118.26,119.42,126.13,121.22,117.96,118.28,120.83,121.42,125.79,129.6,130.16,121.12,123.29,111.97,120.78,124.72,126.6,131.58,122.92,131.4,133.12,130.71,132.96,135.68,140.3,144.31,144.07,131.95,115.44,130.09,135.98,138.48,146.11,156.35,150.21,146.06,161.76,167.77,165.9,170.23,177.45,186.76,187.78,191.95,196.32,202.01,192.4,205.7,203.99,212.89,201.69,195.37,202.36,184.56,184.57,169.08,184.48,176.65,160.16,172.95,182.24,171.5,182.09,177.33,183.55,186.23,186.7,198.78,204.97,201.34,191.53,187.32,204.03,213.05,216.44,227.63,234.69,224.93,235.73,243.9,246.66,252.29,257.39,254.84,269.44,262.71,269.81,265.96,250.66,248.75,264.05,277.15,283.16,288.56,298.75,305.53,305.92,305.76,309.94,307.25,291.6,322.0,338.57,334.97,334.54,343.31,341.77,338.57,328.06,311.51],"BXMD":[100.0,102.13,104.29,104.81,105.75,107.68,108.23,110.39,110.65,112.09,113.15,115.2,116.1,117.96,115.1,112.9,113.9,117.2,117.48,122.04,125.33,125.36,117.54,119.92,109.86,115.59,118.23,121.12,124.13,118.15,126.03,128.43,126.55,128.18,130.76,133.15,135.08,133.54,123.36,106.92,114.82,118.19,118.18,125.4,130.9,129.09,125.58,139.25,143.43,144.23,146.66,153.52,155.72,157.66,160.72,162.17,167.43,162.3,171.36,168.34,175.24,168.2,164.85,171.56,159.94,156.3,148.14,158.17,149.44,137.42,146.64,152.44,146.95,154.63,154.09,157.74,160.92,163.38,168.72,173.82,170.67,165.05,162.68,171.11,176.01,179.91,185.4,191.7,186.16,190.3,195.84,199.28,204.12,208.87,207.76,218.67,217.88,224.64,223.94,212.11,208.22,211.11,219.35,222.15,226.16,232.84,237.75,239.47,244.33,249.18,248.91,238.8,252.49,261.4,262.15,263.83,271.58,271.71,271.73,261.96,253.21],"BXM":[100.0,102.22,103.64,104.01,104.96,106.83,107.21,108.63,108.93,109.93,110.58,112.27,113.0,114.08,112.46,111.24,112.72,115.08,115.01,118.38,120.62,120.66,114.08,116.63,107.62,111.31,112.91,114.9,116.7,112.95,118.67,119.92,118.56,119.33,121.79,123.36,124.49,123.09,113.79,96.83,101.32,105.81,105.68,109.75,112.6,112.57,108.47,118.95,121.06,121.2,122.45,128.01,129.05,131.55,134.51,135.18,138.72,136.33,142.69,140.55,145.85,142.22,141.25,147.05,140.11,134.87,130.99,136.09,129.56,121.05,128.47,130.96,129.27,134.68,134.47,136.97,138.54,139.87,142.81,144.85,142.56,138.75,137.81,141.79,144.56,147.11,149.95,153.25,151.18,152.83,155.53,157.29,161.88,164.15,163.33,169.87,173.64,177.46,176.48,168.27,165.54,167.03,171.47,172.7,174.38,177.52,182.08,186.05,189.12,191.21,193.03,187.38,194.54,198.6,201.2,204.79,208.06,209.84,209.4,200.73,198.9],"PUT":[100.0,101.96,103.16,103.67,104.66,105.83,106.43,107.51,107.49,108.31,108.94,110.38,110.85,111.84,109.43,107.97,110.18,112.37,112.55,115.48,117.26,117.51,110.94,112.8,104.27,107.16,108.67,109.99,111.72,107.54,112.67,114.28,112.3,113.31,115.95,117.26,118.35,117.07,108.43,93.88,98.79,103.18,104.26,108.53,110.73,111.91,108.61,118.24,120.88,121.17,122.89,128.12,129.4,132.19,135.11,136.57,139.36,137.63,143.92,141.97,147.21,143.72,144.02,149.74,143.48,140.92,136.5,141.22,135.18,127.2,133.0,136.53,135.94,140.83,140.9,145.12,147.16,149.29,152.98,155.41,151.77,148.6,148.79,153.27,155.4,157.62,160.22,163.19,161.94,164.3,166.88,169.53,173.58,176.18,175.35,183.31,183.13,186.79,186.84,177.97,175.08,176.76,182.42,184.61,187.19,190.74,194.95,197.79,199.96,202.36,202.5,197.79,203.71,208.29,210.81,213.23,216.79,219.75,220.68,214.59,212.75],"PPUT":[100.0,101.51,105.31,105.26,105.94,107.16,107.66,109.7,109.67,111.72,114.16,117.38,118.57,125.11,120.3,117.86,116.55,118.91,119.67,123.43,127.05,127.67,119.56,120.25,114.24,122.32,125.87,127.98,132.83,125.3,132.32,133.75,130.75,132.76,134.71,139.24,143.12,143.72,140.05,143.16,156.56,159.92,161.86,167.72,179.65,170.1,169.18,179.25,184.74,182.95,186.46,191.07,200.88,200.31,203.52,207.48,212.16,202.81,213.84,213.65,218.61,205.99,197.62,201.45,188.43,191.94,175.06,188.52,184.5,173.12,178.85,187.26,175.31,184.7,179.98,183.42,185.63,185.76,197.11,203.01,198.92,190.61,184.39,200.23,208.92,212.04,222.86,229.3,219.06,229.46,237.22,239.49,244.35,248.77,247.18,258.62,251.78,257.89,254.9,245.3,242.19,256.55,267.17,272.5,277.05,286.03,289.99,288.57,287.85,291.34,288.02,271.34,297.16,310.86,306.79,305.01,312.2,310.1,307.54,300.6,285.17],"CLL":[100.0,100.9,104.57,104.31,104.85,105.99,106.49,108.13,108.26,110.09,112.23,115.49,116.71,122.73,118.28,116.68,115.64,116.9,118.01,120.84,124.43,125.2,120.22,120.36,120.45,127.96,131.88,134.22,139.92,131.61,139.9,140.99,138.69,140.91,142.23,146.66,150.93,150.75,136.93,143.46,150.4,155.44,157.05,162.04,172.0,165.21,159.79,173.33,178.06,176.04,178.73,184.77,192.72,193.39,195.98,199.65,204.77,196.28,205.64,204.0,209.52,200.65,195.72,195.93,183.86,180.24,182.9,195.56,187.59,174.85,181.02,189.69,177.99,185.95,181.1,184.53,186.51,186.9,198.36,203.82,200.21,192.68,189.48,201.85,210.48,213.3,224.14,230.14,221.56,230.64,238.62,241.04,245.87,250.34,248.19,260.1,253.65,258.9,255.18,240.08,238.23,243.78,253.46,257.95,262.46,271.37,276.22,275.72,274.97,277.91,275.04,259.96,281.71,295.96,292.4,290.9,296.93,295.01,292.41,283.99,277.2]};
+const COLS = {OVERLAY:"#F59E0B", SPX:"#BCC5D6", CLL:"#22C55E", PPUT:"#22D3EE", BXMD:"#A78BFA", BXM:"#60A5FA", PUT:"#FB923C"};
+const NAMES = {
+  OVERLAY:["Model Overlay (50% 30Δ Call + 100% 10% Put)","SPX Price + Overlay"],
+  SPX:["S&P 500 Price Index (SPX)","Price Only (No Divs)"],
+  CLL:["Cboe CLL (95-110 Collar)","Total Return"],
+  PPUT:["Cboe PPUT (5%-OTM Put)","Total Return"],
+  BXMD:["Cboe BXMD (30-Delta BuyWrite)","Total Return"],
+  BXM:["Cboe BXM (ATM BuyWrite)","Total Return"],
+  PUT:["Cboe PUT (ATM PutWrite)","Total Return"]
+};
+
+function fmtUsd(x){return "$"+Math.round(x).toLocaleString();}
+function calcSizing(){
+  const p = +document.getElementById("portUsd").value || 0;
+  const b = +document.getElementById("beta").value || 1;
+  const spx = +document.getElementById("spxLvl").value || 6974;
+  const fx = +document.getElementById("audusd").value || 0.6528;
+  const cc = (+document.getElementById("callCov").value || 0)/100;
+  const pc = (+document.getElementById("putCov").value || 0)/100;
+  const xsp = spx / 10;
+  const notPerCt = xsp * 100;
+  const fullCts = Math.round((p * b) / notPerCt);
+  const callCts = Math.round((p * b * cc) / notPerCt);
+  const putCts = Math.round((p * b * pc) / notPerCt);
+  const effCall = p > 0 ? (callCts * notPerCt / (p * b) * 100).toFixed(1) : "0.0";
+  const effPut = p > 0 ? (putCts * notPerCt / (p * b) * 100).toFixed(1) : "0.0";
+  document.getElementById("sizeKpis").innerHTML = [
+    ["Portfolio (AUD)", "A$" + Math.round(p / fx).toLocaleString()],
+    ["1 XSP Notional", fmtUsd(notPerCt)],
+    ["100% Hedge XSP Cts", fullCts + " cts"],
+    ["Short XSP Calls", callCts + " cts (" + effCall + "%)"],
+    ["Long XSP Puts", putCts + " cts (" + effPut + "%)"],
+    ["SPX Equivalent", (p * b / (spx * 100)).toFixed(2) + " SPX cts"]
+  ].map(([k,v]) => '<div class="kpi"><div class="k">'+k+'</div><div class="v">'+v+'</div></div>').join("");
+}
+
+function getSlice(period){
+  const idx = [];
+  M.dates.forEach((d, i) => {
+    if (period === "all") idx.push(i);
+    else if (period === "covid" && d >= "2019-12-01" && d <= "2020-12-31") idx.push(i);
+    else if (period === "bear22" && d >= "2021-12-01" && d <= "2022-12-31") idx.push(i);
+    else if (period === "recent" && d >= "2023-12-01") idx.push(i);
+  });
+  return idx;
+}
+
+function renderChart(){
+  const period = document.getElementById("period").value;
+  const ccy = document.getElementById("ccy").value;
+  const bench = document.getElementById("bench").value;
+  const idx = getSlice(period);
+  const keys = ["OVERLAY", "SPX", bench];
+  const series = {};
+  let minV = 1e9, maxV = -1e9;
+  keys.forEach(k => {
+    const raw = idx.map(i => ccy === "AUD" ? M[k][i] / M.AUDUSD[i] : M[k][i]);
+    const base = raw[0];
+    const norm = raw.map(v => v / base * 100);
+    series[k] = norm;
+    norm.forEach(v => { if (v < minV) minV = v; if (v > maxV) maxV = v; });
+  });
+  const pad = (maxV - minV) * 0.08 || 5;
+  minV -= pad; maxV += pad;
+  const W = 900, H = 330, L = 58, R = 18, T = 18, B = 32;
+  const sx = i => L + (i / Math.max(1, idx.length - 1)) * (W - L - R);
+  const sy = v => T + (1 - (v - minV) / (maxV - minV)) * (H - T - B);
+
+  let svg = '';
+  for (let g = 0; g <= 4; g++){
+    const v = minV + (maxV - minV) * g / 4;
+    const y = sy(v);
+    svg += '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#2A3045" stroke-width="1"/>';
+    svg += '<text x="'+(L-8)+'" y="'+(y+4)+'" fill="#8892A4" font-size="11" text-anchor="end" font-family="JetBrains Mono">$'+v.toFixed(0)+'</text>';
+  }
+  const step = Math.max(1, Math.floor(idx.length / 6));
+  for (let i = 0; i < idx.length; i += step){
+    svg += '<text x="'+sx(i)+'" y="'+(H-8)+'" fill="#8892A4" font-size="11" text-anchor="middle" font-family="JetBrains Mono">'+M.dates[idx[i]].slice(0,7)+'</text>';
+  }
+  keys.forEach(k => {
+    const pts = series[k].map((v, i) => sx(i).toFixed(1)+","+sy(v).toFixed(1)).join(" ");
+    const dash = k === "SPX" ? ' stroke-dasharray="6,4"' : '';
+    const sw = k === "OVERLAY" ? 3 : 2.2;
+    svg += '<polyline fill="none" stroke="'+COLS[k]+'" stroke-width="'+sw+'"'+dash+' points="'+pts+'"/>';
+  });
+  document.getElementById("chart").innerHTML = svg;
+  document.getElementById("legend").innerHTML = keys.map(k =>
+    '<span><i class="dot" style="background:'+COLS[k]+'"></i>'+NAMES[k][0]+' ('+ccy+')</span>'
+  ).join("");
+
+  // Table
+  const yrs = Math.max(1/12, (idx.length - 1) / 12);
+  document.getElementById("bmTable").innerHTML = keys.map(k => {
+    const s = series[k];
+    const tot = (s[s.length-1]/s[0] - 1)*100;
+    const cagr = (Math.pow(s[s.length-1]/s[0], 1/yrs) - 1)*100;
+    const rets = [];
+    for (let i=1;i<s.length;i++) rets.push(s[i]/s[i-1]-1);
+    const mean = rets.reduce((a,b)=>a+b,0)/rets.length;
+    const sd = Math.sqrt(rets.reduce((a,b)=>a+(b-mean)*(b-mean),0)/Math.max(1,rets.length-1))*Math.sqrt(12)*100;
+    let pk = s[0], mdd = 0;
+    s.forEach(v => { if(v>pk) pk=v; const dd=(v/pk-1)*100; if(dd<mdd) mdd=dd; });
+    return '<tr><td><strong style="color:'+COLS[k]+'">'+NAMES[k][0]+'</strong></td><td>'+NAMES[k][1]+'</td><td>'+(tot>=0?'+':'')+tot.toFixed(1)+'%</td><td>'+(cagr>=0?'+':'')+cagr.toFixed(2)+'%</td><td>'+sd.toFixed(1)+'%</td><td>'+mdd.toFixed(1)+'%</td></tr>';
+  }).join("");
+}
+
+["portUsd","beta","spxLvl","audusd","callCov","putCov"].forEach(id => document.getElementById(id).addEventListener("input", calcSizing));
+["period","ccy","bench"].forEach(id => document.getElementById(id).addEventListener("change", renderChart));
+calcSizing(); renderChart();
+</script>
+<div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

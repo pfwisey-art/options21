@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7: Integrating technical analysis with volatility | Options21</title>
+<meta name="description" content="Price structure tells you where; volatility tells you how far and how expensive. Combining support, resistance and trend with volatility regimes gives better strike and expiry choices than either alone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 10: Professional volatility trading and market structure</a> &rsaquo; Module 7</nav>
+<div class="kicker">Level 10: Professional volatility trading and market structure &middot; Module 7 of 7</div><h1>Integrating technical analysis with volatility</h1><p class="lede">Price structure tells you where; volatility tells you how far and how expensive. Combining support, resistance and trend with volatility regimes gives better strike and expiry choices than either alone.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:02</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Use support, resistance and trend structure to choose strikes and expiries</li><li>Build a realised volatility cone and compute IV rank and IV percentile</li><li>Use ATR and expected move to size distances to strikes</li><li>Combine regime filters with price-pattern signals in a written rule</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m07-poster.png" playsinline><track kind="captions" src="media/m07-captions.vtt" srclang="en" label="English" default><source src="media/m07-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m07-animation.mp4">Download the video</a>.</video><div class="vcap">Where, how far and how expensive · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Technical analysis answers where: where support, resistance and the trend sit. Volatility answers how far price is likely to travel, and how much options cost.</p>
+<p>Start with the expected move. One standard deviation over thirty days is the price times implied volatility times the square root of thirty over three sixty five.</p>
+<p>Compare it with structure. If support sits beyond the expected move, a put sold below support has both a statistical and a structural cushion.</p>
+<p>A volatility cone shows the range of realised volatility for each horizon. If implied sits near the top of the cone, options are expensive by history.</p>
+<p>IV rank compares today's implied volatility with its one year range. Combined with trend, it becomes a regime filter: sell premium in high rank uptrends, buy it when rank is low.</p>
+<p>Write the rule down, test it, and keep a journal. A setup without a volatility filter is only half a trade plan.</p></details></div><h2 id="two-questions-two-toolkits">Two questions, two toolkits</h2>
+<p>Technical analysis and volatility analysis answer different questions.</p>
+<ul>
+<li><strong>Technical analysis</strong> answers <strong>where</strong>: where support, resistance and the trend sit.</li>
+<li><strong>Volatility analysis</strong> answers <strong>how far</strong> and <strong>how expensive</strong>: how far price is likely to travel, and whether options are cheap or dear.</li>
+</ul>
+<p>Combining them turns a chart view into an options trade plan with a strike, an expiry and a structure chosen for the volatility regime <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="the-expected-move">The expected move</h2>
+<p>The one-standard-deviation expected move over a period is:</p>
+<p><strong>Expected move = S × σ × √(days ÷ 365)</strong></p>
+<p>where S is the price and σ the implied volatility. It is the move the options market is pricing, under a normal approximation, roughly 68% of the time.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> XYZ at $100 with 30-day implied volatility of 22%: 100 × 0.22 × √(30 ÷ 365) = <strong>$6.31</strong>. The one-standard-deviation range is about $93.69 to $106.31.</p>
+</blockquote>
+<figure><a href="images/m07-expected-move.png"><img src="images/m07-expected-move.png" alt="Price chart with expected-move cone and hypothetical support and resistance" loading="lazy"></a><figcaption>The 30-day one-standard-deviation band reaches $93.69. Hypothetical support at $92 sits below it, so a put sold under support has both a structural and a statistical cushion. <a href="images/m07-expected-move.svg">SVG</a></figcaption></figure>
+<p><strong>Combining the two.</strong> Here hypothetical support sits at <strong>$92</strong>, below the lower edge of the expected move at <strong>$93.69</strong>. A short put struck at or below $92 has:</p>
+<ul>
+<li>a <strong>statistical cushion</strong>: it is more than one standard deviation away;</li>
+<li>a <strong>structural cushion</strong>: buyers have previously defended that level.</li>
+</ul>
+<p>If support instead sat at $96, inside the expected move, the market would be pricing a meaningful chance of testing it, and the trade would need more premium or a different structure.</p>
+<h2 id="the-volatility-cone">The volatility cone</h2>
+<p>Burghardt and Lane introduced the <strong>volatility cone</strong>: the range of historical realised volatility at each horizon <sup class="cite"><a href="#src-2">[2]</a></sup>. It tells you whether today's implied volatility is high or low compared with what the underlying has actually delivered.</p>
+<figure><a href="images/m07-vol-cone.png"><img src="images/m07-vol-cone.png" alt="S&amp;P 500 realised volatility cone for horizons from 10 to 252 trading days" loading="lazy"></a><figcaption>Since 1990, S&amp;P 500 21-day realised volatility had a median of about 13% and a 90th percentile of about 25%. VIX at 23.77 on 16 December 2026 sat near the top of that range. <a href="images/m07-vol-cone.svg">SVG</a></figcaption></figure>
+<p>Using Cboe SPX data from 1990, the 21-day realised volatility had a median of about <strong>13%</strong> and a 90th percentile of about <strong>25%</strong> <sup class="cite"><a href="#src-3">[3]</a></sup>. Short horizons have much wider ranges than long ones, which gives the cone its shape.</p>
+<p>On 16 December 2026, VIX closed at <strong>23.77</strong>, near the 90th percentile of 21-day realised volatility, and the latest 21-day realised volatility was about <strong>27.3%</strong>. By the cone, options were expensive relative to typical history, but recent realised volatility was even higher. Both comparisons matter.</p>
+<h2 id="iv-rank-and-iv-percentile">IV rank and IV percentile</h2>
+<p>Two measures place today's implied volatility within its recent range.</p>
+<ul>
+<li><strong>IV rank</strong> = (current − 1-year low) ÷ (1-year high − 1-year low).</li>
+<li><strong>IV percentile</strong> = the share of days in the past year when implied volatility was below today's level.</li>
+</ul>
+<figure><a href="images/m07-iv-rank.png"><img src="images/m07-iv-rank.png" alt="VIX over the year to 16 December 2026 with IV rank and percentile" loading="lazy"></a><figcaption>VIX at 23.77 had an IV rank of about 46%, within a one-year range of 13.47 to 35.89, but an IV percentile of about 87%. One spike compresses the rank; the percentile shows today's level is high for most of the year. <a href="images/m07-iv-rank.svg">SVG</a></figcaption></figure>
+<p>On 16 December 2026, VIX had a one-year range of 13.47 to 35.89, giving an IV rank of about <strong>46%</strong>. Its IV percentile was about <strong>87%</strong>: VIX had been lower than today on 87% of days in the past year. One short spike to 35.89 compressed the rank. Use both, and look at the chart.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> IV rank is sensitive to a single extreme day. IV percentile is more robust. Neither tells you whether implied volatility is high relative to the realised volatility it must cover; the cone does that.</p>
+</blockquote>
+<h2 id="building-a-regime-filter">Building a regime filter</h2>
+<p>A simple framework combines trend with volatility level:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>IV percentile high</th>
+<th>IV percentile low</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Uptrend</strong></td>
+<td>Sell puts or put spreads below support</td>
+<td>Buy calls or call spreads</td>
+</tr>
+<tr>
+<td><strong>Downtrend</strong></td>
+<td>Sell call spreads above resistance; or buy put spreads, accepting higher cost</td>
+<td>Buy puts or put spreads</td>
+</tr>
+<tr>
+<td><strong>Range</strong></td>
+<td>Iron condors with short strikes outside the expected move and beyond structure</td>
+<td>Calendars or stay flat</td>
+</tr>
+</tbody>
+</table>
+<p>Define the trend with a rule you already use, such as price above a rising 50-day moving average, or Wilder's ADX above 25 for trend strength <sup class="cite"><a href="#src-4">[4]</a></sup>. Define the volatility level with IV percentile or the cone.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> "Sell premium when IV is high" is not a complete rule. Implied volatility is often high because realised volatility is high. Selling options in a falling market with realised volatility above implied loses money, as Module 2's identity shows.</p>
+</blockquote>
+<h2 id="from-setup-to-trade-plan">From setup to trade plan</h2>
+<ol>
+<li><strong>Chart:</strong> mark trend, support and resistance.</li>
+<li><strong>Expected move:</strong> compute the one-standard-deviation range for your intended expiry.</li>
+<li><strong>Volatility level:</strong> check IV percentile and the cone.</li>
+<li><strong>Structure:</strong> choose from the regime table; place strikes beyond both structure and the expected move where possible.</li>
+<li><strong>Size and exit:</strong> set maximum loss, profit target and adjustment triggers before entry.</li>
+<li><strong>Journal:</strong> record the setup, the volatility readings and the result. The capstone's journal template has fields for each.</li>
+</ol>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> ASX options cover a limited set of stocks and the S&amp;P/ASX 200 (XJO). For ASX stocks without liquid options, the expected-move and cone techniques still help set stop distances and position sizes for share trades.</p>
+<p><strong>Try it.</strong> Use the expected-move and IV rank calculator in this level's tools. Enter a stock you follow, its implied volatility and its one-year high and low. Mark the expected move on your chart and compare it with your nearest support level.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Technical analysis answers where; volatility answers how far and how expensive.</li>
+<li>Expected move = S × σ × √(days/365); for XYZ at $100 and 22% that is $6.31 over 30 days.</li>
+<li>The volatility cone shows realised volatility ranges by horizon; S&amp;P 500 21-day median since 1990 is about 13%.</li>
+<li>On 16 December 2026 VIX was 23.77: IV rank about 46%, IV percentile about 87%.</li>
+<li>Combine trend and volatility level in written rules, then journal every trade.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m07-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/expected-move-ivrank.html">&#9881; Expected move and IV rank calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Euan Sinclair, <em>Positional Option Trading (Wiley, 2020)</em>, <a href="https://www.wiley.com/en-us/Positional+Option+Trading%3A+An+Advanced+Guide-p-9781119583516">https://www.wiley.com/en-us/Positional+Option+Trading%3A+An+Advanced+Guide-p-9781119583516</a> (accessed 17 December 2026).</li><li id="src-2">Burghardt and Lane (Journal of Portfolio Management, 1990), <em>How to tell if options are cheap</em>, <a href="https://doi.org/10.3905/jpm.1990.409259">https://doi.org/10.3905/jpm.1990.409259</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>VIX and SPX daily index history (CSV downloads)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv">https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv</a> (accessed 17 December 2026).</li><li id="src-4">J. Welles Wilder Jr., <em>New Concepts in Technical Trading Systems (Trend Research, 1978), average true range</em>, <a href="https://www.worldcat.org/search?q=New+Concepts+in+Technical+Trading+Systems">https://www.worldcat.org/search?q=New+Concepts+in+Technical+Trading+Systems</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-06-systematic-and-quantitative-methods/lesson.html">&larr; Module 6: Systematic and quantitative methods</a><a class="next" href="../assessment/index.html">Level 10 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

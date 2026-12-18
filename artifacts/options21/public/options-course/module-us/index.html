@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US regulatory, tax and practical module | Options21</title>
+<meta name="description" content="This module runs alongside Levels 1 to 9. It localises the course for an Australian trading the US market: the regulators and the clearing house, options approval levels, margin (including FINRA&#x27;s new intraday margin standard that replaced the pattern day trader rule on 4 June 2026), US tax basics, W-8BEN and withholding, high-level ATO treatment, ASIC and AFSL context, and choosing a broker. Tax and regulatory content is general information only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../index.html">Course</a> &rsaquo; US regulatory, tax and practical module</nav>
+<div class="kicker">All stages &middot; 6-8 hours</div><h1>US regulatory, tax and practical module</h1><p class="lede">This module runs alongside Levels 1 to 9. It localises the course for an Australian trading the US market: the regulators and the clearing house, options approval levels, margin (including FINRA&#x27;s new intraday margin standard that replaced the pattern day trader rule on 4 June 2026), US tax basics, W-8BEN and withholding, high-level ATO treatment, ASIC and AFSL context, and choosing a broker. Tax and regulatory content is general information only.</p><div class="objectives"><h3>By the end of this part you can</h3><p>Explain who regulates US options, open and run the right account type, apply Reg T, intraday and portfolio margin rules, outline US tax basics, and handle the practical and high-level tax points that apply to Australian residents trading US options.</p></div><h2>Modules</h2><div class="cards"><a class="card" href="module-01-who-regulates-us-options/lesson.html"><div class="kicker">Module 1 &middot; about 16 min</div><h3>Who regulates US options</h3><p>The SEC, FINRA, the options exchanges and OCC each do a different job. Knowing who does what tells you where the rules come from and where your protections stop.</p></a><a class="card" href="module-02-opening-an-options-account-and-approval-levels/lesson.html"><div class="kicker">Module 2 &middot; about 15 min</div><h3>Opening an options account and approval levels</h3><p>Before you can trade a single option, a US broker must assess you, deliver the Options Disclosure Document and approve you for a level of options trading. Here is how that process works and how to prepare for it.</p></a><a class="card" href="module-03-margin-reg-t-intraday-and-portfolio-margin/lesson.html"><div class="kicker">Module 3 &middot; about 17 min</div><h3>Margin: Reg T, intraday margin and portfolio margin</h3><p>Margin decides how much capital each position ties up. This module covers cash and margin accounts, Regulation T and FINRA maintenance rules, the intraday margin standard that replaced the pattern day trader rule, and risk-based portfolio margin.</p></a><a class="card" href="module-04-us-tax-basics-for-options/lesson.html"><div class="kicker">Module 4 &middot; about 16 min</div><h3>US tax basics for options</h3><p>US-resident traders face rules such as Section 1256 60/40 treatment, wash sales and straddles. Most Australian residents are not taxed in the US on trading gains, but you need to know these rules to read US material correctly.</p></a><a class="card" href="module-05-australian-residents-w8ben-withholding-and-currency/lesson.html"><div class="kicker">Module 5 &middot; about 16 min</div><h3>Australian residents: W-8BEN, withholding and currency</h3><p>An Australian with a US brokerage account deals with US forms and withholding but is taxed mainly in Australia. This module covers Form W-8BEN, treaty withholding on dividends, Section 871(m), US estate tax exposure and currency.</p></a><a class="card" href="module-06-australian-tax-and-regulation-high-level/lesson.html"><div class="kicker">Module 6 &middot; about 16 min</div><h3>Australian tax and regulation (high level)</h3><p>For an Australian resident, the Australian Taxation Office decides how your US option results are taxed, and ASIC&#x27;s regime shapes the information and services you receive. This module gives a high-level, general-information map.</p></a><a class="card" href="module-07-choosing-a-us-broker-and-practical-setup/lesson.html"><div class="kicker">Module 7 &middot; about 16 min</div><h3>Choosing a US broker and practical setup</h3><p>The right broker and routine make the rest of the course workable from Australia. This module covers broker selection criteria, licensing checks, trading hours in AWST, funding and currency, and practising on paper first.</p></a><a class="card" href="assessment/index.html"><div class="kicker">Assessment</div><h3>US module assessment</h3><p>25-question quiz plus a tax and compliance case: a covered call on US shares through an ex-dividend date for an Australian resident, with model answer and rubric.</p></a></div><h2>Interactive tools</h2><div class="resources"><a href="tools/margin-calculator.html">&#9881; Margin comparison calculator</a><a href="tools/aud-trade-converter.html">&#9881; AUD/USD trade converter</a><a href="tools/us-hours-perth.html">&#9881; US hours in Perth time</a></div><h2>How each module works</h2><p>Every module has a written lesson with diagrams, a narrated animated explainer with captions, downloadable slides with speaker notes, and narration and presenter scripts. Work through the modules in order, try the tools, then complete the assessment.</p><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

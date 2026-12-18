@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Margin: Reg T, intraday margin and portfolio margin | Options21</title>
+<meta name="description" content="Margin decides how much capital each position ties up. This module covers cash and margin accounts, Regulation T and FINRA maintenance rules, the intraday margin standard that replaced the pattern day trader rule, and risk-based portfolio margin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">US regulatory, tax and practical module</a> &rsaquo; Module 3</nav>
+<div class="kicker">US regulatory, tax and practical module &middot; Module 3 of 7</div><h1>Margin: Reg T, intraday margin and portfolio margin</h1><p class="lede">Margin decides how much capital each position ties up. This module covers cash and margin accounts, Regulation T and FINRA maintenance rules, the intraday margin standard that replaced the pattern day trader rule, and risk-based portfolio margin.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:05</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Distinguish cash, Reg T margin and portfolio margin accounts</li><li>Calculate Reg T margin for a short put and compare it with a cash-secured put</li><li>Explain FINRA&#x27;s intraday margin standard and what it replaced on 4 June 2026</li><li>Describe how portfolio margin stress-tests a position</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m03-poster.png" playsinline><track kind="captions" src="media/m03-captions.vtt" srclang="en" label="English" default><source src="media/m03-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m03-animation.mp4">Download the video</a>.</video><div class="vcap">Same trade, three margin regimes · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Take one trade: sell one XYZ ninety-five put for two dollars fifty, with the stock at one hundred dollars.</p>
+<p>In a cash account the put must be cash-secured. You hold the full nine thousand five hundred dollar strike value, less the two hundred and fifty dollar premium: nine thousand two hundred and fifty dollars.</p>
+<p>Under Reg T margin rules for an uncovered equity put, you post the premium plus twenty percent of the stock value, less the out of the money amount, with a ten percent floor. Here that is one thousand seven hundred and fifty dollars.</p>
+<p>Portfolio margin goes further. It revalues the whole position across a range of moves, fifteen percent either way for a single stock, and charges the worst loss.</p>
+<p>Since the fourth of June twenty twenty-six, FINRA has replaced the pattern day trader rule. There is no twenty-five thousand dollar minimum and no day trade count.</p>
+<p>Instead your broker checks that your equity covers your positions during the day. An intraday deficit must be met promptly, and repeated failures can freeze the account for up to ninety days.</p></details></div><h2 id="three-kinds-of-account">Three kinds of account</h2>
+<p>How much capital a position ties up depends on the account it sits in.</p>
+<table>
+<thead>
+<tr>
+<th>Account</th>
+<th>How positions are funded</th>
+<th>Typical options use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Cash account</strong></td>
+<td>Fully paid; short puts fully cash-secured</td>
+<td>Buying options, covered calls, cash-secured puts</td>
+</tr>
+<tr>
+<td><strong>Reg T margin account</strong></td>
+<td>Strategy-based rules: fixed formulas per position</td>
+<td>Spreads, uncovered writing, borrowing against shares</td>
+</tr>
+<tr>
+<td><strong>Portfolio margin account</strong></td>
+<td>Risk-based: positions revalued across a range of price moves</td>
+<td>Experienced traders with hedged books</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Regulation T (Reg T)</strong> is the Federal Reserve Board's rule on credit extended by brokers. It sets initial margin for margin equity securities at 50% of current market value <sup class="cite"><a href="#src-1">[1]</a></sup>. FINRA Rule 4210 then sets <strong>maintenance margin</strong>, including 25% of the market value of long margin securities, and the formulas for options <sup class="cite"><a href="#src-2">[2]</a></sup>. FINRA also requires at least US$2,000 of equity before you can trade on margin <sup class="cite"><a href="#src-3">[3]</a></sup>. Brokers can and often do set higher house requirements.</p>
+<h2 id="one-trade-three-requirements">One trade, three requirements</h2>
+<p>Take a single trade and run it through each regime: <strong>sell one XYZ 95 put for 2.50 (US$250) with XYZ at $100</strong>, 30 days to expiry (illustrative, not market data). On Black-Scholes with a 4% rate, a 2.50 premium implies a volatility of about 42.1%.</p>
+<p><strong>Cash account.</strong> The put must be <strong>cash-secured</strong>: you hold the full obligation, the strike value of $9,500, less the $250 premium received, so <strong>$9,250</strong> of your cash is tied up.</p>
+<p><strong>Reg T margin account.</strong> The exchange formula for an uncovered equity option is 100% of the option's value plus 20% of the underlying value, less any out-of-the-money amount, with a minimum of the option's value plus 10% (of the strike value, for puts). Broad-based index options use 15% instead of 20% <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Premium $250. 20% of the stock value: 0.20 × $100 × 100 = $2,000. Out-of-the-money amount: ($100 − $95) × 100 = $500. Formula: $250 + $2,000 − $500 = <strong>$1,750</strong>. Minimum: $250 + 10% × $9,500 = $1,200. The larger figure applies, so the Reg T requirement is <strong>$1,750</strong>, about a fifth of the cash-secured amount.</p>
+</blockquote>
+<p><strong>Portfolio margin.</strong> Under FINRA Rule 4210(g), positions are revalued with an approved pricing model at ten equidistant intervals across a set range, and the requirement is the largest theoretical loss <sup class="cite"><a href="#src-2">[2]</a></sup>. For a single stock the range is ±15%; for a high-capitalisation broad-based index it is +6% / −8%; for other broad-based indices ±10%. There is a floor of $0.375 multiplied by the contract multiplier ($37.50 for a standard contract).</p>
+<figure><a href="images/m03-margin-compare.png"><img src="images/m03-margin-compare.png" alt="Bar chart comparing US$9,250 cash-secured, US$1,750 Reg T and about US$829 portfolio margin" loading="lazy"></a><figcaption>The same short put ties up very different amounts of capital. Lower margin means you could sell more puts on the same equity: more leverage, not less risk. <a href="images/m03-margin-compare.svg">SVG</a></figcaption></figure>
+<p>Revaluing the put with Black-Scholes at its 42.1% implied volatility, a 15% fall to $85 raises the put's value enough to cost the writer about <strong>$829</strong>. That worst-case loss is the portfolio margin requirement, under half the Reg T figure.</p>
+<figure><a href="images/m03-pm-stress.png"><img src="images/m03-pm-stress.png" alt="Bar chart of the short put's loss at eleven valuation points from −15% to +15%" loading="lazy"></a><figcaption>Portfolio margin revalues the position at each point. Losses (red) grow as the stock falls; the largest one, at −15%, sets the requirement. <a href="images/m03-pm-stress.svg">SVG</a></figcaption></figure>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> If XYZ falls 30% overnight, a portfolio-margin account that sold ten puts on $9,000 of equity is wiped out and more. Portfolio margin measures risk across a range; it does not cap losses outside it.</p>
+</blockquote>
+<h2 id="who-can-use-portfolio-margin">Who can use portfolio margin</h2>
+<p>Portfolio margin is limited to eligible participants. For individual customers, FINRA requires approval for <strong>uncovered options</strong> first, and positions in unlisted derivatives require at least US$5 million of equity; accounts under US$5 million must also be margined for intraday risk <sup class="cite"><a href="#src-2">[2]</a></sup>. Brokers set their own minimum equity and experience requirements on top, so check your broker's current terms.</p>
+<h2 id="the-pattern-day-trader-rule-is-gone">The pattern day trader rule is gone</h2>
+<p>For two decades, US margin accounts lived with the <strong>pattern day trader (PDT) rule</strong>: four or more day trades in five business days made you a pattern day trader, and you then needed US$25,000 of equity to keep day trading.</p>
+<p>FINRA replaced those requirements in their entirety with a new <strong>intraday margin standard</strong>, effective <strong>4 June 2026</strong> <sup class="cite"><a href="#src-5">[5]</a></sup>. Firms may phase in the change over 18 months, until <strong>20 October 2027</strong>, so your broker may still be running the old system.</p>
+<figure><a href="images/m03-pdt-vs-intraday.png"><img src="images/m03-pdt-vs-intraday.png" alt="Table comparing the old PDT rules with the new intraday margin standard" loading="lazy"></a><figcaption>The new standard checks exposure, not trade counts. It applies to every margin account except good-faith and portfolio margin accounts. <a href="images/m03-pdt-vs-intraday.svg">SVG</a></figcaption></figure>
+<p>How the new standard works <sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>:</p>
+<ul>
+<li>There is <strong>no day-trade count</strong> and <strong>no US$25,000 minimum</strong>.</li>
+<li>The firm determines an <strong>intraday margin deficit</strong>: broadly, the largest shortfall between the margin required and the account's equity after any transaction that reduces your margin headroom (an "IML-reducing transaction", such as a purchase or a short sale).</li>
+<li>The 25% maintenance requirement on long margin securities applies throughout the day, not only at the close, and covers activity such as 0DTE options.</li>
+<li>A deficit must be satisfied <strong>as promptly as possible</strong>, by net deposits or by an increase in the account's margin level. Repeatedly failing to satisfy deficits can see the account <strong>restricted for up to 90 days</strong>.</li>
+<li>Firms may monitor in real time and block trades that would create a deficit, or make a single end-of-day calculation.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US trading hours fall overnight in Perth (Module 7). Under the intraday standard a deficit created at 1:00 am AWST is still your responsibility. Keep a buffer of excess equity, and know how quickly you can fund the account in USD.</p>
+<p><strong>Try it.</strong> Use the <a href="../tools/margin-calculator.html">margin comparison calculator</a> to compare cash-secured, Reg T and a portfolio-margin style stress test for your own short put or call.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Reg T sets 50% initial margin for margin securities; FINRA Rule 4210 sets maintenance and options margin.</li>
+<li>An uncovered equity option needs premium plus 20% of the underlying less the out-of-the-money amount, with a 10% floor (15% for broad-based index options).</li>
+<li>Portfolio margin charges the worst modelled loss across a range (±15% for stocks, +6%/−8% for major indices).</li>
+<li>FINRA's intraday margin standard replaced the PDT rule and its US$25,000 minimum from 4 June 2026, with phase-in to 20 October 2027.</li>
+<li>Lower margin means more leverage per dollar, not less risk.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m03-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/margin-calculator.html">&#9881; Margin comparison calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">US Government (eCFR), <em>12 CFR Part 220, Credit by Brokers and Dealers (Regulation T), section 220.12 Supplement: margin requirements</em>, <a href="https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-220">https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-220</a> (accessed 17 December 2026).</li><li id="src-2">FINRA, <em>Rule 4210. Margin Requirements (including paragraph (g) portfolio margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 17 December 2026).</li><li id="src-3">FINRA, <em>Understanding the New Intraday Margin Requirements (investor insight, 20 April 2026)</em>, <a href="https://www.finra.org/investors/insights/intraday-margin-requirements">https://www.finra.org/investors/insights/intraday-margin-requirements</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-5">FINRA, <em>Regulatory Notice 26-10: FINRA Adopts New Intraday Margin Standards to Replace the Day Trading Margin Requirements (20 April 2026)</em>, <a href="https://www.finra.org/rules-guidance/notices/26-10">https://www.finra.org/rules-guidance/notices/26-10</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-02-opening-an-options-account-and-approval-levels/lesson.html">&larr; Module 2: Opening an options account and approval levels</a><a class="next" href="../module-04-us-tax-basics-for-options/lesson.html">Module 4: US tax basics for options &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>
