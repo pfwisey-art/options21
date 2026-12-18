@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skew stress tool | Options21</title><meta name="description" content="Stress a risk reversal or put ratio spread under simultaneous spot drops and volatility skew steepening">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal)}.top{display:flex;justify-content:space-between;align-items:center;padding:16px 26px;border-bottom:1px solid var(--bd);background:var(--p1)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--tx);text-decoration:none}.logo span{color:var(--gold);font-weight:600}
+.lab,.top .tag,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:1100px;margin:0 auto;padding:24px 20px 50px}h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:48px;margin:.1em 0 .2em}h1 em{color:var(--gold)}
+h2{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;color:var(--gold);font-size:30px;margin:1.2em 0 .4em}
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px;margin:14px 0}
+input,select,button{font:inherit;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px}
+input:focus,select:focus{outline:2px solid var(--teal)}button{cursor:pointer;background:var(--gold);color:#111;border:0;font-weight:600}button.ghost{background:var(--p2);color:var(--tx);border:1px solid var(--bd)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.row label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--g2)}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--bd);text-align:right}th{background:var(--p2);color:var(--gold2)}
+td.l,th.l{text-align:left}.mono{font-family:'JetBrains Mono',monospace}.pos{color:var(--green)}.neg{color:var(--red)}.muted{color:var(--g1)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}.stat{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:10px 12px}.stat b{display:block;font-size:20px;color:var(--gold2);font-family:'JetBrains Mono',monospace}
+canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:12px}
+.disc{font-size:13px;color:var(--g1);border-top:1px solid var(--bd);margin-top:30px;padding-top:14px}
+.foot{border-top:1px solid var(--bd);padding:22px;text-align:center;background:var(--p1);color:var(--g1);font-size:13px}
+</style></head><body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<div class="lab">Interactive tool &middot; Level 7, Modules 3, 4 and 10</div><h1>Skew <em>stress tool</em></h1>
+<p>Build a bullish risk reversal or 1&times;2 put ratio spread on SPY, then stress both the underlying price and a simultaneous <strong>skew steepening</strong> (downside put IV jumping relative to call IV). Watch how short-skew losses compound through vanna.</p>
+<div class="panel"><div class="row">
+<label>Structure<select id="st" onchange="run()"><option value="rr">Bullish risk reversal (−1 560p, +1 630c)</option><option value="prs">1×2 Put ratio spread (+1 590p, −2 565p)</option></select></label>
+<label>Spot SPY ($)<input id="S" type="number" value="600"></label>
+<label>Days to expiry<input id="d" type="number" value="30"></label>
+<label>Spot shock (%): <b id="sl">-5</b>%<input id="ds" type="range" min="-15" max="15" value="-5" oninput="run()"></label>
+<label>Downside skew shock (+pts): <b id="skl">10</b><input id="sk" type="range" min="-5" max="20" value="10" oninput="run()"></label>
+</div>
+<div class="stats" id="stats" style="margin:14px 0"></div><canvas id="cv"></canvas></div>
+<script>
+function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
+function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
+function money(x){return (x<0?"-$":"$")+Math.abs(x).toLocaleString("en-AU",{maximumFractionDigits:0})}
+
+function chart(cv,xs,series,opt){var c=cv.getContext('2d'),W=cv.width=cv.clientWidth*2,H=cv.height=(opt.h||360)*2;cv.style.height=(opt.h||360)+'px';
+var L=130,R=30,Tp=30,B=80,ys=[];series.forEach(function(s){ys=ys.concat(s.y)});var lo=Math.min.apply(null,ys),hi=Math.max.apply(null,ys);if(opt.zero){lo=Math.min(lo,0);hi=Math.max(hi,0)}var pd=(hi-lo)*0.08||1;lo-=pd;hi+=pd;
+var X=function(v){return L+(v-xs[0])/(xs[xs.length-1]-xs[0])*(W-L-R)},Y=function(v){return Tp+(hi-v)/(hi-lo)*(H-Tp-B)};
+c.fillStyle='#161B27';c.fillRect(0,0,W,H);c.strokeStyle='#2A3045';c.lineWidth=1;c.font='22px JetBrains Mono, monospace';c.fillStyle='#8892A4';
+for(var i=0;i<=5;i++){var v=lo+(hi-lo)*i/5,y=Y(v);c.beginPath();c.moveTo(L,y);c.lineTo(W-R,y);c.stroke();c.fillText(opt.fy?opt.fy(v):v.toFixed(1),8,y+7)}
+for(i=0;i<=6;i++){var xv=xs[0]+(xs[xs.length-1]-xs[0])*i/6;c.fillText(xv.toFixed(opt.xd||0),X(xv)-30,H-40)}
+if(opt.zero){c.strokeStyle='#BCC5D6';c.beginPath();c.moveTo(L,Y(0));c.lineTo(W-R,Y(0));c.stroke()}
+var ly=Tp+30;series.forEach(function(s){c.strokeStyle=s.c;c.lineWidth=s.w||4;c.setLineDash(s.d||[]);c.beginPath();s.y.forEach(function(v,j){j?c.lineTo(X(xs[j]),Y(v)):c.moveTo(X(xs[j]),Y(v))});c.stroke();c.setLineDash([]);
+c.fillStyle=s.c;c.fillRect(W-R-360,ly-12,26,6);c.fillStyle='#F0F2F8';c.fillText(s.n,W-R-325,ly);ly+=32});
+c.fillStyle='#8892A4';c.fillText(opt.xl||'',W/2-150,H-8)}
+function st(n,v){return '<div class="stat"><span class="lab">'+n+'</span><b>'+v+'</b></div>'}
+
+function run(){var t=document.getElementById('st').value,S=+document.getElementById('S').value,d=+document.getElementById('d').value,T=d/365,r=0.04;
+var ds=+document.getElementById('ds').value,sk=+document.getElementById('sk').value;document.getElementById('sl').textContent=ds;document.getElementById('skl').textContent=sk;
+var S1=S*(1+ds/100);
+var legs=t=='rr'?[{k:'put',q:-1,K:Math.round(S*0.9333),v:0.24,sv:sk/100},{k:'call',q:1,K:Math.round(S*1.05),v:0.14,sv:0}]
+                :[{k:'put',q:1,K:Math.round(S*0.9833),v:0.195,sv:sk/200},{k:'put',q:-2,K:Math.round(S*0.9417),v:0.23,sv:sk/100}];
+legs.forEach(function(l){l.p=bs(S,l.K,T,r,l.v,l.k)});
+function pnl(x,shock){return legs.reduce(function(a,l){return a+l.q*100*(bs(x,l.K,T,r,Math.max(0.03,l.v+(shock?l.sv:0)),l.k)-l.p)},0)}
+var pSpot=pnl(S1,false),pBoth=pnl(S1,true),pSkew=pBoth-pSpot;
+document.getElementById('stats').innerHTML=st('Stressed spot','$'+S1.toFixed(2))+st('P&L from spot alone',money(pSpot))+st('Extra P&L from skew shock',money(pSkew))+st('Combined stressed P&L',money(pBoth));
+var xs=[];for(var i=0;i<=160;i++)xs.push(S*(0.82+0.34*i/160));
+chart(document.getElementById('cv'),xs,[{y:xs.map(function(x){return pnl(x,false)}),n:'Base skew (today)',c:'#22D3EE',w:4},{y:xs.map(function(x){return pnl(x,true)}),n:'After +'+sk+'pt skew shock',c:'#EF4444',w:4}],{zero:1,fy:money,xl:'SPY price ($)'})}
+run();window.onresize=run;
+</script>
+<p class="disc">General information only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412) provides this tool for education; it is not personal advice and does not account for your objectives, financial situation or needs. Figures are hypothetical, ignore commissions, fees and taxes, and model values use the Black-Scholes formula, which is a simplification. Options carry significant risk. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading.</p>
+</main><footer class="foot">Options21 &middot; Financial Markets Education &middot; Est. 2003 &middot; AFSL 247412</footer></body></html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 9: Long-dated and customised options: LEAPS and FLEX | Options21</title>
+<meta name="description" content="Options extending up to three years (LEAPS) and custom exchange-cleared contracts up to 15 years (FLEX): how vega and rho dominate long tenors, how Reg T treats LEAPS, and how US FLEX compares with Australian LEPOs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 7: Advanced and specialist structures</a> &rsaquo; Module 9</nav>
+<div class="kicker">Level 7: Advanced and specialist structures &middot; Module 9 of 10</div><h1>Long-dated and customised options: LEAPS and FLEX</h1><p class="lede">Options extending up to three years (LEAPS) and custom exchange-cleared contracts up to 15 years (FLEX): how vega and rho dominate long tenors, how Reg T treats LEAPS, and how US FLEX compares with Australian LEPOs.</p><div class="meta"><span>About 15 minutes</span><span>Video 1:30</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Describe Cboe LEAPS specifications (up to 3 years) and explain why vega and rho dominate long-dated Greeks</li><li>Compare deep-ITM LEAPS stock replacement with owning shares directly (cost, leverage, dividends and margin)</li><li>Detail Cboe FLEX specifications (1-contract minimum, penny strikes, up to 15 years, American or European)</li><li>Contrast US FLEX and LEAPS with ASX LEPOs for Australian readers</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m09-poster.png" playsinline><track kind="captions" src="media/m09-captions.vtt" srclang="en" label="English" default><source src="media/m09-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m09-animation.mp4">Download the video</a>.</video><div class="vcap">LEAPS and FLEX options · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>So far most of our examples ran 7 to 90 days. What happens when you stretch expiration out to one, two, three or even fifteen years?</p>
+<p>First, LEAPS — Long-Term Equity Anticipation Securities. Listed on Cboe and other US exchanges, equity and index LEAPS extend up to three years to expiration.</p>
+<p>Stretch time to expiry and the Greeks change character. Gamma and theta shrink, while vega and rho grow huge. A one-point shift in implied volatility or interest rates can move a two-year LEAPS price more than a week of stock drift.</p>
+<p>Investors often use deep-in-the-money LEAPS calls as capital-efficient stock replacements — paying a fraction of the share price while capturing most of the upside, though giving up dividends and facing time-value decay. Under Reg T, listed options with more than nine months to expiry can even be margined at 75 percent of cost.</p>
+<p>When standard strikes or expiries do not fit, Cboe FLEX options let you customise almost every term while keeping OCC central clearing.</p>
+<p>FLEX equity and index options have a minimum size of just one contract, any strike in penny increments or as a percentage of spot, any business-day expiry up to 15 years, and your choice of American or European exercise.</p>
+<p>Today, FLEX options power hundreds of US defined-outcome buffer ETFs — proving that customised options no longer require over-the-counter counterparty risk.</p></details></div><h2 id="leaps-options-up-to-three-years">LEAPS: options up to three years</h2>
+<p><strong>LEAPS</strong> (Long-Term Equity Anticipation Securities) are standard exchange-listed options with expirations extending <strong>up to three years</strong> on US stocks, ETFs and indexes such as SPX and XSP <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>Stretching expiration from 30 days to two or three years completely changes which Greeks drive your P&amp;L:</p>
+<figure><a href="images/m09-leaps-greeks.png"><img src="images/m09-leaps-greeks.png" alt="Why vega and rho dominate long-dated LEAPS" loading="lazy"></a><figcaption>Gamma and daily theta fade into the background on multi-year options, while vega and interest-rate sensitivity (rho) grow several times larger. <a href="images/m09-leaps-greeks.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Vega scales roughly with √T.</strong> A 2-year ATM SPY call has nearly five times the vega of a 30-day call. A 3-point shift in long-dated implied volatility can easily outweigh weeks of stock movement.</li>
+<li><strong>Rho scales roughly with T.</strong> On a 30-day option, interest rates barely matter. On a 2- or 3-year LEAPS call, a 1% jump in interest rates adds substantial value because the call implicitly finances the strike price over multiple years.</li>
+<li><strong>Reg T margin.</strong> Under Cboe and FINRA rules, listed options with <strong>more than nine months</strong> to expiration may be purchased on margin (75% of cost) rather than paid 100% in cash <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+</ul>
+<h2 id="deep-itm-leaps-as-stock-replacement">Deep-ITM LEAPS as stock replacement</h2>
+<p>Many investors use a deep-in-the-money LEAPS call (0.80 to 0.90 delta) as a capital-efficient alternative to buying 100 shares — the same long leg that powers the <strong>poor man's covered call</strong> in Level 6.</p>
+<figure><a href="images/m09-leaps-cost.png"><img src="images/m09-leaps-cost.png" alt="Deep-ITM LEAPS call versus owning 100 shares" loading="lazy"></a><figcaption>A two-year 500 SPY call costs less than a third of 100 shares and caps downside risk at the debit, in exchange for forgoing dividends and paying time/financing cost. <a href="images/m09-leaps-cost.svg">SVG</a></figcaption></figure>
+<p>Weigh three trade-offs before replacing shares with LEAPS:</p>
+<ol>
+<li><strong>No dividends.</strong> Call holders do not receive cash dividends (though expected dividends lower the call's entry price).</li>
+<li><strong>Expiration.</strong> Shares can be held forever through a bear market; a LEAPS call expires.</li>
+<li><strong>Liquidity.</strong> Bid-ask spreads on 2- and 3-year strikes are wider than on 30-day options. Always enter with patient limit orders near mid-price.</li>
+</ol>
+<h2 id="cboe-flex-options-custom-terms-with-occ-clearing">Cboe FLEX options: custom terms with OCC clearing</h2>
+<p>Historically, if an institution wanted an option with an exact strike (say 6,012.50), a specific non-standard maturity (say 4.5 years), or European exercise on an ETF, it had to negotiate an <strong>over-the-counter (OTC)</strong> contract with an investment bank — taking on counterparty credit risk.</p>
+<p><strong>Cboe FLEX</strong> (FLexible EXchange) options solve that problem by bringing customisation onto a regulated US exchange with full <strong>OCC central clearing</strong> <sup class="cite"><a href="#src-3">[3]</a></sup>:</p>
+<figure><a href="images/m09-flex-vs-std.png"><img src="images/m09-flex-vs-std.png" alt="Standard listed options versus Cboe FLEX options" loading="lazy"></a><figcaption>FLEX options let institutions and qualified traders tailor strike, expiry and exercise style while keeping OCC clearing. <a href="images/m09-flex-vs-std.svg">SVG</a></figcaption></figure>
+<p>Key Cboe FLEX specifications <sup class="cite"><a href="#src-3">[3]</a></sup>:</p>
+<ul>
+<li><strong>Minimum size:</strong> just <strong>1 contract</strong> (both equity and index FLEX).</li>
+<li><strong>Strikes:</strong> any strike in penny increments or expressed as a percentage of the underlying price.</li>
+<li><strong>Expiration:</strong> any business day <strong>up to 15 years</strong> out.</li>
+<li><strong>Exercise style:</strong> choice of <strong>American</strong> or <strong>European</strong> exercise (equity FLEX physically delivers shares; index FLEX — including SPX, XSP, RUT, DJX, MXEA and MXEF — settles in cash).</li>
+</ul>
+<p>Today, FLEX options are the engine behind the booming US market for <strong>defined-outcome (buffer) ETFs</strong>, which package one-year European FLEX call and put spreads on SPY or SPX to deliver capped upside with a defined downside buffer inside a standard ETF wrapper.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australian readers may recall <strong>ASX LEPOs</strong> (Low Exercise Price Options — deep-ITM European options with a 1-cent strike that behaved like margined share futures). The US market has no direct LEPO equivalent; instead, US traders use deep-ITM LEAPS, synthetic stock (long call + short put), single-stock/index futures or FLEX options depending on their objective.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>LEAPS</strong> extend up to 3 years; <strong>vega</strong> and <strong>rho</strong> dominate their risk, and listed contracts with &gt;9 months left are 75% marginable under Reg T.</li>
+<li>Deep-ITM LEAPS calls offer capital-efficient stock replacement with capped downside, at the cost of dividends and a fixed expiry date.</li>
+<li><strong>Cboe FLEX</strong> options allow custom strikes, dates up to 15 years and American/European style with a 1-contract minimum and OCC central clearing.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m09-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/box-spread-rate-calculator.html">&#9881; Box spread implied rate calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Cboe Global Markets, <em>Equity LEAPS Options Product Specifications</em>, <a href="https://www.cboe.com/tradable_products/equity_indices/leaps_options/specifications">https://www.cboe.com/tradable_products/equity_indices/leaps_options/specifications</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>FLEX Options Contract Specifications</em>, <a href="https://www.cboe.com/tradable-products/equity-indices/flex-options/specifications">https://www.cboe.com/tradable-products/equity-indices/flex-options/specifications</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-08-volatility-products-vix-and-etps/lesson.html">&larr; Module 8: Volatility products: VIX, futures and ETPs</a><a class="next" href="../module-10-exotics-and-listed-approximations/lesson.html">Module 10: Exotics and their listed approximations &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

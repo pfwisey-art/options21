@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Adjustments and repairs | Options21</title>
+<meta name="description" content="How to roll, hedge or convert a challenged option position objectively — and how to recognise when closing for a clean loss beats repairing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 9: Trade management, margin and risk</a> &rsaquo; Module 3</nav>
+<div class="kicker">Level 9: Trade management, margin and risk &middot; Module 3 of 9</div><h1>Adjustments and repairs</h1><p class="lede">How to roll, hedge or convert a challenged option position objectively — and how to recognise when closing for a clean loss beats repairing.</p><div class="meta"><span>About 16 minutes</span><span>Video 0:54</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain why every adjustment is economically a close plus a new trade</li><li>Compare rolling out, rolling out and down/up, rolling the untested side, and adding a protective wing</li><li>Apply the fresh-eyes test to decide between adjusting and closing</li><li>Avoid the classic repair traps: doubling size, rolling for a debit, and turning defined risk into undefined risk</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m03-poster.png" playsinline><track kind="captions" src="media/m03-captions.vtt" srclang="en" label="English" default><source src="media/m03-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m03-animation.mp4">Download the video</a>.</video><div class="vcap">Adjustments and repairs · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>When a trade moves against you, the temptation to fix it is strong. Remember the first truth of trade management: every adjustment is economically closing the old trade and opening a brand-new one.</p>
+<p>Rolling a challenged short put out in time and down in strike can lower your breakeven — here from six fifty-three fifty to six thirty-seven eighty — while collecting a small net credit. But it keeps your capital exposed for another month.</p>
+<p>You have three main repair tools: roll out for time and credit, roll the untested side of a condor or strangle to trim delta, or buy a wing to cap tail risk.</p>
+<p>Two guardrails prevent repairs from becoming disasters: never add contracts to a losing trade, and always apply the fresh-eyes test — would you open this exact resulting position today?</p>
+<p>A clean small loss frees capital and mental energy. Never confuse stubbornness with skill.</p></details></div><h2 id="the-first-truth-about-adjustments">The first truth about adjustments</h2>
+<p>When an option trade moves against you, it is tempting to think of a "roll" or "repair" as a way to avoid taking a loss. Economically, <strong>there is no such thing as avoiding a realised loss by rolling</strong>. A roll is two simultaneous trades:</p>
+<ol>
+<li><strong>Closing</strong> the existing losing position (locking in its P&amp;L — and for tax purposes, usually a taxable disposal); and</li>
+<li><strong>Opening</strong> a new position at a later expiry or different strike <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+</ol>
+<p>Viewing every adjustment through that lens immediately clarifies the right decision: <strong>the fresh-eyes test</strong>. Ask yourself: <em>If I had flat cash today, would I open the post-adjustment position at its current price and risk?</em> If the answer is no, close the trade and move on.</p>
+<h2 id="the-adjustment-toolkit">The adjustment toolkit</h2>
+<figure><a href="images/m03-toolkit.png"><img src="images/m03-toolkit.png" alt="Five common trade adjustments" loading="lazy"></a><figcaption>Every adjustment exchanges one dimension of risk for another. <a href="images/m03-toolkit.svg">SVG</a></figcaption></figure>
+<h3 id="1-rolling-out-and-down-or-up">1. Rolling out (and down or up)</h3>
+<p>For a short put that is being tested, buying back the near-dated put and selling a later-dated put at the same or a lower strike can bring in a net credit while lowering the breakeven.</p>
+<p><strong>Worked example.</strong> You sold a 30-day SPY $660 put for <strong>US$6.50</strong> (breakeven $653.50). Two weeks later, SPY falls to $650 and the $660 put now trades at <strong>US$14.50</strong> (an unrealised loss of $8.00 per share). Rather than face assignment or gamma acceleration, you roll out 30 days and down to the $645 put, which trades at <strong>US$15.20</strong>.
+- Net roll credit = $15.20 − $14.50 = <strong>+US$0.70</strong>.
+- Cumulative net credit = $6.50 + $0.70 = <strong>US$7.20</strong>.
+- New breakeven = $645.00 − $7.20 = <strong>US$637.80</strong> ($15.70 lower than before).</p>
+<figure><a href="images/m03-roll.png"><img src="images/m03-roll.png" alt="Rolling out and down lowers breakeven — at the cost of time" loading="lazy"></a><figcaption>Cumulative P&amp;L of the original short $660 put versus the rolled $645 put. <a href="images/m03-roll.svg">SVG</a></figcaption></figure>
+<p>Notice the trade-off: you did not make the $8.00 loss vanish. You accepted another 30 days of downside exposure and capital tie-up in exchange for a lower strike and an extra $0.70 of credit.</p>
+<h3 id="2-rolling-the-untested-side">2. Rolling the untested side</h3>
+<p>In a two-sided position such as an iron condor or short strangle, if the underlying rallies towards your short call, you can close the winning short put (or put spread) and re-open it at a higher strike closer to spot. This collects additional credit and reduces net negative delta, shrinking your maximum loss on the upside — at the cost of narrowing the profit zone and creating whipsaw risk if the stock reverses sharply.</p>
+<h3 id="3-converting-to-a-defined-risk-spread">3. Converting to a defined-risk spread</h3>
+<p>If an uncovered short option moves sharply against you and volatility spikes, buying a further out-of-the-money option caps worst-case tail risk immediately and reduces Regulation T margin (Module 5) <sup class="cite"><a href="#src-2">[2]</a></sup>. You give up some credit, but you remove the possibility of a catastrophic gap loss.</p>
+<h3 id="4-closing-and-taking-the-loss">4. Closing and taking the loss</h3>
+<p>Closing is always a valid adjustment. It frees margin, eliminates overnight gap risk, and lets you deploy capital into a fresh setup that actually matches your written trading plan.</p>
+<h2 id="the-adjustment-gate">The adjustment gate</h2>
+<figure><a href="images/m03-gate.png"><img src="images/m03-gate.png" alt="The adjustment gate: when to repair and when to exit" loading="lazy"></a><figcaption>Run every challenged position through two objective gates before adjusting. <a href="images/m03-gate.svg">SVG</a></figcaption></figure>
+<p>Before adjusting any position, pass it through two gates:</p>
+<ol>
+<li><strong>Is the original thesis still valid?</strong> If a stock dropped because of an accounting scandal or broken guidance, rolling a short put out another month simply extends exposure to a broken company. Close it.</li>
+<li><strong>Does the adjustment improve risk without adding capital?</strong> For short-premium trades, require a <strong>net credit</strong> (or a strict reduction in worst-case loss) without adding contracts.</li>
+</ol>
+<h2 id="four-repair-traps-to-avoid">Four repair traps to avoid</h2>
+<ul>
+<li><strong>Averaging down ("martingale" sizing).</strong> Selling <em>two</em> puts to "get back to even faster" after one put loses doubles your tail risk right when your thesis is already wrong.</li>
+<li><strong>Rolling for a debit on a short-premium trade.</strong> Paying extra cash to extend a losing short option increases your maximum loss and worsens your risk-reward.</li>
+<li><strong>Removing a protective wing.</strong> Selling the long leg of a vertical spread to "fund" a roll converts a defined-risk trade into an undefined-risk position right in the middle of a stress move.</li>
+<li><strong>Endless rolling.</strong> Rolling the same losing trade month after month ties up margin and attention in a dead-money position while better opportunities pass by. Cap adjustments in your trading plan (for example, <em>maximum one roll per trade</em>).</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Once a short option goes deep in the money (say &gt;70–80 delta), extrinsic value shrinks and rolling for a credit becomes nearly impossible without going far out in time or increasing size. Adjustments work best <em>before</em> the strike is deeply breached — or not at all.</p>
+<p><strong>Australian note.</strong> Under Australian tax rules, rolling an option is generally treated as closing one contract and opening a new contract, not a single continuous position — keep separate open/close records and AUD exchange rates for every leg of a roll <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+</blockquote>
+<h2 id="worked-comparison-rolling-versus-taking-the-loss">Worked comparison: rolling versus taking the loss</h2>
+<p>Suppose you sold a $5-wide SPY put credit spread ($660/$655) for US$1.50 (max loss $3.50). SPY drops to $658 and the spread now trades at $3.00 (your written 2x-credit stop). You have two choices:
+- <strong>Close cleanly:</strong> Realise a −$1.50 loss ($150/contract), free the $350 collateral, and wait for the next valid setup.
+- <strong>Roll out 30 days at the same strikes:</strong> Suppose the next-month $660/$655 spread trades at $3.25, giving a $0.25 net credit. Your max loss drops slightly from $3.50 to $3.25, but your capital remains locked in an already-breached spread for another month. If your written plan says <em>close at 2x credit</em>, honour the stop rather than hoping for a bounce.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Economically, every roll or repair closes the old trade and opens a new one; always apply the fresh-eyes test.</li>
+<li>Useful adjustments include rolling out and down/up for a credit, rolling the untested side of a condor/strangle, and buying a wing to cap tail risk.</li>
+<li>Never add contracts to a losing trade, roll a short-premium trade for a debit, or strip off protective wings.</li>
+<li>Limit each trade to at most one planned adjustment; otherwise close cleanly and move on.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m03-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/position-sizer.html">&#9881; Position sizer & Kelly calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Lawrence G. McMillan, <em>Options as a Strategic Investment (5th ed., 2012)</em>, <a href="https://www.optionstrategist.com/">https://www.optionstrategist.com/</a> (accessed 18 December 2026).</li><li id="src-2">FINRA, <em>FINRA Rule 4210 — Margin Requirements (including 4210(g) Portfolio Margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 18 December 2026).</li><li id="src-3">Australian Taxation Office, <em>Keeping records for investments and capital gains</em>, <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/cgt-record-keeping">https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/cgt-record-keeping</a> (accessed 18 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-02-position-sizing/lesson.html">&larr; Module 2: Position sizing</a><a class="next" href="../module-04-assignment-dividend-and-expiry-management/lesson.html">Module 4: Assignment, dividend and expiry management &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Position sizing | Options21</title>
+<meta name="description" content="How to size defined-risk and undefined-risk option trades using fixed-fraction risk budgets, fractional Kelly logic, and correlated portfolio heat caps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 9: Trade management, margin and risk</a> &rsaquo; Module 2</nav>
+<div class="kicker">Level 9: Trade management, margin and risk &middot; Module 2 of 9</div><h1>Position sizing</h1><p class="lede">How to size defined-risk and undefined-risk option trades using fixed-fraction risk budgets, fractional Kelly logic, and correlated portfolio heat caps.</p><div class="meta"><span>About 16 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate contract count for defined-risk spreads and long options from an account risk budget</li><li>Explain the Kelly criterion and why practitioners use quarter- or half-Kelly</li><li>Size undefined-risk positions from stress-test losses rather than broker margin</li><li>Control correlated exposure using a portfolio heat cap</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m02-poster.png" playsinline><track kind="captions" src="media/m02-captions.vtt" srclang="en" label="English" default><source src="media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Position sizing · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A good strategy with bad position sizing blows up; a modest strategy with disciplined sizing compounds. Position sizing is the single lever that keeps you in the game.</p>
+<p>Look at a run of consecutive losses. At one per cent risk per trade, ten straight losses leave a ten per cent drawdown. At ten per cent risk per trade, the same streak cuts the account by sixty-five per cent.</p>
+<p>The Kelly criterion gives the mathematically optimal bet size, but full Kelly produces brutal drawdowns and breaks if your edge estimate is even slightly high. Half Kelly keeps seventy-five per cent of the growth at half the volatility.</p>
+<p>For defined-risk spreads, divide your dollar risk budget by maximum spread loss. For undefined-risk options, size off a stress-test loss — never off broker margin. And remember that five correlated tech puts are really one large bet.</p>
+<p>Risk small enough that your worst realistic streak is a nuisance, not a knockout.</p></details></div><h2 id="why-sizing-beats-entry-selection">Why sizing beats entry selection</h2>
+<p>Two traders can execute the exact same options strategy and get opposite results: one compounds steadily, the other blows up during a two-week sell-off. The difference is <strong>position sizing</strong>. Because options embed leverage and non-linear payoffs, buying or selling "just a few extra contracts" multiplies tail risk far faster than it multiplies expected return <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>Consider recovery arithmetic: a <strong>10% drawdown</strong> requires an <strong>11.1% gain</strong> to get back to even; a <strong>50% drawdown</strong> requires a <strong>100% gain</strong>; a <strong>75% drawdown</strong> requires a <strong>300% gain</strong>. Position sizing exists first to prevent deep drawdowns, and second to compound capital efficiently.</p>
+<h2 id="fixed-fraction-risk-sizing">Fixed-fraction risk sizing</h2>
+<p>The workhorse of disciplined risk management is <strong>fixed-fraction sizing</strong>: risk a fixed small percentage of current account equity — typically <strong>0.5% to 2.0%</strong> — on any single trade.</p>
+<p><strong>Contracts = floor( (Account Equity × Risk %) ÷ Worst-Case Loss per Contract )</strong></p>
+<figure><a href="images/m02-drawdown.png"><img src="images/m02-drawdown.png" alt="Surviving a losing streak" loading="lazy"></a><figcaption>Cumulative drawdown after consecutive full-stop losses at 1%, 2%, 5% and 10% risk per trade. <a href="images/m02-drawdown.svg">SVG</a></figcaption></figure>
+<p>At 1% risk per trade, even <strong>ten consecutive maximum losses</strong> leave roughly 90.4% of your capital intact (a 9.6% drawdown). At 10% risk per trade, the same ten losses leave only 34.9% of your account (a 65.1% drawdown). Because fixed-fraction sizing recalculates off <em>current</em> equity, it automatically shrinks trade size during a slump and scales up only as equity grows.</p>
+<h2 id="sizing-by-option-structure">Sizing by option structure</h2>
+<figure><a href="images/m02-sizing-table.png"><img src="images/m02-sizing-table.png" alt="Position sizing by structure" loading="lazy"></a><figcaption>Each option structure needs a clear worst-case loss denominator before calculating contract count. <a href="images/m02-sizing-table.svg">SVG</a></figcaption></figure>
+<ul>
+<li><strong>Defined-risk vertical spread or iron condor.</strong> Maximum loss per contract is known at entry: <strong>(spread width − net credit) × 100</strong> for a credit spread, or <strong>net debit × 100</strong> for a debit spread. On a US$100,000 account with a 1% risk limit ($1,000), a $5-wide SPY put credit spread sold for $1.50 has a max loss of $350 per contract, giving <strong>floor(1,000 ÷ 350) = 2 contracts</strong>.</li>
+<li><strong>Long calls or puts.</strong> Maximum loss is the premium paid (<strong>price × 100</strong>). Do not size a long option on the assumption that you will always exit at a 50% stop — an overnight gap can take a short-dated option straight to zero.</li>
+<li><strong>Cash-secured puts.</strong> Even when you want to own the shares, cap single-stock notional allocation (for example, 5%–10% of portfolio value per stock) so assignment never creates an unintended concentrated position.</li>
+<li><strong>Uncovered short options.</strong> Broker Regulation T margin (Module 5) is <em>not</em> your maximum loss <sup class="cite"><a href="#src-2">[2]</a></sup>. An uncovered short put or call can lose multiples of its initial margin in a gap move. Size undefined-risk trades using a <strong>stress-test loss</strong> (for example, a −15% or −20% underlying move combined with a +10 to +15 point IV jump) and divide your risk budget by that stress loss.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Never calculate contract size by asking "how many contracts will my broker's buying power allow?" Broker margin is a credit floor, not a risk recommendation.</p>
+</blockquote>
+<h2 id="the-kelly-criterion-and-fractional-kelly">The Kelly criterion and fractional Kelly</h2>
+<p>In 1956, J. L. Kelly Jr. showed that for repeated bets with known win probability <em>p</em> and win-to-loss payoff ratio <em>b</em>, the fraction of capital that maximises long-run compound growth is <sup class="cite"><a href="#src-3">[3]</a></sup>:</p>
+<p><em><em>f</em> = p − (1 − p) ÷ b</em>*</p>
+<figure><a href="images/m02-kelly.png"><img src="images/m02-kelly.png" alt="The Kelly curve: why traders use fractional Kelly" loading="lazy"></a><figcaption>Compound growth rate peaks at full Kelly, drops steeply beyond it, and turns negative past 2x Kelly. <a href="images/m02-kelly.svg">SVG</a></figcaption></figure>
+<p>For an illustrative strategy with a 65% win rate (<em>p</em> = 0.65) and 1:1 payoff (<em>b</em> = 1.0), full Kelly is <strong>0.65 − 0.35 = 30%</strong>. Yet almost no serious options trader bets full Kelly <sup class="cite"><a href="#src-4">[4]</a></sup>, for three reasons:</p>
+<ol>
+<li><strong>Parameter uncertainty.</strong> In real markets you never know your true <em>p</em> and <em>b</em>; overestimating your edge pushes you to the right of the peak, where compound growth collapses.</li>
+<li><strong>Severe drawdowns.</strong> Full Kelly routinely experiences 40%–60% drawdowns.</li>
+<li><strong>Asymmetry of options.</strong> Short-option payoffs are not binary; a rare 3x tail loss invalidates the simple binary Kelly formula.</li>
+</ol>
+<p>Practitioners therefore use <strong>half-Kelly</strong> (which delivers <strong>75%</strong> of the theoretical growth rate at <strong>half</strong> the volatility) or <strong>quarter-Kelly</strong> (for noisy edge estimates and skewed option books), and still apply a hard cap of 1%–2% per trade.</p>
+<h2 id="correlated-risk-and-portfolio-heat">Correlated risk and "portfolio heat"</h2>
+<p>Sizing each trade at 1% does not protect you if you open <strong>ten</strong> separate 1% short put spreads on SPY, QQQ, IWM, AAPL, MSFT, NVDA, AMZN, META, GOOGL and XLK at the same time. In a broad equity sell-off, all ten move together — you really have one <strong>10% equity-crash bet</strong>, not ten independent 1% bets.</p>
+<p>Control this with a <strong>portfolio heat cap</strong>:</p>
+<ul>
+<li><strong>Total book heat:</strong> Sum of worst-case losses across all open trades (e.g., max 6%–10% of account equity for active spread books).</li>
+<li><strong>Correlated cluster cap:</strong> Sum of risks sharing the same directional factor (e.g., max 4%–5% across all bullish US equity trades).</li>
+<li><strong>Margin utilisation cap:</strong> Keep Regulation T margin usage below 30%–50% in normal volatility so a volatility spike does not trigger forced liquidation (Module 5).</li>
+</ul>
+<p><strong>Try it.</strong> Open the <strong>Position sizer &amp; Kelly calculator</strong> tool, enter your account equity, risk percentage, spread width and credit, and compare fixed-fraction sizing against quarter- and half-Kelly.</p>
+<h2 id="scaling-up-and-scaling-down">Scaling up and scaling down</h2>
+<p>Fixed-fraction sizing has a quiet advantage during rough patches: when your account falls from US$100,000 to US$90,000, a 1% risk limit automatically drops from $1,000 to $900 per trade, slowing further losses. Conversely, only after new equity highs does contract count rise. Never override that brake by increasing risk percentage to "make back" a drawdown faster — that is how a manageable 10% dip turns into a 40% hole.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Fixed-fraction sizing (typically 0.5%–2% of equity per trade) keeps multi-trade losing streaks survivable.</li>
+<li>Size defined-risk trades off maximum spread loss, and undefined-risk trades off a severe stress-test loss — never off broker margin.</li>
+<li>Full Kelly is too volatile and fragile to estimation error; use fractional Kelly (quarter- to half-Kelly) bounded by a hard per-trade cap.</li>
+<li>Track total portfolio heat and correlated directional clusters so ten similar trades do not act as one oversized bet.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m02-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/position-sizer.html">&#9881; Position sizer & Kelly calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg, <em>Option Volatility and Pricing (2nd ed., 2014)</em>, <a href="https://www.mhprofessional.com/">https://www.mhprofessional.com/</a> (accessed 18 December 2026).</li><li id="src-2">FINRA, <em>FINRA Rule 4210 — Margin Requirements (including 4210(g) Portfolio Margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 18 December 2026).</li><li id="src-3">J. L. Kelly Jr., Bell System Technical Journal 35(4), <em>A New Interpretation of Information Rate (1956)</em>, <a href="https://doi.org/10.1002/j.1538-7305.1956.tb03809.x">https://doi.org/10.1002/j.1538-7305.1956.tb03809.x</a> (accessed 18 December 2026).</li><li id="src-4">Edward O. Thorp, <em>The Kelly Criterion in Blackjack, Sports Betting, and the Stock Market (2006)</em>, <a href="https://www.edwardothorp.com/">https://www.edwardothorp.com/</a> (accessed 18 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-01-the-written-trading-plan/lesson.html">&larr; Module 1: The written trading plan</a><a class="next" href="../module-03-adjustments-and-repairs/lesson.html">Module 3: Adjustments and repairs &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

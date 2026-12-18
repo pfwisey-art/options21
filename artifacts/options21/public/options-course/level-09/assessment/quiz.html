@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 9 Quiz — Options21 US Options Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined from the Options21 course stylesheet so the page is self-contained */
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+/* Layout for the .wrap / .crumb / .eyebrow markup used on these pages (site.css defines main/.crumbs/.kicker) */
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.crumb{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1);margin-bottom:18px}.crumb a{color:var(--g1)}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--teal)}
+</style>
+<style>
+.qcard{background:var(--panel,#111827);border:1px solid var(--border,#1f2937);border-radius:10px;padding:16px 18px;margin:14px 0}
+.qmeta{font-size:.78rem;color:var(--gold,#e0b457);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.qtxt{font-weight:600;margin:0 0 10px}
+.qopt{display:block;padding:8px 11px;margin:6px 0;border:1px solid #334155;border-radius:7px;cursor:pointer;background:#0b1120}
+.qopt:hover{border-color:#e0b457}
+.qopt.ok{border-color:#34d399;background:rgba(52,211,153,.12)}
+.qopt.bad{border-color:#f87171;background:rgba(248,113,113,.12)}
+.qexp{margin-top:8px;font-size:.88rem;color:#cbd5e1;display:none;padding:8px 10px;background:#0b1120;border-left:3px solid #e0b457;border-radius:4px}
+.scorebar{position:sticky;top:8px;z-index:5;background:#111827;border:1px solid #334155;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0}
+.sbtn{background:#e0b457;color:#0b1120;border:none;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer}
+.sbtn.sec{background:#1e293b;color:#f3f4f6;border:1px solid #334155}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../../index.html">Course</a> / <a href="../index.html">Level 9: Trade management, margin and risk</a> / <a href="index.html">Assessment</a> / <span>Level 9 Quiz</span></nav>
+<header><p class="eyebrow">Level 9 · Assessment</p><h1>Level 9 Quiz</h1><p class="lede">30 multiple-choice questions covering trade plans, sizing, adjustments, assignment, Reg T &amp; Portfolio Margin, execution, stress testing, psychology and review.</p></header>
+<div class="scorebar"><div id="score">Answer the 30 questions below, then check your score.</div><div><button class="sbtn" id="grade">Check answers</button> <button class="sbtn sec" id="reset">Reset</button></div></div><div id="qwrap"></div><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+<p class="pager"><a href="index.html">&larr; Level 9 assessment</a><a href="../index.html">Level 9 overview &rarr;</a></p>
+</div>
+<script>
+var QUIZ=[["What is the primary purpose of a written trading plan?",["To separate calm rule design from high-pressure trade execution","To predict next week's S&P 500 level","To guarantee every trade wins","To satisfy broker margin rules"],0,"A written plan pre-commits universe, sizing, exits and circuit breakers while you are calm, preventing emotional improvisation.",1],["Why are pre-committed exit rules especially critical for short-option strategies (credit spreads, iron condors, short puts)?",["Brokers ban closing them early","Short options never move","They have negative skew: one unmanaged tail loss can erase many small winners","They have no bid-ask spread"],2,"Short-option payoffs win often but carry deep left-tail losses if left unmanaged.",1],["When should you revise rules in your written trading plan?",["Only during scheduled monthly or quarterly reviews backed by journal data","Mid-trade whenever a position turns red","After every single losing trade","Never"],0,"Mid-trade edits are rationalisations; rule updates belong in scheduled data-driven reviews.",1],["A US$100,000 account risks 1% per trade. A $5-wide SPY credit spread is sold for $1.50 credit (max loss $350). How many contracts fit the rule?",["1 contract","2 contracts","3 contracts","5 contracts"],1,"Risk budget is $1,000; floor($1,000 / $350) = 2 contracts ($700 max risk).",2],["After a 50% account drawdown, what percentage gain is required just to get back to breakeven?",["50%","75%","100%","150%"],2,"Dropping from 100 to 50 requires doubling (+100%) to return to 100.",2],["Why do practitioners use half-Kelly or quarter-Kelly instead of full Kelly?",["Half-Kelly always has higher theoretical growth than full Kelly","Full Kelly produces severe drawdowns and collapses if edge is slightly overestimated","Full Kelly is illegal under FINRA rules","Quarter-Kelly removes all losses"],1,"Half-Kelly retains ~75% of theoretical log growth at half the volatility and protects against parameter estimation error.",2],["How should you size an uncovered short option position?",["By dividing your dollar risk budget by a severe stress-test loss (e.g. -15% spot & +15 IV)","By dividing available Reg T buying power by contract margin","By trading 10 contracts per $100k","By ignoring correlation"],0,"Broker margin is a credit floor, not a risk limit; undefined-risk positions must be sized from stress-test losses.",2],["Opening ten separate 1%-risk short put spreads on ten large US tech stocks simultaneously creates:",["Ten independent 1% bets","Effectively one highly correlated ~10% equity-sell-off bet","Zero portfolio risk","A delta-neutral book"],1,"In an equity sell-off, correlations jump toward 1.0, so correlated trades hit max loss together.",2],["Economically, what is rolling a challenged short put out 30 days and down in strike?",["Erasing the loss so it never happened","A risk-free arbitrage","Eliminating downside risk","Closing the old losing trade and opening a brand-new trade with a lower strike and longer exposure"],3,"A roll locks in the old position's P&L and opens a new position; always apply the fresh-eyes test.",3],["You sold a SPY $660 put for $6.50, bought it back at $14.50, and sold next month's $645 put for $15.20. What is your new cumulative breakeven?",["$653.50","$645.00","$629.80","$637.80"],3,"Cumulative net credit = $6.50 + ($15.20 - $14.50) = $7.20. Breakeven = $645.00 - $7.20 = $637.80.",3],["Which of the following is a classic adjustment trap to avoid?",["Closing a losing trade at your written stop","Adding a protective wing to cap tail risk","Doubling contract count on a losing short put to get back to even faster","Rolling the untested side of an iron condor for a credit"],2,"Averaging down (martingale sizing) multiplies tail risk right when your thesis is already wrong.",3],["Under OCC Rule 805 (Exercise-by-Exception), an expiring equity option is automatically exercised if it closes at least how much in the money at 4:00 pm ET?",["$0.01","$0.05","$0.10","$0.25"],0,"OCC automatically exercises equity/ETF options finishing $0.01 or more in the money unless a contrary exercise advice is filed.",4],["Why can a defined-risk vertical spread blow past its planned max loss on expiration Friday?",["OCC changes multipliers on Friday","Dividends double on Friday","Vertical spreads are not cleared by OCC","After-hours news between 4:00 pm and 5:30 pm ET can cause the short leg to be assigned after the long leg expires unexercised"],3,"After-hours spread split risk turns a spread into an unhedged 100-share-per-contract stock position over the weekend.",4],["When is a short in-the-money American-style call at high risk of early dividend assignment?",["Whenever the stock has a P/E above 20","Only on expiration Friday","When the upcoming dividend exceeds the call's remaining extrinsic value (approx. matching put value)","Never \u2014 calls are never exercised early"],2,"If the dividend exceeds the remaining time value (matching put value), long holders exercise the day before ex-dividend to capture the dividend.",4],["What is the cleanest operational defence against pin risk and spread split risk for an Australian trader?",["Watch the market until 5:30 am Saturday AWST","Close or roll expiring short equity options early (e.g. Thursday night AWST or 7-21 DTE), or use European-style cash-settled SPX/XSP","Place a market stop order","Ignore options worth under $0.10"],1,"Closing before expiry day removes 100% of pin risk and after-hours assignment surprises.",4],["Under FINRA Rule 4210 / Cboe Rule 10.3, what is the strategy-based margin formula for an uncovered equity put?",["100% premium + 20% of underlying - OTM amount (minimum: 100% premium + 10% of strike)","10% of strike only","50% of underlying","$37.50 per contract"],0,"Uncovered equity options use 20% of underlying minus OTM, with a 10% minimum floor (of strike for puts, underlying for calls).",5],["How does the uncovered margin formula differ for broad-based index options (such as SPX or XSP) compared with individual equities?",["Broad-based index options use 15% instead of 20% (with a 10% floor)","Broad-based index options require 50%","Broad-based index options have no margin","Broad-based index options use 30%"],0,"Diversified broad-based index options use a 15% factor (minimum 10%) under Cboe Rule 10.3 / FINRA 4210.",5],["What is the Regulation T margin requirement on a defined-risk $10-wide credit vertical spread sold for a $2.50 net credit?",["$250 per contract","$2,000 per contract","$1,000 per contract","$750 per contract"],3,"Credit spread margin equals maximum loss: ($10.00 - $2.50) x 100 = $750 per contract.",5],["Under FINRA Rule 4210, long equity options (LEAPS) with MORE than 9 months to expiration are marginable at what requirement?",["100% paid in full","75% requirement (25% loan value)","50% requirement","25% requirement"],1,"Long options with >9 months to expiry carry a 75% initial and maintenance requirement (25% loan value).",5],["What changed on 4 June 2026 under FINRA's margin rules regarding day trading?",["FINRA replaced the former $25,000 Pattern Day Trader rule with intraday margin requirements (transition to 20 October 2027)","PDT minimum doubled to $50,000","Margin accounts no longer require $2,000 equity","Options day trading was prohibited"],0,"FINRA replaced the legacy PDT rule with intraday margin requirements effective 4 June 2026, with firms transitioning through 20 October 2027.",5],["Under FINRA Rule 4210(g) Portfolio Margin, what are the standard valuation stress bands for high-cap broad-based indices (like SPX/SPY) and for individual equities?",["+/-5% for both","+/-20% for indices and +/-5% for equities","+6% / -8% for high-cap broad indices and +/-15% for individual equities","+/-2% for indices"],2,"Portfolio Margin stresses high-cap broad indices across +6%/-8%, non-high-cap broad indices +/-10%, and individual equities +/-15% (min $37.50/contract; firm equity min >= $100,000).",5],["Why is a short-option margin call especially dangerous during a market sell-off?",["Margin shrinks when markets fall","Brokers must wait 30 days before liquidating","Margin requirements expand pro-cyclically as OTM options move ITM and IV rises, right as account equity drops \u2014 risking forced broker liquidation","T-bills lose all collateral value"],2,"The double squeeze of falling equity and rising maintenance margin can trigger immediate forced liquidation at market lows.",5],["Crossing a $0.25 bid-ask spread round-trip every week (52 times/year) on a single 1-lot costs how much in annual slippage?",["$25","$130","$300","$1,300"],3,"$0.25 x 100 x 52 = $1,300 per year per single contract \u2014 often far larger than commissions.",6],["Why should multi-leg option spreads and rolls be entered as a single net-price complex limit order?",["Complex orders have zero commission","Because market orders are faster and cheaper","To avoid leg-in directional risk and access exchange Complex Order Books for tighter net fills","To bypass NBBO"],2,"Atomic complex limit orders guarantee all legs fill together at your net price or better.",6],["In real Cboe data from 2008 to 2024, which pair of events proved that VIX can triple even during a modest 8%\u201310% S&P 500 drop?",["1999 and 2000","2021 and 2023","2013 and 2017","February 2018 (Volmageddon: -10.2%, VIX 37.3) and August 2024 (-8.5%, VIX close 38.6)"],3,"Both Feb 2018 and Aug 2024 saw VIX jump from low teens to >37 at the close on 8%-10% equity declines.",7],["Why does a two-dimensional Spot x IV stress matrix reveal risks that linear delta misses?",["Because delta is always zero","Because in a sell-off, negative gamma accelerates delta loss at the same time negative vega inflates short option prices","Because IV always falls in a crash","Because gamma is linear"],1,"Non-linear gamma plus vega expansion in the bottom-left corner of the matrix produces far larger losses than linear delta predicts.",7],["According to Kahneman and Tversky's Prospect Theory, how does loss aversion distort options trading?",["Traders hold winners forever","Losses feel identical to gains","Traders love taking small stops","Losses hurt ~2x more than equivalent gains feel good, tempting traders to cut winners early and hold losing short options too long"],3,"Loss aversion and the disposition effect are especially damaging in negatively skewed short-option books.",8],["A strategy wins 70% of the time with an average win of +$200 and an average loss of -$400. What is its expectancy per trade?",["+$20 per trade","+$140 per trade","-$100 per trade","+$60 per trade"],0,"Expectancy = (0.70 x $200) - (0.30 x $400) = $140 - $120 = +$20 per trade.",9],["A journal shows $12,000 in gross profits and -$8,000 in gross losses after fees. What is the Profit Factor?",["0.67","1.50","1.20","2.00"],1,"Profit Factor = Gross Profits / |Gross Losses| = $12,000 / $8,000 = 1.50.",9],["Why should every trade in an options journal include a binary Process Score ('Followed Plan: Yes/No') alongside dollar P&L?",["To avoid paying tax","To separate good process from lucky outcomes and isolate off-plan leaks during quarterly attribution","Because P&L does not matter","To satisfy OCC Rule 805"],1,"Attribution by process compliance almost always reveals that off-plan impulsive trades are the biggest drag on returns.",9]];
+
+var wrap=document.getElementById("qwrap");
+function renderQuiz(){
+  wrap.innerHTML=QUIZ.map(function(q,i){
+    var opts=q[1].map(function(o,j){
+      return '<label class="qopt" data-q="'+i+'" data-j="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'" style="margin-right:8px"><strong>'+"ABCD"[j]+'.</strong> '+o+'</label>';
+    }).join("");
+    return '<div class="qcard" id="qc'+i+'"><div class="qmeta">Question '+(i+1)+' · Module '+q[4]+'</div><p class="qtxt">'+q[0]+'</p>'+opts+'<div class="qexp" id="qe'+i+'"></div></div>';
+  }).join("");
+}
+document.getElementById("grade").addEventListener("click",function(){
+  var right=0, ansd=0;
+  QUIZ.forEach(function(q,i){
+    var sel=document.querySelector('input[name="q'+i+'"]:checked');
+    var card=document.getElementById("qc"+i);
+    card.querySelectorAll(".qopt").forEach(function(l){l.classList.remove("ok","bad");});
+    var exp=document.getElementById("qe"+i);
+    if(sel){ ansd++; var v=+sel.value;
+      if(v===q[2]){ right++; card.querySelector('[data-j="'+v+'"]').classList.add("ok"); }
+      else { card.querySelector('[data-j="'+v+'"]').classList.add("bad"); card.querySelector('[data-j="'+q[2]+'"]').classList.add("ok"); }
+    } else { card.querySelector('[data-j="'+q[2]+'"]').classList.add("ok"); }
+    exp.style.display="block";
+    exp.innerHTML="<strong>Correct answer: "+"ABCD"[q[2]]+".</strong> "+q[3];
+  });
+  var pct=Math.round(right/QUIZ.length*100);
+  document.getElementById("score").innerHTML="<strong>Score: "+right+" / "+QUIZ.length+" ("+pct+"%)</strong> · Answered "+ansd+" of "+QUIZ.length+(pct>=80?" · Pass (80%+ target)":" · Review missed modules");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("reset").addEventListener("click",function(){ renderQuiz(); document.getElementById("score").textContent="Answer the 30 questions below, then check your score."; });
+renderQuiz();
+
+</script>
+</body>
+</html>

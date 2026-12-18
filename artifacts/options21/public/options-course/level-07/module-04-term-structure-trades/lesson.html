@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Term structure trades | Options21</title>
+<meta name="description" content="Implied volatility varies across expiries as well as strikes. Calendars, diagonals, ratio time spreads and forward-volatility calculations let you trade the slope of the curve and isolate event kinks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 7: Advanced and specialist structures</a> &rsaquo; Module 4</nav>
+<div class="kicker">Level 7: Advanced and specialist structures &middot; Module 4 of 10</div><h1>Term structure trades</h1><p class="lede">Implied volatility varies across expiries as well as strikes. Calendars, diagonals, ratio time spreads and forward-volatility calculations let you trade the slope of the curve and isolate event kinks.</p><div class="meta"><span>About 15 minutes</span><span>Video 1:23</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Read normal (contango), flat and inverted implied-volatility term structures</li><li>Calculate the forward implied volatility between two expiries from their total variances</li><li>Isolate an event kink in the term structure before earnings or FOMC announcements</li><li>Construct ratio calendars and ratio diagonals and recognise their uncovered risk</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m04-poster.png" playsinline><track kind="captions" src="media/m04-captions.vtt" srclang="en" label="English" default><source src="media/m04-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m04-animation.mp4">Download the video</a>.</video><div class="vcap">Term structure and forward volatility · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Just as implied volatility varies across strikes to form skew, it also varies across expiries to form the term structure.</p>
+<p>In calm markets, the curve usually slopes upward: longer expiries trade at higher implied volatility than shorter ones. In a panic, short-term volatility spikes above long-term volatility, inverting the curve.</p>
+<p>Between any two expiries sits a hidden number: forward implied volatility. Because variance adds linearly over time, you can subtract the first expiry's variance from the second to see what volatility the market prices for the window in between.</p>
+<p>A calendar spread buys that forward window. When the front expiry is inflated relative to the back expiry, the forward volatility is cheap, and a long calendar buys it at a discount.</p>
+<p>Event kinks work the same way. If an earnings report or Federal Reserve decision sits inside the 14-day expiry, that point juts above the curve. Subtracting normal background variance isolates the exact move priced for the event.</p>
+<p>Traders sometimes tilt time spreads into ratio calendars or ratio diagonals, selling two near-term options against one longer-dated option for extra decay, at the cost of uncovered risk on the extra short leg.</p>
+<p>Whenever you trade across expiries, check forward volatility first — it tells you what you are really paying for the second month.</p></details></div><h2 id="the-implied-volatility-term-structure">The implied volatility term structure</h2>
+<p>Options on the same underlying at different expiries rarely share the same implied volatility. Plotting ATM implied volatility against days to expiry gives the <strong>term structure</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>:</p>
+<ul>
+<li><strong>Normal (upward sloping / contango):</strong> short-dated IV sits below long-dated IV. This is the usual state in calm markets because uncertainty accumulates and mean-reverts toward a higher long-run average.</li>
+<li><strong>Inverted (downward sloping / backwardation):</strong> near-term IV spikes above long-term IV during panics or market sell-offs, when traders bid aggressively for immediate protection.</li>
+<li><strong>Event kink:</strong> a single expiry containing earnings, an FOMC rate decision or a CPI release juts above its neighbours.</li>
+</ul>
+<figure><a href="images/m04-term-curves.png"><img src="images/m04-term-curves.png" alt="Three shapes of the implied volatility term structure" loading="lazy"></a><figcaption>Term-structure slope tells you whether near-term volatility is cheap or rich relative to longer expiries. <a href="images/m04-term-curves.svg">SVG</a></figcaption></figure>
+<h2 id="forward-volatility-the-hidden-price-inside-a-calendar">Forward volatility: the hidden price inside a calendar</h2>
+<p>Because independent return variances add linearly over time, the total variance to a later expiry T2 equals the variance to an earlier expiry T1 plus the <strong>forward variance</strong> between T1 and T2:</p>
+<p><strong>σ2² · T2 = σ1² · T1 + σ_fwd² · (T2 − T1)</strong></p>
+<p>Solving for the <strong>forward implied volatility</strong> σ_fwd:</p>
+<p><strong>σ_fwd = √[ (σ2² · T2 − σ1² · T1) / (T2 − T1) ]</strong></p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Suppose 30-day SPY IV is <strong>20%</strong> and 60-day SPY IV is <strong>22%</strong>. Because volatility is squared inside variance, the implied forward volatility for days 30 to 60 is √[(0.22² × 60 − 0.20² × 30) / 30] = <strong>23.83%</strong> — nearly four full points above the 30-day IV, even though the 60-day quote is only two points higher.</p>
+</blockquote>
+<figure><a href="images/m04-forward-vol.png"><img src="images/m04-forward-vol.png" alt="Forward volatility amplifies small term-structure slopes" loading="lazy"></a><figcaption>A modest upward slope in the term structure implies a much higher forward volatility for the second window — which is what a calendar buyer is paying for. <a href="images/m04-forward-vol.svg">SVG</a></figcaption></figure>
+<p>When you buy a 30/60-day calendar spread, you are effectively <strong>buying forward volatility</strong> between day 30 and day 60 <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<ul>
+<li>If the curve is <strong>inverted</strong> (30-day IV 26%, 60-day IV 22%), forward volatility drops to √[(0.22² × 60 − 0.26² × 30)/30] = <strong>17.1%</strong>. The calendar buys the second month at a steep discount.</li>
+<li>If the curve is <strong>steeply upward sloping</strong>, forward volatility is expensive, and a long calendar overpays for the back month.</li>
+</ul>
+<h2 id="event-kinks-isolating-the-earnings-or-macro-move">Event kinks: isolating the earnings or macro move</h2>
+<p>When a scheduled event falls inside expiry T1 (say 7 days), its variance splits into normal daily variance plus a one-day jump variance:</p>
+<p><strong>σ1² · T1 = σ_event² + σ_normal² · (T1 − 1/365)</strong></p>
+<p>You can estimate σ_normal from the <strong>forward volatility</strong> between T1 and the next clean expiry T2. Subtracting that clean background variance from T1 isolates the exact one-standard-deviation move priced for the event — the same variance-extraction method used in Level 6 Module 6 and in institutional earnings models <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<h2 id="ratio-calendars-and-ratio-diagonals">Ratio calendars and ratio diagonals</h2>
+<p>Standard 1×1 calendars and diagonals have defined risk equal to their net debit. Some advanced traders tilt the ratio to <strong>2×1</strong> (short two front-month options, long one back-month option):</p>
+<ul>
+<li><strong>Ratio calendar:</strong> sell 2 front-month ATM calls, buy 1 back-month ATM call. Can often be opened for a net credit when front-month IV is elevated.</li>
+<li><strong>Ratio diagonal:</strong> sell 2 front-month OTM calls, buy 1 back-month ATM call. Cuts the debit of a bullish diagonal and peaks at the short strike.</li>
+</ul>
+<figure><a href="images/m04-event-kink.png"><img src="images/m04-event-kink.png" alt="Ratio calendar and ratio diagonal at front expiry" loading="lazy"></a><figcaption>Adding a second short front-month call lowers cost or creates a credit, but introduces unlimited upside risk above the upper break-even. <a href="images/m04-event-kink.svg">SVG</a></figcaption></figure>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Under Cboe margin rules, the extra short call in a 2×1 ratio calendar or diagonal is <strong>uncovered</strong> and requires full naked option margin <sup class="cite"><a href="#src-4">[4]</a></sup>. Furthermore, Cboe notes that firms may not recognise calendar offsets at all on European-style options — especially VIX calendars — because the two legs settle on different underlying futures.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Term structures are normal (calm), inverted (stressed) or kinked (event-driven).</li>
+<li>Forward implied volatility = √[(σ2²T2 − σ1²T1) / (T2 − T1)]. Small slopes in spot IV translate into larger shifts in forward volatility.</li>
+<li>Long calendars buy forward volatility; inverted curves make them cheap.</li>
+<li>Ratio calendars and ratio diagonals trade away defined risk on one side in exchange for extra credit or lower debit.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-ratio-calendar.html"><div class="kicker">Strategy card</div><h3>Ratio calendar spread</h3></a><a class="card" href="card-ratio-diagonal.html"><div class="kicker">Strategy card</div><h3>Ratio diagonal spread</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m04-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/skew-stress-tool.html">&#9881; Skew stress tool</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew</em>, <a href="https://www.trading-volatility.com/">https://www.trading-volatility.com/</a> (accessed 17 December 2026).</li><li id="src-2">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-3">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-03-skew-trades/lesson.html">&larr; Module 3: Skew trades</a><a class="next" href="../module-05-index-and-etf-options/lesson.html">Module 5: Index and ETF options &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

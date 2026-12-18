@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: The portfolio objective framework | Options21</title>
+<meta name="description" content="Why a portfolio overlay starts with an objective, the five things options can do for a whole portfolio, and how to match an overlay to a mandate, a drawdown tolerance and a tax position.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 8: Options in investment portfolios</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 8: Options in investment portfolios &middot; Module 1 of 11</div><h1>The portfolio objective framework</h1><p class="lede">Why a portfolio overlay starts with an objective, the five things options can do for a whole portfolio, and how to match an overlay to a mandate, a drawdown tolerance and a tax position.</p><div class="meta"><span>About 19 minutes</span><span>Video 1:31</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Name the five portfolio uses of options and give a US example of each</li><li>Explain why a portfolio overlay is judged differently from a single trade</li><li>Match an overlay to an investor&#x27;s mandate, drawdown tolerance and tax position</li><li>Read a risk-return comparison of Cboe strategy benchmarks against the S&amp;P 500</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds — AI-generated presenter).</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">What is the overlay for? · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>A single options trade asks one question: will this work? A portfolio overlay asks a bigger one: what does this do to the return, the risk and the cash flow of everything I own?</p>
+<p>Options can do five jobs for a portfolio. Generate income. Protect against falls. Enhance return by harvesting the volatility risk premium. Set entry and exit prices. And change exposure without trading the shares.</p>
+<p>Cboe publishes benchmark indices for these programs. From August two thousand and eight to November twenty twenty-six, every option-selling benchmark was less volatile than the S&amp;P 500 total return index.</p>
+<p>But lower risk came with lower return. The S&amp;P 500 compounded at about twelve per cent a year. The at-the-money buy-write, BXM, returned about six. There is no free lunch, only a different shape.</p>
+<p>So the right overlay depends on the investor. A retiree drawing income may write calls on part of a portfolio. A young accumulator may need no overlay at all.</p>
+<p>Before choosing anything, write down three things: the mandate, meaning what the money is for; the drawdown the investor can tolerate; and the tax position, because rolling options creates taxable events.</p>
+<p>The rule for this level: objective first, then instrument, then benchmark. And every program gets written rules for strikes, tenors and rolls before the first trade.</p></details></div><h2 id="from-trades-to-programs">From trades to programs</h2>
+<p>Levels 4 to 7 judged each strategy on its own: a covered call, a collar or an iron condor either made money or it did not. A <strong>portfolio overlay</strong> is different. It is a set of option positions run continuously, under written rules, on top of an existing portfolio of shares or ETFs. It is judged by what it does to the <em>whole</em> portfolio's return, volatility, drawdown and cash flow over years, not by whether this month's calls expired worthless.</p>
+<p>That change of view matters because an overlay that loses money on most individual trades can still improve the portfolio (index puts usually expire worthless, yet can cut the worst drawdown), and an overlay that wins on most trades can quietly cost the investor a great deal of return (covered calls in a strong bull market).</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> An overlay is a policy, not a trade. Write down the objective, the instruments, the strike and tenor rules, the rolling rules, the risk limits and the benchmark before the first order.</p>
+</blockquote>
+<h2 id="the-five-portfolio-uses-of-options">The five portfolio uses of options</h2>
+<p>Option uses for portfolios fall into five groups. The same contract can serve different objectives depending on which side you take and what else you hold <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m01-five-uses.png"><img src="images/m01-five-uses.png" alt="Five portfolio uses of options" loading="lazy"></a><figcaption>The five jobs options can do for a portfolio. Each overlay in this level maps to one primary objective; a program that tries to serve all five usually serves none well. <a href="images/m01-five-uses.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Use</th>
+<th>What it does</th>
+<th>Typical US instrument</th>
+<th>Covered in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Income</strong></td>
+<td>Converts some upside into cash premium now</td>
+<td>Covered calls on SPY, QQQ or single stocks</td>
+<td>Module 2</td>
+</tr>
+<tr>
+<td><strong>Protection</strong></td>
+<td>Limits losses below a chosen level for a known cost</td>
+<td>SPX, XSP or SPY puts; collars</td>
+<td>Module 4</td>
+</tr>
+<tr>
+<td><strong>Return enhancement</strong></td>
+<td>Earns the volatility risk premium (implied volatility usually exceeds realised)</td>
+<td>Cash-secured put-writes; 30-delta call writing</td>
+<td>Modules 2, 3</td>
+</tr>
+<tr>
+<td><strong>Entry and exit pricing</strong></td>
+<td>Sells a put to buy lower, or a call to sell higher, and is paid to wait</td>
+<td>Cash-secured puts, covered calls at target prices</td>
+<td>Modules 3, 6</td>
+</tr>
+<tr>
+<td><strong>Exposure change</strong></td>
+<td>Raises or lowers market exposure without selling shares</td>
+<td>Synthetic futures, index options, deep in-the-money calls</td>
+<td>Modules 5, 6</td>
+</tr>
+</tbody>
+</table>
+<p>The <strong>volatility risk premium</strong> is the tendency for option-implied volatility to exceed the volatility the market later delivers. Option sellers are paid for bearing crash risk, which is why systematic put-writing and call-writing have historically produced competitive risk-adjusted returns, and also why they suffer in sharp sell-offs <sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<h2 id="benchmarks-what-the-published-indices-show">Benchmarks: what the published indices show</h2>
+<p>Cboe calculates a family of <strong>strategy benchmark indices</strong> that apply simple, rules-based option overlays to the S&amp;P 500 using actual SPX option prices <sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-6">[6]</a></sup><sup class="cite"><a href="#src-7">[7]</a></sup>. They are total return indices: dividends are reinvested and collateral earns Treasury bill interest. They are hypothetical, though, so they carry no management fees, taxes or brokerage, and they roll at volume-weighted prices that a retail investor may not achieve.</p>
+<p>We downloaded the daily index histories from Cboe and the S&amp;P 500 Total Return Index, and computed every statistic in this level from month-end values <sup class="cite"><a href="#src-8">[8]</a></sup><sup class="cite"><a href="#src-9">[9]</a></sup>. The common window starts on 29 August 2008, the first month-end for which the collar index CLL is published, and ends on 30 November 2026: 219 months.</p>
+<figure><a href="images/m01-risk-return.png"><img src="images/m01-risk-return.png" alt="Return versus risk of Cboe strategy benchmarks" loading="lazy"></a><figcaption>Annualised return against annualised volatility, August 2008 to November 2026. Every option-selling index sits to the left (less volatile) and below (lower return) the S&amp;P 500 Total Return Index over this strong bull-market window. <a href="images/m01-risk-return.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Strategy</th>
+<th>Annual return</th>
+<th>Volatility</th>
+<th>Sharpe ratio</th>
+<th>Max drawdown</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S&amp;P 500 TR</td>
+<td>Shares only</td>
+<td>12.1%</td>
+<td>15.6%</td>
+<td>0.72</td>
+<td>-41.8%</td>
+</tr>
+<tr>
+<td>BXM</td>
+<td>Buy-write, monthly at-the-money calls</td>
+<td>6.2%</td>
+<td>11.2%</td>
+<td>0.47</td>
+<td>-33.0%</td>
+</tr>
+<tr>
+<td>BXMD</td>
+<td>Buy-write, monthly 30-delta calls</td>
+<td>9.0%</td>
+<td>13.1%</td>
+<td>0.61</td>
+<td>-37.5%</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>Cash-secured at-the-money put-write</td>
+<td>7.3%</td>
+<td>10.9%</td>
+<td>0.57</td>
+<td>-30.5%</td>
+</tr>
+<tr>
+<td>PPUT</td>
+<td>Shares plus monthly 5% out-of-the-money puts</td>
+<td>9.6%</td>
+<td>12.1%</td>
+<td>0.70</td>
+<td>-23.6%</td>
+</tr>
+<tr>
+<td>CLL</td>
+<td>95-110 collar</td>
+<td>6.6%</td>
+<td>12.3%</td>
+<td>0.47</td>
+<td>-24.8%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Calculated by Options21 from Cboe and S&amp;P Dow Jones Indices data; Sharpe ratio uses the 3-month Treasury bill rate <sup class="cite"><a href="#src-10">[10]</a></sup>. Hypothetical index results before costs and taxes. Past performance is not a reliable indicator of future performance.</em></p>
+<p>Two lessons stand out. First, every overlay changed the <em>shape</em> of returns: lower volatility and shallower drawdowns, bought with lower average return. Second, the result depends heavily on the window. Over the longer period from June 1988, which includes the 2000 to 2002 bear market, the 30-delta buy-write BXMD returned 10.6% a year against 11.2% for the S&amp;P 500, with volatility of 12.4% against 14.6%, giving it a slightly higher Sharpe ratio. Module 11 shows how to measure these trade-offs properly.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Do not pick an overlay because its backtest looks best. A benchmark tells you what a strategy did in one market history. Choose the overlay that fits the objective, then use the benchmark to check whether your implementation is performing as the strategy should.</p>
+</blockquote>
+<h2 id="matching-the-overlay-to-the-mandate">Matching the overlay to the mandate</h2>
+<p>Three inputs decide which overlay, if any, is suitable.</p>
+<ol>
+<li><strong>Mandate.</strong> What is the money for? A retiree drawing 4% a year values steady cash flow; a 35-year-old accumulating for decades values total return and can usually ignore volatility. An investor who must fund a house deposit in 18 months values protection.</li>
+<li><strong>Drawdown tolerance.</strong> How large a fall can the investor sit through without selling at the bottom? If the honest answer is 15%, a portfolio of shares alone (the S&amp;P 500 Total Return Index fell 50.9% from peak to trough at month-ends between 2007 and 2009 in our data) is unsuitable without protection or a lower equity weight.</li>
+<li><strong>Tax position.</strong> Overlays create frequent taxable events: premiums received, options closed, shares called away. Called-away shares can crystallise a capital gain the investor wanted to defer. For an Australian resident, the timing and character of these gains are worked out under Australian tax law, not US rules; Module 10 gives the general points.</li>
+</ol>
+<figure><a href="images/m01-mandate-matrix.png"><img src="images/m01-mandate-matrix.png" alt="Matching overlay to mandate" loading="lazy"></a><figcaption>Start with the objective, choose the instrument, and agree in advance what you will give up and how you will measure success. <a href="images/m01-mandate-matrix.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Margaret, 66, holds a US$800,000 portfolio of US shares and ETFs through a US broker and draws US$32,000 a year. Her stated objectives: income and a smaller worst-case fall. A full at-the-money overwrite would raise cash flow but, on the benchmark evidence, give up a large share of upside. A more suitable policy might write 30-delta SPY calls against <strong>half</strong> the ETF holding, and use part of the premium to buy a quarterly put spread on SPX. Her benchmark is a blend: 50% BXMD and 50% S&amp;P 500 Total Return, with a separate hedge-cost budget. Modules 2 and 4 build each piece.</p>
+<p><strong>Australian note.</strong> Most readers will run overlays on US holdings in a US-dollar account, while their spending and tax are in Australian dollars. Currency moves can add to or offset overlay results. A US$1,000 premium is worth A$1,538 at AUD/USD 0.65 and A$1,429 at 0.70. Decide in the policy whether the benchmark is measured in US or Australian dollars.</p>
+</blockquote>
+<h2 id="what-a-written-overlay-policy-contains">What a written overlay policy contains</h2>
+<p>Every program in this level is written up in the same format, which is also the Level 8 assessment:</p>
+<ul>
+<li><strong>Objective</strong> and the investor's mandate, drawdown tolerance and tax constraints.</li>
+<li><strong>Instruments</strong>: which underlyings (individual stocks, SPY, SPX, XSP) and why.</li>
+<li><strong>Strike and tenor rules</strong>: for example, sell 30-delta calls, 30 to 45 days to expiry.</li>
+<li><strong>Hedge ratio</strong>: how much of the portfolio is covered or protected (Module 4).</li>
+<li><strong>Rolling rules</strong>: when and how positions are rolled or closed.</li>
+<li><strong>Risk limits</strong>: portfolio delta, vega and theta budgets (Module 9).</li>
+<li><strong>Benchmark</strong>: the Cboe index or blend the program will be compared with (Module 11).</li>
+</ul>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Use the <a href="../tools/overlay-backtester.html">Cboe benchmark overlay explorer</a> to compare any two of the benchmark indices over the 2008 to 2026 window.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A portfolio overlay is a continuous, rules-based program judged on the whole portfolio, not on individual trades.</li>
+<li>Options serve five portfolio uses: income, protection, return enhancement, entry and exit pricing, and exposure change.</li>
+<li>Cboe strategy benchmarks show that overlays reshape returns: from 2008 to 2026 every option-selling index had lower volatility and lower return than the S&amp;P 500 Total Return Index.</li>
+<li>Match the overlay to the mandate, the drawdown tolerance and the tax position, in that order.</li>
+<li>Write the policy, including the benchmark, before the first trade.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/overlay-backtester.html">&#9881; Cboe benchmark overlay explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-2">Lawrence G. McMillan, <em>Options as a Strategic Investment, 5th edition (Prentice Hall Press, 2012)</em>, <a href="https://www.optionstrategist.com/products/options-as-a-strategic-investment">https://www.optionstrategist.com/products/options-as-a-strategic-investment</a> (accessed 17 December 2026).</li><li id="src-3">Wilshire Analytics for Cboe, <em>Performance Analysis of Options-Based Benchmark Indexes, June 1986 to December 2018</em>, <a href="https://cdn.cboe.com/resources/spx/wilshire-options-based-benchmark-indexes-2019.pdf">https://cdn.cboe.com/resources/spx/wilshire-options-based-benchmark-indexes-2019.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Roni Israelov and Lars N. Nielsen, Financial Analysts Journal 71(6), <em>Covered Calls Uncovered (2015)</em>, <a href="https://doi.org/10.2469/faj.v71.n6.5">https://doi.org/10.2469/faj.v71.n6.5</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Indices, <em>Cboe BuyWrite Indices methodology (BXM, BXMD, BXY)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-6">Cboe Global Indices, <em>Cboe PutWrite Indices methodology (PUT, WPUT)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Indices, <em>Cboe S&amp;P 500 Put Protection Indices methodology (PPUT, PPUT3M)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_SP_500_Put_Protection_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_SP_500_Put_Protection_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-8">Cboe Global Indices, <em>Daily index history files (BXM, BXMD, BXY, PUT, CMBO, PPUT, CLL, VXTH, BFLY, RXM, VIX), data to 16 December 2026</em>, <a href="https://www.cboe.com/us/indices/dashboard/bxm/">https://www.cboe.com/us/indices/dashboard/bxm/</a> (accessed 17 December 2026).</li><li id="src-9">S&amp;P Dow Jones Indices via Yahoo Finance, <em>S&amp;P 500 Total Return Index (^SP500TR) daily closes</em>, <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">https://finance.yahoo.com/quote/%5ESP500TR/history/</a> (accessed 17 December 2026).</li><li id="src-10">Federal Reserve Bank of St. Louis (FRED), <em>3-Month Treasury Bill Secondary Market Rate (TB3MS)</em>, <a href="https://fred.stlouisfed.org/series/TB3MS">https://fred.stlouisfed.org/series/TB3MS</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 8 overview</a><a class="next" href="../module-02-overwriting-programs/lesson.html">Module 2: Overwriting programs &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

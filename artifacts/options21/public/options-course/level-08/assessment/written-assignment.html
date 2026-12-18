@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Written Assignment: Overlay Policy — Options21 US Options Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined from the Options21 course stylesheet so the page is self-contained */
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+/* Layout for the .wrap / .crumb / .eyebrow markup used on these pages (site.css defines main/.crumbs/.kicker) */
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.crumb{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1);margin-bottom:18px}.crumb a{color:var(--g1)}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--teal)}
+</style>
+<style>details{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;color:#e0b457;font-weight:600}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../../index.html">Course</a> / <a href="../index.html">Level 8: Options in investment portfolios</a> / <a href="index.html">Assessment</a> / <span>Written Assignment: Overlay Policy</span></nav>
+<header><p class="eyebrow">Level 8 · Assessment</p><h1>Written Assignment: Overlay Policy</h1><p class="lede">Design a written options overlay policy for a US$1 million portfolio held by an Australian investor, with marking rubric and model answer.</p></header>
+<h1 id="level-8-written-assignment-portfolio-overlay-policy">Level 8 Written Assignment: Portfolio Overlay Policy</h1>
+<h2 id="the-brief">The brief</h2>
+<p>Design a written <strong>Options Overlay Policy</strong> (800–1,200 words) for the following illustrative investor:</p>
+<ul>
+<li><strong>Investor:</strong> An Australian resident (non-SMSF, personal taxable account at a US broker, Form W-8BEN lodged) aged 58, planning to begin drawing income from the portfolio in 5 years.</li>
+<li><strong>Portfolio:</strong> US$1,000,000 in US large-cap equities (60% SPY, 25% QQQ, 15% a single legacy tech stock with a low cost base and beta 1.4). Estimated portfolio beta to the S&amp;P 500 is <strong>1.15</strong>.</li>
+<li><strong>Objective:</strong> Reduce the risk of a 30%+ equity drawdown in the five years before retirement while keeping meaningful upside participation, and limit annual option carry drag to <strong>no more than 2.0% of portfolio value</strong>.</li>
+<li><strong>Constraints:</strong> Margin account approved for spreads and covered writing (no uncovered calls or puts); must be manageable from Perth time (AWST) with orders placed before market open; benchmarked in US dollars with currency monitored separately.</li>
+</ul>
+<p>Your policy must cover six sections:
+1. <strong>Objective and risk budget</strong> (what the overlay must achieve and its maximum annual cost).
+2. <strong>Instrument and structure choice</strong> (SPX/XSP vs SPY, outright put vs put spread vs collar, and treatment of the concentrated 15% single-stock holding).
+3. <strong>Sizing and Greeks</strong> (beta-weighted contract count and portfolio delta/vega/theta limits).
+4. <strong>Execution and roll rules</strong> (roll timing, liquidity checks, and AWST overnight workflow).
+5. <strong>Account, tax and currency notes</strong> (margin treatment, W-8BEN, Australian tax record-keeping, AUD/USD policy).
+6. <strong>Benchmarks and review schedule</strong> (plain benchmark, Cboe benchmark, six measures, and review horizon).</p>
+<hr />
+<h2 id="marking-rubric-100-points">Marking rubric (100 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+<th>What distinguishes a strong answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Objective &amp; risk budget</td>
+<td>15</td>
+<td>Clear drawdown goal, explicit 2.0% carry cap, realistic trade-off stated upfront</td>
+</tr>
+<tr>
+<td>2. Structure &amp; instrument fit</td>
+<td>20</td>
+<td>Matches structure to the 2.0% budget (e.g. put spread or partial collar rather than an unaffordable outright 95% put); addresses the 15% concentrated stock separately</td>
+</tr>
+<tr>
+<td>3. Sizing &amp; portfolio Greeks</td>
+<td>20</td>
+<td>Correct beta-weighted math ($1.15m / contract notional); sensible portfolio delta and theta budgets</td>
+</tr>
+<tr>
+<td>4. Roll &amp; operational rules</td>
+<td>15</td>
+<td>Mechanical roll trigger (e.g. 30 DTE), limit orders near mid, workable AWST schedule</td>
+</tr>
+<tr>
+<td>5. Account, tax &amp; currency</td>
+<td>15</td>
+<td>Accurate margin/covered treatment, W-8BEN &amp; AU tax record-keeping, clear USD vs AUD benchmark choice</td>
+</tr>
+<tr>
+<td>6. Benchmarking &amp; governance</td>
+<td>15</td>
+<td>Dual benchmarks (S&amp;P 500 TR + matching Cboe index), all six measures, full-cycle review discipline</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="model-answer">Model answer</h2>
+<details><summary>Open model overlay policy</summary>
+<h3>1. Objective and risk budget</h3>
+<p>The portfolio's primary goal over the next five years is to protect against sequence-of-returns risk — specifically, limiting the impact of a 15%–25% S&P 500 drawdown — without capping all equity upside. Because an outright quarterly 95% XSP protective put costs roughly 6%–7% per year in normal volatility (well above the 2.0% budget), the policy uses a <strong>partial collar / put-spread structure</strong> sized so net annualised option carry stays at or below <strong>2.0% of portfolio value</strong> (US$20,000/year).</p>
+<h3>2. Instrument and structure choice</h3>
+<ul>
+<li><strong>Core portfolio (85% — US$850,000 in SPY and QQQ):</strong> Hedge 75% of beta-weighted core exposure using <strong>90-day XSP (Mini-SPX) 95%/80% put spreads</strong> (long 95% put, short 80% put), partially financed by selling <strong>30-day 20-delta SPY covered calls</strong> on 50% of the SPY holding (3 of 6 contracts). XSP is European-style and cash-settled, removing early-assignment risk on the index hedge while sizing cleanly in ~$70,000 increments. The short SPY calls are fully covered by SPY shares, requiring no extra margin.</li>
+<li><strong>Concentrated stock (15% — US$150,000, low cost base):</strong> Keep outside the index overwrite and evaluate a <strong>staged 12-month zero-cost collar</strong> (e.g. 85% put / 115% call) on half the position at a time, after confirming with a registered Australian tax agent how assignment or collar rolls are treated.</li>
+</ul>
+<h3>3. Sizing and portfolio Greeks</h3>
+<ul>
+<li>Total portfolio beta-weighted exposure = US$1,000,000 × 1.15 = <strong>US$1,150,000</strong> (~1,691 SPY-equivalent shares at SPY $680).</li>
+<li>Core hedge target (75% of core beta-weighted ~$940,000) ≈ US$705,000 → <strong>10 XSP 95/80 put spreads</strong> (notional ~$697,000 at XSP 697).</li>
+<li><strong>Risk budgets:</strong> Keep net portfolio beta-weighted delta between <strong>+800 and +1,500 SPY shares</strong> (approx. 0.55 to 1.00 effective beta); cap net option theta bleed at <strong>−US$55/day</strong> (2.0%/yr); run a quarterly stress test at −20% SPY and +15 VIX points to confirm hedged drawdown stays near 10%–12%.</li>
+</ul>
+<h3>4. Execution and roll rules</h3>
+<ul>
+<li><strong>Put spreads:</strong> Open at 90 DTE and roll at <strong>30 DTE</strong> (or if the long put reaches 60 delta during a sell-off, monetise half the gain and re-strike lower).</li>
+<li><strong>Covered calls:</strong> Open at 30–35 DTE at ~20 delta; close or roll at <strong>50% profit</strong> or <strong>7 DTE</strong>, avoiding ex-dividend dates when calls are near the money.</li>
+<li><strong>AWST workflow:</strong> Place GTC limit orders at the mid-price before the US open (9:30–10:30 pm AWST); never use market orders in option spreads.</li>
+</ul>
+<h3>5. Account, tax and currency</h3>
+<ul>
+<li>Run in a <strong>US Regulation T margin account</strong> (equity well above the $2,000 minimum) with defined-risk spread and covered-call approval; no uncovered writing.</li>
+<li>Maintain a valid <strong>Form W-8BEN</strong> to claim the Australia–US treaty dividend withholding rate (15%).</li>
+<li>Record every option open, close, expiry and exchange rate in AUD for Australian tax reporting (general information only — confirm CGT/revenue treatment with a registered Australian tax agent).</li>
+<li>Benchmark the overlay in <strong>US dollars</strong>; monitor AUD/USD separately rather than mixing currency swings into overlay attribution.</li>
+</ul>
+<h3>6. Benchmarks and review schedule</h3>
+<ul>
+<li><strong>Plain benchmark:</strong> 60% S&P 500 TR / 40% Nasdaq-100 (or S&P 500 TR for simplicity).</li>
+<li><strong>Strategy benchmarks:</strong> Cboe <strong>PPUT</strong> (protective puts), <strong>CLL</strong> (collar) and <strong>BXMD</strong> (30-delta overwrite).</li>
+<li><strong>Measures:</strong> Annualised return, volatility, Sharpe, Sortino, maximum drawdown, and upside/downside capture, all reported <strong>after commissions and bid-ask slippage</strong>.</li>
+<li><strong>Review cadence:</strong> Quarterly operational check (Greeks, carry vs 2.0% cap); formal strategy review only after a <strong>full 3–5 year cycle</strong> so the hedge is not abandoned mid-bull-market.</li>
+</ul>
+</details><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+<p class="pager"><a href="index.html">&larr; Level 8 assessment</a><a href="../index.html">Level 8 overview &rarr;</a></p>
+</div>
+</body>
+</html>

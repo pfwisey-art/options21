@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 9: Record-keeping and performance review | Options21</title>
+<meta name="description" content="How to maintain a decision-grade options journal, calculate expectancy, profit factor and R-multiples, run quarterly strategy attribution, and keep clean dual-currency records for Australian tax reporting.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 9: Trade management, margin and risk</a> &rsaquo; Module 9</nav>
+<div class="kicker">Level 9: Trade management, margin and risk &middot; Module 9 of 9</div><h1>Record-keeping and performance review</h1><p class="lede">How to maintain a decision-grade options journal, calculate expectancy, profit factor and R-multiples, run quarterly strategy attribution, and keep clean dual-currency records for Australian tax reporting.</p><div class="meta"><span>About 16 minutes</span><span>Video 0:53</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Design a six-field options trade journal that tracks both financial outcomes and process compliance</li><li>Calculate expectancy, profit factor, average R-multiple, MAE and MFE from closed trades</li><li>Run strategy-level attribution to cut leaking setups and off-plan trades</li><li>Maintain dual-currency USD/AUD records suitable for an Australian registered tax agent</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m09-poster.png" playsinline><track kind="captions" src="media/m09-captions.vtt" srclang="en" label="English" default><source src="media/m09-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m09-animation.mp4">Download the video</a>.</video><div class="vcap">Record-keeping and performance review · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Without a trade journal, every year of trading is just your first year repeated. Memory flatters our winners and edits out our worst mistakes; a written record tells the truth.</p>
+<p>Run strategy attribution every quarter. In this illustrative book, index credit spreads and covered calls earned over ten thousand dollars, while off-plan impulses and earnings strangles gave back eight thousand. Often the fastest way to improve returns is simply cutting the leaks.</p>
+<p>Track three core numbers: expectancy, which combines win rate with average win and loss size; profit factor, gross wins divided by gross losses; and your binary process score — did you follow your written plan?</p>
+<p>Log every open, close, roll, commission and AUD exchange rate. Audit the journal, refine the plan once a quarter, and let disciplined process compound.</p></details></div><h2 id="why-memory-is-a-terrible-risk-manager">Why memory is a terrible risk manager</h2>
+<p>Human memory is selective: we vividly remember the clever trade that doubled, and quietly forget the three impulsive rolls that bled away a quarter's profit. Without a structured <strong>trade journal</strong>, you cannot know whether your edge is real, how much slippage is costing you, or which strategies actually make money.</p>
+<p>A good journal takes two minutes per trade and pays for itself many times over during quarterly reviews.</p>
+<h2 id="six-essential-fields-of-an-options-trade-journal">Six essential fields of an options trade journal</h2>
+<figure><a href="images/m09-journal-fields.png"><img src="images/m09-journal-fields.png" alt="Six essential fields of an options trade journal" loading="lazy"></a><figcaption>Log every trade — and every leg of a roll — with these six fields immediately after execution. <a href="images/m09-journal-fields.svg">SVG</a></figcaption></figure>
+<ol>
+<li><strong>Trade ID and dates:</strong> Open date, close date, DTE at entry and exit, and holding period.</li>
+<li><strong>Structure and thesis:</strong> Underlying, strategy tag (e.g. <em>SPX 30d Put Spread</em>, <em>SPY Covered Call</em>, <em>Off-Plan</em>), short-leg delta, and IV rank at entry.</li>
+<li><strong>Execution and risk unit (1R):</strong> Mid-price at order entry vs actual fill price (measuring real slippage), explicit commissions/fees, and initial planned risk (<strong>1R</strong>).</li>
+<li><strong>MAE and MFE:</strong> <strong>Maximum Adverse Excursion</strong> (worst unrealised drawdown during the trade) and <strong>Maximum Favourable Excursion</strong> (best unrealised profit before exit). Over 50+ trades, MAE/MFE reveals whether your stops are too tight or your profit targets leave money on the table.</li>
+<li><strong>Process score:</strong> A binary <strong>Yes / No</strong> answer to <em>"Did I follow my written trading plan on entry, sizing and exit?"</em> plus one sentence on what you noticed.</li>
+<li><strong>Currency and tax data:</strong> USD proceeds/costs and the AUD/USD exchange rate on each transaction date.</li>
+</ol>
+<h2 id="core-performance-metrics">Core performance metrics</h2>
+<h3 id="1-expectancy-in-dollars-or-r-multiples">1. Expectancy (in dollars or R-multiples)</h3>
+<p>Win rate alone is meaningless. A strategy that wins <strong>75%</strong> of the time still loses money if the average loss is <strong>4 times</strong> the average winner. Always combine win rate and payoff ratio into <strong>Expectancy</strong>:</p>
+<p><strong>Expectancy = (Win Rate × Average Win) − (Loss Rate × Average Loss)</strong></p>
+<figure><a href="images/m09-expectancy.png"><img src="images/m09-expectancy.png" alt="Win rate alone means nothing without payoff ratio" loading="lazy"></a><figcaption>Breakeven win rate shifts dramatically depending on whether a strategy has a 2:1, 1:1 or 0.5:1 payoff ratio. <a href="images/m09-expectancy.svg">SVG</a></figcaption></figure>
+<p>Expressing every trade as an <strong>R-multiple</strong> (net P&amp;L divided by initial planned risk 1R) lets you compare trades across different account sizes and underlyings on one clean scale.</p>
+<h3 id="2-profit-factor">2. Profit factor</h3>
+<p><strong>Profit Factor = Gross Profits ÷ |Gross Losses|</strong> (after all commissions and fees).
+- Below <strong>1.00</strong>: losing system.
+- <strong>1.00 – 1.25</strong>: fragile; easily wiped out by a slight rise in slippage.
+- <strong>1.30 – 2.00+</strong>: healthy positive edge over a statistically meaningful sample (at least 50–100 closed trades across more than one volatility regime).</p>
+<h3 id="3-slippage-and-fee-ratio">3. Slippage and fee ratio</h3>
+<p>Divide total commissions plus estimated bid-ask slippage by gross trading profits. If costs consume more than 15%–20% of gross edge, slow down your roll frequency or move up to Tier-1 liquidity (Module 6).</p>
+<h2 id="quarterly-strategy-attribution">Quarterly strategy attribution</h2>
+<figure><a href="images/m09-attribution.png"><img src="images/m09-attribution.png" alt="Strategy attribution: where real P&amp;L comes from" loading="lazy"></a><figcaption>Grouping net P&amp;L by strategy tag and plan compliance exposes which habits drive returns and which leak capital. <a href="images/m09-attribution.svg">SVG</a></figcaption></figure>
+<p>Once a quarter, group all closed trades by <strong>strategy tag</strong> and by <strong>Process Score (Followed Plan: Yes vs No)</strong>:
+- <strong>Cut off-plan trades first.</strong> In almost every retail journal audit, off-plan impulsive trades are deeply negative. Eliminating them requires zero new market insight and immediately lifts net returns.
+- <strong>Prune negative-expectancy strategies.</strong> If earnings strangles or weekly flips consistently lose after costs over 30–50 trades, remove them from your written universe.
+- <strong>Revise the plan on schedule — never mid-week.</strong> Only update entry, sizing or exit rules during your quarterly review, backed by journal data rather than frustration over yesterday's loss.</p>
+<h2 id="record-keeping-for-australian-investors">Record-keeping for Australian investors</h2>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> The Australian Taxation Office requires investors to keep complete records of every acquisition and disposal — including dates, prices, brokerage, and foreign-exchange conversions into Australian dollars — generally for at least five years after the relevant tax event <sup class="cite"><a href="#src-1">[1]</a></sup>. US brokers issue US-centric statements (and Form 1042-S for dividend withholding), not ATO-ready AUD CGT schedules. Exporting your broker trade log monthly into a dual-currency journal makes year-end work with a registered Australian tax agent far faster and less error-prone. This is general information only, not tax advice.</p>
+</blockquote>
+<h2 id="worked-example-calculating-expectancy-and-profit-factor">Worked example: calculating expectancy and profit factor</h2>
+<p>Suppose a trader logs <strong>60 closed credit spreads</strong> over two quarters (each sized at 1R = US$500 initial planned risk):
+- <strong>42 winning trades</strong> (70% win rate), average net profit <strong>+US$220</strong> (gross profits = <strong>+$9,240</strong>).
+- <strong>18 losing trades</strong> (30% loss rate), average net loss <strong>−US$380</strong> (gross losses = <strong>−$6,840</strong>).
+- <strong>Net P&amp;L:</strong> +$9,240 − $6,840 = <strong>+US$2,400</strong>.
+- <strong>Expectancy per trade:</strong> (0.70 × $220) − (0.30 × $380) = $154 − $114 = <strong>+US$40 per trade</strong> (+0.08R).
+- <strong>Profit factor:</strong> $9,240 ÷ $6,840 = <strong>1.35</strong>.</p>
+<p>Now imagine the same trader also took <strong>6 off-plan earnings trades</strong> that lost −$2,600 total. Their account would show a −$200 net loss despite having a genuinely profitable core strategy! Quarterly attribution immediately isolates that leak.</p>
+<h2 id="paper-trading-before-scaling">Paper trading before scaling</h2>
+<p>Before deploying real capital into any new strategy, log at least <strong>20 paper trades</strong> in your exact journal template — recording real bid-ask spreads, margin impact, roll decisions and process scores. Twenty paper trades expose workflow bugs, liquidity traps and AWST timing friction at zero financial cost, and give you a clean statistical baseline — including realistic commission and slippage estimates — before you commit real capital to live one-lot positions, ensuring your sizing, margin buffer and execution habits are already battle-tested.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A structured trade journal replaces selective memory with objective evidence across six core fields.</li>
+<li>Measure <strong>expectancy</strong>, <strong>profit factor</strong>, <strong>R-multiples</strong>, <strong>MAE/MFE</strong> and <strong>real slippage</strong> — never win rate alone.</li>
+<li>Run quarterly attribution by strategy tag and binary process score; cutting off-plan and negative-expectancy trades is the fastest edge upgrade.</li>
+<li>Keep complete USD and AUD transaction records for Australian tax reporting and review them with a registered tax agent.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m09-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/position-sizer.html">&#9881; Position sizer & Kelly calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Australian Taxation Office, <em>Keeping records for investments and capital gains</em>, <a href="https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/cgt-record-keeping">https://www.ato.gov.au/individuals-and-families/investments-and-assets/capital-gains-tax/cgt-record-keeping</a> (accessed 18 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-08-decision-making-and-psychology/lesson.html">&larr; Module 8: Decision-making and psychology</a><a class="next" href="../assessment/index.html">Level 9 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

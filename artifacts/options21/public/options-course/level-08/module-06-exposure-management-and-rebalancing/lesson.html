@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Exposure management and rebalancing | Options21</title>
+<meta name="description" content="Changing a portfolio&#x27;s equity exposure temporarily with synthetics and index options instead of selling shares, and using calls and puts as paid resting orders to exit and enter at target prices.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 8: Options in investment portfolios</a> &rsaquo; Module 6</nav>
+<div class="kicker">Level 8: Options in investment portfolios &middot; Module 6 of 11</div><h1>Exposure management and rebalancing</h1><p class="lede">Changing a portfolio&#x27;s equity exposure temporarily with synthetics and index options instead of selling shares, and using calls and puts as paid resting orders to exit and enter at target prices.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:10</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Build a synthetic short or long to change exposure temporarily</li><li>Choose between SPY and SPX or XSP options for exposure changes</li><li>Use covered calls to exit and cash-secured puts to enter at target prices</li><li>Plan the unwind of a temporary exposure change</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">Turning exposure up and down · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Sometimes a portfolio needs less market exposure for a few weeks, before an election or while waiting to rebalance. Selling shares works, but it costs commissions, spreads and possibly tax.</p>
+<p>Options offer another way. A short call and a long put at the same strike and expiry together behave like short stock. This is a synthetic short.</p>
+<p>An investor with two thousand SPY shares sells ten calls and buys ten puts at six hundred and eighty. Half the holding is now neutralised, without selling a share.</p>
+<p>With SPY options the hedge is exact. With SPX or XSP it is European and cash-settled, but sized by beta and subject to basis risk.</p>
+<p>Options can also act as resting orders. An investor who would sell Nvidia at two hundred writes two hundred calls, and is paid while waiting for the price to arrive.</p>
+<p>Calls written at a target exit price, and puts written at a target entry price, let a portfolio rebalance at prices chosen in advance.</p>
+<p>Every temporary change needs an end date and a written plan to unwind it, or it quietly becomes permanent.</p></details></div><h2 id="changing-exposure-without-selling">Changing exposure without selling</h2>
+<p>Portfolios need to change their market exposure for reasons that have nothing to do with the merits of the holdings: an approaching event, cash needed in two months, a rebalancing date, or a manager who has become nervous but does not want to sell long-held shares and realise a capital gain. Selling and later buying back costs commissions, bid-ask spreads and possibly tax. Options can change exposure faster, more cheaply and reversibly.</p>
+<p>The tool is the <strong>synthetic position</strong>. By put-call parity, a long call and a short put at the same strike and expiry behave like long stock; a short call and a long put behave like short stock <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>. A <strong>synthetic short</strong> added to a share holding cancels part of its exposure.</p>
+<h2 id="a-synthetic-short-on-spy">A synthetic short on SPY</h2>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> An investor holds 2,000 SPY shares at US$680 (US$1.36 million, illustrative, not market data) and wants half the market exposure for the next 60 days. Instead of selling 1,000 shares, they:</p>
+<ul>
+<li><strong>sell ten 60-day SPY 680 calls</strong> at 18.03 (receiving US$18,030), and</li>
+<li><strong>buy ten 60-day SPY 680 puts</strong> at 14.92 (paying US$14,920),</li>
+</ul>
+<p>a net credit of 3.11 a share, or <strong>US$3,110</strong> (Black-Scholes at IV 15%, r 3.9%, dividend yield 1.1%). The positive net credit reflects interest less dividends over 60 days, the same carry an investor would earn by selling the shares and holding cash. Whatever SPY does, the 1,000 "hedged" shares plus the synthetic short are worth 680 × 1,000 plus the credit at expiry. The profit-and-loss slope of the whole holding halves.</p>
+</blockquote>
+<figure><a href="images/m06-synthetic.png"><img src="images/m06-synthetic.png" alt="Halving exposure without selling" loading="lazy"></a><figcaption>2,000 SPY shares alone, and with a synthetic short (short call, long put at 680) on 1,000 shares. The combined line rises and falls at half the rate of the unhedged holding. <a href="images/m06-synthetic.svg">SVG</a></figcaption></figure>
+<p>To unwind, buy back the calls and sell the puts before expiry, or let them expire: at expiry, either the puts are exercised (shares delivered at 680) or the calls are assigned (shares called away at 680). If the intention is to keep the shares, close the options before expiry.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> The short SPY calls are American-style. If they are deep in the money before an ex-dividend date, they may be assigned early and the shares called away. Watch the calendar or use European-style index options.</p>
+</blockquote>
+<h2 id="spy-or-spx-and-xsp">SPY or SPX and XSP</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>SPY options</th>
+<th>SPX / XSP options</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Match to an SPY holding</td>
+<td>Exact</td>
+<td>Close; size SPX at US$100 x index, XSP at US$100 x index/10</td>
+</tr>
+<tr>
+<td>Match to a stock portfolio</td>
+<td>Beta-weighted</td>
+<td>Beta-weighted</td>
+</tr>
+<tr>
+<td>Exercise style</td>
+<td>American (early assignment possible)</td>
+<td>European (no early assignment) <sup class="cite"><a href="#src-3">[3]</a></sup></td>
+</tr>
+<tr>
+<td>Settlement</td>
+<td>Delivery of SPY shares</td>
+<td>Cash <sup class="cite"><a href="#src-4">[4]</a></sup></td>
+</tr>
+<tr>
+<td>Margin on the short call</td>
+<td>Covered if SPY is held</td>
+<td>Treated as uncovered under strategy-based margin <sup class="cite"><a href="#src-5">[5]</a></sup></td>
+</tr>
+</tbody>
+</table>
+<p>For a diversified share portfolio, size an index synthetic on the beta-weighted value, exactly as in Module 4. A US$1,000,000 portfolio with beta 1.15 cut by half needs a synthetic short on US$575,000 of exposure: 575,000 ÷ 69,741 = 8.2, so 8 XSP contracts at the index level of 6,974.08.</p>
+<h2 id="adding-exposure-synthetic-longs-and-calls">Adding exposure: synthetic longs and calls</h2>
+<p>The reverse also works. An investor expecting US$500,000 from a property settlement in six weeks, who wants market exposure now, can buy calls (limited risk) or a synthetic long (buy call, sell put, close to share-like exposure). The rule from Module 5 applies with extra force: the cash to pay for the exposure must be certain to arrive, or the position is leverage.</p>
+<h2 id="calls-and-puts-as-paid-resting-orders">Calls and puts as paid resting orders</h2>
+<p>Options can also implement a rebalancing plan at chosen prices.</p>
+<ul>
+<li><strong>Selling calls to exit at a target price.</strong> An investor who would sell a holding at a target writes calls at that strike. If the price reaches it, the shares are sold at the strike plus the premium; if not, the premium is kept.</li>
+<li><strong>Selling puts to enter at a target price.</strong> As in Module 3, an investor who would buy at a lower price writes cash-secured puts at that strike.</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> An investor owns 500 NVDA shares at US$180 (illustrative) and would trim the holding at US$200. They sell five 30-day NVDA 200 calls at <strong>2.51</strong> (US$1,255) when implied volatility is 42%; each call has a delta of about 0.21. If NVDA closes above 200 at expiry, the shares are called away at an effective price of <strong>US$202.51</strong>. If not, they keep US$1,255 and can write again. The cost: if NVDA jumps to US$240 on news, they still sell at 202.51.</p>
+</blockquote>
+<figure><a href="images/m06-exit-call.png"><img src="images/m06-exit-call.png" alt="Selling calls to exit at a target price" loading="lazy"></a><figcaption>500 NVDA shares with five 200 calls written against them. Above the target price the shares are sold at 202.51; below it, the premium cushions any fall slightly. <a href="images/m06-exit-call.svg">SVG</a></figcaption></figure>
+<p>Combining the two builds a rules-based rebalancing program: calls written on overweight holdings at their trim prices, puts written on underweight holdings at their add prices, all secured by shares and cash already in the portfolio.</p>
+<figure><a href="images/m06-methods.png"><img src="images/m06-methods.png" alt="Ways to change equity exposure" loading="lazy"></a><figcaption>Each method changes exposure with a different precision, cost and time horizon. <a href="images/m06-methods.svg">SVG</a></figcaption></figure>
+<h2 id="writing-the-unwind-into-the-plan">Writing the unwind into the plan</h2>
+<p>A temporary change that is never unwound becomes a permanent change nobody decided on. Each exposure change in the overlay policy needs:</p>
+<ol>
+<li><strong>The reason</strong> and the <strong>end date</strong> or event that ends it.</li>
+<li><strong>The size</strong>, in beta-weighted dollars and as a percentage of the portfolio.</li>
+<li><strong>The instrument</strong> and strike rule (at the money for synthetics).</li>
+<li><strong>The unwind method</strong>: close before expiry, or allow delivery.</li>
+<li><strong>The margin</strong> it uses and where the cash comes from if the market moves against the short leg.</li>
+</ol>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> One reason Australian investors use synthetics instead of selling is to avoid crystallising a capital gain. Australian tax law has specific rules for options and for arrangements that substantially reduce the risk of an asset held, and the treatment of each option leg can differ from the shares. Get advice from a registered tax agent before using options to defer a sale.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A synthetic short (short call, long put) cuts exposure without selling shares; a synthetic long adds it.</li>
+<li>SPY options match an SPY holding exactly; SPX and XSP are European and cash-settled and are sized by beta.</li>
+<li>Calls written at a target sale price and puts at a target buy price act as paid resting orders.</li>
+<li>American-style short calls can be assigned early, especially before ex-dividend dates.</li>
+<li>Every temporary change needs a reason, a size, an end date and a written unwind plan.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m06-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/hedge-ratio-calculator.html">&#9881; Beta-weighted hedge calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-2">Lawrence G. McMillan, <em>Options as a Strategic Investment, 5th edition (Prentice Hall Press, 2012)</em>, <a href="https://www.optionstrategist.com/products/options-as-a-strategic-investment">https://www.optionstrategist.com/products/options-as-a-strategic-investment</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>SPX Index Options fact sheet (comparison of S&amp;P 500 option products)</em>, <a href="https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf">https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>XSP Index Options fact sheet</em>, <a href="https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf">https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Strategy-based Margin (Cboe Rule 10.3 summary)</em>, <a href="https://www.cboe.com/markets/us/options/margin/strategy-based-margin/">https://www.cboe.com/markets/us/options/margin/strategy-based-margin/</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-05-stock-replacement-and-capital-efficiency/lesson.html">&larr; Module 5: Stock replacement and capital efficiency</a><a class="next" href="../module-07-concentrated-positions/lesson.html">Module 7: Concentrated positions &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

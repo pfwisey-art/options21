@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Put writing to enter positions | Options21</title>
+<meta name="description" content="Using cash-secured puts as limit orders that pay, why a put-write and a buy-write are close to the same position, and what Cboe&#x27;s PUT index shows about systematic put selling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 8: Options in investment portfolios</a> &rsaquo; Module 3</nav>
+<div class="kicker">Level 8: Options in investment portfolios &middot; Module 3 of 11</div><h1>Put writing to enter positions</h1><p class="lede">Using cash-secured puts as limit orders that pay, why a put-write and a buy-write are close to the same position, and what Cboe&#x27;s PUT index shows about systematic put selling.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:10</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Use a cash-secured put to target an entry price and calculate the effective purchase price</li><li>Explain put-write versus buy-write equivalence with put-call parity</li><li>Compare the Cboe PUT and BXM benchmarks</li><li>Identify when put writing is unsuitable for an investor</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m03-poster.png" playsinline><track kind="captions" src="media/m03-captions.vtt" srclang="en" label="English" default><source src="media/m03-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m03-animation.mp4">Download the video</a>.</video><div class="vcap">Paid to wait · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Suppose you would happily buy Microsoft at four hundred and sixty, while it trades at four hundred and eighty. You could leave a limit order. Or you could sell a put and be paid to wait.</p>
+<p>Selling a forty-five day four hundred and sixty put collects premium now. If Microsoft stays above the strike, the put expires and you keep the money.</p>
+<p>If it falls below the strike, you are assigned and buy the shares at four hundred and sixty. The premium lowers your effective cost.</p>
+<p>A cash-secured put and a covered call at the same strike have almost the same payoff. That is put-call parity. The small gap is interest on cash, less dividends.</p>
+<p>Cboe's PUT index sells at-the-money S&amp;P 500 puts every month, fully secured by Treasury bills. Since two thousand and seven it has beaten the at-the-money buy-write, but trailed the index.</p>
+<p>Cash-secured means the full strike value is set aside. Writing puts on margin uses less cash, but turns the same position into a leveraged one.</p>
+<p>The rule: only sell puts on shares you genuinely want to own, at a price you would genuinely pay.</p></details></div><h2 id="a-limit-order-that-pays">A limit order that pays</h2>
+<p>An investor who wants to buy a share at a lower price usually places a <strong>limit order</strong> and waits. A <strong>cash-secured put</strong> does the same job with one difference: the investor is paid to wait. They sell a put at the price they would be happy to pay, and set aside enough cash to buy the shares if assigned <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> Microsoft (MSFT) trades at US$480 (illustrative, not market data). An investor would buy 100 shares at US$460. They sell one 45-day MSFT 460 put. With implied volatility of 24%, a 3.9% interest rate and a 0.7% dividend yield, Black-Scholes values the put at <strong>7.19</strong>, or <strong>US$719</strong> per contract, with a delta of about −0.28. They hold US$46,000 in cash (or Treasury bills) to cover assignment.</p>
+<ul>
+<li><strong>MSFT above US$460 at expiry:</strong> the put expires worthless. The investor keeps US$719, a 1.56% return on the US$46,000 set aside over 45 days, and owns no shares.</li>
+<li><strong>MSFT below US$460 at expiry:</strong> the investor is assigned and buys 100 shares at US$460. Their effective cost is 460 − 7.19 = <strong>US$452.81</strong> a share, 5.7% below the price when they started.</li>
+</ul>
+</blockquote>
+<figure><a href="images/m03-csp-flow.png"><img src="images/m03-csp-flow.png" alt="A cash-secured put as a limit order" loading="lazy"></a><figcaption>The two outcomes of a cash-secured put. Either the premium is kept and no shares are bought, or the shares are bought at the strike less the premium. <a href="images/m03-csp-flow.svg">SVG</a></figcaption></figure>
+<p>Compared with a limit order at US$460, the put has two advantages and one cost. If MSFT never falls to US$460, the limit order earns nothing while the put writer keeps US$719. If MSFT falls well below US$460, both investors end up owning shares bought at US$460, but the put writer's cost is lower by the premium. The cost appears when MSFT dips below US$460 and rebounds <em>before</em> expiry: the limit order fills at US$460 and captures the rebound, while the put writer, unless assigned early, ends with no shares and only the premium.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> A cash-secured put only makes sense on shares you want to own at the strike. If you would not buy MSFT at US$460 after a bad earnings report, do not sell the 460 put.</p>
+</blockquote>
+<h2 id="put-write-and-buy-write-two-routes-to-one-shape">Put-write and buy-write: two routes to one shape</h2>
+<p>A covered call (long shares, short call) and a cash-secured put (cash plus a short put) at the same strike and expiry have almost the same payoff. This follows from <strong>put-call parity</strong>: for European options, call − put = share price × e^(−qT) − strike × e^(−rT), where q is the dividend yield and r the interest rate.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> SPY at US$680, 30 days, implied volatility 15%, r 3.9%, dividend yield 1.1% (illustrative). The 680 call is worth 12.44 and the 680 put 10.88. A buy-write (100 SPY + short 680 call) and a put-write (short 680 put with US$68,000 in Treasury bills) both make their maximum near US$1,244 above 680 and lose about US$100 for every dollar SPY falls below 680. The gap between the two lines is a constant 1.56 a share (US$156): roughly 30 days' interest on US$68,000 less the dividends that the share holder receives.</p>
+</blockquote>
+<figure><a href="images/m03-equivalence.png"><img src="images/m03-equivalence.png" alt="Buy-write and put-write equivalence" loading="lazy"></a><figcaption>Expiry profit and loss of a SPY buy-write and a cash-secured SPY put-write at the same 680 strike. The lines are almost identical; the small gap is interest on cash less dividends. <a href="images/m03-equivalence.svg">SVG</a></figcaption></figure>
+<p>In practice, the two routes differ in ways that matter to a portfolio:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Buy-write</th>
+<th>Put-write</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starting position</td>
+<td>Owns the shares</td>
+<td>Owns cash or T-bills</td>
+</tr>
+<tr>
+<td>Dividends</td>
+<td>Received</td>
+<td>Not received (interest instead)</td>
+</tr>
+<tr>
+<td>Early assignment risk</td>
+<td>Calls before ex-dividend dates</td>
+<td>Deep in-the-money puts</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Overwriting existing holdings</td>
+<td>Entering new positions; earning the volatility premium on cash</td>
+</tr>
+<tr>
+<td>Transaction cost</td>
+<td>Shares plus option</td>
+<td>Option only</td>
+</tr>
+</tbody>
+</table>
+<h2 id="the-put-benchmark">The PUT benchmark</h2>
+<p>Cboe's <strong>PUT index</strong> sells a one-month at-the-money SPX put each month and holds the full exercise value in one-month Treasury bills, so the position is fully cash-secured <sup class="cite"><a href="#src-3">[3]</a></sup>. Cboe also publishes a weekly version, WPUT. A Wilshire study for Cboe covering June 1986 to December 2018 found PUT had annualised volatility of 9.9% against 14.9% for the S&amp;P 500, with a Sharpe ratio 46% higher <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<figure><a href="images/m03-put-vs-bxm.png"><img src="images/m03-put-vs-bxm.png" alt="PUT versus BXM since 2007" loading="lazy"></a><figcaption>Growth of US$100 from January 2007 to November 2026 (log scale). PUT grew to US$380 and BXM to US$299, against US$744 for the S&amp;P 500 Total Return Index. <a href="images/m03-put-vs-bxm.svg">SVG</a></figcaption></figure>
+<p>Our own calculation from Cboe data, from January 2007 to November 2026 (PUT's published daily history is complete from 2007), shows US$100 in PUT growing to about US$380, compared with US$299 for BXM and US$744 for the S&amp;P 500 Total Return Index <sup class="cite"><a href="#src-5">[5]</a></sup><sup class="cite"><a href="#src-6">[6]</a></sup>. Over 2008 to 2026, PUT's annualised volatility was 10.9% against 15.6% for the index, and its maximum month-end drawdown was 30.5% against 41.8%. PUT beat BXM partly because at-the-money puts carry a higher implied volatility than at-the-money calls (the volatility skew), so the put seller collects more premium.</p>
+<h2 id="cash-secured-versus-margined-put-writing">Cash-secured versus margined put writing</h2>
+<p>A <strong>cash-secured</strong> put holds the full strike value in cash. A put written in a margin account needs much less: under Cboe and FINRA rules the minimum for an uncovered equity put is the premium plus 20% of the share price less any out-of-the-money amount, with a floor of the premium plus 10% of the strike <sup class="cite"><a href="#src-7">[7]</a></sup><sup class="cite"><a href="#src-8">[8]</a></sup>. For the MSFT 460 put, that is 719 + (0.20 × 48,000 − 2,000) = US$8,319, against US$46,000 cash-secured.</p>
+<p>The position is the same; the leverage is not. If the investor uses the freed-up cash to write five puts instead of one, a 20% fall in MSFT turns into roughly five times the loss. Level 9 covers margin in detail. For a portfolio entry program, size the puts as if they were cash-secured, whatever the account allows.</p>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Selling puts is not "free money". The premium is compensation for buying shares in a falling market. In October 2008 the PUT index fell 17.7% in one month in our data, slightly more than the S&amp;P 500 Total Return Index's 16.8% fall. Put writing reduces volatility on average; it does not remove crash risk.</p>
+</blockquote>
+<h2 id="when-put-writing-is-unsuitable">When put writing is unsuitable</h2>
+<ul>
+<li>When the investor would not want the shares at the strike after bad news.</li>
+<li>When the cash is needed for something else within the option's life.</li>
+<li>When the account is too small to hold the full strike value, so puts can only be written on margin.</li>
+<li>Over earnings dates on single stocks, unless the investor accepts the gap risk.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> An Australian investor selling puts on US shares receives premium in US dollars and, if assigned, pays US dollars for the shares. Keep the cash securing the put in US dollars to avoid being forced to convert at a poor exchange rate on assignment.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A cash-secured put is a limit order that pays: keep the premium, or buy at the strike less the premium.</li>
+<li>Put-call parity makes a put-write and a buy-write at the same strike almost the same position; the gap is interest less dividends.</li>
+<li>Cboe's PUT index beat BXM from 2007 to 2026 with lower volatility, but trailed the S&amp;P 500 in a strong bull market.</li>
+<li>Size put programs as if cash-secured; margin changes the leverage, not the risk of each put.</li>
+<li>Sell puts only on shares you want to own at the strike.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m03-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/overlay-backtester.html">&#9881; Cboe benchmark overlay explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Cash-Secured Put strategy</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/cash-secured-put">https://www.optionseducation.org/strategies/all-strategies/cash-secured-put</a> (accessed 17 December 2026).</li><li id="src-2">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Indices, <em>Cboe PutWrite Indices methodology (PUT, WPUT)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_PutWrite_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Wilshire Analytics for Cboe, <em>Performance Analysis of Options-Based Benchmark Indexes, June 1986 to December 2018</em>, <a href="https://cdn.cboe.com/resources/spx/wilshire-options-based-benchmark-indexes-2019.pdf">https://cdn.cboe.com/resources/spx/wilshire-options-based-benchmark-indexes-2019.pdf</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Indices, <em>Daily index history files (BXM, BXMD, BXY, PUT, CMBO, PPUT, CLL, VXTH, BFLY, RXM, VIX), data to 16 December 2026</em>, <a href="https://www.cboe.com/us/indices/dashboard/bxm/">https://www.cboe.com/us/indices/dashboard/bxm/</a> (accessed 17 December 2026).</li><li id="src-6">S&amp;P Dow Jones Indices via Yahoo Finance, <em>S&amp;P 500 Total Return Index (^SP500TR) daily closes</em>, <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">https://finance.yahoo.com/quote/%5ESP500TR/history/</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Markets, <em>Strategy-based Margin (Cboe Rule 10.3 summary)</em>, <a href="https://www.cboe.com/markets/us/options/margin/strategy-based-margin/">https://www.cboe.com/markets/us/options/margin/strategy-based-margin/</a> (accessed 17 December 2026).</li><li id="src-8">FINRA, <em>Rule 4210. Margin Requirements</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-02-overwriting-programs/lesson.html">&larr; Module 2: Overwriting programs</a><a class="next" href="../module-04-portfolio-protection/lesson.html">Module 4: Portfolio protection &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

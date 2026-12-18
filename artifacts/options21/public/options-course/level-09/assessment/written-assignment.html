@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Capstone: Trading Plan &amp; Paper Journal — Options21 US Options Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined from the Options21 course stylesheet so the page is self-contained */
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+/* Layout for the .wrap / .crumb / .eyebrow markup used on these pages (site.css defines main/.crumbs/.kicker) */
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.crumb{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1);margin-bottom:18px}.crumb a{color:var(--g1)}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--teal)}
+</style>
+<style>details{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;color:#e0b457;font-weight:600}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../../index.html">Course</a> / <a href="../index.html">Level 9: Trade management, margin and risk</a> / <a href="index.html">Assessment</a> / <span>Capstone: Trading Plan &amp; Paper Journal</span></nav>
+<header><p class="eyebrow">Level 9 · Assessment</p><h1>Capstone: Trading Plan &amp; Paper Journal</h1><p class="lede">Write a testable one-page trading plan and complete a 20-trade paper journal audit with worked sample rows and a 100-point rubric.</p></header>
+<h1 id="level-9-capstone-written-trading-plan-20-trade-paper-journal">Level 9 Capstone: Written Trading Plan &amp; 20-Trade Paper Journal</h1>
+<h2 id="part-a-written-trading-plan-60-points">Part A — Written Trading Plan (60 points)</h2>
+<p>Draft a concise <strong>one- to two-page Written Trading Plan</strong> for a US$100,000 Regulation T margin account traded by an Australian resident (AWST time zone). Your plan must specify all six sections from Module 1:
+1. <strong>Universe &amp; strategy edge</strong> (permitted Tier-1/Tier-2 underlyings, strategies, prohibited events).
+2. <strong>Entry criteria</strong> (DTE, delta, IV rank, max bid-ask spread).
+3. <strong>Position sizing &amp; margin budget</strong> (per-trade risk %, correlated heat cap, max Reg T margin utilisation).
+4. <strong>Exit &amp; adjustment rules</strong> (profit target, loss trigger, max-one-roll gate, pre-expiry close rule).
+5. <strong>Execution &amp; AWST workflow</strong> (complex limit orders, GTC targets, Thursday night AWST expiry rule).
+6. <strong>Circuit breakers &amp; quarterly review</strong> (monthly drawdown pauses and attribution schedule).</p>
+<h2 id="part-b-20-trade-paper-journal-template-audit-40-points">Part B — 20-Trade Paper Journal Template &amp; Audit (40 points)</h2>
+<p>Log <strong>20 consecutive paper trades</strong> following your plan, then calculate: Win Rate, Average Win, Average Loss, <strong>Expectancy ($ and R)</strong>, <strong>Profit Factor</strong>, <strong>Process Compliance %</strong>, and one concrete rule refinement backed by your journal data.</p>
+<h3 id="journal-template-with-3-worked-sample-rows">Journal template (with 3 worked sample rows)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Open / Close</th>
+<th>Underlying &amp; Strategy</th>
+<th>Fill vs Mid</th>
+<th>1R Risk ($)</th>
+<th>Net P&amp;L ($)</th>
+<th>R-Mult</th>
+<th>MAE / MFE</th>
+<th>Plan OK?</th>
+<th>AUD/USD</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>05 Nov / 24 Nov</td>
+<td>SPY 35d 660/655 Put Spread (2x)</td>
+<td>$1.48 vs $1.50</td>
+<td>$704</td>
+<td>+$142</td>
+<td>+0.20R</td>
+<td>-$90 / +$155</td>
+<td>Yes</td>
+<td>0.652 / 0.648</td>
+<td>GTC 50% target filled overnight</td>
+</tr>
+<tr>
+<td>2</td>
+<td>10 Nov / 26 Nov</td>
+<td>QQQ 38d 500/495 Put Spread (2x)</td>
+<td>$1.55 vs $1.56</td>
+<td>$690</td>
+<td>-$318</td>
+<td>-0.46R</td>
+<td>-$330 / +$40</td>
+<td>Yes</td>
+<td>0.650 / 0.646</td>
+<td>Hit 2x credit stop; closed cleanly</td>
+</tr>
+<tr>
+<td>3</td>
+<td>14 Nov / 18 Nov</td>
+<td>NVDA Earnings Strangle (1x)</td>
+<td>$4.10 vs $4.35</td>
+<td>$1,500</td>
+<td>-$640</td>
+<td>-0.43R</td>
+<td>-$680 / +$20</td>
+<td><strong>No</strong></td>
+<td>0.649 / 0.647</td>
+<td>Off-plan earnings trade; wide spread</td>
+</tr>
+<tr>
+<td>4..20</td>
+<td><em>(your paper trades)</em></td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="marking-rubric-100-points">Marking rubric (100 points)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Weight</th>
+<th>Strong standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Plan completeness &amp; clarity</td>
+<td>20</td>
+<td>All 6 sections testable, concise (&lt;=2 pages), no vague rules</td>
+</tr>
+<tr>
+<td>2. Sizing, heat &amp; Reg T margin</td>
+<td>20</td>
+<td>&lt;=1.5% risk/trade, explicit heat cap &amp; &lt;40% Reg T utilisation</td>
+</tr>
+<tr>
+<td>3. Expiry, dividend &amp; execution rules</td>
+<td>20</td>
+<td>Closes before Friday expiry (Thu AWST), ex-div check, complex limits only</td>
+</tr>
+<tr>
+<td>4. 20-trade journal completeness</td>
+<td>20</td>
+<td>All fields logged including slippage vs mid, 1R, MAE/MFE, Process Score &amp; AUD/USD</td>
+</tr>
+<tr>
+<td>5. Quantitative audit &amp; attribution</td>
+<td>20</td>
+<td>Accurate Expectancy, Profit Factor, on-plan vs off-plan split, data-backed refinement</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="model-trading-plan-summary">Model trading plan summary</h2>
+<details><summary>Open model one-page trading plan</summary>
+<ul>
+<li><strong>Account:</strong> US$100,000 US Reg T margin account (above $2,000 minimum; monitoring FINRA's 4 June 2026 intraday margin rules).</li>
+<li><strong>Universe:</strong> Tier-1 liquid index ETFs and cash-settled indices only (SPY, QQQ, IWM, XSP). Strategies: 30–45 DTE defined-risk credit vertical spreads and iron condors. Prohibited: single-stock earnings plays, Tier-3 chains (spread >$0.10), uncovered calls.</li>
+<li><strong>Entry:</strong> 35–45 DTE, 16–20 delta short strike, IV rank >= 25%, bid-ask spread <= 5% of net credit.</li>
+<li><strong>Sizing & margin:</strong> Max <strong>1.0%</strong> equity risk per trade (1R = US$1,000); max <strong>6.0%</strong> total correlated equity heat; max <strong>35%</strong> Reg T margin utilisation (65% excess liquidity buffer in T-bills/cash).</li>
+<li><strong>Exits & adjustments:</strong> Place immediate GTC complex limit to close at <strong>50% of initial credit</strong>. Loss trigger at <strong>2x initial credit</strong> (alert + marketable limit close). Close all remaining positions by <strong>21 DTE</strong> (or latest Thursday night AWST before expiry week) — zero Friday pin risk. Max <strong>one</strong> roll out for a net credit without adding contracts; pass the fresh-eyes test first.</li>
+<li><strong>Circuit breakers:</strong> −5% monthly drawdown → halve trade size to 0.5% risk. −10% monthly drawdown → pause new entries for 7 days and run full journal audit.</li>
+<li><strong>Review:</strong> Log every trade with AUD/USD rates; run quarterly attribution by strategy tag and Process Score.</li>
+</ul>
+</details><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+<p class="pager"><a href="index.html">&larr; Level 9 assessment</a><a href="../index.html">Level 9 overview &rarr;</a></p>
+</div>
+</body>
+</html>

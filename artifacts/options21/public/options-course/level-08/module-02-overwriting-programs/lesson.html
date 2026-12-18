@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Overwriting programs | Options21</title>
+<meta name="description" content="How to run a covered call program on a portfolio: single-stock versus index overwriting, choosing strikes by delta or percentage, monthly versus weekly tenors, partial and conditional overwriting, and what the investor gives up.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 8: Options in investment portfolios</a> &rsaquo; Module 2</nav>
+<div class="kicker">Level 8: Options in investment portfolios &middot; Module 2 of 11</div><h1>Overwriting programs</h1><p class="lede">How to run a covered call program on a portfolio: single-stock versus index overwriting, choosing strikes by delta or percentage, monthly versus weekly tenors, partial and conditional overwriting, and what the investor gives up.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:13</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Compare single-stock and index overwriting for a diversified portfolio</li><li>Choose a strike by delta or percentage out of the money and explain the trade-off</li><li>Design a partial or conditional overwrite rule</li><li>Explain capped upside, path dependency and assignment of core holdings using BXM, BXY and BXMD data</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m02-poster.png" playsinline><track kind="captions" src="media/m02-captions.vtt" srclang="en" label="English" default><source src="media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Running an overwrite · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>An overwrite sells call options against shares you already own. Here, one hundred SPY shares at six hundred and eighty, with a thirty-day at-the-money call sold against them.</p>
+<p>The strike decides the trade-off. At the money collects the most premium but caps gains immediately. Two per cent out of the money, or a thirty-delta call, collects less but leaves room to rise.</p>
+<p>Tenor matters too. Weekly calls collect more premium over a year, but mean four times the trades, more slippage, and more exposure to sharpmoves near expiry.</p>
+<p>Cboe's benchmarks show the effect. Since two thousand and two, the at-the-money BXM lagged well behind the S&amp;P 500. The thirty-delta BXMD kept more of the upside.</p>
+<p>Many investors write calls on only part of a holding, say a quarter to a half, or only when implied volatility is high relative to its own history.</p>
+<p>Remember what you give up: gains above the strike, protection from a fall followed by a sharp rally, and possibly the shares themselves if the calls are assigned.</p>
+<p>So write the rules down: strike, tenor, how much to cover, when to roll, and when to stop.</p></details></div><h2 id="what-an-overwrite-is">What an overwrite is</h2>
+<p>An <strong>overwriting program</strong> sells call options, month after month, against shares the investor already owns and intends to keep. Each call is a <strong>covered call</strong>: if it is assigned, the shares are delivered, so there is no extra loss from the call itself <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>. The investor gives up gains above the strike for the life of the call in exchange for premium received now.</p>
+<p>Level 4 covered the single covered call. This module is about running it as a <em>program</em>: which holdings to write on, which strikes and tenors to use, how much of the holding to cover, and how to judge the results against Cboe's buy-write benchmarks.</p>
+<h2 id="single-stock-versus-index-overwriting">Single-stock versus index overwriting</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Single-stock overwriting</th>
+<th>Index overwriting</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Example</strong></td>
+<td>Calls on each of AAPL, MSFT, NVDA held</td>
+<td>Calls on SPY, or SPX/XSP against a diversified portfolio</td>
+</tr>
+<tr>
+<td><strong>Premium</strong></td>
+<td>Higher (single stocks are more volatile)</td>
+<td>Lower</td>
+</tr>
+<tr>
+<td><strong>Basis risk</strong></td>
+<td>None: the call is on the shares you hold</td>
+<td>The portfolio and the index can diverge</td>
+</tr>
+<tr>
+<td><strong>Assignment</strong></td>
+<td>American-style: shares can be called away early</td>
+<td>SPX and XSP are European-style and cash-settled; no shares are called away <sup class="cite"><a href="#src-3">[3]</a></sup><sup class="cite"><a href="#src-4">[4]</a></sup></td>
+</tr>
+<tr>
+<td><strong>Workload</strong></td>
+<td>One position per holding</td>
+<td>One or a few positions</td>
+</tr>
+<tr>
+<td><strong>Event risk</strong></td>
+<td>Earnings and takeovers move single stocks sharply</td>
+<td>Diversified</td>
+</tr>
+</tbody>
+</table>
+<p>Writing <strong>SPX or XSP</strong> calls against a portfolio of US shares is not a true covered call for margin purposes: the shares do not cover a cash-settled index call, so a broker treats the calls as uncovered and requires margin, unless the account uses portfolio margin (Level 9) <sup class="cite"><a href="#src-5">[5]</a></sup>. Writing <strong>SPY</strong> calls against SPY shares is covered. For most individual investors, index overwriting is done with the ETF they actually hold.</p>
+<h2 id="choosing-the-strike">Choosing the strike</h2>
+<p>There are two common ways to set the strike:</p>
+<ul>
+<li><strong>Percentage out of the money</strong>, as in Cboe's BXY index, which sells a one-month call 2% above the S&amp;P 500 each month <sup class="cite"><a href="#src-6">[6]</a></sup>.</li>
+<li><strong>By delta</strong>, as in BXMD, which sells the out-of-the-money call with a delta closest to 0.30 <sup class="cite"><a href="#src-6">[6]</a></sup>. Delta-based strikes adapt automatically: when volatility is high, a 30-delta call sits further out of the money.</li>
+</ul>
+<p>The original benchmark, <strong>BXM</strong>, sells the at-the-money call: the nearest strike at or above the index value <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> SPY trades at US$680 (illustrative, not market data). With 30 days to expiry, implied volatility 15%, a 3.9% interest rate and a 1.1% dividend yield, Black-Scholes gives these premiums for one call (100 shares):</p>
+<table>
+<thead>
+<tr>
+<th>Call written</th>
+<th>Premium</th>
+<th>Premium per contract</th>
+<th>Maximum profit (shares + call)</th>
+<th>Break-even</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>680 (at the money, delta 0.53)</td>
+<td>12.44</td>
+<td>US$1,244</td>
+<td>US$1,244</td>
+<td>US$667.56</td>
+</tr>
+<tr>
+<td>694 (2% out of the money)</td>
+<td>6.59</td>
+<td>US$659</td>
+<td>US$2,059</td>
+<td>US$673.41</td>
+</tr>
+<tr>
+<td>698 (delta 0.30)</td>
+<td>5.37</td>
+<td>US$537</td>
+<td>US$2,337</td>
+<td>US$674.63</td>
+</tr>
+</tbody>
+</table>
+<p>The at-the-money call pays more than twice as much as the 30-delta call, but every dollar SPY rises above 680 goes to the call buyer. The 30-delta call leaves US$18 a share of upside before the cap.</p>
+</blockquote>
+<figure><a href="images/m02-strike-choice.png"><img src="images/m02-strike-choice.png" alt="Three covered calls on SPY" loading="lazy"></a><figcaption>Expiry profit and loss of 100 SPY shares bought at 680 with an at-the-money, a 2% out-of-the-money and a 30-delta call written against them. Higher premium buys a lower cap. <a href="images/m02-strike-choice.svg">SVG</a></figcaption></figure>
+<h2 id="monthly-versus-weekly-tenor">Monthly versus weekly tenor</h2>
+<p>Time value grows roughly with the square root of time, so short-dated options collect more premium per day. In the example above, a 7-day at-the-money call is worth 5.82. Written 52 times a year that is about 302.6 per share of gross premium, compared with 12.44 × 12 = 149.3 for monthly calls. But weekly writing means four or five times the trades and bid-ask costs, more frequent assignment decisions, and maximum <strong>gamma</strong> exposure: a sharp rally in the last days before expiry caps the portfolio again and again. Cboe also publishes a weekly buy-write index (BXMW) for comparison. Most portfolio programs use 30 to 45-day calls.</p>
+<h2 id="what-the-benchmarks-show">What the benchmarks show</h2>
+<figure><a href="images/m02-buywrite-growth.png"><img src="images/m02-buywrite-growth.png" alt="Buy-write benchmarks since 2002" loading="lazy"></a><figcaption>Growth of US$100 from June 2002 to November 2026 (log scale). The at-the-money BXM grew to US$456, the 2% OTM BXY to US$725 and the 30-delta BXMD to US$789, against US$1,174 for the S&amp;P 500 Total Return Index. <a href="images/m02-buywrite-growth.svg">SVG</a></figcaption></figure>
+<p>From 28 June 2002 to 30 November 2026, US$100 in the S&amp;P 500 Total Return Index grew to about US$1,174. BXM grew to US$456, BXY to US$725 and BXMD to US$789 <sup class="cite"><a href="#src-7">[7]</a></sup><sup class="cite"><a href="#src-8">[8]</a></sup>. Over this strongly rising period, selling calls further out of the money kept much more of the market's return. Earlier research on BXM, over a period with more sideways markets, found returns close to the index with about two-thirds of the volatility <sup class="cite"><a href="#src-9">[9]</a></sup>, and a later study by Israelov and Nielsen showed that a covered call is mostly a passive equity position plus a short volatility position, with the equity exposure falling just when the market rallies <sup class="cite"><a href="#src-10">[10]</a></sup>.</p>
+<h2 id="partial-and-conditional-overwriting">Partial and conditional overwriting</h2>
+<p>Few portfolio managers overwrite 100% of a holding. Common refinements:</p>
+<ul>
+<li><strong>Partial overwrites.</strong> Write calls on 25% to 50% of the shares. The portfolio keeps full participation on the uncovered part.</li>
+<li><strong>Conditional overwrites.</strong> Write only when implied volatility is high relative to its own history (for example, <strong>IV rank</strong> above 50, where IV rank places today's implied volatility within its 52-week range). The investor collects premium when it is richest and leaves the upside open when it is cheap.</li>
+<li><strong>Event filters.</strong> Skip single-stock calls that span an earnings date, or write further out of the money across one.</li>
+</ul>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> An investor owns 1,000 SPY shares bought at 680 and writes five 698 calls (half the holding) for 5.37, receiving US$2,685. If SPY finishes at 740, the shares gain US$60,000 and the five calls lose (740 − 698 − 5.37) × 500 = US$18,315, a net gain of US$41,685. With all ten contracts written, the gain is capped at (698 − 680 + 5.37) × 1,000 = US$23,370.</p>
+</blockquote>
+<figure><a href="images/m02-partial.png"><img src="images/m02-partial.png" alt="Partial overwriting" loading="lazy"></a><figcaption>Profit and loss on 1,000 SPY shares with 0%, 50% and 100% of the holding overwritten with 30-delta calls. The half-written position keeps half the upside above the strike. <a href="images/m02-partial.svg">SVG</a></figcaption></figure>
+<h2 id="what-the-investor-gives-up">What the investor gives up</h2>
+<ol>
+<li><strong>Capped upside.</strong> Gains above the strike belong to the call buyer. In strong years the gap to the index is large.</li>
+<li><strong>Path dependency.</strong> A covered call keeps almost the full downside of the shares. After a fall, the next call is written at a lower strike; if the market then rallies sharply, the portfolio is capped below where it started. The investor can lose on the way down and miss the recovery.</li>
+<li><strong>Assignment of core holdings.</strong> American-style calls on stocks and ETFs can be assigned before expiry, especially just before an ex-dividend date (Level 9, Module 4). A long-held share with a large unrealised gain can be called away, creating a tax event the investor did not plan.</li>
+</ol>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> If shares bought years ago are called away, the sale is a disposal for Australian capital gains tax purposes, with the timing set by when the contract to sell is formed. Rolling calls up and out to avoid assignment has its own costs. Model these outcomes with a registered tax agent before overwriting long-held positions.</p>
+<p><strong>Try it.</strong> Compare BXM, BXY and BXMD over any start date in the <a href="../tools/overlay-backtester.html">Cboe benchmark overlay explorer</a>.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>An overwriting program sells calls continuously against shares held, trading upside for premium.</li>
+<li>Index overwriting with SPY is covered; SPX or XSP calls against a share portfolio are treated as uncovered unless the account uses portfolio margin.</li>
+<li>Strikes set by delta (BXMD) or percentage (BXY) kept far more of the 2002 to 2026 bull market than at-the-money writing (BXM).</li>
+<li>Partial and conditional overwrites keep some upside and collect premium when it is richest.</li>
+<li>The costs are capped upside, path dependency and possible assignment of core holdings.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m02-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/overlay-backtester.html">&#9881; Cboe benchmark overlay explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Options Industry Council, <em>Covered Call (Buy-Write) strategy</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/covered-call-buy-write">https://www.optionseducation.org/strategies/all-strategies/covered-call-buy-write</a> (accessed 17 December 2026).</li><li id="src-2">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>SPX Index Options fact sheet (comparison of S&amp;P 500 option products)</em>, <a href="https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf">https://cdn.cboe.com/resources/spx/spx-fact-sheet.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>XSP Index Options fact sheet</em>, <a href="https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf">https://cdn.cboe.com/resources/xsp/XSP_Options_Fact_Sheet.pdf</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>Strategy-based Margin (Cboe Rule 10.3 summary)</em>, <a href="https://www.cboe.com/markets/us/options/margin/strategy-based-margin/">https://www.cboe.com/markets/us/options/margin/strategy-based-margin/</a> (accessed 17 December 2026).</li><li id="src-6">Cboe Global Indices, <em>Cboe BuyWrite Indices methodology (BXM, BXMD, BXY)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-7">Cboe Global Indices, <em>Daily index history files (BXM, BXMD, BXY, PUT, CMBO, PPUT, CLL, VXTH, BFLY, RXM, VIX), data to 16 December 2026</em>, <a href="https://www.cboe.com/us/indices/dashboard/bxm/">https://www.cboe.com/us/indices/dashboard/bxm/</a> (accessed 17 December 2026).</li><li id="src-8">S&amp;P Dow Jones Indices via Yahoo Finance, <em>S&amp;P 500 Total Return Index (^SP500TR) daily closes</em>, <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">https://finance.yahoo.com/quote/%5ESP500TR/history/</a> (accessed 17 December 2026).</li><li id="src-9">Robert E. Whaley, Journal of Derivatives 10(2), <em>Return and Risk of CBOE Buy Write Monthly Index (2002)</em>, <a href="https://doi.org/10.3905/jod.2002.319194">https://doi.org/10.3905/jod.2002.319194</a> (accessed 17 December 2026).</li><li id="src-10">Roni Israelov and Lars N. Nielsen, Financial Analysts Journal 71(6), <em>Covered Calls Uncovered (2015)</em>, <a href="https://doi.org/10.2469/faj.v71.n6.5">https://doi.org/10.2469/faj.v71.n6.5</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-01-the-portfolio-objective-framework/lesson.html">&larr; Module 1: The portfolio objective framework</a><a class="next" href="../module-03-put-writing-to-enter-positions/lesson.html">Module 3: Put writing to enter positions &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

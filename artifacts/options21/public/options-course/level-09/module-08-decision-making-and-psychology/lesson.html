@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8: Decision-making and psychology | Options21</title>
+<meta name="description" content="How loss aversion, the disposition effect, overconfidence and revenge trading distort options decisions — and how checklists, sizing and circuit breakers neutralise them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 9: Trade management, margin and risk</a> &rsaquo; Module 8</nav>
+<div class="kicker">Level 9: Trade management, margin and risk &middot; Module 8 of 9</div><h1>Decision-making and psychology</h1><p class="lede">How loss aversion, the disposition effect, overconfidence and revenge trading distort options decisions — and how checklists, sizing and circuit breakers neutralise them.</p><div class="meta"><span>About 16 minutes</span><span>Video 0:56</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain Kahneman and Tversky&#x27;s prospect theory and why loss aversion drives traders to hold losing short options</li><li>Recognise the disposition effect, overconfidence bias, revenge trading and outcome bias in live trading</li><li>Replace willpower with structural defences: checklists, GTC orders, small size and cool-off pauses</li><li>Separate decision quality from outcome luck when reviewing trades</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m08-poster.png" playsinline><track kind="captions" src="media/m08-captions.vtt" srclang="en" label="English" default><source src="media/m08-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m08-animation.mp4">Download the video</a>.</video><div class="vcap">Decision-making and psychology · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Markets do not test your maths as hard as they test your nervous system. Good traders do not have superhuman willpower — they build systems that protect them from predictable human biases.</p>
+<p>Kahneman and Tversky's prospect theory showed that losses hurt roughly twice as much as equivalent gains feel good. That asymmetry makes traders eager to lock in small winners early while gambling on losing positions in the hope of getting back to even.</p>
+<p>Add overconfidence after a winning streak — which tempts you to double contract size right before a regime change — and revenge trading after a bad stop-out, and a sound strategy quickly unravels.</p>
+<p>The fix is structural, not motivational: run a sixty-second pre-trade checklist, keep size small enough to sleep well, automate profit targets with G T C limit orders, and enforce a mandatory cool-off pause after drawdowns.</p>
+<p>Do not rely on willpower when money is on the line — rely on structure.</p></details></div><h2 id="why-smart-traders-break-their-own-rules">Why smart traders break their own rules</h2>
+<p>Most trading education focuses on formulas, Greeks and payoff diagrams — then assumes the trader will execute them like a robot. In reality, live money triggers evolutionary instincts that work <em>against</em> probabilistic trading. Knowing the Black-Scholes formula does not stop your heart rate from spiking when a short put spread gaps against you overnight.</p>
+<p>The solution is not trying harder to be "emotionless". The solution is <strong>structural</strong>: designing position sizes, checklists, automated orders and circuit breakers so that normal human emotions cannot cause permanent financial damage.</p>
+<h2 id="prospect-theory-and-loss-aversion">Prospect theory and loss aversion</h2>
+<p>In 1979, psychologists Daniel Kahneman and Amos Tversky published <strong>Prospect Theory</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>, demonstrating two findings that explain almost every bad options decision:</p>
+<ol>
+<li><strong>Loss aversion:</strong> The psychological pain of losing US$1,000 is roughly <strong>2 to 2.5 times</strong> as intense as the pleasure of gaining US$1,000.</li>
+<li><strong>Asymmetric risk attitude:</strong> People are <strong>risk-averse in gains</strong> (eager to grab a sure $300 now rather than risk losing it) and <strong>risk-seeking in losses</strong> (willing to take a dangerous gamble to avoid locking in a sure $1,000 loss).</li>
+</ol>
+<figure><a href="images/m08-prospect.png"><img src="images/m08-prospect.png" alt="Why losses hurt roughly twice as much as gains feel good" loading="lazy"></a><figcaption>Kahneman &amp; Tversky's prospect theory value function explains why traders cut winners early and hold losers too long. <a href="images/m08-prospect.svg">SVG</a></figcaption></figure>
+<p>In 1998, Terrance Odean documented this exact behaviour in real brokerage accounts and termed it the <strong>disposition effect</strong> <sup class="cite"><a href="#src-2">[2]</a></sup>. In options trading, the disposition effect is lethal because short options already have negative skew: grabbing small profits while refusing to cut losing short puts turns a modest statistical edge into a slow-motion blow-up.</p>
+<h2 id="five-behavioural-traps-and-their-structural-defences">Five behavioural traps and their structural defences</h2>
+<figure><a href="images/m08-biases.png"><img src="images/m08-biases.png" alt="Five behavioural traps and their structural defences" loading="lazy"></a><figcaption>Match each cognitive bias with an external rule rather than relying on willpower. <a href="images/m08-biases.svg">SVG</a></figcaption></figure>
+<ol>
+<li><strong>Loss aversion and the disposition effect.</strong> <em>Symptom:</em> cancelling your stop alert because "it is oversold and must bounce". <em>Defence:</em> write the exit trigger before entry, size small enough that taking the loss does not hurt emotionally, and accept that small losses are the normal cost of doing business.</li>
+<li><strong>Overconfidence after a winning streak.</strong> <em>Symptom:</em> ten straight profitable short put spreads in a quiet market convince you the strategy is "easy", so you triple contract size right before a Volmageddon-style regime shift. <em>Defence:</em> strict fixed-fraction sizing (Module 2) and a written rule prohibiting discretionary size increases mid-quarter.</li>
+<li><strong>Revenge trading.</strong> <em>Symptom:</em> immediately opening an oversized, off-plan trade to "win back" a painful loss before the close. <em>Defence:</em> a mandatory <strong>24-hour cool-off rule</strong> after any full-stop loss or any day exceeding your daily loss limit.</li>
+<li><strong>Outcome bias ("resulting").</strong> <em>Symptom:</em> praising a reckless, oversized trade because it happened to expire worthless, or abandoning a sound plan after two unlucky losses. <em>Defence:</em> grade every trade in your journal with a binary <strong>Process Score (Followed Plan: Yes / No)</strong> separate from dollar P&amp;L.</li>
+<li><strong>Action bias (boredom trading).</strong> <em>Symptom:</em> trading thin Tier-3 chains or low-volatility setups simply because cash is sitting idle. <em>Defence:</em> keep idle cash earning Treasury bill yields so doing nothing has a positive return.</li>
+</ol>
+<h2 id="the-60-second-pre-trade-checklist">The 60-second pre-trade checklist</h2>
+<figure><a href="images/m08-checklist.png"><img src="images/m08-checklist.png" alt="The 60-second pre-trade behavioural checklist" loading="lazy"></a><figcaption>Five fast yes/no gates that catch impulsive trades before capital is committed. <a href="images/m08-checklist.svg">SVG</a></figcaption></figure>
+<p>Surgeons and airline pilots use checklists not because they lack skill, but because checklists prevent preventable errors under fatigue or stress. Before transmitting any options order, answer five yes/no questions:</p>
+<ol>
+<li>Does this setup match my written trading plan?</li>
+<li>Is worst-case or stress-test risk within my 1%–2% per-trade limit and book heat cap?</li>
+<li>Is the bid-ask spread tight, with no surprise earnings or ex-dividend trap?</li>
+<li>Are my profit target, loss trigger and max-one-roll rule already written down?</li>
+<li>Am I calm, rested and trading for edge — not tired, frustrated or trying to recover a loss?</li>
+</ol>
+<p>If <em>any</em> answer is No, close the order ticket.</p>
+<h2 id="account-level-circuit-breakers">Account-level circuit breakers</h2>
+<p>Include an explicit <strong>circuit breaker</strong> in your trading plan:
+- <strong>Level 1 (−5% monthly drawdown):</strong> Automatically cut new position size in half for the rest of the month.
+- <strong>Level 2 (−10% monthly drawdown):</strong> Stop opening new trades for one full week; audit every trade in your journal for sizing errors, correlation concentration or regime mismatch before resuming at reduced size.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Fatigue is a major hidden bias for Australian traders watching US markets late at night in AWST. Never make discretionary adjustments at 2:00 am Perth time — prepare orders and alerts during the day, place GTC limit targets, and let your written rules do the work overnight.</p>
+</blockquote>
+<h2 id="building-a-sustainable-trading-routine">Building a sustainable trading routine</h2>
+<p>Behavioural errors spike when trading competes with daily work, family stress or lack of sleep. Three simple habits protect decision quality over years:
+- <strong>Separate analysis time from market hours.</strong> Scan chains, calculate position sizes and write down order prices while the market is closed.
+- <strong>Limit screen watching.</strong> Checking P&amp;L every five minutes amplifies loss aversion and tempts mid-trade tinkering; check positions at fixed scheduled times (or rely on price alerts).
+- <strong>Keep risk genuinely small.</strong> The single fastest cure for trading anxiety is cutting contract size in half — when a full stop-out is only 0.5%–1% of equity, following your written rules becomes effortless.</p>
+<h2 id="external-accountability">External accountability</h2>
+<p>Even experienced traders benefit from external accountability: sharing your one-page written plan and monthly process-score summary with a trusted peer or study group makes it much harder to rationalise breaking your own rules. Simply knowing you will have to explain an off-plan trade at the end of the month stops most impulsive clicks before they happen.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Prospect theory explains why losses hurt roughly twice as much as gains feel good, driving traders to cut winners early and hold losers too long.</li>
+<li>Guard against overconfidence after winning streaks, revenge trading after losses, outcome bias and boredom trading.</li>
+<li>Replace willpower with structure: small fixed-fraction sizing, a 60-second pre-trade checklist, GTC orders and account-level drawdown circuit breakers.</li>
+<li>Never make discretionary trading decisions while fatigued late at night.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m08-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/position-sizer.html">&#9881; Position sizer & Kelly calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Daniel Kahneman and Amos Tversky, Econometrica 47(2), <em>Prospect Theory: An Analysis of Decision under Risk (1979)</em>, <a href="https://doi.org/10.2307/1914185">https://doi.org/10.2307/1914185</a> (accessed 18 December 2026).</li><li id="src-2">Terrance Odean, Journal of Finance 53(5), <em>Are Investors Reluctant to Realize Their Losses? (1998)</em>, <a href="https://doi.org/10.1111/0022-1082.00072">https://doi.org/10.1111/0022-1082.00072</a> (accessed 18 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-07-risk-management-of-a-book/lesson.html">&larr; Module 7: Risk management of a book</a><a class="next" href="../module-09-record-keeping-and-performance-review/lesson.html">Module 9: Record-keeping and performance review &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

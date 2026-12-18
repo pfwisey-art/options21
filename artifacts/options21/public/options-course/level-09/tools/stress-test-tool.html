@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio book stress-test tool — Options21 US Options Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined from the Options21 course stylesheet so the page is self-contained */
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+/* Layout for the .wrap / .crumb / .eyebrow markup used on these pages (site.css defines main/.crumbs/.kicker) */
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.crumb{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1);margin-bottom:18px}.crumb a{color:var(--g1)}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--teal)}
+</style>
+<style>
+.tool-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start;margin:18px 0}
+@media(max-width:860px){.tool-grid{grid-template-columns:1fr}}
+.panel{background:var(--panel,#111827);border:1px solid var(--border,#1f2937);border-radius:10px;padding:18px;margin-bottom:16px}
+.panel h2,.panel h3{margin-top:0;font-size:1.05rem;color:var(--gold,#e0b457)}
+.field{margin:10px 0}
+.field label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted,#9ca3af);margin-bottom:4px}
+.field label span.val{color:var(--text,#f3f4f6);font-family:var(--mono,monospace);font-weight:600}
+.field input[type=number],.field select{width:100%;box-sizing:border-box;background:#0b1120;color:#f3f4f6;border:1px solid #334155;border-radius:6px;padding:7px 9px;font-family:var(--mono,monospace);font-size:.9rem}
+.field input[type=range]{width:100%;accent-color:#e0b457}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:11px 12px}
+.kpi .lbl{font-size:.74rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em}
+.kpi .num{font-family:var(--mono,monospace);font-size:1.18rem;font-weight:700;color:#f8fafc;margin-top:3px}
+.kpi .sub{font-size:.75rem;color:#94a3b8;margin-top:2px}
+.svg-wrap{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:10px;margin-bottom:14px}
+.svg-wrap svg{width:100%;height:auto;display:block}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{background:#1e293b;color:#f3f4f6;border:1px solid #334155;border-radius:6px;padding:6px 11px;font-size:.82rem;cursor:pointer}
+.btn:hover,.btn.active{background:#e0b457;color:#0b1120;border-color:#e0b457;font-weight:600}
+table.tbl{width:100%;border-collapse:collapse;font-size:.82rem;font-family:var(--mono,monospace)}
+table.tbl th,table.tbl td{padding:7px 8px;border-bottom:1px solid #1e293b;text-align:right}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left;font-family:inherit}
+table.tbl th{color:#e0b457;font-weight:600}
+.pos{color:#34d399}.neg{color:#f87171}.warn{color:#fbbf24}
+.hm td{text-align:center;font-weight:600;border:1px solid #0b1120}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../../index.html">Course</a> / <a href="../index.html">Level 9: Trade management, margin and risk</a> / <span>Portfolio book stress-test tool</span></nav>
+<header><p class="eyebrow">Level 9 · Interactive tool</p><h1>Portfolio book stress-test tool</h1><p class="lede">Stress-test a multi-position US options book across simultaneous Spot and Implied Volatility shocks, including real historical presets from 2008, 2018, 2020 and 2024.</p></header>
+
+<div class="tool-grid">
+  <div class="panel">
+    <h2>Book &amp; crisis presets</h2>
+    <div class="field"><label>Account equity (US$)<span class="val" id="v-eq">$250,000</span></label>
+      <input type="number" id="eq" value="250000" min="10000" step="10000"></div>
+    <div class="field"><label>SPY spot price (US$)<span class="val" id="v-sp">$680</span></label>
+      <input type="number" id="sp" value="680" min="100" step="5"></div>
+    <div class="field"><label>Base implied volatility (%)<span class="val" id="v-iv">16%</span></label>
+      <input type="range" id="iv" min="8" max="40" step="1" value="16"></div>
+    <h3>Book positions (SPY-equivalent)</h3>
+    <div class="field"><label>Long shares (SPY-equiv)<span class="val" id="v-sh">200</span></label>
+      <input type="number" id="sh" value="200" step="50"></div>
+    <div class="field"><label>Short 30d 5%-OTM puts (lots)<span class="val" id="v-spu">5</span></label>
+      <input type="number" id="spu" value="5" min="0" max="50" step="1"></div>
+    <div class="field"><label>Long 30d 12%-OTM protective puts (lots)<span class="val" id="v-lpu">3</span></label>
+      <input type="number" id="lpu" value="3" min="0" max="50" step="1"></div>
+    <div class="field"><label>Short 30d 5%-OTM calls (lots)<span class="val" id="v-sca">2</span></label>
+      <input type="number" id="sca" value="2" min="0" max="50" step="1"></div>
+    <h3>Historical crisis shock</h3>
+    <div class="btn-row" id="cbtns">
+      <button class="btn active" data-s="-15" data-v="20">Custom (-15% / +20v)</button>
+      <button class="btn" data-s="-41.1" data-v="59.5">2008 GFC</button>
+      <button class="btn" data-s="-10.2" data-v="26.2">Feb 2018 Volmageddon</button>
+      <button class="btn" data-s="-33.9" data-v="68.3">Mar 2020 COVID</button>
+      <button class="btn" data-s="-8.5" data-v="25.5">Aug 2024 VIX Spike</button>
+    </div>
+  </div>
+  <div>
+    <div class="kpis" id="kpis"></div>
+    <div class="panel" style="overflow-x:auto">
+      <h3>2D Spot &times; Implied Volatility Stress Matrix (P&amp;L in US$)</h3>
+      <table class="tbl hm" id="hmtbl"></table>
+      <p style="font-size:.78rem;color:#94a3b8;margin-top:10px">Re-prices every leg simultaneously via Black-Scholes (T = 25/365, r = 3.9%, q = 1.1%). Crisis presets use real Cboe VIX &amp; S&amp;P 500 peak shocks.</p>
+    </div>
+  </div>
+</div>
+<div class="disclaimer"><strong>General information only.</strong> Options21 Pty Ltd (AFSL 247412) provides general financial product advice and financial markets education only. This tool is for educational illustration only and does not replace your broker's official margin or risk calculations, which may apply stricter house requirements. Options involve risk and are not suitable for all investors.</div><p class="pager"><a href="../index.html">&larr; Back to Level 9</a></p>
+</div>
+<script>
+
+function normCdf(x){
+  var a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  var sign=x<0?-1:1; x=Math.abs(x)/Math.sqrt(2);
+  var t=1/(1+p*x);
+  var y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return 0.5*(1+sign*y);
+}
+function bs(S,K,T,r,q,v,isCall){
+  if(T<=0) return isCall?Math.max(0,S-K):Math.max(0,K-S);
+  var d1=(Math.log(S/K)+(r-q+0.5*v*v)*T)/(v*Math.sqrt(T));
+  var d2=d1-v*Math.sqrt(T);
+  return isCall ? S*Math.exp(-q*T)*normCdf(d1)-K*Math.exp(-r*T)*normCdf(d2)
+                : K*Math.exp(-r*T)*normCdf(-d2)-S*Math.exp(-q*T)*normCdf(-d1);
+}
+function fmt$(n){return (n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");}
+var curShock={s:-15, v:20, name:"Custom (-15% / +20v)"};
+
+document.querySelectorAll("#cbtns .btn").forEach(function(b){
+  b.addEventListener("click",function(){
+    document.querySelectorAll("#cbtns .btn").forEach(function(x){x.classList.remove("active");});
+    b.classList.add("active");
+    curShock={s:+b.dataset.s, v:+b.dataset.v, name:b.textContent};
+    calc();
+  });
+});
+
+function calc(){
+  var eq=+document.getElementById("eq").value||250000;
+  var S0=+document.getElementById("sp").value||680;
+  var iv0=+document.getElementById("iv").value/100;
+  var sh=+document.getElementById("sh").value||0;
+  var spu=+document.getElementById("spu").value||0;
+  var lpu=+document.getElementById("lpu").value||0;
+  var sca=+document.getElementById("sca").value||0;
+  var r=0.039, q=0.011, T0=30/365, T1=25/365;
+
+  document.getElementById("v-eq").textContent=fmt$(eq);
+  document.getElementById("v-sp").textContent="$"+S0;
+  document.getElementById("v-iv").textContent=Math.round(iv0*100)+"%";
+  document.getElementById("v-sh").textContent=sh;
+  document.getElementById("v-spu").textContent=spu;
+  document.getElementById("v-lpu").textContent=lpu;
+  document.getElementById("v-sca").textContent=sca;
+
+  var Ksp=S0*0.95, Klp=S0*0.88, Ksc=S0*1.05;
+  var pSp0=bs(S0,Ksp,T0,r,q,iv0,false), pLp0=bs(S0,Klp,T0,r,q,iv0+0.03,false), cSc0=bs(S0,Ksc,T0,r,q,Math.max(0.05,iv0-0.01),true);
+
+  function bookPnl(dsPct, dvPts){
+    var S1=S0*(1+dsPct/100), iv1=Math.max(0.05, iv0+dvPts/100);
+    var pSh = sh * (S1 - S0);
+    var p1 = -spu * 100 * (bs(S1,Ksp,T1,r,q,iv1,false) - pSp0);
+    var p2 =  lpu * 100 * (bs(S1,Klp,T1,r,q,iv1+0.03,false) - pLp0);
+    var p3 = -sca * 100 * (bs(S1,Ksc,T1,r,q,Math.max(0.05,iv1-0.01),true) - cSc0);
+    return pSh + p1 + p2 + p3;
+  }
+
+  var shockPnl = bookPnl(curShock.s, curShock.v);
+  var shockPct = shockPnl / eq * 100;
+  var vega1 = bookPnl(0, 1) - bookPnl(0, 0);
+  var delta1 = (bookPnl(1, 0) - bookPnl(-1, 0)) / (2 * 0.01 * S0);
+
+  var cards=[
+    [curShock.name, fmt$(shockPnl), (shockPct>=0?"+":"")+shockPct.toFixed(1)+"% of equity"],
+    ["Post-shock equity", fmt$(eq+shockPnl), (eq+shockPnl<eq*0.7?"Severe drawdown!":"Survivable")],
+    ["Book delta (SPY sh)", (delta1>=0?"+":"")+Math.round(delta1), "Dollar delta "+fmt$(delta1*S0)],
+    ["Book vega (+1 IV pt)", fmt$(vega1), (vega1/eq*100).toFixed(2)+"% equity per vol pt"]
+  ];
+  document.getElementById("kpis").innerHTML=cards.map(function(x){
+    return '<div class="kpi"><div class="lbl">'+x[0]+'</div><div class="num">'+x[1]+'</div><div class="sub">'+x[2]+'</div></div>';
+  }).join("");
+
+  var spots=[-25,-20,-15,-10,-5,0,5,10,15];
+  var ivs=[-4,0,5,10,20,30];
+  var hdr='<thead><tr><th>IV \\ Spot</th>'+spots.map(function(s){return '<th>'+(s>0?"+":"")+s+'%</th>';}).join("")+'</tr></thead>';
+  var body='<tbody>'+ivs.map(function(v){
+    return '<tr><th>'+(v>0?"+":"")+v+' vol</th>'+spots.map(function(s){
+      var val=bookPnl(s,v), pct=val/eq*100;
+      var bg = pct<-20?"#7f1d1d":pct<-10?"#991b1b":pct<-3?"#7c2d12":pct<0?"#451a03":pct<3?"#064e3b":"#065f46";
+      return '<td style="background:'+bg+';color:#f8fafc">'+fmt$(val)+'</td>';
+    }).join("")+'</tr>';
+  }).join("")+'</tbody>';
+  document.getElementById("hmtbl").innerHTML=hdr+body;
+}
+document.querySelectorAll("input").forEach(function(el){el.addEventListener("input",calc);});
+calc();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Margin and collateral | Options21</title>
+<meta name="description" content="Current US options margin rules under Regulation T, FINRA Rule 4210 and Cboe Rule 10.3 — including strategy-based formulas, Portfolio Margin valuation points, and FINRA&#x27;s 4 June 2026 intraday margin framework.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 9: Trade management, margin and risk</a> &rsaquo; Module 5</nav>
+<div class="kicker">Level 9: Trade management, margin and risk &middot; Module 5 of 9</div><h1>Margin and collateral</h1><p class="lede">Current US options margin rules under Regulation T, FINRA Rule 4210 and Cboe Rule 10.3 — including strategy-based formulas, Portfolio Margin valuation points, and FINRA&#x27;s 4 June 2026 intraday margin framework.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:20</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate Regulation T / FINRA 4210 margin for uncovered equity and index options, spreads, straddles, covered calls and LEAPS</li><li>Explain how Portfolio Margin (FINRA 4210(g)) calculates risk across +6%/-8%, +/-10% and +/-15% stress points</li><li>Summarise FINRA&#x27;s 4 June 2026 intraday margin rules replacing the former Pattern Day Trader $25,000 rule</li><li>Manage margin expansion and avoid forced broker liquidation during volatility spikes</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m05-poster.png" playsinline><track kind="captions" src="media/m05-captions.vtt" srclang="en" label="English" default><source src="media/m05-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m05-animation.mp4">Download the video</a>.</video><div class="vcap">Margin and collateral · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>In US options trading, margin is not a loan you draw on a short option — it is the collateral your broker holds to ensure you can cover your obligation. Knowing the exact rules keeps you from being liquidated at the bottom of a sell-off.</p>
+<p>Under strategy-based Regulation T and FINRA Rule 4210, an uncovered equity put requires one hundred per cent of premium plus twenty per cent of the underlying minus the out-of-the-money amount, with a ten per cent floor. Broad-based index options like SPX use fifteen per cent. Portfolio margin models the actual loss at a minus eight per cent index move, often cutting margin sharply for hedged books.</p>
+<p>Defined-risk credit spreads only require their maximum loss. Straddles require the greater side plus the other side's premium. Long options with more than nine months to expiry are seventy-five per cent marginable.</p>
+<p>You need at least two thousand dollars of equity to use margin, and firms must set at least one hundred thousand dollars for portfolio margin. From the fourth of June twenty twenty-six, FINRA replaced the old twenty-five-thousand-dollar pattern day trader rule with intraday margin requirements, with firms transitioning through October twenty twenty-seven.</p>
+<p>Remember: margin expands fastest right when your equity falls. Keep utilization conservative so you control your exits, not the broker's risk desk.</p></details></div><h2 id="what-options-margin-actually-is">What options margin actually is</h2>
+<p>When you buy shares on margin, you borrow money from your broker and pay interest. When you sell an option, you are not borrowing cash — <strong>options margin is performance collateral</strong> held to guarantee you can meet assignment or close-out obligations <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<p>In the United States, minimum margin rules are set by the Federal Reserve's <strong>Regulation T</strong> (initial margin), <strong>FINRA Rule 4210</strong> (maintenance and portfolio margin), and <strong>Cboe Rule 10.3</strong> <sup class="cite"><a href="#src-3">[3]</a></sup>. Individual brokers can — and frequently do — enforce stricter <strong>house margin requirements</strong>, especially on volatile stocks or ahead of major events.</p>
+<h2 id="strategy-based-margin-regulation-t-finra-4210-cboe-103">Strategy-based margin (Regulation T / FINRA 4210 / Cboe 10.3)</h2>
+<figure><a href="images/m05-rules-table.png"><img src="images/m05-rules-table.png" alt="US options margin rules at a glance" loading="lazy"></a><figcaption>Summary of current US strategy-based and portfolio margin requirements. <a href="images/m05-rules-table.svg">SVG</a></figcaption></figure>
+<h3 id="uncovered-naked-equity-options">Uncovered (naked) equity options</h3>
+<p>For each short uncovered equity call or put, the requirement is the <strong>greater</strong> of:
+1. <strong>100% of current option premium + 20% of underlying value − OTM amount</strong>, or
+2. <strong>100% of current option premium + 10% of underlying value (for calls) or 10% of strike price (for puts)</strong>.</p>
+<h3 id="uncovered-broad-based-index-options-spx-xsp">Uncovered broad-based index options (SPX, XSP)</h3>
+<p>Because broad-based indices diversify away single-stock gap risk, the main percentage drops from 20% to <strong>15%</strong>:
+1. <strong>100% of current option premium + 15% of index value − OTM amount</strong>, or
+2. <strong>100% of current option premium + 10% of index value (calls) or 10% of strike (puts)</strong>.</p>
+<p><strong>Worked example.</strong> SPY trades at US$680.00. You sell 1 uncovered 30-day $646 put (5% OTM, OTM amount = $34.00) for US$4.20.
+- Equity formula (20%): $4.20 + (0.20 × $680) − $34.00 = $4.20 + $136.00 − $34.00 = <strong>$106.20/sh (US$10,620)</strong>.
+- Equity minimum (10% of strike): $4.20 + (0.10 × $646) = <strong>$68.80/sh (US$6,880)</strong>.
+- Requirement = <strong>US$10,620</strong> per contract (proceeds of $420 from selling the put apply towards this amount, so net buying-power reduction is <strong>$10,200</strong>).
+- On a broad-based index at the same level (15% factor), the main formula drops to $4.20 + $102.00 − $34.00 = <strong>$72.20/sh (US$7,220)</strong>, a 32% lower requirement.</p>
+<h3 id="defined-risk-spreads-straddles-covered-calls-and-leaps">Defined-risk spreads, straddles, covered calls and LEAPS</h3>
+<ul>
+<li><strong>Credit vertical spreads:</strong> Requirement equals the <strong>maximum loss</strong> — <strong>(spread width − net credit) × 100</strong> (with proceeds applied). No uncovered formula applies because the long wing caps risk.</li>
+<li><strong>Debit spreads and short-dated long options (&lt;= 9 months):</strong> Must be <strong>paid in full</strong> (100% requirement).</li>
+<li><strong>Long LEAPS (&gt; 9 months to expiry):</strong> Marginable up to <strong>25% loan value</strong> (75% initial and maintenance requirement) <sup class="cite"><a href="#src-2">[2]</a></sup>.</li>
+<li><strong>Short straddles and strangles:</strong> Requirement on the <strong>greater side</strong> (call or put) <strong>plus 100% of the premium</strong> of the other side, because only one side can finish in the money.</li>
+<li><strong>Covered calls:</strong> No separate margin on the short call when the shares are held; standard stock margin applies (50% Reg T initial, 25% FINRA maintenance), with the stock valued at the <strong>lower of market value or call strike</strong> for maintenance purposes.</li>
+</ul>
+<h2 id="minimum-equity-and-finras-june-2026-intraday-margin-update">Minimum equity and FINRA's June 2026 intraday margin update</h2>
+<ul>
+<li><strong>Margin minimum:</strong> FINRA Rule 4210 requires at least <strong>US$2,000</strong> in equity to trade on margin.</li>
+<li><strong>Intraday margin replacing Pattern Day Trader (PDT):</strong> Effective <strong>4 June 2026</strong> (with a firm transition window running to <strong>20 October 2027</strong>), FINRA replaced the former Pattern Day Trader rule and its fixed <strong>US$25,000</strong> minimum equity threshold with <strong>intraday margin requirements</strong> <sup class="cite"><a href="#src-4">[4]</a></sup>. Under the new framework, intraday buying power is governed by risk-based intraday margin rather than the old four-day-trades-in-five-days trigger; repeated intraday margin deficits can still lead to account restrictions of up to 90 days. Check your specific broker's transition date and house intraday rules.</li>
+</ul>
+<h2 id="portfolio-margin-finra-rule-4210g">Portfolio Margin (FINRA Rule 4210(g))</h2>
+<figure><a href="images/m05-margin-compare.png"><img src="images/m05-margin-compare.png" alt="Strategy-based Reg T vs Portfolio Margin" loading="lazy"></a><figcaption>Comparing Reg T equity, Reg T broad index and Portfolio Margin requirements across OTM strikes. <a href="images/m05-margin-compare.svg">SVG</a></figcaption></figure>
+<p><strong>Portfolio Margin (PM)</strong> replaces fixed strategy-by-strategy formulas with a <strong>risk-based stress model</strong> (OCC's TIMS methodology) across all correlated positions in a product group <sup class="cite"><a href="#src-2">[2]</a></sup>:</p>
+<ul>
+<li><strong>High-capitalisation broad-based indices (e.g. SPX, SPY, QQQ):</strong> Positions are re-valued across 10 equidistant price points from <strong>−8% to +6%</strong>.</li>
+<li><strong>Non-high-cap broad-based indices:</strong> <strong>−10% to +10%</strong>.</li>
+<li><strong>Individual equities and narrow-based ETFs:</strong> <strong>−15% to +15%</strong> (brokers frequently widen this to ±20%–30% for volatile stocks).</li>
+<li><strong>Minimum per contract:</strong> <strong>$0.375 × multiplier</strong> ($37.50 per standard 100-share contract).</li>
+<li><strong>Eligibility:</strong> FINRA interpretations require firms to set a minimum equity of <strong>at least US$100,000</strong> (for firms with full real-time intraday monitoring; $150,000–$500,000 where monitoring is partial) plus options approval and a risk exam.</li>
+</ul>
+<p>Because PM nets offsetting hedges across the whole account, a hedged portfolio can see 50%–75% lower margin requirements than Reg T. <strong>The catch:</strong> lower margin permits far higher notional leverage, which means a sharp gap beyond the stress band can trigger rapid, severe margin calls.</p>
+<h2 id="margin-expansion-and-forced-liquidation">Margin expansion and forced liquidation</h2>
+<figure><a href="images/m05-expansion.png"><img src="images/m05-expansion.png" alt="Why margin requirements expand right when equity falls" loading="lazy"></a><figcaption>During a sell-off, OTM short puts move ITM and IV rises — expanding margin just as account equity drops. <a href="images/m05-expansion.svg">SVG</a></figcaption></figure>
+<p>The most dangerous feature of options margin is <strong>pro-cyclical expansion</strong>:
+1. Market drops −10% and implied volatility jumps.
+2. Your out-of-the-money short puts lose their OTM deduction and their mark-to-market premium triples.
+3. Maintenance margin jumps while your account equity drops — a <strong>double squeeze</strong> that triggers a <strong>margin call</strong>.
+4. Under US margin agreements, brokers are <strong>not required</strong> to wait for you to wire funds; their risk desk can liquidate positions immediately at market prices, locking in losses at the worst possible moment.</p>
+<p><strong>Practical rule:</strong> Keep Reg T margin utilisation under <strong>30%–50%</strong> (and Portfolio Margin utilisation under <strong>20%–35%</strong>) in calm markets, and hold excess cash in T-bills or money-market funds (note: Treasury bills typically receive ~90%–99% collateral value depending on maturity and broker).</p>
+<p><strong>Try it.</strong> Open the <strong>US options margin calculator</strong> tool to compute exact Reg T and approximate Portfolio Margin requirements for uncovered calls/puts, spreads, straddles, covered calls and LEAPS.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>US options margin is collateral governed by Regulation T, FINRA Rule 4210 and Cboe Rule 10.3; broker house rules can be stricter.</li>
+<li>Uncovered equity options use 20%/10% factors; broad-based indices use 15%/10%; credit spreads require max loss; LEAPS &gt;9 months are 75% marginable.</li>
+<li>FINRA replaced the old $25,000 PDT rule with intraday margin rules effective 4 June 2026 (transition to 20 October 2027).</li>
+<li>Portfolio Margin (4210(g)) stresses positions across +6%/−8%, ±10% or ±15% (min $37.50/contract; firm equity min &gt;= $100,000).</li>
+<li>Margin expands right when equity falls; keep a wide excess-liquidity buffer so you never face forced liquidation.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m05-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/margin-calculator.html">&#9881; US options margin calculator (Reg T & PM)</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Board of Governors of the Federal Reserve System, <em>Regulation T (12 CFR Part 220) — Credit by Brokers and Dealers</em>, <a href="https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-220">https://www.ecfr.gov/current/title-12/chapter-II/subchapter-A/part-220</a> (accessed 18 December 2026).</li><li id="src-2">FINRA, <em>FINRA Rule 4210 — Margin Requirements (including 4210(g) Portfolio Margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 18 December 2026).</li><li id="src-3">Cboe Options Exchange, <em>Cboe Rule 10.3 — Strategy-Based Margin Requirements</em>, <a href="https://www.cboe.com/us/options/regulation/rule_book/">https://www.cboe.com/us/options/regulation/rule_book/</a> (accessed 18 December 2026).</li><li id="src-4">FINRA, <em>Intraday Margin Requirements Replacing Pattern Day Trader Rules (effective 4 June 2026, transition to 20 October 2027)</em>, <a href="https://www.finra.org/rules-guidance/notices">https://www.finra.org/rules-guidance/notices</a> (accessed 18 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-04-assignment-dividend-and-expiry-management/lesson.html">&larr; Module 4: Assignment, dividend and expiry management</a><a class="next" href="../module-06-liquidity-and-execution/lesson.html">Module 6: Liquidity and execution &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7: Concentrated positions | Options21</title>
+<meta name="description" content="Protecting a large single holding, such as employee shares, an inheritance or a founder&#x27;s stake, with collars and staged hedging, and the assignment, liquidity and tax issues that come with them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 8: Options in investment portfolios</a> &rsaquo; Module 7</nav>
+<div class="kicker">Level 8: Options in investment portfolios &middot; Module 7 of 11</div><h1>Concentrated positions</h1><p class="lede">Protecting a large single holding, such as employee shares, an inheritance or a founder&#x27;s stake, with collars and staged hedging, and the assignment, liquidity and tax issues that come with them.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:06</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain why a concentrated holding carries risk that diversification would remove</li><li>Construct a zero-cost collar and read the floor and cap</li><li>Design a staged hedging plan in tranches</li><li>Identify assignment, liquidity and tax issues in collaring a concentrated position</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m07-poster.png" playsinline><track kind="captions" src="media/m07-captions.vtt" srclang="en" label="English" default><source src="media/m07-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m07-animation.mp4">Download the video</a>.</video><div class="vcap">Collaring a concentrated holding · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Twenty thousand Nvidia shares at one hundred and eighty dollars is three point six million dollars in one company. Concentrated holdings like this come from employee share plans, inheritances and founders' stakes.</p>
+<p>The risks are obvious: a single company can halve in value. But selling may realise a large capital gain, and employees may face trading blackouts.</p>
+<p>A collar protects the holding without selling it. Buy a put to set a floor, and sell a call to pay for it, setting a cap.</p>
+<p>Here, a one-year one hundred and sixty put sets a floor of three point two million dollars, paid for by selling a two hundred and ten call. The net premium is close to zero.</p>
+<p>Many holders hedge in stages, collaring a third of the position at a time, which spreads the risk of choosing strikes at a bad moment.</p>
+<p>Watch for early assignment on the short calls, which can force a taxable sale, and for liquidity: large positions may need several strikes or FLEX options.</p>
+<p>A collar does not solve concentration. It buys time to diversify on your own terms.</p></details></div><h2 id="why-concentration-needs-special-treatment">Why concentration needs special treatment</h2>
+<p>A <strong>concentrated position</strong> is a single holding large enough that its own fortunes, rather than the market's, drive the investor's wealth. It often arises for good reasons: employee shares and options accumulated over a career, an inheritance, a founder's stake, or one early investment that grew. Single stocks routinely fall far more than the market; a diversified index spreads that <strong>idiosyncratic risk</strong> across hundreds of companies, a concentrated holding does not.</p>
+<p>Three things make the obvious answer (sell and diversify) hard:</p>
+<ul>
+<li><strong>Tax.</strong> Shares held for years may carry a large unrealised capital gain.</li>
+<li><strong>Restrictions.</strong> Employees and directors face trading blackouts, lock-ups and employer approval rules; some cannot trade options on their employer's shares at all.</li>
+<li><strong>Attachment.</strong> Investors often believe in the company and do not want to give up the upside.</li>
+</ul>
+<p>Options cannot remove these constraints, but they can limit the downside while the investor diversifies in an orderly way <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="the-collar">The collar</h2>
+<p>A <strong>collar</strong> combines the holding with a long put (the floor) and a short call (the cap). A <strong>zero-cost collar</strong> chooses strikes so the call premium pays for the put <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> An investor holds 20,000 NVDA shares at US$180, worth <strong>US$3.6 million</strong> (illustrative, not market data). One-year options are priced with Black-Scholes at r 3.9%, with implied volatility of 50.4% for the 160 put and 41.5% for the 210 call, reflecting the usual skew in which downside puts carry higher volatility than upside calls.</p>
+<ul>
+<li><strong>Buy 200 one-year 160 puts</strong> at 21.75: cost US$435,000.</li>
+<li><strong>Sell 200 one-year 210 calls</strong> at 21.58: receive US$431,600.</li>
+<li><strong>Net cost: US$3,467</strong>, about 0.1% of the holding's value.</li>
+</ul>
+<p>For the next year, the holding is worth at least 160 × 20,000 = <strong>US$3.2 million</strong> and at most 210 × 20,000 = <strong>US$4.2 million</strong>, before the small net premium.</p>
+</blockquote>
+<figure><a href="images/m07-collar.png"><img src="images/m07-collar.png" alt="A zero-cost collar on a concentrated holding" loading="lazy"></a><figcaption>Value of 20,000 NVDA shares in one year, unhedged and with a 160/210 zero-cost collar. Value is held between a US$3.2 million floor and a US$4.2 million cap. <a href="images/m07-collar.svg">SVG</a></figcaption></figure>
+<h2 id="the-floor-cap-trade-off">The floor-cap trade-off</h2>
+<p>At zero net cost, a higher floor forces a lower cap. Using the same illustrative volatility assumptions, one-year zero-cost collars on NVDA at 180 run from a 130 floor with a cap near 237, to a 175 floor with a cap near 196.</p>
+<table>
+<thead>
+<tr>
+<th>Floor (put strike)</th>
+<th>130</th>
+<th>140</th>
+<th>150</th>
+<th>160</th>
+<th>170</th>
+<th>175</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Floor as % of price</td>
+<td>72%</td>
+<td>78%</td>
+<td>83%</td>
+<td>89%</td>
+<td>94%</td>
+<td>97%</td>
+</tr>
+<tr>
+<td>Zero-cost cap (call strike)</td>
+<td>236.8</td>
+<td>227.5</td>
+<td>218.4</td>
+<td>209.5</td>
+<td>200.7</td>
+<td>196.3</td>
+</tr>
+<tr>
+<td>Cap as % of price</td>
+<td>132%</td>
+<td>126%</td>
+<td>121%</td>
+<td>116%</td>
+<td>112%</td>
+<td>109%</td>
+</tr>
+</tbody>
+</table>
+<figure><a href="images/m07-frontier.png"><img src="images/m07-frontier.png" alt="The zero-cost collar trade-off" loading="lazy"></a><figcaption>Each point is a one-year zero-cost collar on NVDA at 180. Raising the floor from 72% to 97% of today's price pulls the cap down from 132% to 109%. <a href="images/m07-frontier.svg">SVG</a></figcaption></figure>
+<p>Choose the floor first, from the loss the investor cannot afford, and accept the cap it implies. Choosing the cap first tends to leave too little protection.</p>
+<h2 id="staged-hedging">Staged hedging</h2>
+<p>Putting the whole collar on in one day concentrates a second risk: the strikes and volatility on that day. <strong>Staged hedging</strong> collars the holding in tranches, for example a third now, a third in three months and a third in six, and staggers the expiries so the tranches roll at different times. The investor can also combine collars with a planned sale schedule, selling a tranche each year as the collars expire.</p>
+<figure><a href="images/m07-staged.png"><img src="images/m07-staged.png" alt="Staged hedging" loading="lazy"></a><figcaption>Collaring a concentrated holding in three tranches spreads the timing risk of the strikes and makes it easier to sell in stages. <a href="images/m07-staged.svg">SVG</a></figcaption></figure>
+<h2 id="practical-issues">Practical issues</h2>
+<ul>
+<li><strong>Early assignment of the short calls.</strong> NVDA options are American-style. If the shares rise well above the cap, the calls can be assigned, forcing a sale of shares with a large gain. Plan whether to let that happen or to roll the calls up and out, which costs money.</li>
+<li><strong>Liquidity and size.</strong> 200 contracts in a single strike is large for some stocks. Split across strikes and expiries, work orders patiently (Level 9, Module 6), or use <strong>FLEX options</strong>, which allow custom strikes and dates on Cboe <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+<li><strong>Margin.</strong> A collar whose calls are covered by the shares needs no margin on the call; the put is paid in full. Brokers' treatment of collars on restricted shares varies.</li>
+<li><strong>Employer rules.</strong> Many companies prohibit employees and directors from hedging their own shares. Check the share plan and trading policy first.</li>
+<li><strong>Dividends.</strong> Expected dividends lower call prices and raise put prices, so a dividend-paying stock tends to need a lower cap for the same floor.</li>
+</ul>
+<h2 id="rolling-and-managing-a-collar-near-expiry">Rolling and managing a collar near expiry</h2>
+<p>A collar is rarely a single trade left to expire untouched. Three outcomes arise as expiry approaches:</p>
+<ul>
+<li><strong>The share finishes between the strikes.</strong> Both options expire worthless. The holder keeps the shares and decides whether to sell a planned tranche, leave them unhedged, or write a new collar for the next period.</li>
+<li><strong>The share finishes below the put strike.</strong> The put can be exercised to sell the shares at the floor, or closed for its intrinsic value to keep the shares while collecting the cash offset — a choice that depends on whether the holder wants to reduce the position or keep deferring tax.</li>
+<li><strong>The share finishes above the call strike.</strong> The shares will be called away at the cap unless the holder buys back the call before expiry, which costs the amount above the strike and turns the cap into a cash outlay rather than a sale.</li>
+</ul>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australians with US employee share plans (for example through a US parent company) face both the plan rules and Australian tax rules for employee share schemes and options. Collars, call assignment and staged sales can each be taxable events. This is an area for a registered tax agent and, ideally, a licensed adviser who can give personal advice.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A concentrated holding carries single-company risk that diversification would remove; tax, restrictions and attachment often delay selling.</li>
+<li>A zero-cost collar sets a floor with a put and pays for it with a call that caps the upside.</li>
+<li>At zero cost, a higher floor means a lower cap; choose the floor first.</li>
+<li>Staged hedging in tranches spreads the timing risk and supports a gradual sale plan.</li>
+<li>Watch early assignment, liquidity, employer rules and tax before collaring.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m07-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/hedge-ratio-calculator.html">&#9881; Beta-weighted hedge calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Lawrence G. McMillan, <em>Options as a Strategic Investment, 5th edition (Prentice Hall Press, 2012)</em>, <a href="https://www.optionstrategist.com/products/options-as-a-strategic-investment">https://www.optionstrategist.com/products/options-as-a-strategic-investment</a> (accessed 17 December 2026).</li><li id="src-2">Options Industry Council, <em>Collar strategy</em>, <a href="https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar">https://www.optionseducation.org/strategies/all-strategies/collar-protective-collar</a> (accessed 17 December 2026).</li><li id="src-3">The Options Clearing Corporation, <em>Characteristics and Risks of Standardized Options (Options Disclosure Document)</em>, <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a> (accessed 17 December 2026).</li><li id="src-4">Cboe Global Markets, <em>FLEX Options</em>, <a href="https://www.cboe.com/tradable-products/equity-indices/flex-options/specifications">https://www.cboe.com/tradable-products/equity-indices/flex-options/specifications</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-06-exposure-management-and-rebalancing/lesson.html">&larr; Module 6: Exposure management and rebalancing</a><a class="next" href="../module-08-options-based-funds-and-etfs/lesson.html">Module 8: Options-based funds and ETFs &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

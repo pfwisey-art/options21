@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8: Options-based funds and ETFs | Options21</title>
+<meta name="description" content="How covered call ETFs and buffer (defined-outcome) ETFs are built from listed options, what they cap, what they protect, and the fees and timing issues they embed.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 8: Options in investment portfolios</a> &rsaquo; Module 8</nav>
+<div class="kicker">Level 8: Options in investment portfolios &middot; Module 8 of 11</div><h1>Options-based funds and ETFs</h1><p class="lede">How covered call ETFs and buffer (defined-outcome) ETFs are built from listed options, what they cap, what they protect, and the fees and timing issues they embed.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:03</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Explain how a covered call ETF generates its distributions and what it gives up</li><li>Construct a buffer ETF&#x27;s outcome from FLEX puts and calls</li><li>Identify the effect of buying a defined-outcome fund mid-period</li><li>Compare a fund with running the same overlay directly</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m08-poster.png" playsinline><track kind="captions" src="media/m08-captions.vtt" srclang="en" label="English" default><source src="media/m08-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m08-animation.mp4">Download the video</a>.</video><div class="vcap">Options inside a fund · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Options strategies are now packaged inside exchange-traded funds. The two big families are covered call funds and buffer, or defined-outcome, funds.</p>
+<p>A covered call fund holds an index or its stocks and sells calls each month, often at the money, then pays much of the premium out as distributions.</p>
+<p>A high distribution is not the same as a high return. The premium paid out is upside the fund has sold, as Cboe's buy-write index shows in strong years.</p>
+<p>A buffer fund buys an at-the-money put and sells a lower put, giving a buffer against the first loss, often ten per cent. It sells a call to pay for it, which sets the cap.</p>
+<p>Over the outcome period, the fund tracks the market's price return between the buffer and the cap, before fees.</p>
+<p>Buy mid-period and the buffer and cap you get are different from the headline. Dividends are usually not included, and fees are charged every year.</p>
+<p>Before buying, read the prospectus, and compare the fund with running the same overlay yourself.</p></details></div><h2 id="options-strategies-in-a-fund-wrapper">Options strategies in a fund wrapper</h2>
+<p>Two families of exchange-traded funds package the overlays from earlier modules for investors who do not want to run them directly:</p>
+<ul>
+<li><strong>Covered call (buy-write) funds</strong> hold an index or its stocks and sell calls, paying out much of the premium as distributions.</li>
+<li><strong>Buffer, or defined-outcome, funds</strong> hold an exposure to an index ETF plus a package of options that absorbs a set amount of loss (the buffer) and limits gains (the cap) over a fixed <strong>outcome period</strong>, typically a quarter or a year.</li>
+</ul>
+<p>Both are built from exchange-listed options. Understanding the options inside them is the best way to judge whether the fund suits a portfolio and whether its fee is worth paying.</p>
+<h2 id="covered-call-funds">Covered call funds</h2>
+<p>A typical index covered call fund follows a published buy-write index. For example, the Global X Nasdaq 100 Covered Call ETF (QYLD) tracks the Cboe Nasdaq-100 BuyWrite V2 Index (BXNT), which holds the Nasdaq-100 and sells a one-month at-the-money Nasdaq-100 call each month; the expiring call is closed at a volume-weighted price the day before expiry and a new one written <sup class="cite"><a href="#src-1">[1]</a></sup>. Other funds write out-of-the-money calls, write on only part of the portfolio, or write on individual stocks.</p>
+<p>The distribution yield of such funds is often high, because a one-month at-the-money index call can be worth 1% to 2% of the index. But <strong>a distribution is not a return</strong>. The premium is paid for selling the upside. Cboe's BXM, the S&amp;P 500 equivalent, shows the pattern in calendar years:</p>
+<figure><a href="images/m08-calendar-years.png"><img src="images/m08-calendar-years.png" alt="Covered call strategy calendar-year returns" loading="lazy"></a><figcaption>Calendar-year total returns of BXM and the S&amp;P 500 Total Return Index, 2009 to 2025. In strong years the buy-write lagged by 10 to 20 percentage points; in 2018 and 2022 it lost less, or about the same. <a href="images/m08-calendar-years.svg">SVG</a></figcaption></figure>
+<table>
+<thead>
+<tr>
+<th>Year</th>
+<th>S&amp;P 500 TR</th>
+<th>BXM</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2013</td>
+<td>+32.4%</td>
+<td>+13.3%</td>
+<td>−19.1</td>
+</tr>
+<tr>
+<td>2019</td>
+<td>+31.5%</td>
+<td>+15.7%</td>
+<td>−15.8</td>
+</tr>
+<tr>
+<td>2020</td>
+<td>+18.4%</td>
+<td>−2.8%</td>
+<td>−21.2</td>
+</tr>
+<tr>
+<td>2022</td>
+<td>−18.1%</td>
+<td>−11.4%</td>
+<td>+6.7</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>+25.0%</td>
+<td>+20.1%</td>
+<td>−4.9</td>
+</tr>
+</tbody>
+</table>
+<p><em>Calculated by Options21 from year-end values of Cboe and S&amp;P Dow Jones Indices data <sup class="cite"><a href="#src-2">[2]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>. Hypothetical index results before fund fees and costs.</em></p>
+<p>2020 shows <strong>path dependency</strong> at its sharpest: the market fell steeply in March, the buy-write kept most of that fall, and then capped the recovery month after month, finishing the year negative while the index rose 18.4%.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> When a covered call fund pays a 10% distribution in a year its index rises 25%, the investor has not earned 10% on top of the market. They have exchanged most of the market's gain for that cash flow, and part of the distribution may be a return of their own capital.</p>
+</blockquote>
+<h2 id="buffer-defined-outcome-funds">Buffer (defined-outcome) funds</h2>
+<p>Innovator listed the first buffer ETFs on Cboe in August 2018, and the category has grown to cover many reference assets, buffer levels and outcome periods <sup class="cite"><a href="#src-4">[4]</a></sup>. The funds are built mostly from <strong>FLEX options</strong>, exchange-listed options with customised strikes and expiry dates, all expiring at the end of the outcome period <sup class="cite"><a href="#src-5">[5]</a></sup>. The SEC has published an investor bulletin explaining how they work and their risks <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<p>A typical one-year 10% buffer fund on SPY holds:</p>
+<ol>
+<li><strong>The reference exposure</strong>: SPY itself, or a deep in-the-money FLEX call on SPY that behaves like it.</li>
+<li><strong>A put spread</strong>: buy an at-the-money put and sell a put 10% lower. This absorbs SPY's first 10% fall.</li>
+<li><strong>A short out-of-the-money call</strong> whose premium pays for the put spread. Its strike is the cap.</li>
+</ol>
+<figure><a href="images/m08-inside-buffer.png"><img src="images/m08-inside-buffer.png" alt="Inside a buffer ETF" loading="lazy"></a><figcaption>A buffer fund's outcome comes from three option positions that expire together at the end of the outcome period. <a href="images/m08-inside-buffer.svg">SVG</a></figcaption></figure>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> SPY at 680 (illustrative). One-year options priced with Black-Scholes at r 3.9% and a 1.1% dividend yield, with a volatility skew (17% at the money, higher for lower strikes, lower for higher strikes):</p>
+<ul>
+<li>Buy the 680 put at 36.25 and sell the 612 put at 19.96: the 10% buffer costs <strong>16.29</strong>.</li>
+<li>Sell a call to pay for it. The call strike that brings in 16.29 is <strong>761.64</strong>, a cap of <strong>+12.0%</strong>.</li>
+</ul>
+<p>Over the year, before fees: if SPY's price rises 25%, the fund returns 12.0%. If it falls 8%, the fund returns 0%. If it falls 30%, the fund returns −20%.</p>
+</blockquote>
+<figure><a href="images/m08-buffer.png"><img src="images/m08-buffer.png" alt="How a buffer ETF's outcome is built" loading="lazy"></a><figcaption>Fund return against SPY's price return over a one-year outcome period, before fees. Green: losses absorbed by the buffer. Red: gains given up above the cap. <a href="images/m08-buffer.svg">SVG</a></figcaption></figure>
+<h2 id="what-the-headline-does-not-show">What the headline does not show</h2>
+<ul>
+<li><strong>Buying mid-period.</strong> The buffer and cap apply from the start of the outcome period. An investor who buys after SPY has risen 8% pays for the gain already made and has only about 4% left to the cap, while their buffer now starts about 8% lower. Issuers publish the remaining buffer and cap each day; check them before buying.</li>
+<li><strong>Dividends.</strong> Many funds define the outcome on the reference ETF's price return. The dividends that SPY pays (about 1% a year at the assumed yield) are, in effect, spent on the options. Check the prospectus.</li>
+<li><strong>Fees.</strong> The fund's expense ratio is deducted every year, whether the buffer is used or not. It lowers both the cap and the buffer in practice.</li>
+<li><strong>Not a guarantee.</strong> Below the buffer, losses continue one-for-one. A 10% buffer does nothing for the 11th and later per cent of a crash.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Read the fund's prospectus and current outcome-period values before investing. The examples here are illustrative constructions, not the terms of any actual fund.</p>
+</blockquote>
+<h2 id="fund-or-do-it-yourself">Fund or do-it-yourself</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Fund</th>
+<th>Running the overlay directly</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effort and skill</td>
+<td>Low</td>
+<td>High: strikes, rolls, margin, assignment</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Expense ratio every year</td>
+<td>Commissions and bid-ask spreads</td>
+</tr>
+<tr>
+<td>Flexibility</td>
+<td>Fixed rules</td>
+<td>Can adapt strikes, coverage and timing</td>
+</tr>
+<tr>
+<td>Account approval</td>
+<td>Ordinary share trading</td>
+<td>Options approval level</td>
+</tr>
+<tr>
+<td>Tax events</td>
+<td>Inside the fund; distributions</td>
+<td>Each option trade and assignment</td>
+</tr>
+</tbody>
+</table>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> US-domiciled ETFs held by Australian residents through a US broker can have different tax consequences from Australian-domiciled funds, including US withholding on distributions (Module 10). Some Australian-listed ETFs offer covered call strategies on US indices. Compare the product disclosure statement or prospectus, the fee and the tax treatment, and seek advice where needed.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Covered call funds sell index calls and distribute the premium; the distribution is paid for with upside, as BXM's calendar-year record shows.</li>
+<li>Buffer funds combine a reference exposure, a put spread (the buffer) and a short call (the cap), mostly with FLEX options.</li>
+<li>A 10% buffer on SPY with a one-year horizon might carry a cap near 12% at the illustrative prices used here.</li>
+<li>Buying mid-period, dividends and fees all change the outcome from the headline.</li>
+<li>Compare the fund's fee and rigidity with running the overlay yourself.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m08-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/overlay-backtester.html">&#9881; Cboe benchmark overlay explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Global X ETFs, <em>Nasdaq 100 Covered Call ETF (QYLD) index methodology summary (Cboe Nasdaq-100 BuyWrite V2, BXNT)</em>, <a href="https://assets.globalxetfs.com/funds/documents/qyld/Index-Methodology-Summary.pdf">https://assets.globalxetfs.com/funds/documents/qyld/Index-Methodology-Summary.pdf</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Indices, <em>Daily index history files (BXM, BXMD, BXY, PUT, CMBO, PPUT, CLL, VXTH, BFLY, RXM, VIX), data to 16 December 2026</em>, <a href="https://www.cboe.com/us/indices/dashboard/bxm/">https://www.cboe.com/us/indices/dashboard/bxm/</a> (accessed 17 December 2026).</li><li id="src-3">S&amp;P Dow Jones Indices via Yahoo Finance, <em>S&amp;P 500 Total Return Index (^SP500TR) daily closes</em>, <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">https://finance.yahoo.com/quote/%5ESP500TR/history/</a> (accessed 17 December 2026).</li><li id="src-4">Innovator Capital Management (GlobeNewswire via Nasdaq), <em>Innovator Celebrates Three Years Leading the Defined Outcome ETF Revolution (23 August 2021)</em>, <a href="https://www.nasdaq.com/press-release/innovator-celebrates-three-years-leading-the-defined-outcome-etf-revolutiontm-2021-08">https://www.nasdaq.com/press-release/innovator-celebrates-three-years-leading-the-defined-outcome-etf-revolutiontm-2021-08</a> (accessed 17 December 2026).</li><li id="src-5">Cboe Global Markets, <em>FLEX Options</em>, <a href="https://www.cboe.com/tradable-products/equity-indices/flex-options/specifications">https://www.cboe.com/tradable-products/equity-indices/flex-options/specifications</a> (accessed 17 December 2026).</li><li id="src-6">US Securities and Exchange Commission (Investor.gov), <em>Investor Bulletin: Buffer ETFs and other defined-outcome funds</em>, (Investor.gov page no longer available online) (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-07-concentrated-positions/lesson.html">&larr; Module 7: Concentrated positions</a><a class="next" href="../module-09-portfolio-greeks-and-risk-budgets/lesson.html">Module 9: Portfolio Greeks and risk budgets &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

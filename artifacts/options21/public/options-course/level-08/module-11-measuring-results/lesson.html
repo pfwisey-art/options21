@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 11: Measuring results | Options21</title>
+<meta name="description" content="How to judge an overlay properly: annualised return, volatility, Sharpe and Sortino ratios, maximum drawdown, and upside and downside capture against the plain index and the matching Cboe benchmark.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 8: Options in investment portfolios</a> &rsaquo; Module 11</nav>
+<div class="kicker">Level 8: Options in investment portfolios &middot; Module 11 of 11</div><h1>Measuring results</h1><p class="lede">How to judge an overlay properly: annualised return, volatility, Sharpe and Sortino ratios, maximum drawdown, and upside and downside capture against the plain index and the matching Cboe benchmark.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:09</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Calculate annualised return, volatility, Sharpe and Sortino ratios from monthly returns</li><li>Measure maximum drawdown and upside and downside capture</li><li>Compare an overlay with both the plain index and its matching Cboe benchmark</li><li>Explain why overlays must be judged over a full market cycle and after costs</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m11-poster.png" playsinline><track kind="captions" src="media/m11-captions.vtt" srclang="en" label="English" default><source src="media/m11-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m11-animation.mp4">Download the video</a>.</video><div class="vcap">Did the overlay work? · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Did the overlay work? The honest answer needs three things: a comparison, a long enough period, and the right measures.</p>
+<p>Start with return per unit of risk. The Sharpe ratio divides return above Treasury bills by volatility. From two thousand and eight, no Cboe overlay beat the S&amp;P 500's Sharpe ratio, though PPUT came close.</p>
+<p>The Sortino ratio only counts downside volatility. On that measure, protective strategies such as PPUT and VXTH look better, because they cut the worst months.</p>
+<p>Maximum drawdown measures the worst fall from a peak. PPUT's was about twenty-four per cent, against about forty-two for the index.</p>
+<p>Capture ratios show how much of the index's gains and losses a strategy kept. BXM kept about half the upside and about two-thirds of the downside.</p>
+<p>Compare with the plain index and with the matching Cboe benchmark, over a full cycle, after fees, spreads and tax.</p>
+<p>An overlay changes the shape of returns. Measure the shape, not just the headline return.</p></details></div><h2 id="three-questions-before-any-number">Three questions before any number</h2>
+<p>"The overlay made 7% last year" tells you almost nothing. To judge an overlay you need three things decided <strong>before</strong> the program starts, and written into the overlay policy:</p>
+<ol>
+<li><strong>Compared with what?</strong> Use two benchmarks: the plain underlying (what you would have earned without the overlay) and the matching Cboe strategy index (what a rules-based version of the same overlay earned). A covered-call program on the S&amp;P 500 is compared with the S&amp;P 500 Total Return index and with BXM, or with BXMD or BXY if it sells out-of-the-money calls <sup class="cite"><a href="#src-1">[1]</a></sup>.</li>
+<li><strong>Over what period?</strong> Long enough to include a market fall and a strong rally.</li>
+<li><strong>Measured how?</strong> On total return after fees, trading costs and tax, with the six measures below.</li>
+</ol>
+<figure><a href="images/m11-measures.png"><img src="images/m11-measures.png" alt="Six measures for an overlay" loading="lazy"></a><figcaption>The six measures used in this module and how each is calculated from monthly returns. <a href="images/m11-measures.svg">SVG</a></figcaption></figure>
+<h2 id="the-six-measures">The six measures</h2>
+<p>All of these are calculated here from <strong>month-end</strong> index values. The figures quoted in this module cover August 2008 to November 2026 (219 months), with three-month US Treasury bill rates from FRED used as the risk-free rate <sup class="cite"><a href="#src-2">[2]</a></sup>. Index histories are from Cboe and S&amp;P Dow Jones Indices <sup class="cite"><a href="#src-1">[1]</a></sup><sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<ul>
+<li><strong>Annualised return.</strong> The constant yearly rate that turns the starting value into the ending value: (ending value ÷ starting value)^(12 ÷ months) − 1.</li>
+<li><strong>Volatility.</strong> The standard deviation of monthly returns multiplied by √12.</li>
+<li><strong>Sharpe ratio.</strong> Annualised return above Treasury bills divided by volatility: return per unit of total risk <sup class="cite"><a href="#src-4">[4]</a></sup>.</li>
+<li><strong>Sortino ratio.</strong> The same excess return, divided only by <strong>downside</strong> deviation (here, the variability of returns below the Treasury bill rate). It does not penalise upside variation, which matters for strategies whose returns are skewed <sup class="cite"><a href="#src-5">[5]</a></sup>.</li>
+<li><strong>Maximum drawdown.</strong> The largest percentage fall from a previous peak to a subsequent low.</li>
+<li><strong>Upside and downside capture.</strong> The strategy's annualised return in the months the index rose, as a percentage of the index's annualised return in those months; and the same for the months the index fell. An overlay that keeps 75% of the upside while taking 80% of the downside has a less favourable shape than one keeping 70% up and 66% down.</li>
+</ul>
+<h2 id="the-cboe-benchmarks-measured">The Cboe benchmarks, measured</h2>
+<table>
+<thead>
+<tr>
+<th>Index</th>
+<th>Annual return</th>
+<th>Volatility</th>
+<th>Sharpe</th>
+<th>Sortino</th>
+<th>Max drawdown</th>
+<th>Up capture</th>
+<th>Down capture</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S&amp;P 500 TR</td>
+<td>12.1%</td>
+<td>15.6%</td>
+<td>0.72</td>
+<td>1.10</td>
+<td>−41.8%</td>
+<td>100%</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>BXM</td>
+<td>6.2%</td>
+<td>11.2%</td>
+<td>0.47</td>
+<td>0.63</td>
+<td>−33.0%</td>
+<td>53%</td>
+<td>68%</td>
+</tr>
+<tr>
+<td>BXMD</td>
+<td>9.0%</td>
+<td>13.1%</td>
+<td>0.61</td>
+<td>0.87</td>
+<td>−37.5%</td>
+<td>74%</td>
+<td>84%</td>
+</tr>
+<tr>
+<td>PUT</td>
+<td>7.3%</td>
+<td>10.9%</td>
+<td>0.57</td>
+<td>0.76</td>
+<td>−30.5%</td>
+<td>54%</td>
+<td>63%</td>
+</tr>
+<tr>
+<td>PPUT</td>
+<td>9.6%</td>
+<td>12.1%</td>
+<td>0.70</td>
+<td>1.09</td>
+<td>−23.6%</td>
+<td>74%</td>
+<td>80%</td>
+</tr>
+<tr>
+<td>CLL</td>
+<td>6.6%</td>
+<td>12.3%</td>
+<td>0.47</td>
+<td>0.65</td>
+<td>−24.8%</td>
+<td>64%</td>
+<td>82%</td>
+</tr>
+<tr>
+<td>VXTH</td>
+<td>11.0%</td>
+<td>17.8%</td>
+<td>0.59</td>
+<td>1.21</td>
+<td>−28.2%</td>
+<td>69%</td>
+<td>66%</td>
+</tr>
+<tr>
+<td>RXM</td>
+<td>7.3%</td>
+<td>9.4%</td>
+<td>0.65</td>
+<td>0.87</td>
+<td>−22.0%</td>
+<td>46%</td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+<p><em>Monthly data, August 2008 to November 2026. Calculated for this course from Cboe and S&amp;P Dow Jones Indices data and FRED Treasury bill rates. Index returns exclude fees and costs. Past performance is not a reliable indicator of future performance.</em></p>
+<p>Some readings from the table:</p>
+<ul>
+<li>Over this period, <strong>no overlay index beat the S&amp;P 500's Sharpe ratio</strong>, a period dominated by a long bull market. PPUT came closest (0.70 against 0.72) with a much smaller maximum drawdown.</li>
+<li><strong>Sortino ranks differently.</strong> VXTH, the index that buys VIX calls as tail protection, has the highest Sortino ratio (1.21) despite the highest volatility, because much of its volatility came from large <em>gains</em> in crises <sup class="cite"><a href="#src-6">[6]</a></sup>. Its best month was +52%.</li>
+<li><strong>BXM kept 53% of the upside but took 68% of the downside</strong>, which shows the drawback of at-the-money overwriting in a rising market <sup class="cite"><a href="#src-1">[1]</a></sup>. Note also that BXM's 68% downside capture is far more than the "income cushion" story suggests.</li>
+<li><strong>CLL</strong>, the collar index, had a low drawdown but captured 82% of down months: its protection only pays when falls exceed the put strike within a quarter <sup class="cite"><a href="#src-7">[7]</a></sup>.</li>
+</ul>
+<figure><a href="images/m11-capture.png"><img src="images/m11-capture.png" alt="Upside and downside capture" loading="lazy"></a><figcaption>Upside and downside capture of each Cboe benchmark against the S&amp;P 500 Total Return index, August 2008 to November 2026. <a href="images/m11-capture.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> An overlay changes the <em>shape</em> of returns. A single number such as annual return or Sharpe ratio cannot describe a shape. Report all six measures, side by side with both benchmarks.</p>
+</blockquote>
+<h2 id="judge-over-a-full-cycle">Judge over a full cycle</h2>
+<figure><a href="images/m11-rolling.png"><img src="images/m11-rolling.png" alt="Rolling three-year results" loading="lazy"></a><figcaption>The rolling 36-month annualised return of BXMD and PPUT less that of the S&amp;P 500 Total Return index. <a href="images/m11-rolling.svg">SVG</a></figcaption></figure>
+<p>Rolling three-year results show why a short review period misleads. BXMD's rolling three-year return ranged from 9.2 percentage points a year <strong>behind</strong> the index to 3.7 points ahead, and was behind in 93% of the windows. PPUT ranged from 10.0 points behind to 5.7 ahead, and was ahead mainly in the windows that contained the 2020 fall.</p>
+<p>A protective overlay is expected to lag in most three-year periods. If the policy says it exists to limit drawdowns, then judging it on return during a bull market will lead to dropping it at the wrong time, often just before it is needed.</p>
+<p><strong>Worked example.</strong> An investor's program sold 30-delta SPY calls monthly on a US$1 million portfolio. Over five years it returned 8.4% a year after costs, against 13.0% for the S&amp;P 500 TR and 9.1% for BXY over the same five years (illustrative figures). Against the plain index the program looks poor; against its matching benchmark it lagged by 0.7% a year, which is likely to reflect trading costs, timing and strike choices. The question for the review is whether the investor still wants the shape of BXY, not whether a bull market made the index the better choice.</p>
+<h2 id="costs-and-practical-adjustments">Costs and practical adjustments</h2>
+<p>Cboe indices are calculated without commissions, bid-ask spreads, fees or taxes <sup class="cite"><a href="#src-1">[1]</a></sup>. A real program has all of these, and they are proportionally larger for strategies that trade often, such as weekly overwriting. When comparing:</p>
+<ul>
+<li>deduct trading costs and fees from the program, not from the benchmark, and report the gap;</li>
+<li>use total return (dividends reinvested) for both;</li>
+<li>measure in the investor's currency, and say which one (see the previous module);</li>
+<li>record cash flows, so that additions and withdrawals do not distort returns.</li>
+</ul>
+<blockquote class="callout warn">
+<p><strong>Warning.</strong> Back-tests and index histories show what <em>would</em> have happened under fixed rules, without the investor's real decisions. A program's own record, after costs, is the only real test.</p>
+</blockquote>
+<p><strong>Try it.</strong> Open the Cboe benchmark overlay explorer, choose a start and end date, and compare annual return, volatility, Sharpe, maximum drawdown and capture for any of the benchmark indices against the S&amp;P 500 TR. Then try a start date just before 2008 and one just after March 2009, and see how the ranking changes.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> For investors in Australia, the same measures apply to an overlay on Australian shares, with the S&amp;P/ASX 200 Accumulation Index as the plain benchmark. Fund product disclosure statements often quote returns but not drawdown or capture; ask for them.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Decide the benchmarks, review period and measures in the overlay policy before the program starts.</li>
+<li>Use six measures: annualised return, volatility, Sharpe, Sortino, maximum drawdown and upside and downside capture.</li>
+<li>From August 2008 to November 2026 no Cboe overlay index beat the S&amp;P 500's Sharpe ratio, but several had much smaller drawdowns.</li>
+<li>Judge an overlay over a full cycle; protective overlays lag in most rolling three-year periods.</li>
+<li>Compare after fees, costs and tax, in the investor's currency, against both the plain index and the matching Cboe benchmark.</li>
+</ul><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m11-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/overlay-backtester.html">&#9881; Cboe benchmark overlay explorer</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Cboe Global Indices, <em>Cboe BuyWrite Indices methodology (BXM, BXMD, BXY)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_BuyWrite_Indices_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-2">Federal Reserve Bank of St. Louis (FRED), <em>3-Month Treasury Bill Secondary Market Rate (TB3MS)</em>, <a href="https://fred.stlouisfed.org/series/TB3MS">https://fred.stlouisfed.org/series/TB3MS</a> (accessed 17 December 2026).</li><li id="src-3">S&amp;P Dow Jones Indices via Yahoo Finance, <em>S&amp;P 500 Total Return Index (^SP500TR) daily closes</em>, <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">https://finance.yahoo.com/quote/%5ESP500TR/history/</a> (accessed 17 December 2026).</li><li id="src-4">William F. Sharpe, Journal of Portfolio Management 21(1), <em>The Sharpe Ratio (1994)</em>, <a href="https://doi.org/10.3905/jpm.1994.409501">https://doi.org/10.3905/jpm.1994.409501</a> (accessed 17 December 2026).</li><li id="src-5">Frank A. Sortino and Lee N. Price, Journal of Investing 3(3), <em>Performance Measurement in a Downside Risk Framework (1994)</em>, <a href="https://doi.org/10.3905/joi.3.3.59">https://doi.org/10.3905/joi.3.3.59</a> (accessed 17 December 2026).</li><li id="src-6">Cboe Global Indices, <em>Cboe VIX Tail Hedge Index methodology (VXTH)</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/Cboe_VIX_Tail_Hedge_Index_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/Cboe_VIX_Tail_Hedge_Index_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-7">Cboe, <em>Cboe S&amp;P 500 95-110 Collar Index (CLL) description</em>, <a href="https://cdn.cboe.com/resources/indices/documents/newcollardescriptionoct1909.pdf">https://cdn.cboe.com/resources/indices/documents/newcollardescriptionoct1909.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-10-accounts-structures-and-the-australian-investor/lesson.html">&larr; Module 10: Accounts, structures and the Australian investor</a><a class="next" href="../assessment/index.html">Level 8 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

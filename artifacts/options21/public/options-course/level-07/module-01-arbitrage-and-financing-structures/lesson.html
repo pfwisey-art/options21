@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Arbitrage and financing structures | Options21</title>
+<meta name="description" content="Put-call parity binds every option chain to the risk-free rate and dividends. Conversions, reversals, box spreads and jelly rolls isolate financing and carry, and show why retail traders rarely capture pure arbitrage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 7: Advanced and specialist structures</a> &rsaquo; Module 1</nav>
+<div class="kicker">Level 7: Advanced and specialist structures &middot; Module 1 of 10</div><h1>Arbitrage and financing structures</h1><p class="lede">Put-call parity binds every option chain to the risk-free rate and dividends. Conversions, reversals, box spreads and jelly rolls isolate financing and carry, and show why retail traders rarely capture pure arbitrage.</p><div class="meta"><span>About 17 minutes</span><span>Video 1:14</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Construct conversions, reversals, box spreads and jelly rolls from put-call parity</li><li>Calculate the implied borrowing or lending rate of an SPX European box spread</li><li>Explain why American-style stock boxes carry early-assignment risk while European SPX boxes do not</li><li>Identify dividend early-exercise thresholds and explain why parity limits retail arbitrage</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m01-presenter-poster.png" playsinline><source src="media/m01-presenter-intro.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-presenter-intro.mp4">Download the video</a>.</video><div class="vcap">Presenter introduction (15 seconds). The presenter is AI-generated.</div></div><div class="video"><video controls preload="metadata" poster="media/m01-poster.png" playsinline><track kind="captions" src="media/m01-captions.vtt" srclang="en" label="English" default><source src="media/m01-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m01-animation.mp4">Download the video</a>.</video><div class="vcap">Parity, boxes and synthetic financing · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Level 7 opens with the structures that hold the entire options market together: conversions, reversals, box spreads and jelly rolls.</p>
+<p>Put-call parity says a long call and a short put at the same strike and expiry behave just like the stock, financed at the risk-free rate.</p>
+<p>Pair that synthetic stock with the opposite real stock position and market direction disappears. You are left with a conversion or a reversal: a pure financing trade.</p>
+<p>Now combine a bull call spread and a bear put spread at the same two strikes. That is a box spread. At expiry it pays the exact width between the strikes, no matter where the index finishes.</p>
+<p>Because the payout is fixed, the price you pay today implies an interest rate. On European cash-settled SPX options, funds use box spreads to borrow or lend at rates close to Treasury yields.</p>
+<p>Try the same box on an American-style single stock and early assignment can break the hedge overnight. That is why institutional box financing uses European index options.</p>
+<p>Even if you never trade a box or a jelly roll, understanding parity protects you from overpaying for calls, puts and dividends across every strategy in this course.</p></details></div><h2 id="put-call-parity-the-spine-of-the-options-market">Put-call parity: the spine of the options market</h2>
+<p>Every option chain is bound together by <strong>put-call parity</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>. For European-style options with no dividends, a call and a put at the same strike K and expiry T satisfy:</p>
+<p>C − P = S − K · e^(−rT)</p>
+<p>Rearranging shows that <strong>long call + short put</strong> has the exact expiry payoff of <strong>long stock</strong>, financed at the risk-free rate r. That combination is called a <strong>synthetic long stock</strong>. Its mirror image — <strong>short call + long put</strong> — is a <strong>synthetic short stock</strong>.</p>
+<p>If market prices ever drifted far from parity, market makers could buy the cheap side, sell the rich side, and lock in a risk-free profit. Because automated desks police parity continuously, pure arbitrage profits vanish in milliseconds. Studying these structures still pays off: they explain how interest rates, dividends and stock-borrow fees enter every option price you trade <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="conversions-and-reversals">Conversions and reversals</h2>
+<p>A <strong>conversion</strong> pairs real long stock with synthetic short stock at the same strike and expiry:</p>
+<ul>
+<li>Buy 100 shares of XYZ at $100</li>
+<li>Buy 1 XYZ 90-day 100 put</li>
+<li>Sell 1 XYZ 90-day 100 call</li>
+</ul>
+<p>A <strong>reversal</strong> is the exact opposite: short 100 shares, buy the call, sell the put.</p>
+<figure><a href="images/m01-parity.png"><img src="images/m01-parity.png" alt="Conversions and reversals" loading="lazy"></a><figcaption>In both a conversion and a reversal, the stock and synthetic stock cancel out across every expiry price, leaving a flat financing return. <a href="images/m01-parity.svg">SVG</a></figcaption></figure>
+<p>Why do reversals sometimes look "too good to be true" on retail screens? In a hard-to-borrow stock, short sellers must pay a high borrow fee (sometimes 20% to 100% annualised). Market makers price that borrow cost straight into the puts, making puts appear wildly expensive relative to calls. A retail trader who thinks they have spotted a free reversal arbitrage is usually looking at a stock-borrow fee they cannot avoid.</p>
+<h2 id="box-spreads-as-synthetic-borrowing-and-lending">Box spreads as synthetic borrowing and lending</h2>
+<p>Combine a <strong>bull call spread</strong> and a <strong>bear put spread</strong> at the same two strikes K1 &lt; K2 and the same expiry, and every directional move cancels out:</p>
+<ul>
+<li>Buy K1 call, sell K2 call (bull call spread)</li>
+<li>Buy K2 put, sell K1 put (bear put spread)</li>
+</ul>
+<p>At expiry, the combined payout is <strong>always</strong> K2 − K1, whether the index finishes below K1, between the strikes, or above K2 <sup class="cite"><a href="#src-3">[3]</a></sup>.</p>
+<figure><a href="images/m01-box.png"><img src="images/m01-box.png" alt="SPX box spread: fixed payout, implied interest rate" loading="lazy"></a><figcaption>A 180-day SPX 5800/6200 long box pays 400 points ($40,000) at expiry regardless of where SPX settles. The discount today implies an annualised interest rate. <a href="images/m01-box.svg">SVG</a></figcaption></figure>
+<p>Because the future payout is fixed and centrally cleared by OCC, a <strong>long box</strong> is synthetic lending (like buying a Treasury bill) and a <strong>short box</strong> is synthetic borrowing <sup class="cite"><a href="#src-4">[4]</a></sup> <sup class="cite"><a href="#src-5">[5]</a></sup>. Research by the New York Fed and van Binsbergen, Diamond and Grotteria (2022) shows that SPX box-spread rates track risk-free rates closely, typically sitting a small spread above Treasury yields.</p>
+<blockquote class="callout ex">
+<p><strong>Worked example.</strong> On SPX at 6,000 (180 days, 4.5% rate), a 5800/6200 long box costs about <strong>391.28 points</strong> (US$39,128) and pays <strong>400.00 points</strong> (US$40,000) at expiry. The implied annualised yield is (400 / 391.28)^(365/180) − 1 ≈ 4.58% before commissions.</p>
+<p><strong>Warning.</strong> Never trade a box spread on American-style single-stock or ETF options. If one of your short legs is assigned early, the hedge breaks overnight and you can suffer losses far larger than the box width — a mistake that has wiped out retail accounts. Institutional box financing uses <strong>European-style, cash-settled SPX options</strong> <sup class="cite"><a href="#src-3">[3]</a></sup> <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+</blockquote>
+<p>Under Cboe's margin rules, a long European index box may receive up to 50% loan value of the strike width in a margin account, and limited-risk European index boxes are even eligible in cash accounts when all legs expire together <sup class="cite"><a href="#src-6">[6]</a></sup>.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the <a href="../tools/box-spread-rate-calculator.html">box spread implied rate calculator</a> to compute the annualised borrowing or lending rate from any SPX box price and compare it with a Treasury benchmark.</p>
+</blockquote>
+<h2 id="jelly-rolls">Jelly rolls</h2>
+<p>A <strong>jelly roll</strong> pairs a short synthetic stock in a near expiry with a long synthetic stock in a later expiry at the same strike:</p>
+<ul>
+<li>Front month: sell call, buy put</li>
+<li>Back month: buy call, sell put</li>
+</ul>
+<p>It is a time spread of two synthetics. Its price reflects the <strong>interest rate</strong> and <strong>expected dividends</strong> between the two expiries, with almost no directional or volatility exposure. Desks use jelly rolls to roll synthetic stock positions forward or to trade changes in dividend expectations <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<h2 id="dividend-arbitrage-and-early-exercise-capture">Dividend arbitrage and early-exercise capture</h2>
+<p>For an American-style call on a dividend-paying stock, it can be rational to exercise the call on the day <strong>before</strong> the ex-dividend date to capture the dividend. Put-call parity tells you exactly when:</p>
+<p><strong>Exercise early if: Dividend &gt; Corresponding put value + Interest on strike to expiry</strong></p>
+<p>When you exercise early, you receive the dividend, pay the strike early (forgoing interest), and give up the embedded put protection of the call. Deep in-the-money calls have tiny put values, so they are prime targets for early exercise right before an ex-dividend date.</p>
+<figure><a href="images/m01-div-arb.png"><img src="images/m01-div-arb.png" alt="When is an American call exercised early for a dividend?" loading="lazy"></a><figcaption>Once the stock is far enough above the strike that the corresponding put plus interest drops below the upcoming dividend, rational holders exercise early. <a href="images/m01-div-arb.svg">SVG</a></figcaption></figure>
+<p>If you are <strong>short</strong> an in-the-money call the afternoon before an ex-dividend date, expect assignment. If you are <strong>long</strong> an in-the-money call and fail to exercise when the threshold is crossed, you hand the dividend to the call writer.</p>
+<h2 id="why-retail-rarely-captures-pure-arbitrage">Why retail rarely captures pure arbitrage</h2>
+<p>Three barriers separate retail traders from pure parity arbitrage:</p>
+<ol>
+<li><strong>Speed and fees.</strong> Exchange-floor and electronic market makers pay fractions of a cent per contract and pay no retail commissions.</li>
+<li><strong>Financing and borrow.</strong> Institutional desks borrow cash near SOFR and locate hard-to-borrow stock directly; retail margin rates and borrow fees erase small parity edges.</li>
+<li><strong>Capital efficiency.</strong> Portfolio margin (FINRA Rule 4210(g)) and cross-margining let desks hold huge low-risk arbitrage books on thin capital <sup class="cite"><a href="#src-7">[7]</a></sup>.</li>
+</ol>
+<p>Even so, parity is one of the most practical tools a retail trader owns: it lets you spot dividend assignment risk early, avoid illiquid option traps, and use European SPX boxes if you ever need transparent, exchange-cleared financing.</p>
+<blockquote class="callout au">
+<p><strong>Australian note.</strong> Australian investors trading US options through a US-access broker should check how their broker margins short SPX boxes and how synthetic borrowing or lending is treated under Australian tax law — general information only; seek qualified tax advice.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Put-call parity links calls, puts, stock, interest rates and dividends.</li>
+<li>Conversions and reversals combine stock and synthetic stock to isolate carry; hard-to-borrow fees explain most apparent reversal "arbitrages".</li>
+<li>European SPX box spreads deliver a fixed cash payout at expiry and imply a transparent interest rate; never run boxes on American-style options.</li>
+<li>Jelly rolls trade interest and dividend carry between two expiries.</li>
+<li>Exercise an American call before an ex-dividend date when the dividend exceeds the matching put value plus interest on the strike.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-conversion.html"><div class="kicker">Strategy card</div><h3>Conversion</h3></a><a class="card" href="card-reversal.html"><div class="kicker">Strategy card</div><h3>Reversal</h3></a><a class="card" href="card-long-box-spread.html"><div class="kicker">Strategy card</div><h3>Long box spread (SPX)</h3></a><a class="card" href="card-jelly-roll.html"><div class="kicker">Strategy card</div><h3>Jelly roll</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m01-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/box-spread-rate-calculator.html">&#9881; Box spread implied rate calculator</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-2">Lawrence G. McMillan (Prentice Hall Press), <em>Options as a Strategic Investment, 5th edition</em>, <a href="https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/">https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/</a> (accessed 17 December 2026).</li><li id="src-3">Options Industry Council, <em>Box Spreads: Borrowing and Lending with Listed Options (2025)</em>, <a href="https://www.optionseducation.org/getcontentasset/1dcd759e-d52b-4323-8095-c3a343cab824/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/box-spreads-paper_2025.pdf">https://www.optionseducation.org/getcontentasset/1dcd759e-d52b-4323-8095-c3a343cab824/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/box-spreads-paper_2025.pdf</a> (accessed 17 December 2026).</li><li id="src-4">Federal Reserve Bank of New York, Liberty Street Economics, <em>Options for Calculating Risk-Free Rates (October 2023)</em>, <a href="https://libertystreeteconomics.newyorkfed.org/2023/10/options-for-calculating-risk-free-rates/">https://libertystreeteconomics.newyorkfed.org/2023/10/options-for-calculating-risk-free-rates/</a> (accessed 17 December 2026).</li><li id="src-5">van Binsbergen, J., Diamond, W. and Grotteria, M., <em>Risk-free interest rates, Journal of Financial Economics 143(1), 2022</em>, <a href="https://doi.org/10.1016/j.jfineco.2021.06.012">https://doi.org/10.1016/j.jfineco.2021.06.012</a> (accessed 17 December 2026).</li><li id="src-6">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-7">FINRA, <em>Rule 4210. Margin Requirements (including 4210(g) portfolio margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../index.html">&larr; Level 7 overview</a><a class="next" href="../module-02-extended-multi-leg-structures/lesson.html">Module 2: Extended multi-leg structures &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

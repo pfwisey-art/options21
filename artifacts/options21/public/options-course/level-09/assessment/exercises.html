@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 9 Calculation Exercises — Options21 US Options Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined from the Options21 course stylesheet so the page is self-contained */
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+/* Layout for the .wrap / .crumb / .eyebrow markup used on these pages (site.css defines main/.crumbs/.kicker) */
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.crumb{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1);margin-bottom:18px}.crumb a{color:var(--g1)}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--teal)}
+</style>
+<style>details{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:10px 14px;margin:10px 0}summary{cursor:pointer;color:#e0b457;font-weight:600}</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../../index.html">Course</a> / <a href="../index.html">Level 9: Trade management, margin and risk</a> / <a href="index.html">Assessment</a> / <span>Level 9 Calculation Exercises</span></nav>
+<header><p class="eyebrow">Level 9 · Assessment</p><h1>Level 9 Calculation Exercises</h1><p class="lede">Eight worked margin, sizing, Kelly, assignment, slippage and expectancy exercises.</p></header>
+<h1 id="level-9-margin-sizing-and-risk-calculation-exercises">Level 9 Margin, Sizing and Risk Calculation Exercises</h1>
+<p>Solve all eight exercises before checking the worked solutions.</p>
+<hr />
+<h2 id="exercise-1-fixed-fraction-sizing-portfolio-heat-module-2">Exercise 1 — Fixed-fraction sizing &amp; portfolio heat (Module 2)</h2>
+<p>Your US$150,000 margin account has a <strong>1.5% max risk per trade</strong> and a <strong>6.0% max correlated equity heat cap</strong>. You already hold US$6,500 of open equity credit-spread risk. You want to sell a $10-wide SPY put credit spread for a US$2.80 net credit.</p>
+<ol>
+<li>What is the maximum loss per contract?</li>
+<li>How many contracts does the 1.5% per-trade rule allow?</li>
+<li>How many contracts does the 6.0% portfolio heat cap allow? Which constraint governs?</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li>Max loss per contract = ($10.00 − $2.80) × 100 = <strong>US$720</strong>.</li>
+<li>Per-trade risk budget = $150,000 × 1.5% = $2,250 → floor($2,250 ÷ $720) = <strong>3 contracts</strong> ($2,160).</li>
+<li>Heat cap = $150,000 × 6.0% = $9,000. Remaining heat = $9,000 − $6,500 = $2,500 → floor($2,500 ÷ $720) = <strong>3 contracts</strong> ($2,160). Both allow <strong>3 contracts</strong> (new total heat = $8,660, or 5.77%).</li>
+</ol>
+</details>
+
+<hr />
+<h2 id="exercise-2-kelly-criterion-and-fractional-kelly-module-2">Exercise 2 — Kelly criterion and fractional Kelly (Module 2)</h2>
+<p>A defined-risk strategy has a verified <strong>60% win rate</strong> (<em>p</em> = 0.60) and an average win-to-loss ratio of <strong>1.25:1</strong> (<em>b</em> = 1.25).</p>
+<ol>
+<li>Calculate the full Kelly fraction (<em>f</em>*).</li>
+<li>Calculate half-Kelly and quarter-Kelly.</li>
+<li>Why would an options trader still cap single-trade risk at 1%–2% even though quarter-Kelly is higher?</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li><em>f</em>* = 0.60 − (0.40 ÷ 1.25) = 0.60 − 0.32 = <strong>28.0%</strong>.</li>
+<li>Half-Kelly = <strong>14.0%</strong>; Quarter-Kelly = <strong>7.0%</strong>.</li>
+<li>Real markets have estimation error, non-binary gap risk, and correlated concurrent positions across the book; capping at 1%–2% per trade ensures multiple simultaneous positions never trigger a catastrophic drawdown.</li>
+</ol>
+</details>
+
+<hr />
+<h2 id="exercise-3-reg-t-uncovered-equity-vs-broad-based-index-margin-module-5">Exercise 3 — Reg T uncovered equity vs broad-based index margin (Module 5)</h2>
+<p>Stock XYZ trades at US$200.00. You sell 2 uncovered 30-day $185 puts (OTM amount = $15.00) for US$3.10.</p>
+<ol>
+<li>Compute the FINRA Rule 4210 / Cboe Rule 10.3 strategy-based margin requirement for 2 contracts (both gross and net of sale proceeds).</li>
+<li>Now suppose instead this were a broad-based index option at 200.00 (15% factor instead of 20%). What is the gross margin requirement for 2 contracts?</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li>Equity 20% formula = $3.10 + (0.20 × $200) − $15.00 = $3.10 + $40.00 − $15.00 = $28.10/sh.<br>Equity 10% floor = $3.10 + (0.10 × $185) = $21.60/sh.<br>Greater = $28.10 × 100 × 2 = <strong>US$5,620 gross</strong> (proceeds = $620 → <strong>US$5,000 net buying-power reduction</strong>).</li>
+<li>Broad-based index 15% formula = $3.10 + (0.15 × $200) − $15.00 = $18.10/sh.<br>Index 10% floor = $3.10 + (0.10 × $185) = <strong>$21.60/sh</strong> (the 10% floor governs!).<br>Gross requirement = $21.60 × 100 × 2 = <strong>US$4,320</strong>.</li>
+</ol>
+</details>
+
+<hr />
+<h2 id="exercise-4-short-strangle-leaps-margin-module-5">Exercise 4 — Short strangle &amp; LEAPS margin (Module 5)</h2>
+<ol>
+<li>On a $100 stock, you sell 1 uncovered $90 put (gross margin $1,250, premium $2.00) and 1 uncovered $110 call (gross margin $1,180, premium $1.80) as a short strangle. What is the combined Reg T gross margin requirement?</li>
+<li>You buy 2 SPY 18-month LEAPS calls at US$95.00 each ($19,000 total cost) in a margin account. What is the minimum Regulation T / FINRA 4210 requirement?</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li>Strangle rule = greater side margin + 100% premium of other side = $1,250 + ($1.80 × 100) = <strong>US$1,430</strong>.</li>
+<li>Options with >9 months to expiry carry a 75% requirement: 0.75 × $19,000 = <strong>US$14,250</strong> (up to $4,750 loan value).</li>
+</ol>
+</details>
+
+<hr />
+<h2 id="exercise-5-portfolio-margin-vs-reg-t-module-5">Exercise 5 — Portfolio Margin vs Reg T (Module 5)</h2>
+<p>An account holds 1 short 30-day XSP $646 put (spot $680, premium $4.20). Under FINRA Rule 4210(g) Portfolio Margin (high-cap broad index +6%/−8% stress band), the modelled price of the $646 put at −8% spot ($625.60) is <strong>US$24.50</strong>.</p>
+<ol>
+<li>What is the estimated Portfolio Margin requirement?</li>
+<li>How does this compare with the Reg T broad-based index requirement ($7,220)?</li>
+<li>What is the FINRA minimum equity firms must set for Portfolio Margin eligibility?</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li>Stress loss at −8% = ($24.50 − $4.20) × 100 = <strong>US$2,030</strong> (above the $37.50 per-contract minimum).</li>
+<li>PM ($2,030) is <strong>72% lower</strong> than Reg T ($7,220) — offering capital efficiency, but requiring strict discipline so lower margin does not invite dangerous over-leveraging.</li>
+<li>At least <strong>US$100,000</strong> (higher — $150k–$500k — at firms without full real-time monitoring).</li>
+</ol>
+</details>
+
+<hr />
+<h2 id="exercise-6-ex-dividend-early-assignment-check-module-4">Exercise 6 — Ex-dividend early assignment check (Module 4)</h2>
+<p>Stock ABC trades at US$140.00 and goes ex-dividend tomorrow for <strong>US$1.10/share</strong>. You are short 3 × ABC $130 calls expiring in 6 days. The ABC $130 call trades at $10.65 and the matching $130 put trades at <strong>$0.45</strong>.</p>
+<ol>
+<li>What is the remaining extrinsic value of the $130 call?</li>
+<li>Should you expect early assignment tonight? What happens if you do nothing?</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li>Intrinsic = $140.00 − $130.00 = $10.00. Extrinsic = $10.65 − $10.00 = <strong>US$0.65</strong> (matching put = $0.45).</li>
+<li><strong>Yes — very high assignment risk</strong>, because the $1.10 dividend exceeds the $0.45–$0.65 remaining extrinsic value. If assigned tonight without owning shares, you wake up short 300 shares on ex-dividend day and owe <strong>$330</strong> in payment-in-lieu of dividends. Close or roll before today's 4:00 pm ET close.</li>
+</ol>
+</details>
+
+<hr />
+<h2 id="exercise-7-annualised-slippage-drag-module-6">Exercise 7 — Annualised slippage drag (Module 6)</h2>
+<p>You trade a 4-contract credit spread on a Tier-2 stock with a <strong>$0.12</strong> bid-ask spread. Suppose crossing half the spread on entry and half on exit costs 1 full spread ($0.12) per round trip, plus $1.30 per spread in round-trip commissions.</p>
+<ol>
+<li>What is the total annual transaction cost if rolled monthly (12×/yr)?</li>
+<li>What is the total annual transaction cost if rolled weekly (52×/yr)?</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li>Cost per spread round-trip = $12.00 slippage + $1.30 commission = $13.30. Monthly (4 contracts × 12) = 48 × $13.30 = <strong>US$638.40/yr</strong>.</li>
+<li>Weekly (4 contracts × 52) = 208 × $13.30 = <strong>US$2,766.40/yr</strong> — more than 4.3× the monthly cost!</li>
+</ol>
+</details>
+
+<hr />
+<h2 id="exercise-8-journal-expectancy-profit-factor-module-9">Exercise 8 — Journal expectancy &amp; profit factor (Module 9)</h2>
+<p>Over 50 closed trades (1R = US$400), you record 32 winners averaging <strong>+$260</strong> net and 18 losers averaging <strong>−$310</strong> net.</p>
+<ol>
+<li>Calculate gross profits, gross losses and net P&amp;L.</li>
+<li>Calculate Expectancy per trade (in US$ and in R-multiples) and Profit Factor.</li>
+</ol>
+<details><summary>Worked solution</summary>
+<ol>
+<li>Gross profits = 32 × $260 = <strong>+$8,320</strong>. Gross losses = 18 × (−$310) = <strong>−$5,580</strong>. Net P&L = <strong>+US$2,740</strong>.</li>
+<li>Expectancy = (32/50 × $260) − (18/50 × $310) = $166.40 − $111.60 = <strong>+US$54.80/trade</strong> (<strong>+0.137R</strong>). Profit Factor = $8,320 ÷ $5,580 = <strong>1.49</strong>.</li>
+</ol>
+</details><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+<p class="pager"><a href="index.html">&larr; Level 9 assessment</a><a href="../index.html">Level 9 overview &rarr;</a></p>
+</div>
+</body>
+</html>

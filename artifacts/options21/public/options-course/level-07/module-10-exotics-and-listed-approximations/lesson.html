@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10: Exotics and their listed approximations | Options21</title>
+<meta name="description" content="How institutional exotics — digitals, barriers, variance swaps and dispersion trades — work, and how listed US option spreads and strips replicate or approximate them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 7: Advanced and specialist structures</a> &rsaquo; Module 10</nav>
+<div class="kicker">Level 7: Advanced and specialist structures &middot; Module 10 of 10</div><h1>Exotics and their listed approximations</h1><p class="lede">How institutional exotics — digitals, barriers, variance swaps and dispersion trades — work, and how listed US option spreads and strips replicate or approximate them.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:39</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Approximate a cash-or-nothing digital option with a tight vertical spread and explain its pin/gamma risk</li><li>Explain knock-in and knock-out barrier options and why their delta jumps near the barrier</li><li>Describe how a 1/K²-weighted strip of listed OTM options replicates a variance swap (Demeterfi et al. 1999)</li><li>Explain dispersion and correlation trading: why index implied volatility is lower than average component volatility</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m10-poster.png" playsinline><track kind="captions" src="media/m10-captions.vtt" srclang="en" label="English" default><source src="media/m10-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m10-animation.mp4">Download the video</a>.</video><div class="vcap">Exotics, variance strips and dispersion · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>In the final module of Level 7, we look behind the curtain of institutional exotic options — digitals, barriers, variance swaps and dispersion — and see how listed US options approximate them.</p>
+<p>Start with a digital, or binary, option: it pays a fixed dollar amount if the stock finishes above a strike, and zero below. You can approximate it on any US exchange with a tight vertical call spread — say buying the 599 call and selling the 601 call.</p>
+<p>The tighter the spread, the closer it looks to a step function — and the more extreme its gamma becomes right at 600 as expiry approaches.</p>
+<p>Barrier options — knock-ins and knock-outs — activate or vanish if the underlying touches a trigger level. They are cheaper than vanilla options, but hedging them near the barrier is notoriously difficult because delta can jump discontinuously.</p>
+<p>Next, variance swaps: contracts that pay the difference between realised variance and a strike variance. As Demeterfi, Derman, Kamal and Zou proved in 1999, you can replicate a variance swap with a static strip of listed out-of-the-money puts and calls weighted inversely by strike squared — the very math behind the Cboe VIX formula.</p>
+<p>Finally, dispersion trading. An index is a basket of stocks, so index volatility depends on both single-stock volatilities and the correlation between them. When implied correlation is rich, desks sell index volatility and buy volatility on the component stocks.</p>
+<p>That completes Level 7. You now have the full strategy and product toolkit of the modern US options market.</p></details></div><h2 id="why-study-exotic-options">Why study exotic options?</h2>
+<p>Over-the-counter exotic options — digitals, barriers, variance swaps and correlation swaps — are mostly traded between banks and hedge funds. Yet almost every exotic can be <strong>understood, priced or approximated</strong> using listed US options, and one of them (the variance-swap strip) is literally the formula that calculates the Cboe VIX <sup class="cite"><a href="#src-1">[1]</a></sup> <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="digitals-binaries-and-tight-vertical-spreads">Digitals (binaries) and tight vertical spreads</h2>
+<p>A <strong>cash-or-nothing digital call</strong> pays a fixed sum (say $200) if the underlying finishes above strike K at expiry, and $0 if it finishes below.</p>
+<p>You can approximate a $200 digital at SPY 600 on any US options exchange with a <strong>tight vertical call spread</strong>: buy the 599 call and sell the 601 call (2-point width = $200 maximum payout).</p>
+<figure><a href="images/m10-digital-approx.png"><img src="images/m10-digital-approx.png" alt="Approximating a digital option with a tight vertical spread" loading="lazy"></a><figcaption>Tightening the spread width turns a smooth vertical spread into a sharp step function — and makes gamma explosive right at 600. <a href="images/m10-digital-approx.svg">SVG</a></figcaption></figure>
+<p>Notice two practical properties:</p>
+<ol>
+<li><strong>Implied probability.</strong> Ignoring discounting, the cost of a tight vertical spread divided by its width is approximately the <strong>risk-neutral probability</strong> of finishing above the midpoint strike (here about $103 ÷ $200 ≈ 51%).</li>
+<li><strong>Pin and slippage risk.</strong> Because the payout flips from $0 to $200 across just $2, bid-ask spreads and commissions absorb a large share of the return, and on physically settled SPY a close between 599 and 601 creates physical assignment risk. On European cash-settled SPX or XSP, settlement is clean.</li>
+</ol>
+<h2 id="barrier-options">Barrier options</h2>
+<p><strong>Barrier options</strong> add a path-dependent trigger level to a vanilla option:</p>
+<ul>
+<li><strong>Knock-out</strong> (up-and-out, down-and-out): the option ceases to exist if the underlying touches the barrier before expiry. Because it can die early, it is cheaper than a vanilla option.</li>
+<li><strong>Knock-in</strong> (up-and-in, down-and-in): the option only comes alive if the barrier is touched. Notice that <strong>Knock-in + Knock-out = Vanilla option</strong> at the same strike and barrier.</li>
+</ul>
+<p>Listed traders encounter barriers inside structured notes, FX options and some leveraged certificates. The core risk lesson is <strong>discontinuous hedging</strong>: right next to a knock-out barrier, delta and gamma can flip violently as the option is one tick away from vanishing.</p>
+<h2 id="variance-swaps-and-the-1k2-option-strip">Variance swaps and the 1/K² option strip</h2>
+<p>A <strong>variance swap</strong> is a forward contract on realised variance: at maturity it pays <strong>(Realised Variance − Strike Variance) × Notional</strong>, giving pure volatility exposure without the path-dependent delta-hedging error of a single straddle.</p>
+<p>In a landmark 1999 paper, <strong>Demeterfi, Derman, Kamal and Zou</strong> proved that a variance swap can be <strong>statically replicated</strong> using a portfolio of listed out-of-the-money puts and calls across all strikes, weighted inversely by the <strong>square of the strike (1 / K²)</strong> <sup class="cite"><a href="#src-3">[3]</a></sup> <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<figure><a href="images/m10-var-strip.png"><img src="images/m10-var-strip.png" alt="Static replication of a variance swap: 1/K² strike weighting" loading="lazy"></a><figcaption>Weighting OTM options by 1/K² keeps dollar gamma constant regardless of where the index moves — and gives downside puts much higher weight than upside calls. <a href="images/m10-var-strip.svg">SVG</a></figcaption></figure>
+<p>Because lower strikes receive larger 1/K² weight — and equity puts already trade at higher implied volatility (skew) — variance swap strikes trade above ATM implied volatility. <strong>Cboe's VIX formula</strong> is directly built on this 1/K² replication strip applied to 30-day SPX options <sup class="cite"><a href="#src-2">[2]</a></sup>.</p>
+<h2 id="dispersion-and-correlation-trading">Dispersion and correlation trading</h2>
+<p>An equity index is a weighted basket of individual stocks. Its variance depends on two things: the <strong>average volatility of its component stocks</strong> and the <strong>average pairwise correlation (ρ)</strong> between them.</p>
+<figure><a href="images/m10-dispersion.png"><img src="images/m10-dispersion.png" alt="Dispersion: how correlation links stock volatility to index volatility" loading="lazy"></a><figcaption>When stock correlation is 0.35, 30%-volatility stocks combine into an 18%-volatility index; in a crash, correlation jumps toward 1 and index volatility catches up. <a href="images/m10-dispersion.svg">SVG</a></figcaption></figure>
+<p>Empirical research by <strong>Driessen, Maenhout and Vilkov (2009)</strong> documented a significant <strong>correlation risk premium</strong>: index implied volatility tends to price in higher average correlation than subsequently realised, because investors pay up for index puts as crash insurance.</p>
+<p>Institutional <strong>dispersion trades</strong> harvest that gap by <strong>selling index volatility</strong> (SPX straddles or variance swaps) and <strong>buying single-stock volatility</strong> on a basket of the index's largest components. It performs well when stocks move independently (for example, during earnings season), and suffers severely during systemic panics when correlations suddenly spike toward 1.0.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>A <strong>tight vertical spread</strong> approximates a digital option; its price divided by width gives the approximate risk-neutral probability of finishing in the money.</li>
+<li><strong>Barrier options</strong> (knock-in + knock-out = vanilla) cut premium at the cost of discontinuous delta risk near the barrier.</li>
+<li>A <strong>variance swap</strong> is statically replicated by a <strong>1/K²-weighted strip</strong> of listed OTM puts and calls — the mathematical foundation of Cboe VIX.</li>
+<li><strong>Dispersion trading</strong> sells rich index implied correlation against single-stock volatility, with severe tail risk when crash correlations surge toward 1.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-tight-vertical-digital.html"><div class="kicker">Strategy card</div><h3>Tight-vertical digital approximation</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m10-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/skew-stress-tool.html">&#9881; Skew stress tool</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew</em>, <a href="https://www.trading-volatility.com/">https://www.trading-volatility.com/</a> (accessed 17 December 2026).</li><li id="src-2">Cboe Global Indices, <em>Cboe Volatility Index (VIX) Methodology</em>, <a href="https://cdn.cboe.com/api/global/us_indices/governance/VIX_Methodology.pdf">https://cdn.cboe.com/api/global/us_indices/governance/VIX_Methodology.pdf</a> (accessed 17 December 2026).</li><li id="src-3">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-09-long-dated-and-flex-options/lesson.html">&larr; Module 9: Long-dated and customised options: LEAPS and FLEX</a><a class="next" href="../assessment/index.html">Level 7 assessment &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

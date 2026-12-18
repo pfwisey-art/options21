@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Skew trades | Options21</title>
+<meta name="description" content="Implied volatility is not flat across strikes. Equity put skew makes downside puts richer than upside calls; risk reversals and put ratio spreads trade that slope directly, and introduce vanna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 7: Advanced and specialist structures</a> &rsaquo; Module 3</nav>
+<div class="kicker">Level 7: Advanced and specialist structures &middot; Module 3 of 10</div><h1>Skew trades</h1><p class="lede">Implied volatility is not flat across strikes. Equity put skew makes downside puts richer than upside calls; risk reversals and put ratio spreads trade that slope directly, and introduce vanna.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:23</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Measure volatility skew (25-delta put IV minus 25-delta call IV) and explain why equity skew slopes downward</li><li>Construct risk reversals and put ratio spreads to monetise or buy skew</li><li>Distinguish skew-neutral from skew-exposed positions</li><li>Explain how vanna links changes in spot and implied volatility in skew trades</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m03-poster.png" playsinline><track kind="captions" src="media/m03-captions.vtt" srclang="en" label="English" default><source src="media/m03-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m03-animation.mp4">Download the video</a>.</video><div class="vcap">Trading volatility skew and vanna · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Black-Scholes assumes every strike has the same implied volatility. Real markets do not. On US equities and the S&amp;P 500, downside puts almost always trade at higher implied volatility than upside calls.</p>
+<p>That slope is called volatility skew. Traders often measure it as 25-delta put implied volatility minus 25-delta call implied volatility.</p>
+<p>Skew exists because equity crashes are faster than rallies, volatility jumps when stocks fall, and institutions constantly buy downside puts to hedge portfolios.</p>
+<p>Two structures trade skew directly. First, a risk reversal: sell a rich out-of-the-money put and buy a cheap out-of-the-money call. You get bullish delta and you are short skew.</p>
+<p>Second, a put ratio spread: buy one higher-strike put and sell two lower-strike puts. Rich downside skew lets you enter for little cost or even a credit, with a peak profit at the short strike and heavy risk far below it.</p>
+<p>Skew trades also bring a second-order Greek into focus: vanna, the sensitivity of delta to implied volatility, or equivalently of vega to spot price.</p>
+<p>If the market drops and skew steepens at the same time, a short-skew position loses on both direction and volatility. Always stress skew trades for a simultaneous drop and skew steepening.</p></details></div><h2 id="what-volatility-skew-is-and-why-it-exists">What volatility skew is and why it exists</h2>
+<p>If you plot the implied volatility of every strike in a single SPY expiry, you do not get a flat line. You get a downward-sloping curve: <strong>out-of-the-money puts trade at noticeably higher implied volatility than out-of-the-money calls</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p>Traders track that slope with <strong>25-delta skew</strong> (25-delta put IV minus 25-delta call IV) or <strong>90/110 skew</strong> (IV at 90% of spot minus IV at 110% of spot).</p>
+<figure><a href="images/m03-skew-curve.png"><img src="images/m03-skew-curve.png" alt="Equity volatility skew: normal vs stressed" loading="lazy"></a><figcaption>When equity markets sell off, both the overall level of implied volatility and the steepness of the downside skew jump together. <a href="images/m03-skew-curve.svg">SVG</a></figcaption></figure>
+<p>Three forces create equity put skew <sup class="cite"><a href="#src-2">[2]</a></sup>:</p>
+<ol>
+<li><strong>Asymmetric crashes.</strong> Equity markets grind up slowly and fall fast; return distributions have a fatter left tail than a right tail.</li>
+<li><strong>Spot-volatility correlation.</strong> When stocks drop, realised and implied volatility rise together (the "leverage effect").</li>
+<li><strong>Structural hedging demand.</strong> Pension funds, mutual funds and advisors persistently buy downside puts and sell upside calls (overwriting), pushing put IV up and call IV down.</li>
+</ol>
+<p>(In Module 7 you will see the opposite pattern: agricultural commodities often display <strong>call skew</strong>, because supply shocks spike prices upward.)</p>
+<h2 id="risk-reversals-buying-or-selling-skew-directly">Risk reversals: buying or selling skew directly</h2>
+<p>A <strong>bullish risk reversal</strong> sells an out-of-the-money put and buys an out-of-the-money call in the same expiry — for example, on SPY at $600, selling the 30-day 560 put (24% IV) and buying the 630 call (14% IV).</p>
+<p>Because the put trades at 10 volatility points higher than the call, you can often fund the upside call for a small debit or even a credit. The trade gives you:</p>
+<ul>
+<li><strong>Bullish delta</strong> (similar to long stock outside the strikes, flat between them)</li>
+<li><strong>Short skew</strong> (short high-IV put, long low-IV call)</li>
+</ul>
+<figure><a href="images/m03-risk-reversal-vanna.png"><img src="images/m03-risk-reversal-vanna.png" alt="Risk reversal under a 10-point skew steepening" loading="lazy"></a><figcaption>A 10-point jump in downside put IV hurts the risk reversal immediately, even before SPY reaches the 560 strike. <a href="images/m03-risk-reversal-vanna.svg">SVG</a></figcaption></figure>
+<p>Flipping the legs (long OTM put, short OTM call) creates a <strong>bearish risk reversal</strong> (or, when paired with long stock, a <strong>collar</strong>), which is <strong>long skew</strong>.</p>
+<h2 id="put-ratio-spreads-monetising-rich-downside-skew">Put ratio spreads: monetising rich downside skew</h2>
+<p>A <strong>1×2 put ratio spread</strong> buys one higher-strike put and sells two lower-strike puts — for example, buying 1 SPY 590 put (19.5% IV) and selling 2 SPY 565 puts (23% IV).</p>
+<figure><a href="images/m03-put-ratio.png"><img src="images/m03-put-ratio.png" alt="Put ratio spread (1×2)" loading="lazy"></a><figcaption>Rich downside skew lets the two short 565 puts pay for most or all of the long 590 put, creating a tent-shaped profit zone with uncovered risk far below. <a href="images/m03-put-ratio.svg">SVG</a></figcaption></figure>
+<p>When downside skew is steep, the two short puts pay for the long put, leaving little or no risk if SPY rallies, a large profit zone between 590 and about 540, and peak profit at 565. The catch sits below the lower break-even: the extra short put is <strong>uncovered</strong>, so losses accelerate like 100 shares of long stock if the market crashes.</p>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> If you want the same skew-monetising shape without uncovered tail risk, buy a further-OTM put (such as a 540 put) to turn the ratio spread into a defined-risk <strong>put butterfly</strong> or <strong>broken-wing butterfly</strong>.</p>
+</blockquote>
+<h2 id="skew-neutral-versus-skew-exposed-positions">Skew-neutral versus skew-exposed positions</h2>
+<p>Not every multi-leg trade has the same skew exposure:</p>
+<ul>
+<li><strong>Roughly skew-neutral:</strong> an ATM straddle, a balanced butterfly centred at spot, or a tightly spaced vertical spread near the money.</li>
+<li><strong>Short skew:</strong> a bullish risk reversal, a 1×2 put ratio spread, or a short OTM put funded by a long OTM call. They gain when skew flattens and lose when skew steepens.</li>
+<li><strong>Long skew:</strong> a bearish risk reversal, a put backspread (short 1 higher put, long 2 lower puts), or a long-put collar. They gain when skew steepens.</li>
+</ul>
+<h2 id="vanna-the-bridge-between-spot-and-skew">Vanna: the bridge between spot and skew</h2>
+<p>Skew trades bring a second-order Greek to the front of the desk: <strong>vanna</strong> <sup class="cite"><a href="#src-1">[1]</a></sup>.</p>
+<p><strong>Vanna = ∂Delta / ∂IV = ∂Vega / ∂Spot</strong></p>
+<p>Vanna tells you two equivalent things:</p>
+<ol>
+<li>How much your <strong>delta</strong> changes when implied volatility moves.</li>
+<li>How much your <strong>vega</strong> changes when the underlying price moves.</li>
+</ol>
+<p>In a bullish risk reversal (short 560 put, long 630 call), if SPY drops toward 560, the short put moves closer to the money so your <strong>short vega grows</strong> right as implied volatility is rising. At the same time, higher IV pushes the 560 put's delta higher, making you even longer delta into a falling market. That compounding loop — spot down, vol up, skew steeper — is why short-skew positions must be stress-tested under <strong>simultaneous</strong> price and skew shocks, not one variable at a time.</p>
+<blockquote class="callout try">
+<p><strong>Try it.</strong> Open the <a href="../tools/skew-stress-tool.html">skew stress tool</a> to build a risk reversal or put ratio spread and apply a 10-point skew steepening alongside a 5% or 10% spot drop.</p>
+</blockquote>
+<h2 id="margin-and-risk-controls">Margin and risk controls</h2>
+<p>Under Cboe Reg T rules, the uncovered short put in a risk reversal or 1×2 put ratio spread requires full uncovered equity/ETF option margin (100% of proceeds plus 20% of the underlying less the OTM amount, minimum 10% of the strike) <sup class="cite"><a href="#src-3">[3]</a></sup>. Under FINRA Rule 4210(g) portfolio margin, stress testing covers +6%/−8% for high-cap broad indexes and ±15% for equities, with brokers commonly adding volatility-shock stresses on top <sup class="cite"><a href="#src-4">[4]</a></sup>.</p>
+<h2 id="summary">Summary</h2>
+<ul>
+<li>Equity implied volatility slopes downward across strikes because crashes are fast, spot and vol move inversely, and institutions buy downside puts.</li>
+<li>Risk reversals and put ratio spreads monetise rich downside skew, but carry heavy left-tail exposure.</li>
+<li>Vanna links spot moves and volatility changes: when spot drops and skew steepens together, short-skew losses compound.</li>
+<li>Stress-test every skew trade for a simultaneous drop in price and steepening of the smile.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-risk-reversal.html"><div class="kicker">Strategy card</div><h3>Risk reversal (bullish)</h3></a><a class="card" href="card-put-ratio-spread.html"><div class="kicker">Strategy card</div><h3>Put ratio spread (1×2)</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m03-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a><a href="../tools/skew-stress-tool.html">&#9881; Skew stress tool</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Colin Bennett, <em>Trading Volatility: Trading Volatility, Correlation, Term Structure and Skew</em>, <a href="https://www.trading-volatility.com/">https://www.trading-volatility.com/</a> (accessed 17 December 2026).</li><li id="src-2">Euan Sinclair (Wiley), <em>Volatility Trading, 2nd edition</em>, <a href="https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133">https://www.wiley.com/en-us/Volatility+Trading%2C+2nd+Edition-p-9781118347133</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li><li id="src-4">FINRA, <em>Rule 4210. Margin Requirements (including 4210(g) portfolio margin)</em>, <a href="https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210">https://www.finra.org/rules-guidance/rulebooks/finra-rules/4210</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-02-extended-multi-leg-structures/lesson.html">&larr; Module 2: Extended multi-leg structures</a><a class="next" href="../module-04-term-structure-trades/lesson.html">Module 4: Term structure trades &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Level 8 Quiz — Options21 US Options Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined from the Options21 course stylesheet so the page is self-contained */
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+/* Layout for the .wrap / .crumb / .eyebrow markup used on these pages (site.css defines main/.crumbs/.kicker) */
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.crumb{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1);margin-bottom:18px}.crumb a{color:var(--g1)}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--teal)}
+</style>
+<style>
+.qcard{background:var(--panel,#111827);border:1px solid var(--border,#1f2937);border-radius:10px;padding:16px 18px;margin:14px 0}
+.qmeta{font-size:.78rem;color:var(--gold,#e0b457);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.qtxt{font-weight:600;margin:0 0 10px}
+.qopt{display:block;padding:8px 11px;margin:6px 0;border:1px solid #334155;border-radius:7px;cursor:pointer;background:#0b1120;transition:border-color .15s}
+.qopt:hover{border-color:#e0b457}
+.qopt.ok{border-color:#34d399;background:rgba(52,211,153,.12)}
+.qopt.bad{border-color:#f87171;background:rgba(248,113,113,.12)}
+.qexp{margin-top:8px;font-size:.88rem;color:#cbd5e1;display:none;padding:8px 10px;background:#0b1120;border-left:3px solid #e0b457;border-radius:4px}
+.scorebar{position:sticky;top:8px;z-index:5;background:#111827;border:1px solid #334155;border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin:16px 0}
+.sbtn{background:#e0b457;color:#0b1120;border:none;border-radius:6px;padding:8px 14px;font-weight:700;cursor:pointer}
+.sbtn.sec{background:#1e293b;color:#f3f4f6;border:1px solid #334155}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../../index.html">Course</a> / <a href="../index.html">Level 8: Options in investment portfolios</a> / <a href="index.html">Assessment</a> / <span>Level 8 Quiz</span></nav>
+<header><p class="eyebrow">Level 8 · Assessment</p><h1>Level 8 Quiz</h1><p class="lede">30 multiple-choice questions covering all 11 modules of Level 8. Aim for 80% (24/30) or higher.</p></header>
+<div class="scorebar"><div id="score">Answer the 30 questions below, then check your score.</div><div><button class="sbtn" id="grade">Check answers</button> <button class="sbtn sec" id="reset">Reset</button></div></div><div id="qwrap"></div><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+<p class="pager"><a href="index.html">&larr; Level 8 assessment</a><a href="../index.html">Level 8 overview &rarr;</a></p>
+</div>
+<script>
+var QUIZ=[["What should come first when designing a portfolio options overlay?",["Selecting the highest-yielding weekly strike","Writing down the portfolio objective, risk budget and benchmark","Choosing between SPX and SPY","Checking implied volatility rank"],1,"An overlay changes the shape of returns; without a written objective, risk budget and benchmark, results cannot be judged honestly.",1],["Which Cboe benchmark sells a one-month at-the-money SPX call against the S&P 500?",["BXMD","BXY","PUT","BXM"],3,"BXM is the Cboe S&P 500 BuyWrite Index, selling one-month at-the-money SPX calls against the index.",1],["What does an options overlay primarily change in a long-term equity portfolio?",["It creates risk-free income above Treasury bills","It reshapes the return distribution, trading one part of the payoff for another","It eliminates equity market beta","It removes dividend withholding tax"],1,"Options are priced in a competitive market; an overlay trades upside, carry or tail exposure for another shape of return.",1],["In the Cboe BuyWrite family, how does BXMD differ from BXM?",["BXMD uses puts instead of calls","BXMD sells weekly calls","BXMD sells a 30-delta out-of-the-money call instead of an at-the-money call","BXMD holds Treasury bills instead of shares"],2,"BXMD sells a 30-delta OTM call each month, retaining more upside participation than ATM BXM.",2],["Over August 2008 to November 2026, why did BXM trail the S&P 500 Total Return index (6.2% vs 12.1% annualised)?",["SPX options were illiquid","BXM held 50% cash","BXM paid higher dividends","At-the-money call caps repeatedly gave up rallies in a long bull market"],3,"Selling ATM calls caps every strong monthly rally while still absorbing most of the downside.",2],["Compared with selling 30-day calls, selling 7-day calls repeatedly:",["Requires no monitoring","Eliminates assignment risk","Always produces a higher Sharpe ratio","Collects more annualised time decay but increases transaction costs, gamma risk and roll frequency"],3,"Shorter-dated calls decay faster per day but expose the writer to sharper gamma moves and four times as many rolls.",2],["If you sell a cash-secured MSFT $460 put for $7.19, what is your effective purchase price if assigned?",["$467.19","$460.00","$452.81","$445.62"],2,"Effective cost on assignment is strike minus premium received: $460.00 - $7.19 = $452.81.",3],["By put-call parity, a cash-secured put (short put + T-bills) has the same payoff at expiry as:",["A long straddle","A covered call (long stock + short call at the same strike and expiry)","A protective put","A calendar spread"],1,"Long stock + short call and T-bills + short put share the same payoff at expiry; small return differences come from interest, dividends and execution.",3],["During October 2008, the Cboe PUT index fell 17.7% while the S&P 500 Total Return fell 16.8%. Why?",["A cash-secured put still carries full downside below the strike minus premium","Treasury bills defaulted","PUT uses 2x leverage","Put writers are short volatility only"],0,"A cash-secured put is not a defensive hedge; below the strike, losses match owning the underlying.",3],["A US$1,000,000 portfolio has a beta of 1.15 to the S&P 500. With XSP at 697.4 (multiplier 100), how many XSP puts hedge 100% of beta-weighted exposure?",["11 contracts","14 contracts","22 contracts","16 contracts"],3,"Beta-weighted value is $1,150,000; dividing by $69,740 per XSP contract gives 16.49, or 16 contracts.",4],["What is the main drawback of buying outright 5% out-of-the-money puts continuously (as in PPUT)?",["Ongoing premium carry drags on returns in flat and rising markets","They do not pay in a crash","They cap upside","They require margin borrowing"],0,"Outright puts preserve upside and cap drawdowns, but paying the premium every roll creates a steady drag.",4],["How does a put spread (long 95% put, short 85% put) change a hedge compared with an outright 95% put?",["It removes all downside below 85%","It lowers upfront cost, but protection stops below the 85% strike","It caps upside at 105%","It costs more upfront"],1,"Selling the lower put finances part of the hedge, but leaves tail losses beyond the lower strike unhedged.",4],["What does the Cboe VXTH index buy to hedge tail risk?",["At-the-money SPX puts","Out-of-the-money VIX calls sized according to VIX futures levels","Short VIX futures","Long Treasury bonds"],1,"VXTH allocates a small weight to 1-month 30-delta VIX calls depending on the level of VIX futures, aiming to profit when volatility spikes.",4],["In a deep in-the-money LEAPS call used for stock replacement (say 88-delta), the time value mainly reflects:",["Pure speculation","Only gamma","Brokerage commissions","Financing cost (interest) plus embedded put protection minus expected dividends"],3,"By put-call parity, call time value equals interest on the strike plus the matching put's value minus foregone dividends.",5],["In a 90/10 stock replacement structure (90% T-bills, 10% calls), what is the maximum loss if the stock drops 50%?",["Limited to the ~10% spent on calls (offset by T-bill interest)","50% of the portfolio","Zero","100% of the portfolio"],0,"Because 90% sits in Treasury bills, the loss on the options cannot exceed the premium paid.",5],["What is the main risk of using LEAPS stock replacement over several years?",["Margin calls on a fully paid call","Unlimited loss","Missing dividends and facing expiry/roll risk if the stock falls and stays below strike","Early exercise by the counterparty"],2,"Long calls receive no dividends and expire; if the underlying falls below strike, the entire call premium can expire worthless.",5],["A synthetic long stock position is built by:",["Selling a call and selling a put","Buying a call and buying a put at the same strike","Buying a call and selling a put at the same strike and expiry","Buying two calls"],2,"Long call + short put at the same strike and expiry replicates the linear payoff of long stock (with financing/dividend differences).",6],["Why might an investor use OTM calls or puts to rebalance a portfolio instead of trading shares immediately?",["Options never incur tax","To express a target entry or exit price while earning premium, accepting the risk of missing the fill or being left behind","Options have zero bid-ask spread","To avoid all market risk"],1,"Covered calls above target or cash-secured puts below target let an investor get paid to wait, but do not guarantee execution.",6],["In a zero-cost collar on a concentrated stock position, raising the put floor (closer to spot) generally requires:",["Lowering the call cap (giving up more upside)","Raising the call cap","Adding cash","Shortening expiry only"],0,"A higher put costs more, so to keep the collar near zero cost, the sold call must be moved closer to spot.",7],["Which practical check is essential before collaring shares acquired through an employer share plan?",["Whether the stock is in the Dow Jones","Company trading/hedging policy, restricted-share rules, liquidity and tax consequences","Whether the stock pays weekly options","The VIX level"],1,"Many employers prohibit employees and insiders from hedging company stock, and tax rules can treat collars or assignment as taxable events.",7],["How does a defined-outcome (buffer) ETF typically construct a 12-month 10% buffer?",["Using FLEX options: synthetic long index + long ATM put / short 10%-OTM put spread, financed by selling an OTM cap call","By holding 90% cash","By shorting VIX futures","By trading weekly iron condors"],0,"Buffer ETFs use Cboe FLEX options combining an equity exposure leg, a put spread for the buffer, and a short call that sets the cap.",8],["What happens if an investor buys a buffer ETF halfway through its 12-month outcome period after the market has already risen?",["Their remaining cap is smaller and they face downside back to the original buffer start before the buffer kicks in","They still receive the exact headline cap and buffer from their purchase price","The ETF resets its options for them","Their management fee drops to zero"],0,"Outcome-period caps and buffers apply from the start of the period; mid-period buyers inherit the remaining cap and any gap above the buffer.",8],["Why do high-distribution covered-call ETFs (such as ATM Nasdaq-100 BuyWrite funds) often show high yields alongside flat or lagging NAV?",["They never own stocks","They invest in junk bonds","They pay out option premiums as distributions while capping upside participation during rallies","They use 3x leverage"],2,"Distributions include option premiums (and sometimes return of capital); when rallies are capped, total return and NAV can lag the index.",8],["What is the purpose of beta-weighting a multi-stock option portfolio to SPY?",["To guarantee every stock moves identically","To eliminate single-stock earnings risk","To express all positions' directional exposure in a single common unit (SPY-equivalent shares)","To calculate exact Reg T margin"],2,"Beta-weighting converts diverse holdings into one SPY-equivalent delta, making portfolio-level exposure and hedging easier to monitor.",9],["Why can a portfolio's beta-weighted delta still mislead in a -20% market crash?",["Beta is always 1.0","SPY stops trading","Option multipliers change","Delta is linear, while gamma changes delta as price falls, and stock correlations/betas often jump in a crisis"],3,"Both option curvature (gamma) and correlation spikes mean a linear delta estimate understates or misstates large-move P&L.",9],["Under FINRA rules, what is the minimum equity required to trade in a US Regulation T margin account, and what is the minimum firms must set for portfolio margin?",["$500 and $25,000","$10,000 and $50,000","$25,000 and $500,000","$2,000 and at least $100,000"],3,"FINRA Rule 4210 requires $2,000 minimum equity for margin accounts and a firm minimum of at least $100,000 for portfolio margin.",10],["What changed on 4 June 2026 regarding FINRA's Pattern Day Trader (PDT) rule?",["The minimum rose to $50,000","Day trading options was banned","FINRA replaced the PDT $25,000 rule with intraday margin requirements (with a firm transition period to 20 October 2027)","Margin accounts no longer require $2,000"],2,"FINRA replaced the former PDT rule and $25,000 threshold with intraday margin rules effective 4 June 2026.",10],["An Australian investor earns +10% in US dollars on a US portfolio while AUD/USD rises from 0.65 to 0.70. What is the approximate A$ return?",["+2.1%","+10.0%","+19.2%","-7.1%"],0,"(1.10 x 0.65 / 0.70) - 1 = +2.14%. A stronger Australian dollar reduces A$ returns on unhedged US assets.",10],["Why can the Sortino ratio rank an overlay (such as VXTH) much higher than the Sharpe ratio does?",["Sortino penalises only downside deviation below the target/risk-free rate, not large upside gains","Sortino ignores all losses","Sortino uses weekly data only","Sortino omits the risk-free rate"],0,"Strategies with positive skew (like tail hedges that spike in crises) have high total volatility from upside gains, which Sharpe penalises but Sortino does not.",11],["An overlay policy should be evaluated over:",["The last 30 days","A full market cycle, after costs and taxes, against both the plain underlying and the matching Cboe benchmark","Only bull-market years","Gross premium collected alone"],1,"Overlays reshape returns across regimes; judging over a full cycle against both benchmarks after real costs prevents abandoning a sound policy at the wrong time.",11]];
+
+var wrap=document.getElementById("qwrap");
+function renderQuiz(){
+  wrap.innerHTML=QUIZ.map(function(q,i){
+    var opts=q[1].map(function(o,j){
+      return '<label class="qopt" data-q="'+i+'" data-j="'+j+'"><input type="radio" name="q'+i+'" value="'+j+'" style="margin-right:8px"><strong>'+"ABCD"[j]+'.</strong> '+o+'</label>';
+    }).join("");
+    return '<div class="qcard" id="qc'+i+'"><div class="qmeta">Question '+(i+1)+' · Module '+q[4]+'</div><p class="qtxt">'+q[0]+'</p>'+opts+'<div class="qexp" id="qe'+i+'"></div></div>';
+  }).join("");
+}
+document.getElementById("grade").addEventListener("click",function(){
+  var right=0, ansd=0;
+  QUIZ.forEach(function(q,i){
+    var sel=document.querySelector('input[name="q'+i+'"]:checked');
+    var card=document.getElementById("qc"+i);
+    card.querySelectorAll(".qopt").forEach(function(l){l.classList.remove("ok","bad");});
+    var exp=document.getElementById("qe"+i);
+    if(sel){
+      ansd++;
+      var v=+sel.value;
+      if(v===q[2]){ right++; card.querySelector('[data-j="'+v+'"]').classList.add("ok"); }
+      else { card.querySelector('[data-j="'+v+'"]').classList.add("bad"); card.querySelector('[data-j="'+q[2]+'"]').classList.add("ok"); }
+    } else {
+      card.querySelector('[data-j="'+q[2]+'"]').classList.add("ok");
+    }
+    exp.style.display="block";
+    exp.innerHTML="<strong>Correct answer: "+"ABCD"[q[2]]+".</strong> "+q[3];
+  });
+  var pct=Math.round(right/QUIZ.length*100);
+  document.getElementById("score").innerHTML="<strong>Score: "+right+" / "+QUIZ.length+" ("+pct+"%)</strong> · Answered "+ansd+" of "+QUIZ.length+(pct>=80?" · Pass (80%+ target)":" · Review missed modules");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+document.getElementById("reset").addEventListener("click",function(){
+  renderQuiz();
+  document.getElementById("score").textContent="Answer the 30 questions below, then check your score.";
+});
+renderQuiz();
+
+</script>
+</body>
+</html>

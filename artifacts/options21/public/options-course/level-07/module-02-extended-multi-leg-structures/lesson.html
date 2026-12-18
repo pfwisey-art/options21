@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Extended multi-leg structures | Options21</title>
+<meta name="description" content="Customising standard volatility shapes: strips and straps tilt a straddle, albatrosses widen a condor, skip-strike and time butterflies reshape risk, and big lizards and twisted sisters extend the jade lizard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
+<span class="tag">Options Course &middot; US Listed Options</span></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 7: Advanced and specialist structures</a> &rsaquo; Module 2</nav>
+<div class="kicker">Level 7: Advanced and specialist structures &middot; Module 2 of 10</div><h1>Extended multi-leg structures</h1><p class="lede">Customising standard volatility shapes: strips and straps tilt a straddle, albatrosses widen a condor, skip-strike and time butterflies reshape risk, and big lizards and twisted sisters extend the jade lizard.</p><div class="meta"><span>About 16 minutes</span><span>Video 1:25</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Construct strips and straps and explain when to tilt a long-volatility bet</li><li>Compare an albatross and a skip-strike butterfly with standard condors and butterflies</li><li>Explain how a time butterfly combines butterfly shape with calendar vega</li><li>Build a big lizard and a twisted sister and verify their zero-risk side</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m02-poster.png" playsinline><track kind="captions" src="media/m02-captions.vtt" srclang="en" label="English" default><source src="media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Extended multi-leg structures · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Standard straddles, butterflies and condors are symmetrical. Real market views are often lopsided. Extended multi-leg structures let you bend the payoff to match that asymmetry.</p>
+<p>Start with the strip and the strap. A strip is one long call and two long puts at the same strike: still long volatility, but tilted to pay twice as fast on a sell-off. A strap flips the ratio to two calls and one put.</p>
+<p>Next, widen a standard condor so the inner short strikes sit far apart while the wings stay narrow. Traders call that an albatross: a very wide profit zone with a modest reward and high probability.</p>
+<p>Skip a strike on one wing of a butterfly and you get a skip-strike butterfly. It cuts the debit or brings in a credit, in exchange for extra risk on the skipped side.</p>
+<p>Move the long wings of a butterfly into a later expiry and you build a time butterfly. It keeps the tent-shaped payoff near the middle strike while adding positive vega from the longer-dated wings.</p>
+<p>Finally, two cousins of the jade lizard. A big lizard sells a straddle and buys an out-of-the-money call so the credit exceeds the call width, removing upside risk. A twisted sister flips the jade lizard bearish: a short call plus a short put spread.</p>
+<p>Every extra leg adds bid-ask spread and complexity. Use these structures only when a simpler spread cannot express your view.</p></details></div><h2 id="why-bend-a-symmetrical-structure">Why bend a symmetrical structure?</h2>
+<p>The Level 6 structures — straddles, strangles, butterflies and condors — are mostly symmetrical. Markets rarely are. Equities tend to fall faster than they rise, implied volatility skew makes puts pricier than calls, and your own view may lean bullish or bearish even when your main bet is on volatility.</p>
+<p>Extended multi-leg structures start from a familiar building block and <strong>tilt, widen, skip or stagger</strong> its legs <sup class="cite"><a href="#src-1">[1]</a></sup>. Each adds flexibility at a price: more legs mean wider combined bid-ask spreads and more ways to get filled poorly.</p>
+<h2 id="strips-and-straps">Strips and straps</h2>
+<p>A <strong>strip</strong> buys <strong>one ATM call and two ATM puts</strong> at the same strike and expiry. A <strong>strap</strong> buys <strong>two ATM calls and one ATM put</strong>.</p>
+<ul>
+<li>Both are long volatility (+gamma, +vega, −theta) with defined risk equal to the net debit.</li>
+<li>A <strong>strip</strong> earns twice as fast on a sell-off as on a rally — fitting a trader who expects a big move and thinks a crash is more likely than a melt-up.</li>
+<li>A <strong>strap</strong> earns twice as fast on a rally — fitting a bullish catalyst where you still want downside protection.</li>
+</ul>
+<figure><a href="images/m02-strip-strap.png"><img src="images/m02-strip-strap.png" alt="Strips and straps: tilting a long straddle" loading="lazy"></a><figcaption>Both structures have V-shaped payoffs with a 2:1 slope in the favoured direction, at the cost of a larger debit and steeper theta than a straddle. <a href="images/m02-strip-strap.svg">SVG</a></figcaption></figure>
+<h2 id="albatross-and-skip-strike-butterflies">Albatross and skip-strike butterflies</h2>
+<p>An <strong>albatross</strong> is simply a <strong>wide-body condor</strong>: you buy a far OTM wing, sell an inner strike, leave a wide gap across the middle, sell another inner strike and buy a far wing (for example, SPY 560/570/630/640 calls). Because the profit plateau is so wide, the probability of finishing inside it is high, but the debit is close to the wing width — leaving a small reward for the risk.</p>
+<p>A <strong>skip-strike butterfly</strong> (a cousin of the broken-wing butterfly from Level 6) omits one standard strike interval on one side — for example, buying the 95 call, selling two 100 calls, and buying the 110 call (skipping 105). That cuts the debit (or produces a small credit), limits risk on the narrow side, and accepts extra risk on the skipped side.</p>
+<figure><a href="images/m02-albatross-skip.png"><img src="images/m02-albatross-skip.png" alt="Albatross and skip-strike butterfly" loading="lazy"></a><figcaption>An albatross trades reward size for a wide profit zone; a skip-strike butterfly lowers cost by accepting larger defined risk on one wing. <a href="images/m02-albatross-skip.svg">SVG</a></figcaption></figure>
+<h2 id="time-calendar-butterflies">Time (calendar) butterflies</h2>
+<p>A <strong>time butterfly</strong> (or calendarized butterfly) sells two near-term ATM options and buys longer-dated wings on either side — for example, selling two 30-day SPY 600 calls and buying one 60-day 580 call and one 60-day 620 call.</p>
+<p>Why use two expiries? A standard single-expiry butterfly is slightly short vega near the middle strike. Moving the long wings to a later expiry flips the vega <strong>positive</strong>, while keeping the tent-shaped payoff near 600 at the front expiry <sup class="cite"><a href="#src-2">[2]</a></sup>. It works best when IV is low or the term structure is flat to inverted.</p>
+<h2 id="ratio-calendars-and-ratio-diagonals">Ratio calendars and ratio diagonals</h2>
+<p>Two more calendar variants appear in Module 4 alongside term structure:</p>
+<ul>
+<li>A <strong>ratio calendar</strong> sells more front-month contracts than it buys in the back month (for example, short 2 front-month calls, long 1 back-month call at the same strike) to collect extra near-term decay — at the cost of uncovered risk on the extra short leg.</li>
+<li>A <strong>ratio diagonal</strong> does the same across different strikes. Because the extra short leg introduces undefined risk, brokers margin it as an uncovered option under Cboe rules <sup class="cite"><a href="#src-3">[3]</a></sup>.</li>
+</ul>
+<h2 id="big-lizard-and-twisted-sister">Big lizard and twisted sister</h2>
+<p>Level 6 introduced the <strong>jade lizard</strong> (short OTM put + short OTM call spread, with credit &gt; call-spread width so there is no upside risk). Two variants extend the idea:</p>
+<ul>
+<li><strong>Big lizard:</strong> sell an <strong>ATM straddle</strong> and buy an OTM call. Because the ATM straddle brings in much more premium than an OTM strangle, you can place the protective call further out and still keep the credit above the call-spread width — eliminating upside risk while raising the maximum profit at the centre strike.</li>
+<li><strong>Twisted sister</strong> (reverse jade lizard): flip the jade lizard bearish by selling a call and selling an OTM put spread. When the credit exceeds the put-spread width, there is <strong>no downside risk</strong>, while upside risk remains unlimited above the short call.</li>
+</ul>
+<figure><a href="images/m02-lizards.png"><img src="images/m02-lizards.png" alt="Big lizard and twisted sister" loading="lazy"></a><figcaption>Both structures use a high-IV credit to remove risk on one side entirely while keeping large exposure on the other. <a href="images/m02-lizards.svg">SVG</a></figcaption></figure>
+<blockquote class="callout key">
+<p><strong>Key point.</strong> Never confuse "no risk on one side" with "low risk". A big lizard still carries full downside risk below the break-even, and a twisted sister carries unlimited upside risk.</p>
+<p><strong>Warning.</strong> Four-leg structures (albatrosses, iron condors) and three-leg structures (butterflies, lizards) multiply execution cost. If the bid-ask spread is $0.10 per leg, a four-leg trade can easily cost $0.30 to $0.40 in slippage on entry and again on exit. Trade them on liquid underlyings such as SPX, SPY, QQQ or the most active US equities.</p>
+</blockquote>
+<h2 id="summary">Summary</h2>
+<ul>
+<li><strong>Strips</strong> (1 call, 2 puts) and <strong>straps</strong> (2 calls, 1 put) tilt a long straddle 2:1 in one direction.</li>
+<li><strong>Albatrosses</strong> widen a condor's body for a higher probability of profit and smaller reward; <strong>skip-strike butterflies</strong> cut cost by adding risk to one wing.</li>
+<li><strong>Time butterflies</strong> push the long wings to a later expiry to add positive vega.</li>
+<li><strong>Big lizards</strong> and <strong>twisted sisters</strong> remove risk on one side when total credit exceeds the vertical spread width, while keeping large risk on the other side.</li>
+</ul><h2>Strategy cards</h2><p>Each strategy in this module has a full ten-point strategy card: outlook, construction and complex order, payoff with T+0 and mid-life curves, maximum profit and loss, Greeks, volatility and time impact, assignment risks, Reg T and portfolio margin, management rules and a worked US example.</p><div class="cards"><a class="card" href="card-strip.html"><div class="kicker">Strategy card</div><h3>Strip</h3></a><a class="card" href="card-strap.html"><div class="kicker">Strategy card</div><h3>Strap</h3></a><a class="card" href="card-albatross.html"><div class="kicker">Strategy card</div><h3>Albatross (wide condor)</h3></a><a class="card" href="card-skip-strike-butterfly.html"><div class="kicker">Strategy card</div><h3>Skip-strike butterfly</h3></a><a class="card" href="card-time-butterfly.html"><div class="kicker">Strategy card</div><h3>Time butterfly</h3></a><a class="card" href="card-big-lizard.html"><div class="kicker">Strategy card</div><h3>Big lizard</h3></a><a class="card" href="card-twisted-sister.html"><div class="kicker">Strategy card</div><h3>Twisted sister</h3></a></div><h2>Resources</h2><div class="resources"><a href="slides.pptx">&#9654; Slides (PowerPoint)</a><a href="media/m02-narration.mp3">&#9835; Narration audio</a><a href="narration.md">Narration script</a><a href="presenter-script.md">Presenter script</a></div><h2 id="sources">Sources</h2><ol class="sources"><li id="src-1">Lawrence G. McMillan (Prentice Hall Press), <em>Options as a Strategic Investment, 5th edition</em>, <a href="https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/">https://www.penguinrandomhouse.com/books/310812/options-as-a-strategic-investment-by-lawrence-g-mcmillan/</a> (accessed 17 December 2026).</li><li id="src-2">Sheldon Natenberg (McGraw-Hill), <em>Option Volatility and Pricing, 2nd edition</em>, <a href="https://search.worldcat.org/title/884631034">https://search.worldcat.org/title/884631034</a> (accessed 17 December 2026).</li><li id="src-3">Cboe Global Markets, <em>Cboe Margin Manual</em>, <a href="https://cdn.cboe.com/resources/membership/Margin_Manual.pdf">https://cdn.cboe.com/resources/membership/Margin_Manual.pdf</a> (accessed 17 December 2026).</li></ol><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div><div class="pager"><a href="../module-01-arbitrage-and-financing-structures/lesson.html">&larr; Module 1: Arbitrage and financing structures</a><a class="next" href="../module-03-skew-trades/lesson.html">Module 3: Skew trades &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+</body>
+</html>

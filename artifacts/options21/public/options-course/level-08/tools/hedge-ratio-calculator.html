@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beta-weighted hedge calculator — Options21 US Options Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* Inlined from the Options21 course stylesheet so the page is self-contained */
+:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+/* Layout for the .wrap / .crumb / .eyebrow markup used on these pages (site.css defines main/.crumbs/.kicker) */
+.wrap{max-width:1100px;margin:0 auto;padding:28px 22px 60px}
+.crumb{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1);margin-bottom:18px}.crumb a{color:var(--g1)}
+.eyebrow{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:12.5px;color:var(--teal)}
+</style>
+<style>
+.tool-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start;margin:18px 0}
+@media(max-width:860px){.tool-grid{grid-template-columns:1fr}}
+.panel{background:var(--panel,#111827);border:1px solid var(--border,#1f2937);border-radius:10px;padding:18px}
+.panel h2,.panel h3{margin-top:0;font-size:1.05rem;color:var(--gold,#e0b457)}
+.field{margin:10px 0}
+.field label{display:flex;justify-content:space-between;font-size:.86rem;color:var(--muted,#9ca3af);margin-bottom:4px}
+.field label span.val{color:var(--text,#f3f4f6);font-family:var(--mono,monospace);font-weight:600}
+.field input[type=number],.field select{width:100%;box-sizing:border-box;background:#0b1120;color:#f3f4f6;border:1px solid #334155;border-radius:6px;padding:7px 9px;font-family:var(--mono,monospace);font-size:.9rem}
+.field input[type=range]{width:100%;accent-color:#e0b457}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:16px}
+.kpi{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:11px 12px}
+.kpi .lbl{font-size:.74rem;color:#94a3b8;text-transform:uppercase;letter-spacing:.04em}
+.kpi .num{font-family:var(--mono,monospace);font-size:1.18rem;font-weight:700;color:#f8fafc;margin-top:3px}
+.kpi .sub{font-size:.75rem;color:#94a3b8;margin-top:2px}
+.svg-wrap{background:#0b1120;border:1px solid #1e293b;border-radius:8px;padding:10px;margin-bottom:14px}
+.svg-wrap svg{width:100%;height:auto;display:block}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.btn{background:#1e293b;color:#f3f4f6;border:1px solid #334155;border-radius:6px;padding:6px 11px;font-size:.82rem;cursor:pointer}
+.btn:hover,.btn.active{background:#e0b457;color:#0b1120;border-color:#e0b457;font-weight:600}
+.chk-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.chk{display:flex;align-items:center;gap:6px;font-size:.84rem;cursor:pointer}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block}
+table.tbl{width:100%;border-collapse:collapse;font-size:.84rem;font-family:var(--mono,monospace)}
+table.tbl th,table.tbl td{padding:7px 8px;border-bottom:1px solid #1e293b;text-align:right}
+table.tbl th:first-child,table.tbl td:first-child{text-align:left;font-family:inherit}
+table.tbl th{color:#e0b457;font-weight:600}
+.pos{color:#34d399}.neg{color:#f87171}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav class="crumb"><a href="../../index.html">Course</a> / <a href="../index.html">Level 8: Options in investment portfolios</a> / <span>Beta-weighted hedge calculator</span></nav>
+<header>
+  <p class="eyebrow">Level 8 · Interactive tool</p>
+  <h1>Beta-weighted hedge calculator</h1>
+  <p class="lede">Size an SPX, XSP or SPY protective put, put spread or collar for an equity portfolio using beta weighting, and stress-test outcomes across market moves.</p>
+</header>
+
+<div class="tool-grid">
+  <div class="panel">
+    <h2>Portfolio &amp; hedge inputs</h2>
+    <div class="field"><label>Portfolio value (US$)<span class="val" id="v-pv">$1,000,000</span></label>
+      <input type="number" id="pv" value="1000000" min="10000" step="50000"></div>
+    <div class="field"><label>Portfolio beta vs S&amp;P 500<span class="val" id="v-beta">1.15</span></label>
+      <input type="range" id="beta" min="0.4" max="2.0" step="0.05" value="1.15"></div>
+    <div class="field"><label>Hedge target (% of beta-weighted value)<span class="val" id="v-hr">100%</span></label>
+      <input type="range" id="hr" min="25" max="100" step="5" value="100"></div>
+    <div class="field"><label>Hedge instrument</label>
+      <select id="inst">
+        <option value="XSP" selected>XSP (Mini-SPX, 1/10 SPX, cash-settled)</option>
+        <option value="SPX">SPX (S&amp;P 500 Index, cash-settled)</option>
+        <option value="SPY">SPY (S&amp;P 500 ETF, physically settled)</option>
+      </select></div>
+    <div class="field"><label>S&amp;P 500 index level (SPX)<span class="val" id="v-spx">6,974</span></label>
+      <input type="number" id="spx" value="6974" min="1000" max="20000" step="10"></div>
+    <div class="field"><label>Put strike (% of spot)<span class="val" id="v-k">95%</span></label>
+      <input type="range" id="kpct" min="80" max="100" step="1" value="95"></div>
+    <div class="field"><label>Structure</label>
+      <select id="struct">
+        <option value="put" selected>Outright protective put</option>
+        <option value="spread">Put spread (sell 85% strike put)</option>
+        <option value="collar">Collar (sell 105% strike call)</option>
+      </select></div>
+    <div class="field"><label>Days to expiry<span class="val" id="v-dte">90 d</span></label>
+      <input type="range" id="dte" min="30" max="365" step="15" value="90"></div>
+    <div class="field"><label>Implied volatility (%)<span class="val" id="v-iv">16%</span></label>
+      <input type="range" id="iv" min="8" max="45" step="1" value="16"></div>
+    <p style="font-size:.78rem;color:#94a3b8;margin-top:12px">Illustrative Black-Scholes pricing using r = 3.9% and dividend yield q = 1.1% (lower-strike put skew +2% vol, OTM call -1% vol).</p>
+  </div>
+  <div>
+    <div class="kpis" id="kpis"></div>
+    <div class="panel">
+      <h3>Portfolio outcome at expiry across S&amp;P 500 moves</h3>
+      <div class="svg-wrap" id="chart"></div>
+      <table class="tbl" id="tbl"></table>
+    </div>
+  </div>
+</div>
+<div class="disclaimer"><strong>General information only.</strong> Options21 Pty Ltd (AFSL 247412) provides general financial product advice and financial markets education only. This tool does not take into account your objectives, financial situation or needs, and is not personal advice, tax advice or legal advice. Options involve risk and are not suitable for all investors. Before acting, consider the appropriateness of the information and seek independent advice. Past performance of benchmark indices is not a reliable indicator of future performance.</div><p class="pager"><a href="../index.html">&larr; Back to Level 8</a></p>
+</div>
+<script>
+
+function normCdf(x){
+  var a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+  var sign=x<0?-1:1; x=Math.abs(x)/Math.sqrt(2);
+  var t=1/(1+p*x);
+  var y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+  return 0.5*(1+sign*y);
+}
+function bs(S,K,T,r,q,v,isCall){
+  if(T<=0) return isCall?Math.max(0,S-K):Math.max(0,K-S);
+  var d1=(Math.log(S/K)+(r-q+0.5*v*v)*T)/(v*Math.sqrt(T));
+  var d2=d1-v*Math.sqrt(T);
+  if(isCall) return S*Math.exp(-q*T)*normCdf(d1)-K*Math.exp(-r*T)*normCdf(d2);
+  return K*Math.exp(-r*T)*normCdf(-d2)-S*Math.exp(-q*T)*normCdf(-d1);
+}
+function bsDelta(S,K,T,r,q,v,isCall){
+  var d1=(Math.log(S/K)+(r-q+0.5*v*v)*T)/(v*Math.sqrt(T));
+  return isCall?Math.exp(-q*T)*normCdf(d1):Math.exp(-q*T)*(normCdf(d1)-1);
+}
+function fmt$(n){return (n<0?"-$":"$")+Math.abs(Math.round(n)).toLocaleString("en-US");}
+function fmtP(n){return (n>=0?"+":"")+n.toFixed(1)+"%";}
+
+function calc(){
+  var pv=+document.getElementById("pv").value||1000000;
+  var beta=+document.getElementById("beta").value;
+  var hr=+document.getElementById("hr").value/100;
+  var inst=document.getElementById("inst").value;
+  var spx=+document.getElementById("spx").value||6974;
+  var kpct=+document.getElementById("kpct").value/100;
+  var struct=document.getElementById("struct").value;
+  var dte=+document.getElementById("dte").value;
+  var iv=+document.getElementById("iv").value/100;
+  var r=0.039, q=0.011, T=dte/365;
+
+  document.getElementById("v-pv").textContent=fmt$(pv);
+  document.getElementById("v-beta").textContent=beta.toFixed(2);
+  document.getElementById("v-hr").textContent=Math.round(hr*100)+"%";
+  document.getElementById("v-spx").textContent=spx.toLocaleString("en-US");
+  document.getElementById("v-k").textContent=Math.round(kpct*100)+"%";
+  document.getElementById("v-dte").textContent=dte+" d";
+  document.getElementById("v-iv").textContent=Math.round(iv*100)+"%";
+
+  var S = inst==="SPX"?spx:spx/10;
+  var mult=100;
+  var bwVal = pv * beta * hr;
+  var exactN = bwVal / (S * mult);
+  var N = Math.max(1, Math.round(exactN));
+
+  var K1 = S * kpct;
+  var K2 = S * Math.min(kpct-0.10, 0.85);
+  var Kc = S * 1.05;
+  var p1 = bs(S,K1,T,r,q,iv,false);
+  var p2 = struct==="spread" ? bs(S,K2,T,r,q,iv+0.02,false) : 0;
+  var c1 = struct==="collar" ? bs(S,Kc,T,r,q,Math.max(0.05,iv-0.01),true) : 0;
+  var netPerSh = p1 - p2 - c1;
+  var totalCost = netPerSh * mult * N;
+  var pctCost = (totalCost / pv) * 100;
+  var annCost = pctCost * (365 / dte);
+  var delta1 = bsDelta(S,K1,T,r,q,iv,false);
+
+  var cards = [
+    ["Beta-weighted target", fmt$(bwVal), "Exact contracts: "+exactN.toFixed(2)],
+    ["Contracts ("+inst+")", N+" x "+inst, "Notional "+fmt$(N*S*mult)],
+    ["Net option cost", fmt$(totalCost), pctCost.toFixed(2)+"% of portfolio"],
+    ["Annualised carry", annCost.toFixed(1)+"%/yr", "Long put delta "+delta1.toFixed(2)]
+  ];
+  document.getElementById("kpis").innerHTML = cards.map(function(x){
+    return '<div class="kpi"><div class="lbl">'+x[0]+'</div><div class="num">'+x[1]+'</div><div class="sub">'+x[2]+'</div></div>';
+  }).join("");
+
+  var pts=[];
+  for(var m=-30;m<=20;m+=2){
+    var rM=m/100;
+    var unhedged = pv * (1 + beta * rM);
+    var ST = S * (1 + rM);
+    var pay = (Math.max(0,K1-ST) - (struct==="spread"?Math.max(0,K2-ST):0) - (struct==="collar"?Math.max(0,ST-Kc):0)) * mult * N;
+    pts.push({m:m, unhedged:unhedged, hedged:unhedged + pay - totalCost});
+  }
+  var W=680, H=290, padL=74, padR=20, padT=20, padB=36;
+  var ys=[]; pts.forEach(function(p){ys.push(p.unhedged,p.hedged);});
+  var yMin=Math.min.apply(null,ys)*0.98, yMax=Math.max.apply(null,ys)*1.02;
+  function sx(m){return padL+(m+30)/50*(W-padL-padR);}
+  function sy(v){return padT+(yMax-v)/(yMax-yMin)*(H-padT-padB);}
+  var pathU=pts.map(function(p,i){return (i?"L":"M")+sx(p.m).toFixed(1)+","+sy(p.unhedged).toFixed(1);}).join(" ");
+  var pathH=pts.map(function(p,i){return (i?"L":"M")+sx(p.m).toFixed(1)+","+sy(p.hedged).toFixed(1);}).join(" ");
+  var grid="";
+  for(var m=-30;m<=20;m+=10){
+    var x=sx(m);
+    grid+='<line x1="'+x+'" y1="'+padT+'" x2="'+x+'" y2="'+(H-padB)+'" stroke="#1e293b"/>';
+    grid+='<text x="'+x+'" y="'+(H-14)+'" fill="#94a3b8" font-size="11" text-anchor="middle">'+(m>0?"+":"")+m+'%</text>';
+  }
+  for(var i=0;i<=4;i++){
+    var v=yMin+(yMax-yMin)*i/4, y=sy(v);
+    grid+='<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="#1e293b"/>';
+    grid+='<text x="'+(padL-8)+'" y="'+(y+4)+'" fill="#94a3b8" font-size="11" text-anchor="end">'+fmt$(v)+'</text>';
+  }
+  document.getElementById("chart").innerHTML='<svg viewBox="0 0 '+W+' '+H+'">'+grid
+    +'<line x1="'+sx(0)+'" y1="'+padT+'" x2="'+sx(0)+'" y2="'+(H-padB)+'" stroke="#475569" stroke-dasharray="4 3"/>'
+    +'<path d="'+pathU+'" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>'
+    +'<path d="'+pathH+'" fill="none" stroke="#e0b457" stroke-width="2.8"/>'
+    +'<g font-size="11">'
+    +'<line x1="'+(padL+10)+'" y1="'+(padT+12)+'" x2="'+(padL+32)+'" y2="'+(padT+12)+'" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>'
+    +'<text x="'+(padL+38)+'" y="'+(padT+16)+'" fill="#cbd5e1">Unhedged portfolio</text>'
+    +'<line x1="'+(padL+170)+'" y1="'+(padT+12)+'" x2="'+(padL+192)+'" y2="'+(padT+12)+'" stroke="#e0b457" stroke-width="2.8"/>'
+    +'<text x="'+(padL+198)+'" y="'+(padT+16)+'" fill="#e0b457">Hedged portfolio</text>'
+    +'</g></svg>';
+
+  var moves=[-25,-20,-15,-10,-5,0,10,20];
+  var rows=moves.map(function(m){
+    var rM=m/100, u=pv*(1+beta*rM), ST=S*(1+rM);
+    var net=(Math.max(0,K1-ST)-(struct==="spread"?Math.max(0,K2-ST):0)-(struct==="collar"?Math.max(0,ST-Kc):0))*mult*N - totalCost;
+    var h=u+net, up=(u/pv-1)*100, hp=(h/pv-1)*100;
+    return '<tr><td>S&amp;P 500 '+(m>0?"+":"")+m+'%</td><td>'+fmt$(u)+' <span class="'+(up>=0?"pos":"neg")+'">('+fmtP(up)+')</span></td><td class="'+(net>=0?"pos":"neg")+'">'+fmt$(net)+'</td><td>'+fmt$(h)+' <span class="'+(hp>=0?"pos":"neg")+'">('+fmtP(hp)+')</span></td></tr>';
+  }).join("");
+  document.getElementById("tbl").innerHTML='<thead><tr><th>Market move</th><th>Unhedged</th><th>Net hedge P&amp;L</th><th>Hedged total</th></tr></thead><tbody>'+rows+'</tbody>';
+}
+document.querySelectorAll("input,select").forEach(function(el){el.addEventListener("input",calc);});
+calc();
+
+</script>
+</body>
+</html>
