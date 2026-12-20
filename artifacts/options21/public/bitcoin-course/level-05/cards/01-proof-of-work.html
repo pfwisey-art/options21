@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 01: Proof of Work (SHA-256d Nakamoto Consensus) | Level 5 Topic Cards</title>
+<meta name="description" content="Unforgeable thermodynamic consensus anchoring Bitcoin's block history to physical electricity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-01-proof-of-work/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 01</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Consensus · Card 01 of 10</div>
+  <h1><em>Proof of Work (SHA-256d Nakamoto Consensus)</em></h1>
+  <p class="lede">Unforgeable thermodynamic consensus anchoring Bitcoin's block history to physical electricity.</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Consensus</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>Proof of Work is Bitcoin's permissionless consensus mechanism requiring miners to expend real-world electricity and specialised SHA-256d hashing to earn the right to append the next block.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>It solves the Sybil attack and distributed timestamping problem without a central authority, making rewriting ledger history physically expensive while keeping verification instant for any full node.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>A miner assembles a candidate block of valid mempool transactions plus a coinbase payout, hashes the 80-byte block header twice with SHA-256, and iterates the 32-bit nonce, version bits, and extraNonce until the 256-bit digest is numerically less than or equal to the current network target. Upon finding a valid header, the miner broadcasts it over P2P; every full node verifies the hash in under 1 ms and extends the valid chain with the highest cumulative chainwork.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>At mainnet difficulty ~100 T (target ~2.69e43), finding a single valid block requires on average 100e12 * 2^32 = 4.295e23 SHA-256d hashes. At 750 EH/s (7.5e20 H/s) global hashrate, expected time per block is 4.295e23 / 7.5e20 = 573 seconds (~9.55 minutes).</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>Global Proof of Work consumes ~18–22 GW of continuous power and billions in ASIC capex; individual users pay zero direct PoW fee to verify blocks on their own full node (only modest bandwidth and SSD storage).</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>Attack surfaces include 51% reorgs, selfish mining, and eclipse attacks against isolated nodes. Recovery relies on honest majority hashpower, confirmation depth scaling (6+ confirmations for high value), and economic full nodes enforcing every consensus rule.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>Solo miners who broadcast blocks directly can leak their IP address unless routing over Tor/I2P or compact-block relay networks; coinbase outputs are permanently tagged on-chain and easily traced by chain-analysis firms.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>In Australia, Proof of Work mining is completely legal; the ATO treats commercial mining rewards as assessable ordinary income at AUD market value upon receipt (with power and ASIC depreciation deductible), while hobby mining triggers CGT on disposal. In the US, the IRS similarly taxes mining rewards as ordinary income on receipt (Rev. Rul. 2014-21), with ongoing state-level energy legislation.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Rely on Bitcoin's PoW finality whenever you require censorship-resistant, sovereign settlement with zero counterparty trust. Do not rely on 0-confirmation transactions for high-value irreversible goods; wait 1–6+ confirmations proportional to transaction size.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Run <code>bitcoin-cli getblockchaininfo</code> (or inspect mempool.space) to read the current <code>difficulty</code> and <code>chainwork</code> hex value, convert <code>chainwork</code> to a base-10 exponent, and verify how many double-SHA-256 hashes secure the ledger today.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="index.html"><small>Cards Hub</small>&larr; All 10 Topic Cards</a>
+    <a class="next" href="02-difficulty-adjustment.html"><small>Next Card</small>Card 02: Difficulty Adjustment (2,016-Block Retarget) &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Merkle Trees and SPV Proofs | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="Commitment trees, odd-leaf duplication and Simplified Payment Verification">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 5</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 5 of 9</div>
+  <h1>Module 5: <em>Merkle Trees and SPV Proofs</em></h1>
+  <p class="lede">Commitment trees, odd-leaf duplication and Simplified Payment Verification</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Build a Merkle tree from transaction IDs, including odd-node duplication.</li>
+    <li>Construct and verify a Merkle inclusion proof using sibling hashes.</li>
+    <li>Explain why proof size grows logarithmically with the number of transactions.</li>
+    <li>State what SPV proves and what it does not, and describe the witness commitment.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-merkle-tree-construction.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 5: Merkle Trees and SPV Proofs</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 5: Merkle Trees &amp; SPV. In this module we explore Commitment Trees, Odd-Leaf Duplication &amp; Simplified Payment Verification. Every Bitcoin block compresses thousands of transaction IDs into a single 32-byte Merkle root stored in the 80-byte block header. Leaves are paired and hashed upward with double SHA-256; if any level has an odd number of nodes, Bitcoin duplicates the final hash before pairing. To prove a specific transaction resides in a block, a peer only supplies the sibling hashes along the branch from that transaction to the root. The verifier hashes upward locally and checks whether the result matches the trusted block header&#x27;s Merkle root. Because Merkle proofs grow logarithmically, verifying one transaction inside a block of 4,096 transactions requires just 12 hashes — only 384 bytes — instead of downloading a multi-megabyte block. Simplified Payment Verification lets mobile wallets verify inclusion using only 80-byte headers, roughly 72 megabytes for 900,000 blocks. However, SPV cannot independently detect invalid transactions or inflation in a dishonest majority chain, so sovereign users run full nodes. To recap the key takeaways: Merkle root commits every transaction&#x27;s content and order into 32 bytes. Inclusion proofs scale as O(log2 N): 12 hashes verify 4,096 transactions. SegWit commits a separate witness Merkle root inside the coinbase OP_RETURN. SPV proves PoW inclusion, not full consensus validity.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 5 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/merkle-spv-builder.html">Interactive Tool: Merkle Tree &amp; SPV Builder</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>5.1 Why Commit to Many Transactions at Once?</h2>
+<p>A block can contain thousands of transactions, yet its header is only 80 bytes. The header cannot list every transaction, so it stores a single 32-byte <strong>Merkle root</strong> that commits to all of them. A <strong>Merkle tree</strong>, named after Ralph Merkle, is a binary tree of hashes: the leaves are transaction hashes, and each parent is the hash of its two children concatenated. Changing any transaction, or the order of transactions, changes the root.</p>
+<figure><img src="diagrams/01-merkle-tree-construction.png" alt="Construction of a Bitcoin Merkle tree from transaction hashes to the Merkle root"><figcaption><span>Figure 5.1 — Building a Merkle tree: leaves are TXIDs, parents are HASH256 of two children.</span><a href="diagrams/01-merkle-tree-construction.svg">Open SVG</a></figcaption></figure>
+
+<h2>5.2 The Construction Rules</h2>
+<ol>
+<li>Each leaf is the TXID of a transaction, in block order. The coinbase transaction is always first.</li>
+<li>A parent node is <code>HASH256(left child ‖ right child)</code> — the two 32-byte children concatenated, hashed twice with SHA-256.</li>
+<li>If a level has an odd number of nodes, the last node is <strong>duplicated</strong> and hashed with itself.</li>
+<li>Repeat until one hash remains: the Merkle root, which is written into the block header.</li>
+</ol>
+<p>All internal calculations use the internal byte order; explorers display TXIDs and roots reversed, as with block hashes.</p>
+
+<h3>Worked Example 5.1 — A Five-Transaction Tree (Display Order)</h3>
+<div class="check-box">
+<p>Take five illustrative transactions whose TXIDs are HASH256 of the strings "txA" to "txE". All hashes below are in explorer display order:</p>
+<pre><code>A = 0619eff85fd33f55f61af87ee1b612d3e2a26d1aed5f130e9bc74e6d0928d643
+B = ac131126956b6bfbd97cf0b26828b5421db43cc842909f0ff33a7a90c278ed0b
+C = 11074a7a9a9871208ff12bee309c5a7f49f7df34203b2894709122d1dac8804c
+D = 957401efced1448c0b9dbd58374dab2d2e6728fc518b82dba27137a19cb021f3
+E = 71c86c49075f7ef6cf6208c5de94192b8383f215e444020243aefbf1e158935d
+
+H_AB = HASH256(A‖B) = 2a7bc5c929adde0df2a555023df8374207ad3520f9c0a1f0b927fb8fd2ea61e3
+H_CD = HASH256(C‖D) = 7e6d83de11d6c8cb35544565fe07da7167d736d913a12d412cd26caef09be2fa
+H_EE = HASH256(E‖E) = 494c2dbff2d675d9654fa99be3e26a64984102fa4f3a50e8fab6621fd26d3105   (E duplicated)
+
+L2_left  = HASH256(H_AB‖H_CD) = 0687bb8647cd63a38c5563afcb90c2540bf40da48b0813f371d3b90b60c31e10
+L2_right = HASH256(H_EE‖H_EE) = 5b02ae999729a37bc9508c2b39e603cb1d02fb626176c59540053c0e849e8d2d
+
+Merkle root = HASH256(L2_left‖L2_right)
+            = 8122bd81d03a6e5da6934130367e2c2862af22e0bc80a8ce6fb4aee0243060b7</code></pre>
+<p>To hash display-order values, reverse each one to internal order, concatenate, apply HASH256 and reverse the result again. In the genesis block there is only one transaction, so the Merkle root equals that transaction's TXID: <code>4a5e1e4baab89f3a32518a88c31bc87f618f76673e2cc77ab2127b7afdeda33b</code>.</p>
+</div>
+
+<h2>5.3 Merkle Inclusion Proofs</h2>
+<p>To prove that a transaction is included in a block, you do not need every transaction. You need the transaction (or its TXID), the <strong>sibling hash</strong> at each level on the path to the root, and whether each sibling sits on the left or right. The verifier recomputes the path and checks that the result equals the Merkle root in the header.</p>
+<figure><img src="diagrams/02-merkle-inclusion-proof.png" alt="Merkle inclusion proof path with sibling hashes highlighted"><figcaption><span>Figure 5.2 — An inclusion proof supplies only the sibling hashes along the path from a leaf to the root.</span><a href="diagrams/02-merkle-inclusion-proof.svg">Open SVG</a></figcaption></figure>
+<h3>Worked Example 5.2 — Proving Transaction C Is Included</h3>
+<div class="check-box">
+<pre><code>Proof for C:  (D, right), (H_AB, left), (L2_right, right)
+
+1. HASH256(C ‖ D)          = H_CD     = 7e6d83de…9be2fa
+2. HASH256(H_AB ‖ H_CD)    = L2_left  = 0687bb86…c31e10
+3. HASH256(L2_left ‖ L2_right)        = 8122bd81…3060b7  ✓ equals the root</code></pre>
+<p>Three sibling hashes proved membership in a five-leaf tree, and the verifier never saw A, B or E themselves. If anyone altered C, step 1 would change and the final result would not match the root.</p>
+</div>
+
+<h2>5.4 Logarithmic Scaling</h2>
+<p>A balanced binary tree with N leaves has a height of about log₂ N. A proof therefore grows very slowly: 10 hashes for about 1,000 transactions, 12 for 4,096 and 20 for about a million. Each hash is 32 bytes, so even proofs for very large blocks are only a few hundred bytes.</p>
+<figure><img src="diagrams/03-merkle-proof-logarithmic-scaling.png" alt="Graph showing Merkle proof size growing logarithmically with the number of transactions"><figcaption><span>Figure 5.3 — Proof size grows with log₂ N, so light clients can verify inclusion cheaply.</span><a href="diagrams/03-merkle-proof-logarithmic-scaling.svg">Open SVG</a></figcaption></figure>
+
+<h2>5.5 Simplified Payment Verification (SPV)</h2>
+<p>Section 8 of the Bitcoin whitepaper describes <strong>Simplified Payment Verification</strong>: a client keeps only block headers (80 bytes each) and requests Merkle proofs for transactions that concern it. Because each header links to its predecessor and carries proof of work, the client can check that a transaction is in a block with substantial work behind it without downloading the block itself.</p>
+<figure><img src="diagrams/04-full-node-vs-spv.png" alt="Comparison of what full nodes and SPV clients download and verify"><figcaption><span>Figure 5.4 — Full nodes validate every rule; SPV clients verify proof of work and inclusion only.</span><a href="diagrams/04-full-node-vs-spv.svg">Open SVG</a></figcaption></figure>
+<blockquote class="callout warn"><strong>What SPV does not prove.</strong> A Merkle proof shows that a transaction is included in a block and that the block has proof of work. It does not show that the transactions in the block follow every consensus rule, such as no double spends or no inflation. SPV clients trust that the majority of hashpower builds on valid blocks, and they typically learn about their transactions from servers, which can affect privacy. A full node verifies everything itself.</blockquote>
+
+<h2>5.6 Pitfalls: Duplication and the Witness Commitment</h2>
+<p><strong>CVE-2012-2459.</strong> Because an odd node is duplicated, a tree with leaves [A, B, C] and a tree with leaves [A, B, C, C] can produce the same root. An attacker could use this to create a block with the same header hash but different content, causing nodes to cache the header as invalid. Bitcoin Core now detects duplicated Merkle branches and treats such blocks as mutated.</p>
+<p><strong>The 64-byte transaction ambiguity.</strong> An internal node is 64 bytes, the same size as some serialised transactions, so an internal node could be misinterpreted as a transaction. Consensus rules restrict 64-byte transactions to prevent this confusion.</p>
+<p><strong>Witness commitment.</strong> Because TXIDs exclude witness data, SegWit blocks add a second Merkle tree over wTXIDs, with the coinbase wTXID defined as 32 zero bytes. The resulting witness root, combined with a witness reserved value, is committed in a coinbase output containing <code>OP_RETURN</code> followed by <code>0xaa21a9ed</code> and the 32-byte commitment. This binds witness data to the block even though it is not part of the TXID Merkle root.</p>
+
+<h2>Try It: Merkle Tree &amp; SPV Builder</h2>
+<p>Open the <a href="../tools/merkle-spv-builder.html">Merkle Tree &amp; SPV Builder</a>, enter five transaction labels, and generate the tree. Request a proof for one transaction, then alter a character and confirm that verification fails.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>Merkle root commits every transaction's content and order into 32 bytes.</li>
+    <li>Inclusion proofs scale as O(log2 N): 12 hashes verify 4,096 transactions.</li>
+    <li>SegWit commits a separate witness Merkle root inside the coinbase OP_RETURN.</li>
+    <li>SPV proves PoW inclusion, not full consensus validity.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-04-transactions-at-the-byte-level/lesson.html"><small>&larr; Previous Module</small>Module 4: Transactions at the Byte Level</a>
+    <a class="next" href="../module-06-blocks-and-the-blockchain/lesson.html"><small>Next Module &rarr;</small>Module 6: Blocks and the Blockchain</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

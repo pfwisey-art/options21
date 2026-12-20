@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 09: Privacy Tooling & Regulatory Tension | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="CoinJoin, PayJoin (BIP78), Silent Payments (BIP352), Samourai/Wasabi enforcement, and Australian AUSTRAC Travel Rule context.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html">Tools (3)</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9: Layer 2 &amp; Advanced Protocol</a> <span>/</span>
+    <span>Module 09</span>
+  </nav>
+  
+<div class="kicker">Level 9 · Module 09 of 10 · Privacy &amp; Compliance</div>
+<h1><em>Privacy Tooling</em> &amp; Regulatory Tension</h1>
+<p class="lede">Bitcoin's blockchain is not anonymous—it is a permanent, public, pseudonymous ledger. Financial privacy protects businesses from revealing payroll and suppliers to competitors and shields individuals from physical security threats. Yet privacy tooling sits directly at the intersection of open-source cryptography and global AML/CTF enforcement.</p>
+<div class="meta"><span class="accent">Est. 80–95 min</span><span>4 Protocol Diagrams</span><span>CoinJoin · PayJoin · Silent Payments</span><span>AUSTRAC / Travel Rule Context</span></div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Explain the common-input-ownership heuristic and how collaborative CoinJoin transactions break deterministic wallet clustering.</li>
+    <li>Compare PayJoin (BIP78 / V2) and Silent Payments (BIP352) as stealthier, fingerprint-free on-chain privacy upgrades.</li>
+    <li>Summarise factually the 2024–2026 global enforcement landscape (Samourai indictment, Wasabi coordinator shutdown) and Australia's AUSTRAC AML/CTF Travel Rule.</li>
+    <li>Apply a lawful, practical privacy hygiene stack that protects personal security without triggering unnecessary exchange compliance freezes.</li>
+  </ul>
+</div>
+
+<div class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap"><span>Narrated Explainer · Module 09: Privacy Tooling & Regulatory Tension</span><span class="ai-badge">Voice: en-AU-WilliamNeural</span></div>
+  <details class="transcript"><summary>Read video transcript</summary><p>Welcome to Module Nine: Privacy Tooling and Regulatory Tension. Bitcoin's public ledger lets chain-analysis firms cluster addresses using the common-input-ownership heuristic. Collaborative CoinJoin breaks that heuristic, though regulated exchanges often flag CoinJoin deposits under automated AML screening. Newer tools like PayJoin and BIP352 Silent Payments deliver strong privacy while looking identical to ordinary transactions on-chain. Following US enforcement actions against centralised CoinJoin coordinators and Australia's expanding AUSTRAC Travel Rule for Digital Currency Exchanges, Australian users do best by combining a personal full node, zero address reuse, Lightning for daily spending, and clean tax provenance records.</p></details>
+</div>
+
+<h2>1. Chain Analysis &amp; How CoinJoin Breaks Input Clustering</h2>
+<p>Commercial chain-analysis firms deanonymise Bitcoin wallets primarily through the <strong>common-input-ownership heuristic</strong>: when a transaction spends two or more UTXOs as inputs, analysts assume all those inputs belong to the same wallet. Combined with KYC exchange deposit/withdrawal logs and address reuse, a single payment to a merchant can expose your entire cold-storage balance.</p>
+<p>A <strong>CoinJoin</strong> transaction breaks this heuristic by having dozens of unrelated participants collaboratively construct a single Bitcoin transaction with equal-sized outputs (e.g. fifty outputs of 0.05 BTC). Because every participant signs only their own input, the coordinator cannot steal funds. However, CoinJoin leaves an unmistakable <em>visual fingerprint</em> on-chain, and sloppy post-mix hygiene (re-combining mixed UTXOs or spending "toxic change") rapidly undoes the privacy gained.</p>
+
+<figure>
+  <img src="diagrams/fig-01.svg" alt="Common-Input-Ownership Heuristic vs CoinJoin: Breaking clustering while navigating post-mix hygiene and exchange screening.">
+  <figcaption><span><strong>Figure 1.</strong> Common-Input-Ownership Heuristic vs CoinJoin: Breaking clustering while navigating post-mix hygiene and exchange screening.</span><span class="fig-links"><a href="diagrams/fig-01.svg" target="_blank">SVG</a><a href="diagrams/fig-01.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>2. PayJoin (BIP78) &amp; Silent Payments (BIP352): Fingerprint-Free Privacy</h2>
+<p>Because automated exchange AML tools frequently flag CoinJoin-tainted UTXOs, Bitcoin's privacy frontier has pivoted toward techniques that look <strong>indistinguishable from ordinary payments</strong>:</p>
+<ul>
+  <li><strong>PayJoin (BIP78 &amp; Asynchronous PayJoin V2):</strong> When Alice pays a merchant Bob, Bob also contributes one of his own UTXOs as an input to the same transaction and receives a slightly larger output. To any outside chain observer, it looks like a routine two-input payment—yet it silently breaks the common-input-ownership heuristic and hides the true payment amount. PayJoin V2 removes the need for both parties to be online simultaneously via an oblivious HTTP relay.</li>
+  <li><strong>Silent Payments (BIP352):</strong> Solves Bitcoin's static-address privacy dilemma. A charity, podcaster, or business publishes one reusable <code>sp1q...</code> address. Each sender combines their own input private key with the receiver's scan public key (Elliptic Curve Diffie-Hellman) to derive a brand-new, unique Taproot address on-chain. Zero address reuse, zero sender-receiver interaction, and zero on-chain fingerprint.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/fig-02.svg" alt="PayJoin (BIP78) & Silent Payments (BIP352): Stealth on-chain privacy without a CoinJoin signature.">
+  <figcaption><span><strong>Figure 2.</strong> PayJoin (BIP78) & Silent Payments (BIP352): Stealth on-chain privacy without a CoinJoin signature.</span><span class="fig-links"><a href="diagrams/fig-02.svg" target="_blank">SVG</a><a href="diagrams/fig-02.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>3. Global Enforcement &amp; Australian AUSTRAC Context</h2>
+<p>In April 2024, US prosecutors indicted the founders of <strong>Samourai Wallet</strong>—alleging that operating a fee-collecting Whirlpool CoinJoin coordinator and Ricochet service constituted unlicensed money transmission—and shortly thereafter zkSNACKs sunset <strong>Wasabi Wallet's</strong> centralised coordinator. The legal distinction between publishing open-source non-custodial code versus operating a fee-charging central coordination server remains actively contested in US courts.</p>
+<blockquote class="callout au">
+  <p><strong>Australian Regulatory Context (General Information Only):</strong> In Australia, self-custody Bitcoin wallets and open-source privacy protocols remain lawful to use. However, regulated <strong>Digital Currency Exchanges (DCEs)</strong> and Virtual Asset Service Providers (VASPs) registered with <strong>AUSTRAC</strong> operate under expanded AML/CTF legislation (including Tranche 2 reforms and the <strong>Travel Rule</strong>, requiring originator/beneficiary information on qualifying VASP-to-VASP transfers). Depositing recently CoinJoined UTXOs directly into an Australian exchange can trigger automated compliance holds or account offboarding—even when funds are 100% lawful.</p>
+</blockquote>
+
+<figure>
+  <img src="diagrams/fig-03.svg" alt="Global & Australian Regulatory Landscape: Centralised coordinators vs peer-to-peer open protocols and AUSTRAC Travel Rule.">
+  <figcaption><span><strong>Figure 3.</strong> Global & Australian Regulatory Landscape: Centralised coordinators vs peer-to-peer open protocols and AUSTRAC Travel Rule.</span><span class="fig-links"><a href="diagrams/fig-03.svg" target="_blank">SVG</a><a href="diagrams/fig-03.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>4. Practical, Lawful Privacy Hygiene for Australian Users</h2>
+<p>You do not need exotic opsec to protect your financial privacy cleanly and lawfully:</p>
+<ol>
+  <li><strong>Run Your Own Full Node (with Tor):</strong> Stops public block explorers and wallet API servers from linking your home IP address to every UTXO in your wallet.</li>
+  <li><strong>Never Reuse Addresses:</strong> Use fresh Taproot addresses for every withdrawal and BIP352 Silent Payments for public receiving links.</li>
+  <li><strong>Use Lightning &amp; PayJoin for Everyday Spending:</strong> Keep routine coffee, retail, and subscription payments off the permanent public ledger.</li>
+  <li><strong>Keep Clean Tax &amp; Provenance Records:</strong> Retain original exchange purchase receipts and txids so you can satisfy ATO CGT reporting and any bank source-of-funds inquiry cleanly.</li>
+</ol>
+
+<figure>
+  <img src="diagrams/fig-04.svg" alt="Practical 4-Layer Privacy Hygiene Stack: Protecting personal security while maintaining clean Australian provenance.">
+  <figcaption><span><strong>Figure 4.</strong> Practical 4-Layer Privacy Hygiene Stack: Protecting personal security while maintaining clean Australian provenance.</span><span class="fig-links"><a href="diagrams/fig-04.svg" target="_blank">SVG</a><a href="diagrams/fig-04.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<div class="worked-check">
+  <h4>Self-Check Exercise: Choosing the Right Privacy Tool</h4>
+  <p>An Australian non-profit wants to publish a single permanent Bitcoin donation address on its website without exposing how much total BTC donors have contributed. Should they publish a static <code>bc1p...</code> address, ask donors to CoinJoin first, or publish a BIP352 Silent Payment address (<code>sp1q...</code>)?</p>
+  <details class="check-ans"><summary>Reveal worked solution</summary>
+    <p><strong>A BIP352 Silent Payment address (<code>sp1q...</code>).</strong> Every donor automatically derives a unique, unlinkable Taproot output on-chain—so neither donors nor the public can see the charity's total balance or donation history, while requiring zero interactive server infrastructure and leaving zero CoinJoin fingerprint.</p>
+  </details>
+</div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small>Module Slides (.pptx with speaker notes)</a>
+    <a href="../cards/index.html"><small>Quick Reference</small>10-Point Protocol Topic Cards</a>
+    <a href="../tools/l2-trust-spectrum-comparator.html"><small>Interactive Lab</small>Level 9 Protocol Simulators</a>
+    <a href="../assessment/index.html"><small>Check Mastery</small>30-Question Exam &amp; Routing Lab</a>
+  </div>
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-08-wrapped-bitcoin/lesson.html"><small>Previous</small>Module 08: Wrapped Bitcoin</a>
+    <a class="next" href="../module-10-research-frontier/lesson.html"><small>Next</small>Module 10: The Research Frontier</a>
+  </nav>
+  
+<div class="disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is published by Options21 for general educational purposes only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial product advice, legal advice, or tax advice. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>. Before making any financial or tax decision involving Bitcoin or Layer 2 infrastructure, consider its appropriateness and consult a licensed adviser or registered Australian tax agent.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9: Layer 2 and Advanced Protocol Topics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-05: Air-Gapped PSBT Signing (BIP 174) | Options21 Bitcoin Course</title>
+<meta name="description" content="A workflow that physically disconnects the signing hardware from every network and USB cable by passing Partially Signed Bitcoin Transactions (BIP 174) back and forth via microSD card or animated QR codes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-05</nav>
+<div class="kicker">Level 4 Topic Card · TC-05 · Signing &amp; Transport</div>
+<h1>Air-Gapped PSBT Signing (BIP 174)</h1>
+<div class="meta">
+  <span class="gold">Tier: Intermediate to Institutional Cold Storage</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-03-wallet-categories/index.html">Module 3</a> · <a href="../module-06-operational-security/index.html">Module 6</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>A workflow that physically disconnects the signing hardware from every network and USB cable by passing Partially Signed Bitcoin Transactions (BIP 174) back and forth via microSD card or animated QR codes.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>USB cables carry bidirectional data, power, and complex OS driver stacks that malware can exploit. BIP 174 standardises a portable transaction envelope so watch-only computers and offline signers can cooperate without ever sharing a wire.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>1) Watch-only coordinator (Sparrow) constructs an unsigned PSBT containing inputs, previous UTXO data, BIP 32 derivation paths, and output scripts. 2) Export PSBT to microSD or animated BC-UR / BBQr code. 3) Offline hardware wallet (Coldcard, Jade, SeedSigner, Passport) parses the PSBT, verifies change outputs belong to your wallet, displays recipient and fee on its screen, and appends its partial signature. 4) Transfer signed PSBT back to Sparrow, which finalises the witness and broadcasts.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Signet Example:</strong> Sparrow exports <code>tx-001.psbt</code> (base64 magic bytes <code>cHNidP8BA...</code>) to a FAT32 microSD card. Coldcard Mk4 reads <code>tx-001.psbt</code> offline, displays <code>Send 0.05 sBTC to tb1q... | Fee 420 sats (2.1 sat/vB)</code>, signs with key fingerprint <code>a1b2c3d4</code>, and writes <code>tx-001-part.psbt</code>. Sparrow imports the file, verifies the signature, and broadcasts.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Cost:</strong> AUD $120–$360 for an air-gap-capable signer (Coldcard Mk4/Q, SeedSigner, Passport, Jade via QR) + $15 industrial microSD cards. <strong>On-chain fee:</strong> Zero overhead. <strong>Friction:</strong> 2–4 minutes per transaction; ideal for cold storage where spends are infrequent.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Attack surface:</strong> Subtle risks remain — compromised microSD firmware, QR-code parsing bugs, or failing to verify the destination address on the offline screen. Also remember: an air-gapped device still needs firmware verification via PGP/SHA-256 before flashing. <strong>Recovery:</strong> Standard BIP 39 seed + descriptor.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p>Eliminates direct hardware-to-PC USB telemetry and prevents accidental connections to vendor cloud apps. Pair Sparrow with your own node so the broadcast step leaks no IP/address metadata.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> Preferred operational standard for high-value personal vaults and SMSF cold storage because it creates a clean audit trail (unsigned PSBT -> signed PSBT -> broadcast txid) without exposing private keys to office networks. <strong>US contrast:</strong> Widely used by US family offices and self-directed IRA LLCs for identical segregation of duties.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Cold-storage vaults, multisig cosigners, and any transaction above AUD $5,000 where minimising attack surface beats 10-second convenience. <strong>Skip for:</strong> Daily retail payments or active exchange rebalancing.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>In Sparrow on Signet, create an unsigned PSBT sending 0.01 sBTC, export it as a <code>.psbt</code> file, inspect its decoded inputs/outputs/derivation paths inside Sparrow's PSBT viewer, sign it via file import/export (or animated QR with SeedSigner/Jade), and broadcast the finalised transaction.</p>
+</section>
+</div>
+<div class="pager"><a href="04-slip39-shamir-backup.html"><small>Previous Card</small>TC-04: SLIP 39 Shamir Backup</a><a class="next" href="06-2-of-3-sovereign-multisig.html"><small>Next Card</small>TC-06: 2-of-3 Sovereign Multisig</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

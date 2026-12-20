@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Mining P&amp;L &amp; Break-Even Hashprice Calculator | Level 5 Bitcoin Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="halving-issuance-explorer.html">Issuance Explorer</a>
+    <a href="attack-cost-difficulty-simulator.html">51% &amp; Difficulty</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <span>Mining P&amp;L &amp; Hashprice Calculator</span>
+  </div>
+  <div class="kicker">Interactive Tool 01 · Unit Economics &amp; Cashflow</div>
+  <h1>Mining P&amp;L &amp; <em>Hashprice Calculator</em></h1>
+  <p class="lede">Model industrial or small-scale Bitcoin mining economics across fleet efficiency (J/TH), electricity cost ($/kWh), pool fees, uptime, monthly difficulty growth, and halving shocks — with instant CSV export.</p>
+
+  <section class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="fleetTh">Fleet Hashrate (TH/s)</label><input id="fleetTh" type="number" value="5000" min="10" step="100"></div>
+      <div class="field"><label for="jth">Fleet Efficiency (J/TH)</label><input id="jth" type="number" value="15.0" min="5" max="120" step="0.5"></div>
+      <div class="field"><label for="powerRate">Electricity Rate ($/kWh)</label><input id="powerRate" type="number" value="0.055" min="0.005" max="0.50" step="0.005"></div>
+      <div class="field"><label for="pue">Facility PUE Overhead</label><input id="pue" type="number" value="1.08" min="1.00" max="1.50" step="0.01"></div>
+      <div class="field"><label for="btcPrice">BTC Spot Price (USD)</label><input id="btcPrice" type="number" value="95000" min="1000" step="1000"></div>
+      <div class="field"><label for="netEh">Network Hashrate (EH/s)</label><input id="netEh" type="number" value="750" min="50" step="10"></div>
+      <div class="field"><label for="avgFees">Avg Tx Fees (BTC/block)</label><input id="avgFees" type="number" value="0.125" min="0" step="0.025"></div>
+      <div class="field"><label for="poolFee">Pool Fee (%)</label><input id="poolFee" type="number" value="1.5" min="0" max="10" step="0.1"></div>
+      <div class="field"><label for="uptime">Fleet Uptime (%)</label><input id="uptime" type="number" value="97" min="10" max="100" step="1"></div>
+      <div class="field"><label for="diffGrowth">Monthly Difficulty Growth (%)</label><input id="diffGrowth" type="number" value="2.0" min="-10" max="20" step="0.5"></div>
+      <div class="field"><label for="capexTh">ASIC Capex ($/TH, 36m Depr)</label><input id="capexTh" type="number" value="18" min="0" step="1"></div>
+      <div class="field"><label for="halvingMode">Block Subsidy Era</label>
+        <select id="halvingMode">
+          <option value="3.125" selected>Era 5: 3.125 BTC (Current 2024–2028)</option>
+          <option value="1.5625">Era 6: 1.5625 BTC (Post-2028 Halving)</option>
+          <option value="0.78125">Era 7: 0.78125 BTC (Post-2032 Halving)</option>
+        </select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+      <button class="btn" id="btnExportCsv" type="button">Export 12-Month Projection (CSV)</button>
+      <button class="btn secondary" id="btnPresetS21" type="button">Preset: S21 XP (13.5 J/TH)</button>
+      <button class="btn secondary" id="btnPresetS19" type="button">Preset: S19 Pro (29.5 J/TH)</button>
+    </div>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Hashprice (USD/PH/d)</div><div class="kpi-val" id="kHpUsd">-</div><div class="kpi-sub" id="kHpBtc">-</div></div>
+    <div class="kpi"><div class="kpi-label">Break-Even Power</div><div class="kpi-val" id="kBePower">-</div><div class="kpi-sub">All-in wall rate (incl. PUE &amp; pool)</div></div>
+    <div class="kpi"><div class="kpi-label">Month-1 Net EBIT</div><div class="kpi-val" id="kEbit1">-</div><div class="kpi-sub" id="kMargin1">-</div></div>
+    <div class="kpi"><div class="kpi-label">12-Month Cumul. EBIT</div><div class="kpi-val" id="kEbit12">-</div><div class="kpi-sub" id="kBtc12">-</div></div>
+  </div>
+
+  <div class="chart-box">
+    <svg id="pnlChart" viewBox="0 0 860 280" width="860" height="280" aria-label="12-month monthly EBIT bar chart"></svg>
+  </div>
+
+  <h3>12-Month Projection Table</h3>
+  <table>
+    <thead><tr><th>Month</th><th>Net EH/s</th><th>Hashprice ($/PH/d)</th><th>BTC Mined</th><th>Gross Rev ($)</th><th>Power + Pool ($)</th><th>Depr ($)</th><th>Net EBIT ($)</th></tr></thead>
+    <tbody id="projBody"></tbody>
+  </table>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This interactive tool is for educational and illustrative modelling only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div><p class="tagline">Level 5 Interactive Tools · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p></footer>
+<script>
+const ids = ['fleetTh','jth','powerRate','pue','btcPrice','netEh','avgFees','poolFee','uptime','diffGrowth','capexTh','halvingMode'];
+const els = Object.fromEntries(ids.map(id => [id, document.getElementById(id)]));
+let lastRows = [];
+
+function fmt(n, d=2){ return Number(n).toLocaleString('en-US', {minimumFractionDigits:d, maximumFractionDigits:d}); }
+
+function recalc(){
+  const fleetPh = (+els.fleetTh.value || 1000) / 1000;
+  const jth = +els.jth.value || 15;
+  const rate = +els.powerRate.value || 0.055;
+  const pue = +els.pue.value || 1.08;
+  const btcPrice = +els.btcPrice.value || 95000;
+  const netEh0 = +els.netEh.value || 750;
+  const fees = +els.avgFees.value || 0;
+  const poolFee = (+els.poolFee.value || 0) / 100;
+  const uptime = (+els.uptime.value || 97) / 100;
+  const diffG = (+els.diffGrowth.value || 0) / 100;
+  const capexTh = +els.capexTh.value || 0;
+  const subsidy = +els.halvingMode.value || 3.125;
+
+  const monthlyDepr = (fleetPh * 1000 * capexTh) / 36;
+  const fleetKw = fleetPh * jth * pue; // kW wall draw
+  const monthlyKwh = fleetKw * 24 * 30 * uptime;
+  const monthlyPower = monthlyKwh * rate;
+
+  lastRows = [];
+  let cumEbit = 0, cumBtc = 0;
+  for(let m=1; m<=12; m++){
+    const netEh = netEh0 * Math.pow(1 + diffG, m - 1);
+    const netPh = netEh * 1000;
+    const btcPhDay = (1 / netPh) * 144 * (subsidy + fees);
+    const hpUsd = btcPhDay * btcPrice;
+    const grossBtc = btcPhDay * fleetPh * 30 * uptime;
+    const netBtc = grossBtc * (1 - poolFee);
+    const grossRev = grossBtc * btcPrice;
+    const poolUsd = grossRev * poolFee;
+    const ebit = grossRev - poolUsd - monthlyPower - monthlyDepr;
+    cumEbit += ebit; cumBtc += netBtc;
+    lastRows.push({m, netEh, hpUsd, btcPhDay, netBtc, grossRev, opex: monthlyPower + poolUsd, depr: monthlyDepr, ebit});
+  }
+
+  const r1 = lastRows[0];
+  const bePower = (r1.hpUsd * (1 - poolFee)) / (jth * pue * 24);
+  document.getElementById('kHpUsd').textContent = '$' + fmt(r1.hpUsd, 2);
+  document.getElementById('kHpBtc').textContent = r1.btcPhDay.toFixed(6) + ' BTC/PH/day';
+  document.getElementById('kBePower').textContent = '$' + bePower.toFixed(4) + '/kWh';
+  document.getElementById('kEbit1').textContent = (r1.ebit >= 0 ? '+$' : '-$') + fmt(Math.abs(r1.ebit), 0);
+  document.getElementById('kEbit1').style.color = r1.ebit >= 0 ? '#22C55E' : '#EF4444';
+  document.getElementById('kMargin1').textContent = 'Energy draw: ' + fmt(fleetKw, 1) + ' kW wall';
+  document.getElementById('kEbit12').textContent = (cumEbit >= 0 ? '+$' : '-$') + fmt(Math.abs(cumEbit), 0);
+  document.getElementById('kEbit12').style.color = cumEbit >= 0 ? '#22C55E' : '#EF4444';
+  document.getElementById('kBtc12').textContent = fmt(cumBtc, 4) + ' net BTC mined';
+
+  document.getElementById('projBody').innerHTML = lastRows.map(r =>
+    '<tr><td>M' + r.m + '</td><td>' + fmt(r.netEh, 0) + '</td><td>$' + fmt(r.hpUsd, 2) +
+    '</td><td>' + r.netBtc.toFixed(4) + '</td><td>$' + fmt(r.grossRev, 0) +
+    '</td><td>$' + fmt(r.opex, 0) + '</td><td>$' + fmt(r.depr, 0) +
+    '</td><td style="color:' + (r.ebit>=0?'#22C55E':'#EF4444') + ';font-weight:600">' +
+    (r.ebit>=0?'+$':'-$') + fmt(Math.abs(r.ebit), 0) + '</td></tr>'
+  ).join('');
+
+  // Render SVG bar chart
+  const svg = document.getElementById('pnlChart');
+  const maxAbs = Math.max(100, ...lastRows.map(r => Math.abs(r.ebit)));
+  const zeroY = 150, scale = 110 / maxAbs;
+  let out = '<line x1="40" y1="' + zeroY + '" x2="840" y2="' + zeroY + '" stroke="#8892A4" stroke-width="1.5"/>';
+  out += '<text x="44" y="22" font-family="JetBrains Mono,monospace" font-size="12" fill="#22D3EE">MONTHLY NET EBIT (USD) OVER 12 MONTHS</text>';
+  lastRows.forEach((r, i) => {
+    const x = 52 + i * 65, h = Math.max(3, Math.abs(r.ebit) * scale);
+    const y = r.ebit >= 0 ? zeroY - h : zeroY;
+    const col = r.ebit >= 0 ? '#22C55E' : '#EF4444';
+    out += '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="44" height="' + h.toFixed(1) + '" rx="4" fill="' + col + '" fill-opacity="0.85"/>';
+    out += '<text x="' + (x+22) + '" y="268" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#BCC5D6">M' + r.m + '</text>';
+  });
+  svg.innerHTML = out;
+}
+
+ids.forEach(id => els[id].addEventListener('input', recalc));
+document.getElementById('btnPresetS21').addEventListener('click', () => { els.jth.value = 13.5; els.capexTh.value = 24; recalc(); });
+document.getElementById('btnPresetS19').addEventListener('click', () => { els.jth.value = 29.5; els.capexTh.value = 5; recalc(); });
+document.getElementById('btnExportCsv').addEventListener('click', () => {
+  const hdr = 'Month,Network_EH_s,Hashprice_USD_PH_day,Net_BTC_Mined,Gross_Rev_USD,Power_Plus_Pool_USD,Depreciation_USD,Net_EBIT_USD\n';
+  const body = lastRows.map(r => [r.m, r.netEh.toFixed(2), r.hpUsd.toFixed(2), r.netBtc.toFixed(6), r.grossRev.toFixed(2), r.opex.toFixed(2), r.depr.toFixed(2), r.ebit.toFixed(2)].join(',')).join('\n');
+  const blob = new Blob([hdr + body], {type:'text/csv'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'level5-mining-pnl-projection.csv'; a.click();
+});
+recalc();
+</script>
+</body>
+</html>

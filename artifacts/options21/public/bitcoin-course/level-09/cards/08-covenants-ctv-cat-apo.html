@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 08: Covenants (OP_CTV / OP_CAT / ANYPREVOUT) | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="10-point protocol Topic Card on Covenants (OP_CTV / OP_CAT / ANYPREVOUT) for Level 9 of the Options21 Bitcoin Course.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="index.html" class="active">Topic Cards (10)</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html">Tools (3)</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9</a> <span>/</span>
+    <a href="index.html">Topic Cards</a> <span>/</span>
+    <span>Card 08</span>
+  </nav>
+  <div class="kicker">Level 9 · 10-Point Protocol Topic Card · Protocol</div>
+  <h1>Card 08: <em>Covenants (OP_CTV / OP_CAT / ANYPREVOUT)</em></h1>
+  <p class="lede">Transaction-introspection soft forks unlocking native vaults, congestion control, and LN-Symmetry.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Protocol</span>
+    <span><a href="../module-07-covenants-and-dlcs/lesson.html" style="color:var(--teal)">Related Module Lesson &rarr;</a></span>
+  </div>
+  <section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 01</span><h3>What It Is (In One Sentence)</h3></div>
+  <p>Bitcoin covenants are proposed soft-fork script upgrades—led by OP_CTV (BIP119), SIGHASH_ANYPREVOUT (BIP118), and OP_CAT (BIP347)—that constrain not just who can spend a UTXO, but the exact outputs and state transitions of future spending transactions.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 02</span><h3>Why It Exists</h3></div>
+  <p>Standard Bitcoin Script cannot enforce multi-step state machines natively, forcing brittle pre-signed transaction trees for vaults and locking Lightning into toxic penalty states. Covenants unlock safer self-custody and higher L2 scaling efficiency.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 03</span><h3>How It Works Mechanically End to End</h3></div>
+  <p>OP_CTV commits a UTXO to a SHA256 template hash of the spending transaction's outputs, enabling time-delayed clawback vaults and 1,000-user congestion-control trees from one L1 root tx. SIGHASH_ANYPREVOUT omits the previous txid from signatures, enabling LN-Symmetry (Eltoo) where newer Lightning states cleanly overwrite older states. OP_CAT restores stack byte-concatenation, acting as a versatile primitive for covenants, tree signatures, and on-chain STARK verification.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 04</span><h3>Worked Example With Real Protocol & Fee Data</h3></div>
+  <p>During a 200 sat/vB spike, an exchange paying 1,000 separate Taproot outputs (~43,000 vB) would pay 8,600,000 sats (~A$12,900). Using an OP_CTV congestion-control root tx (~150 vB), the exchange pays 30,000 sats (~A$45)—a 99.6% immediate fee reduction—while giving all 1,000 users non-custodial finality to unroll later at 5 sat/vB.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 05</span><h3>Costs, Fees & Friction</h3></div>
+  <p>Zero runtime cost once activated—covenants actually shrink L1 blockspace usage. The primary friction is Bitcoin's deliberately high social and technical consensus bar for activating any base-layer soft fork.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 06</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+  <p>Failure modes & concerns: overly expressive recursive covenants could theoretically enable complex on-chain MEV or state-bloating contracts (why many engineers prefer tightly scoped opcodes like OP_CTV/OP_VAULT over unconstrained primitives). Soft-fork bugs carry systemic L1 risk, demanding years of peer review.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 07</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+  <p>Neutral to positive for privacy: because covenants live inside Taproot MAST leaves, cooperative spends via the key path remain completely invisible on-chain.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 08</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+  <p>Australia & US: Open-source protocol proposals and self-custody vault scripts carry no licensing requirements. In fact, institutional-grade clawback vaults directly strengthen custody risk management for SMSFs and corporate treasuries (general information only).</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 09</span><h3>When to Use & When Not to Use</h3></div>
+  <p>Understand these proposals now so you can evaluate Bitcoin's roadmap, vault tooling, and Ark/Eltoo upgrades objectively. Do NOT assume any unactivated soft fork is live on mainnet today.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 10</span><h3>Required Practice Exercise</h3></div>
+  <p>Trace an OP_CTV vault recovery sequence on paper: specify the hot trigger key, the 144-block OP_CSV staging output, the watchtower alert trigger, and the pre-committed cold clawback address.</p>
+</section>
+  <nav class="pager" aria-label="Topic Card navigation">
+    <a href="07-fedimint-cashu-ecash.html"><small>Previous</small>Fedimint & Cashu Chaumian eCash</a>
+    <a class="next" href="09-discreet-log-contracts-dlcs.html"><small>Next</small>Discreet Log Contracts (DLCs)</a>
+  </nav>
+  
+<div class="disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is published by Options21 for general educational purposes only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial product advice, legal advice, or tax advice. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9: Layer 2 and Advanced Protocol Topics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

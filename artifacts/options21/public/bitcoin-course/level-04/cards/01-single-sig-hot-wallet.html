@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-01: Single-Sig Hot Wallet | Options21 Bitcoin Course</title>
+<meta name="description" content="A software wallet running on an internet-connected phone or computer that holds a single private-key seed in local storage and signs Bitcoin transactions directly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-01</nav>
+<div class="kicker">Level 4 Topic Card · TC-01 · Wallets &amp; Architecture</div>
+<h1>Single-Sig Hot Wallet</h1>
+<div class="meta">
+  <span class="gold">Tier: Spending / Everyday (&lt; AUD $2,000)</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-01-how-a-wallet-works/index.html">Module 1</a> · <a href="../module-03-wallet-categories/index.html">Module 3</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>A software wallet running on an internet-connected phone or computer that holds a single private-key seed in local storage and signs Bitcoin transactions directly.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>Moving small amounts of Bitcoin quickly for daily spending, Lightning channel funding, or testnet practice requires instant signing without pulling a hardware signer out of a safe.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>On setup, the app draws 128 bits of entropy from the OS CSPRNG, encodes a 12-word BIP 39 mnemonic, derives a BIP 32 master key, and generates native SegWit (<code>m/84'/0'/0'</code>) or Taproot (<code>m/86'/0'/0'</code>) addresses. When you click Send, the app constructs a transaction selecting UTXOs, signs the sighash in RAM using the local private key, and broadcasts the signed hex to a connected Electrum server or public node.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Signet Example (Sparrow / BlueWallet):</strong> Seed phrase (Signet test only, never use on mainnet): <code>abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about</code>. Account path <code>m/84'/1'/0'</code> generates first receive address <code>tb1qcr8te4kr609gcawutmrza0j4xv80jy8zeqchgx</code>. Receiving 0.01 sBTC and spending 0.004 sBTC at 2 sat/vB (~141 vB = 282 sats fee) returns 0.00599718 sBTC to change address <code>m/84'/1'/0'/1/0</code>.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Software cost:</strong> $0 (open-source: Sparrow Desktop, BlueWallet, Ashigaru, Bull Bitcoin). <strong>On-chain fee:</strong> standard 1-in-2-out P2WPKH (~141 vB; at 10 sat/vB = 1,410 sats). <strong>Friction:</strong> near zero — sign and broadcast in under 10 seconds.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Attack surface:</strong> Highest of any self-custody tier. Keyloggers, clipboard hijackers, OS malware, malicious browser extensions, remote-access trojans, or unencrypted device backups can exfiltrate the seed in seconds. <strong>Failure modes:</strong> Lost/broken phone with no offline paper backup; OS update wiping app container. <strong>Recovery:</strong> Re-import the 12-word seed into any BIP 39/84-compatible wallet.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p>Default hot wallets query third-party Electrum servers (e.g., Blockstream, BlueWallet's ElectrumX), leaking your IP address and complete xpub/address set to that server operator. Mitigate by routing over Tor or pointing the wallet at your own Fulcrum/Electrs server (Module 10).</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> Self-custody hot wallets are completely legal and non-custodial; they are not AUSTRAC-regulated DCEs and require no AFSL. Every disposal (spending BTC for coffee, swapping, or paying fees) remains a CGT event under ATO rules unless the narrow personal-use asset exemption (&lt; AUD $10,000 acquired solely for immediate personal consumption) genuinely applies. <strong>US contrast:</strong> FinCEN similarly treats non-custodial software wallets as outside money-transmitter rules; IRS treats every spend as a taxable disposition with no de minimis exemption.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Pocket money, Lightning funding, Signet/testnet learning, or staging small UTXOs — treat it like physical cash in your jeans pocket. <strong>Never use for:</strong> Long-term savings, SMSF holdings, or any amount whose sudden loss would materially hurt you.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>Install Sparrow Wallet on Signet, create a 12-word BIP 84 hot wallet, write the words on paper, claim 0.01 sBTC from a Signet faucet, send 0.003 sBTC to a second address, record the txid and vByte size, then delete the wallet file and restore it from your paper backup to verify the exact balance returns.</p>
+</section>
+</div>
+<div class="pager"><a href="index.html"><small>Back to Deck</small>All 12 Topic Cards</a><a class="next" href="02-single-sig-hardware-wallet.html"><small>Next Card</small>TC-02: Single-Sig Hardware Wallet</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

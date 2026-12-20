@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 02 · SPOT-FUTURES BASIS</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">CME Bitcoin Futures Term Structure Regimes</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Comparing leveraged bull contango, risk-free SOFR parity, and stress-driven backwardation across tenors</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="128" width="912" height="378" rx="10" fill="#161B27" stroke="#2A3045"/>
+  <text x="70" y="156" fill="#FBBF24" font-family="monospace" font-size="12" font-weight="bold">CME BITCOIN FUTURES CURVE: CONTANGO vs FLAT vs BACKWARDATION</text>
+  <line x1="95" y1="435" x2="915" y2="435" stroke="#8892A4" stroke-width="1.2"/>
+  <line x1="95" y1="180" x2="95" y2="435" stroke="#8892A4" stroke-width="1.2"/>
+  <line x1="95" y1="315" x2="915" y2="315" stroke="#8892A4" stroke-dasharray="4 4"/>
+  <text x="85" y="195" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11">$104k</text>
+  <text x="85" y="255" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11">$100k</text>
+  <text x="85" y="319" text-anchor="end" fill="#F0F2F8" font-family="monospace" font-size="11" font-weight="bold">$95k Spot</text>
+  <text x="85" y="385" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11">$90k</text>
+  <!-- Contango curve -->
+  <polyline fill="none" stroke="#22C55E" stroke-width="3.5" points="120,315 270,295 430,270 610,238 860,198"/>
+  <!-- Neutral / SOFR carry -->
+  <polyline fill="none" stroke="#22D3EE" stroke-width="2.5" stroke-dasharray="6 4" points="120,315 270,308 430,300 610,290 860,276"/>
+  <!-- Backwardation curve -->
+  <polyline fill="none" stroke="#EF4444" stroke-width="3.5" points="120,315 270,335 430,355 610,378 860,402"/>
+  <!-- Points -->
+  <circle cx="120" cy="315" r="5" fill="#F0F2F8"/>
+  <circle cx="270" cy="295" r="5" fill="#22C55E"/><circle cx="430" cy="270" r="5" fill="#22C55E"/><circle cx="610" cy="238" r="5" fill="#22C55E"/><circle cx="860" cy="198" r="5" fill="#22C55E"/>
+  <circle cx="270" cy="335" r="5" fill="#EF4444"/><circle cx="430" cy="355" r="5" fill="#EF4444"/><circle cx="610" cy="378" r="5" fill="#EF4444"/><circle cx="860" cy="402" r="5" fill="#EF4444"/>
+  <!-- Labels -->
+  <text x="640" y="218" fill="#22C55E" font-family="monospace" font-size="12" font-weight="bold">BULL CONTANGO (+12% to +20% ann.)</text>
+  <text x="640" y="270" fill="#22D3EE" font-family="monospace" font-size="11.5">RISK-FREE CARRY (~4.5% SOFR)</text>
+  <text x="615" y="418" fill="#EF4444" font-family="monospace" font-size="12" font-weight="bold">STRESS BACKWARDATION (-4% to -12% ann.)</text>
+  <!-- X-axis tenors -->
+  <text x="120" y="460" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11.5">SPOT</text>
+  <text x="270" y="460" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11.5">1M (FRONT)</text>
+  <text x="430" y="460" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11.5">3M (QUART.)</text>
+  <text x="610" y="460" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11.5">6M</text>
+  <text x="860" y="460" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11.5">12M</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

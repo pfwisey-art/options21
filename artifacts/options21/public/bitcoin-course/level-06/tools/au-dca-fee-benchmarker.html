@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AU DCA &amp; Fee Benchmarker — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html" class="active">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Tools / AU DCA &amp; Fee Benchmarker</div>
+<div class="kicker">Interactive Calculator 01 · Australian Spot Acquisition</div>
+<h1>Australian On-Ramp &amp; <em>DCA Fee Benchmarker</em></h1>
+<p class="lede">Model your exact AUD on-ramp fee, hidden spread, withdrawal UTXO sizing, and DCA vs lump-sum efficiency across Australian spot venues.</p>
+
+<div class="resources" style="margin-top:12px">
+  <a href="au-dca-fee-benchmarker.html" style="border-color:var(--gold)"><small>Tool 01 (Active)</small>AU DCA &amp; Fee Benchmarker</a>
+  <a href="cash-and-carry-basis-calculator.html"><small>Tool 02</small>Cash-and-Carry Basis Calculator →</a>
+  <a href="btc-options-risk-reversal-lab.html"><small>Tool 03</small>BTC Options &amp; 25Δ Risk Reversal Lab →</a>
+</div>
+
+<section class="tool-panel" aria-label="AU DCA Inputs">
+  <h2 style="margin-top:0;border:0;padding:0">1. Configure Your Australian DCA Plan (AUD)</h2>
+  <div class="tool-grid">
+    <div class="field"><label for="dca-amt">Amount per Buy (AUD)</label><input id="dca-amt" type="number" min="20" step="50" value="500"></div>
+    <div class="field"><label for="dca-freq">Buy Frequency</label>
+      <select id="dca-freq">
+        <option value="52">Weekly (52/yr)</option>
+        <option value="26" selected>Fortnightly (26/yr)</option>
+        <option value="12">Monthly (12/yr)</option>
+      </select>
+    </div>
+    <div class="field"><label for="dca-btc">BTC Spot Price (AUD)</label><input id="dca-btc" type="number" min="10000" step="1000" value="150000"></div>
+    <div class="field"><label for="dca-venue">Venue Preset</label>
+      <select id="dca-venue">
+        <option value="0.20,0.05,0.0001">Pro Limit Maker (0.20% + 5bp spread)</option>
+        <option value="0.50,0.08,0.00015">Independent Reserve Base (0.50% + 8bp)</option>
+        <option value="0.10,0.06,0.0001">CoinJar Exchange Maker (0.10% + 6bp)</option>
+        <option value="0.25,0.04,0.0001">Kraken Pro AU Maker (0.25% + 4bp)</option>
+        <option value="0.60,0.85,0.00015">Broker Instant-Buy (0.60% + 85bp spread)</option>
+        <option value="0.00,2.20,0.0002">'0% Fee' Retail App (2.20% hidden spread)</option>
+      </select>
+    </div>
+    <div class="field"><label for="dca-fee">Explicit Trading Fee (%)</label><input id="dca-fee" type="number" min="0" max="5" step="0.05" value="0.20"></div>
+    <div class="field"><label for="dca-sprd">Hidden Bid-Ask Spread (%)</label><input id="dca-sprd" type="number" min="0" max="5" step="0.05" value="0.05"></div>
+    <div class="field"><label for="dca-wd">Flat BTC Withdrawal Fee (BTC)</label><input id="dca-wd" type="number" min="0" max="0.005" step="0.00005" value="0.0001"></div>
+    <div class="field"><label for="dca-sweep">Withdraw to Cold Storage Every</label>
+      <select id="dca-sweep">
+        <option value="1">Every single buy (bad UTXOs)</option>
+        <option value="4">Every 4 buys</option>
+        <option value="6" selected>Every 6 buys (~Quarterly)</option>
+        <option value="12">Every 12 buys (~Semi-Annual)</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="tool-panel" aria-label="Benchmark Results">
+  <h2 style="margin-top:0;border:0;padding:0">2. Annual Cost, UTXO Hygiene &amp; Savings Output</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Annual AUD Deployed</div><div class="kpi-val" id="out-total">$13,000</div><div class="kpi-sub" id="out-buys">26 buys/yr</div></div>
+    <div class="kpi"><div class="kpi-label">All-In Cost (AUD / %)</div><div class="kpi-val" id="out-cost">$108</div><div class="kpi-sub" id="out-pct">0.83% all-in</div></div>
+    <div class="kpi"><div class="kpi-label">Net BTC Delivered</div><div class="kpi-val" id="out-btc">0.0859 BTC</div><div class="kpi-sub" id="out-sats">8,590,000 sats</div></div>
+    <div class="kpi"><div class="kpi-label">Avg UTXO Size</div><div class="kpi-val" id="out-utxo">2.15M sats</div><div class="kpi-sub" id="out-utxo-status">Healthy (>=1M sats)</div></div>
+  </div>
+  <div class="chart-box">
+    <svg id="dca-svg" viewBox="0 0 860 220" role="img" aria-label="Venue Cost Comparison Bar Chart"></svg>
+  </div>
+  <div id="dca-verdict" class="worked-check" style="margin-bottom:0"></div>
+</section>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var elAmt = document.getElementById('dca-amt');
+  var elFreq = document.getElementById('dca-freq');
+  var elBtc = document.getElementById('dca-btc');
+  var elVenue = document.getElementById('dca-venue');
+  var elFee = document.getElementById('dca-fee');
+  var elSprd = document.getElementById('dca-sprd');
+  var elWd = document.getElementById('dca-wd');
+  var elSweep = document.getElementById('dca-sweep');
+
+  elVenue.addEventListener('change', function() {
+    var parts = elVenue.value.split(',');
+    elFee.value = parts[0];
+    elSprd.value = parts[1];
+    elWd.value = parts[2];
+    calc();
+  });
+
+  function calc() {
+    var amt = Math.max(10, parseFloat(elAmt.value) || 500);
+    var freq = parseInt(elFreq.value, 10) || 26;
+    var btcPrice = Math.max(1000, parseFloat(elBtc.value) || 150000);
+    var feePct = Math.max(0, parseFloat(elFee.value) || 0) / 100;
+    var sprdPct = Math.max(0, parseFloat(elSprd.value) || 0) / 100;
+    var wdBtc = Math.max(0, parseFloat(elWd.value) || 0);
+    var sweepEvery = parseInt(elSweep.value, 10) || 6;
+
+    var annualAud = amt * freq;
+    var execDragAud = annualAud * (feePct + sprdPct);
+    var sweeps = Math.max(1, Math.ceil(freq / sweepEvery));
+    var wdAud = sweeps * wdBtc * btcPrice;
+    var totalCostAud = execDragAud + wdAud;
+    var totalPct = (totalCostAud / annualAud) * 100;
+    var netBtc = Math.max(0, (annualAud - totalCostAud) / btcPrice);
+    var avgUtxoSats = (netBtc * 1e8) / sweeps;
+    var futureSpendPct = (68 * 100 / Math.max(1, avgUtxoSats)) * 100; // 68 vB @ 100 sat/vB
+
+    document.getElementById('out-total').textContent = 'A$' + annualAud.toLocaleString('en-AU', {maximumFractionDigits:0});
+    document.getElementById('out-buys').textContent = freq + ' buys/yr · ' + sweeps + ' sweeps/yr';
+    document.getElementById('out-cost').textContent = 'A$' + totalCostAud.toLocaleString('en-AU', {maximumFractionDigits:0});
+    document.getElementById('out-pct').textContent = totalPct.toFixed(2) + '% all-in friction';
+    document.getElementById('out-btc').textContent = netBtc.toFixed(5) + ' BTC';
+    document.getElementById('out-sats').textContent = Math.round(netBtc * 1e8).toLocaleString('en-AU') + ' sats';
+    document.getElementById('out-utxo').textContent = (avgUtxoSats / 1e6).toFixed(2) + 'M sats';
+
+    var st = document.getElementById('out-utxo-status');
+    if (avgUtxoSats >= 1000000) { st.textContent = 'Healthy (>=1M sats · ' + futureSpendPct.toFixed(2) + '% @ 100s/vB)'; st.style.color = '#22C55E'; }
+    else if (avgUtxoSats >= 250000) { st.textContent = 'Caution (<1M sats · ' + futureSpendPct.toFixed(2) + '% @ 100s/vB)'; st.style.color = '#FBBF24'; }
+    else { st.textContent = 'Dust Risk (' + futureSpendPct.toFixed(1) + '% eaten @ 100s/vB!)'; st.style.color = '#EF4444'; }
+
+    // Compare against Instant-Buy App (2.2%) & Lump-Sum Pro Limit (0.25% + 1 sweep)
+    var appCost = annualAud * 0.022 + sweeps * 0.0002 * btcPrice;
+    var lumpCost = annualAud * 0.0025 + 1 * wdBtc * btcPrice;
+    var bars = [
+      {name: 'Lump Sum (Pro Limit)', val: lumpCost, col: '#22C55E'},
+      {name: 'Your Selected Plan', val: totalCostAud, col: '#22D3EE'},
+      {name: 'Retail 0%-Fee App (2.2%)', val: appCost, col: '#EF4444'}
+    ];
+    var maxV = Math.max.apply(null, bars.map(function(b){return b.val;})) * 1.15 || 100;
+    var svg = '';
+    bars.forEach(function(b, i) {
+      var y = 26 + i * 62;
+      var bw = Math.max(8, (b.val / maxV) * 520);
+      svg += '<text x="14" y="' + (y + 24) + '" fill="#BCC5D6" font-family="sans-serif" font-size="14">' + b.name + '</text>';
+      svg += '<rect x="215" y="' + (y + 4) + '" width="' + bw.toFixed(1) + '" height="30" rx="6" fill="' + b.col + '"/>';
+      svg += '<text x="' + (225 + bw).toFixed(1) + '" y="' + (y + 24) + '" fill="#F0F2F8" font-family="monospace" font-size="13.5">A$' + b.val.toFixed(0) + ' (' + ((b.val/annualAud)*100).toFixed(2) + '%)</text>';
+    });
+    document.getElementById('dca-svg').innerHTML = svg;
+
+    var diff = appCost - totalCostAud;
+    document.getElementById('dca-verdict').innerHTML =
+      '<h4>Benchmark Summary</h4><p>Your plan saves <strong>A$' + Math.max(0, diff).toFixed(0) + '/year</strong> compared to a 2.2% hidden-spread retail app, creating <strong>' + sweeps + ' UTXO(s)/year</strong> averaging <strong>' + Math.round(avgUtxoSats).toLocaleString('en-AU') + ' sats</strong> each. ' +
+      (avgUtxoSats < 1000000 ? 'Consider batching withdrawals less frequently so each UTXO exceeds 1,000,000 sats (0.01 BTC).' : 'Your UTXO sizing is well above the 0.01 BTC professional hygiene threshold.') + '</p>';
+  }
+
+  [elAmt, elFreq, elBtc, elFee, elSprd, elWd, elSweep].forEach(function(el) {
+    el.addEventListener('input', calc);
+    el.addEventListener('change', calc);
+  });
+  calc();
+});
+</script>
+
+</body>
+</html>

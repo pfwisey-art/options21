@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-12: Self-Hosted Node + Electrum / Fulcrum Stack | Options21 Bitcoin Course</title>
+<meta name="description" content="Running your own validating Bitcoin Core full node alongside a local Electrum server (Fulcrum or Electrs) on dedicated hardware (Umbrel, Start9, myNode, or RaspiBlitz) so every wallet query and broadcast stays strictly inside your own network.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-12</nav>
+<div class="kicker">Level 4 Topic Card · TC-12 · Sovereign Infrastructure</div>
+<h1>Self-Hosted Node + Electrum / Fulcrum Stack</h1>
+<div class="meta">
+  <span class="gold">Tier: Complete Verification &amp; Query Privacy</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-10-running-your-own-stack/index.html">Module 10</a> · <a href="../module-01-how-a-wallet-works/index.html">Module 1</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>Running your own validating Bitcoin Core full node alongside a local Electrum server (Fulcrum or Electrs) on dedicated hardware (Umbrel, Start9, myNode, or RaspiBlitz) so every wallet query and broadcast stays strictly inside your own network.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>Even with hardware wallets and 2-of-3 multisig, connecting Sparrow to a public Electrum server hands a stranger your IP address, every address you own, and the ability to lie to you about confirmations or fork validity.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>Bitcoin Core downloads and independently validates every block and transaction since the 2009 Genesis block (~650+ GB as of 2026). Fulcrum (C++, fast, ~150 GB index) or Electrs (Rust, lighter) indexes every address/scripthash locally. Sparrow connects over LAN TLS or a Tor <code>.onion</code> hidden service directly to your Fulcrum port (<code>50002</code>), querying balances and broadcasting signed PSBTs with zero third-party intermediaries.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Hardware &amp; Stack Example (Perth Home Node):</strong> Mini-PC (Intel N100, 16 GB RAM, 2 TB NVMe SSD — ~AUD $420) running Start9 or Umbrel OS. Initial Block Download (IBD) completes in ~8–14 hours on NBN 100/20 (vs 3–5 days on Raspberry Pi). Sparrow Server setting: <code>Private Electrum -> 192.168.1.50:50002 (SSL)</code> on LAN, or <code>xyz...onion:50001</code> via Tor when travelling.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Hardware cost:</strong> AUD $320–$550 one-time (Mini-PC or Raspberry Pi 5 + 2 TB NVMe SSD + UPS). <strong>Electricity:</strong> ~10–15 W continuous (~AUD $35–$50/year at Perth Synergy residential tariffs). <strong>Bandwidth:</strong> ~650 GB initial sync, then ~5–15 GB/month.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Attack surface:</strong> A full node holds <strong>zero cold-storage private keys</strong> — even if the mini-PC is stolen or its SSD fails, your cold-storage Bitcoin is 100% unaffected. Risks are limited to local network misconfiguration (never expose RPC/Electrum ports to the public internet without Tor/VPN) and SSD wear (use a UPS to prevent abrupt power-cut database corruption).</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p><strong>Maximum query privacy:</strong> Eliminates xpub/address leakage to public servers. Enable Tor inside Bitcoin Core and connect remote mobile wallets via Tailscale/WireGuard VPN or Tor hidden service. Remember: your ISP can still see Bitcoin P2P traffic unless Tor-only mode is enabled.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> Running a non-custodial Bitcoin node is completely legal in Australia and requires no AUSTRAC registration or ASIC licence (it neither exchanges currency nor holds third-party funds). <strong>US contrast:</strong> Similarly fully legal; node operators are protected non-custodial software users.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Every serious self-custody holder, multisig user, SMSF trustee, and Level 4 graduate — mandatory for the Capstone 90-day sovereign stack project. <strong>Skip only:</strong> On day one while still testing tiny Signet amounts.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>Provision Bitcoin Core + Fulcrum (or Electrs) on a dedicated mini-PC, Raspberry Pi 5, or local Signet VM; wait for sync, point Sparrow Wallet at your private Electrum endpoint, verify the green/yellow private-server toggle in Sparrow's status bar, and broadcast one Signet transaction through your own node.</p>
+</section>
+</div>
+<div class="pager"><a href="11-duress-decoy-wallet.html"><small>Previous Card</small>TC-11: Duress / Decoy Wallet Opsec</a><a class="next" href="../tools/index.html"><small>Next Section</small>Interactive Custody Tools</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

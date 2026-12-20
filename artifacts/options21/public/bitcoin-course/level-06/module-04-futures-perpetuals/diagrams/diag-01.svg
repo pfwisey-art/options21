@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#hdr)"/>
+  <text x="48" y="42" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 04 · DIAGRAM 01 · FUTURES TERM STRUCTURE</text>
+  <text x="48" y="80" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Dated Futures Term Structure (Contango) vs Perpetual Swap Anchor</text>
+  <text x="48" y="106" fill="#BCC5D6" font-family="sans-serif" font-size="15">Quarterly futures converge to spot at expiry; perpetual swaps never expire and instead use periodic funding to hug spot.</text>
+  <line x1="48" y1="122" x2="1152" y2="122" stroke="#2A3045" stroke-width="1.5"/>
+  
+    <rect x="48" y="150" width="720" height="445" rx="12" fill="#161B27" stroke="#2A3045"/>
+    <line x1="115" y1="535" x2="730" y2="535" stroke="#2A3045"/>
+    <line x1="115" y1="190" x2="115" y2="535" stroke="#2A3045"/>
+    <line x1="115" y1="430" x2="730" y2="430" stroke="#8892A4" stroke-dasharray="4 4"/>
+    <text x="105" y="434" text-anchor="end" fill="#BCC5D6" font-family="monospace" font-size="11">$95,000</text>
+    <text x="105" y="340" text-anchor="end" fill="#BCC5D6" font-family="monospace" font-size="11">$98,000</text>
+    <text x="105" y="246" text-anchor="end" fill="#BCC5D6" font-family="monospace" font-size="11">$101,000</text>
+    <!-- Contango curve -->
+    <polyline fill="none" stroke="#F59E0B" stroke-width="3.5" points="160,430 310,390 480,325 660,248"/>
+    <!-- Backwardation curve -->
+    <polyline fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6 5" points="160,430 310,455 480,482 660,505"/>
+    <!-- Perp dot -->
+    <circle cx="160" cy="430" r="7" fill="#22D3EE"/>
+    <circle cx="310" cy="390" r="7" fill="#F59E0B"/>
+    <circle cx="480" cy="325" r="7" fill="#F59E0B"/>
+    <circle cx="660" cy="248" r="7" fill="#F59E0B"/>
+    <text x="160" y="560" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11.5">Spot / Perp</text>
+    <text x="310" y="560" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11.5">Front Mth</text>
+    <text x="480" y="560" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11.5">3M Quarter</text>
+    <text x="660" y="560" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11.5">6M Quarter</text>
+    <text x="480" y="305" fill="#FBBF24" font-family="monospace" font-size="12">Contango (+12% ann. basis)</text>
+    <text x="450" y="518" fill="#FCA5A5" font-family="monospace" font-size="12">Backwardation (bear stress)</text>
+    <rect x="796" y="150" width="356" height="210" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/><rect x="796" y="150" width="356" height="6" rx="3" fill="#F59E0B"/><text x="812" y="182" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Dated Futures (CME / Deribit)</text><text x="812" y="206" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Fixed settlement date (e.g. Mar/Jun)</text><text x="812" y="227" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Basis = Future - Spot price</text><text x="812" y="248" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Zero funding payments during life</text><text x="812" y="269" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Basis converges to $0 at expiry</text><text x="812" y="290" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Ideal for cash-and-carry yield</text><rect x="796" y="385" width="356" height="210" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/><rect x="796" y="385" width="356" height="6" rx="3" fill="#22D3EE"/><text x="812" y="417" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Perpetual Swaps (Offshore)</text><text x="812" y="441" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">No expiry date — roll-free</text><text x="812" y="462" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">8-hour funding anchors to index</text><text x="812" y="483" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Deepest retail & algo liquidity</text><text x="812" y="504" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Funding can spike >50% ann.</text><text x="812" y="525" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Regulatory limits for AU retail</text>
+  <text x="48" y="655" fill="#8892A4" font-family="monospace" font-size="11.5">OPTIONS21 BITCOIN COURSE · LEVEL 6: ACQUIRING, TRADING &amp; DERIVATIVES</text>
+  <text x="1152" y="655" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11.5">EDUCATIONAL ILLUSTRATION · AFSL 247412</text>
+</svg>

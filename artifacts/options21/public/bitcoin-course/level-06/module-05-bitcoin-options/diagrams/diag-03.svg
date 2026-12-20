@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#hdr)"/>
+  <text x="48" y="42" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 05 · DIAGRAM 03 · VOL SMILE & SKEW</text>
+  <text x="48" y="80" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Bitcoin Volatility Smile & 25-Delta Risk Reversal (Skew Regimes)</text>
+  <text x="48" y="106" fill="#BCC5D6" font-family="sans-serif" font-size="15">25Δ Risk Reversal = IV(25Δ Call) - IV(25Δ Put). Positive skew signals upside FOMO; negative skew signals crash hedging.</text>
+  <line x1="48" y1="122" x2="1152" y2="122" stroke="#2A3045" stroke-width="1.5"/>
+  
+    <rect x="48" y="150" width="710" height="445" rx="12" fill="#161B27" stroke="#2A3045"/>
+    <line x1="110" y1="535" x2="725" y2="535" stroke="#2A3045"/>
+    <line x1="110" y1="190" x2="110" y2="535" stroke="#2A3045"/>
+    <line x1="418" y1="190" x2="418" y2="535" stroke="#8892A4" stroke-dasharray="4 4"/>
+    <text x="100" y="210" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11">85% IV</text>
+    <text x="100" y="320" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11">65% IV</text>
+    <text x="100" y="430" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11">45% IV</text>
+    <!-- Bullish call-skew smile (green) -->
+    <path d="M 140 330 Q 418 425 700 225" fill="none" stroke="#22C55E" stroke-width="3.5"/>
+    <!-- Bearish put-skew smile (red) -->
+    <path d="M 140 215 Q 418 410 700 340" fill="none" stroke="#EF4444" stroke-width="3.5"/>
+    <circle cx="220" cy="368" r="6" fill="#22C55E"/><circle cx="615" cy="268" r="6" fill="#22C55E"/>
+    <circle cx="220" cy="265" r="6" fill="#EF4444"/><circle cx="615" cy="358" r="6" fill="#EF4444"/>
+    <text x="220" y="560" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11.5">25Δ Put (OTM)</text>
+    <text x="418" y="560" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11.5">ATM (50Δ)</text>
+    <text x="615" y="560" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11.5">25Δ Call (OTM)</text>
+    <text x="530" y="220" fill="#22C55E" font-family="monospace" font-size="12">Bull Regime: +RR (+6% to +12%)</text>
+    <text x="135" y="205" fill="#EF4444" font-family="monospace" font-size="12">Fear Regime: -RR (-5% to -15%)</text>
+    <rect x="786" y="150" width="366" height="210" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/><rect x="786" y="150" width="366" height="6" rx="3" fill="#F59E0B"/><text x="802" y="182" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">25-Delta Risk Reversal</text><text x="802" y="206" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">RR25 = IV(25Δ Call) - IV(25Δ Put)</text><text x="802" y="227" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Unlike equities (perpetual put skew),</text><text x="802" y="248" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">BTC frequently flips to CALL skew</text><text x="802" y="269" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">in bull markets due to upside FOMO.</text><text x="802" y="290" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Tracks institutional vs retail flow.</text><rect x="786" y="385" width="366" height="210" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/><rect x="786" y="385" width="366" height="6" rx="3" fill="#22D3EE"/><text x="802" y="417" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Trading the Skew</text><text x="802" y="441" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Rich +RR: Collars become cheap or</text><text x="802" y="462" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">net-credit (sell rich call, buy put).</text><text x="802" y="483" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Rich -RR: Put spreads / cash-secured</text><text x="802" y="504" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">puts earn elevated panic premium.</text><text x="802" y="525" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Monitor 7D, 30D & 90D tenors.</text>
+  <text x="48" y="655" fill="#8892A4" font-family="monospace" font-size="11.5">OPTIONS21 BITCOIN COURSE · LEVEL 6: ACQUIRING, TRADING &amp; DERIVATIVES</text>
+  <text x="1152" y="655" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11.5">EDUCATIONAL ILLUSTRATION · AFSL 247412</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#hdr)"/>
+  <text x="48" y="42" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 01 · DIAGRAM 04 · UTXO HYGIENE</text>
+  <text x="48" y="80" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">UTXO Sizing & Self-Custody Withdrawal Threshold Matrix</text>
+  <text x="48" y="106" fill="#BCC5D6" font-family="sans-serif" font-size="15">Why withdrawing tiny weekly purchases creates future on-chain fee drag — and how batching protects spendability.</text>
+  <line x1="48" y1="122" x2="1152" y2="122" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="155" width="350" height="215" rx="12" fill="#161B27" stroke="#EF4444" stroke-width="1.8"/><rect x="48" y="155" width="350" height="6" rx="3" fill="#EF4444"/><text x="64" y="187" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Tiny UTXOs (< 100k sats)</text><text x="64" y="211" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">e.g. A$100 weekly withdrawal</text><text x="64" y="232" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">52 UTXOs/year -> ~3,536 vB</text><text x="64" y="253" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">At 100 sat/vB = 353,600 sats</text><text x="64" y="274" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">High risk of unspendable dust</text><text x="64" y="295" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Status: AVOID — batch first</text>
+<rect x="425" y="155" width="350" height="215" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/><rect x="425" y="155" width="350" height="6" rx="3" fill="#22C55E"/><text x="441" y="187" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Standard UTXOs (1M–5M sats)</text><text x="441" y="211" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">0.01 to 0.05 BTC per sweep</text><text x="441" y="232" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">e.g. monthly or bi-monthly</text><text x="441" y="253" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">1 input = ~68 vB (P2WPKH)</text><text x="441" y="274" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">At 100 sat/vB = 6,800 sats</text><text x="441" y="295" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Status: OPTIMAL FOR DCA</text>
+<rect x="802" y="155" width="350" height="215" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/><rect x="802" y="155" width="350" height="6" rx="3" fill="#F59E0B"/><text x="818" y="187" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Cold-Vault UTXOs (>= 0.1 BTC)</text><text x="818" y="211" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">10M+ sats per UTXO</text><text x="818" y="232" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Negligible % fee even at</text><text x="818" y="253" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">500 sat/vB fee spikes</text><text x="818" y="274" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Consider privacy: don't</text><text x="818" y="295" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">over-consolidate into 1 UTXO</text>
+<rect x="48" y="405" width="1104" height="200" rx="12" fill="#161B27" stroke="#2A3045"/>
+<text x="72" y="440" fill="#22D3EE" font-family="monospace" font-size="13" font-weight="700">FUTURE SPEND FEE % BY UTXO SIZE (1 P2WPKH INPUT = 68 vB, 100 sat/vB SPIKE)</text>
+<rect x="72" y="464" width="600" height="26" rx="6" fill="#EF4444"/><text x="688" y="482" fill="#F0F2F8" font-family="monospace" font-size="13">50,000 sats UTXO → 13.6% eaten by fee</text>
+<rect x="72" y="504" width="220" height="26" rx="6" fill="#F59E0B"/><text x="308" y="522" fill="#F0F2F8" font-family="monospace" font-size="13">200,000 sats UTXO → 3.4% eaten by fee</text>
+<rect x="72" y="544" width="54" height="26" rx="6" fill="#22C55E"/><text x="142" y="562" fill="#F0F2F8" font-family="monospace" font-size="13">1,000,000 sats (0.01 BTC) UTXO → 0.68% fee</text>
+  <text x="48" y="655" fill="#8892A4" font-family="monospace" font-size="11.5">OPTIONS21 BITCOIN COURSE · LEVEL 6: ACQUIRING, TRADING &amp; DERIVATIVES</text>
+  <text x="1152" y="655" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11.5">EDUCATIONAL ILLUSTRATION · AFSL 247412</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#hdr)"/>
+  <text x="48" y="42" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 03 · DIAGRAM 02 · ORDER TYPES</text>
+  <text x="48" y="80" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Order Type Execution Matrix & Maker/Taker Economics</text>
+  <text x="48" y="106" fill="#BCC5D6" font-family="sans-serif" font-size="15">Choosing the right order instruction controls whether you earn maker fee tiers or pay taker fees plus slippage.</text>
+  <line x1="48" y1="122" x2="1152" y2="122" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="255" height="255" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/><rect x="48" y="160" width="255" height="6" rx="3" fill="#22C55E"/><text x="64" y="192" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Limit (Post-Only)</text><text x="64" y="216" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Rests on order book</text><text x="64" y="237" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Cancels if it would cross</text><text x="64" y="258" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Guarantees MAKER fee</text><text x="64" y="279" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Zero negative slippage</text><text x="64" y="300" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Risk: may not fill</text>
+<rect x="330" y="160" width="255" height="255" rx="12" fill="#161B27" stroke="#EF4444" stroke-width="1.8"/><rect x="330" y="160" width="255" height="6" rx="3" fill="#EF4444"/><text x="346" y="192" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Market Order</text><text x="346" y="216" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Immediate execution</text><text x="346" y="237" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Sweeps resting book</text><text x="346" y="258" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Pays TAKER fee + slip</text><text x="346" y="279" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">100% fill certainty</text><text x="346" y="300" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Risk: thin-book spike</text>
+<rect x="612" y="160" width="255" height="255" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/><rect x="612" y="160" width="255" height="6" rx="3" fill="#F59E0B"/><text x="628" y="192" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">Stop-Limit</text><text x="628" y="216" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Triggers at stop price</text><text x="628" y="237" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Places limit at cap</text><text x="628" y="258" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Controls exit price</text><text x="628" y="279" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Used for risk stops</text><text x="628" y="300" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Risk: gap skips limit</text>
+<rect x="894" y="160" width="258" height="255" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="1.8"/><rect x="894" y="160" width="258" height="6" rx="3" fill="#A78BFA"/><text x="910" y="192" fill="#F0F2F8" font-family="sans-serif" font-size="16" font-weight="700">IOC / FOK</text><text x="910" y="216" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Immediate-or-Cancel</text><text x="910" y="237" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Fill-or-Kill (all/none)</text><text x="910" y="258" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Caps max sweep price</text><text x="910" y="279" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">No resting residue</text><text x="910" y="300" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Used by algos & desks</text>
+<rect x="48" y="445" width="1104" height="158" rx="12" fill="#1C2235" stroke="#2A3045"/>
+<text x="72" y="478" fill="#FBBF24" font-family="monospace" font-size="13" font-weight="700">MAKER vs TAKER FEE TIER IMPACT (ILLUSTRATIVE A$500,000 ANNUAL VOLUME)</text>
+<text x="72" y="510" fill="#22C55E" font-family="sans-serif" font-size="15">• Maker @ 0.10% = A$500/yr + captures bid-ask spread instead of paying it.</text>
+<text x="72" y="540" fill="#EF4444" font-family="sans-serif" font-size="15">• Taker @ 0.35% + 0.10% avg slippage = A$2,250/yr — a 4.5× execution cost penalty.</text>
+<text x="72" y="570" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Tip: Most AU exchanges (Independent Reserve, BTC Markets, Kraken AU) publish volume-tiered maker/taker schedules.</text>
+  <text x="48" y="655" fill="#8892A4" font-family="monospace" font-size="11.5">OPTIONS21 BITCOIN COURSE · LEVEL 6: ACQUIRING, TRADING &amp; DERIVATIVES</text>
+  <text x="1152" y="655" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11.5">EDUCATIONAL ILLUSTRATION · AFSL 247412</text>
+</svg>

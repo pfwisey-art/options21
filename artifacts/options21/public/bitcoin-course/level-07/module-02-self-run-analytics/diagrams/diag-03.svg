@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="rgba(34,197,94,0.08)"/>
+      <stop offset="100%" stop-color="rgba(34,197,94,0.45)"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(239,68,68,0.45)"/>
+      <stop offset="100%" stop-color="rgba(239,68,68,0.06)"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <!-- Top Header -->
+  <rect x="24" y="24" width="1232" height="86" rx="16" fill="#1C2235"/>
+  <rect x="24" y="94" width="1232" height="16" fill="#1C2235"/>
+  <line x1="24" y1="110" x2="1256" y2="110" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="42" width="6" height="50" rx="3" fill="#F59E0B"/>
+  <text x="68" y="68" fill="#F0F2F8" font-family="DejaVu Serif, Georgia, serif" font-size="27" font-weight="bold">Local Calculation of SOPR, aSOPR &amp; Coin Days Destroyed</text>
+  <text x="68" y="94" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5">Two foundational spent-output formulas you can compute block-by-block from your own node</text>
+  <text x="1228" y="68" text-anchor="end" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="bold">OPTIONS21 · LEVEL 7</text>
+  <text x="1228" y="90" text-anchor="end" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="11">ON-CHAIN ANALYSIS</text>
+  <!-- Body -->
+  <rect x="54" y="140" width="572" height="395" rx="14" fill="#1C2235" stroke="#F59E0B" stroke-width="1.8"/>
+  <rect x="54" y="140" width="572" height="44" rx="14" fill="#F59E0B" fill-opacity="0.16"/>
+  <text x="76" y="170" fill="#F59E0B" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">SOPR &amp; aSOPR (Realised Profit Ratio)</text>
+  <circle cx="80" cy="207" r="5" fill="#F59E0B"/>
+  <text x="96" y="212" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">Formula: SOPR = Σ(V_i × P_spend) / Σ(V_i × P_create)</text>
+  <text x="96" y="233" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Ratio of USD value realised at spend to USD value at creation.</text>
+  <circle cx="80" cy="283" r="5" fill="#F59E0B"/>
+  <text x="96" y="288" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">SOPR &gt; 1.0 (Profit Taking)</text>
+  <text x="96" y="309" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Coins spent today are moving at a net profit vs their cost basis.</text>
+  <circle cx="80" cy="359" r="5" fill="#F59E0B"/>
+  <text x="96" y="364" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">SOPR &lt; 1.0 (Loss Realisation)</text>
+  <text x="96" y="385" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Coins are being sold below purchase price (capitulation / flush).</text>
+  <circle cx="80" cy="435" r="5" fill="#F59E0B"/>
+  <text x="96" y="440" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">aSOPR Filter (&lt; 1 Hour Excluded)</text>
+  <text x="96" y="461" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Drops change &amp; relay hops under 1 hour to remove same-block noise.</text>
+  <rect x="654" y="140" width="572" height="395" rx="14" fill="#1C2235" stroke="#22D3EE" stroke-width="1.8"/>
+  <rect x="654" y="140" width="572" height="44" rx="14" fill="#22D3EE" fill-opacity="0.16"/>
+  <text x="676" y="170" fill="#22D3EE" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="bold">Coin Days Destroyed (CDD) &amp; Dormancy</text>
+  <circle cx="680" cy="207" r="5" fill="#22D3EE"/>
+  <text x="696" y="212" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">Formula: CDD = Σ(BTC_i × Days_Held_i)</text>
+  <text x="696" y="233" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">1 BTC held 100 days then spent destroys 100 coin-days.</text>
+  <circle cx="680" cy="283" r="5" fill="#22D3EE"/>
+  <text x="696" y="288" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">Weighting Old Money</text>
+  <text x="696" y="309" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Separates 1,000 BTC churned daily from 1,000 BTC dormant 5 years.</text>
+  <circle cx="680" cy="359" r="5" fill="#22D3EE"/>
+  <text x="696" y="364" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">Average Dormancy = CDD / Total BTC Spent</text>
+  <text x="696" y="385" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Mean age (in days) of every coin moved in that window.</text>
+  <circle cx="680" cy="435" r="5" fill="#22D3EE"/>
+  <text x="696" y="440" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="15" font-weight="bold">Supply-Adjusted CDD</text>
+  <text x="696" y="461" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Divides CDD by circulating supply so 2013 &amp; 2026 stay comparable.</text>
+  <rect x="54" y="555" width="1172" height="76" rx="10" fill="#1C2235" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="78" y="586" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold">ANALYST TAKEAWAY</text>
+  <text x="78" y="611" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5">Combine SOPR &gt; 1.05 with rising Dormancy to spot Long-Term Holders actively distributing into strength.</text>
+  <!-- Footer -->
+  <line x1="48" y1="654" x2="1232" y2="654" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="678" fill="#8892A4" font-family="DejaVu Sans Mono, monospace" font-size="11.5">Options21 Bitcoin Course · Level 7: On-Chain Analysis</text>
+  <text x="1232" y="678" text-anchor="end" fill="#8892A4" font-family="DejaVu Sans Mono, monospace" font-size="11.5">General Information Only · AFSL 247412</text>
+</svg>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 01: The Asset Class Case for Bitcoin | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="Evaluating Bitcoin through institutional portfolio metrics: Sharpe, Sortino, and Calmar ratios, rolling macro correlations, and regime-dependent crisis behaviour.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Module 01: The Asset Class Case</span>
+  </div>
+  <div class="kicker">Level 8: Bitcoin in Investment Portfolios · Module 01 of 10</div>
+  <h1>Module 01: <em>The Asset Class Case for Bitcoin</em></h1>
+  <p class="lede">Evaluating Bitcoin through institutional portfolio metrics: Sharpe, Sortino, and Calmar ratios, rolling macro correlations, and regime-dependent crisis behaviour.</p>
+  <div class="meta">
+    <span class="accent">Est. 75–90 mins</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer Video</span>
+    <span>Downloadable Slide Deck</span>
+    <span>Australian &amp; Global Lens</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Calculate and interpret Sharpe, Sortino, and Calmar ratios for Bitcoin-enhanced multi-asset portfolios.</li><li>Distinguish why Sortino and Calmar ratios capture Bitcoin's positively skewed return profile better than Sharpe alone.</li><li>Analyse Bitcoin's rolling 90-day correlations to US equities, ASX 200, gold, bonds, and DXY across macro cycles.</li><li>Explain regime-dependent correlation spikes so you never rely on Bitcoin as a short-term liquidity-shock hedge.</li></ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 01 Narrated Explainer · 720p H.264/AAC · Australian Voice</span>
+      <a href="slides.pptx" download>Download Slide Deck (slides.pptx)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Transcript</summary>
+      <p>Module One: The Asset Class Case for Bitcoin. In institutional portfolio theory, an asset is never judged in isolation—it is judged by how it transforms the risk-adjusted return of the whole portfolio. Across 2017 to 2026, adding a disciplined two to five percent Bitcoin sleeve to a traditional Australian sixty-forty portfolio lifted Sharpe, Sortino, and Calmar ratios—because Bitcoin's upside asymmetry outweighs its volatility when kept tightly sized. However, Bitcoin's correlation is not static. Rolling ninety-day correlations to US equities, the ASX 200, gold, and the US dollar index shift dramatically across global liquidity regimes. In acute liquidity crunches such as March 2020 and the 2022 rate-hiking cycle, correlations spiked above zero point six before decoupling during banking stress and the spot ETF era. Treat Bitcoin as an asymmetric, regime-sensitive diversifier—sized to improve your efficient frontier without dominating crisis drawdowns. General information only, AFSL 247412.</p>
+    </details>
+  </div>
+
+  
+  <h2>1. Why Portfolio Theory Evaluates Assets at the Margin</h2>
+  <p>Most retail debates about Bitcoin focus on standalone price predictions or isolated volatility. Institutional portfolio managers ask a fundamentally different question: <em>What happens to the risk-adjusted return, drawdown profile, and purchasing-power resilience of an existing multi-asset portfolio when a small, disciplined sleeve of Bitcoin is added and systematically rebalanced?</em></p>
+  <p>Modern Portfolio Theory (MPT), pioneered by Harry Markowitz, demonstrates that adding a volatile asset with low or imperfect correlation to an existing portfolio can simultaneously <strong>increase expected return and improve overall risk-adjusted efficiency</strong>. Bitcoin is an extreme textbook case of this property. With standalone annualised volatility historically ranging between 50% and 85% (compressing gradually toward 45%–60% in the post-2024 spot ETF era), a 100% Bitcoin allocation is too volatile for almost any fiduciary mandate or retiree. Yet at a 1% to 5% portfolio weight, Bitcoin's positive right-skewness—its tendency to experience sharp multi-hundred-percent upward re-ratings while downside is bounded at zero—can materially shift the efficient frontier upward.</p>
+
+  <figure>
+    <img src="diagrams/diag-01.png" alt="Sharpe, Sortino, and Calmar ratio comparison across 60/40 and Bitcoin-enhanced portfolios">
+    <figcaption>
+      <span><strong>Figure 1.1:</strong> Illustrative 2017–2026 risk-adjusted ratios showing how adding 2%–5% quarterly-rebalanced Bitcoin lifted Sharpe, Sortino, and Calmar ratios relative to a traditional 60/40 baseline.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg">SVG</a> · <a href="diagrams/diag-01.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Mastering the Three Core Ratios: Sharpe, Sortino, and Calmar</h2>
+  <p>Evaluating Bitcoin strictly through standard deviation (volatility) misrepresents its return distribution because standard deviation penalises upside surges identically to downside crashes. Professional allocators therefore triangulate three complementary ratios:</p>
+  <table>
+    <thead>
+      <tr><th>Metric</th><th>Formula</th><th>What It Captures</th><th>Why It Matters for Bitcoin</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sharpe Ratio</strong></td>
+        <td><code>(R_p − R_f) / σ_p</code></td>
+        <td>Excess return above the risk-free rate (e.g. RBA cash rate) per unit of total volatility.</td>
+        <td>Penalises both upside and downside volatility equally; still improves at 2%–5% BTC weights due to strong excess return.</td>
+      </tr>
+      <tr>
+        <td><strong>Sortino Ratio</strong></td>
+        <td><code>(R_p − R_f) / σ_down</code></td>
+        <td>Excess return per unit of <em>downside</em> deviation only (returns below zero or target).</td>
+        <td>Far fairer for positively skewed assets like Bitcoin, where large upward monthly bars should not be treated as "risk."</td>
+      </tr>
+      <tr>
+        <td><strong>Calmar Ratio</strong></td>
+        <td><code>CAGR / |Max Drawdown|</code></td>
+        <td>Compound annual growth rate divided by worst peak-to-trough drawdown over the evaluation window.</td>
+        <td>Directly measures behavioural survivability—critical for Australian SMSF trustees and retirees facing withdrawal needs.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <blockquote class="callout ex">
+    <p><strong>Worked AUD Portfolio Calculation:</strong> Suppose an Australian balanced 60/40 portfolio (60% global/ASX equities, 40% investment-grade bonds) earns a 7.4% CAGR with 9.8% annual volatility, 6.2% downside deviation, a -19.2% maximum drawdown, and a 3.0% average RBA risk-free rate. Its Sharpe is <code>(7.4 − 3.0) / 9.8 = 0.45</code>, Sortino is <code>4.4 / 6.2 = 0.71</code>, and Calmar is <code>7.4 / 19.2 = 0.39</code>. Now replace 3% equities and 2% bonds with a 5% quarterly-rebalanced Bitcoin sleeve. Over the illustrative 2017–2026 cycle, CAGR rises to 14.1%, volatility rises modestly to 11.9%, downside deviation to 7.8%, and max drawdown to -23.4%. The new Sharpe jumps to <code>0.93</code>, Sortino to <code>1.42</code>, and Calmar to <code>0.60</code>—a dramatic improvement in return per unit of pain.</p>
+  </blockquote>
+
+  <h2>3. Rolling Correlations: US Equities, ASX 200, Gold, Bonds, and DXY</h2>
+  <p>A common myth is that Bitcoin is "always uncorrelated" to traditional markets. The empirical record from 2017 to 2026 tells a far more nuanced story. Bitcoin's rolling 90-day correlation to major macro benchmarks has evolved structurally as institutional ownership deepened through CME futures, macro hedge funds, and US/Australian spot ETFs.</p>
+
+  <figure>
+    <img src="diagrams/diag-02.png" alt="Rolling 90-day correlation of Bitcoin to S&P 500, ASX 200, Gold, and DXY from 2017 to 2026">
+    <figcaption>
+      <span><strong>Figure 1.2:</strong> Rolling 90-day correlations across 2017–2026. Notice the persistent negative relationship with the US Dollar Index (DXY) and the episodic correlation surges with equities during global liquidity contractions.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg">SVG</a> · <a href="diagrams/diag-02.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>S&amp;P 500 &amp; Nasdaq:</strong> Near-zero average correlation during 2017–2019 (~0.05 to 0.15), rising to 0.35–0.65 during the 2020–2022 monetary expansion and tightening cycles, and settling into a moderate 0.25–0.45 band during the 2024–2026 spot ETF era.</li>
+    <li><strong>S&amp;P/ASX 200:</strong> Typically tracks slightly lower than the S&amp;P 500 (~0.15–0.35 average) because the ASX 200 is heavily weighted toward domestic banks and iron-ore miners rather than long-duration US technology equities.</li>
+    <li><strong>Gold (XAU):</strong> Positive long-run co-movement (~0.15–0.30) driven by shared sensitivity to sovereign fiscal deficits and real interest rates, though Bitcoin acts as a higher-beta liquidity barometer while gold acts as a lower-beta crisis hedge.</li>
+    <li><strong>US Dollar Index (DXY):</strong> Consistently negative medium-term correlation (-0.20 to -0.45). Global dollar liquidity expansion (falling DXY) has historically been one of the cleanest tailwinds for Bitcoin.</li>
+    <li><strong>Investment-Grade Bonds:</strong> Low long-term correlation (~0.00 to 0.15), except during acute inflation shocks like 2022 when rapid central bank rate hikes repriced almost all duration-sensitive assets simultaneously.</li>
+  </ul>
+
+  <h2>4. Regime-Dependent Correlation Spikes: The Diversification Trap</h2>
+  <p>Static correlation matrices lull investors into a dangerous trap: assuming that a 10-year average correlation of 0.25 means Bitcoin will cushion an equity market crash on the exact day you need liquidity. In reality, <strong>correlations are regime-dependent</strong>. During sudden "dash-for-cash" margin-call shocks—most vividly March 2020, when Bitcoin fell over 50% in days alongside global equities—Bitcoin trades 24/7 with instant settlement, making it the first liquid asset leveraged funds sell to meet Monday morning margin calls.</p>
+
+  <figure>
+    <img src="diagrams/diag-03.png" alt="Regime-dependent correlation spikes across normal expansion, COVID shock, 2022 rate hikes, 2023 banking stress, and ETF era">
+    <figcaption>
+      <span><strong>Figure 1.3:</strong> Bitcoin's correlation behaves differently depending on the source of stress: positive during global liquidity contractions (2020, 2022), yet strongly negative to equities during sovereign or banking-solvency scares (March 2023).</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg">SVG</a> · <a href="diagrams/diag-03.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout warn">
+    <p><strong>Critical Risk Rule:</strong> Never count on Bitcoin to act as a short-term equity crash hedge (the role of AUD T-bills, cash, or long volatility). Bitcoin's diversification value operates over <strong>multi-quarter and multi-year horizons</strong>—specifically as a hedge against fiat monetary debasement, fiscal dominance, and banking-system counterparty fragility (as seen during the March 2023 US regional banking crisis when BTC rallied while bank stocks plunged).</p>
+  </blockquote>
+
+  <h2>5. Shifting the Efficient Frontier Without Breaking Risk Budgets</h2>
+  <p>When an Australian investor models an efficient frontier—plotting annualised portfolio volatility on the horizontal axis against compound annual growth rate on the vertical axis—adding 1% to 5% rebalanced Bitcoin pushes the frontier noticeably upward and to the left on a risk-adjusted basis. Beyond 10% weight, however, marginal Sharpe gains begin to flatten while tail drawdown risk climbs steeply.</p>
+
+  <figure>
+    <img src="diagrams/diag-04.png" alt="Efficient frontier shift when adding 1% to 10% rebalanced Bitcoin to an Australian 60/40 portfolio">
+    <figcaption>
+      <span><strong>Figure 1.4:</strong> Adding 1%–5% rebalanced Bitcoin captures the steepest portion of the efficient-frontier improvement before portfolio volatility begins expanding rapidly above 8%–10%.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg">SVG</a> · <a href="diagrams/diag-04.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <div class="worked-check">
+    <h4>Check Your Understanding</h4>
+    <p><strong>Question:</strong> Why did Bitcoin's correlation to the S&amp;P 500 spike above +0.60 in March 2020 and throughout 2022, yet turn negative during the March 2023 US regional banking stress?</p>
+    <details class="check-ans">
+      <summary>Reveal Explanation</summary>
+      <p>March 2020 and 2022 were <strong>global liquidity contractions</strong> (margin-call liquidation and aggressive central-bank rate hikes), which force investors to sell all liquid risk assets simultaneously. By contrast, March 2023 was a <strong>banking-system solvency scare</strong> (Silicon Valley Bank and Signature Bank failures), where investors sought non-sovereign, zero-counterparty bearer assets—causing Bitcoin and gold to rally while bank equities fell.</p>
+    </details>
+  </div>
+
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Presentation</small><strong>Download Module 01 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards Hub</strong></a>
+    <a href="../tools/btc-portfolio-backtester.html"><small>Interactive Tool</small><strong>2017–2026 Portfolio Backtester</strong></a>
+    <a href="../tools/position-sizing-kelly-calculator.html"><small>Interactive Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a class="prev" href="../index.html"><small>Previous</small><strong>Level 8 Overview</strong></a>
+    <a class="next" href="../module-02-sizing-frameworks/lesson.html"><small>Next</small><strong>Module 02: Sizing Frameworks</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All content in Level 8 of the Options21 Bitcoin Course is prepared for general educational and informational purposes only. It does not constitute personal financial product advice, tax advice, superannuation advice, or a recommendation to buy, sell, hold, or hedge Bitcoin or any financial product. It does not take into account your objectives, financial situation, or needs. Past performance and historical backtests (2017–2026) are illustrative only and are not reliable indicators of future results. Before making any investment, SMSF, or tax decision, consider the appropriateness of the information and seek licensed personal financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: Bitcoin in Investment Portfolios</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

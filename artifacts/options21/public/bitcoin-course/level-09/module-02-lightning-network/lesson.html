@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02: The Lightning Network | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="Deep dive into Lightning channels, asymmetric revocable commitments, HTLCs, Sphinx onion routing, watchtowers, and implementations.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html">Tools (3)</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9: Layer 2 &amp; Advanced Protocol</a> <span>/</span>
+    <span>Module 02</span>
+  </nav>
+  
+<div class="kicker">Level 9 · Module 02 of 10 · Payment Channels</div>
+<h1>The <em>Lightning Network</em>: Channels, HTLCs &amp; Watchtowers</h1>
+<p class="lede">The Lightning Network is Bitcoin's flagship Layer 2 payment protocol. Rather than trusting a central clearinghouse, Lightning uses pre-signed Bitcoin transactions, cryptographic revocation penalties, and Hash Time-Locked Contracts (HTLCs) to route instant, sub-cent payments across a global peer-to-peer mesh.</p>
+<div class="meta"><span class="accent">Est. 90–105 min</span><span>4 Protocol Diagrams</span><span>BOLT Specification</span><span>LND · CLN · Eclair · LDK</span></div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Trace the lifecycle of a 2-of-2 Lightning channel: funding transaction, asymmetric revocable commitment states, cooperative close, and penalty justice transactions.</li>
+    <li>Walk through a multi-hop HTLC payment step by step, explaining payment hashes, preimages, and staggered CLTV timelock deltas.</li>
+    <li>Explain how Sphinx onion routing protects payer/payee privacy and how watchtowers safeguard offline nodes without custody.</li>
+    <li>Compare LND, Core Lightning (CLN), Eclair, and LDK alongside self-custodial mobile wallets Phoenix and Breez.</li>
+  </ul>
+</div>
+
+<div class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap"><span>Narrated Explainer · Module 02: The Lightning Network</span><span class="ai-badge">Voice: en-AU-WilliamNeural</span></div>
+  <details class="transcript"><summary>Read video transcript</summary><p>Welcome to Module Two: The Lightning Network. Two peers open a Lightning channel by funding a two-of-two multisig output on Bitcoin Layer One. Every payment updates asymmetric commitment transactions and revokes old states; broadcasting a stale state triggers a penalty that forfeits the cheater's entire channel balance. Across multiple hops, Hash Time-Locked Contracts guarantee atomic settlement using a cryptographic preimage and staggered timelocks, wrapped in Sphinx onion encryption. Watchtowers guard offline nodes, while implementations like LND, Core Lightning, Eclair, and LDK power everything from routing nodes to self-custodial mobile wallets like Phoenix and Breez.</p></details>
+</div>
+
+<h2>1. 2-of-2 Funding Channels &amp; Asymmetric Revocable Commitments</h2>
+<p>Every Lightning payment channel begins with a single on-chain <strong>funding transaction</strong> that locks bitcoin into a 2-of-2 multisig output (P2WSH today, transitioning to MuSig2 P2TR Taproot channels). Crucially, before Alice broadcasts the funding transaction, both Alice and Bob exchange signed <strong>commitment transactions</strong> spending that output back to their respective balances. That guarantees neither party can trap the other's funds if their peer disappears.</p>
+<p>To update balances off-chain without trusting each other, Lightning uses the <strong>LN-Penalty</strong> mechanism (specified in BOLT #3). Alice and Bob do <em>not</em> hold the same commitment transaction—they hold <strong>asymmetric</strong> versions of State #N:</p>
+<ul>
+  <li><strong>Alice's Commitment Tx #N</strong> pays Bob his balance immediately, while Alice's own output is locked behind two spending paths: (a) Alice can claim it after a relative timelock (<code>OP_CHECKSEQUENCEVERIFY</code>, e.g. 144 blocks / ~24 hours), OR (b) Bob can claim it immediately if he possesses Alice's <strong>revocation secret</strong> for State #N.</li>
+  <li><strong>Bob's Commitment Tx #N</strong> is the exact mirror image: Alice is paid immediately, while Bob's output is timelocked or claimable by Alice's revocation key.</li>
+</ul>
+<p>When Alice pays Bob 50,000 sats to advance to State #N+1, both peers sign the new State #N+1 commitments and then hand over their revocation secrets for State #N. Now, if Alice ever tries to cheat by broadcasting the older State #N where she had more sats, her output is frozen for 144 blocks—giving Bob plenty of time to broadcast a <strong>justice transaction</strong> using Alice's revocation key and sweep 100% of the channel balance as a penalty.</p>
+
+<figure>
+  <img src="diagrams/fig-01.svg" alt="Asymmetric Commitment Transactions: Why broadcasting a revoked Lightning state results in total balance forfeiture.">
+  <figcaption><span><strong>Figure 1.</strong> Asymmetric Commitment Transactions: Why broadcasting a revoked Lightning state results in total balance forfeiture.</span><span class="fig-links"><a href="diagrams/fig-01.svg" target="_blank">SVG</a><a href="diagrams/fig-01.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>2. Multi-Hop HTLCs &amp; Sphinx Onion Routing</h2>
+<p>Opening a direct channel with every merchant on Earth would be impractical. Lightning solves this by routing payments across existing channels using <strong>Hash Time-Locked Contracts (HTLCs)</strong>. Suppose Alice wants to pay Dave 100,000 sats via routing nodes B and C:</p>
+<ol>
+  <li><strong>Invoice &amp; Payment Hash:</strong> Dave generates a random 32-byte secret preimage <code>R</code>, computes its hash <code>H = SHA256(R)</code>, and embeds <code>H</code> inside a BOLT11 invoice (or BOLT12 offer) sent to Alice.</li>
+  <li><strong>Forwarding HTLCs:</strong> Alice offers Node B 100,025 sats conditional on B revealing <code>R</code> before block height <code>T + 80</code>. Node B offers Node C 100,010 sats (keeping a 15-sat routing fee) conditional on <code>R</code> before <code>T + 40</code>. Node C offers Dave 100,000 sats (keeping a 10-sat fee) conditional on <code>R</code> before <code>T</code>.</li>
+  <li><strong>Atomic Settlement:</strong> Dave already knows <code>R</code>! He reveals <code>R</code> to C to claim 100,000 sats; C immediately reveals <code>R</code> to B to claim 100,010 sats; B reveals <code>R</code> to Alice to claim 100,025 sats. Within ~1–2 seconds, every hop collapses the HTLC into a normal balance update. If any hop stalls, the staggered CLTV timelocks expire cleanly from Dave backwards so no honest node loses funds.</li>
+</ol>
+<p>To prevent routing nodes from spying on who is paying whom, Alice wraps the route instructions in <strong>Sphinx onion encryption</strong> (BOLT #4). Each node decrypts only its own layer, learning strictly the previous hop, the next hop, the amount to forward, and the CLTV expiry—never the origin, final destination, or total path length.</p>
+
+<figure>
+  <img src="diagrams/fig-02.svg" alt="Multi-Hop HTLC Payment & Sphinx Onion Routing: Atomic settlement with staggered CLTV deltas.">
+  <figcaption><span><strong>Figure 2.</strong> Multi-Hop HTLC Payment & Sphinx Onion Routing: Atomic settlement with staggered CLTV deltas.</span><span class="fig-links"><a href="diagrams/fig-02.svg" target="_blank">SVG</a><a href="diagrams/fig-02.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>3. Watchtowers &amp; Force-Close Hygiene</h2>
+<p>Because LN-Penalty requires catching a cheater before their <code>to_self_delay</code> timelock expires (typically 144 to 2,016 blocks), a node that stays offline for weeks is vulnerable. <strong>Watchtowers</strong> solve this without custody: after every channel state update, Alice sends her watchtower(s) a small encrypted blob indexed by a prefix of the revoked commitment's txid. The watchtower cannot decrypt the blob unless that exact revoked txid appears on the Bitcoin blockchain—at which point it decrypts the pre-signed justice transaction and broadcasts it directly to Alice's sweep address.</p>
+
+<figure>
+  <img src="diagrams/fig-03.svg" alt="Zero-Knowledge Watchtower Flow: Protecting offline Lightning nodes without granting spending custody.">
+  <figcaption><span><strong>Figure 3.</strong> Zero-Knowledge Watchtower Flow: Protecting offline Lightning nodes without granting spending custody.</span><span class="fig-links"><a href="diagrams/fig-03.svg" target="_blank">SVG</a><a href="diagrams/fig-03.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>4. Implementations &amp; Self-Custodial Mobile Wallets</h2>
+<p>Lightning is an open protocol standard (BOLTs), not a single company's software. Four major interoperable implementations power the network, alongside modern self-custodial mobile wallets that abstract away channel management:</p>
+
+<table>
+  <thead>
+    <tr><th>Implementation / Wallet</th><th>Language / Maintainer</th><th>Architectural Strengths</th><th>Best Fit</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>LND</strong></td><td>Go (Lightning Labs)</td><td>Largest routing-node share, Neutrino light mode, Taproot channels &amp; Taproot Assets, rich UI ecosystem (RTL, ThunderHub, LNDg)</td><td>Home routing nodes (Umbrel/Start9), exchanges, merchants</td></tr>
+    <tr><td><strong>Core Lightning (CLN)</strong></td><td>C (Blockstream)</td><td>Ultra-low RAM, modular plugin architecture, native BOLT12 Offers, dual-funding &amp; splicing leadership</td><td>Developers, resource-constrained Pis, advanced routers</td></tr>
+    <tr><td><strong>Eclair</strong></td><td>Scala (ACINQ)</td><td>High-throughput routing engine, pioneer of dynamic splicing, powers ACINQ's massive routing hub &amp; Phoenix</td><td>Enterprise hubs, Phoenix mobile backend</td></tr>
+    <tr><td><strong>LDK (Lightning Dev Kit)</strong></td><td>Rust (Spiral)</td><td>Embeddable modular library rather than monolithic daemon; powers Breez SDK, Zeus embedded, custom wallets</td><td>Wallet builders, mobile apps, custom integrations</td></tr>
+    <tr><td><strong>Phoenix &amp; Breez</strong></td><td>Mobile (Self-Custodial)</td><td>Keys stay on user's phone; LSP handles inbound liquidity &amp; splicing automatically (Phoenix uses single spliced channel)</td><td>Everyday Bitcoiners &amp; mobile merchant POS</td></tr>
+  </tbody>
+</table>
+
+<figure>
+  <img src="diagrams/fig-04.svg" alt="Lightning Implementations & Mobile Wallets: Choosing the right stack for routing nodes vs everyday mobile custody.">
+  <figcaption><span><strong>Figure 4.</strong> Lightning Implementations & Mobile Wallets: Choosing the right stack for routing nodes vs everyday mobile custody.</span><span class="fig-links"><a href="diagrams/fig-04.svg" target="_blank">SVG</a><a href="diagrams/fig-04.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<div class="worked-check">
+  <h4>Self-Check Exercise: Routing Fee Formula</h4>
+  <p>A Lightning routing node sets <code>base_fee_msat = 1000</code> (1 sat) and <code>fee_rate_ppm = 250</code> (250 parts per million). How many satoshis does the node earn when forwarding a 400,000-sat payment?</p>
+  <details class="check-ans"><summary>Reveal worked solution</summary>
+    <p><code>Fee = base_fee + (amount × ppm / 1,000,000)</code><br>
+    <code>= 1 sat + (400,000 × 250 / 1,000,000) = 1 + 100 = 101 sats</code> (~0.02525% effective fee, or about A$0.15 on an A$600 payment).</p>
+  </details>
+</div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small>Module Slides (.pptx with speaker notes)</a>
+    <a href="../cards/index.html"><small>Quick Reference</small>10-Point Protocol Topic Cards</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html"><small>Interactive Lab</small>Level 9 Protocol Simulators</a>
+    <a href="../assessment/index.html"><small>Check Mastery</small>30-Question Exam &amp; Routing Lab</a>
+  </div>
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-01-why-layers/lesson.html"><small>Previous</small>Module 01: Why Layers</a>
+    <a class="next" href="../module-03-lightning-for-merchants/lesson.html"><small>Next</small>Module 03: Lightning for Merchants</a>
+  </nav>
+  
+<div class="disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is published by Options21 for general educational purposes only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial product advice, legal advice, or tax advice. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>. Before making any financial or tax decision involving Bitcoin or Layer 2 infrastructure, consider its appropriateness and consult a licensed adviser or registered Australian tax agent.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9: Layer 2 and Advanced Protocol Topics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

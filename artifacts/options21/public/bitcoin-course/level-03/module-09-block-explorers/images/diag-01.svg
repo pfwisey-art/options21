@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 9 · FIGURE 9.1</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Complete Anatomy of a Bitcoin Transaction on a Block Explorer</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Every field visible in mempool.space Details maps directly to serialized transaction bytes.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="380" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="380" height="6" rx="3" fill="#F59E0B"/>
+  <text x="68" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Header &amp; Identifiers</text>
+  <text x="68" y="226" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">IDENTIFICATION</text>
+  <text x="68" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• txid: dSHA256 (no witness)</text>
+  <text x="68" y="274" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• wtxid: dSHA256 (with witness)</text>
+  <text x="68" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• version: 1, 2 (CSV), or 3 (TRUC)</text>
+  <text x="68" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• locktime: height (&lt;500M) or</text>
+  <text x="68" y="346" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">  Unix time (anti-fee-sniping)</text>
+  <text x="68" y="370" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="68" y="394" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">WEIGHT &amp; FEE METRICS</text>
+  <text x="68" y="418" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Size (raw B) vs Virtual Size (vB)</text>
+  <text x="68" y="442" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Weight (WU = 4×base + wit)</text>
+  <text x="68" y="466" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Fee (sats) &amp; Effective sat/vB</text>
+  <rect x="450" y="160" width="380" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="450" y="160" width="380" height="6" rx="3" fill="#22D3EE"/>
+  <text x="470" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Inputs (vin[])</text>
+  <text x="470" y="226" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">SPENDING PRIOR UTXOS</text>
+  <text x="470" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• prevout: txid : vout_index</text>
+  <text x="470" y="274" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• scriptSig: empty on native</text>
+  <text x="470" y="298" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">  SegWit / Taproot</text>
+  <text x="470" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• witness: [sig, pubkey/script]</text>
+  <text x="470" y="346" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="470" y="370" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">nSequence FLAGS</text>
+  <text x="470" y="394" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 0xfffffffd -&gt; Opt-in RBF + lock</text>
+  <text x="470" y="418" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 0xfffffffe -&gt; No RBF + locktime</text>
+  <text x="470" y="442" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 0xffffffff -&gt; Final (no lock/RBF)</text>
+  <text x="470" y="466" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• &lt; 0x80000000 -&gt; BIP 68 CSV</text>
+  <rect x="852" y="160" width="380" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="852" y="160" width="380" height="6" rx="3" fill="#22C55E"/>
+  <text x="872" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Outputs (vout[])</text>
+  <text x="872" y="226" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">CREATING NEW UTXOS</text>
+  <text x="872" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• value: integer satoshis</text>
+  <text x="872" y="274" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">  (1 BTC = 100,000,000 sats)</text>
+  <text x="872" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• scriptPubKey: locking script</text>
+  <text x="872" y="322" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">  decoded to address (bc1q/bc1p)</text>
+  <text x="872" y="346" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Spent status: Unspent (UTXO)</text>
+  <text x="872" y="370" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">  or link to spending txid</text>
+  <text x="872" y="394" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="872" y="418" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">MINER FEE IMPLICIT</text>
+  <rect x="870" y="426" width="344" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="878" y="442" fill="#FBBF24" font-family="monospace" font-size="12.5">Fee = sum(vin) - sum(vout)</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

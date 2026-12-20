@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 01: The Institutional Order Book — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="CME, regulated fiat spot, offshore perpetuals, OTC desks, and weekend liquidity fragmentation.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 01</span>
+  </div>
+  <div class="kicker">Level 10 · Module 01 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 01: <em>The Institutional Order Book</em></h1>
+  <p class="lede">CME, regulated fiat spot, offshore perpetuals, OTC desks, and weekend liquidity fragmentation.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 01 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 01: The Institutional Order Book</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 01 Video Transcript</summary>
+      <p>Module One: The Institutional Order Book. Institutional Bitcoin price discovery is shared across four interconnected tiers: regulated CME futures, fiat-backed spot venues like Coinbase, Kraken, and Australia's Independent Reserve, high-velocity offshore perpetual exchanges, and bilateral OTC desks. Once CME and banking rails shut on Friday afternoon, aggregate one-percent order-book depth drops by more than half, creating weekend air pockets and Monday CME rebalance gaps. Professional desks match ticket size to venue: post-only maker limits for small clips, randomised multi-venue TWAP for medium blocks, and competing OTC quotes for institutional size.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Map the four global Bitcoin liquidity tiers (CME, regulated spot, offshore perpetuals, and bilateral OTC desks) and identify which venue leads price discovery in each session.</li>
+      <li>Quantify weekend order-book depth compression and explain why Friday 16:00 CT to Sunday 17:00 CT produces disproportionate liquidation wicks.</li>
+      <li>Analyse CME weekend gap formation and institutional Monday rebalancing without falling for retail 'gaps always fill' myths.</li>
+      <li>Select the optimal execution channel (post-only lit book, randomised multi-venue TWAP, or competing OTC RFQ) by ticket size and Australian AUD/USD liquidity rails.</li>
+    </ul>
+  </div>
+
+  <h2>1. The Four-Tier Global Bitcoin Liquidity Stack</h2>
+  <p>Unlike equities listed on the ASX or NYSE where a primary exchange anchors the consolidated tape, Bitcoin trades continuously across a fragmented global mesh of regulated futures, fiat-backed spot exchanges, offshore perpetual venues, and bilateral over-the-counter (OTC) principal desks. Treating Bitcoin as a single price chart on TradingView hides the most important truth in professional trading: <strong>different classes of capital live on different venues</strong>, and the venue with the highest headline volume is not always the venue leading institutional price discovery.</p>
+  <p>At the top of the institutional hierarchy sits the <strong>Chicago Mercantile Exchange (CME)</strong>, offering cash-settled 5 BTC standard contracts (<code>BTC</code>) and 0.1 BTC micro contracts (<code>MBT</code>) settled to the CME CF Bitcoin Reference Rate – New York Variant (BRRNY). Prime brokers allow macro hedge funds, CTAs, and ETF Authorised Participants to cross-margin CME Bitcoin futures against US Treasuries and equity index futures. Beneath CME sit <strong>regulated fiat spot exchanges</strong> — Coinbase, Kraken, Bitstamp, LMAX Digital, and in Australia, AUSTRAC-registered venues such as Independent Reserve and BTC Markets. These books anchor real fiat inflows and serve as the constituent price feeds for spot ETFs.</p>
+  <p>The third tier — <strong>offshore perpetual exchanges</strong> (Binance, OKX, Bybit, Deribit) — accounts for 60–70% of 24/7 nominal turnover, driven by high-velocity prop desks and retail leverage. Finally, <strong>OTC and prime desks</strong> (Cumberland, Galaxy, B2C2, Coinbase Prime, and Australian institutional desks like Zerocap and Independent Reserve OTC) clear blocks of 25 to 1,000+ BTC bilaterally via Request-for-Quote (RFQ) without leaving an immediate footprint on public order books.</p>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Global Bitcoin Institutional Liquidity Stack across CME, Regulated Spot, Offshore Perpetuals, and OTC Desks.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Global Bitcoin Institutional Liquidity Stack across CME, Regulated Spot, Offshore Perpetuals, and OTC Desks.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Weekend Liquidity Fragmentation &amp; Air Pockets</h2>
+  <p>Although Bitcoin never closes, traditional banking rails, US equity markets, and CME Globex do. When CME shuts at 16:00 Central Time on Friday (Saturday 06:00 AWST in Perth during US winter / 05:00 AWST in US summer), institutional market makers lose their primary regulated hedging venue and cannot move fresh USD or AUD wires between banks and exchanges until Monday morning. To protect their balance sheets against unhedgeable inventory risk, professional liquidity providers systematically pull resting quotes and widen bid-ask spreads by 2x to 3x.</p>
+  <p>Empirical order-book telemetry confirms that aggregate ±1% spot depth across major USD books routinely falls from <strong>$370M–$420M mid-week down to $150M–$180M on Saturday and Sunday</strong>. In this thinner environment, a modest $30M market sell or a cascade of offshore stop-losses can displace spot price by 3–5% in minutes — a move that would barely dent a Tuesday New York order book.</p>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Aggregate ±1% Spot Order-Book Depth across the 7-day cycle showing the 50–60% weekend liquidity air pocket.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Aggregate ±1% Spot Order-Book Depth across the 7-day cycle showing the 50–60% weekend liquidity air pocket.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout warn">
+    <p><strong>Desk Warning — Never Execute Size on Sunday Afternoon:</strong> Placing unbuffered market orders or tight trailing stops during thin weekend hours hands free edge to predatory high-frequency desks. If you must rebalance over a weekend, use wide post-only maker limits or wait until London/New York liquidity returns on Monday.</p>
+  </blockquote>
+
+  <h2>3. CME Weekend Gaps &amp; Institutional Rebalance Mechanics</h2>
+  <p>Because offshore perpetuals and spot books trade through Saturday and Sunday while CME is closed for 49 hours, CME futures frequently reopen on Sunday 17:00 CT (Monday 07:00 AWST) with a visible price gap relative to Friday's settlement. Retail commentary treats "CME gaps always fill" as folklore. Institutional desks understand the actual mechanism: <strong>basis and ETF Authorised Participant rebalancing</strong>.</p>
+  <p>When Bitcoin rallies +4% over a weekend on thin offshore perpetual volume, dealers who went into Friday flat or hedged on CME wake up to mispriced inventory and a widened basis. As US spot ETFs open on Monday at 09:30 ET, if genuine fiat ETF inflows do not confirm the weekend offshore pump, APs and basis desks sell into the elevated futures premium, pulling spot back toward Friday's value area. Conversely, if a genuine macro or sovereign catalyst drove the weekend move and Monday NY spot CVD confirms with heavy Coinbase buying, the gap becomes a <em>breakaway gap</em> and can remain unfilled for months.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="CME Front-Month Futures vs 24/7 Spot path showing weekend gap formation and Monday NY hedge rebalancing.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> CME Front-Month Futures vs 24/7 Spot path showing weekend gap formation and Monday NY hedge rebalancing.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Execution Routing: Lit Books vs TWAP vs OTC RFQ</h2>
+  <p>Execution quality is silent alpha. On a 40 BTC institutional allocation ($3.80M at $95,000/BTC), paying 25 bps of market impact plus 40 bps of retail taker fees destroys $24,700 before the trade even starts. Professional desks route strictly by order size relative to available top-of-book depth:</p>
+  <ul>
+    <li><strong>Small tickets (&lt;5 BTC):</strong> Post-only maker limit orders on regulated spot books during liquid sessions, targeting 0–10 bps fee and near-zero slippage.</li>
+    <li><strong>Medium tickets (5–50 BTC):</strong> Multi-venue Smart Order Router (SOR) executing a <em>randomised</em> TWAP/VWAP across Coinbase, Kraken, and Bitstamp over 30–90 minutes. Never use fixed-interval child orders (e.g., exactly 1 BTC every 60 seconds), as HFT algorithms detect periodic signatures and front-run every slice.</li>
+    <li><strong>Block tickets (50+ BTC):</strong> Request simultaneous two-way firm quotes (without revealing whether you are buying or selling!) from 2–3 competing OTC desks.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="Institutional Execution Routing Matrix matching ticket size to Lit Post-Only, Randomised TWAP/SOR, and Principal OTC RFQ.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> Institutional Execution Routing Matrix matching ticket size to Lit Post-Only, Randomised TWAP/SOR, and Principal OTC RFQ.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout au">
+    <p><strong>Australian Desk Context (Perth / Sydney):</strong> Australian SMSFs and family offices trading AUD pairs face noticeably thinner depth on domestic AUD books than global USD books. For blocks above AUD $250,000, always compare an AUD OTC RFQ from Independent Reserve OTC or Zerocap against the all-in cost of converting AUD to USD via an institutional FX broker and executing on a Tier-1 USD venue.</p>
+  </blockquote>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> An Australian proprietary desk needs to buy 35 BTC ($3.32M USD) on Sunday at 16:00 AWST after a +5% offshore weekend rally. What execution error should they avoid, and how should they structure the order?</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>They should avoid sweeping thin Sunday offshore/AUD books with market orders (which would incur 25–40 bps of slippage plus taker fees right into a potential Monday CME gap fade). Instead, if execution is not time-critical, wait for Monday London/NY liquidity (or run a randomised multi-venue TWAP over 60–90 minutes across Coinbase Prime and Kraken, or request a two-way firm OTC quote) and verify whether Monday US spot ETF flows confirm the weekend move.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../index.html"><small>← Level 10 Home</small>Level 10 Overview</a>
+    <a class="next" href="../module-02-spot-futures-basis/lesson.html"><small>Next Module →</small>Module 02: Spot-Futures Basis &amp; Reverse Basis</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

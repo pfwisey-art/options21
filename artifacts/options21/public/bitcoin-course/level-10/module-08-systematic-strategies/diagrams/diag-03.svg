@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 08 · SYSTEMATIC STRATEGIES</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">Walk-Forward Out-of-Sample Validation Framework</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Testing systematic Bitcoin rules across unseen bull, bear, and ETF-era regimes to eliminate curve-fitting</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="130" width="912" height="372" rx="10" fill="#161B27" stroke="#2A3045"/>
+  <text x="70" y="158" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="bold">ANCHORED WALK-FORWARD VALIDATION (PREVENTING PARAMETER OVERFITTING)</text>
+  <!-- 4 walk-forward folds -->
+  <text x="70" y="212" fill="#BCC5D6" font-family="monospace" font-size="12">FOLD 1</text>
+  <rect x="140" y="192" width="260" height="30" rx="4" fill="#22D3EE" fill-opacity="0.35" stroke="#22D3EE"/>
+  <text x="270" y="212" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">IN-SAMPLE TRAIN (2018–2020)</text>
+  <rect x="404" y="192" width="110" height="30" rx="4" fill="#F59E0B" fill-opacity="0.45" stroke="#F59E0B"/>
+  <text x="459" y="212" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">OOS 2021</text>
+
+  <text x="70" y="264" fill="#BCC5D6" font-family="monospace" font-size="12">FOLD 2</text>
+  <rect x="140" y="244" width="374" height="30" rx="4" fill="#22D3EE" fill-opacity="0.35" stroke="#22D3EE"/>
+  <text x="327" y="264" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">IN-SAMPLE TRAIN (2018–2021)</text>
+  <rect x="518" y="244" width="110" height="30" rx="4" fill="#F59E0B" fill-opacity="0.45" stroke="#F59E0B"/>
+  <text x="573" y="264" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">OOS 2022</text>
+
+  <text x="70" y="316" fill="#BCC5D6" font-family="monospace" font-size="12">FOLD 3</text>
+  <rect x="140" y="296" width="488" height="30" rx="4" fill="#22D3EE" fill-opacity="0.35" stroke="#22D3EE"/>
+  <text x="384" y="316" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">IN-SAMPLE TRAIN (2018–2022)</text>
+  <rect x="632" y="296" width="110" height="30" rx="4" fill="#F59E0B" fill-opacity="0.45" stroke="#F59E0B"/>
+  <text x="687" y="316" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">OOS 2023</text>
+
+  <text x="70" y="368" fill="#BCC5D6" font-family="monospace" font-size="12">FOLD 4</text>
+  <rect x="140" y="348" width="602" height="30" rx="4" fill="#22D3EE" fill-opacity="0.35" stroke="#22D3EE"/>
+  <text x="441" y="368" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">IN-SAMPLE TRAIN (2018–2023)</text>
+  <rect x="746" y="348" width="160" height="30" rx="4" fill="#22C55E" fill-opacity="0.45" stroke="#22C55E"/>
+  <text x="826" y="368" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11">OOS 2024–26</text>
+
+  <rect x="70" y="402" width="840" height="78" rx="8" fill="#1C2235" stroke="#F59E0B"/>
+  <text x="90" y="428" fill="#FBBF24" font-family="monospace" font-size="11.5" font-weight="bold">THREE MANDATORY ANTI-OVERFITTING CHECKS</text>
+  <text x="90" y="450" fill="#F0F2F8" font-family="sans-serif" font-size="12">1. Parameter Plateau: Neighbouring lookbacks (e.g. 18–26D) must all stay profitable.  2. Stress Test: Include 2022 bear + 2020 crash.</text>
+  <text x="90" y="468" fill="#F0F2F8" font-family="sans-serif" font-size="12">3. Stitched OOS Sharpe must retain ≥ 60% of in-sample Sharpe after realistic fees, slippage, and funding.</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

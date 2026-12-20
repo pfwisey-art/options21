@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-Metric On-Chain Cycle Dashboard | Level 7 Tools · Options21</title>
+<meta name="description" content="Interactive 10-metric Bitcoin on-chain composite dashboard and macro regime classifier with printable brief.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="onchain-cycle-dashboard.html">Cycle Dashboard</a>
+    <a href="urpd-cost-basis-explorer.html">URPD Explorer</a>
+    <a href="sopr-cdd-calculator.html">SOPR &amp; CDD</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <span>Tool 01: 10-Metric Cycle Dashboard</span>
+  </div>
+  <div class="kicker">Interactive Tool 01 of 03 · Macro Regime Classifier</div>
+  <h1>10-Metric <em>On-Chain Cycle Dashboard</em></h1>
+  <p class="lede">Adjust all 10 core Bitcoin on-chain indicators below — or load a historical cycle preset — to compute a live 0–100 Cycle Heat Score, macro regime verdict, per-metric bar breakdown, and a printable 1-page research brief.</p>
+
+  <div class="btn-row no-print">
+    <button class="btn secondary" type="button" data-preset="bottom">Preset: Nov 2022 Capitulation</button>
+    <button class="btn secondary" type="button" data-preset="early">Preset: Oct 2023 Early Markup</button>
+    <button class="btn secondary" type="button" data-preset="mid">Preset: Healthy Bull Pullback</button>
+    <button class="btn secondary" type="button" data-preset="top">Preset: Cycle Euphoria Top</button>
+    <button class="btn teal" type="button" id="printBriefBtn">Print / Save 1-Page Brief</button>
+  </div>
+
+  <div class="tool-panel">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Composite Heat Score</div><div class="kpi-val" id="kScore">--</div><div class="kpi-sub">0 = Deep Value · 100 = Euphoria</div></div>
+      <div class="kpi"><div class="kpi-label">Macro Regime Verdict</div><div class="kpi-val" id="kRegime" style="font-size:18px">--</div><div class="kpi-sub" id="kBias">--</div></div>
+      <div class="kpi"><div class="kpi-label">Derived MVRV Ratio</div><div class="kpi-val" id="kMvrv">--</div><div class="kpi-sub">Spot / Realised Price</div></div>
+      <div class="kpi"><div class="kpi-label">Implied NUPL</div><div class="kpi-val" id="kNupl">--</div><div class="kpi-sub">1 − (1 / MVRV)</div></div>
+    </div>
+
+    <div class="tool-grid no-print">
+      <div class="field">
+        <label>1. Spot Price (USD) <span id="vSpot">$76,000</span></label>
+        <input id="inSpot" type="range" min="15000" max="180000" step="500" value="76000">
+      </div>
+      <div class="field">
+        <label>2. Realised Price (USD) <span id="vRp">$36,000</span></label>
+        <input id="inRp" type="range" min="12000" max="75000" step="500" value="36000">
+      </div>
+      <div class="field">
+        <label>3. MVRV Z-Score <span id="vZ">2.30</span></label>
+        <input id="inZ" type="range" min="-0.6" max="9.0" step="0.1" value="2.3">
+      </div>
+      <div class="field">
+        <label>4. NUPL (Override / Observed) <span id="vNupl">0.53</span></label>
+        <input id="inNupl" type="range" min="-0.40" max="0.88" step="0.01" value="0.53">
+      </div>
+      <div class="field">
+        <label>5. 7d STH-SOPR <span id="vSopr">1.01</span></label>
+        <input id="inSopr" type="range" min="0.90" max="1.15" step="0.005" value="1.01">
+      </div>
+      <div class="field">
+        <label>6. Puell Multiple <span id="vPuell">1.35</span></label>
+        <input id="inPuell" type="range" min="0.30" max="4.50" step="0.05" value="1.35">
+      </div>
+      <div class="field">
+        <label>7. 30d Exchange Net Flow (k BTC) <span id="vFlow">-25k</span></label>
+        <input id="inFlow" type="range" min="-120" max="120" step="5" value="-25">
+      </div>
+      <div class="field">
+        <label>8. LTH Supply (% Circulating) <span id="vLth">71.0%</span></label>
+        <input id="inLth" type="range" min="55" max="82" step="0.5" value="71">
+      </div>
+      <div class="field">
+        <label>9. Reserve Risk <span id="vRr">0.0045</span></label>
+        <input id="inRr" type="range" min="0.0005" max="0.0300" step="0.0005" value="0.0045">
+      </div>
+      <div class="field">
+        <label>10. Hash Ribbons State</label>
+        <select id="inHash">
+          <option value="buy">Recovery Buy Cross (30d &gt; 60d + Price Up)</option>
+          <option value="healthy" selected>Healthy Expansion (No Stress)</option>
+          <option value="cap">Active Miner Capitulation (30d &lt; 60d)</option>
+        </select>
+      </div>
+    </div>
+
+    <h3>Component Heat Breakdown</h3>
+    <div id="barsContainer"></div>
+
+    <h3>Generated 1-Page Macro Brief Summary</h3>
+    <div id="briefBox" class="worked-check"></div>
+  </div>
+
+  <nav class="pager no-print">
+    <a href="../cards/index.html"><small>← Previous</small><strong>10-Point Topic Cards</strong></a>
+    <a class="next" href="urpd-cost-basis-explorer.html"><small>Next Tool →</small><strong>Tool 02: URPD Cost-Basis Explorer</strong></a>
+  </nav>
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This interactive educational simulator is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and illustrative quantitative modelling only and does not constitute personal financial product advice or a recommendation to buy, sell, or hold Bitcoin.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Interactive Tool · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var els = {
+    spot: document.getElementById("inSpot"),
+    rp: document.getElementById("inRp"),
+    z: document.getElementById("inZ"),
+    nupl: document.getElementById("inNupl"),
+    sopr: document.getElementById("inSopr"),
+    puell: document.getElementById("inPuell"),
+    flow: document.getElementById("inFlow"),
+    lth: document.getElementById("inLth"),
+    rr: document.getElementById("inRr"),
+    hash: document.getElementById("inHash")
+  };
+
+  var presets = {
+    bottom: { spot: 16500, rp: 20200, z: -0.3, nupl: -0.22, sopr: 0.94, puell: 0.45, flow: -95, lth: 78, rr: 0.0008, hash: "buy" },
+    early:  { spot: 34000, rp: 21000, z: 1.0,  nupl: 0.38,  sopr: 1.02, puell: 1.15, flow: -40, lth: 76, rr: 0.0018, hash: "healthy" },
+    mid:    { spot: 76000, rp: 36000, z: 2.3,  nupl: 0.53,  sopr: 1.00, puell: 1.35, flow: -25, lth: 71, rr: 0.0045, hash: "healthy" },
+    top:    { spot: 145000, rp: 40000, z: 6.4, nupl: 0.74,  sopr: 1.09, puell: 3.60, flow: 65,  lth: 61, rr: 0.0220, hash: "healthy" }
+  };
+
+  function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
+
+  function render() {
+    var spot = +els.spot.value, rp = +els.rp.value, z = +els.z.value, nupl = +els.nupl.value;
+    var sopr = +els.sopr.value, puell = +els.puell.value, flow = +els.flow.value;
+    var lth = +els.lth.value, rr = +els.rr.value, hash = els.hash.value;
+
+    document.getElementById("vSpot").textContent = "$" + spot.toLocaleString();
+    document.getElementById("vRp").textContent = "$" + rp.toLocaleString();
+    document.getElementById("vZ").textContent = z.toFixed(2);
+    document.getElementById("vNupl").textContent = nupl.toFixed(2);
+    document.getElementById("vSopr").textContent = sopr.toFixed(3);
+    document.getElementById("vPuell").textContent = puell.toFixed(2);
+    document.getElementById("vFlow").textContent = (flow > 0 ? "+" : "") + flow + "k";
+    document.getElementById("vLth").textContent = lth.toFixed(1) + "%";
+    document.getElementById("vRr").textContent = rr.toFixed(4);
+
+    var mvrv = spot / rp;
+    var impliedNupl = 1 - (1 / mvrv);
+
+    // Score each component 0 (deepest value/accumulation) -> 100 (extreme euphoria/overheated)
+    var comps = [
+      { name: "Spot vs Realised Price (MVRV " + mvrv.toFixed(2) + "x)", score: clamp((mvrv - 0.75) / 3.0 * 100, 0, 100) },
+      { name: "MVRV Z-Score (" + z.toFixed(2) + ")", score: clamp((z + 0.4) / 7.0 * 100, 0, 100) },
+      { name: "NUPL Sentiment (" + nupl.toFixed(2) + ")", score: clamp((nupl + 0.25) / 1.05 * 100, 0, 100) },
+      { name: "7d STH-SOPR (" + sopr.toFixed(3) + ")", score: clamp((sopr - 0.93) / 0.16 * 100, 0, 100) },
+      { name: "Puell Multiple (" + puell.toFixed(2) + ")", score: clamp((puell - 0.35) / 3.45 * 100, 0, 100) },
+      { name: "30d Exchange Net Flow (" + (flow > 0 ? "+" : "") + flow + "k BTC)", score: clamp((flow + 100) / 200 * 100, 0, 100) },
+      { name: "LTH Supply Contrarian (" + lth.toFixed(1) + "% — lower = distributing)", score: clamp((79 - lth) / 20 * 100, 0, 100) },
+      { name: "Reserve Risk (" + rr.toFixed(4) + ")", score: clamp((rr - 0.0007) / 0.0213 * 100, 0, 100) },
+      { name: "Hash Ribbons (" + hash.toUpperCase() + ")", score: hash === "buy" ? 15 : (hash === "cap" ? 28 : 55) }
+    ];
+
+    var total = comps.reduce(function(acc, c) { return acc + c.score; }, 0) / comps.length;
+    var regime, bias, color;
+    if (total < 24) { regime = "DEEP VALUE / CAPITULATION"; bias = "Generational accumulation zone; high asymmetric reward"; color = "#22C55E"; }
+    else if (total < 46) { regime = "EARLY MARKUP / RECOVERY"; bias = "Constructive accumulation; buy dips near STH-RP"; color = "#22D3EE"; }
+    else if (total < 68) { regime = "MID-CYCLE BULL EXPANSION"; bias = "Trend intact; watch STH-SOPR = 1.0 & derivatives resets"; color = "#FBBF24"; }
+    else if (total < 82) { regime = "LATE-CYCLE DISTRIBUTION"; bias = "Elevated heat; begin staged risk-management trims"; color = "#F59E0B"; }
+    else { regime = "EUPHORIA / TOP RISK"; bias = "Extreme stretch across cohorts; prioritise capital preservation"; color = "#EF4444"; }
+
+    var kScore = document.getElementById("kScore");
+    kScore.textContent = total.toFixed(1) + " / 100";
+    kScore.style.color = color;
+    var kRegime = document.getElementById("kRegime");
+    kRegime.textContent = regime;
+    kRegime.style.color = color;
+    document.getElementById("kBias").textContent = bias;
+    document.getElementById("kMvrv").textContent = mvrv.toFixed(2) + "x";
+    document.getElementById("kNupl").textContent = impliedNupl.toFixed(2);
+
+    var html = "";
+    comps.forEach(function(c) {
+      var barCol = c.score < 30 ? "#22C55E" : (c.score < 65 ? "#22D3EE" : (c.score < 80 ? "#F59E0B" : "#EF4444"));
+      html += '<div style="margin:9px 0">'
+        + '<div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:4px"><span>' + c.name + '</span><span style="font-family:JetBrains Mono,monospace;color:' + barCol + '">' + c.score.toFixed(0) + '/100</span></div>'
+        + '<div style="height:9px;background:#1C2235;border-radius:6px;overflow:hidden"><div style="height:100%;width:' + c.score.toFixed(1) + '%;background:' + barCol + ';border-radius:6px"></div></div>'
+        + '</div>';
+    });
+    document.getElementById("barsContainer").innerHTML = html;
+
+    document.getElementById("briefBox").innerHTML =
+      '<h4>Macro Brief Verdict: ' + regime + ' (Heat ' + total.toFixed(1) + '/100)</h4>'
+      + '<p><strong>Valuation:</strong> Spot ($' + spot.toLocaleString() + ') trades at <strong>' + mvrv.toFixed(2) + '×</strong> Realised Price ($' + rp.toLocaleString() + '), with MVRV Z-Score at ' + z.toFixed(2) + ' and observed NUPL at ' + nupl.toFixed(2) + '.</p>'
+      + '<p><strong>Behaviour &amp; Supply:</strong> 7d STH-SOPR sits at ' + sopr.toFixed(3) + ' alongside LTH Supply at ' + lth.toFixed(1) + '% and 30d Exchange Net Flow of ' + (flow > 0 ? '+' : '') + flow + 'k BTC. Miner Puell Multiple is ' + puell.toFixed(2) + ' with Reserve Risk at ' + rr.toFixed(4) + ' (' + hash.toUpperCase() + ' Hash Ribbons).</p>'
+      + '<p><strong>Actionable Discipline (General Info Only):</strong> ' + bias + '. Always verify against ETF net flows and BTC-denominated perpetual funding before executing.</p>';
+  }
+
+  Object.keys(els).forEach(function(k) { els[k].addEventListener("input", render); els[k].addEventListener("change", render); });
+  document.querySelectorAll("[data-preset]").forEach(function(btn) {
+    btn.addEventListener("click", function() {
+      var p = presets[btn.getAttribute("data-preset")];
+      Object.keys(p).forEach(function(k) { els[k].value = p[k]; });
+      render();
+    });
+  });
+  document.getElementById("printBriefBtn").addEventListener("click", function() { window.print(); });
+  render();
+});
+</script>
+</body>
+</html>

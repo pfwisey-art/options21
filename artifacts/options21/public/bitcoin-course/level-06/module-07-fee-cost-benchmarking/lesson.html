@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 07: Fee &amp; Cost Benchmarking — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html" class="active">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Module 07</div>
+<div class="kicker">Level 6 · Module 07 · Total Cost of Ownership (TCO) Audit</div>
+<h1>Fee &amp; Cost <em>Benchmarking</em></h1>
+<p class="lede">Headline brokerage fees are marketing; Total Cost of Ownership (TCO) is reality. In this capstone Level 6 module, we benchmark all five layers of friction across Australian spot exchanges, US and AU spot ETFs, CME futures roll costs, perpetual swap funding drag, and options bid-ask spreads.</p>
+<div class="meta">
+  <span class="accent">7 Modules · Module 07</span>
+  <span>Reading Time: 15 min</span>
+  <span>Benchmarking: TCO Stack · Roll · Funding · Spreads</span>
+</div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Decompose any Bitcoin trade or holding into all five cost layers: funding, fee, spread/slippage, exit, and ongoing carry.</li>
+    <li>Benchmark 1-year Total Cost of Ownership (TCO) on A$50,000 BTC exposure across six major venues.</li>
+    <li>Quantify how CME futures roll cost and perpetual funding drag vary across bear, neutral, and bull regimes.</li>
+    <li>Eliminate unnecessary options execution drag using limit orders, combo books, and Deribit's 12.5% fee cap.</li>
+  </ul>
+</div>
+
+<section class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap">
+    <span><strong>Narrated Explainer:</strong> Fee and Cost Benchmarking (720p · en-AU-WilliamNeural)</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read Video Transcript</summary>
+    <p>In Module 7 we pull Level 6 together with a five-layer Total Cost of Ownership framework. We benchmark a fifty-thousand Australian dollar one-year hold across pro spot, ETFs, retail apps, CME futures, and perpetual swaps, then show how to control carry drag and options bid-ask spreads.</p>
+  </details>
+</section>
+<h2>1. The 5-Layer Total Cost of Ownership (TCO) Stack</h2>
+<p>Every Bitcoin acquisition or trading strategy incurs friction across five distinct layers. Ignoring any single layer leads to distorted venue comparisons:</p>
+<ol>
+  <li><strong>Fiat Funding &amp; FX Friction:</strong> PayID/Osko to an AU exchange is typically $0; debit/credit cards cost 1.5–3.5%; converting AUD to USD at a retail broker can cost 0.30–0.80% each way unless using low-cost FX (e.g., IBKR).</li>
+  <li><strong>Explicit Execution Commission:</strong> Pro order-book maker (0.00–0.25%), pro taker (0.25–0.50%), retail brokerage ($3–$30 per ETF trade), or derivatives commission (0.02–0.05%).</li>
+  <li><strong>Bid-Ask Spread &amp; Market Impact:</strong> 1–5 bps on IBIT or deep BTC/USD books; 10–30 bps on AUD/BTC or ASX ETFs; 150–250 bps on retail instant-buy apps; 100–900 bps of premium on options.</li>
+  <li><strong>Withdrawal, Custody &amp; Exit Friction:</strong> Exchange BTC withdrawal fee (0.0001–0.0004 BTC), on-chain miner fees, hardware wallet capex, and exit brokerage.</li>
+  <li><strong>Ongoing Carry Cost:</strong> 0.00% for self-custody spot; 0.20–0.59% p.a. for Spot ETFs; 5–14% p.a. for rolling CME futures in contango; and -5% to +35%+ p.a. for perpetual swap funding.</li>
+</ol>
+
+<figure>
+  <img src="diagrams/diag-01.png" alt="The 5-Layer All-In Total Cost of Ownership (TCO) Waterfall Across Spot, ETFs & Derivatives.">
+  <figcaption>
+    <span><strong>Figure 1:</strong> The 5-Layer All-In Total Cost of Ownership (TCO) Waterfall Across Spot, ETFs & Derivatives.</span>
+    <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>2. 1-Year TCO Benchmark on A$50,000 BTC Exposure</h2>
+<p>Suppose an Australian investor wants A$50,000 of directional Bitcoin exposure for 12 months. Comparing all five layers side by side makes the structural hierarchy unmistakable: <strong>Australian Pro Spot with batched self-custody (~0.35%, A$175)</strong> delivers the lowest multi-year TCO, followed closely by <strong>US Spot ETFs (~0.65%, A$325)</strong> and <strong>Australian Spot ETFs (~0.85%, A$425)</strong>. Retail instant-buy apps (~2.60%, A$1,300) penalise investors heavily upfront, while rolling CME futures (~7.50%, A$3,750) or holding a bull-market perpetual long (~11.20%, A$5,600) destroy long-term compounding.</p>
+
+<figure>
+  <img src="diagrams/diag-02.png" alt="1-Year All-In TCO Benchmark on A$50,000 BTC Exposure Across Six Venue Categories.">
+  <figcaption>
+    <span><strong>Figure 2:</strong> 1-Year All-In TCO Benchmark on A$50,000 BTC Exposure Across Six Venue Categories.</span>
+    <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>3. CME Roll Cost vs Perpetual Funding Across Market Regimes</h2>
+<p>Carry cost on derivatives is not static — it is a live barometer of leverage demand. In <strong>bear markets</strong>, perpetual funding frequently dips negative (shorts pay longs ~-4% p.a.), making short-term tactical perp longs cheaper than spot. In <strong>euphoric bull markets</strong>, however, perpetual funding explodes above 25–50% annualised while CME quarterly contango widens to 12–18%. Institutional CME traders can partially offset contango by earning US Treasury-bill yield (~4–5%) on idle USD margin held at their FCM, whereas retail offshore perp traders rarely earn interest on idle collateral.</p>
+
+<figure>
+  <img src="diagrams/diag-03.png" alt="CME Futures Roll Cost vs Perpetual Funding Drag Across Bear, Neutral & Bull Market Regimes.">
+  <figcaption>
+    <span><strong>Figure 3:</strong> CME Futures Roll Cost vs Perpetual Funding Drag Across Bear, Neutral & Bull Market Regimes.</span>
+    <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>4. Options Bid-Ask Spreads &amp; Execution Discipline</h2>
+<p>On Bitcoin options, proportional spread cost rises steeply as delta shrinks. An At-The-Money (ATM) monthly option on Deribit often trades with a <strong>~1.2% spread</strong> relative to premium, whereas a cheap 10-delta weekly lottery strike can carry a <strong>9%–15% spread</strong> — meaning you start 10% underwater the instant you cross the book. Deribit caps standard option fees at <strong>12.5% of the option price</strong> (0.03% of underlying), preventing tiny OTM options from paying excessive exchange fees. Always work limit orders inside the bid-ask midpoint and use <strong>native combo order books</strong> for verticals and collars to eliminate double-leg slippage.</p>
+
+<figure>
+  <img src="diagrams/diag-04.png" alt="Bitcoin Options Bid-Ask Spread & Fee Structure by Moneyness and Expiry.">
+  <figcaption>
+    <span><strong>Figure 4:</strong> Bitcoin Options Bid-Ask Spread & Fee Structure by Moneyness and Expiry.</span>
+    <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<div class="worked-check">
+  <h4>Capstone Audit — Match the Instrument to the Holding Period</h4>
+  <ul>
+    <li><strong>Multi-year personal wealth (&gt;2 years):</strong> AU Pro Spot Exchange (PayID + Post-Only limit) → batched ≥0.01 BTC sweep to hardware self-custody.</li>
+    <li><strong>SMSF / Super / Estate convenience:</strong> Australian Spot ETF (VBTC / EBTC) or US Spot ETF (IBIT / FBTC) using limit orders during liquid market hours.</li>
+    <li><strong>Days-to-weeks tactical trade / hedging:</strong> Regulated CME Micro Futures or tightly sized options spreads (defined risk, worked via limit orders).</li>
+    <li><strong>Market-neutral yield:</strong> Quarterly Cash-and-Carry Basis Trade only when annualised net basis comfortably exceeds risk-free cash rates + margin buffer costs.</li>
+  </ul>
+</div>
+
+<div class="resources">
+  <a href="../tools/au-dca-fee-benchmarker.html"><small>Interactive Tool 01</small>AU DCA &amp; Fee Benchmarker →</a>
+  <a href="../tools/cash-and-carry-basis-calculator.html"><small>Interactive Tool 02</small>Cash-and-Carry Basis Calculator →</a>
+  <a href="../tools/btc-options-risk-reversal-lab.html"><small>Interactive Tool 03</small>BTC Options &amp; Skew Lab →</a>
+  <a href="../assessment/index.html"><small>Final Assessment</small>30-Question Quiz &amp; 3 Worked Projects →</a>
+  <a href="slides.pptx" download><small>Slide Deck</small>Download Module 07 Slides (.pptx)</a>
+</div>
+<nav class="pager" aria-label="Module Navigation"><a href="../module-06-spot-bitcoin-etfs/lesson.html"><small>Previous Module</small>Module 06: Spot Bitcoin ETFs (US & Australian)</a><a class="next" href="../cards/index.html"><small>Next Section</small>10-Point Topic Cards Hub →</a></nav>
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

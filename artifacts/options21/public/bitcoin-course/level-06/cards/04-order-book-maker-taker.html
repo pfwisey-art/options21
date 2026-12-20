@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic Card 04: Order Book &amp; Maker/Taker Execution — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html" class="active">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / <a href="index.html">Topic Cards</a> / Card 04</div>
+<div class="kicker">Level 6 · 10-Point Topic Card 04 · Trading &amp; Futures</div>
+<h1>Order Book &amp; Maker/Taker Execution</h1>
+<p class="lede">Reading Limit Order Book depth, eliminating market-order slippage, and capturing maker fee tiers with Post-Only limits.</p>
+<div class="meta">
+  <span class="accent">Card 04 of 12</span>
+  <span>All 10 Mandatory Points</span>
+  <span><a href="../module-03-trading-basics/lesson.html">Related Module Lesson →</a></span>
+</div>
+<section class="ten-point-grid" aria-label="10-Point Topic Card">
+  
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 01</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">What It Is (One Sentence)</h2>
+          </div>
+          <p>Order book maker/taker execution is the discipline of placing resting limit orders (especially Post-Only) inside a Limit Order Book to capture lower maker fees and avoid paying the bid-ask spread and market-sweep slippage.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 02</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Why It Exists</h2>
+          </div>
+          <p>It exists because exchange matching engines price liquidity asymmetrically: passive liquidity providers (makers) deepen the book and receive fee discounts, while aggressive liquidity removers (takers) pay higher commissions plus slippage.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 03</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">How It Works Mechanically End to End</h2>
+          </div>
+          <p>Resting bids sit below midpoint and resting asks above it; submitting a Post-Only limit buy at or below best bid adds depth and waits for an opposing seller to hit your price, guaranteeing maker fee treatment without crossing the spread.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 04</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Worked Example with Realistic Market Data</h2>
+          </div>
+          <p>On a book with Best Bid A$149,950 and Best Ask A$150,050, sweeping 5 BTC with a market buy across three ask tiers averages A$150,350 (+23.3 bps slippage) plus 0.40% taker fee = A$4,750 total friction; splitting into Post-Only limit bids at A$149,950 at 0.15% maker fee costs A$1,125 — saving A$3,625.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 05</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Costs, Fees &amp; Friction</h2>
+          </div>
+          <p>Maker tiers typically run 0.00%–0.25% on pro venues versus 0.25%–0.60% for takers, plus 5–40 bps of avoidable slippage on thin AUD/BTC books.</p>
+        </article>
+        <article class="point-box p-red">
+          <div class="point-head">
+            <span class="point-num">Point 06</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Attack Surface, Failure Modes &amp; Recovery</h2>
+          </div>
+          <p>Failure modes include non-fill risk when price runs away from a passive bid, accidental crossing without Post-Only enabled, and stop-limit orders gapping unfilled during flash crashes; mitigate with laddered limit tranches and IOC caps when urgent.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 07</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Privacy, Surveillance &amp; Chain-Analysis Exposure</h2>
+          </div>
+          <p>Order book trades occur off-chain inside the exchange&#x27;s private matching engine (invisible on the Bitcoin blockchain), though the exchange records full timestamped order and IP telemetry for compliance and market-surveillance audits.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 08</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Regulatory Status in Australia (+ US Contrast)</h2>
+          </div>
+          <p>Australian AUSTRAC-registered exchanges and ASIC-regulated market operators monitor for wash trading and spoofing; US CFTC/SEC-regulated venues enforce strict Reg NMS / CEA anti-manipulation rules on order-book conduct.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 09</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">When to Use — and When Not To</h2>
+          </div>
+          <p>Use Post-Only limit orders for almost all spot accumulation, rebalancing, and options entries; use market or tight IOC orders only for urgent risk liquidation on deep books.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 10</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Required Practice Exercise</h2>
+          </div>
+          <p>Open a live BTC/AUD or BTC/USD pro order book, record the Best Bid, Best Ask, quoted spread in basis points, and manually calculate the volume-weighted average fill price and slippage of a hypothetical 3 BTC market buy.</p>
+        </article>
+</section>
+<nav class="pager" aria-label="Topic Card Navigation"><a href="03-proof-of-reserves-audits.html"><small>Previous Card</small>Card 03: Proof of Reserves Audits</a><a class="next" href="05-cme-bitcoin-micro-futures.html"><small>Next Card</small>Card 05: CME Bitcoin & Micro Futures →</a></nav>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

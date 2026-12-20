@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 01: Lightning Payment Channels & HTLCs | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="10-point protocol Topic Card on Lightning Payment Channels & HTLCs for Level 9 of the Options21 Bitcoin Course.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="index.html" class="active">Topic Cards (10)</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html">Tools (3)</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9</a> <span>/</span>
+    <a href="index.html">Topic Cards</a> <span>/</span>
+    <span>Card 01</span>
+  </nav>
+  <div class="kicker">Level 9 · 10-Point Protocol Topic Card · Lightning</div>
+  <h1>Card 01: <em>Lightning Payment Channels & HTLCs</em></h1>
+  <p class="lede">2-of-2 revocable commitment channels and multi-hop Hash Time-Locked Contracts.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Lightning</span>
+    <span><a href="../module-02-lightning-network/lesson.html" style="color:var(--teal)">Related Module Lesson &rarr;</a></span>
+  </div>
+  <section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 01</span><h3>What It Is (In One Sentence)</h3></div>
+  <p>A Lightning payment channel is a 2-of-2 Bitcoin multisig ledger between two peers whose balances update off-chain via revocable commitment transactions and route across multiple hops atomically using Hash Time-Locked Contracts (HTLCs).</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 02</span><h3>Why It Exists</h3></div>
+  <p>Bitcoin Layer 1 settles ~7 TPS with ~10-minute blocks and variable miner fees, making retail micropayments impractical. Channels compress tens of thousands of instant off-chain payments into two L1 transactions (funding + cooperative close) while preserving cryptographic L1 enforcement.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 03</span><h3>How It Works Mechanically End to End</h3></div>
+  <p>Alice and Bob lock BTC in a 2-of-2 funding UTXO on L1 after exchanging initial asymmetric commitment transactions. Each payment creates new commitment transactions (State #N+1) and exchanges revocation keys for State #N; broadcasting a revoked state lets the peer sweep 100% of channel funds. Across multiple hops, the payee generates preimage R and hash H=SHA256(R); each hop locks an HTLC with decreasing CLTV timelocks (e.g. +80, +40, 0 blocks). When the payee reveals R backwards, every hop settles atomically in ~1–3 seconds.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 04</span><h3>Worked Example With Real Protocol & Fee Data</h3></div>
+  <p>Alice pays a Perth merchant 50,000 sats (~A$75) over 2 hops: Hop 1 charges 1 sat base + 100 ppm (5 sats); Hop 2 charges 0 base + 200 ppm (10 sats). Total routing fee = 16 sats (~A$0.024, or 0.032%). By contrast, an L1 140 vB transaction at 25 sat/vB would cost 3,500 sats (~A$5.25) and wait ~10–30 minutes.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 05</span><h3>Costs, Fees & Friction</h3></div>
+  <p>Upfront L1 funding fee (~154 vB Taproot / ~170 vB SegWit), capital lockup cost (liquidity tied up in channels), routing fees (typically 10–500 ppm), and occasional L1 force-close/sweep fees if a peer goes permanently offline.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 06</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+  <p>Channel peer offline (requires force-close + waiting out OP_CSV delay, e.g. 144–2,016 blocks); broadcasting a stale state from an outdated disk backup (triggers total penalty loss — NEVER restore an old channel.db!); high-fee mempool congestion delaying HTLC sweeps. Recovery: always use Static Channel Backups (SCB) for LND or encrypted cloud/seed backups in Phoenix/Breez so peers force-close cleanly to your seed.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 07</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+  <p>High retail privacy: off-chain payments never touch the public blockchain, and Sphinx onion routing hides sender, recipient, and route length from intermediate hops. However, public channel capacities are announced via gossip, and active probing attacks can estimate channel balances.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 08</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+  <p>Australia: Self-custodial Lightning wallets and personal routing nodes are lawful non-custodial software; ATO treats spending BTC over Lightning for goods/services as a disposal/CGT event (general info only; personal-use asset rules are narrow). US contrast: FinCEN has historically distinguished non-custodial software from custodial money transmitters, though enforcement scrutiny on centralised coordinators/LSPs remains active.</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 09</span><h3>When to Use & When Not to Use</h3></div>
+  <p>Use for everyday retail payments, merchant checkout, global remittances, and streaming micropayments. Do NOT use for long-term multi-year cold savings (where hot keys and channel liveness risk add unnecessary exposure compared to L1 hardware multisig).</p>
+</section><section class="topic-point">
+  <div class="pt-head"><span class="pt-num">POINT 10</span><h3>Required Practice Exercise</h3></div>
+  <p>Use the Level 9 Lightning Channel Liquidity Simulator to model a 2,000,000-sat channel forwarding ten 150,000-sat payments at 1 sat base + 300 ppm, then compute the force-close breakeven fee rate at 40 sat/vB.</p>
+</section>
+  <nav class="pager" aria-label="Topic Card navigation">
+    <a href="index.html"><small>Previous</small>All 10 Topic Cards</a>
+    <a class="next" href="02-watchtowers-force-close-recovery.html"><small>Next</small>Watchtowers & Force-Close Recovery</a>
+  </nav>
+  
+<div class="disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is published by Options21 for general educational purposes only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial product advice, legal advice, or tax advice. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9: Layer 2 and Advanced Protocol Topics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.38"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#goldGrad)"/>
+  <text x="48" y="40" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#22D3EE" letter-spacing="1.5">OPTIONS21 BITCOIN COURSE · LEVEL 5</text>
+  <text x="48" y="76" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#F0F2F8">Bit-Shift Subsidy Decay in Bitcoin Core</text>
+  <text x="48" y="104" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#BCC5D6">How a single C++ right-shift operator enforces the 20,999,999.9769 BTC asymptotic cap</text>
+  <line x1="48" y1="120" x2="1152" y2="120" stroke="#2A3045" stroke-width="1.5"/>
+  
+  <rect x="52" y="150" width="520" height="440" rx="14" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+  <text x="76" y="186" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#22D3EE">BITCOIN CORE: src/validation.cpp</text>
+  <rect x="76" y="206" width="472" height="230" rx="10" fill="#0D0F14" stroke="#2A3045"/>
+  <text x="94" y="238" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#A78BFA">CAmount GetBlockSubsidy(int nHeight) {</text>
+  <text x="112" y="268" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F2F8">int halvings = nHeight / 210000;</text>
+  <text x="112" y="298" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#8892A4">// Force subsidy to 0 after 64 shifts</text>
+  <text x="112" y="324" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#EF4444">if (halvings &gt;= 64) return 0;</text>
+  <text x="112" y="354" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#22C55E">CAmount nSubsidy = 50 * COIN;</text>
+  <text x="112" y="384" font-family="DejaVu Sans Mono, monospace" font-size="13.5" font-weight="700" fill="#FBBF24">nSubsidy &gt;&gt;= halvings;</text>
+  <text x="112" y="414" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F2F8">return nSubsidy;</text>
+  <text x="94" y="432" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#A78BFA">}</text>
+  <text x="76" y="476" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#BCC5D6">Integer right-shift (&gt;&gt;=) truncates fractional satoshis.</text>
+  <text x="76" y="502" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#BCC5D6">Because COIN = 100,000,000 sats (50 * COIN = 5e9 sats),</text>
+  <text x="76" y="528" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#FBBF24">5,000,000,000 &gt;&gt; 33 == 0 satoshis (year ~2140).</text>
+  <rect x="604" y="150" width="544" height="440" rx="14" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+  <text x="628" y="186" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#FBBF24">EXACT SATOSHI TRUNCATION TABLE</text>
+  <text x="628" y="222" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#8892A4">ERA   HALVINGS   SUBSIDY (SATS)     SUBSIDY (BTC)</text>
+  <line x1="628" y1="234" x2="1120" y2="234" stroke="#2A3045"/>
+  <text x="628" y="264" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F2F8"> 1       0       5,000,000,000      50.00000000</text>
+  <text x="628" y="294" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F2F8"> 5       4         312,500,000       3.12500000</text>
+  <text x="628" y="324" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F2F8">10       9           9,765,625       0.09765625</text>
+  <text x="628" y="354" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#22D3EE">11      10           4,882,812  &lt;-- 0.5 sat truncated!</text>
+  <text x="628" y="384" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F2F8">20      19               9,536       0.00009536</text>
+  <text x="628" y="414" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#F0F2F8">32      31                   2       0.00000002</text>
+  <text x="628" y="444" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#22C55E">33      32                   1       0.00000001</text>
+  <text x="628" y="474" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#EF4444">34      33                   0       0.00000000</text>
+  <rect x="628" y="502" width="492" height="64" rx="10" fill="#1C2235" stroke="#22C55E"/>
+  <text x="648" y="530" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#22C55E">EXACT MAX SUPPLY: 20,999,999.97690000 BTC</text>
+  <text x="648" y="553" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#BCC5D6">(Minus 50 BTC unspendable Genesis coinbase + burned outputs)</text>
+
+  <text x="48" y="657" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#8892A4">Options21 Bitcoin Course · Level 5: Mining, Consensus &amp; Economics · General information only (AFSL 247412)</text>
+</svg>

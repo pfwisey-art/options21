@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#hdr)"/>
+  <text x="48" y="42" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 05 · DIAGRAM 01 · INVERSE VS LINEAR</text>
+  <text x="48" y="80" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Inverse (Coin-Margined) vs Linear (USD-Settled) BTC Options</text>
+  <text x="48" y="106" fill="#BCC5D6" font-family="sans-serif" font-size="15">Why Deribit inverse options exhibit non-linear BTC payoff convexity while CME options settle linearly in USD.</text>
+  <line x1="48" y1="122" x2="1152" y2="122" stroke="#2A3045" stroke-width="1.5"/>
+  
+    <rect x="48" y="150" width="540" height="445" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.6"/>
+    <text x="72" y="186" fill="#FBBF24" font-family="monospace" font-size="13" font-weight="700">DERIBIT INVERSE CALL (SETTLED IN BTC)</text>
+    <line x1="100" y1="490" x2="555" y2="490" stroke="#2A3045"/>
+    <line x1="100" y1="220" x2="100" y2="490" stroke="#2A3045"/>
+    <line x1="100" y1="440" x2="555" y2="440" stroke="#8892A4" stroke-dasharray="4 4"/>
+    <!-- Curved inverse payoff in BTC: max(0, (S-K)/S) -->
+    <polyline fill="none" stroke="#F59E0B" stroke-width="3.5" points="100,460 260,460 310,395 370,342 440,305 510,282 550,273"/>
+    <text x="260" y="516" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">Strike K=$100k</text>
+    <text x="480" y="260" fill="#FBBF24" font-family="monospace" font-size="12">Concave in BTC: (S-K)/S</text>
+    <text x="72" y="555" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Collateral &amp; P&amp;L are in BTC → your collateral gains USD value</text>
+    <text x="72" y="576" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">when BTC rises and loses USD value when BTC crashes!</text>
+
+    <rect x="612" y="150" width="540" height="445" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.6"/>
+    <text x="636" y="186" fill="#22D3EE" font-family="monospace" font-size="13" font-weight="700">CME LINEAR CALL (SETTLED IN USD)</text>
+    <line x1="664" y1="490" x2="1119" y2="490" stroke="#2A3045"/>
+    <line x1="664" y1="220" x2="664" y2="490" stroke="#2A3045"/>
+    <line x1="664" y1="440" x2="1119" y2="440" stroke="#8892A4" stroke-dasharray="4 4"/>
+    <!-- Linear payoff in USD: max(0, S-K) -->
+    <polyline fill="none" stroke="#22D3EE" stroke-width="3.5" points="664,460 824,460 1110,235"/>
+    <text x="824" y="516" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">Strike K=$100k</text>
+    <text x="955" y="255" fill="#22D3EE" font-family="monospace" font-size="12">Linear in USD: S - K</text>
+    <text x="636" y="555" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Identical geometry to ASX/US equity ETOs (Levels 4–7):</text>
+    <text x="636" y="576" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">USD collateral stays stable even during -30% BTC crashes.</text>
+    
+  <text x="48" y="655" fill="#8892A4" font-family="monospace" font-size="11.5">OPTIONS21 BITCOIN COURSE · LEVEL 6: ACQUIRING, TRADING &amp; DERIVATIVES</text>
+  <text x="1152" y="655" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11.5">EDUCATIONAL ILLUSTRATION · AFSL 247412</text>
+</svg>

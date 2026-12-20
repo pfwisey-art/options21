@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 10: Privacy On-Chain | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Understand why Bitcoin is pseudonymous rather than anonymous, master the heuristics chain-analysis firms rely on, compare CoinJoin and PayJoin (BIP 78), and separate surveillance myth from reality.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 10</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 10 of 10</div>
+  <h1>Module 10: <em>Privacy On-Chain</em></h1>
+  <p class="lede">Address reuse, CIOH clustering, CoinJoin (Whirlpool/JoinMarket), PayJoin (BIP 78), and chain-analysis limits</p>
+  <div class="meta">
+    <span class="accent">Est. 1.4–1.6 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Explain why Bitcoin&#x27;s public UTXO ledger is pseudonymous and how address reuse destroys privacy for both sender and receiver.</li>
+    <li>Apply the four core chain-analysis heuristics: Common-Input-Ownership (CIOH), change-output detection, round-number analysis, and script-type/wallet fingerprinting.</li>
+    <li>Compare collaborative privacy protocols: CoinJoin (Whirlpool, JoinMarket, WabiSabi) and PayJoin (BIP 78) — including how PayJoin breaks CIOH stealthily.</li>
+    <li>Assess honestly what chain-analysis firms can and cannot see, and understand Australian compliance hygiene (ATO records, AUSTRAC exchange policies).</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 10: Privacy On-Chain</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 10: Privacy On-Chain — the capstone of Level 3. Bitcoin is often mislabelled as anonymous. In truth, Bitcoin&#x27;s base layer is one of the most transparent financial ledgers ever built: it is pseudonymous, meaning addresses do not carry your name directly, yet every UTXO flow is public forever. Chain-analysis firms reconstruct real-world ownership using two ingredients: off-chain identity data from KYC exchanges, and a set of on-chain clustering heuristics. The most powerful heuristic is the Common-Input-Ownership Heuristic, or CIOH: whenever two or more UTXOs are spent together as inputs in the same transaction, analysts assume they belong to the same wallet. Add address reuse, round payment amounts, and mismatched script types on change outputs, and an entire wallet history unravels quickly. Good operational hygiene stops most leaks immediately: never reuse an address, run your own node, label every UTXO by source, and avoid merging separate privacy buckets. For stronger on-chain privacy, collaborative transactions break clustering directly. Equal-output CoinJoin — used in JoinMarket and Whirlpool — mixes equal-sized outputs across multiple participants so observers cannot tell which output belongs to whom. PayJoin under BIP 78 goes even further: both sender and receiver contribute an input to an ordinary-looking payment, silently falsifying the Common-Input-Ownership Heuristic without leaving any CoinJoin footprint. In Australia, remember that financial privacy is completely lawful — while tax reporting to the ATO remains mandatory. Good UTXO hygiene protects your personal security while keeping clean, auditable records.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 10 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Financial privacy is not about hiding wrongdoing — it is the basic security boundary that stops a merchant, supplier, employer, or criminal from seeing your entire net worth every time you buy a coffee or pay an invoice. Because Bitcoin's ledger is permanently public, privacy does not happen automatically: it must be engineered through disciplined wallet habits and collaborative transaction protocols.</p>
+
+<h2>10.1 Pseudonymity, Address Reuse, and Clustering Heuristics</h2>
+<p>A Bitcoin address contains no personal name, yet the moment any address in your cluster touches a KYC exchange (such as an Australian AUSTRAC-registered DCE), an invoice, or a public donation page, chain-analysis software tries to expand that single identity anchor across your entire wallet history using four primary heuristics:</p>
+<ol>
+  <li><strong>Address Reuse:</strong> Receiving multiple payments to the same address trivially proves all those UTXOs belong to one party and exposes your balance to every counterparty who has ever paid you. <em>Rule #1 of Bitcoin privacy: generate a fresh address for every single incoming payment.</em></li>
+  <li><strong>Common-Input-Ownership Heuristic (CIOH):</strong> If a single transaction spends Input A and Input B together, analysts infer that the same wallet holds the private keys to both — merging Address A and Address B into one cluster.</li>
+  <li><strong>Change-Output Detection:</strong> Most payments create two outputs (recipient + change). Analysts identify the change output via:
+    <ul>
+      <li><em>Round-number payment:</em> <code>0.05000000 BTC</code> is usually the payment; <code>0.21483910 BTC</code> is change.</li>
+      <li><em>Script-type mismatch:</em> Spending a <code>bc1q</code> input to one <code>bc1p</code> output and one <code>bc1q</code> output reveals the <code>bc1q</code> output as change.</li>
+      <li><em>Address reuse or unnecessary-input heuristics:</em> If the wallet had a single input large enough to cover one output alone, the other output is likely the payment.</li>
+    </ul>
+  </li>
+  <li><strong>Wallet Fingerprinting:</strong> Different wallets leave subtle tells — <code>nLockTime</code> usage, <code>nVersion</code> (1 vs 2), BIP 69 lexicographical input/output ordering, and RBF <code>nSequence</code> values.</li>
+</ol>
+
+<figure>
+  <img src="images/diag-01.png" alt="How Chain-Analysis Clustering Works">
+  <figcaption><span><strong>Figure 10.1:</strong> How a single KYC exchange withdrawal combined with CIOH and change tracking lets analysts cluster an entire wallet.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<figure>
+  <img src="images/diag-02.png" alt="Wallet Fingerprinting and Change-Output Heuristics">
+  <figcaption><span><strong>Figure 10.2:</strong> Four visual tells that expose change outputs — round amounts, script-type mismatches, unnecessary inputs, and wallet metadata.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>10.2 Collaborative Privacy: CoinJoin and PayJoin (BIP 78)</h2>
+<p>Because Bitcoin transactions allow inputs from multiple independent parties to be signed independently (each input signs its own key), users can cooperate to break deterministic clustering:</p>
+
+<h3>CoinJoin (JoinMarket, Whirlpool, WabiSabi)</h3>
+<p>In a <strong>CoinJoin</strong>, multiple users combine their inputs into one joint transaction that produces <strong>equal-denomination outputs</strong> (for example, five 0.01 BTC outputs). An outside observer cannot determine which input funded which equal output — creating an explicit <strong>anonymity set</strong> (and chaining multiple rounds multiplies the Boltzmann entropy). Key architectures include:</p>
+<ul>
+  <li><strong>JoinMarket:</strong> Peer-to-peer, decentralised maker/taker marketplace with no central coordinator — "makers" earn small fees supplying liquidity while "takers" initiate CoinJoins on demand.</li>
+  <li><strong>Whirlpool / Chaumian CoinJoin:</strong> Fixed-denomination pools (e.g., 5×5 equal outputs) with zero-link blinded coordination (note: centralised coordinators carry regulatory and availability risks, as demonstrated by the 2024 Samourai enforcement action — making decentralised designs like JoinMarket increasingly important).</li>
+</ul>
+<p><strong>Post-Mix Discipline:</strong> CoinJoin privacy is destroyed immediately if you later merge multiple post-mix UTXOs together (re-triggering CIOH) or send them back to a KYC address without care ("toxic change" must never be merged with mixed outputs).</p>
+
+<h3>PayJoin (BIP 78 &amp; BIP 77 Async PayJoin)</h3>
+<p>In a <strong>PayJoin</strong>, Alice pays Bob 0.05 BTC, and Bob contributes one of his own 0.03 BTC UTXOs into the very same transaction — receiving a single 0.08 BTC output back while Alice gets her change. On-chain, the transaction looks like an ordinary 2-input, 2-output payment with unremarkable amounts. There is no "CoinJoin signature", yet any surveillance tool applying CIOH mistakenly merges Alice's wallet with Bob's wallet — actively degrading the reliability of chain clustering across the whole network.</p>
+
+<figure>
+  <img src="images/diag-03.png" alt="CoinJoin vs PayJoin Transaction Graphs">
+  <figcaption><span><strong>Figure 10.3:</strong> Equal-output CoinJoin creates an explicit anonymity set; PayJoin (BIP 78) silently poisons CIOH inside an ordinary-looking payment.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>10.3 What Chain-Analysis Firms Can and Cannot See</h2>
+<p>It is just as dangerous to overestimate chain analysis ("they know everything") as to underestimate it ("Bitcoin is anonymous"). Here is the realistic boundary:</p>
+
+<table>
+<thead><tr><th>Chain Analysis CAN See / Infer</th><th>Chain Analysis CANNOT See</th></tr></thead>
+<tbody>
+<tr><td>Every on-chain UTXO graph, amount, timestamp, and script type permanently</td><td>Off-chain identity unless linked via KYC exchange, ISP/IP leak, or public address disclosure</td></tr>
+<tr><td>Probabilistic clusters via CIOH and change heuristics (often with false positives!)</td><td>Internal Lightning Network channel payments (onion-routed, off-chain)</td></tr>
+<tr><td>Known exchange deposit/hot-wallet clusters and labelled public addresses</td><td>Private ownership transfers via physical cold devices, Cashu/Fedimint e-cash, or PayJoin counterparties</td></tr>
+<tr><td>IP addresses of transactions broadcast directly from home clearnet wallets to spy nodes</td><td>Transactions broadcast from your own sovereign node over Tor</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="images/diag-04.png" alt="What Chain Analysis Can vs Cannot See">
+  <figcaption><span><strong>Figure 10.4:</strong> Realistic boundary of blockchain surveillance — separating deterministic on-chain facts from probabilistic heuristics and unobservable off-chain layers.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+<blockquote class="callout au">
+  <p><strong>Australian Regulatory &amp; Compliance Note:</strong> Using fresh addresses, running your own node, and maintaining personal financial privacy are completely lawful in Australia. However, privacy is <em>not</em> tax evasion: Australian residents remain obligated to maintain accurate AUD cost-base and disposal records for ATO Capital Gains Tax (covered in detail in the AU Module). In addition, AUSTRAC-regulated Australian exchanges enforce strict AML/CTF transaction-monitoring rules and may freeze or question deposits originating directly from high-risk or centralised CoinJoin pools — keep clean separation and complete provenance records for any coins you intend to sell on a regulated exchange.</p>
+</blockquote>
+
+<h2>10.4 Level 3 Completion Checklist</h2>
+<p>You have now traced Bitcoin's entire network and protocol layer — from validating full nodes and <code>bitcoin.conf</code>, across P2P Compact Blocks and mempool fee markets, through SegWit/Taproot scripts, soft-fork governance, block explorers, and on-chain privacy. Proceed to the <a href="../assessment/index.html">Level 3 Assessment &amp; Practical Lab</a> to complete the 30-question exam and your hands-on Bitcoin Core Signet/Testnet4 lab.</p>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 10.1 — Spot the Change Output</h4>
+  <p>A transaction has 1 input (0.50000000 BTC from a P2WPKH bc1q address) and 2 outputs: Output 0 pays 0.10000000 BTC to a P2TR (bc1p) address, and Output 1 pays 0.39997500 BTC to a P2WPKH (bc1q) address. Which output is almost certainly the sender&#x27;s change, and what two heuristics gave it away?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Output 1 (0.39997500 BTC) is almost certainly the change output. Two independent heuristics confirm it: (1) Round-number payment — 0.10 BTC is a clean human-chosen payment amount, while 0.39997500 BTC is the leftover minus 2,500 sats fee; (2) Script-type match — the input is P2WPKH (bc1q) and Output 1 returns to the sender&#x27;s own P2WPKH wallet, whereas Output 0 went to a different script type (P2TR bc1p).</p></details>
+</div><div class="worked-check">
+  <h4>Check 10.2 — Why PayJoin (BIP 78) Is Stealthier Than CoinJoin</h4>
+  <p>How does a BIP 78 PayJoin transaction differ visually on a block explorer from a classic equal-output CoinJoin?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>A classic CoinJoin (e.g., 5 inputs, 5 equal 0.01 BTC outputs) is immediately recognisable on-chain as a CoinJoin — some regulated exchanges flag incoming CoinJoin UTXOs for extra compliance review. A BIP 78 PayJoin looks like an ordinary 2-input, 2-output payment with unequal amounts, yet because one input belongs to the sender and one to the receiver, any clustering engine applying CIOH links two unrelated people together and corrupts its own graph.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-09-block-explorers/index.html"><small>&larr; Previous Module</small>Module 9: Block Explorers and Public Data</a>
+    <a class="next" href="../assessment/index.html"><small>Complete Level 3 &rarr;</small>Assessment &amp; Practical Lab</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

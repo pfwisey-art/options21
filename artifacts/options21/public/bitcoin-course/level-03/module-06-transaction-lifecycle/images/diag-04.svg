@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 6 · FIGURE 6.4</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Historical Bitcoin Reorgs &amp; Practical Settlement Tiers</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Deep reorgs occurred only during early 2010–2013 software bugs; none deeper than 1–2 blocks in over a decade.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="162" width="574" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="162" width="574" height="6" rx="3" fill="#EF4444"/>
+  <text x="68" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Historical Mainnet Reorgs</text>
+  <text x="68" y="228" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">AUG 2010 — VALUE OVERFLOW (53 BLOCKS)</text>
+  <text x="68" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Integer overflow minted 184.4B BTC at block 74,638</text>
+  <text x="68" y="276" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Patched within hours; clean chain overtook at +53</text>
+  <text x="68" y="300" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="68" y="324" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">MAR 2013 — BDB LOCK BUG (24 BLOCKS)</text>
+  <text x="68" y="348" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• v0.7 (BDB) vs v0.8 (LevelDB) database mismatch</text>
+  <text x="68" y="372" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Miners coordinated on v0.7; resolved after 24 blocks</text>
+  <text x="68" y="396" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="68" y="420" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">2015–2026 — MATURE CONSENSUS</text>
+  <text x="68" y="444" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Only natural 1-block (rarely 2-block) stale races</text>
+  <text x="68" y="468" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Zero consensus-bug deep reorgs for 10+ years</text>
+  <rect x="658" y="162" width="574" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="658" y="162" width="574" height="6" rx="3" fill="#22C55E"/>
+  <text x="678" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Practical Settlement Depth Guide</text>
+  <text x="678" y="228" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">0 CONFS (UNCONFIRMED)</text>
+  <text x="678" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Never treat as final for strangers; use Lightning instead</text>
+  <text x="678" y="276" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="678" y="300" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">1–2 CONFS (~10–20 MIN)</text>
+  <text x="678" y="324" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Everyday retail &amp; small exchange deposits (&lt;A$5,000)</text>
+  <text x="678" y="348" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="678" y="372" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">3–6 CONFS (~30–60 MIN)</text>
+  <text x="678" y="396" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Standard exchange, SMSF &amp; institutional settlement</text>
+  <text x="678" y="420" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600"></text>
+  <text x="678" y="444" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">6+ CONFS / 100 CONFS</text>
+  <text x="678" y="468" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 6 confs = A$1M+ OTC / property; 100 confs = coinbase</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

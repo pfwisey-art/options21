@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 9 · FIGURE 9.2</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Anatomy of a Mined Block Header (80 Bytes) &amp; Block Stats</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Every block explorer summary page decodes the 80-byte header plus aggregate coinbase &amp; fee data.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/>
+  <circle cx="74" cy="213" r="14" fill="#F59E0B"/>
+  <text x="74" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">4 B</text>
+  <text x="96" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">nVersion</text>
+  <text x="64" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">BIP 9/8 soft-fork bits</text>
+  <text x="64" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">&amp; ASICBoost version</text>
+  <text x="64" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">rolling space</text>
+  <line x1="328" y1="287" x2="346" y2="287" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="350" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/>
+  <circle cx="376" cy="213" r="14" fill="#22D3EE"/>
+  <text x="376" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">32 B</text>
+  <text x="398" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">hashPrevBlock</text>
+  <text x="366" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Links to parent block</text>
+  <text x="366" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Forms immutable</text>
+  <text x="366" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Proof-of-Work chain</text>
+  <line x1="630" y1="287" x2="648" y2="287" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="652" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/>
+  <circle cx="678" cy="213" r="14" fill="#22C55E"/>
+  <text x="678" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">32 B</text>
+  <text x="700" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">hashMerkleRoot</text>
+  <text x="668" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Commits to every</text>
+  <text x="668" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">txid in exact order</text>
+  <text x="668" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Single bit changes root</text>
+  <line x1="932" y1="287" x2="950" y2="287" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="954" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="980" cy="213" r="14" fill="#A78BFA"/>
+  <text x="980" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">12 B</text>
+  <text x="1002" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Time/Bits/Nonce</text>
+  <text x="970" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">4B Unix timestamp</text>
+  <text x="970" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">4B nBits (difficulty)</text>
+  <text x="970" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">4B PoW nonce</text>
+  <rect x="48" y="425" width="1184" height="215" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="425" width="1184" height="6" rx="3" fill="#F59E0B"/>
+  <text x="68" y="463" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Key Block-Level Explorer Metrics (mempool.space)</text>
+  <text x="68" y="491" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">WHAT TO AUDIT ON EVERY CONFIRMED BLOCK</text>
+  <text x="68" y="515" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Block Weight: e.g. 3.99 MWU / 4.00 MWU (99.8% full) · Transaction Count: ~2,200–4,000 txs</text>
+  <text x="68" y="539" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Coinbase Reward: 3.125 BTC subsidy (epoch 5, blocks 840,000–1,049,999) + Total Fees collected</text>
+  <text x="68" y="563" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Fee Span &amp; Median: e.g. 12 sat/vB – 185 sat/vB (median 24 sat/vB) — shows true clearing price</text>
+  <text x="68" y="587" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Block Audit Health (%): compares mined block vs expected mempool template to spot out-of-band accelerators</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

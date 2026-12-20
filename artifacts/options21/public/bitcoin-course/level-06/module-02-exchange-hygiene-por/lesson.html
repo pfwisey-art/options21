@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 02: Exchange Hygiene &amp; Proof of Reserves — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html" class="active">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Module 02</div>
+<div class="kicker">Level 6 · Module 02 · Counterparty Risk &amp; Operational Security</div>
+<h1>Exchange Hygiene &amp; <em>Proof of Reserves</em></h1>
+<p class="lede">"Not your keys, not your coins" is not a slogan — it is a balance-sheet reality. When Bitcoin sits on an exchange, you do not own Bitcoin; you hold an unsecured claim against a private company. Understanding Proof of Reserves, historical exchange failures, and account hardening separates survivors from cautionary tales.</p>
+<div class="meta">
+  <span class="accent">7 Modules · Module 02</span>
+  <span>Reading Time: 15 min</span>
+  <span>Security: Merkle PoR · FIDO2 · Whitelists</span>
+</div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Position every custody arrangement along the counterparty risk spectrum from exchange IOUs to sovereign multisig.</li>
+    <li>Explain Merkle-sum tree Proof of Reserves (PoR) and identify its critical off-chain liabilities blind spot.</li>
+    <li>Extract structural risk lessons from Mt. Gox (2014) and FTX (2022).</li>
+    <li>Implement professional account hygiene: hardware FIDO2 2FA, 24-hour withdrawal whitelists, and least-privilege API keys.</li>
+  </ul>
+</div>
+
+<section class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap">
+    <span><strong>Narrated Explainer:</strong> Exchange Hygiene and Proof of Reserves (720p · en-AU-WilliamNeural)</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read Video Transcript</summary>
+    <p>In Module 2 we examine the custody risk spectrum, explain how cryptographic Merkle-tree Proof of Reserves proves on-chain assets while leaving off-chain liabilities hidden, review the structural collapses of Mt. Gox and FTX, and build a layered account and API hardening checklist.</p>
+  </details>
+</section>
+<h2>1. Counterparty &amp; Solvency Risk: Why Exchange Balances Are IOUs</h2>
+<p>When you deposit AUD and buy 1.0 BTC on an exchange, the Bitcoin blockchain does not move a single satoshi into your name. The exchange simply updates a row in its internal SQL database crediting your user ID. In most jurisdictions, unless assets are legally segregated in a statutory trust or bankruptcy-remote custody structure, exchange customers rank as <strong>unsecured creditors</strong> if the platform becomes insolvent.</p>
+
+<figure>
+  <img src="diagrams/diag-01.png" alt="The Bitcoin Custody & Counterparty Risk Spectrum: From Unsecured Exchange IOUs to Sovereign Self-Custody.">
+  <figcaption>
+    <span><strong>Figure 1:</strong> The Bitcoin Custody & Counterparty Risk Spectrum: From Unsecured Exchange IOUs to Sovereign Self-Custody.</span>
+    <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>2. Merkle-Tree Proof of Reserves &amp; The Liabilities Blind Spot</h2>
+<p>Following the 2022 exchange collapses, several global exchanges (such as Kraken, OKX, and others) adopted cryptographic <strong>Proof of Reserves (PoR)</strong> audits. Using a <strong>Merkle-sum tree</strong>, the exchange hashes every customer's anonymised account ID and balance into leaf nodes that roll up into a single cryptographic root, then cryptographically signs messages from its cold-wallet UTXOs proving on-chain control of reserves exceeding the root sum.</p>
+<p>This is a genuine step forward — every user can verify their balance was included in the tree. However, Proof of Reserves alone has a <strong>fatal blind spot: off-chain liabilities</strong>. An exchange could borrow 20,000 BTC from an institutional lender for 24 hours to pass the snapshot block, pledge those same coins as collateral for an off-chain bank loan, or conceal negative-balance insider accounts. True solvency requires <em>Proof of Assets AND audited Proof of Liabilities</em> — which is why even the best PoR is only a hygiene floor, never a reason to park long-term wealth on an exchange.</p>
+
+<figure>
+  <img src="diagrams/diag-02.png" alt="Merkle-Tree Proof of Reserves Architecture & The Hidden Off-Chain Liabilities Blind Spot.">
+  <figcaption>
+    <span><strong>Figure 2:</strong> Merkle-Tree Proof of Reserves Architecture & The Hidden Off-Chain Liabilities Blind Spot.</span>
+    <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>3. Historical Post-Mortems: Mt. Gox (2014) vs FTX (2022)</h2>
+<p>Exchange failures recur across every Bitcoin cycle, typically through one of two mechanisms: <strong>technical compromise</strong> or <strong>fraudulent commingling</strong>. Mt. Gox, once handling ~70% of global Bitcoin volume, suffered years of silent private-key theft and sloppy accounting before halting withdrawals in February 2014 — locking creditors in Japanese civil rehabilitation for over a decade. FTX, by contrast, had slick branding and institutional backing, yet secretly funnelled billions in customer deposits to cover trading losses at its sister hedge fund, Alameda Research. In both cases, customers who withdrew Bitcoin to self-custody walked away completely unscathed.</p>
+
+<figure>
+  <img src="diagrams/diag-03.png" alt="Anatomy of Exchange Collapses: Mt. Gox (2014) vs FTX (2022) — Different Mechanisms, Same Creditor Outcome.">
+  <figcaption>
+    <span><strong>Figure 3:</strong> Anatomy of Exchange Collapses: Mt. Gox (2014) vs FTX (2022) — Different Mechanisms, Same Creditor Outcome.</span>
+    <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>4. Account, Withdrawal Whitelist &amp; API Key Hygiene</h2>
+<p>Even on a solvent exchange, poor personal security can wipe out an account in minutes. Australian mobile carriers have suffered repeated SIM-swap attacks, making <strong>SMS 2FA unacceptable</strong> for financial accounts. Harden every exchange account with four non-negotiable layers:</p>
+<ul>
+  <li><strong>FIDO2 / WebAuthn Hardware Keys:</strong> Register two physical security keys (e.g., YubiKey — primary plus fireproof backup). Unlike TOTP codes or SMS, FIDO2 keys cryptographically verify the exact domain name and defeat phishing pages.</li>
+  <li><strong>Withdrawal Address Whitelisting + Time-Lock:</strong> Pre-register only your hardware wallet's verified receive addresses and enable a 24–48 hour cooling-off lock before any new address can receive funds.</li>
+  <li><strong>Least-Privilege API Keys:</strong> For tax software (e.g., Koinly, CryptoTaxCalculator) or portfolio trackers, generate strictly <em>Read-Only</em> API keys. For automated bots, <strong>never enable withdrawal permissions</strong> and bind keys to a static IP allowlist.</li>
+  <li><strong>Working-Capital Cap:</strong> Keep no more than your active trading margin on any venue. Sweep spot buys and realised profits to cold storage on a calendar rule.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/diag-04.png" alt="Exchange Account & API Hardening Architecture: Four Layered Defences Against Compromise.">
+  <figcaption>
+    <span><strong>Figure 4:</strong> Exchange Account & API Hardening Architecture: Four Layered Defences Against Compromise.</span>
+    <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<blockquote class="callout warn"><p><strong>Red-Flag Early Warning Signs:</strong> Immediately withdraw to self-custody if an exchange announces unexplained "wallet maintenance" delays on BTC withdrawals, offers unsustainable high-APR "Bitcoin earn" yield, loses its banking rails without transparent communication, or delays audited financial disclosures.</p></blockquote>
+
+<div class="resources">
+  <a href="../cards/03-proof-of-reserves-audits.html"><small>Topic Card 03</small>Proof of Reserves Audits →</a>
+  <a href="../module-01-buying-first-sats/lesson.html"><small>Review Module 01</small>UTXO Batching &amp; Self-Custody →</a>
+  <a href="slides.pptx" download><small>Slide Deck</small>Download Module 02 Slides (.pptx)</a>
+</div>
+<nav class="pager" aria-label="Module Navigation"><a href="../module-01-buying-first-sats/lesson.html"><small>Previous Module</small>Module 01: Buying Your First Sats</a><a class="next" href="../module-03-trading-basics/lesson.html"><small>Next Module</small>Module 03: Trading Basics & Market Microstructure →</a></nav>
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

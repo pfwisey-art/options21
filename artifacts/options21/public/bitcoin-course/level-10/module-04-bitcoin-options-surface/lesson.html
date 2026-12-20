@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 04: The Bitcoin Options Surface — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="DVOL, BVIV, IBIT IV, 25-delta risk reversals, term structure inversion, and wings convexity.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 04</span>
+  </div>
+  <div class="kicker">Level 10 · Module 04 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 04: <em>The Bitcoin Options Surface</em></h1>
+  <p class="lede">DVOL, BVIV, IBIT IV, 25-delta risk reversals, term structure inversion, and wings convexity.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 04 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 04: The Bitcoin Options Surface</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 04 Video Transcript</summary>
+      <p>Module Four: The Bitcoin Options Surface. Professional options desks read volatility in three dimensions: level, skew, and term structure. Benchmarks like Deribit's DVOL, Volmex BVIV, and US-listed IBIT implied volatility quantify thirty-day expected movement. Unlike equities where downside puts almost always trade rich, Bitcoin's twenty-five-delta risk reversal flips positive during bull runs as traders chase upside call convexity.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Interpret Bitcoin's 30-day implied volatility benchmarks (Deribit DVOL, Volmex BVIV, and US-listed IBIT / CME IV).</li>
+      <li>Read 25-delta risk reversals (skew) and explain why Bitcoin skew flips call-rich during bull breakouts unlike equity markets.</li>
+      <li>Diagnose volatility term structure contango vs event-driven backwardation and design defined-risk calendar structures around macro catalysts.</li>
+      <li>Quantify wings convexity (25-delta butterfly) and the Variance Risk Premium (IV − RV) to avoid naked tail-risk blow-ups.</li>
+    </ul>
+  </div>
+
+  <h2>1. Bitcoin's Volatility Smile &amp; 25-Delta Skew Regimes</h2>
+  <p>In equity index options (like the S&amp;P 500 or ASX 200), downside out-of-the-money (OTM) puts almost always trade at a significantly higher implied volatility than equidistant OTM calls because institutions perpetually buy crash protection. Bitcoin's volatility surface behaves differently: it is <strong>two-sided and regime-switching</strong>.</p>
+  <p>Desks measure directional skew using the <strong>25-Delta Risk Reversal (25Δ RR)</strong>, defined as <code>IV(25Δ Call) − IV(25Δ Put)</code>. During fear regimes or macro liquidations, 25Δ RR plunges to <code>-8% to -15%</code> as desks bid aggressively for downside puts. During strong upside breakouts, however, traders and funds pile into upside OTM calls for convex exposure, flipping 25Δ RR sharply positive to <code>+5% to +12%</code>. Knowing which side of the smile is rich tells you whether to express directional views via call spreads, put spreads, or risk reversals.</p>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Bitcoin Implied Volatility Smile by Delta showing Call-Bid Bull Skew vs Put-Bid Fear Skew.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Bitcoin Implied Volatility Smile by Delta showing Call-Bid Bull Skew vs Put-Bid Fear Skew.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Volatility Term Structure: Contango vs Event Inversion</h2>
+  <p>Plotting at-the-money (ATM) implied volatility across 7-day, 14-day, 30-day, 90-day, and 180-day maturities reveals the <strong>volatility term structure</strong>. In calm, range-bound markets, the curve slopes gently upward in <strong>contango</strong> (e.g., 7D IV at 48% vs 90D IV at 64%) because longer horizons carry more uncertainty.</p>
+  <p>Ahead of major scheduled catalysts (US CPI, FOMC rate decisions, elections) or during active liquidation cascades, front-end 7-day implied volatility spikes above 90-day volatility, creating <strong>term structure backwardation (inversion)</strong>. Because front-end options price a discrete jump that collapses the instant the event passes, inversion creates high-edge calendar-spread opportunities: selling overpriced front-end event vol while buying steadier 30-to-60-day back-month vol.</p>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Bitcoin Options Volatility Term Structure comparing calm contango against macro-event front-end inversion.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Bitcoin Options Volatility Term Structure comparing calm contango against macro-event front-end inversion.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. Volatility Benchmarks: DVOL, BVIV &amp; IBIT IV</h2>
+  <p>Institutional desks triangulate across three volatility surfaces rather than relying on one feed:</p>
+  <ul>
+    <li><strong>DVOL (Deribit Volatility Index):</strong> The 24/7 crypto-native 30-day forward implied volatility benchmark derived from Deribit's deep BTC option books, directly tradeable via DVOL futures.</li>
+    <li><strong>BVIV (Volmex):</strong> A model-free, VIX-style 30-day variance index aggregating quotes across multiple exchanges to filter single-venue distortions.</li>
+    <li><strong>IBIT &amp; CME Options IV (TradFi Surface):</strong> Regulated US-listed equity options on BlackRock's IBIT and CME Bitcoin futures options. Because US wealth advisers and income ETFs systematically overwrite calls on IBIT, TradFi upside skew often trades differently from Deribit — creating cross-surface volatility arbitrage spreads.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="Comparison of Bitcoin Implied Volatility Benchmarks: Deribit DVOL, Volmex BVIV, and US TradFi IBIT/CME IV.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> Comparison of Bitcoin Implied Volatility Benchmarks: Deribit DVOL, Volmex BVIV, and US TradFi IBIT/CME IV.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Wings Convexity (Butterfly) &amp; Variance Risk Premium</h2>
+  <p>Two final surface metrics protect options traders from fatal sizing mistakes. First, the <strong>25-Delta Butterfly (Fly)</strong> — <code>0.5 × (IV_25C + IV_25P) − IV_ATM</code> — measures how expensive the outer wings are relative to ATM options. High butterfly readings (+5% to +8%) signal that the market is pricing fat-tail jumps; low readings (+1% to +2%) indicate complacent wings where cheap convexity can be bought.</p>
+  <p>Second, the <strong>Variance Risk Premium (VRP = 30D IV − 30D Realised Vol)</strong> measures whether options are systematically overpriced relative to actual daily movement. In Bitcoin, VRP averages +6 to +12 vol points over long horizons, rewarding disciplined, <em>defined-risk</em> option sellers — while mercilessly punishing anyone who sells naked 10-delta wings during a 5-sigma weekend gap.</p>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="25-Delta Butterfly (Wings Convexity) and Variance Risk Premium (IV minus RV) framework.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> 25-Delta Butterfly (Wings Convexity) and Variance Risk Premium (IV minus RV) framework.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> Ahead of a US FOMC decision, BTC 7-day ATM IV spikes to 76% while 30-day DVOL is 58%, 30-day Realised Vol is 40%, and 25Δ Risk Reversal is +7.0%. What is the surface telling you, and what defined-risk structure fits best?</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>The surface shows (1) steep front-end term-structure inversion pricing a major FOMC shock, (2) a wide +18 pt Variance Risk Premium (58% IV vs 40% RV), and (3) expensive upside calls (+7% call skew). A defined-risk call calendar spread (selling the rich 7D 25Δ call and buying the 30D 25Δ call) harvests both the post-FOMC front-end vol crush and elevated upside call skew without taking naked tail risk.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-03-perpetual-funding-blowups/lesson.html"><small>← Previous Module</small>Module 03: Perpetual Funding &amp; Delta-Neutral Blow-Ups</a>
+    <a class="next" href="../module-05-dealer-positioning-gex/lesson.html"><small>Next Module →</small>Module 05: Dealer &amp; Market-Maker Positioning</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

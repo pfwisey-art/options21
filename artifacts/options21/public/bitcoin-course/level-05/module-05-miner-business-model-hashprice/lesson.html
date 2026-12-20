@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 05: Miner Business Model, Hashprice & Public Miners | Level 5 Bitcoin Course</title>
+<meta name="description" content="How professional miners model USD/PH/day hashprice, break-even power cost, fleet depreciation, and public-miner strategies — including Australian-founded IREN.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 05</span>
+  </div>
+  <div class="kicker">Level 5 · Module 05 · Industrial Mining Economics</div>
+  <h1>Module 05: <em>Miner Business Model, Hashprice & Public Miners</em></h1>
+  <p class="lede">How professional miners model USD/PH/day hashprice, break-even power cost, fleet depreciation, and public-miner strategies — including Australian-founded IREN.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 05 of 10</span>
+    <span>Reading time: ~15 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Derive USD/PH/day and BTC/PH/day hashprice from BTC price, network hashrate, block subsidy, and fees.</li><li>Compute exact break-even electricity cost ($/kWh) for any ASIC fleet efficiency.</li><li>Contrast public miner strategies across MARA, RIOT, CLSK, and Sydney-founded IREN.</li><li>Build a complete monthly miner P&amp;L waterfall including pool fees, power, hosting/O&amp;M, and depreciation.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 05 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module five: Miner Business Models, Hashprice, and Public Miners. Every professional miner manages one core revenue metric: hashprice, measured in US dollars or Bitcoin earned per petahash per day. Hashprice rises with Bitcoin's price and transaction fees, and falls with network difficulty and halvings. Dividing hashprice by your fleet's Joules per Terahash times twenty-four hours yields your exact break-even electricity cost in dollars per kilowatt hour. Publicly listed miners such as Marathon, Riot, CleanSpark, and Sydney-founded IREN illustrate contrasting strategies — from leveraged Bitcoin treasury hoarding to selling daily production to fund renewable sites and AI data centres. Above all, true profitability requires deducting pool fees, hosting, and hardware depreciation, not just electricity.</p>
+    </details>
+  </section>
+
+  
+<h2>1. Hashprice: The North-Star Revenue Metric</h2>
+<p>Coined by Luxor Technologies, <strong>Hashprice</strong> measures the expected daily revenue earned by one unit of hashrate — expressed as <strong>USD/PH/day</strong> (or USD/TH/day) and <strong>BTC/PH/day</strong>:</p>
+<pre><code>BTC/PH/day = (1 PH/s / Network_Hashrate_PH) * 144 * (Block_Subsidy + Avg_Tx_Fees)
+USD/PH/day = BTC/PH/day * BTC_Spot_Price</code></pre>
+<p><strong>Worked Mainnet Example:</strong> Suppose network hashrate is <code>750 EH/s</code> (750,000 PH/s), block subsidy is <code>3.125 BTC</code>, average fees are <code>0.125 BTC/block</code> (total 3.25 BTC/block), and BTC trades at <code>$95,000</code>:</p>
+<ul>
+  <li><code>BTC/PH/day = (1 / 750,000) &times; 144 &times; 3.25 = 0.000624 BTC/PH/day</code></li>
+  <li><code>USD/PH/day = 0.000624 &times; $95,000 = $59.28 / PH / day</code></li>
+</ul>
+<p>Notice the relentless structural pressure: BTC/PH/day trends downward over time as global difficulty climbs and subsidies halve. Only rising BTC prices or sustained fee spikes offset that decline in USD terms.</p>
+<figure>
+  <img src="diagrams/fig1-hashprice-anatomy.png" alt="Hashprice anatomy: the four variables governing daily revenue per PH/s.">
+  <figcaption>
+    <span><strong>Figure 5.1:</strong> Hashprice anatomy: the four variables governing daily revenue per PH/s.</span>
+    <span class="fig-links"><a href="diagrams/fig1-hashprice-anatomy.svg" target="_blank">SVG</a><a href="diagrams/fig1-hashprice-anatomy.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Break-Even Electricity Cost ($/kWh)</h2>
+<p>A miner's short-run shut-off price is the electricity rate where daily energy cost equals daily hashprice revenue (before fixed hosting or capex):</p>
+<pre><code>Break-Even $/kWh = Hashprice ($/PH/day) / (Fleet_Efficiency_J_per_TH * 24)</code></pre>
+<p>At <code>$55/PH/day</code> hashprice, a <code>13.5 J/TH</code> S21 XP breaks even on raw power at <code>55 / (13.5 &times; 24) = $0.170/kWh</code>, giving huge breathing room at a $0.05/kWh industrial tariff. By contrast, an older <code>29.5 J/TH</code> S19 Pro breaks even at just <code>$0.078/kWh</code> — and once hosting, pool fees, and PUE are added, it is underwater almost everywhere except stranded sub-$0.04/kWh power.</p>
+<figure>
+  <img src="diagrams/fig2-breakeven-power-matrix.png" alt="Break-even electricity cost matrix ($/kWh) across fleet J/TH and hashprice.">
+  <figcaption>
+    <span><strong>Figure 5.2:</strong> Break-even electricity cost matrix ($/kWh) across fleet J/TH and hashprice.</span>
+    <span class="fig-links"><a href="diagrams/fig2-breakeven-power-matrix.svg" target="_blank">SVG</a><a href="diagrams/fig2-breakeven-power-matrix.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>3. Public Bitcoin Miners: Strategy Divergence</h2>
+<p>Publicly traded miners on NASDAQ give investors equity exposure to Bitcoin mining, yet their business models differ dramatically across power ownership, treasury policy, and capital structure:</p>
+<ul>
+  <li><strong>MARA Holdings (NASDAQ: MARA):</strong> Historically asset-light hosting transitioning toward owned sites; maintains a large corporate BTC treasury ("HODL") funded partly via convertible debt and equity issuance.</li>
+  <li><strong>Riot Platforms (NASDAQ: RIOT):</strong> Vertically integrated mega-sites in Texas (Rockdale, Corsicana) with long-term fixed-price ERCOT power contracts; generates tens of millions in power-curtailment credits during summer heatwaves.</li>
+  <li><strong>CleanSpark (NASDAQ: CLSK):</strong> Focuses on acquiring distressed turnkey sites across the US South/Midwest and running one of the lowest-J/TH self-mining fleets in the sector.</li>
+  <li><strong>IREN — formerly Iris Energy (NASDAQ: IREN):</strong> <em>Founded in Sydney, Australia</em> by brothers Daniel and Will Roberts. Owns 100% renewable-powered sites in British Columbia and Texas, avoids speculative BTC balance-sheet leverage by selling daily BTC production to fund growth, and monetises its grid interconnects across both Bitcoin mining and AI/HPC GPU data centres.</li>
+</ul>
+<figure>
+  <img src="diagrams/fig3-public-miner-economics.png" alt="Public miner business models: MARA, RIOT, CLSK, and Sydney-founded IREN.">
+  <figcaption>
+    <span><strong>Figure 5.3:</strong> Public miner business models: MARA, RIOT, CLSK, and Sydney-founded IREN.</span>
+    <span class="fig-links"><a href="diagrams/fig3-public-miner-economics.svg" target="_blank">SVG</a><a href="diagrams/fig3-public-miner-economics.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. True Miner P&amp;L: Beware "Energy Margin" Illusions</h2>
+<p>Many promotional mining pitches quote only <em>gross energy margin</em> (Revenue minus Electricity). A disciplined operator builds a full P&amp;L waterfall per PH/s: deducting pool fees (1–2%), facility PUE multiplier (1.05–1.15&times;), site O&amp;M/staffing, insurance, and — crucially — <strong>straight-line ASIC depreciation</strong> over 30–36 months. If your ASICs cost $15/TH ($15,000 per PH/s), depreciation alone is <strong>$417/PH/month</strong>. Always compare mining's risk-adjusted BTC return against simply buying spot BTC directly.</p>
+<figure>
+  <img src="diagrams/fig4-miner-pnl-waterfall.png" alt="Monthly miner P&L waterfall per 1 PH/s from gross revenue to net EBIT.">
+  <figcaption>
+    <span><strong>Figure 5.4:</strong> Monthly miner P&L waterfall per 1 PH/s from gross revenue to net EBIT.</span>
+    <span class="fig-links"><a href="diagrams/fig4-miner-pnl-waterfall.svg" target="_blank">SVG</a><a href="diagrams/fig4-miner-pnl-waterfall.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout au">
+  <p><strong>Australian Retail Reality Check:</strong> Standard Australian residential tariffs ($0.28–$0.40 AUD/kWh, or ~$0.18–$0.26 USD/kWh) make home ASIC mining uneconomic unless you are monetising zero-export surplus rooftop solar or repurposing 100% of the exhaust heat for space/water heating. Commercial Australian miners must secure wholesale behind-the-meter renewables or curtailed NEM/SWIS power.</p>
+</blockquote>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>At a hashprice of $48/PH/day, what is the raw electricity break-even cost ($/kWh) for a 17.5 J/TH Antminer S21 fleet (ignoring pool fees and PUE)?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p><code>Break-Even $/kWh = 48 / (17.5 &times; 24) = 48 / 420 = $0.1143/kWh</code>. After adding a 1.5% pool fee and 1.10 PUE overhead, effective wall-power break-even drops to roughly <code>$0.102/kWh</code>.</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 05 Slides (PPTX)</a>
+    <a href="../cards/05-hashprice-breakeven.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-04-mining-hardware/lesson.html"><small>Previous Module</small>&larr; Module 04: Mining Hardware</a>
+    <a class="next" href="../module-06-mining-pools/lesson.html"><small>Next Module</small>Module 06: Mining Pools & Stratum v2 &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

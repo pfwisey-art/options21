@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 07: Limits and Pitfalls of On-Chain Analysis | Options21 Bitcoin Course</title>
+<meta name="description" content="Spot ETFs, Omnibus Custodians, Lightning Opacity, Cold-Wallet Shuffles, Look-Ahead Bias & Small-Sample Overfitting">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Module 07: Limits and Pitfalls of On-Chain Analysis</span>
+  </div>
+  <div class="kicker">Level 7 · Module 07 of 07 · On-Chain Analysis</div>
+  <h1>Module 07: <em>Limits and Pitfalls of On-Chain Analysis</em></h1>
+  <p class="lede">Spot ETFs, Omnibus Custodians, Lightning Opacity, Cold-Wallet Shuffles, Look-Ahead Bias & Small-Sample Overfitting</p>
+
+  <div class="meta">
+    <span class="accent">26 min read</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>7-Slide Deck (PPTX)</span>
+    <span>Narrated Explainer Video</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 07 Narrated Explainer · en-AU-WilliamNeural</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Welcome to Module 7: Limits and Pitfalls of On-Chain Analysis. Every serious analyst knows where their tools go blind. Today, a substantial share of Bitcoin turnover occurs off-chain inside spot ETFs, omnibus exchange ledgers, prime custodians, and Lightning Network payment channels. In this closing module, we examine how off-chain migration dampens traditional Realised Cap and velocity signals, why internal exchange cold-wallet migrations routinely trigger false whale-alert panics, and why fitting complex models to just four historical Bitcoin cycles invites severe overfitting and look-ahead bias. You will finish Level 7 with a disciplined, Bayesian verification framework that uses on-chain data for what it does best—without mistaking it for a crystal ball.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Quantify how spot Bitcoin ETFs, omnibus exchanges, and prime custodians shift trading turnover off Layer-1.</li><li>Explain why Lightning Network routed payments are invisible to Layer-1 velocity and address metrics.</li><li>Apply a 3-step verification checklist to filter false whale alerts caused by internal exchange cold-wallet shuffles.</li><li>Guard against look-ahead bias, retroactive cluster drift, and small-sample overfitting across only four cycles.</li></ul>
+  </section>
+
+  
+<h2>1. Off-Chain Migration: Spot ETFs &amp; Omnibus Custodians</h2>
+<p>In Bitcoin's first decade (2009–2019), a high proportion of economic ownership changes touched the Layer-1 blockchain. Today, that assumption no longer holds. Over one million BTC sit inside US and global spot Bitcoin ETFs (including BlackRock's IBIT, Fidelity's FBTC, and Australian ASX-listed ETFs such as Monochrome IBTC and Global X EBTC), while millions more reside on omnibus centralised exchange and prime-custody ledgers.</p>
+<figure>
+  <img src="diagrams/diag-01.png" alt="Off-Chain Migration — how Spot ETFs, omnibus custodians, and CEX internal ledgers blind raw Layer-1 metrics.">
+  <figcaption>
+    <span><strong>Figure 07.1:</strong> Off-Chain Migration — how Spot ETFs, omnibus custodians, and CEX internal ledgers blind raw Layer-1 metrics.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>This structural shift creates four concrete blind spots that every Level 7 analyst must account for:</p>
+<ul>
+  <li><strong>Secondary ETF Trading Is Invisible On-Chain:</strong> Billions of dollars of IBIT or ASX:IBTC shares can change hands between buyers and sellers on NASDAQ or the ASX in a single day with <em>zero</em> Layer-1 UTXOs moving. Only net T+1 creation or redemption baskets trigger on-chain custodian settlement.</li>
+  <li><strong>Realised Cap Lags True Economic Cost Basis:</strong> If 50,000 BTC of ETF shares rotate from $45k buyers to $90k buyers inside an omnibus Coinbase Prime vault without moving on-chain, Layer-1 Realised Cap never records the $45k → $90k cost-basis step-up.</li>
+  <li><strong>"Exchange Balance" Distortions:</strong> Moving BTC out of Coinbase's retail exchange cluster into Coinbase Custody's ETF vault shows up on naive charts as an "exchange outflow", even though the coins simply moved from one institutional custodian to another rather than into retail self-custody.</li>
+  <li><strong>Adaptation:</strong> Blend Layer-1 on-chain data with daily published ETF net creation/redemption flows and spot exchange Cumulative Volume Delta (CVD) to see the full picture.</li>
+</ul>
+
+<h2>2. Lightning Network Opacity &amp; Layer-2 Scaling</h2>
+<p>As Bitcoin matures into a multi-layered monetary network, everyday retail payments increasingly migrate off Layer-1 onto the <strong>Lightning Network</strong> (and federated eCash mints). Understanding what Layer-1 can and cannot see prevents misreading long-term adoption:</p>
+<figure>
+  <img src="diagrams/diag-02.png" alt="Lightning Network Opacity — Layer-1 channel opens/closes vs millions of invisible off-chain routed payments.">
+  <figcaption>
+    <span><strong>Figure 07.2:</strong> Lightning Network Opacity — Layer-1 channel opens/closes vs millions of invisible off-chain routed payments.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Layer-1 records only the initial 2-of-2 multisig <em>channel open</em> and the eventual <em>channel close</em> (or splice). Every routed HTLC payment in between — whether 50 payments or 500,000 payments — happens peer-to-peer with onion encryption and leaves zero footprint on the blockchain. Consequently, a flat or declining Layer-1 daily transaction count does <em>not</em> mean Bitcoin commerce is shrinking; it reflects Layer-1 specialising as a high-value final settlement rail, making USD settlement volume and the <strong>Fee Ratio Multiple (FRM)</strong> far more relevant than raw transaction count.</p>
+
+<h2>3. False-Signal Anatomy: Exchange Cold-Wallet Shuffles</h2>
+<p>Few things destroy retail discipline faster than reacting to automated "Whale Alert" posts screaming <em>"80,000 BTC just moved from an unknown wallet!"</em> More often than not, these dramatic spikes are routine custodian security hygiene:</p>
+<figure>
+  <img src="diagrams/diag-03.png" alt="False-Signal Anatomy — how exchange internal cold-wallet shuffles fool social-media whale-alert bots.">
+  <figcaption>
+    <span><strong>Figure 07.3:</strong> False-Signal Anatomy — how exchange internal cold-wallet shuffles fool social-media whale-alert bots.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Whenever a major exchange migrates reserves from older P2SH multisig vaults to modern Native SegWit or Taproot vaults, raw Coin Days Destroyed, raw SOPR, and raw transaction volume explode upward. Yet <strong>not a single satoshi was sold</strong>. Before acting on any large on-chain movement, run the <strong>Three-Step Verification Checklist</strong>:</p>
+<ol>
+  <li><strong>Check Entity-Adjusted Net Flows:</strong> Did BTC actually flow <em>into</em> a tagged exchange deposit cluster, or did it move between two cold vaults?</li>
+  <li><strong>Inspect Script Types &amp; Custodian Notices:</strong> Check Mempool.space (e.g., P2SH → P2WSH migration) and official exchange maintenance announcements.</li>
+  <li><strong>Wait for Daily Close Confirmation:</strong> Never alter a long-term portfolio over a single 10-minute block.</li>
+</ol>
+
+<h2>4. Statistical Pitfalls: N = 4 Cycles &amp; Look-Ahead Bias</h2>
+<p>Finally, every quantitative analyst must confront an uncomfortable statistical truth: Bitcoin has existed for only <strong>four complete halving cycles</strong> (2011, 2013, 2017, 2021–2025). In statistics, <code>N = 4</code> is an extraordinarily tiny sample size.</p>
+<figure>
+  <img src="diagrams/diag-04.png" alt="Statistical Pitfalls — the N = 4 cycle sample problem, look-ahead bias, and disciplined epistemic hygiene.">
+  <figcaption>
+    <span><strong>Figure 07.4:</strong> Statistical Pitfalls — the N = 4 cycle sample problem, look-ahead bias, and disciplined epistemic hygiene.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ul>
+  <li><strong>Small-Sample Overfitting:</strong> Give any analyst a Python notebook and 100 on-chain oscillators, and they can effortlessly craft a composite rule that "perfectly nailed" the exact week of the 2013, 2017, and 2021 tops. Out-of-sample, heavily curve-fitted models almost always break — just as exact dollar-target models (such as rigid Stock-to-Flow price projections) broke in 2021–2022.</li>
+  <li><strong>Look-Ahead Bias in Entity Labels:</strong> Backtesting a 2018 exchange-flow strategy using 2026 clustered labels uses future information that was unavailable in real time.</li>
+  <li><strong>Disciplined Epistemic Hygiene:</strong> Favour simple, first-principles accounting ratios (Realised Price, MVRV, STH-SOPR, Puell Multiple) over complex black-box composites. Operate in <em>broad probability zones</em> rather than single-dollar targets, log your weekly macro briefs prospectively with dates, and size positions assuming any indicator can stay "wrong" for months during exogenous liquidity shocks.</li>
+</ul>
+
+<blockquote class="callout au">
+  <p><strong>Australian Perspective (AFSL 247412):</strong> Whether you are managing a personal Bitcoin allocation or reviewing SMSF investment strategy documentation in Perth, treating on-chain metrics as a <em>probabilistic risk-management compass</em> — never a guaranteed timing oracle — is the cornerstone of prudent decision-making.</p>
+</blockquote>
+
+<div class="worked-check">
+  <h4>Self-Check Question</h4>
+  <p>An analyst builds a 9-indicator machine-learning model that achieves a 98% backtested accuracy predicting the 2013, 2017, and 2021 Bitcoin tops using current 2026 entity-adjusted exchange-flow data. Identify TWO major statistical flaws in this backtest.</p>
+  <details class="check-ans">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <p><strong>1. Severe small-sample overfitting:</strong> Fitting 9 parameters to only 3–4 historical cycle tops leaves almost zero degrees of freedom, guaranteeing fragile out-of-sample performance.<br>
+    <strong>2. Look-ahead bias:</strong> Using 2026 entity-adjusted exchange labels to backtest 2013–2021 relies on wallet identifications discovered years after those trades would have been executed.</p>
+  </details>
+</div>
+
+
+  <h2>Module 07 Resources &amp; Downloads</h2>
+  <div class="resources">
+    <a href="slides.pptx" download><small>PowerPoint Deck · 7 Slides + Notes</small><strong>Download Module 07 slides.pptx</strong></a>
+    <a href="../index.html#metrics"><small>Master Reference</small><strong>21-Metric On-Chain Reference Table</strong></a>
+    <a href="../cards/index.html"><small>10-Point Deep Dives</small><strong>Explore All 12 Topic Cards</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Interactive Lab</small><strong>Launch 10-Metric Cycle Dashboard</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a href="../module-06-onchain-and-derivatives/lesson.html"><small>← Previous</small><strong>Module 06: Combining On-Chain with Derivatives</strong></a>
+    <a class="next" href="../cards/index.html"><small>Next →</small><strong>10-Point Topic Cards Hub</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

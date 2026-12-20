@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 05: Hedging Bitcoin Exposure | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="Protecting downside with protective puts, zero-cost collars, and CME/perpetual futures short hedges—balancing carry cost, margin safety, and dynamic triggers.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Module 05: Hedging Bitcoin Exposure</span>
+  </div>
+  <div class="kicker">Level 8: Bitcoin in Investment Portfolios · Module 05 of 10</div>
+  <h1>Module 05: <em>Hedging Bitcoin Exposure</em></h1>
+  <p class="lede">Protecting downside with protective puts, zero-cost collars, and CME/perpetual futures short hedges—balancing carry cost, margin safety, and dynamic triggers.</p>
+  <div class="meta">
+    <span class="accent">Est. 75–90 mins</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer Video</span>
+    <span>Downloadable Slide Deck</span>
+    <span>Australian &amp; Global Lens</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Compare the payoff profile and annualised premium drag of protective puts versus zero-cost collars.</li><li>Explain how CME futures basis and perpetual swap funding turn short delta hedges into positive carry during bullish contango.</li><li>Size collateral buffers (≥3x initial margin) to prevent short-hedge liquidation during violent upward squeezes.</li><li>Distinguish static, event-driven, and dynamic regime-triggered hedging frameworks.</li></ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 05 Narrated Explainer · 720p H.264/AAC · Australian Voice</span>
+      <a href="slides.pptx" download>Download Slide Deck (slides.pptx)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Transcript</summary>
+      <p>Module Five: Hedging Bitcoin Exposure. Sometimes you want to protect a large Bitcoin position ahead of a known liquidity event or tax year change without selling spot and triggering capital gains tax. A protective put creates an exact downside floor, but because Bitcoin's implied volatility is high, rolling puts continuously can bleed ten to fifteen percent a year. A zero-cost collar solves the cash cost by selling an upside call to fund the put. Alternatively, shorting CME Bitcoin futures or perpetual swaps creates a clean linear delta hedge. In normal bull-market contango, short hedgers actually earn positive basis or funding carry—though carry flips negative in deep bear markets. Maintain at least three times initial margin to survive violent thirty percent short squeezes, and remember: the simplest, cheapest hedge for most investors is simply right-sizing your spot allocation in the first place. General information only, AFSL 247412.</p>
+    </details>
+  </div>
+
+  
+  <h2>1. When Hedging Makes Sense (and When Right-Sizing Beats Hedging)</h2>
+  <p>The first rule of Bitcoin risk management is brutally simple: <strong>the cheapest, cleanest hedge is holding a smaller spot position</strong>. If you cannot sleep through a -50% drawdown on a 15% Bitcoin allocation, cutting to 7.5% costs zero ongoing option premium and carries zero counterparty margin risk. Hedging with derivatives becomes genuinely valuable only in three specific institutional or personal situations:</p>
+  <ol>
+    <li><strong>Tax-Locked Positions:</strong> You hold low-cost-basis Bitcoin in a taxable Australian account and want temporary downside protection (e.g., 3–6 months) without triggering a massive immediate CGT event—though note you must confirm with a registered tax agent that your derivative hedge does not fall foul of ATO wash-sale or constructive-disposal rules.</li>
+    <li><strong>Known Near-Term Liquidity Events:</strong> You plan to fund a property settlement, tax bill, or SMSF pension commencement within 90–180 days and want to lock in a minimum AUD value floor.</li>
+    <li><strong>Tactical Macro Regime Protection:</strong> Implied volatility is unusually cheap (e.g., &lt;45% IV) ahead of a major macro catalyst, making outright downside convexity attractively priced.</li>
+  </ol>
+
+  <h2>2. Protective Puts vs Zero-Cost Collars</h2>
+  <p>A <strong>Protective Put</strong> pairs 1.0 BTC of spot exposure with a long OTM put option (e.g., 15% below spot). Your downside is strictly floored at the put strike minus the premium paid, while your upside remains completely uncapped. The problem is cost: at 60%–70% implied volatility, rolling 3-month 15%-OTM puts continuously can cost <strong>12% to 18% per year</strong>—a crippling drag in flat or mildly bullish markets.</p>
+  <p>A <strong>Zero-Cost Collar</strong> eliminates the upfront cash bleed by simultaneously buying the protective put (e.g., US$85,000 strike) and selling an upside OTM call (e.g., US$128,000 strike) for the exact same premium. Because Bitcoin call skew is often positive during bull markets (calls trade rich relative to puts), hedgers can frequently finance an attractive -15% floor while still leaving +25% to +35% of upside room.</p>
+
+  <figure>
+    <img src="diagrams/diag-01.png" alt="Protective put versus zero-cost collar payoff diagram on spot Bitcoin">
+    <figcaption>
+      <span><strong>Figure 5.1:</strong> Comparing a paid protective put (uncapped upside, high cash premium) against a zero-cost collar (zero cash outlay, hard floor at US$85k, capped upside at US$128k).</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg">SVG</a> · <a href="diagrams/diag-01.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. CME Futures &amp; Perpetual Swap Short Delta Hedges</h2>
+  <p>Rather than paying option time decay (theta), institutional desks often hedge linear delta exposure by shorting <strong>CME Bitcoin Futures</strong> (regulated US exchange, 5 BTC standard or 0.1 BTC Micro MBT contracts) or <strong>Perpetual Swaps</strong>. Every 1.0 BTC short neutralises 1.0 BTC of spot price movement. Crucially, the carry cost of a short futures/perpetual hedge flips depending on market regime:</p>
+  <ul>
+    <li><strong>Bull Market Contango (Positive Basis / Funding):</strong> Leveraged longs pay a premium to hold futures above spot. Short hedgers <em>earn</em> +8% to +25% annualised basis/funding carry—literally getting paid to be hedged!</li>
+    <li><strong>Bear Market Backwardation (Negative Basis / Funding):</strong> Sentiment turns fearful and futures trade below spot. Short hedgers must <em>pay</em> -4% to -10% annualised carry to maintain protection.</li>
+  </ul>
+
+  <figure>
+    <img src="diagrams/diag-02.png" alt="CME futures basis and perpetual swap funding carry earned or paid by short hedgers across four market regimes">
+    <figcaption>
+      <span><strong>Figure 5.2:</strong> Short futures and perpetual hedges earn attractive positive carry during bullish contango, but become a net cost during deep bear backwardation.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg">SVG</a> · <a href="diagrams/diag-02.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout warn">
+    <p><strong>Margin Squeeze Hazard:</strong> Even if your spot Bitcoin is sitting safely in cold storage, a short futures position on CME or Deribit requires USD/margin collateral at the clearing house. If Bitcoin surges +35% in a single week, your short hedge suffers an immediate mark-to-market loss and will be <strong>liquidated</strong> unless you hold ≥3x initial margin liquidity ready at the futures broker. Never run thin margin on a short hedge.</p>
+  </blockquote>
+
+  <h2>4. Dynamic vs Static Hedging &amp; Cost Trade-Offs</h2>
+  <p>Always-on ("static") option hedges dramatically reduce maximum drawdown but erode multi-year compounding through relentless premium decay. <strong>Dynamic hedging</strong> activates protection only when objective rules trigger—for instance, buying 90-day puts when 30-day IV drops below 45% (cheap insurance), or placing a 50% CME short hedge when price closes below the 200-day moving average with deteriorating macro liquidity. Dynamic rules cut annualised drag from ~14% down to ~3%–4%, at the trade-off of whipsaw execution risk.</p>
+
+  <figure>
+    <img src="diagrams/diag-03.png" alt="Historical max drawdown versus annualised bull-market compounding drag across five hedging approaches">
+    <figcaption>
+      <span><strong>Figure 5.3:</strong> Every hedge trades drawdown reduction against ongoing bull-market compounding drag. Static rolling puts carry the highest perpetual cost.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg">SVG</a> · <a href="diagrams/diag-03.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <figure>
+    <img src="diagrams/diag-04.png" alt="Dynamic versus static hedging decision architecture and collateral guardrails">
+    <figcaption>
+      <span><strong>Figure 5.4:</strong> Matching static, event-based, and dynamic regime hedges to specific portfolio mandates, backed by strict collateral guardrails.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg">SVG</a> · <a href="diagrams/diag-04.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <div class="worked-check">
+    <h4>Worked Example: Zero-Cost Collar on 2.0 BTC (Spot = US$100,000)</h4>
+    <p>An investor holds 2.0 BTC (US$200,000) and wants a 90-day floor ahead of a property deposit without selling spot. They buy two 90-day US$85,000 puts for US$5,200 each (US$10,400 debit) and simultaneously sell two 90-day US$130,000 calls for US$5,200 each (US$10,400 credit). Net cash outlay: <strong>US$0</strong>. Worst-case value at expiry is locked at <strong>US$170,000</strong> (-15%), while upside remains open up to <strong>US$260,000</strong> (+30%).</p>
+  </div>
+
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Presentation</small><strong>Download Module 05 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards Hub</strong></a>
+    <a href="../tools/btc-portfolio-backtester.html"><small>Interactive Tool</small><strong>2017–2026 Portfolio Backtester</strong></a>
+    <a href="../tools/position-sizing-kelly-calculator.html"><small>Interactive Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a class="prev" href="../module-04-accumulation-strategies/lesson.html"><small>Previous</small><strong>Module 04: Accumulation Strategies</strong></a>
+    <a class="next" href="../module-06-vehicles-wrappers-yield-risk/lesson.html"><small>Next</small><strong>Module 06: Vehicles, Wrappers & Yield Counterparty Risk</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All content in Level 8 of the Options21 Bitcoin Course is prepared for general educational and informational purposes only. It does not constitute personal financial product advice, tax advice, superannuation advice, or a recommendation to buy, sell, hold, or hedge Bitcoin or any financial product. It does not take into account your objectives, financial situation, or needs. Past performance and historical backtests (2017–2026) are illustrative only and are not reliable indicators of future results. Before making any investment, SMSF, or tax decision, consider the appropriateness of the information and seek licensed personal financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: Bitcoin in Investment Portfolios</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

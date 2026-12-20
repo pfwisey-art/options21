@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2: Keypair and Address Derivation | Level 2 Assessment | Options21 Bitcoin Course</title>
+<meta name="description" content="Level 2 worked assessment lab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <a href="index.html">Assessment</a> <span>/</span>
+    <span>Lab 2</span>
+  </div>
+  <div class="kicker">Level 2 · Assessment Lab 2 of 3</div>
+  <h1>Lab 2: <em>Keypair &amp; Address Derivation</em></h1>
+  <p class="lede">From a toy educational scalar to a secp256k1 public key, HASH160 and every common address format.</p>
+  <div class="resources"><a href="scripts/lab2_keypair_address_derivation.py" download>Download lab2_keypair_address_derivation.py</a><a href="index.html">Back to Assessment</a><a href="../module-02-public-key-cryptography/lesson.html">Review Module 2</a><a href="../module-03-addresses/lesson.html">Review Module 3</a></div>
+  <blockquote class="callout warn"><strong>Toy keys only.</strong> This lab uses tiny, publicly known scalars such as k = 7 (allowed range 1–999). Anyone can compute these private keys, so never send bitcoin to the derived addresses. Never paste a real private key, seed phrase or wallet backup into any script or website.</blockquote>
+  <p>Run <code>python3 lab2_keypair_address_derivation.py</code> for k = 7, or pass another toy scalar, e.g. <code>python3 lab2_keypair_address_derivation.py 1</code>. The script uses only the standard library and optionally cross-checks against the <code>ecdsa</code> package if it is installed.</p>
+
+  <h2>Step 1 — Public Key K = k·G</h2>
+  <p>Using double-and-add, compute 7G = 4G + 2G + G. For k = 7:</p>
+<pre><code>x = 5cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc
+y = 6aebca40ba255960a3178d6d861a54dba813d0b813fde7b5a5082628087264da   (even)</code></pre>
+
+  <h2>Step 2 — Serialise the Public Key</h2>
+<pre><code>compressed   = 02 ‖ x = 025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc
+uncompressed = 04 ‖ x ‖ y
+             = 045cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc
+               6aebca40ba255960a3178d6d861a54dba813d0b813fde7b5a5082628087264da</code></pre>
+  <p>The prefix is <code>02</code> because y is even (<code>03</code> if odd).</p>
+
+  <h2>Step 3 — HASH160</h2>
+<pre><code>HASH160(compressed pubkey) = RIPEMD-160(SHA-256(pubkey)) = 5dedfbf9ea599dd4e3ca6a80b333c472fd0b3f69</code></pre>
+
+  <h2>Step 4 — Addresses</h2>
+  <table>
+  <thead><tr><th>Format</th><th>Construction</th><th>Result for toy k = 7</th></tr></thead>
+  <tbody>
+  <tr><td>P2PKH (compressed key)</td><td>Base58Check(0x00 ‖ HASH160(compressed))</td><td><code>19ZewH8Kk1PDbSNdJ97FP4EiCjTRaZMZQA</code></td></tr>
+  <tr><td>P2PKH (uncompressed key)</td><td>Base58Check(0x00 ‖ HASH160(uncompressed))</td><td><code>1BYbgHpSKQCtMrQfwN6b6n5S718EJkEJ41</code></td></tr>
+  <tr><td>P2SH-P2WPKH</td><td>Base58Check(0x05 ‖ HASH160(0014 ‖ HASH160))</td><td><code>3BW9kFfY5TGhjVoRtxoijfjJvfggZgfNDX</code></td></tr>
+  <tr><td>P2WPKH</td><td>Bech32(bc, v0, HASH160)</td><td><code>bc1qthklh702txwafc72d2qtxv7ywt7sk0mfy3mw6y</code></td></tr>
+  <tr><td>P2TR (key path)</td><td>Bech32m(bc, v1, tweaked x-only output key)</td><td><code>bc1pr896td3mmjl5vc57mutumgfmeet8hyzy9w6zr6hg5vhrtppevlpsp3x3nm</code></td></tr>
+  </tbody>
+  </table>
+  <p>For Taproot, the internal key is lifted to even y, then tweaked: output key = internal key + int(TapTweak(x))·G, giving <code>19cba5b63bdcbf46629edf17cda13bce567b90442bb421eae8a32e35843967c3</code>.</p>
+
+  <h2>Step 5 — Cross-Check with a Published Vector</h2>
+  <p>Run the script with k = 1. The public key is the generator G itself, and the addresses should match well-known examples: P2PKH <code>1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH</code> and P2WPKH <code>bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4</code> (the BIP 173 example). You can paste these addresses into the <a href="../tools/address-script-decoder.html">Address &amp; Script Decoder</a> to confirm the type and program.</p>
+
+  <h2>Step 6 — Toy Signatures</h2>
+  <div class="check-box">
+  <p>With toy private key d = 7 and toy nonce k = 5 for the message "Options21 toy message" (z = SHA-256 of the message), ECDSA gives:</p>
+<pre><code>z = 62a3581eda2d07d06e9eb9ff4027a100d43133e37270e8d77f6e4879180a74d7
+r = 2f8bde4d1a07209355b4a7250a5c5128e88b84bddc619ab7cba8d569b240efe4
+s = 2317af3ee9ac95918e1ca8cd4e892b6ce443cb3c5b90b3ed4371f329a1855a2a</code></pre>
+  <p>A BIP 340 Schnorr signature with the same toy values is:</p>
+<pre><code>R.x = 2f8bde4d1a07209355b4a7250a5c5128e88b84bddc619ab7cba8d569b240efe4
+s   = 9165d6a5517ef487f5f9b9e45fd73fefc87caa6f6b6f73bbd537755c9554dd1e</code></pre>
+  <p>Both verify against the public key for d = 7. These are teaching values only; real wallets generate nonces deterministically (RFC 6979 for ECDSA, BIP 340 for Schnorr).</p>
+  </div>
+
+  <h2>Exercises</h2>
+  <div class="check-box"><h3>Exercise 1</h3><p>Why do the compressed and uncompressed public keys give different P2PKH addresses?</p>
+  <details class="check"><summary>Reveal answer</summary><p>HASH160 is computed over different byte strings (33 bytes versus 65 bytes), so the 20-byte hashes differ and therefore so do the addresses.</p></details></div>
+  <div class="check-box"><h3>Exercise 2</h3><p>Which address format uses Bech32m, and why?</p>
+  <details class="check"><summary>Reveal answer</summary><p>P2TR (witness version 1). Bech32m (BIP 350) changes the checksum constant to fix Bech32's insertion weakness for witness versions 1 and above.</p></details></div>
+
+  <div class="pager"><a href="lab-01-sha256-by-hand.html"><small>&larr; Previous Lab</small>Lab 1: SHA-256 by Hand</a><a class="next" href="lab-03-block-header-decode.html"><small>Next Lab &rarr;</small>Lab 3: Block Header Decode</a></div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

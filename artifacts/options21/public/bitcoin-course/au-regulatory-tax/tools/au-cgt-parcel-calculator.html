@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AU Bitcoin CGT Parcel Calculator | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Australian Bitcoin CGT calculator comparing FIFO, LIFO, and Specific Identification with 12-month discounts.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230D0F14%22/%3E%3Crect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 rx=%2212%22 fill=%22none%22 stroke=%22%23F59E0B%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%23F59E0B%22 text-anchor=%22middle%22%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">AU Overview</a>
+    <a href="../index.html#modules">7 Modules</a>
+    <a href="../index.html#tools">3 AU Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<div class="compliance-banner">
+  <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</strong> · Educational diagnostic / estimate only — <strong>not</strong> personal financial, legal, or tax advice. Verify current <strong>ATO, AUSTRAC, ASIC &amp; Treasury</strong> guidance.
+</div>
+<main>
+  <div class="crumbs"><a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span> <a href="../index.html">AU Regulatory, Tax &amp; Compliance</a> <span>/</span> <span>AU Bitcoin CGT Parcel Calculator</span></div>
+  <div class="kicker">Interactive Australian Tax Tool · ITAA 1997 s102-5 · Educational Estimate Only</div>
+  <h1>AU Bitcoin <em>CGT Parcel Calculator</em></h1>
+  <p class="lede">Compare <strong>FIFO</strong>, <strong>LIFO</strong>, and <strong>Specific Identification</strong> side-by-side on your hypothetical AUD Bitcoin lots—correctly applying capital losses <em>before</em> the 12-month 50% individual or 33.33% SMSF CGT discount.</p>
+  <blockquote class="callout warn"><p><strong>Educational Estimate Only:</strong> This calculator runs entirely in your browser and illustrates Australian CGT parcel mechanics under ITAA 1997 s102-5. It does not replace a registered Australian tax agent or formal tax software (such as Koinly or CryptoTaxCalculator).</p></blockquote>
+  <div class="tool-panel">
+    <h3 style="margin-top:0">1. Taxpayer Entity &amp; Disposal Details</h3>
+    <div class="tool-grid">
+      <div class="field"><label for="entityType">Taxpayer Entity (12m CGT Discount)</label><select id="entityType"><option value="individual">Australian Resident Individual / Trust (50% Discount)</option><option value="smsf">Complying SMSF — Accumulation (33.33% Discount)</option><option value="company">Australian Company (0% Discount)</option></select></div>
+      <div class="field"><label for="taxRate">Est. Marginal / Fund Tax Rate (%)</label><input id="taxRate" type="number" min="0" max="60" step="0.5" value="39"></div>
+      <div class="field"><label for="priorLoss">Carried-Forward / Current Capital Losses (AUD)</label><input id="priorLoss" type="number" min="0" step="100" value="2500"></div>
+    </div>
+    <div class="tool-grid">
+      <div class="field"><label for="sellDate">Disposal Date</label><input id="sellDate" type="date" value="2026-06-15"></div>
+      <div class="field"><label for="sellQty">BTC Quantity Disposed</label><input id="sellQty" type="number" min="0.0001" step="0.01" value="0.50"></div>
+      <div class="field"><label for="sellPrice">Sale Price (AUD / BTC)</label><input id="sellPrice" type="number" min="1" step="100" value="155000"></div>
+      <div class="field"><label for="sellFee">Disposal Brokerage / Network Fee (AUD)</label><input id="sellFee" type="number" min="0" step="10" value="250"></div>
+    </div>
+  </div>
+  <div class="tool-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px"><h3 style="margin:0">2. Historical AUD Bitcoin Purchase Lots</h3><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" id="addLotBtn" type="button">+ Add Purchase Lot</button><button class="btn secondary" id="resetLotsBtn" type="button">Reset Sample Lots</button></div></div>
+    <p style="font-size:14px;color:var(--g2);margin-top:0">For <strong>Specific Identification</strong>, enter the exact BTC quantity to sell from each lot in the right-hand column (must sum to your Disposal Quantity above).</p>
+    <table id="lotsTable"><thead><tr><th>Lot ID</th><th>Acquisition Date</th><th>BTC Qty</th><th>Buy Price (AUD/BTC)</th><th>Buy Fee (AUD)</th><th>Held &gt;12m?</th><th>SpecID Sell Qty (BTC)</th><th>Action</th></tr></thead><tbody id="lotsBody"></tbody></table>
+    <div id="specWarning" style="color:#FCA5A5;font-size:13.5px;margin-top:6px"></div>
+  </div>
+  <div class="tool-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px"><h3 style="margin:0">3. Side-by-Side Australian CGT Comparison (AUD)</h3><button class="btn teal" id="exportCsvBtn" type="button">Download CSV Summary</button></div>
+    <div class="kpi-grid" id="summaryKpis"></div>
+    <table id="compareTable"><thead><tr><th>Metric (ITAA 1997 s102-5 Order)</th><th>FIFO (Oldest First)</th><th>LIFO (Newest First)</th><th>Specific Identification</th></tr></thead><tbody id="compareBody"></tbody></table>
+  </div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  function defaultLots() { return [
+    { id: "LOT-01", date: "2024-01-15", qty: 0.30, price: 64000, fee: 95, spec: 0.00 },
+    { id: "LOT-02", date: "2024-09-20", qty: 0.30, price: 94000, fee: 140, spec: 0.30 },
+    { id: "LOT-03", date: "2025-05-10", qty: 0.25, price: 138000, fee: 170, spec: 0.20 },
+    { id: "LOT-04", date: "2026-02-05", qty: 0.25, price: 142000, fee: 180, spec: 0.00 }
+  ]; }
+  var lots = defaultLots();
+  var entityEl = document.getElementById("entityType");
+  var rateEl = document.getElementById("taxRate");
+  var lossEl = document.getElementById("priorLoss");
+  var sellDateEl = document.getElementById("sellDate");
+  var sellQtyEl = document.getElementById("sellQty");
+  var sellPriceEl = document.getElementById("sellPrice");
+  var sellFeeEl = document.getElementById("sellFee");
+  var lotsBody = document.getElementById("lotsBody");
+  var specWarn = document.getElementById("specWarning");
+  var kpisEl = document.getElementById("summaryKpis");
+  var cmpBody = document.getElementById("compareBody");
+  entityEl.addEventListener("change", function() {
+    if (entityEl.value === "smsf") rateEl.value = "15";
+    else if (entityEl.value === "company") rateEl.value = "25";
+    else rateEl.value = "39";
+    recalc(false);
+  });
+  function isHeldOver12Months(buyStr, sellStr) {
+    var b = new Date(buyStr + "T00:00:00Z");
+    var s = new Date(sellStr + "T00:00:00Z");
+    var plus12 = new Date(b.getTime());
+    plus12.setUTCFullYear(plus12.getUTCFullYear() + 1);
+    return s > plus12;
+  }
+  function fmtAUD(n) {
+    var sign = n < 0 ? "-" : "";
+    return sign + "A$" + Math.abs(n).toLocaleString("en-AU", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function computeMethod(allocations, discountRate, priorLoss, taxRate, sellPrice, sellFee, totalSellQty) {
+    var grossProceeds = totalSellQty * sellPrice;
+    var totalCostBase = sellFee;
+    var discEligibleGain = 0, nonDiscGain = 0, currentLosses = 0;
+    for (var i = 0; i < allocations.length; i++) {
+      var a = allocations[i];
+      if (a.qty <= 0 || a.lotQty <= 0) continue;
+      var frac = a.qty / a.lotQty;
+      var lotProceeds = a.qty * sellPrice;
+      var lotCost = (a.qty * a.price) + (a.fee * frac) + (sellFee * (a.qty / totalSellQty));
+      totalCostBase += (a.qty * a.price) + (a.fee * frac);
+      var gain = lotProceeds - lotCost;
+      if (gain < 0) currentLosses += Math.abs(gain);
+      else if (a.over12) discEligibleGain += gain;
+      else nonDiscGain += gain;
+    }
+    var grossCapitalGain = grossProceeds - totalCostBase;
+    var lossesAvail = priorLoss + currentLosses;
+    var lossToNonDisc = Math.min(nonDiscGain, lossesAvail);
+    nonDiscGain -= lossToNonDisc; lossesAvail -= lossToNonDisc;
+    var lossToDisc = Math.min(discEligibleGain, lossesAvail);
+    discEligibleGain -= lossToDisc; lossesAvail -= lossToDisc;
+    var totalLossesUsed = lossToNonDisc + lossToDisc;
+    var discountAmount = discEligibleGain * discountRate;
+    var netTaxableGain = Math.max(0, nonDiscGain + (discEligibleGain - discountAmount));
+    var estTax = netTaxableGain * (taxRate / 100);
+    return { grossProceeds: grossProceeds, totalCostBase: totalCostBase, grossCapitalGain: grossCapitalGain, totalLossesUsed: totalLossesUsed, discountAmount: discountAmount, netTaxableGain: netTaxableGain, estTax: estTax, carryForwardLoss: lossesAvail };
+  }
+  function buildAutoAlloc(orderedLots, targetQty, sellDate) {
+    var rem = targetQty, allocs = [];
+    for (var i = 0; i < orderedLots.length; i++) {
+      if (rem <= 1e-9) break;
+      var l = orderedLots[i];
+      var take = Math.min(rem, l.qty);
+      allocs.push({ lotQty: l.qty, qty: take, price: l.price, fee: l.fee, over12: isHeldOver12Months(l.date, sellDate) });
+      rem -= take;
+    }
+    return allocs;
+  }
+  var lastResults = null;
+  function renderLots() {
+    var sellDate = sellDateEl.value;
+    lotsBody.innerHTML = "";
+    for (var idx = 0; idx < lots.length; idx++) {
+      var l = lots[idx];
+      var over12 = isHeldOver12Months(l.date, sellDate);
+      var tr = document.createElement("tr");
+      var sty = "background:var(--p2);border:1px solid var(--bd);color:var(--tx);padding:4px 6px;border-radius:6px;";
+      tr.innerHTML = "<td><code>" + l.id + "</code></td>"
+        + "<td><input type=\"date\" data-i=\"" + idx + "\" data-k=\"date\" value=\"" + l.date + "\" style=\"width:140px;" + sty + "\"></td>"
+        + "<td><input type=\"number\" step=\"0.01\" min=\"0\" data-i=\"" + idx + "\" data-k=\"qty\" value=\"" + l.qty + "\" style=\"width:82px;" + sty + "\"></td>"
+        + "<td><input type=\"number\" step=\"100\" min=\"0\" data-i=\"" + idx + "\" data-k=\"price\" value=\"" + l.price + "\" style=\"width:105px;" + sty + "\"></td>"
+        + "<td><input type=\"number\" step=\"5\" min=\"0\" data-i=\"" + idx + "\" data-k=\"fee\" value=\"" + l.fee + "\" style=\"width:76px;" + sty + "\"></td>"
+        + "<td><span class=\"pill " + (over12 ? "green" : "gold") + "\">" + (over12 ? "YES (&gt;12m)" : "NO (&le;12m)") + "</span></td>"
+        + "<td><input type=\"number\" step=\"0.01\" min=\"0\" max=\"" + l.qty + "\" data-i=\"" + idx + "\" data-k=\"spec\" value=\"" + l.spec + "\" style=\"width:86px;background:var(--p2);border:1px solid var(--teal);color:var(--tx);padding:4px 6px;border-radius:6px\"></td>"
+        + "<td><button type=\"button\" class=\"btn danger\" data-del=\"" + idx + "\" style=\"padding:4px 10px;font-size:12px\">Remove</button></td>";
+      lotsBody.appendChild(tr);
+    }
+    var inps = lotsBody.querySelectorAll("input");
+    for (var j = 0; j < inps.length; j++) {
+      inps[j].addEventListener("input", function(ev) {
+        var el = ev.target;
+        var i = Number(el.dataset.i), k = el.dataset.k;
+        lots[i][k] = k === "date" ? el.value : Math.max(0, Number(el.value) || 0);
+        recalc(k === "date");
+      });
+    }
+    var dels = lotsBody.querySelectorAll("button[data-del]");
+    for (var d = 0; d < dels.length; d++) {
+      dels[d].addEventListener("click", function(ev) {
+        lots.splice(Number(ev.target.dataset.del), 1);
+        recalc(true);
+      });
+    }
+  }
+  function recalc(rerenderTable) {
+    if (rerenderTable) renderLots();
+    var sellDate = sellDateEl.value;
+    var sellQty = Math.max(0.00001, Number(sellQtyEl.value) || 0);
+    var sellPrice = Math.max(0, Number(sellPriceEl.value) || 0);
+    var sellFee = Math.max(0, Number(sellFeeEl.value) || 0);
+    var priorLoss = Math.max(0, Number(lossEl.value) || 0);
+    var taxRate = Math.max(0, Number(rateEl.value) || 0);
+    var discRate = entityEl.value === "individual" ? 0.5 : (entityEl.value === "smsf" ? (1 / 3) : 0);
+    var totalAvail = lots.reduce(function(s, l) { return s + l.qty; }, 0);
+    var sortedAsc = lots.slice().sort(function(a, b) { return a.date.localeCompare(b.date); });
+    var sortedDesc = lots.slice().sort(function(a, b) { return b.date.localeCompare(a.date); });
+    var effQty = Math.min(sellQty, totalAvail);
+    var fifoAlloc = buildAutoAlloc(sortedAsc, effQty, sellDate);
+    var lifoAlloc = buildAutoAlloc(sortedDesc, effQty, sellDate);
+    var specSum = lots.reduce(function(s, l) { return s + Math.min(l.spec, l.qty); }, 0);
+    var specAllocs = lots.map(function(l) { return { lotQty: l.qty, qty: Math.min(l.spec, l.qty), price: l.price, fee: l.fee, over12: isHeldOver12Months(l.date, sellDate) }; });
+    if (totalAvail + 1e-9 < sellQty) specWarn.textContent = "Notice: Available BTC across lots (" + totalAvail.toFixed(4) + " BTC) is below Disposal Quantity (" + sellQty.toFixed(4) + " BTC).";
+    else if (Math.abs(specSum - sellQty) > 0.0005) specWarn.textContent = "Specific Identification sum is " + specSum.toFixed(4) + " BTC vs Disposal Quantity " + sellQty.toFixed(4) + " BTC — adjust SpecID column to match.";
+    else specWarn.textContent = "";
+    var rFifo = computeMethod(fifoAlloc, discRate, priorLoss, taxRate, sellPrice, sellFee, effQty);
+    var rLifo = computeMethod(lifoAlloc, discRate, priorLoss, taxRate, sellPrice, sellFee, effQty);
+    var rSpec = computeMethod(specAllocs, discRate, priorLoss, taxRate, sellPrice, sellFee, specSum > 0 ? specSum : effQty);
+    lastResults = { rFifo: rFifo, rLifo: rLifo, rSpec: rSpec, sellDate: sellDate, effQty: effQty, sellPrice: sellPrice };
+    var best = Math.min(rFifo.netTaxableGain, rLifo.netTaxableGain, rSpec.netTaxableGain);
+    kpisEl.innerHTML = "<div class=\"kpi\"><div class=\"kpi-label\">FIFO Taxable Gain</div><div class=\"kpi-val\">" + fmtAUD(rFifo.netTaxableGain) + "</div><div class=\"kpi-sub\">Est. Tax: " + fmtAUD(rFifo.estTax) + "</div></div>"
+      + "<div class=\"kpi\"><div class=\"kpi-label\">LIFO Taxable Gain</div><div class=\"kpi-val\">" + fmtAUD(rLifo.netTaxableGain) + "</div><div class=\"kpi-sub\">Est. Tax: " + fmtAUD(rLifo.estTax) + "</div></div>"
+      + "<div class=\"kpi\"><div class=\"kpi-label\">SpecID Taxable Gain</div><div class=\"kpi-val\">" + fmtAUD(rSpec.netTaxableGain) + "</div><div class=\"kpi-sub\">Est. Tax: " + fmtAUD(rSpec.estTax) + "</div></div>"
+      + "<div class=\"kpi\"><div class=\"kpi-label\">Lowest Taxable Gain</div><div class=\"kpi-val\" style=\"color:var(--green)\">" + fmtAUD(best) + "</div><div class=\"kpi-sub\">Discount: " + (discRate * 100).toFixed(2) + "%</div></div>";
+    var rows = [
+      ["Gross Disposal Proceeds", rFifo.grossProceeds, rLifo.grossProceeds, rSpec.grossProceeds],
+      ["Less Total Cost Base (incl. Fees)", rFifo.totalCostBase, rLifo.totalCostBase, rSpec.totalCostBase],
+      ["Gross Capital Gain / (Loss)", rFifo.grossCapitalGain, rLifo.grossCapitalGain, rSpec.grossCapitalGain],
+      ["Less Capital Losses Applied FIRST", -rFifo.totalLossesUsed, -rLifo.totalLossesUsed, -rSpec.totalLossesUsed],
+      ["Less 12-Month CGT Discount", -rFifo.discountAmount, -rLifo.discountAmount, -rSpec.discountAmount],
+      ["Net Taxable Capital Gain", rFifo.netTaxableGain, rLifo.netTaxableGain, rSpec.netTaxableGain],
+      ["Estimated Tax Payable (@ " + taxRate + "%)", rFifo.estTax, rLifo.estTax, rSpec.estTax],
+      ["Remaining Carry-Forward Loss", rFifo.carryForwardLoss, rLifo.carryForwardLoss, rSpec.carryForwardLoss]
+    ];
+    cmpBody.innerHTML = rows.map(function(r, i) {
+      var hl = i === 5 ? " style=\"background:rgba(245,158,11,.10);font-weight:700\"" : "";
+      return "<tr" + hl + "><td>" + r[0] + "</td><td>" + fmtAUD(r[1]) + "</td><td>" + fmtAUD(r[2]) + "</td><td>" + fmtAUD(r[3]) + "</td></tr>";
+    }).join("");
+  }
+  [rateEl, lossEl, sellDateEl, sellQtyEl, sellPriceEl, sellFeeEl].forEach(function(el) {
+    el.addEventListener("input", function() { recalc(el === sellDateEl); });
+  });
+  document.getElementById("addLotBtn").addEventListener("click", function() {
+    lots.push({ id: "LOT-0" + (lots.length + 1), date: "2025-11-01", qty: 0.10, price: 145000, fee: 75, spec: 0 });
+    recalc(true);
+  });
+  document.getElementById("resetLotsBtn").addEventListener("click", function() {
+    lots = defaultLots(); recalc(true);
+  });
+  document.getElementById("exportCsvBtn").addEventListener("click", function() {
+    if (!lastResults) return;
+    var rF = lastResults.rFifo, rL = lastResults.rLifo, rS = lastResults.rSpec;
+    var lines = [
+      "Options21 AU Bitcoin CGT Parcel Comparison (Educational Estimate Only - Not Tax Advice)",
+      "Disposal Date," + lastResults.sellDate + ",Qty BTC," + lastResults.effQty + ",Sale Price AUD," + lastResults.sellPrice,
+      "Metric,FIFO (AUD),LIFO (AUD),Specific Identification (AUD)",
+      "Gross Proceeds," + rF.grossProceeds.toFixed(2) + "," + rL.grossProceeds.toFixed(2) + "," + rS.grossProceeds.toFixed(2),
+      "Total Cost Base," + rF.totalCostBase.toFixed(2) + "," + rL.totalCostBase.toFixed(2) + "," + rS.totalCostBase.toFixed(2),
+      "Gross Capital Gain," + rF.grossCapitalGain.toFixed(2) + "," + rL.grossCapitalGain.toFixed(2) + "," + rS.grossCapitalGain.toFixed(2),
+      "Losses Applied First," + rF.totalLossesUsed.toFixed(2) + "," + rL.totalLossesUsed.toFixed(2) + "," + rS.totalLossesUsed.toFixed(2),
+      "12-Month CGT Discount," + rF.discountAmount.toFixed(2) + "," + rL.discountAmount.toFixed(2) + "," + rS.discountAmount.toFixed(2),
+      "Net Taxable Capital Gain," + rF.netTaxableGain.toFixed(2) + "," + rL.netTaxableGain.toFixed(2) + "," + rS.netTaxableGain.toFixed(2),
+      "Estimated Tax Payable," + rF.estTax.toFixed(2) + "," + rL.estTax.toFixed(2) + "," + rS.estTax.toFixed(2)
+    ];
+    var blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "options21-au-btc-cgt-" + lastResults.sellDate + ".csv";
+    a.click();
+  });
+  recalc(true);
+});
+</script>
+<section class="disclaimer" aria-label="Regulatory and General Advice Disclaimer">
+  <p><strong>General Educational Information Only — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This interactive tool is provided strictly for general educational and illustrative purposes. Outputs are educational estimates only and do <strong>not</strong> constitute personal financial, legal, superannuation, or tax advice. Consult a registered Australian tax agent, accredited SMSF specialist, or licensed financial adviser before acting.</p>
+  <p><strong>Verify Current Official Guidance:</strong> Always verify current rules directly with the <strong>ATO</strong> (<code>ato.gov.au</code>), <strong>AUSTRAC</strong> (<code>austrac.gov.au</code>), <strong>ASIC</strong> (<code>asic.gov.au</code>), and <strong>Commonwealth Treasury</strong> (<code>treasury.gov.au</code>).</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Australian Regulatory, Tax &amp; Compliance Tools</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Educational Information Only</p>
+</footer>
+</body>
+</html>

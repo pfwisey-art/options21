@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-06: 2-of-3 Sovereign Multisig | Options21 Bitcoin Course</title>
+<meta name="description" content="A native Bitcoin script (&lt;code&gt;wsh(sortedmulti(2,K1,K2,K3))&lt;/code&gt;) requiring any 2 of 3 independent private keys — ideally from three different hardware vendors in three separate geographic locations — to spend funds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-06</nav>
+<div class="kicker">Level 4 Topic Card · TC-06 · Multisignature Custody</div>
+<h1>2-of-3 Sovereign Multisig</h1>
+<div class="meta">
+  <span class="gold">Tier: Household &amp; SMSF Gold Standard (AUD $50k – $2M+)</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-04-multisignature/index.html">Module 4</a> · <a href="../module-08-recovery-and-testing/index.html">Module 8</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>A native Bitcoin script (<code>wsh(sortedmulti(2,K1,K2,K3))</code>) requiring any 2 of 3 independent private keys — ideally from three different hardware vendors in three separate geographic locations — to spend funds.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>Single-sig fails catastrophically on either a single theft OR a single loss. 2-of-3 multisig eliminates every single point of failure: losing one key/location does not lose your Bitcoin, and a thief compromising one key/location cannot steal a single satoshi.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>Three independent hardware signers (e.g., Coldcard, BitBox02, Trezor Safe 5) each generate their own 12/24-word seed offline and export their extended public key at <code>m/48'/0'/0'/2'</code>. Sparrow combines all three xpubs into a deterministic P2WSH output descriptor (<code>sortedmulti</code> orders pubkeys lexicographically). Every receive address is verified on at least two hardware devices. Spending requires passing a PSBT to any two signers to collect two valid signatures before broadcast.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Signet Descriptor Example:</strong><br><code>wsh(sortedmulti(2,[73c5da0a/48h/1h/0h/2h]tpubDF.../0/*,[a91f02b1/48h/1h/0h/2h]tpubDE.../0/*,[4e88c019/48h/1h/0h/2h]tpubDG.../0/*))#checksum</code><br>A 1-input, 2-output 2-of-3 P2WSH spend weighs ~262 vB (at 10 sat/vB = 2,620 sats). Losing Key 3 leaves Keys 1+2 able to sweep 100% of funds to a fresh 2-of-3 quorum immediately.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Hardware &amp; steel cost:</strong> ~AUD $900–$1,400 (3 distinct hardware wallets + 3 steel seed plates + tamper-evident bags). <strong>On-chain fee:</strong> ~1.8× single-sig vBytes per input (~262 vB for 1-in-2-out). <strong>Friction:</strong> Deliberately high — requires visiting a second location or coordinating with a second keyholder.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Critical failure mode (The Descriptor Trap!):</strong> To recover a 2-of-3 wallet, <strong>2 seeds alone are NOT enough</strong> — you also need the <strong>wallet output descriptor (all 3 xpubs)</strong> to reconstruct the redeem script! Store a copy of the descriptor alongside every single seed plate (stealing 1 seed + descriptor still cannot spend). Also avoid using 3 devices from the same vendor.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p>Legacy P2WSH multisig reveals the 2-of-3 script structure on-chain at spend time (an observer sees 2 signatures and 3 pubkeys in the witness). Still far better than custodial KYC exposure; avoid reusing addresses and consolidate UTXOs only during low-fee windows.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> Exceptional fit for Australian family wealth and multi-trustee SMSFs — satisfies SIS Act separation of assets, provides built-in governance (two trustees must approve spends), and maps cleanly onto wills/trusts when one key is held with an executor or lawyer. <strong>US contrast:</strong> Standard for US self-custody family trusts and HNW individuals.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Long-term savings above ~AUD $50,000, household treasury, or SMSF cold storage. <strong>Do not use for:</strong> Small spending wallets or beginners who have not yet completed a full Signet wipe-and-recovery drill.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>Complete the Level 4 Capstone Lab: build a 2-of-3 Signet multisig in Sparrow using 3 separate keys, back up all 3 seeds AND the output descriptor, fund it, sign a spend with Keys 1+2, wipe Sparrow completely, then recover the wallet from scratch using only Keys 2+3 plus the backed-up descriptor.</p>
+</section>
+</div>
+<div class="pager"><a href="05-air-gapped-psbt.html"><small>Previous Card</small>TC-05: Air-Gapped PSBT Signing (BIP 174)</a><a class="next" href="07-3-of-5-institutional-multisig.html"><small>Next Card</small>TC-07: 3-of-5 Institutional Multisig</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

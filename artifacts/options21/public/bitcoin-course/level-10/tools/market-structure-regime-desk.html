@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cross-Venue Market Structure & Tape Desk — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive institutional Bitcoin market structure dashboard.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="market-structure-regime-desk.html">Regime Desk</a>
+    <a href="options-vol-surface-gex-lab.html">Vol &amp; GEX Lab</a>
+    <a href="systematic-trend-carry-backtester.html">Quant Sim</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs"><a href="../../index.html">Bitcoin Course</a> <span>/</span> <a href="../index.html">Level 10</a> <span>/</span> <span>Tool 01: Market Structure Regime Desk</span></div>
+  <div class="kicker">Interactive Institutional Desk Tool · Tool 1 of 3</div>
+  <h1>Cross-Venue <em>Market Structure &amp; Tape Desk</em></h1>
+  <p class="lede">Dial in live readings across CME futures, offshore perpetuals, options volatility, dealer gamma, US spot ETFs, and spot-vs-perp order flow to generate an instant institutional regime verdict and desk risk checklist.</p>
+
+  <div class="filter-bar">
+    <button class="filter-btn" type="button" onclick="loadPreset('bull')">Preset: Healthy Bull Expansion</button>
+    <button class="filter-btn" type="button" onclick="loadPreset('frenzy')">Preset: Overheated Perp Frenzy</button>
+    <button class="filter-btn" type="button" onclick="loadPreset('flush')">Preset: Post-Flush Spot Absorption</button>
+    <button class="filter-btn" type="button" onclick="loadPreset('pin')">Preset: Pre-Expiry +GEX Pin</button>
+  </div>
+
+  <div class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="cmeBasis">CME 3M Annualised Basis <span class="range-val" id="vBasis">+11.5%</span></label><input id="cmeBasis" type="range" min="-10" max="28" step="0.5" value="11.5"></div>
+      <div class="field"><label for="perpFund">Perp Funding (8h Rate) <span class="range-val" id="vFund">+0.015%</span></label><input id="perpFund" type="range" min="-0.06" max="0.10" step="0.005" value="0.015"></div>
+      <div class="field"><label for="dvol">30D DVOL Implied Vol <span class="range-val" id="vDvol">52%</span></label><input id="dvol" type="range" min="25" max="105" step="1" value="52"></div>
+      <div class="field"><label for="skew25">25Δ Risk Reversal Skew <span class="range-val" id="vSkew">+3.5%</span></label><input id="skew25" type="range" min="-16" max="14" step="0.5" value="3.5"></div>
+      <div class="field"><label for="gexSign">Dealer Gamma Regime (GEX)</label>
+        <select id="gexSign">
+          <option value="pos">Positive (+GEX · Vol Dampener / Pin)</option>
+          <option value="flat" selected>Neutral (Near Gamma Flip)</option>
+          <option value="neg">Negative (−GEX · Trend / Squeeze)</option>
+        </select>
+      </div>
+      <div class="field"><label for="etfFlow">5-Day Net Spot ETF Flow <span class="range-val" id="vEtf">+$1,200M</span></label><input id="etfFlow" type="range" min="-2000" max="3000" step="100" value="1200"></div>
+      <div class="field"><label for="cvdState">Spot vs Perp CVD Divergence</label>
+        <select id="cvdState">
+          <option value="spot_lead" selected>Spot CVD ↑ + Perp Moderate (Healthy)</option>
+          <option value="absorb">Spot CVD ↑ + Perp CVD ↓ (Bullish Absorption)</option>
+          <option value="perp_chase">Perp CVD ↑↑ + Spot CVD ↓ (Fragile Pump)</option>
+          <option value="broad_sell">Spot CVD ↓ + Perp CVD ↓ (Distribution)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Institutional Regime</div><div class="kpi-val" id="outRegime">—</div><div class="kpi-sub" id="outSub">—</div></div>
+    <div class="kpi"><div class="kpi-label">Perp Ann. Carry</div><div class="kpi-val" id="outPerpApr">—</div><div class="kpi-sub" id="outSpread">vs CME Basis</div></div>
+    <div class="kpi"><div class="kpi-label">Crowding Risk</div><div class="kpi-val" id="outCrowd">—</div><div class="kpi-sub" id="outCrowdSub">—</div></div>
+    <div class="kpi"><div class="kpi-label">Recommended Size</div><div class="kpi-val" id="outSize">—</div><div class="kpi-sub" id="outPlaybook">—</div></div>
+  </div>
+
+  <div class="chart-box"><svg id="regimeSvg" viewBox="0 0 900 180" width="900" height="180" aria-label="Composite regime score meter"></svg></div>
+
+  <div class="objectives"><h3>Live Institutional Desk Checklist</h3><ul id="outChecklist"></ul></div>
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Seek independent licensed financial, tax, and legal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+<script>
+function loadPreset(p) {
+  var map = {
+    bull:   { cmeBasis: 11.5, perpFund: 0.015, dvol: 52, skew25: 3.5,  gexSign: 'neg',  etfFlow: 1400, cvdState: 'spot_lead' },
+    frenzy: { cmeBasis: 21.0, perpFund: 0.075, dvol: 78, skew25: 10.5, gexSign: 'neg',  etfFlow: 2100, cvdState: 'perp_chase' },
+    flush:  { cmeBasis: 2.5,  perpFund: -0.025,dvol: 72, skew25: -9.0, gexSign: 'neg',  etfFlow: -300, cvdState: 'absorb' },
+    pin:    { cmeBasis: 8.5,  perpFund: 0.010, dvol: 44, skew25: 1.0,  gexSign: 'pos',  etfFlow: 400,  cvdState: 'spot_lead' }
+  }[p];
+  Object.keys(map).forEach(function(k){ document.getElementById(k).value = map[k]; });
+  updateDesk();
+}
+function updateDesk() {
+  var basis = parseFloat(document.getElementById('cmeBasis').value);
+  var fund8h = parseFloat(document.getElementById('perpFund').value);
+  var dvol = parseFloat(document.getElementById('dvol').value);
+  var skew = parseFloat(document.getElementById('skew25').value);
+  var gex = document.getElementById('gexSign').value;
+  var etf = parseFloat(document.getElementById('etfFlow').value);
+  var cvd = document.getElementById('cvdState').value;
+  var perpApr = fund8h * 1095;
+  var spread = perpApr - basis;
+
+  document.getElementById('vBasis').textContent = (basis >= 0 ? '+' : '') + basis.toFixed(1) + '%';
+  document.getElementById('vFund').textContent = (fund8h >= 0 ? '+' : '') + fund8h.toFixed(3) + '%';
+  document.getElementById('vDvol').textContent = dvol + '%';
+  document.getElementById('vSkew').textContent = (skew >= 0 ? '+' : '') + skew.toFixed(1) + '%';
+  document.getElementById('vEtf').textContent = (etf >= 0 ? '+' : '') + '$' + etf + 'M';
+
+  var score = 0;
+  if (basis >= 6 && basis <= 16) score += 20; else if (basis > 18) score -= 15; else if (basis < 0) score += 5;
+  if (perpApr > 45) score -= 25; else if (perpApr >= 5 && perpApr <= 22) score += 15; else if (perpApr < -10) score += 12;
+  if (etf > 600) score += 20; else if (etf < -600) score -= 22;
+  if (cvd === 'spot_lead') score += 25; else if (cvd === 'absorb') score += 30; else if (cvd === 'perp_chase') score -= 28; else if (cvd === 'broad_sell') score -= 35;
+  if (gex === 'pos') score = Math.round(score * 0.65);
+  score = Math.max(-100, Math.min(100, Math.round(score)));
+
+  var regime = 'Neutral / Transitional', sub = 'Mixed cross-venue signals', size = '0.50R', play = 'Selective range tactics', crowd = 'Moderate', crowdSub = 'Balanced leverage';
+  if (cvd === 'perp_chase' && (perpApr > 35 || basis > 18)) {
+    regime = 'Overheated Leverage'; sub = 'High long-flush risk'; size = '0.25R / Trim'; play = 'Tighten stops; avoid chasing';
+    crowd = 'EXTREME'; crowdSub = 'Perp leads CME by ' + spread.toFixed(1) + ' pts';
+  } else if (cvd === 'absorb' && perpApr <= 5) {
+    regime = 'Institutional Absorption'; sub = 'Short-squeeze springboard'; size = '1.00R Long'; play = 'Buy spot after OI reset';
+    crowd = 'Flushed'; crowdSub = 'Offshore shorts trapped';
+  } else if (gex === 'pos' && dvol < 55) {
+    regime = '+GEX Pinned Range'; sub = 'Dealers damping volatility'; size = '0.50R Fade'; play = 'Fade extremes / harvest VRP';
+    crowd = 'Low'; crowdSub = 'Call wall caps upside';
+  } else if (score >= 35) {
+    regime = 'Healthy Bull Expansion'; sub = 'Spot + ETF + Basis aligned'; size = '1.00R Trend'; play = 'Vol-targeted long / buy dips';
+    crowd = perpApr > 25 ? 'Rising' : 'Healthy'; crowdSub = 'Spread: ' + spread.toFixed(1) + ' pts';
+  } else if (score <= -30) {
+    regime = 'Risk-Off Distribution'; sub = 'Spot + ETF outflows active'; size = '0.00R / Hedge'; play = 'Preserve cash; cut leverage';
+    crowd = 'Fragile'; crowdSub = 'Downside momentum active';
+  }
+
+  document.getElementById('outRegime').textContent = regime;
+  document.getElementById('outSub').textContent = sub;
+  document.getElementById('outPerpApr').textContent = (perpApr >= 0 ? '+' : '') + perpApr.toFixed(1) + '%';
+  document.getElementById('outSpread').textContent = 'Perp − CME: ' + (spread >= 0 ? '+' : '') + spread.toFixed(1) + ' pts';
+  document.getElementById('outCrowd').textContent = crowd;
+  document.getElementById('outCrowdSub').textContent = crowdSub;
+  document.getElementById('outSize').textContent = size;
+  document.getElementById('outPlaybook').textContent = play;
+
+  var checks = [];
+  if (basis < 5.0) checks.push('<strong>CME Basis Compression (' + basis.toFixed(1) + '%):</strong> Net cash-and-carry trails US T-bills (~4.5%). Watch for hedge-fund basis unwinds creating red ETF prints.');
+  else if (basis > 18.0) checks.push('<strong>Overheated CME Contango (' + basis.toFixed(1) + '%):</strong> Heavy carry capital entering shorts; expect sharp mean-reversion wicks.');
+  else checks.push('<strong>Constructive CME Basis (' + basis.toFixed(1) + '%):</strong> Institutional demand healthy above SOFR without extreme crowding.');
+  if (spread > 20) checks.push('<strong>Perp vs CME Divergence (+' + spread.toFixed(1) + ' pts):</strong> Offshore retail leverage far ahead of CME institutions — classic long-liquidation hazard.');
+  else if (spread < -10) checks.push('<strong>Offshore Panic Overshoot (' + spread.toFixed(1) + ' pts):</strong> Perp funding deeply below CME basis — monitor Coinbase spot CVD for squeeze trigger.');
+  if (gex === 'pos') checks.push('<strong>Positive Dealer GEX:</strong> Dealers sell rallies and buy dips. Do NOT chase 1-hour breakouts into major Call Walls pre-expiry.');
+  else if (gex === 'neg') checks.push('<strong>Negative Dealer GEX:</strong> Dealer hedging amplifies directional moves. Respect breakouts and widen stops for volatility expansion.');
+  if (dvol >= 70) checks.push('<strong>Elevated DVOL (' + dvol + '%):</strong> Options carry rich event/fear premium — favour defined-risk spreads over naked option buying.');
+  else if (dvol <= 42) checks.push('<strong>Compressed DVOL (' + dvol + '%):</strong> Cheap convexity regime — avoid short strangles; breakout long-gamma structures have high edge.');
+  if (skew >= 6) checks.push('<strong>Call-Rich Skew (+' + skew.toFixed(1) + '%):</strong> Upside calls bid aggressively — use call spreads or calendars instead of paying full skew.');
+  else if (skew <= -6) checks.push('<strong>Put-Rich Fear Skew (' + skew.toFixed(1) + '%):</strong> Downside hedges expensive — watch for post-event Vanna rally if IV crushes.');
+  document.getElementById('outChecklist').innerHTML = checks.map(function(c){ return '<li>' + c + '</li>'; }).join('');
+
+  var px = 70 + ((score + 100) / 200) * 760;
+  var col = score >= 30 ? '#22C55E' : (score <= -25 ? '#EF4444' : '#F59E0B');
+  document.getElementById('regimeSvg').innerHTML =
+    '<rect x="0" y="0" width="900" height="180" rx="8" fill="#0B0E16"/>' +
+    '<text x="40" y="34" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="bold">COMPOSITE MARKET STRUCTURE HEALTH SCORE (-100 RISK-OFF TO +100 CONSTRUCTIVE)</text>' +
+    '<defs><linearGradient id="barG" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#EF4444"/><stop offset="50%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#22C55E"/></linearGradient></defs>' +
+    '<rect x="70" y="68" width="760" height="24" rx="12" fill="url(#barG)" fill-opacity="0.35" stroke="#2A3045"/>' +
+    '<line x1="450" y1="60" x2="450" y2="100" stroke="#8892A4" stroke-dasharray="3 3"/>' +
+    '<circle cx="' + px + '" cy="80" r="14" fill="' + col + '" stroke="#F0F2F8" stroke-width="2.5"/>' +
+    '<text x="' + px + '" y="128" text-anchor="middle" fill="' + col + '" font-family="monospace" font-size="15" font-weight="bold">SCORE: ' + (score >= 0 ? '+' : '') + score + ' · ' + regime.toUpperCase() + '</text>' +
+    '<text x="70" y="156" fill="#EF4444" font-family="monospace" font-size="11">-100 DISTRIBUTION / FLUSH</text>' +
+    '<text x="450" y="156" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11">0 NEUTRAL / PINNED</text>' +
+    '<text x="830" y="156" text-anchor="end" fill="#22C55E" font-family="monospace" font-size="11">+100 INSTITUTIONAL BULL</text>';
+}
+document.addEventListener('DOMContentLoaded', function() {
+  ['cmeBasis','perpFund','dvol','skew25','gexSign','etfFlow','cvdState'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', updateDesk);
+    document.getElementById(id).addEventListener('change', updateDesk);
+  });
+  updateDesk();
+});
+</script>
+</body></html>

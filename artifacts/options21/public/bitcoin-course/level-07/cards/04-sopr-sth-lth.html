@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card 04: SOPR, aSOPR, STH-SOPR & LTH-SOPR | Level 7 Topic Cards · Options21</title>
+<meta name="description" content="Realised profit/loss ratio on spent coins, filtered by lifespan to track bull pullback resets and LTH profit-taking.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="index.html">All 12 Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 04</span>
+  </div>
+  <div class="kicker">10-Point Topic Card 04 of 12 · Category: Spent Output</div>
+  <h1><em>SOPR, aSOPR, STH-SOPR & LTH-SOPR</em></h1>
+  <p class="lede">Realised profit/loss ratio on spent coins, filtered by lifespan to track bull pullback resets and LTH profit-taking.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Spent Output</span>
+    <span>Australia + US Regulatory Contrast</span>
+    <span>Practice Exercise Included</span>
+  </div>
+
+  <div class="tp-grid">
+    <article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">1</span><h3>What It Is in One Sentence</h3></div>
+      <p>SOPR (Spent Output Profit Ratio) divides the USD value realised when UTXOs are spent by their USD value at creation, with aSOPR filtering outputs under 1 hour, STH-SOPR tracking coins <155 days old, and LTH-SOPR tracking coins ≥155 days old.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">2</span><h3>Why It Exists</h3></div>
+      <p>MVRV and NUPL measure paper (unrealised) profits; SOPR measures actual behavioural conviction by revealing whether people who are actively moving coins today are locking in profits or capitulating at a loss.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">3</span><h3>How It Works Mechanically End to End</h3></div>
+      <p>For every transaction input spent in a day's blocks, retrieve the previous output's creation timestamp and BTC amount, look up P_create and P_spend, and compute Σ(BTC_i × P_spend_i) / Σ(BTC_i × P_create_i). Exclude inputs with lifespan < 1 hour for aSOPR, < 155 days for STH-SOPR, and ≥ 155 days for LTH-SOPR. Apply a 7-day EMA to smooth daily volatility.</p>
+    </article><article class="tp-point tp-ex">
+      <div class="tp-head"><span class="tp-idx">4</span><h3>Worked Example with Realistic Historical Bitcoin Cycle Numbers</h3></div>
+      <p>During the September 2023 bull-market pullback (Spot ~$25,800), 7-day STH-SOPR dipped to 0.992 and rebounded sharply above 1.00 — signalling seller exhaustion before the rally to $73,000. Conversely, in March 2024 as Spot hit $73,000, LTH-SOPR spiked above 3.2 (old coins taking >220% profit), signalling heavy distribution into ETF inflows.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">5</span><h3>Costs, Fees & Friction</h3></div>
+      <p>Raw SOPR and aSOPR are free on Checkonchain, BGeometrics, and self-hosted Bitcoin Core (getblock verbosity=3). Entity-adjusted STH-SOPR and LTH-SOPR are free on Checkonchain charts or US$39+/mo via Glassnode API.</p>
+    </article><article class="tp-point tp-warn">
+      <div class="tp-head"><span class="tp-idx">6</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+      <p>Failure modes: (1) Raw SOPR is heavily diluted by sub-1-hour change and relay outputs; (2) Custodian cold-wallet shuffles create giant fake LTH-SOPR spikes; (3) Off-chain CEX panic selling does not hit L1 SOPR until withdrawals occur. Recovery: always use 7-day smoothed entity-adjusted STH-SOPR and verify LTH spikes against Exchange Net Flows.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">7</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+      <p>Individual users' spending timestamps and profit ratios are publicly visible to chain-analysis firms if UTXOs are linked to KYC exchange withdrawals. Good UTXO coin-control hygiene helps prevent unintended linkage.</p>
+    </article><article class="tp-point tp-au">
+      <div class="tp-head"><span class="tp-idx">8</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+      <p>In Australia, SOPR is an aggregate market indicator; however, every profitable disposal of BTC by an Australian resident triggers an ATO CGT event (with 50% CGT discount available for individuals/trusts holding >12 months — notably longer than the 155-day on-chain LTH line!). US contrast: IRS short-term vs long-term capital gains threshold is also 1 year (>365 days).</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">9</span><h3>When to Use and When Not To</h3></div>
+      <p>Use STH-SOPR kissing 1.00 from above as a high-probability bull-market dip confirmation, and rejection at 1.00 from below as bear-market resistance confirmation. Do NOT trade single-day unsmoothed SOPR prints.</p>
+    </article><article class="tp-point tp-lab">
+      <div class="tp-head"><span class="tp-idx">10</span><h3>Required Practice Exercise</h3></div>
+      <p>Open Tool 03 (SOPR, CDD & Dormancy Calculator), load all three presets (Bull Pullback, LTH Distribution, Capitulation Flush), and compare raw SOPR against aSOPR when you add a 20-minute relay output.</p>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a href="03-nupl.html"><small>← Previous</small><strong>Card 03: NUPL (Net Unrealised Profit/Loss)</strong></a>
+    <a class="next" href="05-cdd-and-dormancy.html"><small>Next →</small><strong>Card 05: Coin Days Destroyed (CDD) & Dormancy</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · 10-Point Topic Cards · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic Card 06: Perpetual Swaps &amp; Funding Rates — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html" class="active">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / <a href="index.html">Topic Cards</a> / Card 06</div>
+<div class="kicker">Level 6 · 10-Point Topic Card 06 · Trading &amp; Futures</div>
+<h1>Perpetual Swaps &amp; Funding Rates</h1>
+<p class="lede">Roll-free crypto-native futures anchored to spot via peer-to-peer 8-hour funding transfers.</p>
+<div class="meta">
+  <span class="accent">Card 06 of 12</span>
+  <span>All 10 Mandatory Points</span>
+  <span><a href="../module-04-futures-perpetuals/lesson.html">Related Module Lesson →</a></span>
+</div>
+<section class="ten-point-grid" aria-label="10-Point Topic Card">
+  
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 01</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">What It Is (One Sentence)</h2>
+          </div>
+          <p>A Bitcoin perpetual swap is a no-expiry futures contract whose price stays anchored to the spot index via periodic peer-to-peer funding payments exchanged directly between longs and shorts every 8 hours.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 02</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Why It Exists</h2>
+          </div>
+          <p>It exists to concentrate global crypto derivatives liquidity into a single continuous contract without forcing traders to manually roll monthly or quarterly expiries.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 03</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">How It Works Mechanically End to End</h2>
+          </div>
+          <p>Every 8 hours (00:00, 08:00, 16:00 UTC — i.e., 08:00, 16:00, 00:00 AWST in Perth), the venue computes the time-weighted premium of the perp over the composite spot index; if positive, longs pay shorts (Notional × Funding Rate), pulling the perp back toward spot.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 04</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Worked Example with Realistic Market Data</h2>
+          </div>
+          <p>Holding a US$50,000 long BTC perp when funding averages +0.02% per 8 hours costs $10 per window = $30/day = $900/month (~21.9% annualised carry drag) even if Bitcoin&#x27;s price does not move a single dollar.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 05</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Costs, Fees &amp; Friction</h2>
+          </div>
+          <p>Maker/taker commissions run ~0.01%–0.05%, but variable funding rates (-10% to +80%+ annualised) dominate holding cost during trending regimes.</p>
+        </article>
+        <article class="point-box p-red">
+          <div class="point-head">
+            <span class="point-num">Point 06</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Attack Surface, Failure Modes &amp; Recovery</h2>
+          </div>
+          <p>Failure modes include 10×–100× liquidation cascades, mark-price vs last-price confusion, Auto-Deleveraging (ADL) forcibly closing profitable positions during crashes, and offshore exchange insolvency; mitigate via isolated margin, &lt;=2–3× effective leverage, and hard stop-loss plans.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 07</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Privacy, Surveillance &amp; Chain-Analysis Exposure</h2>
+          </div>
+          <p>Trades occur off-chain on centralised venues (full KYC on major platforms) or on-chain on decentralised perp DEXs (pseudonymous wallet telemetry permanently visible on public ledgers).</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 08</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Regulatory Status in Australia (+ US Contrast)</h2>
+          </div>
+          <p>In Australia, ASIC imposes strict retail leverage caps (2:1 on crypto CFDs) and product intervention orders, and major offshore perp exchanges restrict Australian retail access; in the US, CFTC prohibits offshore retail crypto perpetuals, though regulated US venues have introduced compliant perpetual-style futures.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 09</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">When to Use — and When Not To</h2>
+          </div>
+          <p>Use primarily as a real-time sentiment/positioning indicator (funding extremes signal crowded leverage) or for short-term tactical hedging where compliant; never hold leveraged long perps for multi-month buy-and-hold exposure.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 10</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Required Practice Exercise</h2>
+          </div>
+          <p>Check live 8-hour BTC perpetual funding rates across two major venues, convert the rate to an annualised percentage (rate × 3 × 365), and calculate the 30-day USD carry cost on a US$25,000 position.</p>
+        </article>
+</section>
+<nav class="pager" aria-label="Topic Card Navigation"><a href="05-cme-bitcoin-micro-futures.html"><small>Previous Card</small>Card 05: CME Bitcoin & Micro Futures</a><a class="next" href="07-cash-and-carry-basis-trade.html"><small>Next Card</small>Card 07: Cash-and-Carry Basis Trade →</a></nav>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

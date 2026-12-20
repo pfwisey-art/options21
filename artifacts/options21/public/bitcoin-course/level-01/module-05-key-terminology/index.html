@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 5: Key terminology | Options21 Bitcoin Course</title>
+<meta name="description" content="A crystal-clear, working glossary of the fifteen foundational terms every Bitcoin student must master: satoshi, BTC, UTXO, address, private key, public key, seed phrase, wallet, node, miner, block, hash, transaction, confirmation, and mempool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a>
+    <a href="../tools/sound-money-scorecard.html">Scorecard</a>
+    <a href="../tools/supply-halving-converter.html">Supply Tool</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+
+<div class="crumbs"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 1: Foundations</a> / Module 5</div>
+<span class="kicker">Level 1 · Foundation Stage · Module 5 of 10</span>
+<h1>Module 5: Key terminology</h1>
+<p class="lede">A crystal-clear, working glossary of the fifteen foundational terms every Bitcoin student must master: satoshi, BTC, UTXO, address, private key, public key, seed phrase, wallet, node, miner, block, hash, transaction, confirmation, and mempool.</p>
+<div class="meta">
+  <span class="accent">Est. study time: 65–75 min</span>
+  <span>4 Bespoke Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable Slides (PPTX)</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Define all fifteen core Bitcoin terms accurately without relying on misleading analogies.</li>
+    <li>Trace how a seed phrase derives private keys, public keys, and addresses in a one-way cryptographic pipeline.</li>
+    <li>Explain the UTXO model using a physical cash-and-change analogy, and distinguish a wallet from a node and a miner.</li>
+    <li>Trace the lifecycle of a Bitcoin transaction from wallet creation through the mempool into a mined block and subsequent confirmations.</li>
+  </ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" srclang="en-AU" label="English (AU)" src="media/captions.vtt" default>
+  </video>
+  <div class="vcap">
+    <span>Module 5 Narrated Explainer · 720p · en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slides (PPTX with Speaker Notes) ↓</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Module Five builds your working Bitcoin vocabulary — fifteen core terms that prevent the most expensive beginner mistakes.</p>
+    <p>First, units and keys: one bitcoin divides into 100 million satoshis. Your 12- or 24-word seed phrase mathematically generates private keys, which derive public keys, which produce single-use receiving addresses. Remember: a wallet is a keychain — it holds keys, not coins.</p>
+    <p>Second, UTXOs: Bitcoin does not track account balances like a bank. Instead, your balance is the sum of Unspent Transaction Outputs — discrete digital banknotes consumed in full with change returned to you.</p>
+    <p>Third, network roles: full nodes are the referees that independently validate every consensus rule, while miners run specialised hardware to order transactions into blocks. Miners cannot force invalid rules onto full nodes.</p>
+    <p>Finally, the transaction lifecycle: a signed transaction enters nodes&#x27; mempools — the waiting room sorted by fee rate — until a miner bundles it into a SHA-256 hash-linked block.</p>
+    <p>Inclusion gives one confirmation; every ten minutes, another block buries it deeper, with six confirmations serving as the classic benchmark for irreversible settlement.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><span>Slide Deck</span>Download PPTX with speaker notes</a>
+  <a href="../tools/sound-money-scorecard.html"><span>Interactive Tool</span>Sound Money Scorecard</a>
+  <a href="../tools/supply-halving-converter.html"><span>Interactive Tool</span>Supply &amp; Halving Converter</a>
+  <a href="../assessment/index.html"><span>Assessment</span>30-Q Quiz &amp; Assignments</a>
+</div>
+
+<article>
+
+<h2>1. Why vocabulary precision matters</h2>
+<p>In Bitcoin, sloppy terminology leads directly to costly operational mistakes. People who think a "wallet holds coins" panic when their hardware device breaks (even though their seed phrase safely recovers everything). People who think "miners control the rules" misunderstand Bitcoin's governance. This module equips you with exact, rock-solid definitions for the <strong>fifteen foundational terms</strong> you will encounter on every page of this course — grouped into three logical families: <em>Units &amp; Keys</em>, <em>Network Participants</em>, and <em>Transactions &amp; Blocks</em>.</p>
+
+<h2>2. Family A: Units, keys, and wallets</h2>
+<ol>
+  <li><strong>BTC (Bitcoin):</strong> The primary unit of account on the Bitcoin network, capped at 21,000,000 BTC.</li>
+  <li><strong>Satoshi (sat):</strong> The smallest native on-chain unit of bitcoin. <code>1 BTC = 100,000,000 satoshis</code> (eight decimal places). Just as 100 cents make one Australian dollar, 100 million sats make one bitcoin.</li>
+  <li><strong>Seed phrase (recovery phrase / mnemonic):</strong> A human-readable list of 12 or 24 standard English words (BIP-39 standard) encoding 128 to 256 bits of random entropy. From this single master backup, a modern wallet deterministically derives millions of private keys and addresses. <em>Whoever holds your seed phrase controls your bitcoin.</em></li>
+  <li><strong>Private key:</strong> A secret 256-bit number (a number between 1 and roughly 10<sup>77</sup> — more possibilities than atoms in the observable universe) used to create digital signatures that authorise spending bitcoin. Never shared, never typed onto an untrusted device.</li>
+  <li><strong>Public key:</strong> A cryptographic point mathematically derived from a private key via elliptic curve multiplication (<code>secp256k1</code>). Anyone can verify a signature using your public key without ever learning your private key.</li>
+  <li><strong>Address:</strong> A short, checksummed string derived from a public key (or spending script) that tells a sender <em>where</em> to lock bitcoin — analogous to an invoice number rather than a permanent bank account. Modern Bitcoin addresses typically start with <code>bc1q</code> (Native SegWit) or <code>bc1p</code> (Taproot). Best practice is to use a fresh address for every receipt.</li>
+  <li><strong>Wallet:</strong> Software or dedicated hardware that <strong>stores and manages your private keys</strong>, constructs and signs transactions, and tracks your UTXOs. A wallet does <em>not</em> store coins inside the device; the coins always exist as entries on the global blockchain. A wallet is really a <em>keychain</em>.</li>
+</ol>
+
+<figure>
+  <img src="images/m05-key-pipeline.svg" alt="One-way cryptographic derivation: Seed Phrase → Private Key → Public Key → Address" loading="lazy">
+  <figcaption>
+    <span>Figure 5.1 — Each arrow is mathematically easy forward and computationally infeasible to reverse.</span>
+    <span><a href="images/m05-key-pipeline.svg" download>SVG</a> · <a href="images/m05-key-pipeline.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout warn">
+<p><strong>Crucial misconception to unlearn now:</strong> If your hardware wallet falls into the Swan River, your bitcoin is <em>not</em> lost — provided you securely backed up your 12- or 24-word seed phrase. Conversely, if someone photographs your seed phrase, your bitcoin can be stolen even if the hardware wallet stays locked in your safe.</p>
+</blockquote>
+
+<h2>3. Family B: UTXOs and network participants</h2>
+<ol start="8">
+  <li><strong>UTXO (Unspent Transaction Output):</strong> The fundamental building block of Bitcoin accounting. Bitcoin does not maintain a bank-style "account balance" table. Instead, it tracks discrete chunks of bitcoin — UTXOs — locked to specific spending conditions (addresses). Think of UTXOs like physical banknotes in your pocket: if you hold one 0.50 BTC UTXO and want to pay Bob 0.15 BTC, your wallet consumes the entire 0.50 BTC UTXO as an input, creates a 0.15 BTC output for Bob, a ~0.3499 BTC <em>change output</em> back to a fresh address you control, and leaves the tiny difference (0.0001 BTC) as the miner fee.</li>
+  <li><strong>Node (Full Node):</strong> Any computer running Bitcoin software (such as Bitcoin Core) that downloads and independently validates every block and transaction against the full consensus rules — checking that no coins were created out of thin air, every signature is valid, and no UTXO was double-spent. Full nodes are the <em>referees</em> of Bitcoin.</li>
+  <li><strong>Miner:</strong> A specialised participant operating ASIC hardware that gathers unconfirmed transactions from the mempool, constructs candidate blocks, and expends electricity racing to solve the SHA-256 Proof-of-Work puzzle. Miners are the <em>transaction orderers and block producers</em> — they cannot break the consensus rules, because full nodes instantly reject any invalid block.</li>
+</ol>
+
+<figure>
+  <img src="images/m05-utxo-model.svg" alt="How UTXOs work: spending discrete digital &#x27;coins&#x27; and creating change" loading="lazy">
+  <figcaption>
+    <span>Figure 5.2 — Bitcoin does not keep account balances like a bank; your balance is the sum of Unspent Transaction Outputs locked to your keys.</span>
+    <span><a href="images/m05-utxo-model.svg" download>SVG</a> · <a href="images/m05-utxo-model.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<figure>
+  <img src="images/m05-actors.svg" alt="Three distinct roles: Wallet vs Full Node vs Miner" loading="lazy">
+  <figcaption>
+    <span>Figure 5.3 — Wallets manage keys, full nodes enforce consensus rules, and miners order transactions into blocks via Proof-of-Work.</span>
+    <span><a href="images/m05-actors.svg" download>SVG</a> · <a href="images/m05-actors.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Family C: Hashing, blocks, mempool, and confirmations</h2>
+<ol start="11">
+  <li><strong>Hash:</strong> The fixed-length digital fingerprint produced by a cryptographic hash function (Bitcoin uses <code>SHA-256</code>). Feed any input — a single letter or an entire library — into SHA-256 and you get a unique 64-character hexadecimal string (256 bits). Change a single comma in the input and the output scrambles completely (the avalanche effect), and you cannot work backwards from the hash to the input.</li>
+  <li><strong>Transaction:</strong> A signed data message broadcasting a transfer of value by consuming one or more existing UTXOs as inputs and creating one or more new UTXOs as outputs.</li>
+  <li><strong>Mempool (Memory Pool):</strong> The waiting room of valid, unconfirmed transactions held in RAM by each Bitcoin node before they are picked up by a miner. Because block space is scarce, transactions attach a fee rate measured in <strong>satoshis per virtual byte (sat/vB)</strong>; miners naturally prioritise higher fee-rate transactions first.</li>
+  <li><strong>Block:</strong> A batch of validated transactions bundled with an 80-byte block header containing the hash of the previous block, the Merkle root of its transactions, a timestamp, the difficulty target, and a winning nonce. Blocks arrive on average every <strong>10 minutes</strong> and are linked cryptographically into the <em>blockchain</em>.</li>
+  <li><strong>Confirmation:</strong> When a transaction is first included in a mined block, it has <strong>1 confirmation</strong>. Each subsequent block mined on top of that block adds another confirmation (2, 3, 4...). Because rewriting buried blocks requires redoing all subsequent Proof-of-Work, 1 confirmation suffices for small everyday payments, while <strong>6 confirmations</strong> (~60 minutes) is the traditional benchmark for large, irreversible settlement.</li>
+</ol>
+
+<figure>
+  <img src="images/m05-tx-lifecycle.svg" alt="Lifecycle of a Bitcoin transaction: Wallet → Mempool → Block → Confirmations" loading="lazy">
+  <figcaption>
+    <span>Figure 5.4 — A transaction moves from unconfirmed in the mempool to 1 confirmation when mined, gaining exponential finality with each subsequent block.</span>
+    <span><a href="images/m05-tx-lifecycle.svg" download>SVG</a> · <a href="images/m05-tx-lifecycle.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<table>
+<thead><tr><th>Term</th><th>One-Line Mental Model</th><th>Common Mistake to Avoid</th></tr></thead>
+<tbody>
+<tr><td><strong>Wallet</strong></td><td>A keychain that stores private keys and signs transactions</td><td>Thinking coins live physically inside the phone or hardware device</td></tr>
+<tr><td><strong>UTXO</strong></td><td>An unspent digital banknote waiting to be consumed in full</td><td>Assuming Bitcoin deducts from a single bank-style account balance</td></tr>
+<tr><td><strong>Full Node</strong></td><td>An independent referee enforcing every consensus rule</td><td>Confusing a full node with a miner (nodes need no mining hardware)</td></tr>
+<tr><td><strong>Mempool</strong></td><td>Each node's local waiting room of unconfirmed transactions</td><td>Assuming there is one single global mempool (each node keeps its own)</td></tr>
+<tr><td><strong>Confirmation</strong></td><td>Number of blocks burying a transaction under Proof-of-Work</td><td>Treating a 0-confirmation mempool transaction as final settlement</td></tr>
+</tbody>
+</table>
+
+<div class="worked-check">
+<h4>Worked Check 5.1 — Tracing a UTXO payment</h4>
+<p>Alice has two UTXOs in her wallet: one for 0.30 BTC and one for 0.45 BTC. She pays Bob 0.60 BTC and attaches a miner fee of 0.0002 BTC. How many inputs does her transaction consume, and what outputs does it create?</p>
+<details>
+<summary>Show worked answer</summary>
+<p>Neither single UTXO covers 0.60 BTC, so her wallet consumes <strong>both UTXOs as 2 inputs</strong> (total input = 0.75 BTC). It creates <strong>2 outputs</strong>: 0.60 BTC locked to Bob's address, and <strong>0.1498 BTC</strong> locked to a fresh change address controlled by Alice. The implicit difference (0.75 − 0.60 − 0.1498 = 0.0002 BTC) is claimed by the miner who mines the block.</p>
+</details>
+</div>
+
+<div class="worked-check">
+<h4>Worked Check 5.2 — Node vs Miner power</h4>
+<p>Suppose a cartel of miners mines a block that awards themselves 500 BTC instead of the valid block subsidy. What happens when they broadcast that block to the network?</p>
+<details>
+<summary>Show worked answer</summary>
+<p>Every honest <strong>full node</strong> independently checks the block against consensus rules, sees the invalid subsidy, and immediately rejects the block. The miners waste their electricity and earn zero valid bitcoin. Miners order transactions, but full nodes enforce the rules.</p>
+</details>
+</div>
+
+</article>
+
+<section class="takeaways">
+  <h3>Module 5 Key Takeaways</h3>
+  <ul>
+    <li>1 BTC equals 100,000,000 satoshis; addresses are single-use invoice destinations derived one-way from public keys, private keys, and a seed phrase.</li>
+    <li>A Bitcoin wallet is a keychain, not a vault — coins live on the blockchain, and your seed phrase is the master backup.</li>
+    <li>Bitcoin uses the UTXO model (discrete spendable outputs with change), not bank-style running account balances.</li>
+    <li>Full nodes enforce the consensus rules as independent referees; miners expend Proof-of-Work to order transactions into blocks.</li>
+    <li>Transactions wait in nodes&#x27; mempools (prioritised by sat/vB fee rate) until mined into a block (1 confirmation), with finality hardening every ~10 minutes.</li>
+  </ul>
+  <p style="font-size:13.5px;color:var(--g1);margin-bottom:0;"><strong>Canonical sources:</strong> Bitcoin Core Developer Glossary; Andreas Antonopoulos, Mastering Bitcoin (3rd ed.); mempool.space documentation</p>
+</section>
+
+<nav class="pager" aria-label="Module navigation">
+  <a href="../module-04-what-bitcoin-is-and-is-not/index.html"><span>← Previous Module</span>Module 4: What Bitcoin is, and is not</a>
+  <a class="next" href="../module-06-units-and-economics/index.html"><span>Next Module →</span>Module 6: Units and economics at a glance</a>
+</nav>
+
+
+<section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General information only.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, <strong>AFSL 247412</strong>, Perth, Western Australia) for education. It is general information only and does not take into account your personal objectives, financial situation, or needs. Consider whether any information is appropriate for you, and seek independent licensed financial, tax, or legal advice before acting on it. Bitcoin is a volatile, non-sovereign digital asset and carries significant market, operational, custody, and regulatory risks. Examples are illustrative, use hypothetical or historical figures, and ignore spreads, brokerage, network fees, and taxes unless stated. Past performance is not a reliable indicator of future performance.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 1: Foundations · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA) · General Information Only</p>
+</footer>
+
+
+</body>
+</html>

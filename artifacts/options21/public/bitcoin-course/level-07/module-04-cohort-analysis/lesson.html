@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 04: Cohort Analysis | Options21 Bitcoin Course</title>
+<meta name="description" content="155-Day STH/LTH Threshold, STH Realised Price Support, LTH Distribution Waves & Realised Cap HODL Waves">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Module 04: Cohort Analysis</span>
+  </div>
+  <div class="kicker">Level 7 · Module 04 of 07 · On-Chain Analysis</div>
+  <h1>Module 04: <em>Cohort Analysis</em></h1>
+  <p class="lede">155-Day STH/LTH Threshold, STH Realised Price Support, LTH Distribution Waves & Realised Cap HODL Waves</p>
+
+  <div class="meta">
+    <span class="accent">25 min read</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>7-Slide Deck (PPTX)</span>
+    <span>Narrated Explainer Video</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 04 Narrated Explainer · en-AU-WilliamNeural</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Welcome to Module 4: Cohort Analysis. Not all Bitcoin holders behave alike. Empirical UTXO ageing studies reveal a sharp statistical inflection around 155 days: coins held less than five months are highly reactive to price swings, while coins held longer exhibit deep conviction. This divides the market into Short-Term Holders and Long-Term Holders. You will learn why Short-Term Holder Realised Price acts as the primary bull-and-bear line in the sand, why STH-SOPR resetting to 1.0 confirms trend continuation during bull pullbacks, and how Long-Term Holder distribution waves transfer supply from strong hands to late-cycle buyers. We conclude with Realised Cap HODL Waves, weighting coin age by dollar cost basis to spot late-cycle froth.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Explain the empirical 155-day spend-probability inflection that defines Short-Term vs Long-Term Holders.</li><li>Use STH Realised Price and STH-SOPR = 1.0 to separate healthy bull-market pullbacks from bear-market breakdowns.</li><li>Track wealth transfer from LTHs to STHs during bull rallies and back to LTHs during bear accumulation.</li><li>Interpret HODL Waves and Realised Cap HODL Waves to spot late-cycle young-coin dominance.</li></ul>
+  </section>
+
+  
+<h2>1. The Empirical 155-Day STH / LTH Threshold</h2>
+<p>Aggregate metrics like Realised Price average together a day-trader who bought Bitcoin yesterday and a cold-storage holder who hasn't touched their hardware wallet since 2018. To separate price-sensitive speculators from high-conviction savers, on-chain researchers (notably Glassnode's Rafael Schultze-Kraft) measured the conditional probability that a UTXO of age <em>t</em> will be spent within a given forward window.</p>
+<figure>
+  <img src="diagrams/diag-01.png" alt="The 155-Day Statistical Inflection — conditional UTXO spend probability decays sharply across the first five months.">
+  <figcaption>
+    <span><strong>Figure 04.1:</strong> The 155-Day Statistical Inflection — conditional UTXO spend probability decays sharply across the first five months.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Across more than 15 years of Bitcoin history, that spend probability falls steeply across the first 3–5 months and flattens asymptotically right around <strong>155 days (~5 months)</strong>:</p>
+<ul>
+  <li><strong>Short-Term Holders (STH, age &lt; 155 days):</strong> Coins acquired recently. These holders sit closest to spot price, react emotionally to 10%–20% drawdowns, and generate the vast majority of daily on-chain spending volume.</li>
+  <li><strong>Long-Term Holders (LTH, age ≥ 155 days):</strong> Coins that have survived at least five months of volatility without moving. These holders are statistically unlikely to panic-sell on minor dips and typically distribute only into sustained multi-month rallies.</li>
+</ul>
+<p>To prevent an artificial cliff where millions of coins jump from STH to LTH on a single day, professional platforms apply a <strong>10-day logistic weighting transition</strong> centred on day 155 (blending smoothly from day 145 to day 165).</p>
+
+<h2>2. STH Realised Price: The Bull / Bear Line in the Sand</h2>
+<p>By computing Realised Price exclusively over the STH cohort (<code>STH Realised Cap / STH Supply</code>), we obtain the <strong>average on-chain cost basis of recent buyers</strong>. Across every Bitcoin cycle since 2012, STH Realised Price has functioned as the single cleanest structural trend divider on the blockchain:</p>
+<figure>
+  <img src="diagrams/diag-02.png" alt="STH Realised Price as Dynamic Support & Resistance — the bull/bear line in the sand.">
+  <figcaption>
+    <span><strong>Figure 04.2:</strong> STH Realised Price as Dynamic Support & Resistance — the bull/bear line in the sand.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ul>
+  <li><strong>Bull Market Regime (Spot &gt; STH Realised Price):</strong> Recent buyers are sitting on unrealised profits. When Bitcoin pulls back 15%–20% to kiss STH Realised Price, recent buyers are back at break-even, reluctant to sell at a loss, and often add to positions. Simultaneously, <code>STH-SOPR</code> dips down to <code>1.00</code> and bounces upward — a textbook <em>bull pullback reset</em>.</li>
+  <li><strong>Bear Market Regime (Spot &lt; STH Realised Price):</strong> Recent buyers are trapped underwater. Every relief rally back up to STH Realised Price encounters eager break-even selling ("get me out flat"), causing <code>STH-SOPR</code> to get rejected repeatedly at <code>1.00</code>. A true macro bear bottom rarely completes until STH Realised Price actually crosses <em>below</em> aggregate Realised Price.</li>
+</ul>
+
+<blockquote class="callout key">
+  <p><strong>Practical Rule:</strong> Do not react to a single 4-hour wick below STH Realised Price. Look for <em>weekly closes</em> below STH Realised Price accompanied by a failed retest where <code>STH-SOPR</code> stalls at <code>0.99–1.00</code>.</p>
+</blockquote>
+
+<h2>3. Wealth Transfer: Strong Hands vs Weak Hands</h2>
+<p>Every Bitcoin cycle is fundamentally a giant wealth transfer of finite supply between Long-Term Holders and Short-Term Holders:</p>
+<figure>
+  <img src="diagrams/diag-03.png" alt="Wealth Transfer Mechanics — tracking supply migration between Strong Hands (LTH) and Weak Hands (STH).">
+  <figcaption>
+    <span><strong>Figure 04.3:</strong> Wealth Transfer Mechanics — tracking supply migration between Strong Hands (LTH) and Weak Hands (STH).</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>During bear markets, weak hands capitulate and sell to patient accumulators. As those newly accumulated coins sit untouched past 155 days, <strong>LTH Supply</strong> climbs relentlessly toward <strong>75%–80%</strong> of circulating supply. Liquidity on the sell side becomes razor thin. When fresh macro demand arrives, even modest inflows reprice Bitcoin sharply higher.</p>
+<p>As Bitcoin breaks prior all-time highs and enters euphoria, LTHs begin taking profit — selling 10%–15% of total supply into surging retail and ETF demand. Every coin an LTH sells resets its age to zero and becomes an STH coin at a much higher cost basis. Once LTH distribution outpaces new capital inflows, the market becomes top-heavy with fragile, high-cost-basis STHs, setting up the next bear reset.</p>
+
+<blockquote class="callout warn">
+  <p><strong>Watch Out for the 155-Day Echo Effect!</strong> Five months after a major rally peak, coins bought near the top mechanically cross the 155-day line and graduate into "LTH Supply" — not because smart money is aggressively buying, but simply because bag-holders stopped selling. Always check <em>when</em> those graduating coins were bought (via URPD) before celebrating a rising LTH Supply curve.</p>
+</blockquote>
+
+<h2>4. HODL Waves &amp; Realised Cap HODL Waves</h2>
+<p><strong>HODL Waves</strong> (originally visualised by Unchained Capital) slice circulating supply into stacked colour bands by UTXO age: <code>&lt;24h</code>, <code>1d–1w</code>, <code>1w–1m</code>, <code>1m–3m</code>, <code>3m–6m</code>, <code>6m–1y</code>, <code>1y–2y</code>, <code>2y–5y</code>, and <code>5y+</code>. However, raw BTC HODL Waves have a blind spot: ~3–4 million lost Satoshi-era coins sit permanently in the <code>5y+</code> band, muting the visual impact of active capital rotation.</p>
+<p><strong>Realised Cap HODL Waves</strong> solve this by weighting each age band by its <em>USD Realised Cap</em> instead of raw BTC count:</p>
+<figure>
+  <img src="diagrams/diag-04.png" alt="HODL Waves vs Realised Cap HODL Waves — why dollar-cost-basis weighting eliminates raw-BTC distortion.">
+  <figcaption>
+    <span><strong>Figure 04.4:</strong> HODL Waves vs Realised Cap HODL Waves — why dollar-cost-basis weighting eliminates raw-BTC distortion.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Because old coins have a tiny USD cost basis ($1–$1,000) while young coins bought during a bull run have a huge USD cost basis ($60k–$100k+), Realised Cap HODL Waves spotlight capital froth immediately. Historically, whenever coins younger than 3 months exceed <strong>45%–60% of Realised Cap</strong>, the market is heavily saturated with late-cycle speculative capital and vulnerable to a major reversal.</p>
+
+<div class="worked-check">
+  <h4>Self-Check Question</h4>
+  <p>During a strong Bitcoin bull run, Spot Price drops 18% from $92,000 to $75,500 — right onto STH Realised Price ($75,200) — while 7-day STH-SOPR touches 0.998 and rebounds to 1.015. What does cohort analysis suggest?</p>
+  <details class="check-ans">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <p>A <strong>healthy bull-market pullback reset</strong>. Short-Term Holders defended their aggregate cost basis ($75,200) rather than capitulating en masse, and STH-SOPR bouncing off 1.00 confirms profit-taking pressure has been absorbed without flipping into a bear regime.</p>
+  </details>
+</div>
+
+
+  <h2>Module 04 Resources &amp; Downloads</h2>
+  <div class="resources">
+    <a href="slides.pptx" download><small>PowerPoint Deck · 7 Slides + Notes</small><strong>Download Module 04 slides.pptx</strong></a>
+    <a href="../index.html#metrics"><small>Master Reference</small><strong>21-Metric On-Chain Reference Table</strong></a>
+    <a href="../cards/index.html"><small>10-Point Deep Dives</small><strong>Explore All 12 Topic Cards</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Interactive Lab</small><strong>Launch 10-Metric Cycle Dashboard</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a href="../module-03-reading-4-year-cycles/lesson.html"><small>← Previous</small><strong>Module 03: Reading 4-Year Cycles</strong></a>
+    <a class="next" href="../module-05-entity-adjusted-data/lesson.html"><small>Next →</small><strong>Module 05: Entity-Adjusted Data</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

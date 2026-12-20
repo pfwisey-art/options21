@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.38"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#goldGrad)"/>
+  <text x="48" y="40" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#22D3EE" letter-spacing="1.5">OPTIONS21 BITCOIN COURSE · LEVEL 5</text>
+  <text x="48" y="76" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#F0F2F8">The SHA-256d Proof-of-Work Mining Loop</text>
+  <text x="48" y="104" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#BCC5D6">Miners repeatedly hash an 80-byte header until the digest falls below the network target</text>
+  <line x1="48" y1="120" x2="1152" y2="120" stroke="#2A3045" stroke-width="1.5"/>
+  
+  <rect x="48" y="150" width="330" height="430" rx="14" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+  <text x="70" y="184" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#FBBF24">80-BYTE BLOCK HEADER</text>
+  <rect x="68" y="204" width="290" height="44" rx="8" fill="#1C2235" stroke="#2A3045"/>
+  <text x="82" y="231" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#F0F2F8">Version (4 bytes)</text>
+  <rect x="68" y="258" width="290" height="48" rx="8" fill="#1C2235" stroke="#2A3045"/>
+  <text x="82" y="287" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE">Prev Block Hash (32 B)</text>
+  <rect x="68" y="316" width="290" height="48" rx="8" fill="#1C2235" stroke="#2A3045"/>
+  <text x="82" y="345" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#A78BFA">Merkle Root (32 B)</text>
+  <rect x="68" y="374" width="290" height="44" rx="8" fill="#1C2235" stroke="#2A3045"/>
+  <text x="82" y="401" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#F0F2F8">Timestamp (4 bytes)</text>
+  <rect x="68" y="428" width="290" height="44" rx="8" fill="#1C2235" stroke="#2A3045"/>
+  <text x="82" y="455" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22C55E">nBits Target (4 bytes)</text>
+  <rect x="68" y="482" width="290" height="48" rx="8" fill="#2A2010" stroke="#F59E0B" stroke-width="2"/>
+  <text x="82" y="511" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#FBBF24">Nonce (4 B) · 0..2^32-1</text>
+  <text x="70" y="558" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#8892A4">When Nonce wraps, roll nTime / extraNonce</text>
+  <line x1="378" y1="360" x2="455" y2="360" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrGold)"/>
+  <rect x="460" y="250" width="250" height="220" rx="14" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+  <text x="585" y="294" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#22D3EE">SHA-256d</text>
+  <text x="585" y="324" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#F0F2F8">SHA256(SHA256(Header))</text>
+  <rect x="485" y="346" width="200" height="52" rx="8" fill="#1C2235" stroke="#2A3045"/>
+  <text x="585" y="369" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#FBBF24">256-bit digest</text>
+  <text x="585" y="388" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">0000000000000000000...</text>
+  <text x="585" y="430" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#BCC5D6">Avalanche property:</text>
+  <text x="585" y="450" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#BCC5D6">1-bit change = random output</text>
+  <line x1="710" y1="360" x2="788" y2="360" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrTeal)"/>
+  <polygon points="940,240 1090,360 940,480 790,360" fill="#1C2235" stroke="#FBBF24" stroke-width="2.5"/>
+  <text x="940" y="348" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#F0F2F8">Hash &lt;=</text>
+  <text x="940" y="374" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#22C55E">Target?</text>
+  <line x1="940" y1="240" x2="940" y2="180" stroke="#22C55E" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <rect x="780" y="135" width="350" height="44" rx="10" fill="#10291B" stroke="#22C55E" stroke-width="2"/>
+  <text x="955" y="162" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="15" font-weight="700" fill="#22C55E">YES: Broadcast Valid Block &amp; Claim Reward</text>
+  <path d="M 940,480 L 940,605 L 213,605 L 213,582" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="7,5" marker-end="url(#arrRed)"/>
+  <rect x="470" y="586" width="320" height="34" rx="8" fill="#2B1418" stroke="#EF4444"/>
+  <text x="630" y="608" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#EF4444">NO (~99.999999999999999999%): Increment Nonce</text>
+
+  <text x="48" y="657" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#8892A4">Options21 Bitcoin Course · Level 5: Mining, Consensus &amp; Economics · General information only (AFSL 247412)</text>
+</svg>

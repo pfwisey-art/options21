@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02: Position Sizing Frameworks | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="Moving beyond arbitrary percentages: capital weight versus risk contribution, volatility-targeted sizing, fractional Kelly criterion, and asymmetric barbell design.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Module 02: Sizing Frameworks</span>
+  </div>
+  <div class="kicker">Level 8: Bitcoin in Investment Portfolios · Module 02 of 10</div>
+  <h1>Module 02: <em>Position Sizing Frameworks</em></h1>
+  <p class="lede">Moving beyond arbitrary percentages: capital weight versus risk contribution, volatility-targeted sizing, fractional Kelly criterion, and asymmetric barbell design.</p>
+  <div class="meta">
+    <span class="accent">Est. 75–90 mins</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer Video</span>
+    <span>Downloadable Slide Deck</span>
+    <span>Australian &amp; Global Lens</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Explain why a 5% capital allocation to Bitcoin represents roughly 24% of total portfolio risk inside a 60/40 base.</li><li>Compute dynamic weights under a Volatility-Targeted sizing formula as Bitcoin's realised volatility fluctuates.</li><li>Apply Fractional Kelly (0.15x–0.25x) to balance long-term geometric growth against fat-tailed drawdown survival.</li><li>Design an 80/20 or 90/10 AUD Cash + Bitcoin asymmetric barbell with an explicit worst-case drawdown ceiling.</li></ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 02 Narrated Explainer · 720p H.264/AAC · Australian Voice</span>
+      <a href="slides.pptx" download>Download Slide Deck (slides.pptx)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Transcript</summary>
+      <p>Module Two: Position Sizing Frameworks. Sizing is the single most important portfolio decision you will make with Bitcoin—far more important than picking an exact entry price. First, separate capital weight from risk contribution. Because Bitcoin's annualised volatility averages around sixty percent, a modest five percent capital allocation inside a balanced portfolio can account for nearly a quarter of total portfolio risk. Volatility-targeted sizing solves this dynamically: when realised volatility doubles, you halve your target weight, keeping your risk budget stable across market cycles. For quantitative allocators, the Kelly criterion sets an upper mathematical bound on growth, but full Kelly produces unbearable drawdowns. Quarter-Kelly captures most of the compounding power while preserving survivability. Alternatively, an eighty-twenty cash and Bitcoin barbell caps worst-case loss explicitly. Choose one sizing framework in calm markets, write it into your Investment Policy Statement, and never improvise position size during a rally or crash. General information only, AFSL 247412.</p>
+    </details>
+  </div>
+
+  
+  <h2>1. Capital Weight vs Risk Contribution: The Most Common Sizing Mistake</h2>
+  <p>When an investor allocates 5% of a A$1,000,000 portfolio (A$50,000) to Bitcoin, it feels like a tiny, conservative sleeve. In <strong>capital weight</strong> terms, it is 5%. In <strong>risk contribution</strong> terms, however, it is vastly larger. Because Bitcoin's annualised volatility (~60%) is roughly six times higher than a diversified 60/40 portfolio (~10%), variance scales with the <em>square</em> of volatility and weight. Even with a modest 0.25 correlation, a 5% capital allocation to Bitcoin contributes roughly <strong>24% of total portfolio risk</strong>. At 10% capital weight, Bitcoin drives nearly half (47%) of the entire portfolio's day-to-day variance.</p>
+
+  <figure>
+    <img src="diagrams/diag-01.png" alt="Comparison of capital weight versus share of total portfolio risk from 1% to 20% Bitcoin">
+    <figcaption>
+      <span><strong>Figure 2.1:</strong> Capital weight versus risk contribution. Above a 10% capital allocation, Bitcoin transitions from a portfolio enhancer to the dominant driver of total portfolio risk.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg">SVG</a> · <a href="diagrams/diag-01.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <p>Understanding this distinction immediately separates disciplined portfolio architects from accidental speculators. There are four rigorous sizing frameworks used by family offices, institutional allocators, and disciplined private investors:</p>
+
+  <h2>2. Framework 1: Fixed-Weight Policy Sizing</h2>
+  <p>Fixed-weight sizing assigns a static target percentage—typically <strong>1%–2%</strong> (conservative / exploratory), <strong>3%–5%</strong> (core institutional diversifier), or <strong>6%–10%</strong> (high-conviction growth)—maintained through rebalancing bands. Its virtues are simplicity, low turnover, and straightforward SMSF investment strategy documentation. Its drawback is that portfolio risk expands whenever Bitcoin's realised volatility surges from 40% to 90%.</p>
+
+  <h2>3. Framework 2: Volatility-Targeted Sizing</h2>
+  <p>Institutional risk-parity and CTA managers size positions not by dollars, but by a fixed <strong>annualised volatility budget</strong>. The formula is clean:</p>
+  <pre><code>Target BTC Weight (w) = Sleeve Volatility Budget / BTC 30-Day Realised Annualised Volatility</code></pre>
+  <p>Suppose your IPS assigns Bitcoin a 3.0% annualised volatility budget. When Bitcoin's 30-day realised volatility is calm at 45%, your target weight is <code>3.0% / 45% = 6.67%</code>. If a macro shock sends realised volatility surging to 90%, your target weight automatically halves to <code>3.0% / 90% = 3.33%</code>. You scale down precisely when crash turbulence spikes and scale back up as calm returns.</p>
+
+  <figure>
+    <img src="diagrams/diag-02.png" alt="Volatility-targeted sizing curves across 2%, 4%, 6%, and 10% sleeve volatility budgets">
+    <figcaption>
+      <span><strong>Figure 2.2:</strong> Volatility-targeted sizing dynamically reduces Bitcoin exposure during extreme turbulence while increasing allocation during low-volatility consolidation phases.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg">SVG</a> · <a href="diagrams/diag-02.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout au">
+    <p><strong>Australian Tax Caveat on Vol-Targeting:</strong> Frequent volatility-driven trimming in a taxable Australian personal account can trigger short-term CGT (without the 50% 12-month discount). Volatility targeting is therefore best suited to low-tax wrappers (such as an SMSF in pension phase or an institutional mandate) or implemented with wide minimum-change deadbands (e.g. only trade if target weight moves by &gt;1.5%).</p>
+  </blockquote>
+
+  <h2>4. Framework 3: Fractional Kelly Criterion</h2>
+  <p>The continuous-time Kelly criterion computes the fraction <code>f*</code> of capital that maximises long-run geometric compounding rate:</p>
+  <pre><code>f* = (μ − r_f) / σ²</code></pre>
+  <p>Where <code>μ − r_f</code> is Bitcoin's expected excess annual arithmetic return and <code>σ</code> is its annualised volatility. If an allocator conservatively assumes 16% excess return and 60% volatility (<code>σ² = 0.36</code>), full Kelly gives <code>0.16 / 0.36 = 44.4%</code>. <strong>Never run full Kelly on Bitcoin.</strong> Because expected return <code>μ</code> is uncertain and Bitcoin exhibits fat-tailed crashes, full Kelly routinely produces 70%+ drawdowns and risks over-betting into negative compounding.</p>
+  <p>Professional allocators use <strong>Fractional Kelly (0.15x to 0.25x)</strong>. Cutting Kelly to <strong>Half Kelly (0.5x)</strong> captures 75% of the theoretical maximum compound growth rate while cutting variance by 75%. Cutting to <strong>Quarter Kelly (0.25x, or ~11% in this example)</strong> captures ~44% of peak excess growth with a tiny fraction of the drawdown severity, leaving huge margin for estimation error.</p>
+
+  <figure>
+    <img src="diagrams/diag-03.png" alt="Fractional Kelly growth rate curve highlighting Quarter Kelly, Half Kelly, and Full Kelly">
+    <figcaption>
+      <span><strong>Figure 2.3:</strong> The Kelly growth parabola is flat near the top and brutally steep past full Kelly. Quarter-Kelly sits safely on the left slope, protecting against estimation error in expected return.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg">SVG</a> · <a href="diagrams/diag-03.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>5. Framework 4: Convex / Asymmetric Barbell Sizing</h2>
+  <p>Popularised by Nassim Nicholas Taleb, the barbell rejects fragile "medium-risk" credit products and pairs two extremes: <strong>80% to 90% in ultra-safe AUD T-bills, high-interest cash, or short-duration government bonds</strong>, paired with <strong>10% to 20% in spot Bitcoin</strong>. The brilliance of the barbell is mathematical certainty of maximum loss: even if Bitcoin suffered an instantaneous -80% crash inside a 90/10 barbell, the total portfolio falls by just <strong>-8.0%</strong>—less than a routine correction in the ASX 200—while retaining uncapped multi-cycle upside and abundant cash to rebalance into blood-in-the-streets troughs.</p>
+
+  <figure>
+    <img src="diagrams/diag-04.png" alt="Asymmetric barbell architecture pairing 80-90% safe AUD cash anchor with 10-20% convex Bitcoin sleeve">
+    <figcaption>
+      <span><strong>Figure 2.4:</strong> The asymmetric barbell eliminates fragile middle-risk credit/yield traps while strictly bounding worst-case portfolio drawdown.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg">SVG</a> · <a href="diagrams/diag-04.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr><th>Sizing Framework</th><th>Core Formula / Rule</th><th>Best Suited For</th><th>Primary Watch-Out</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Fixed Weight</strong></td><td>Static 1%–5% target + bands</td><td>SMSFs, busy professionals, simple IPS</td><td>Risk contribution expands during vol spikes</td></tr>
+      <tr><td><strong>Volatility-Targeted</strong></td><td><code>w = σ_budget / σ_BTC</code></td><td>Quant mandates, SMSF pension phase</td><td>Higher turnover / CGT drag in taxable accounts</td></tr>
+      <tr><td><strong>Fractional Kelly</strong></td><td><code>0.15x–0.25x × (μ − r_f)/σ²</code></td><td>High-conviction growth allocators</td><td>Sensitive to over-optimistic return assumptions</td></tr>
+      <tr><td><strong>Asymmetric Barbell</strong></td><td>80%–90% Cash/T-Bills + 10%–20% BTC</td><td>Capital-preservation investors &amp; retirees</td><td>Cash drag if inflation outpaces RBA bill yields</td></tr>
+    </tbody>
+  </table>
+
+  <div class="worked-check">
+    <h4>Worked Sizing Check (A$1,000,000 Portfolio)</h4>
+    <p><strong>Scenario:</strong> You manage a A$1,000,000 portfolio and refuse to tolerate more than a A$40,000 (-4.0%) total portfolio hit if Bitcoin suffers a -80% bear market. What is your maximum Bitcoin allocation?</p>
+    <details class="check-ans">
+      <summary>Reveal Calculation</summary>
+      <p>Maximum BTC Dollar Exposure = <code>A$40,000 / 0.80 = A$50,000</code>, which equals a <strong>5.0% target weight</strong>. Test your own assumptions right now in the <a href="../tools/position-sizing-kelly-calculator.html">Interactive Sizing &amp; Kelly Calculator</a>.</p>
+    </details>
+  </div>
+
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Presentation</small><strong>Download Module 02 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards Hub</strong></a>
+    <a href="../tools/btc-portfolio-backtester.html"><small>Interactive Tool</small><strong>2017–2026 Portfolio Backtester</strong></a>
+    <a href="../tools/position-sizing-kelly-calculator.html"><small>Interactive Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a class="prev" href="../module-01-asset-class-case/lesson.html"><small>Previous</small><strong>Module 01: The Asset Class Case</strong></a>
+    <a class="next" href="../module-03-calendar-threshold-rebalancing/lesson.html"><small>Next</small><strong>Module 03: Calendar & Threshold Rebalancing</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All content in Level 8 of the Options21 Bitcoin Course is prepared for general educational and informational purposes only. It does not constitute personal financial product advice, tax advice, superannuation advice, or a recommendation to buy, sell, hold, or hedge Bitcoin or any financial product. It does not take into account your objectives, financial situation, or needs. Past performance and historical backtests (2017–2026) are illustrative only and are not reliable indicators of future results. Before making any investment, SMSF, or tax decision, consider the appropriateness of the information and seek licensed personal financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: Bitcoin in Investment Portfolios</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

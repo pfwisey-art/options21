@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 05 · DEALER POSITIONING</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">Dealer Gamma Exposure (+GEX vs −GEX) Feedback Loops</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">How delta-neutral market-maker hedging either suppresses realised volatility or fuels explosive squeezes</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="132" width="440" height="366" rx="10" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/>
+  <rect x="44" y="132" width="440" height="40" rx="10" fill="#22C55E" fill-opacity="0.15"/>
+  <text x="264" y="158" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="13.5" font-weight="bold">POSITIVE DEALER GAMMA (+GEX)</text>
+  <text x="68" y="200" fill="#F0F2F8" font-family="sans-serif" font-size="13.5" font-weight="bold">Dealers are Long Gamma (Customers Sold Options)</text>
+  <text x="68" y="232" fill="#BCC5D6" font-family="sans-serif" font-size="12.5">• Spot rises → Dealer delta grows → Dealer SELLS futures</text>
+  <text x="68" y="256" fill="#BCC5D6" font-family="sans-serif" font-size="12.5">• Spot falls → Dealer delta drops → Dealer BUYS futures</text>
+  <rect x="68" y="284" width="392" height="96" rx="8" fill="#1C2235" stroke="#22C55E"/>
+  <text x="86" y="310" fill="#22C55E" font-family="monospace" font-size="12" font-weight="bold">MARKET EFFECT: VOLATILITY DAMPENER</text>
+  <text x="86" y="334" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">• Mean-reverting intraday ranges</text>
+  <text x="86" y="356" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">• Price pins toward major OI strike into expiry</text>
+  <text x="68" y="416" fill="#FBBF24" font-family="monospace" font-size="11.5">TYPICAL SOURCE: Institutional call overwriting on</text>
+  <text x="68" y="436" fill="#FBBF24" font-family="monospace" font-size="11.5">Deribit &amp; IBIT income ETFs (dealers long calls)</text>
+  <text x="68" y="472" fill="#8892A4" font-family="sans-serif" font-size="12">Tactical bias: Fade breakouts until gamma flips.</text>
+
+  <rect x="516" y="132" width="440" height="366" rx="10" fill="#161B27" stroke="#EF4444" stroke-width="1.8"/>
+  <rect x="516" y="132" width="440" height="40" rx="10" fill="#EF4444" fill-opacity="0.16"/>
+  <text x="736" y="158" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="13.5" font-weight="bold">NEGATIVE DEALER GAMMA (−GEX)</text>
+  <text x="540" y="200" fill="#F0F2F8" font-family="sans-serif" font-size="13.5" font-weight="bold">Dealers are Short Gamma (Customers Bought Options)</text>
+  <text x="540" y="232" fill="#BCC5D6" font-family="sans-serif" font-size="12.5">• Spot rises → Dealer delta falls → Dealer BUYS futures</text>
+  <text x="540" y="256" fill="#BCC5D6" font-family="sans-serif" font-size="12.5">• Spot falls → Dealer delta rises → Dealer SELLS futures</text>
+  <rect x="540" y="284" width="392" height="96" rx="8" fill="#1C2235" stroke="#EF4444"/>
+  <text x="558" y="310" fill="#EF4444" font-family="monospace" font-size="12" font-weight="bold">MARKET EFFECT: TREND AMPLIFIER / SQUEEZE</text>
+  <text x="558" y="334" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">• Hedging flows chase direction (positive feedback)</text>
+  <text x="558" y="356" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">• Air-pocket breakouts &amp; vertical gamma squeezes</text>
+  <text x="540" y="416" fill="#FBBF24" font-family="monospace" font-size="11.5">TYPICAL SOURCE: Retail &amp; fund call-buying waves on</text>
+  <text x="540" y="436" fill="#FBBF24" font-family="monospace" font-size="11.5">IBIT / Deribit upside strikes or panic put buying</text>
+  <text x="540" y="472" fill="#8892A4" font-family="sans-serif" font-size="12">Tactical bias: Respect momentum; widen stops.</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

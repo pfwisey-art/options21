@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10: Measuring Results & Performance Attribution | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="Institutional performance measurement for Australian Bitcoin portfolios: TWRR versus MWRR (IRR), AUD/USD currency effects, benchmark selection, and post-tax real attribution.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Module 10: Measuring Results</span>
+  </div>
+  <div class="kicker">Level 8: Bitcoin in Investment Portfolios · Module 10 of 10</div>
+  <h1>Module 10: <em>Measuring Results & Performance Attribution</em></h1>
+  <p class="lede">Institutional performance measurement for Australian Bitcoin portfolios: TWRR versus MWRR (IRR), AUD/USD currency effects, benchmark selection, and post-tax real attribution.</p>
+  <div class="meta">
+    <span class="accent">Est. 75–90 mins</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer Video</span>
+    <span>Downloadable Slide Deck</span>
+    <span>Australian &amp; Global Lens</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Calculate and interpret the difference between Time-Weighted Return (TWRR) and Money-Weighted Return (MWRR / XIRR).</li><li>Compute AUD currency translation effects and explain why unhedged AUD/USD movements often cushion global risk-off drawdowns.</li><li>Build a six-layer annual attribution waterfall from gross USD return down to net real AUD return after fees, CGT, and CPI.</li><li>Select four honest, pre-committed benchmarks inside your Investment Policy Statement.</li></ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 10 Narrated Explainer · 720p H.264/AAC · Australian Voice</span>
+      <a href="slides.pptx" download>Download Slide Deck (slides.pptx)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Transcript</summary>
+      <p>Module Ten: Measuring Results and Performance Attribution. You cannot improve what you measure inaccurately—especially when deposits, withdrawals, foreign exchange, fees, and Australian taxes are all moving at once. Always track both Time-Weighted Return and Money-Weighted Return. Time-weighted return grades your portfolio design objectively, while Money-Weighted Return—or Internal Rate of Return—reveals whether your cash-flow timing helped or hurt your actual wealth. Australian investors also face currency translation. Because the Australian dollar tends to weaken during global risk-off shocks, unhedged AUD returns often experience softer bear-market drawdowns and stronger tailwinds than USD charts suggest. Finally, run a complete annual attribution waterfall: start from gross USD return, adjust for AUD FX, add rebalancing alpha, then subtract management fees, brokerage spreads, estimated Australian CGT, and CPI inflation to find your true real purchasing-power gain. General information only, AFSL 247412.</p>
+    </details>
+  </div>
+
+  
+  <h2>1. TWRR vs MWRR (IRR): Measuring the Strategy vs Measuring Yourself</h2>
+  <p>Two investors can hold the exact same Bitcoin ETF over the exact same five-year period and end up with wildly different wealth. Why? Because of <em>when</em> they added and withdrew cash. Institutional performance measurement therefore tracks two distinct return metrics:</p>
+  <ul>
+    <li><strong>Time-Weighted Rate of Return (TWRR):</strong> Chains sub-period returns between cash flows, completely removing the timing effect of deposits and withdrawals. TWRR answers: <em>"How well did my portfolio architecture perform?"</em> It is the correct metric for comparing your portfolio against market benchmarks.</li>
+    <li><strong>Money-Weighted Rate of Return (MWRR / XIRR):</strong> Solves for the exact Internal Rate of Return across all dated AUD cash flows (deposits as negative, withdrawals and ending value as positive). MWRR answers: <em>"What compound return did my actual dollars earn?"</em></li>
+  </ul>
+
+  <figure>
+    <img src="diagrams/diag-01.png" alt="TWRR versus MWRR divergence across disciplined DCA, contrarian rebalancing, and performance chasing">
+    <figcaption>
+      <span><strong>Figure 10.1:</strong> Comparing TWRR and MWRR reveals your personal behaviour gap. If MWRR exceeds TWRR, your cash-flow timing and rebalancing added value; if MWRR lags badly, you chased peaks and sold dips.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg">SVG</a> · <a href="diagrams/diag-01.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. AUD vs USD FX Impact for Australian Investors</h2>
+  <p>Bitcoin is priced globally in US dollars, yet Australian investors buy groceries, pay taxes, and fund retirement in Australian dollars. Your AUD return is the multiplicative product of Bitcoin's USD return and the AUD/USD exchange rate move:</p>
+  <pre><code>(1 + R_AUD) = (1 + R_USD) × (FX_start / FX_end)</code></pre>
+  <p>Where <code>FX</code> is quoted as USD per 1 AUD (e.g., 0.75 falling to 0.65). Historically, the Australian dollar behaves as a global "risk-on" commodity currency: during global financial panics (such as March 2020 or 2022–2024 USD strength), the AUD tends to <em>fall</em> against the USD. For an unhedged Australian Bitcoin holder, a falling AUD acts as a <strong>natural automatic shock absorber</strong>—softening USD drawdowns in AUD terms and amplifying AUD gains during global dollar surges. Conversely, when the AUD rallies strongly from 0.62 back toward 0.75, unhedged AUD returns trail USD headline charts.</p>
+
+  <figure>
+    <img src="diagrams/diag-02.png" alt="Calendar-year Bitcoin returns in USD versus AUD from 2017 to 2025 showing currency cushioning">
+    <figcaption>
+      <span><strong>Figure 10.2:</strong> Calendar-year USD vs AUD Bitcoin returns. During risk-off years (2018, 2022) and AUD weakness (2024), AUD depreciation cushioned drawdowns and boosted local returns.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg">SVG</a> · <a href="diagrams/diag-02.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. Post-Fee, Post-Tax, Post-Inflation AUD Attribution Waterfall</h2>
+  <p>Headline gross returns flatter every strategy; only <strong>net real AUD purchasing power</strong> pays for retirement. Once a year (ideally right after 30 June financial year-end), decompose your portfolio's total result into six explicit attribution layers:</p>
+
+  <figure>
+    <img src="diagrams/diag-03.png" alt="Performance attribution waterfall from gross USD return to net real AUD return after FX, rebalancing, fees, CGT, and CPI">
+    <figcaption>
+      <span><strong>Figure 10.3:</strong> Full annual attribution waterfall separating market beta, FX tailwind/headwind, rebalancing alpha, fee friction, CGT drag, and Australian CPI inflation.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg">SVG</a> · <a href="diagrams/diag-03.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr><th>Attribution Layer</th><th>What It Measures</th><th>How to Optimise It</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. Gross Market Beta (USD)</strong></td><td>Underlying weighted return of equities, bonds, gold, cash, and BTC.</td><td>Set via strategic IPS asset allocation.</td></tr>
+      <tr><td><strong>2. AUD/USD FX Effect</strong></td><td>Currency translation gain or loss on unhedged USD/BTC assets.</td><td>Accept unhedged BTC as a natural AUD crisis cushion; hedge only short-term AUD liabilities.</td></tr>
+      <tr><td><strong>3. Rebalancing Alpha</strong></td><td>Extra return harvested via ±20%–±25% threshold trims and dip buys.</td><td>Automate alerts; use cash-flow rebalancing first.</td></tr>
+      <tr><td><strong>4. Fee &amp; Spread Friction</strong></td><td>ETF MERs, brokerage, FX conversion spreads, and on-chain UTXO fees.</td><td>Use competitive institutional/SMSF brokers; consolidate UTXOs only in low-fee windows.</td></tr>
+      <tr><td><strong>5. Realised CGT Drag</strong></td><td>Australian capital gains tax triggered on portfolio trims.</td><td>Hold core sleeves in SMSF wrappers where appropriate; select &gt;12-month HIFO parcels.</td></tr>
+      <tr><td><strong>6. Australian CPI Inflation</strong></td><td>Erosion of domestic AUD purchasing power.</td><td>Evaluate true success only on <em>real</em> net return above CPI.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Selecting Honest, Pre-Committed Benchmarks</h2>
+  <p>Never evaluate your portfolio against whatever asset happened to surge last quarter ("benchmark shopping"). Pre-commit to four clear benchmarks inside your IPS:</p>
+  <figure>
+    <img src="diagrams/diag-04.png" alt="Four-benchmark evaluation framework covering CPI+4%, policy blended benchmark, 60/40 counterfactual, and RBA cash rate">
+    <figcaption>
+      <span><strong>Figure 10.4:</strong> A disciplined four-benchmark scorecard ensures you judge your Bitcoin sleeve on real purchasing power, risk-adjusted improvement, and execution discipline.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg">SVG</a> · <a href="diagrams/diag-04.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <div class="worked-check">
+    <h4>Worked AUD FX Calculation</h4>
+    <p><strong>Scenario:</strong> Bitcoin falls -20.0% in USD over a quarter while the AUD/USD exchange rate drops from <code>0.68</code> to <code>0.62</code>. What is your unhedged AUD return?</p>
+    <details class="check-ans">
+      <summary>Reveal Calculation</summary>
+      <p><code>(1 − 0.20) × (0.68 / 0.62) − 1 = 0.80 × 1.0968 − 1 = −12.26%</code>. The weakening Australian dollar automatically cushioned nearly <strong>7.7 percentage points</strong> of the USD drawdown.</p>
+    </details>
+  </div>
+
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Presentation</small><strong>Download Module 10 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards Hub</strong></a>
+    <a href="../tools/btc-portfolio-backtester.html"><small>Interactive Tool</small><strong>2017–2026 Portfolio Backtester</strong></a>
+    <a href="../tools/position-sizing-kelly-calculator.html"><small>Interactive Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a class="prev" href="../module-09-behavioural-reality/lesson.html"><small>Previous</small><strong>Module 09: Behavioural Reality</strong></a>
+    <a class="next" href="../cards/index.html"><small>Next</small><strong>10-Point Topic Cards Hub</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All content in Level 8 of the Options21 Bitcoin Course is general educational information only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial, legal, superannuation, or tax advice.</p>
+  <p><strong>SMSF &amp; Australian Tax Caution:</strong> Superannuation law (SIS Act 1993 and SIS Regulations 1994), ATO rulings on crypto assets, capital gains tax (CGT) rules, and ASIC product settings change over time. Readers and SMSF trustees must verify current ATO, ASIC, and approved SMSF auditor guidance before establishing, modifying, or auditing any SMSF Bitcoin holding or executing tax-sensitive rebalancing strategies, and should obtain licensed personal advice from a qualified SMSF specialist, registered tax agent, and AFSL-authorised adviser.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: Bitcoin in Investment Portfolios</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

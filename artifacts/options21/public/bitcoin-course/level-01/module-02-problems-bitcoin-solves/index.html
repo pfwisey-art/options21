@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 2: The problems Bitcoin was built to solve | Options21 Bitcoin Course</title>
+<meta name="description" content="Why digital cash was considered impossible for thirty years — the double-spend problem, counterparty risk and censorship in banking rails, and the cypherpunk breakthroughs from DigiCash and Hashcash to b-money and Bit Gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a>
+    <a href="../tools/sound-money-scorecard.html">Scorecard</a>
+    <a href="../tools/supply-halving-converter.html">Supply Tool</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+
+<div class="crumbs"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 1: Foundations</a> / Module 2</div>
+<span class="kicker">Level 1 · Foundation Stage · Module 2 of 10</span>
+<h1>Module 2: The problems Bitcoin was built to solve</h1>
+<p class="lede">Why digital cash was considered impossible for thirty years — the double-spend problem, counterparty risk and censorship in banking rails, and the cypherpunk breakthroughs from DigiCash and Hashcash to b-money and Bit Gold.</p>
+<div class="meta">
+  <span class="accent">Est. study time: 65–75 min</span>
+  <span>4 Bespoke Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable Slides (PPTX)</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Explain the double-spend problem and why digital files cannot naturally behave like physical bearer cash.</li>
+    <li>Identify the structural weaknesses of trust-based banking rails: counterparty risk, settlement delay, chargeback fragility, and financial censorship.</li>
+    <li>Trace the cypherpunk lineage that preceded Bitcoin: Chaum&#x27;s DigiCash, Back&#x27;s Hashcash, Dai&#x27;s b-money, and Szabo&#x27;s Bit Gold.</li>
+    <li>Articulate the exact missing piece Satoshi Nakamoto solved in 2008 by uniting Proof-of-Work with a distributed timestamp server.</li>
+  </ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" srclang="en-AU" label="English (AU)" src="media/captions.vtt" default>
+  </video>
+  <div class="vcap">
+    <span>Module 2 Narrated Explainer · 720p · en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slides (PPTX with Speaker Notes) ↓</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Module Two explores the exact engineering problem Bitcoin was built to solve — and why digital cash stumped computer scientists for thirty years.</p>
+    <p>Physical cash cannot be in two hands at once. Digital files, however, are copied effortlessly. Preventing a digital coin from being spent twice — the double-spend problem — historically required a trusted central server like a bank.</p>
+    <p>Relying on central intermediaries solves double-spending, but brings counterparty risk, chargebacks, slow international wires, and censorship — because whoever runs the ledger can freeze accounts or block payments.</p>
+    <p>From the 1980s onward, cypherpunks chipped away at the puzzle: David Chaum&#x27;s DigiCash, Adam Back&#x27;s Hashcash, Wei Dai&#x27;s b-money, and Nick Szabo&#x27;s Bit Gold each contributed vital pieces, yet none achieved fully decentralised consensus.</p>
+    <p>On an open internet, voting by IP address fails to Sybil attacks. Satoshi Nakamoto&#x27;s breakthrough was combining Proof-of-Work with a hash-chained timestamp server, tying consensus to real-world energy rather than cheap virtual identities.</p>
+    <p>The result was the first working peer-to-peer electronic cash system where cryptographic proof replaced institutional trust.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><span>Slide Deck</span>Download PPTX with speaker notes</a>
+  <a href="../tools/sound-money-scorecard.html"><span>Interactive Tool</span>Sound Money Scorecard</a>
+  <a href="../tools/supply-halving-converter.html"><span>Interactive Tool</span>Supply &amp; Halving Converter</a>
+  <a href="../assessment/index.html"><span>Assessment</span>30-Q Quiz &amp; Assignments</a>
+</div>
+
+<article>
+
+<h2>1. Why digital cash was so hard: the double-spend problem</h2>
+<p>When you hand a friend a physical $50 note in a Perth café, you no longer possess that note. Physics enforces scarcity: the same piece of polymer cannot be in two wallets at once. Digital information obeys the exact opposite rule. Every time you email a PDF or share a photo, you do not move the original file — you send a <strong>perfect copy</strong> while keeping the original on your computer.</p>
+
+<p>Now imagine trying to invent digital bearer money. If Alice creates a digital coin represented by a string of bits and sends it to Bob for a laptop, what stops Alice from sending an identical copy of those exact same bits to Charlie one second later for a bicycle? This is the <strong>double-spend problem</strong>. For decades, computer scientists assumed there was only one way to prevent double-spending in digital money: appoint a <em>trusted central server</em> — a bank, PayPal, or a central mint — to maintain the master ledger, check every transaction against its database, and reject the second spend.</p>
+
+<figure>
+  <img src="images/m02-double-spend.svg" alt="The double-spend problem: physical cash vs digital files" loading="lazy">
+  <figcaption>
+    <span>Figure 2.1 — Copying an MP3 or PDF is trivial; copying a digital coin destroys its value unless a mechanism enforces a single canonical order of spends.</span>
+    <span><a href="images/m02-double-spend.svg" download>SVG</a> · <a href="images/m02-double-spend.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<p>Centralised ledgers solve double-spending cleanly, which is why Visa, PayPal, and commercial banking apps work smoothly for everyday commerce. But they reintroduce the exact vulnerability that bearer cash avoided: a <strong>single point of failure and control</strong>.</p>
+
+<h2>2. Counterparty risk, settlement fragility, and censorship in banking rails</h2>
+<p>In the opening paragraph of the Bitcoin whitepaper, Satoshi Nakamoto diagnosed the hidden cost of relying exclusively on financial institutions as trusted third parties:</p>
+<ul>
+  <li><strong>No truly non-reversible transactions:</strong> Because financial institutions must mediate disputes, merchants face chargeback fraud, rolling reserves, and higher processing fees. Micro-payments become economically unviable because dispute mediation costs exceed the payment value.</li>
+  <li><strong>Counterparty and systemic risk:</strong> Depositors and merchants depend on the solvency of commercial banks and clearing houses. The 2008 Global Financial Crisis — when Lehman Brothers collapsed and sovereign governments bailed out major banks — demonstrated that institutional trust can fail catastrophically at the worst possible moment.</li>
+  <li><strong>Cross-border friction:</strong> Moving money internationally via correspondent banking (SWIFT) involves multiple intermediaries, opaque FX spreads, multi-day settlement windows, and compliance holds.</li>
+  <li><strong>Censorship and de-banking:</strong> Any centralised payment rail can be pressured to block lawful political speech, journalists, dissidents, or entire industries. In 2010, Visa, Mastercard, and PayPal simultaneously cut off WikiLeaks despite no criminal conviction — an early real-world demonstration of payment censorship that directly pushed early adopters toward Bitcoin.</li>
+</ul>
+
+<figure>
+  <img src="images/m02-trust-model.svg" alt="Trust-based banking rails vs peer-to-peer cryptographic verification" loading="lazy">
+  <figcaption>
+    <span>Figure 2.2 — Traditional payments route through banks, card networks, and clearing houses; Bitcoin settles directly peer-to-peer on a shared public ledger.</span>
+    <span><a href="images/m02-trust-model.svg" download>SVG</a> · <a href="images/m02-trust-model.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout key">
+<p><strong>The core design goal:</strong> Satoshi was not trying to build a slightly faster Visa. Visa already processes thousands of transactions per second. Satoshi was trying to build <em>electronic cash that works without a trusted third party</em> — a system where cryptographic proof replaces institutional trust for final settlement.</p>
+</blockquote>
+
+<h2>3. The cypherpunk lineage (1983–2008)</h2>
+<p>Bitcoin did not appear out of a vacuum in October 2008. It stood on the shoulders of the <strong>cypherpunk movement</strong> — cryptographers, computer scientists, and privacy advocates who corresponded on the Cypherpunks mailing list throughout the 1990s and 2000s, writing code to preserve privacy and individual sovereignty in the digital age. Four direct predecessors supplied critical building blocks:</p>
+
+<table>
+<thead><tr><th>Year</th><th>Project &amp; Creator</th><th>Key Innovation</th><th>Why It Fell Short</th></tr></thead>
+<tbody>
+<tr><td><strong>1983 / 1990</strong></td><td><strong>eCash / DigiCash</strong><br>David Chaum</td><td>Blind digital signatures allowing cryptographically private electronic cash.</td><td>Required a central bank/mint server to prevent double-spending; company went bankrupt in 1998.</td></tr>
+<tr><td><strong>1997 / 2002</strong></td><td><strong>Hashcash</strong><br>Adam Back</td><td>Proof-of-Work (SHA-1 partial hash collision) to make email spam computationally costly.</td><td>Anti-spam postage stamp, not a reusable currency with a ledger.</td></tr>
+<tr><td><strong>1998</strong></td><td><strong>b-money</strong><br>Wei Dai</td><td>Proposed creating money via computational puzzles and broadcasting transactions to a network ledger.</td><td>Left consensus and Sybil resistance unsolved; never implemented in working code.</td></tr>
+<tr><td><strong>1998 / 2005</strong></td><td><strong>Bit Gold</strong><br>Nick Szabo</td><td>Chained Proof-of-Work timestamps creating "unforgeable costliness" akin to digital gold.</td><td>No mechanism to make Bit Gold units fungible or resolve competing chains without a trusted title registry.</td></tr>
+<tr><td><strong>2004</strong></td><td><strong>RPOW</strong><br>Hal Finney</td><td>Reusable Proofs of Work using trusted hardware attestation.</td><td>Relied on a central IBM cryptographic co-processor server.</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="images/m02-cypherpunk-tree.svg" alt="The cypherpunk lineage behind Bitcoin (1983–2008)" loading="lazy">
+  <figcaption>
+    <span>Figure 2.3 — Bitcoin synthesised three decades of cryptography and distributed-systems research into one working protocol.</span>
+    <span><a href="images/m02-cypherpunk-tree.svg" download>SVG</a> · <a href="images/m02-cypherpunk-tree.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h3>Other crucial pre-existing cryptographic pieces</h3>
+<p>Alongside those monetary experiments, Satoshi drew on established computer-science primitives: <strong>public-key cryptography</strong> (Diffie-Hellman 1976, Elliptic Curve Digital Signatures), <strong>Merkle trees</strong> (Ralph Merkle 1979) for compact transaction verification, and <strong>cryptographic timestamping chains</strong> (Stuart Haber and W. Scott Stornetta 1991 — cited three times in the Bitcoin whitepaper's eight references!). Bitcoin's genius was not inventing a new cryptographic primitive; it was combining existing primitives with economic incentives into a self-stabilising system.</p>
+
+<h2>4. The Byzantine Generals Problem and Satoshi's breakthrough</h2>
+<p>In distributed computing, getting independent participants across an untrusted network to agree on a single shared truth — even when some participants are malicious or offline — is known as the <strong>Byzantine Generals Problem</strong> (formulated by Leslie Lamport, Robert Shostak, and Marshall Pease in 1982). On the open internet, the problem is even harder because of <strong>Sybil attacks</strong>: an attacker can spin up one million fake IP addresses or virtual nodes for a few dollars and outvote honest participants if consensus is based on "one IP address, one vote."</p>
+
+<p>Satoshi Nakamoto's breakthrough was replacing "one IP, one vote" with <strong>"one CPU, one vote"</strong> via Proof-of-Work:</p>
+<ol>
+  <li>Transactions are broadcast openly to all nodes and bundled into candidate blocks.</li>
+  <li>To append the next block to the chain, a participant (miner) must expend real-world electricity and computation to find a cryptographic hash below a difficulty target (adapted from Adam Back's Hashcash).</li>
+  <li>Every node independently verifies that the block obeys every protocol rule (valid signatures, no double-spends, correct subsidy) and accepts the valid chain with the <strong>most accumulated Proof-of-Work</strong>.</li>
+  <li>Honest miners are economically rewarded with newly minted bitcoins and transaction fees, aligning self-interest with network security.</li>
+</ol>
+
+<figure>
+  <img src="images/m02-byzantine.svg" alt="Solving the Byzantine Generals Problem with Proof-of-Work" loading="lazy">
+  <figcaption>
+    <span>Figure 2.4 — Making block creation costly in real-world energy prevents Sybil attackers from faking consensus with cheap virtual identities.</span>
+    <span><a href="images/m02-byzantine.svg" download>SVG</a> · <a href="images/m02-byzantine.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<p>This closed the loop that stumped Chaum, Dai, and Szabo. Double-spending became economically prohibitive because rewriting confirmed history requires out-computing the entire honest global network, burning real electricity to attack a system whose value you would simultaneously destroy. For the first time in history, digital scarcity and peer-to-peer final settlement existed without a central referee.</p>
+
+<blockquote class="callout au">
+<p><strong>Australian perspective:</strong> Australia's domestic New Payments Platform (NPP / Osko) is fast and convenient for AUD transfers between Australian bank accounts, yet it remains a permissioned, bank-intermediated ledger subject to domestic banking hours for large wires, de-banking policies, and correspondent delays when sending value overseas. Understanding the difference between <em>fast intermediated rails</em> (NPP, Visa) and <em>permissionless bearer settlement</em> (Bitcoin) prevents one of the most common beginner misunderstandings.</p>
+</blockquote>
+
+<div class="worked-check">
+<h4>Worked Check 2.1 — Why "one IP, one vote" fails</h4>
+<p>Why couldn't Satoshi avoid using electricity for Proof-of-Work by simply letting every computer connected to the Bitcoin network cast one vote on which transaction came first?</p>
+<details>
+<summary>Show worked answer</summary>
+<p>On an open, permissionless network with no central identity authority, creating virtual identities or renting thousands of cloud IP addresses costs almost nothing. An attacker could launch a <strong>Sybil attack</strong> — spawning millions of fake nodes to outvote honest participants and double-spend coins at will. Proof-of-Work anchors voting weight to scarce, unforgeable physical resources (hardware and electricity) outside the network.</p>
+</details>
+</div>
+
+<div class="worked-check">
+<h4>Worked Check 2.2 — Tracing Bitcoin's direct ancestors</h4>
+<p>Match each predecessor to the exact problem it contributed toward solving: (a) David Chaum's DigiCash, (b) Adam Back's Hashcash, (c) Haber &amp; Stornetta's 1991 paper, (d) Nick Szabo's Bit Gold.</p>
+<details>
+<summary>Show worked answer</summary>
+<p>(a) <strong>DigiCash:</strong> demonstrated cryptographic digital cash and privacy via blind signatures (but needed a central mint). (b) <strong>Hashcash:</strong> supplied the Proof-of-Work hashing puzzle used to anchor block creation to real work. (c) <strong>Haber &amp; Stornetta:</strong> invented hash-chained cryptographic timestamps for proving document ordering. (d) <strong>Bit Gold:</strong> proposed chaining Proof-of-Work outputs into scarce digital property ("unforgeable costliness").</p>
+</details>
+</div>
+
+</article>
+
+<section class="takeaways">
+  <h3>Module 2 Key Takeaways</h3>
+  <ul>
+    <li>Digital files are effortlessly copied, creating the double-spend problem that previously required a trusted central ledger to prevent.</li>
+    <li>Intermediated banking rails introduce counterparty risk, chargeback fragility, cross-border delays, and censorship risk.</li>
+    <li>Bitcoin synthesised decades of cypherpunk work: DigiCash, Hashcash, Haber-Stornetta timestamps, b-money, and Bit Gold.</li>
+    <li>Proof-of-Work defeats Sybil attacks on an open network by tying consensus weight to unforgeable physical energy expenditure.</li>
+    <li>Bitcoin&#x27;s innovation is permissionless final settlement — not merely faster retail payments.</li>
+  </ul>
+  <p style="font-size:13.5px;color:var(--g1);margin-bottom:0;"><strong>Canonical sources:</strong> Satoshi Nakamoto, Bitcoin Whitepaper (2008); David Chaum (1983); Adam Back, Hashcash (1997/2002); Wei Dai, b-money (1998); Nick Szabo, Bit Gold (2005)</p>
+</section>
+
+<nav class="pager" aria-label="Module navigation">
+  <a href="../module-01-history-of-money/index.html"><span>← Previous Module</span>Module 1: A short history of money</a>
+  <a class="next" href="../module-03-whitepaper-line-by-line/index.html"><span>Next Module →</span>Module 3: The whitepaper, read line by line</a>
+</nav>
+
+
+<section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General information only.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, <strong>AFSL 247412</strong>, Perth, Western Australia) for education. It is general information only and does not take into account your personal objectives, financial situation, or needs. Consider whether any information is appropriate for you, and seek independent licensed financial, tax, or legal advice before acting on it. Bitcoin is a volatile, non-sovereign digital asset and carries significant market, operational, custody, and regulatory risks. Examples are illustrative, use hypothetical or historical figures, and ignore spreads, brokerage, network fees, and taxes unless stated. Past performance is not a reliable indicator of future performance.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 1: Foundations · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA) · General Information Only</p>
+</footer>
+
+
+</body>
+</html>

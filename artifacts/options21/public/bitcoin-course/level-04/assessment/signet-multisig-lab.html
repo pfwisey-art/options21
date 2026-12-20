@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>2-of-3 Multisig Signet Lab Guide | Options21 Bitcoin Course</title>
+<meta name="description" content="Step-by-step Signet 2-of-3 multisig build and full wipe-restore lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="active">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Assessment</a> / Signet Lab</nav>
+<div class="kicker">Level 4 Practical Capstone Lab · Hands-On Signet Drill</div>
+<h1>2-of-3 Multisig Build &amp; <em>Signet</em> Full-Recovery Lab</h1>
+<p class="lede">Prove you can build, back up, fund, sign, wipe, and recover a real 2-of-3 Native SegWit multisig wallet end-to-end on Bitcoin Signet — before a single dollar of real wealth is ever at risk.</p>
+<div class="meta">
+  <span class="gold">Network: Bitcoin Signet (tb1q... — $0 Risk)</span>
+  <span class="teal">Quorum: 2-of-3 BIP 48 P2WSH</span>
+  <span>Coordinator: Sparrow Wallet</span>
+  <span>Est. Time: 60–90 Minutes</span>
+</div>
+
+<section class="panel">
+  <h3 style="margin-top:0">Required Tools</h3>
+  <ul>
+    <li><strong>Sparrow Wallet</strong> (PGP-verified install) launched in Signet mode: <code>sparrow --network signet</code> (or <em>File -> Preferences -> General -> Network: Signet</em>).</li>
+    <li><strong>3 Independent Signers:</strong> Ideal: <strong>Coldcard Mk4/Q + BitBox02 + Trezor Safe 5</strong> (set to Testnet/Signet mode). No hardware yet? You can simulate all 3 cosigners cleanly using 3 separate software keystores inside Sparrow Signet while practising the exact same PSBT + descriptor workflow!</li>
+    <li><strong>Physical Backup Materials:</strong> 3 numbered paper cards (for Signet practice) + a microSD card or USB stick for exporting the output descriptor.</li>
+    <li><strong>Free Signet Faucet:</strong> Claim ~0.01 sBTC from a public Signet faucet (e.g., <code>signetfaucet.com</code> or <code>alt.signetfaucet.com</code>).</li>
+  </ul>
+</section>
+
+<h2>Phase 1 — Provision Three Independent Keys</h2>
+<ol>
+  <li>Launch Sparrow on <strong>Signet</strong> and confirm the yellow/blue Signet banner appears at the top.</li>
+  <li>Click <em>File -> New Wallet</em> -> name it <code>L4-Capstone-2of3-Signet</code>.</li>
+  <li>Set Policy Type to <strong>Multi Signature</strong>, Cosigners to <strong>2 of 3</strong>, and Script Type to <strong>Native SegWit (P2WSH)</strong>.</li>
+  <li>Provision <strong>Keystore 1 (Coldcard / Signer 1)</strong>, <strong>Keystore 2 (BitBox02 / Signer 2)</strong>, and <strong>Keystore 3 (Trezor Safe 5 / Signer 3)</strong> at derivation path <code>m/48'/1'/0'/2'</code>.</li>
+  <li>Write down all three 12-word (or 24-word) seed phrases AND each key's <strong>8-character Master Fingerprint</strong> onto three separate labelled cards (Card 1, Card 2, Card 3).</li>
+</ol>
+
+<h2>Phase 2 — Export &amp; Register the Output Descriptor (MANDATORY)</h2>
+<ol>
+  <li>Click <strong>Apply</strong> to create the wallet.</li>
+  <li>Go to <em>Settings -> Export -> Output Descriptor / BSMS</em> and save BOTH a printed PDF/text copy AND a <code>.bsms</code> / <code>.txt</code> copy onto your microSD card.</li>
+  <li><strong>Register the multisig wallet</strong> onto every hardware signing device (Coldcard: import multisig file via microSD; BitBox02/Trezor: register multisig policy on device screen) so each device independently verifies receive and change addresses.</li>
+  <li>Open the <em>Addresses</em> tab, display Receive Address #0 (<code>tb1q...</code>, 62 characters), and visually verify that it matches on at least <strong>two hardware screens</strong>.</li>
+</ol>
+
+<h2>Phase 3 — Sweep 1 (Fund) &amp; Signed PSBT Spend (Keys 1 + 2)</h2>
+<ol>
+  <li>Request 0.01 sBTC from a Signet faucet to your verified Receive Address #0 and wait for 1 confirmation.</li>
+  <li>Construct a transaction sending <code>0.004 sBTC</code> to your own Receive Address #1 (<code>/0/1</code>) at <code>2 sat/vB</code>.</li>
+  <li>Export the unsigned PSBT, sign with <strong>Key 1</strong> (air-gapped via microSD/QR if using Coldcard/Jade), pass the partially signed PSBT to <strong>Key 2</strong> for the second signature, verify the finalised 2-of-3 witness, and broadcast! Record the confirmed <code>txid</code>.</li>
+</ol>
+
+<h2>Phase 4 — Sweep 2 &amp; 3: Catastrophic Wipe &amp; Full Recovery (Keys 2 + 3 ONLY)</h2>
+<blockquote class="callout warn"><strong>The Real Test:</strong> Pretend your house burned down — your laptop AND Key 1 are completely gone! You must now recover 100% of your Signet coins using ONLY <strong>Key 2 + Key 3 + your backed-up Output Descriptor</strong>.</blockquote>
+<ol>
+  <li>Close and <strong>delete</strong> <code>L4-Capstone-2of3-Signet.mv.db</code> from Sparrow's wallets folder (and factory-wipe your test hardware devices if using disposable Signet seeds).</li>
+  <li>Restore Key 2 and Key 3 strictly from your written physical backups.</li>
+  <li>In a fresh Sparrow instance, click <em>File -> Import Wallet -> Output Descriptor / BSMS</em> and load your saved descriptor file.</li>
+  <li>Confirm Sparrow immediately displays the exact same <code>tb1q...</code> addresses and exact remaining Signet balance (~0.00999 sBTC).</li>
+  <li>Construct a final sweep transaction sending funds to a fresh Signet address, sign it using <strong>Keys 2 + 3</strong>, and broadcast. Record the recovery <code>txid</code>!</li>
+</ol>
+
+<h2>Capstone Lab Grading Rubric (100 Points — Pass: 85+)</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Criterion</th><th>Max Pts</th><th>Pass Standard</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1. Quorum &amp; Path Accuracy</strong></td><td>20</td><td>Correct 2-of-3 BIP 48 P2WSH (<code>m/48'/1'/0'/2'</code>), 3 independent fingerprints recorded.</td></tr>
+    <tr><td><strong>2. Output Descriptor Backup &amp; Device Registration</strong></td><td>20</td><td>Valid BSMS/descriptor exported with checksum; receive address #0 verified on 2+ signers.</td></tr>
+    <tr><td><strong>3. PSBT Signing &amp; Broadcast (Keys 1+2)</strong></td><td>20</td><td>Confirmed Signet txid showing valid 2-of-3 witness &amp; verified change output.</td></tr>
+    <tr><td><strong>4. Full Wipe &amp; Cold Recovery (Keys 2+3 + Descriptor)</strong></td><td>25</td><td>Wallet deleted, rebuilt strictly from descriptor + Keys 2 &amp; 3, recovery txid confirmed on-chain.</td></tr>
+    <tr><td><strong>5. Australian Estate Letter &amp; Zero-Seed Hygiene</strong></td><td>15</td><td>Completed Estate Letter template containing ZERO seed words, clear key map, and ATO CGT section.</td></tr>
+  </tbody>
+</table></div>
+
+<div class="pager">
+  <a href="index.html"><small>Back</small>Level 4 Assessment &amp; 30-Question Quiz</a>
+  <a class="next" href="../index.html"><small>Complete</small>Return to Level 4 Overview</a>
+</div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

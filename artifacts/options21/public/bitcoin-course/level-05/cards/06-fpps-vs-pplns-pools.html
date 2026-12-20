@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 06: FPPS vs PPLNS Mining Pools | Level 5 Topic Cards</title>
+<meta name="description" content="Choosing between guaranteed daily cashflow (FPPS) and lowest-fee shared-luck payouts (PPLNS).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-06-mining-pools/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 06</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Pools · Card 06 of 10</div>
+  <h1><em>FPPS vs PPLNS Mining Pools</em></h1>
+  <p class="lede">Choosing between guaranteed daily cashflow (FPPS) and lowest-fee shared-luck payouts (PPLNS).</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Pools</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>FPPS (Full Pay Per Share) and PPLNS (Pay Per Last N Shares) are the two dominant mining-pool payout models, differing in whether the pool operator or the miners absorb block-finding luck variance.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>Individual miners face multi-year payout variance when solo mining; pools smooth payouts via share accounting while letting operators pick their preferred trade-off between fee cost and cashflow certainty.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>Miners submit low-difficulty shares proving real work. Under FPPS, the pool credits a fixed amount per valid share equal to expected subsidy plus network-average daily tx fees minus a ~1–2.5% fee. Under PPLNS, whenever the pool finds a block, actual block rewards are split across the last N shares submitted (typically 0–1% fee).</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>A 10 PH/s miner earning ~$550/day gross pays ~$8.25/day ($3,011/year) on a 1.5% FPPS pool for smooth daily payouts, versus ~$2.75/day ($1,004/year) on a 0.5% PPLNS pool — saving ~$2,000/year in exchange for ~5–15% monthly luck swings.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>Costs include the headline pool fee (0–2.5%), hidden stale-share rejection rates, minimum payout thresholds (which create UTXO dust if set too low), and custodial withdrawal delays.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>FPPS pools carry operator insolvency risk during prolonged unlucky streaks and custodial freeze risk on unpaid balances; PPLNS pools resist pool-hopping but can frustrate leveraged miners during unlucky weeks. Mitigate by lowering payout thresholds, auditing share rejection, and diversifying across 2+ pools.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>Large FPPS pools (such as Foundry USA) require full corporate KYB/KYC, linking your payouts directly to your legal identity. Non-custodial coinbase-payout pools (like Ocean TIDES) pay directly from the block coinbase without holding miner funds.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>In Australia, pool payouts are assessable income to commercial miners upon receipt in AUD regardless of FPPS vs PPLNS. In the US, major domestic pools enforce OFAC sanctions screening and issue tax reporting records for KYC'd clients.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Use FPPS if you have tight monthly power/debt covenants requiring predictable daily USD cashflow. Use PPLNS or non-custodial TIDES if you have balance-sheet runway, want minimum fees, and prioritise decentralisation.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Calculate the 12-month fee savings of switching a 25 PH/s fleet from a 2.0% FPPS pool to a 0.5% PPLNS pool at $55/PH/day hashprice, and weigh that dollar saving against a 1-standard-deviation monthly luck swing.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="05-hashprice-breakeven.html"><small>Previous Card</small>&larr; Card 05: Hashprice & Break-Even Power Cost</a>
+    <a class="next" href="07-stratum-v2.html"><small>Next Card</small>Card 07: Stratum v2 & Decentralised Job Negotiation &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

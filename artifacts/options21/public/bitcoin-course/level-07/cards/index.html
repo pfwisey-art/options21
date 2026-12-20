@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-Point Topic Cards Hub (12 On-Chain Metrics & Techniques) | Level 7 Topic Cards · Options21</title>
+<meta name="description" content="Filterable hub of 12 comprehensive 10-point Bitcoin on-chain Topic Cards covering Realised Cap, MVRV, NUPL, SOPR, CDD, 155-Day Cohorts, Exchange Flows, Puell/Hash Ribbons, Reserve Risk, URPD, Clustering, and Self-Hosted Analytics.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../module-01-data-sources/lesson.html">Modules</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>10-Point Topic Cards</span>
+  </div>
+  <div class="kicker">Options21 10-Point Standard · 12 Deep-Dive Reference Cards</div>
+  <h1>10-Point <em>Topic Cards</em></h1>
+  <p class="lede">Every card below follows the exact 10-point Bitcoin analyst specification: (1) One-sentence definition, (2) Why it exists, (3) End-to-end mechanics, (4) Historical Bitcoin cycle worked example, (5) Costs &amp; friction, (6) Failure modes &amp; recovery, (7) Privacy &amp; chain-analysis exposure, (8) Australia + US regulatory status, (9) When to use / avoid, and (10) Required practice exercise.</p>
+
+  <input id="cardSearch" class="search-bar" type="search" placeholder="Search 12 Topic Cards (e.g. MVRV, SOPR, URPD, 155, Puell, Electrs, clustering)..." aria-label="Search Topic Cards">
+
+  <div id="cardGrid" class="cards">
+    <a class="card card-item" data-cat="valuation" href="01-realised-cap-and-price.html">
+      <div>
+        <div class="card-num">Card 01 · Valuation</div>
+        <h3>Realised Cap & Realised Price</h3>
+        <p>Aggregate on-chain cost basis valuing every live UTXO at the exact USD price when it last moved.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="valuation" href="02-mvrv-and-z-score.html">
+      <div>
+        <div class="card-num">Card 02 · Valuation</div>
+        <h3>MVRV & MVRV Z-Score</h3>
+        <p>Ratio and standard-deviation stretch of Market Cap above or below Realised Cap across Bitcoin's 4-year cycles.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="valuation" href="03-nupl.html">
+      <div>
+        <div class="card-num">Card 03 · Valuation</div>
+        <h3>NUPL (Net Unrealised Profit/Loss)</h3>
+        <p>Proportion of Bitcoin's market cap sitting in unrealised profit vs loss across five behavioural regimes.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="spent output" href="04-sopr-sth-lth.html">
+      <div>
+        <div class="card-num">Card 04 · Spent Output</div>
+        <h3>SOPR, aSOPR, STH-SOPR & LTH-SOPR</h3>
+        <p>Realised profit/loss ratio on spent coins, filtered by lifespan to track bull pullback resets and LTH profit-taking.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="lifespan" href="05-cdd-and-dormancy.html">
+      <div>
+        <div class="card-num">Card 05 · Lifespan</div>
+        <h3>Coin Days Destroyed (CDD) & Dormancy</h3>
+        <p>Lifespan-weighted spending volume exposing when old, long-dormant Bitcoin wakes up and moves.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="cohorts" href="06-lth-sth-supply-155d.html">
+      <div>
+        <div class="card-num">Card 06 · Cohorts</div>
+        <h3>LTH / STH Supply & 155-Day Cohort</h3>
+        <p>Structural division of circulating supply between high-conviction Long-Term Holders and reactive Short-Term Holders.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="flows" href="07-exchange-net-flows.html">
+      <div>
+        <div class="card-num">Card 07 · Flows</div>
+        <h3>Exchange Net Flows & Balances</h3>
+        <p>Net BTC moving onto or off tracked centralised exchanges to gauge immediate sell-side liquidity vs self-custody.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="miners" href="08-puell-multiple-hash-ribbons.html">
+      <div>
+        <div class="card-num">Card 08 · Miners</div>
+        <h3>Puell Multiple & Hash Ribbons</h3>
+        <p>Miner revenue profitability and hashrate capitulation indicators that pinpoint forced-seller exhaustion bottoms.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="long-term value" href="09-reserve-risk-thermocap.html">
+      <div>
+        <div class="card-num">Card 09 · Long-Term Value</div>
+        <h3>Reserve Risk & Thermocap</h3>
+        <p>Long-term holder conviction (HODL Bank) and cumulative Genesis-to-date miner security spend valuation models.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="cost basis" href="10-urpd-cost-basis.html">
+      <div>
+        <div class="card-num">Card 10 · Cost Basis</div>
+        <h3>UTXO Realised Price Distribution (URPD)</h3>
+        <p>On-chain volume-by-price histogram mapping exact support shelves, overhead supply resistance, and air gaps.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="clustering" href="11-entity-adjusted-clustering.html">
+      <div>
+        <div class="card-num">Card 11 · Clustering</div>
+        <h3>Entity-Adjusted Clustering & Heuristics</h3>
+        <p>Graph heuristics (CIOH, change detection, exchange sweeps) that collapse raw addresses into economic entities.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a><a class="card card-item" data-cat="engineering" href="12-self-hosted-node-analytics.html">
+      <div>
+        <div class="card-num">Card 12 · Engineering</div>
+        <h3>Self-Hosted Node Analytics (Electrs / Fulcrum + Python)</h3>
+        <p>Running Bitcoin Core with txindex=1, Electrs/Fulcrum, and Python to compute sovereign on-chain metrics locally.</p>
+      </div>
+      <div class="card-link">Open All 10 Points →</div>
+    </a>
+  </div>
+
+  <nav class="pager" aria-label="Section Navigation">
+    <a href="../module-07-limits-and-pitfalls/lesson.html"><small>← Previous</small><strong>Module 07: Limits &amp; Pitfalls</strong></a>
+    <a class="next" href="../tools/onchain-cycle-dashboard.html"><small>Next →</small><strong>Interactive Tools Suite</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · 10-Point Topic Cards · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var inp = document.getElementById("cardSearch");
+  var items = Array.prototype.slice.call(document.querySelectorAll(".card-item"));
+  if (!inp) return;
+  inp.addEventListener("input", function() {
+    var q = inp.value.trim().toLowerCase();
+    items.forEach(function(el) {
+      el.style.display = el.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 03: Halving & 21M Supply Schedule | Level 5 Topic Cards</title>
+<meta name="description" content="Deterministic 210,000-block subsidy cut enforced by integer bit-shifting to 20,999,999.9769 BTC.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-03-halving-schedule/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 03</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Economics · Card 03 of 10</div>
+  <h1><em>Halving & 21M Supply Schedule</em></h1>
+  <p class="lede">Deterministic 210,000-block subsidy cut enforced by integer bit-shifting to 20,999,999.9769 BTC.</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Economics</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>Bitcoin's Halving Schedule is the consensus rule that cuts the new block subsidy in half every 210,000 blocks (~4 years), capping total issuance asymptotically at 20,999,999.9769 BTC.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>It creates a transparent, predictable, unalterable disinflationary monetary policy that replaces central-bank discretionary money printing with auditable mathematical scarcity.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>In Bitcoin Core's <code>GetBlockSubsidy()</code>, nodes compute <code>halvings = nHeight / 210000</code> and right-shift 50 * 10^8 satoshis by <code>halvings</code> bits. Fractional satoshis are truncated to zero, ending new issuance at Era 34 (~2140).</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>At block 840,000 on 20 April 2024, block subsidy dropped from 6.25 BTC to 3.125 BTC, cutting daily new supply from ~900 BTC to ~450 BTC and lowering annualised monetary inflation to ~0.83% — roughly half of gold's ~1.7%.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>For miners, every halving cuts BTC-denominated subsidy revenue by 50% on a single block boundary, creating intense margin friction that forces obsolete ASICs offline unless BTC price or fee revenue doubles.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>Failure mode is primarily economic: miners leveraged with high-interest debt or locked into expensive power contracts frequently face insolvency post-halving. Protocol recovery occurs via downward difficulty retargets and secondary-market ASIC liquidation.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>Halving blocks themselves attract intense on-chain speculation (such as satoshi-rarity hunting and high-fee inscriptions), temporarily raising fees and encouraging custodial exchange batching.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>In Australia, holding Bitcoin across a halving is not a taxable event (no disposal occurs under ATO CGT rules). In the US, the IRS similarly treats holding through a halving as non-taxable; only disposals or mining receipts trigger tax.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Factor the next halving date (~April 2028, block 1,050,000) into every multi-year mining capex model. Never treat halvings as a guaranteed short-term trading signal or use high leverage around halving dates.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Use the Level 5 Halving &amp; Issuance Explorer to inspect Eras 1 through 10, verify the exact cumulative BTC mined by Era 6 (2028–2032), and calculate the annualised inflation rate in Era 6.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="02-difficulty-adjustment.html"><small>Previous Card</small>&larr; Card 02: Difficulty Adjustment (2,016-Block Retarget)</a>
+    <a class="next" href="04-asic-efficiency.html"><small>Next Card</small>Card 04: ASIC Efficiency (J/TH) & Hardware Lifecycle &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

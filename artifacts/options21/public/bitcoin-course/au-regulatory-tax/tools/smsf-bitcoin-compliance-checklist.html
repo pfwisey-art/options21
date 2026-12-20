@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMSF Bitcoin Compliance Checklist | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Australian SMSF Bitcoin pre-investment and annual 30 June audit readiness checklist under SIS Act 1993.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230D0F14%22/%3E%3Crect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 rx=%2212%22 fill=%22none%22 stroke=%22%23F59E0B%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%23F59E0B%22 text-anchor=%22middle%22%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">AU Overview</a>
+    <a href="../index.html#modules">7 Modules</a>
+    <a href="../index.html#tools">3 AU Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<div class="compliance-banner">
+  <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</strong> · Educational diagnostic / estimate only — <strong>not</strong> personal financial, legal, or tax advice. Verify current <strong>ATO, AUSTRAC, ASIC &amp; Treasury</strong> guidance.
+</div>
+<main>
+  <div class="crumbs"><a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span> <a href="../index.html">AU Regulatory, Tax &amp; Compliance</a> <span>/</span> <span>SMSF Bitcoin Compliance Checklist</span></div>
+  <div class="kicker">Interactive SIS Act 1993 Diagnostic · Pre-Investment &amp; 30 June Audit</div>
+  <h1>SMSF Bitcoin <em>Compliance Checklist</em></h1>
+  <p class="lede">Score your Australian Self-Managed Superannuation Fund's pre-investment governance and annual 30 June audit readiness across all six SIS Act 1993 pillars—with a printable summary for your trustee minutes file.</p>
+  <div class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="fundName">SMSF Name (Optional, Local Only)</label><input id="fundName" type="text" placeholder="e.g. Smith Family Superannuation Fund"></div>
+      <div class="field"><label for="fyLabel">Financial Year</label><select id="fyLabel"><option value="FY 2025–26 (30 June 2026)">FY 2025–26 (30 June 2026)</option><option value="FY 2026–27 (30 June 2027)">FY 2026–27 (30 June 2027)</option><option value="Pre-Investment Setup">Pre-Investment Setup Review</option></select></div>
+      <div class="field"><label for="custodyMode">Custody Architecture</label><select id="custodyMode"><option value="self">Dedicated SMSF Hardware Wallet / Multisig</option><option value="exchange">AUSTRAC-Registered Australian Exchange (SMSF Account)</option><option value="etf">ASX / Cboe Spot Bitcoin ETF (CHESS HIN)</option></select></div>
+    </div>
+    <div class="kpi-grid" id="smsfKpis"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px" class="no-print"><button class="btn" id="printChecklistBtn" type="button">Print / Save PDF Summary</button><button class="btn secondary" id="checkAllBtn" type="button">Mark All Complete</button><button class="btn secondary" id="clearAllBtn" type="button">Reset Checklist</button></div>
+  </div>
+  <div id="checklistContainer"></div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var SECTIONS = [
+    { title: "1. Trust Deed & Sole Purpose Test (SIS Act s62)", items: [
+      "SMSF Trust Deed has been reviewed and expressly permits investing in digital assets / Bitcoin (or updated via Deed of Variation).",
+      "Corporate Trustee structure is in place (or individual trustees documented with clear legal title separation).",
+      "Zero personal use, spending, or present-day member benefit from SMSF Bitcoin (strict s62 Sole Purpose compliance).",
+      "Formal trustee resolution / minutes recorded approving Bitcoin allocation, target % range, and approved venues."
+    ]},
+    { title: "2. Written Investment Strategy (SIS Act s52B(2)(f) & SIS Reg 4.09)", items: [
+      "Written Investment Strategy expressly addresses Bitcoin volatility, risk/return profile, and target allocation band.",
+      "Diversification and concentration risk formally documented (especially if Bitcoin exceeds 20–30% of fund assets).",
+      "Liquidity and cashflow forecast confirms fund can pay tax, audit fees, and minimum pensions without forced BTC sales.",
+      "Trustees have formally reviewed and documented member life / TPD insurance considerations."
+    ]},
+    { title: "3. Strict Separation of Assets (s52B(2)(d)) & Related-Party Ban (s66)", items: [
+      "Exchange account is opened in the EXACT legal name of the SMSF Trustee (never a personal exchange account).",
+      "100% of Bitcoin purchases are funded directly from the SMSF dedicated bank account.",
+      "ZERO personal spot Bitcoin has been transferred or contributed in-specie from a member or related party (SIS Act s66).",
+      "No SMSF Bitcoin is lent to members, family trusts, or related parties (s65 financial assistance & 5% in-house asset rules)."
+    ]},
+    { title: "4. Custody Security & Zero-Key-Exposure Audit Proof", items: [
+      "Dedicated hardware wallet(s) purchased by the SMSF and used EXCLUSIVELY for SMSF UTXOs (zero personal sats mixed).",
+      "Written Custody Policy & Declaration of Ownership stored in the SMSF permanent file.",
+      "Watch-only extended public key (xpub / zpub / output descriptor) ready to supply to Approved SMSF Auditor.",
+      "Trustee can generate a fresh BIP-137 / BIP-322 signed message for an auditor nonce without exposing seed words."
+    ]},
+    { title: "5. 30 June Objective Valuation (SIS Reg 8.02B) & Tax Records", items: [
+      "30 June closing AUD spot price captured from a reputable AUSTRAC-registered Australian exchange (dated PDF/screenshot saved).",
+      "Consistent valuation source and methodology applied year-over-year.",
+      "Full financial-year CSV trade, deposit, withdrawal, and network-fee ledger exported and reconciled to SMSF bank statements.",
+      "Realised CGT parcel schedule prepared (correctly applying 33.33% SMSF discount on parcels held >12 months)."
+    ]},
+    { title: "6. Estate Succession & Continuity", items: [
+      "Valid, current Binding Death Benefit Nominations (BDBNs) executed for all members in accordance with the trust deed.",
+      "Non-public Trustee Recovery Guide / multisig continuity plan ensures surviving trustees or LPR can access SMSF Bitcoin.",
+      "Seed backups stored securely (e.g. fireproof steel, geographically separated) with NO seed words written inside a Will.",
+      "Approved SMSF Auditor and SMSF Accountant notified in advance of the fund Bitcoin custody model."
+    ]}
+  ];
+  var container = document.getElementById("checklistContainer");
+  var kpis = document.getElementById("smsfKpis");
+  var state = {};
+  var totalItems = 0;
+  SECTIONS.forEach(function(sec, si) {
+    var panel = document.createElement("div");
+    panel.className = "tool-panel";
+    var html = "<h3 style=\"margin-top:0\">" + sec.title + "</h3><div style=\"display:flex;flex-direction:column;gap:10px\">";
+    sec.items.forEach(function(txt, ii) {
+      var key = si + "_" + ii; totalItems++; state[key] = false;
+      html += "<label class=\"quiz-opt\" style=\"align-items:center\"><input type=\"checkbox\" data-key=\"" + key + "\"><span>" + txt + "</span></label>";
+    });
+    html += "</div>";
+    panel.innerHTML = html;
+    container.appendChild(panel);
+  });
+  function updateScore() {
+    var done = Object.keys(state).filter(function(k) { return state[k]; }).length;
+    var pct = Math.round((done / totalItems) * 100);
+    var status = "High Contravention Risk", color = "var(--red)";
+    if (pct >= 90) { status = "Audit-Ready"; color = "var(--green)"; }
+    else if (pct >= 65) { status = "In Progress — Gaps Remain"; color = "var(--gold2)"; }
+    kpis.innerHTML = "<div class=\"kpi\"><div class=\"kpi-label\">Items Completed</div><div class=\"kpi-val\">" + done + " / " + totalItems + "</div><div class=\"kpi-sub\">6 SIS Act Domains</div></div>"
+      + "<div class=\"kpi\"><div class=\"kpi-label\">Readiness Score</div><div class=\"kpi-val\" style=\"color:" + color + "\">" + pct + "%</div><div class=\"kpi-sub\">Target: 100% before 30 June</div></div>"
+      + "<div class=\"kpi\"><div class=\"kpi-label\">Audit Status</div><div class=\"kpi-val\" style=\"font-size:16px;color:" + color + "\">" + status + "</div><div class=\"kpi-sub\">Confirm with Approved Auditor</div></div>";
+  }
+  var cbs = container.querySelectorAll("input[type=\"checkbox\"]");
+  for (var i = 0; i < cbs.length; i++) {
+    cbs[i].addEventListener("change", function(ev) {
+      var cb = ev.target; state[cb.dataset.key] = cb.checked;
+      cb.closest("label").classList.toggle("correct", cb.checked); updateScore();
+    });
+  }
+  document.getElementById("checkAllBtn").addEventListener("click", function() {
+    for (var i = 0; i < cbs.length; i++) { cbs[i].checked = true; state[cbs[i].dataset.key] = true; cbs[i].closest("label").classList.add("correct"); }
+    updateScore();
+  });
+  document.getElementById("clearAllBtn").addEventListener("click", function() {
+    for (var i = 0; i < cbs.length; i++) { cbs[i].checked = false; state[cbs[i].dataset.key] = false; cbs[i].closest("label").classList.remove("correct"); }
+    updateScore();
+  });
+  document.getElementById("printChecklistBtn").addEventListener("click", function() { window.print(); });
+  updateScore();
+});
+</script>
+<section class="disclaimer" aria-label="Regulatory and General Advice Disclaimer">
+  <p><strong>General Educational Information Only — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This interactive tool is provided strictly for general educational and illustrative purposes. Outputs are educational estimates only and do <strong>not</strong> constitute personal financial, legal, superannuation, or tax advice. Consult a registered Australian tax agent, accredited SMSF specialist, or licensed financial adviser before acting.</p>
+  <p><strong>Verify Current Official Guidance:</strong> Always verify current rules directly with the <strong>ATO</strong> (<code>ato.gov.au</code>), <strong>AUSTRAC</strong> (<code>austrac.gov.au</code>), <strong>ASIC</strong> (<code>asic.gov.au</code>), and <strong>Commonwealth Treasury</strong> (<code>treasury.gov.au</code>).</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Australian Regulatory, Tax &amp; Compliance Tools</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Educational Information Only</p>
+</footer>
+</body>
+</html>

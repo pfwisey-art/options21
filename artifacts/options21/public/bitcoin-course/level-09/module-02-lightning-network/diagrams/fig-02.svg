@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/>
+    </marker>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+  <rect width="1280" height="6" fill="#F59E0B"/>
+  <text x="56" y="46" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE" letter-spacing="1.4">MODULE 02 · FIGURE 2</text>
+  <text x="56" y="88" font-family="DejaVu Serif, Georgia, serif" font-size="34" font-weight="bold" fill="#F0F2F8">Multi-Hop HTLC Payment &amp; Onion Routing (Sphinx)</text>
+  <text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#BCC5D6">Hash Time-Locked Contracts make multi-hop routing atomic: either every hop settles with preimage R, or none do.</text>
+  <line x1="56" y1="136" x2="1224" y2="136" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="56.0" y="175" width="266.5" height="235" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+<rect x="56.0" y="175" width="266.5" height="6" rx="3" fill="#F59E0B"/>
+<rect x="196.5" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+<text x="252.5" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F59E0B">SENDER</text>
+<text x="74.0" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Alice (Payer)</text>
+<text x="74.0" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Pays 100,000 sats</text>
+<text x="74.0" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Builds Sphinx onion</text>
+<text x="74.0" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Knows H = SHA256(R)</text>
+<text x="74.0" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">CLTV: 144 + 80 blocks</text>
+<line x1="326.5" y1="292.5" x2="352.5" y2="292.5" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+<rect x="356.5" y="175" width="266.5" height="235" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+<rect x="356.5" y="175" width="266.5" height="6" rx="3" fill="#22D3EE"/>
+<rect x="497.0" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="553.0" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">HOP 1</text>
+<text x="374.5" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Routing Node B</text>
+<text x="374.5" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Receives 100,025 sats</text>
+<text x="374.5" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Forwards 100,010 sats</text>
+<text x="374.5" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Earns 15 sat fee</text>
+<text x="374.5" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">CLTV: 144 + 40 blocks</text>
+<line x1="627.0" y1="292.5" x2="653.0" y2="292.5" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+<rect x="657.0" y="175" width="266.5" height="235" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="2"/>
+<rect x="657.0" y="175" width="266.5" height="6" rx="3" fill="#A78BFA"/>
+<rect x="797.5" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#A78BFA" stroke-width="1"/>
+<text x="853.5" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#A78BFA">HOP 2</text>
+<text x="675.0" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Routing Node C</text>
+<text x="675.0" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Receives 100,010 sats</text>
+<text x="675.0" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Forwards 100,000 sats</text>
+<text x="675.0" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Earns 10 sat fee</text>
+<text x="675.0" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">CLTV: 144 blocks</text>
+<line x1="927.5" y1="292.5" x2="953.5" y2="292.5" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr-purp)"/>
+<rect x="957.5" y="175" width="266.5" height="235" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+<rect x="957.5" y="175" width="266.5" height="6" rx="3" fill="#22C55E"/>
+<rect x="1098.0" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#22C55E" stroke-width="1"/>
+<text x="1154.0" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22C55E">PAYEE</text>
+<text x="975.5" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Dave (Merchant)</text>
+<text x="975.5" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Generates secret R</text>
+<text x="975.5" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Reveals R backwards</text>
+<text x="975.5" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Claims 100,000 sats</text>
+<text x="975.5" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Atomic settlement!</text><line x1="1070" y1="440" x2="190" y2="440" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arr-green)"/><text x="630" y="470" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#22C55E">Preimage R revealed backwards: Dave -&gt; C -&gt; B -&gt; Alice (proves payment!)</text><rect x="56" y="495" width="1168" height="140" rx="12" fill="#1C2235" stroke="#22D3EE" stroke-width="2"/>
+<rect x="56" y="495" width="1168" height="6" rx="3" fill="#22D3EE"/>
+<rect x="1098" y="509" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="1154" y="524" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">BOLT #4</text>
+<text x="74" y="529" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Onion Routing Privacy &amp; Decreasing CLTV Deltas</text>
+<text x="74" y="555" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Sphinx Onion Encryption: Node B only knows Alice sent it and C is next — B cannot see Dave or the total route length.</text>
+<text x="74" y="579" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Staggered Timelocks (CLTV): Each upstream hop has a longer timeout (e.g. +40 blocks) so intermediaries always have time to claim on-chain.</text>
+  <line x1="56" y1="674" x2="1224" y2="674" stroke="#2A3045" stroke-width="1"/>
+  <text x="56" y="698" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">OPTIONS21 BITCOIN COURSE · LEVEL 9: LAYER 2 &amp; ADVANCED PROTOCOL TOPICS</text>
+  <text x="1224" y="698" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">GENERAL INFORMATION ONLY · AFSL 247412</text>
+</svg>

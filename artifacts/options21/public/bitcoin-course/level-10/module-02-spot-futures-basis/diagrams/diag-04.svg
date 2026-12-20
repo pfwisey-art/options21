@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 02 · SPOT-FUTURES BASIS</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">CME Basis Regime Matrix &amp; Institutional Signal Guide</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Reading 3-month annualised basis relative to US SOFR to diagnose leverage crowding and unwind pressure</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="130" width="912" height="370" rx="10" fill="#161B27" stroke="#2A3045"/>
+  <text x="70" y="158" fill="#FBBF24" font-family="monospace" font-size="12" font-weight="bold">3-MONTH ANNUALISED CME BASIS REGIME MATRIX &amp; TACTICAL INTERPRETATION</text>
+  <!-- 4 regime bands -->
+  <rect x="70" y="182" width="860" height="66" rx="8" fill="#EF4444" fill-opacity="0.14" stroke="#EF4444" stroke-width="1.4"/>
+  <text x="90" y="209" fill="#EF4444" font-family="monospace" font-size="13" font-weight="bold">&gt; +18% ANN. · OVERHEATED EUPHORIA</text>
+  <text x="90" y="232" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">Leveraged longs overpaying; massive cash-and-carry inflow caps upside. High risk of violent basis flush (-10% spot).</text>
+
+  <rect x="70" y="260" width="860" height="66" rx="8" fill="#22C55E" fill-opacity="0.13" stroke="#22C55E" stroke-width="1.4"/>
+  <text x="90" y="287" fill="#22C55E" font-family="monospace" font-size="13" font-weight="bold">+7% TO +15% ANN. · HEALTHY BULL EXPANSION</text>
+  <text x="90" y="310" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">Constructive institutional demand above SOFR; carry desks active without choking spot trend. Ideal trend-following regime.</text>
+
+  <rect x="70" y="338" width="860" height="66" rx="8" fill="#F59E0B" fill-opacity="0.12" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="90" y="365" fill="#FBBF24" font-family="monospace" font-size="13" font-weight="bold">+2% TO +6% ANN. · COMPRESSED / NEUTRAL CARRY</text>
+  <text x="90" y="388" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">Basis at or below T-bill yields; hedge funds unwind cash-and-carry (selling IBIT / buying back CME). Often precedes range break.</text>
+
+  <rect x="70" y="416" width="860" height="66" rx="8" fill="#22D3EE" fill-opacity="0.12" stroke="#22D3EE" stroke-width="1.4"/>
+  <text x="90" y="443" fill="#22D3EE" font-family="monospace" font-size="13" font-weight="bold">&lt; 0% ANN. · BACKWARDATION / CAPITULATION</text>
+  <text x="90" y="466" fill="#F0F2F8" font-family="sans-serif" font-size="12.5">Forced de-risking or heavy institutional hedging. Historically marks major medium-term exhaustion once spot absorbs selling.</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Level 3 Assessment &amp; Practical Lab | Options21 Bitcoin Course</title>
+<meta name="description" content="30-question graded Level 3 Bitcoin Network &amp; Protocol exam plus step-by-step Bitcoin Core IBD and Signet/Testnet4 Transaction Practical Lab and 100-point rubric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="#quiz">30-Q Exam</a>
+    <a href="#lab">Signet/Testnet4 Lab</a>
+    <a href="#rubric">Rubric</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Assessment &amp; Practical Lab</span>
+  </div>
+  <div class="kicker">Level 3 Graduation Requirement · Foundation Stage</div>
+  <h1>Level 3 <em>Assessment &amp; Practical Lab</em></h1>
+  <p class="lede">Demonstrate mastery of all ten Level 3 modules by passing the 30-question protocol exam (80% / 24+ required) and completing the hands-on Bitcoin Core IBD + Signet/Testnet4 transaction lab.</p>
+
+  <div class="meta">
+    <span class="accent">30 Multiple-Choice Questions</span>
+    <span>Pass Mark: 80% (24 / 30)</span>
+    <span>Hands-On Signet / Testnet4 Lab</span>
+    <span>100-Point Lab Rubric</span>
+  </div>
+
+  <h2 id="quiz">Part 1: 30-Question Protocol Exam</h2>
+  <p>Three questions from each of Modules 1–10. Select one answer per question, then click <strong>Grade Exam</strong> for instant scoring, module-by-module breakdown, and full protocol explanations.</p>
+
+  <div id="quizContainer"></div>
+
+  <div class="tool-panel" style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between">
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn" id="btnGrade">Grade 30-Question Exam</button>
+      <button class="btn secondary" id="btnResetQuiz">Reset Answers</button>
+    </div>
+    <div id="scoreBanner" style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--gold2)">Not yet graded</div>
+  </div>
+  <div id="modBreakdown" class="kpi-grid" style="display:none"></div>
+
+  <h2 id="lab">Part 2: Practical Lab — Bitcoin Core IBD &amp; Signet/Testnet4 Transaction Lifecycle</h2>
+  <p>This hands-on lab proves you can run Bitcoin Core independently, inspect the mempool via <code>bitcoin-cli</code>, broadcast an RBF-enabled transaction on <strong>Signet</strong> (or <strong>Testnet4</strong>), bump its fee, and document every field from broadcast to confirmation — with zero mainnet financial risk.</p>
+
+  <h3>Step 1: Download &amp; Verify Bitcoin Core Binaries</h3>
+  <ol>
+    <li>Download the latest Bitcoin Core release archive and <code>SHA256SUMS</code> + <code>SHA256SUMS.asc</code> from <code>https://bitcoincore.org/en/download/</code>.</li>
+    <li>Verify the SHA-256 checksum matches your archive, and verify at least 3 independent Guix builder PGP signatures via <code>gpg --verify SHA256SUMS.asc</code>.</li>
+    <li>Save a screenshot or terminal log of the passing checksum and GPG verification for your lab submission.</li>
+  </ol>
+
+  <h3>Step 2: Create a Hardened <code>bitcoin.conf</code> (Signet / Testnet4)</h3>
+  <p>Create <code>~/.bitcoin/bitcoin.conf</code> (or a dedicated lab directory via <code>-datadir=/path/to/btc-lab</code>) using the template below. Signet syncs in just a few minutes and uses a clean, predictable block cadence ideal for learning:</p>
+<pre><code># Options21 Level 3 Lab — Bitcoin Core Configuration
+daemon=1
+server=1
+txindex=1
+dbcache=2048
+maxmempool=300
+
+# Localhost-only JSON-RPC security
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+
+# Activate Signet for fast, safe lab practice (or switch to testnet4=1)
+signet=1
+
+[signet]
+server=1
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+fallbackfee=0.00001
+</code></pre>
+
+  <h3>Step 3: Start <code>bitcoind</code>, Verify IBD, and Run <code>bitcoin-cli</code> Lab Sequence</h3>
+<pre><code># 1. Launch Bitcoin Core on Signet and wait for headers + blocks to finish IBD
+bitcoind -signet
+bitcoin-cli -signet getblockchaininfo
+bitcoin-cli -signet getnetworkinfo
+bitcoin-cli -signet getmempoolinfo
+
+# 2. Create a native descriptor wallet and generate a Taproot (bc1p/tb1p) &amp; SegWit (tb1q) address
+bitcoin-cli -signet createwallet "level3_lab"
+bitcoin-cli -signet -rpcwallet=level3_lab getnewaddress "faucet_in" "bech32"
+bitcoin-cli -signet -rpcwallet=level3_lab getnewaddress "recipient_p2tr" "bech32m"
+
+# 3. Fund your tb1q address from a public Signet faucet (e.g. signetfaucet.com)
+#    Verify the incoming UTXO once confirmed:
+bitcoin-cli -signet -rpcwallet=level3_lab listunspent
+
+# 4. Broadcast a LOW-FEE (1.5 sat/vB) RBF-enabled transaction to your tb1p address
+#    (sendtoaddress enables RBF by default; specify fee_rate in sat/vB)
+TXID1=$(bitcoin-cli -signet -rpcwallet=level3_lab -named sendtoaddress   address="&lt;YOUR_TB1P_ADDRESS&gt;" amount=0.001 fee_rate=1.5 replaceable=true)
+echo "Initial TXID: $TXID1"
+
+# 5. Inspect mempool admission BEFORE confirmation
+bitcoin-cli -signet getmempoolentry "$TXID1"
+bitcoin-cli -signet getrawtransaction "$TXID1" true
+
+# 6. Execute a BIP 125 Replace-By-Fee (RBF) bump to 12 sat/vB
+bitcoin-cli -signet -rpcwallet=level3_lab -named bumpfee txid="$TXID1" options='{"fee_rate": 12}'
+
+# 7. After the replacement TXID2 confirms, audit the confirmed tx and its block header
+bitcoin-cli -signet getrawtransaction "&lt;TXID2&gt;" true
+bitcoin-cli -signet getblock "&lt;BLOCKHASH&gt;" 1
+</code></pre>
+
+  <h3>Step 4: Mempool-to-Confirmation Documentation Template</h3>
+  <p>Record your live lab evidence in a structured report covering every field below:</p>
+  <table>
+    <thead><tr><th>Audit Field</th><th>What to Record from <code>bitcoin-cli</code> / Explorer</th><th>Verification Check</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Node Sync Evidence</strong></td><td><code>chain</code>, <code>blocks</code>, <code>headers</code>, <code>verificationprogress</code>, <code>size_on_disk</code></td><td><code>verificationprogress &gt;= 0.9999</code></td></tr>
+      <tr><td><strong>Initial Low-Fee Tx</strong></td><td><code>txid</code>, <code>wtxid</code>, <code>weight</code> (WU), <code>vsize</code> (vB), <code>nSequence</code>, initial <code>sat/vB</code></td><td>Confirm <code>txid != wtxid</code> &amp; <code>nSequence &lt; 0xfffffffe</code></td></tr>
+      <tr><td><strong>RBF Replacement Tx</strong></td><td>New <code>txid2</code>, new fee (sats), new <code>sat/vB</code>, delta vs original fee</td><td>Confirm <code>fee2 &gt;= fee1 + vsize2</code> (BIP 125)</td></tr>
+      <tr><td><strong>Block Confirmation</strong></td><td>Block height, block hash (note leading zeros), <code>confirmations</code>, <code>merkleroot</code></td><td>Verify via <code>getblock</code> &amp; Signet explorer</td></tr>
+      <tr><td><strong>Privacy Audit</strong></td><td>Identify payment output vs change output; explain why change is detectable</td><td>Reference script-type &amp; round-amount heuristics</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="rubric">Part 3: 100-Point Practical Lab Grading Rubric</h2>
+  <table>
+    <thead><tr><th>Criterion</th><th>Max Points</th><th>Full-Marks Standard</th></tr></thead>
+    <tbody>
+      <tr><td><strong>1. Binary Verification &amp; Hardened <code>bitcoin.conf</code></strong></td><td>20 pts</td><td>Valid SHA-256 + GPG signature verification log; clean <code>bitcoin.conf</code> with localhost-only RPC binding and proper network section.</td></tr>
+      <tr><td><strong>2. Complete IBD &amp; Node Telemetry</strong></td><td>20 pts</td><td>Output of <code>getblockchaininfo</code>, <code>getnetworkinfo</code>, and <code>getmempoolinfo</code> showing 100% synced node and active outbound peers.</td></tr>
+      <tr><td><strong>3. Transaction Construction &amp; Weight Calculation</strong></td><td>20 pts</td><td>Accurate manual verification of <code>WU = 4×base + witness</code> and <code>vB = ceil(WU/4)</code> matching <code>getrawtransaction</code> output to the byte.</td></tr>
+      <tr><td><strong>4. Successful RBF Bump &amp; Confirmation Audit</strong></td><td>25 pts</td><td>Documented BIP 125 RBF replacement (both <code>txid1</code> and confirmed <code>txid2</code>), confirming fee delta rule and block header inclusion.</td></tr>
+      <tr><td><strong>5. On-Chain Privacy Self-Audit</strong></td><td>15 pts</td><td>Clear identification of change output, script-type tells, and two concrete privacy improvements (e.g., matching script types, Tor broadcast).</td></tr>
+      <tr><td><strong>Total (Pass Threshold: 80 / 100)</strong></td><td><strong>100 pts</strong></td><td><strong>Combined with &ge;24/30 on Part 1 Exam completes Level 3.</strong></td></tr>
+    </tbody>
+  </table>
+
+  <div class="pager">
+    <a href="../module-10-privacy-on-chain/index.html"><small>&larr; Previous</small>Module 10: Privacy On-Chain</a>
+    <a class="next" href="../index.html"><small>Return &rarr;</small>Level 3 Overview</a>
+  </div>
+
+  <div class="disclaimer">
+    <p><strong>General information only.</strong> Published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. Always perform practice labs on Signet or Testnet4 — never experiment with mainnet private keys or real funds.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div>
+</footer>
+<script>
+(function(){
+  const QUESTIONS = [{"m":1,"q":"1. How does a pruned Bitcoin Core full node (e.g. prune=5000) differ in consensus security from an archival full node?","opts":["It has identical consensus security — it validates every block from Genesis and maintains the full live UTXO set","It relies on SPV Merkle proofs and trusts miners for the 21 million supply cap","It skips signature validation on all transactions older than 100 blocks","It cannot connect to a desktop wallet such as Sparrow over local RPC"],"ans":0,"exp":"A pruned full node downloads and validates every block from block 0 to the tip, building the exact same chainstate/ UTXO set. Pruning only deletes old raw blk*.dat files after validation."},{"m":1,"q":"2. Suppose a cartel controlling 85% of global hashrate mines a block paying itself 6.25 BTC subsidy after the fourth halving (height 840,000+). What happens on validating economic full nodes?","opts":["Nodes accept the block because majority Proof-of-Work overrides subsidy rules","Nodes immediately reject the block as consensus-invalid and refuse to relay it","Nodes accept the block temporarily until the next 2,016-block difficulty retarget","Nodes downgrade to SPV mode until miners vote on a new subsidy"],"ans":1,"exp":"Validating full nodes independently enforce the halving schedule (3.125 BTC from height 840,000). Invalid blocks are dropped regardless of hashrate."},{"m":1,"q":"3. What is the primary privacy advantage of BIP 157/158 Compact Block Filters (Neutrino) over legacy BIP 37 Bloom filters for light wallets?","opts":["They eliminate the need to download 80-byte block headers","They allow light wallets to validate the entire 21 million supply cap locally","The light wallet downloads deterministic block filters locally instead of uploading its addresses/filters to remote peers","They encrypt all on-chain UTXO amounts inside the blockchain"],"ans":2,"exp":"Under BIP 157/158, full nodes serve compact Golomb-coded filters of all outputs in a block so the client checks matches locally without leaking its address set to peers."},{"m":2,"q":"4. Which single bitcoin.conf setting most dramatically accelerates Initial Block Download (IBD) on a 16 GB RAM mini-PC without weakening validation?","opts":["maxconnections=500","prune=550","txindex=1","dbcache=6000 (increasing the UTXO cache in RAM)"],"ans":3,"exp":"Keeping more of the LevelDB UTXO set in RAM via dbcache eliminates millions of random SSD reads/writes during IBD."},{"m":2,"q":"5. Why will Bitcoin Core refuse to start if you set both prune=10000 and txindex=1 in bitcoin.conf?","opts":["A transaction index requires every historical raw block to remain on disk, which conflicts with pruning old block files","txindex=1 is only valid on Signet and Testnet4","Pruning disables JSON-RPC so txindex queries cannot be served","Bitcoin Core requires at least 64 GB RAM whenever txindex=1 is enabled"],"ans":0,"exp":"txindex=1 indexes every historical transaction across all blocks; deleting old blk*.dat files via pruning is mutually exclusive with txindex=1."},{"m":2,"q":"6. What does Bitcoin Core's default assumevalid setting do during Initial Block Download?","opts":["Skips downloading blocks older than the assumevalid block hash","Verifies PoW, Merkle roots, UTXO existence, and supply rules for all blocks while skipping redundant signature math on ancestors of a hardcoded deeply buried block","Trusts a central bitcoincore.org server for the current UTXO set","Disables Proof-of-Work checks for the first 500,000 blocks"],"ans":1,"exp":"assumevalid skips only ECDSA/Schnorr signature checks on ancestors of a known buried block hash while still verifying PoW, structure, UTXOs, and supply. Setting assumevalid=0 verifies every historical signature back to 2009."},{"m":3,"q":"7. How does BIP 152 Compact Block Relay reduce block propagation bandwidth by over 95%?","opts":["By compressing raw blocks with gzip before TCP transmission","By omitting all witness signatures from relayed blocks permanently","By sending the 80-byte header, coinbase tx, and 6-byte short txids so peers reconstruct the block from their local mempool","By routing blocks exclusively through a central mining-pool CDN"],"ans":2,"exp":"Because well-connected nodes share ~99% of the same mempool, BIP 152 transmits 6-byte SipHash short txids (~15 KB total) and peers request only the rare missing transactions."},{"m":3,"q":"8. Why does Bitcoin Core maintain 2 automatic outbound 'block-relay-only' peers in addition to 8 full-relay outbound peers?","opts":["To double the maximum block weight from 4 MWU to 8 MWU","To relay zero-fee transactions exclusively to mining pools","To serve BIP 37 Bloom filters to mobile wallets","To provide hidden topology anchors that do not participate in tx/addr gossip, making eclipse attacks and network mapping much harder"],"ans":3,"exp":"Because block-relay-only peers never exchange transactions or addr messages, spy nodes cannot easily map those connections or surround your node."},{"m":3,"q":"9. What does BIP 324 (v2 P2P Transport), enabled by default in modern Bitcoin Core, provide?","opts":["Opportunistic encryption of peer-to-peer traffic (ECDH + ChaCha20-Poly1305) to hinder passive ISP sniffing and opportunistic tampering","Mandatory KYC authentication of every full node IP address","Zero-knowledge hiding of on-chain transaction amounts","A replacement for Tor onion routing that hides your IP address from peers"],"ans":0,"exp":"BIP 324 encrypts P2P links opportunistically against passive surveillance and tampering, though it does not hide your IP address from the peer itself (use Tor/I2P for IP privacy)."},{"m":4,"q":"10. A transaction violates Bitcoin Core's default mempool relay policy (e.g., it pays 0 sat/vB) yet a miner includes it in an otherwise valid block. What do validating full nodes do?","opts":["Reject the entire block because mempool policy equals consensus","Accept the block — relay policy applies only to unconfirmed mempool admission, whereas consensus rules govern mined blocks","Strip the non-standard transaction from the block and keep the rest","Trigger a 1-block chain reorganisation automatically"],"ans":1,"exp":"Mempool relay policy is local and configurable; consensus rules are universal. Any valid transaction mined into a valid block is accepted by all nodes."},{"m":4,"q":"11. A stuck parent transaction is 200 vB paying 400 sats (2 sat/vB). You attach a 150 vB CPFP child transaction paying 6,600 sats. What is the package effective fee rate miners evaluate?","opts":["2.0 sat/vB","44.0 sat/vB","20.0 sat/vB — (400 + 6,600) / (200 + 150) = 7,000 / 350","35.0 sat/vB"],"ans":2,"exp":"Effective package rate = (Parent Fee + Child Fee) / (Parent vB + Child vB) = (400 + 6,600) / (200 + 150) = 7,000 / 350 = 20.0 sat/vB."},{"m":4,"q":"12. Under BIP 125 Replace-By-Fee (RBF), why would a 140 vB replacement at 7 sat/vB (980 sats) be rejected when replacing a 200 vB original at 5 sat/vB (1,000 sats)?","opts":["RBF replacements must always be larger in vB than the original","BIP 125 forbids bumping any transaction paying under 10 sat/vB","RBF can only be triggered by the recipient, never the sender","The replacement must pay a strictly higher ABSOLUTE fee than the original plus at least incrementalrelayfee (1 sat/vB × replacement vB) to cover relay bandwidth"],"ans":3,"exp":"BIP 125 requires both a higher fee rate AND a strictly higher absolute fee (here at least 1,000 + 140 = 1,140 sats) to prevent free bandwidth-flooding DoS attacks."},{"m":5,"q":"13. A native SegWit transaction has 113 base (non-witness) bytes and 109 witness bytes. What are its exact Weight Units (WU) and virtual size (vB)?","opts":["561 WU and 141 vB","222 WU and 56 vB","888 WU and 222 vB","452 WU and 113 vB"],"ans":0,"exp":"WU = (4 × 113) + (1 × 109) = 452 + 109 = 561 WU; vB = ceil(561 / 4) = 141 vB."},{"m":5,"q":"14. Why did Bitcoin's SegWit designers weight witness bytes at 1 WU while weighting non-witness base bytes at 4 WU?","opts":["Because ECDSA signatures are encrypted and take less disk space","To align fee incentives with full-node scalability: spending inputs (witness) shrinks the permanent RAM-critical UTXO set, whereas creating outputs (base) grows it","To give miners a 4× larger block subsidy on SegWit transactions","Because legacy nodes cannot download witness bytes"],"ans":1,"exp":"Discounting witness data makes spending/consolidating UTXOs cheaper relative to creating permanent entries in every full node's chainstate/ UTXO set."},{"m":5,"q":"15. Which operational practice best protects a weekly Australian DCA investor from a high-fee UTXO trap during a 100 sat/vB bull-market surge?","opts":["Using Legacy P2PKH (1...) addresses for every withdrawal","Reusing the exact same receiving address for all 52 withdrawals","Consolidating small UTXOs within the same privacy bucket during 1–3 sat/vB weekend lulls into larger cold-storage UTXOs","Setting nLockTime to 0 on every transaction"],"ans":2,"exp":"Consolidating small UTXOs at 1–3 sat/vB slashes future spend costs by >95% — just remember to consolidate only within the same privacy/KYC label."},{"m":6,"q":"16. Your transaction was confirmed in Block 900,000A, which then loses a natural 1-block stale race to Block 900,000B + 900,001B. Assuming no deliberate double-spend occurred, what happens to your transaction?","opts":["Your Bitcoin is permanently burned and unrecoverable","You must re-sign a brand-new transaction with a different private key","The miner of Block 900,000A must refund your funds manually","If not already inside 900,000B, nodes return it to their mempools as unconfirmed and it is typically mined into the next block"],"ans":3,"exp":"Natural 1-block reorgs never destroy coins: unique valid transactions from the stale block re-enter mempools and confirm shortly afterward."},{"m":6,"q":"17. Why do Bitcoin blocks sometimes take 30–40 minutes between confirmations even when global hashrate is steady?","opts":["Block discovery is a memoryless Poisson process with a 10-minute mean, so ~5% of intervals naturally exceed 30 minutes","Miners pause hashing whenever the mempool drops below 100 MB","Bitcoin Core enforces a 30-minute cooldown after every full 4 MWU block","Difficulty adjusts on every single block"],"ans":0,"exp":"Proof-of-Work block arrivals follow an exponential/Poisson distribution (mean 10 min): ~37% take >10 min and ~5% take >30 min purely from natural variance."},{"m":6,"q":"18. How many confirmations must a miner's coinbase reward accumulate before consensus allows those newly minted coins to be spent?","opts":["6 confirmations","100 confirmations","144 confirmations","2,016 confirmations"],"ans":1,"exp":"Consensus enforces a 100-block coinbase maturity rule so that if a chain reorg invalidates a stale block, no downstream transactions built on that stale coinbase are invalidated."},{"m":7,"q":"19. Which mainnet address prefix and encoding correspond to Pay-to-Taproot (P2TR, SegWit v1)?","opts":["1... (Base58Check)","3... (Base58Check)","bc1p... (Bech32m, 62 characters)","bc1q... (Bech32, 42 characters)"],"ans":2,"exp":"Taproot (P2TR, SegWit v1) uses bc1p... addresses encoded with Bech32m (BIP 350), locking funds to OP_1 <32-byte x-only pubkey>."},{"m":7,"q":"20. What is the key privacy and efficiency breakthrough of a Taproot (P2TR) cooperative key-path spend?","opts":["It hides the satoshi amount transferred using confidential transactions","It removes the transaction from the public blockchain after 6 confirmations","It allows unlimited OP_RETURN bytes at zero weight","Even a complex multi-party multisig or timelocked vault collapses to a single 64-byte Schnorr signature (57.5 vB/input), indistinguishable on-chain from single-sig"],"ans":3,"exp":"With Schnorr key aggregation (e.g., MuSig2) and MAST, cooperative spends reveal only one 64-byte signature while fallback scripts stay hidden."},{"m":7,"q":"21. Why is an OP_RETURN output far healthier for Bitcoin full nodes than embedding arbitrary data inside fake P2PKH pubkey hashes?","opts":["OP_RETURN is provably unspendable so full nodes never insert it into the RAM-critical chainstate/ UTXO set","OP_RETURN outputs are encrypted so miners cannot read them","OP_RETURN outputs pay 10× higher consensus fees automatically","OP_RETURN outputs are deleted from archival blocks after 24 hours"],"ans":0,"exp":"Fake pubkey hashes look spendable to nodes and permanently bloat chainstate/ RAM; OP_RETURN provably fails on spend so nodes omit it from the UTXO set."},{"m":8,"q":"22. Which statement accurately defines a Bitcoin soft fork?","opts":["A rule change that loosens consensus validity so old nodes reject new blocks and split onto a separate chain","A backward-compatible rule tightening where every block valid under the new rules remains valid under the old rules","A temporary 1-block chain reorganisation caused by two miners finding blocks simultaneously","A wallet UI update that changes address encoding without touching consensus"],"ans":1,"exp":"In a soft fork, the new valid block set is a strict subset of the old set — unupgraded nodes remain on the same chain."},{"m":8,"q":"23. How did Taproot (BIPs 340–342) activate in 2021?","opts":["Via a contentious hard fork that split the network","Via a BIP 148 User-Activated Soft Fork rejecting non-signalling blocks","Via Speedy Trial — a 3-month signalling window with a 90% threshold over a 2,016-block period, activating cleanly at block 709,632","Via a Bitcoin Foundation board vote"],"ans":2,"exp":"Taproot locked in smoothly in June 2021 via Speedy Trial (90% threshold) and activated at block 709,632 in November 2021."},{"m":8,"q":"24. What fundamentally distinguishes a Bitcoin covenant proposal (such as OP_CTV or OP_VAULT) from standard Bitcoin Script?","opts":["Covenants eliminate Proof-of-Work mining","Covenants raise the 21 million BTC supply cap","Covenants replace SHA-256 with a new hash function","Standard Script restricts WHO can spend a UTXO; covenants restrict WHERE and HOW the UTXO can be spent in future transactions (e.g. mandatory vault delay + clawback)"],"ans":3,"exp":"Covenants constrain the outputs or structure of spending transactions, unlocking native self-custody vaults with clawback windows and scalable L2 pools."},{"m":9,"q":"25. On mempool.space, you inspect a SegWit transaction and see nSequence = 0xfffffffd and locktime = 885000 (the current height). What do these fields indicate?","opts":["BIP 125 opt-in Replace-By-Fee (RBF) is signalled and anti-fee-sniping locktime is enabled","RBF is disabled and the transaction cannot confirm until the year 2030","The transaction is a legacy P2PKH spend with a 24-hour CSV timelock","The transaction was rejected by the mempool"],"ans":0,"exp":"nSequence = 0xfffffffd (< 0xfffffffe) explicitly signals BIP 125 opt-in RBF while keeping nLockTime active; locktime = current height is standard anti-fee-sniping."},{"m":9,"q":"26. Why does a SegWit or Taproot transaction have two different hashes — txid and wtxid?","opts":["txid is for mainnet and wtxid is for Testnet4","txid hashes only non-witness fields (preventing third-party malleability), whereas wtxid hashes the full transaction including witness data","wtxid is the miner's coinbase hash","txid is 20 bytes long while wtxid is 64 bytes long"],"ans":1,"exp":"Excluding witness data from txid fixes malleability; wtxid commits to the witness data and is anchored in the coinbase witness Merkle root."},{"m":9,"q":"27. What is the main privacy risk of pasting your own Bitcoin addresses into a public clearnet block explorer from your home NBN connection?","opts":["The website can steal your private keys from your address","It increases your transaction's virtual byte size","The explorer operator and its logs link your home IP address directly to every address you search — clustering them before you even spend","It forces your transaction into a lower fee bucket"],"ans":2,"exp":"Querying public explorers from your home IP leaks IP-to-address ownership and clusters every address you check; run Electrs/Fulcrum + local Mempool.space instead."},{"m":10,"q":"28. What is the Common-Input-Ownership Heuristic (CIOH) used by blockchain surveillance firms?","opts":["The rule that every transaction must have at least two outputs","The assumption that all transactions in the same block belong to one miner","The rule that round BTC amounts are always change outputs","The assumption that when multiple UTXOs are spent together as inputs in one transaction, they belong to the same wallet/entity"],"ans":3,"exp":"CIOH is the cornerstone of address clustering: spending Input A and Input B together lets analysts merge Address A and Address B into one cluster."},{"m":10,"q":"29. How does a BIP 78 PayJoin transaction improve privacy differently from a classic equal-output CoinJoin?","opts":["Both sender and receiver contribute an input to an ordinary-looking payment, silently falsifying CIOH without leaving a recognisable CoinJoin footprint on-chain","PayJoin encrypts all satoshi amounts on the base layer","PayJoin routes payments exclusively over the Lightning Network","PayJoin requires a centralised coordinator to mix 100 equal outputs"],"ans":0,"exp":"In a PayJoin, the receiver adds one of their own UTXOs as an input, making the transaction look like a normal spend while actively poisoning CIOH clustering."},{"m":10,"q":"30. Which statement accurately reflects Bitcoin privacy and compliance for an Australian investor?","opts":["Using a fresh receiving address for each payment is illegal under AUSTRAC rules","Financial privacy (fresh addresses, own node, coin control) is completely lawful, while accurate AUD cost-base and disposal records remain mandatory for ATO Capital Gains Tax","Running a CoinJoin exempts disposals from Australian Capital Gains Tax","Australian exchanges are prohibited from asking about the source of incoming CoinJoin deposits"],"ans":1,"exp":"Privacy hygiene is lawful and essential for personal security, but ATO CGT reporting still applies to disposals and AUSTRAC-regulated exchanges may scrutinise direct CoinJoin deposits."}];
+  const LETTERS = ["A","B","C","D"];
+  const container = document.getElementById("quizContainer");
+
+  function renderQuiz(){
+    container.innerHTML = QUESTIONS.map((q, idx) => {
+      const opts = q.opts.map((opt, oi) =>
+        '<label class="quiz-opt" id="opt-' + idx + '-' + oi + '">' +
+        '<input type="radio" name="q' + idx + '" value="' + oi + '"> ' +
+        '<span><strong>' + LETTERS[oi] + '.</strong> ' + opt + '</span></label>'
+      ).join("");
+      return '<div class="quiz-card" data-q="' + idx + '">' +
+        '<div class="kicker" style="margin-bottom:4px">Module ' + q.m + '</div>' +
+        '<div class="quiz-q">' + q.q + '</div>' +
+        '<div class="quiz-opts">' + opts + '</div>' +
+        '<div class="quiz-exp" id="exp-' + idx + '"><strong>Explanation:</strong> ' + q.exp + '</div>' +
+        '</div>';
+    }).join("");
+  }
+
+  document.getElementById("btnGrade").addEventListener("click", () => {
+    let correct = 0, answered = 0;
+    const modScores = {};
+    for(let m=1; m<=10; m++) modScores[m] = { ok:0, tot:0 };
+
+    QUESTIONS.forEach((q, idx) => {
+      modScores[q.m].tot++;
+      const sel = document.querySelector('input[name="q' + idx + '"]:checked');
+      for(let oi=0; oi<4; oi++){
+        const el = document.getElementById('opt-' + idx + '-' + oi);
+        el.classList.remove("correct","wrong");
+        if(oi === q.ans) el.classList.add("correct");
+      }
+      if(sel){
+        answered++;
+        const v = parseInt(sel.value, 10);
+        if(v === q.ans){
+          correct++;
+          modScores[q.m].ok++;
+        } else {
+          document.getElementById('opt-' + idx + '-' + v).classList.add("wrong");
+        }
+      }
+      document.getElementById('exp-' + idx).classList.add("show");
+    });
+
+    const pct = Math.round((correct / QUESTIONS.length) * 100);
+    const passed = correct >= 24;
+    document.getElementById("scoreBanner").innerHTML =
+      '<span style="color:' + (passed ? 'var(--green)' : 'var(--gold2)') + '">Score: ' +
+      correct + ' / ' + QUESTIONS.length + ' (' + pct + '%) &middot; ' +
+      (passed ? 'PASSED' : 'KEEP STUDYING (80% required)') + '</span>' +
+      (answered < 30 ? ' <span style="color:var(--g1)">(' + (30-answered) + ' unanswered)</span>' : '');
+
+    const bd = document.getElementById("modBreakdown");
+    bd.style.display = "grid";
+    bd.innerHTML = Object.keys(modScores).map(m =>
+      '<div class="kpi"><div class="kpi-label">Module ' + m + '</div><div class="kpi-val" style="font-size:18px;color:' +
+      (modScores[m].ok === modScores[m].tot ? 'var(--green)' : 'var(--gold2)') + '">' +
+      modScores[m].ok + ' / ' + modScores[m].tot + '</div></div>'
+    ).join("");
+  });
+
+  document.getElementById("btnResetQuiz").addEventListener("click", () => {
+    renderQuiz();
+    document.getElementById("scoreBanner").textContent = "Not yet graded";
+    document.getElementById("modBreakdown").style.display = "none";
+  });
+
+  renderQuiz();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Bitcoin Addresses | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="P2PK, P2PKH, P2SH, P2WPKH, P2WSH, P2TR, Base58Check, Bech32 and Bech32m">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 3</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 3 of 9</div>
+  <h1>Module 3: <em>Bitcoin Addresses</em></h1>
+  <p class="lede">P2PK, P2PKH, P2SH, P2WPKH, P2WSH, P2TR, Base58Check, Bech32 and Bech32m</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Explain what an address encodes and map each output type to its scriptPubKey pattern.</li>
+    <li>Encode and decode Base58Check, Bech32 and Bech32m addresses and explain their checksums.</li>
+    <li>Explain why witness version 0 uses Bech32 while versions 1–16 use Bech32m.</li>
+    <li>Compare the spending cost of legacy, nested SegWit, native SegWit and Taproot inputs.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-key-to-address-pipelines.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 3: Bitcoin Addresses</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 3: Bitcoin Addresses. In this module we explore P2PK, P2PKH, P2SH, SegWit Bech32 &amp; Taproot Bech32m. A single 32-byte private key derives a compressed 33-byte public key, which can then be encoded into multiple address generations. Legacy P2PKH and SegWit v0 P2WPKH hash the public key with HASH160, whereas Taproot v1 P2TR tweaks the 32-byte x-only public key directly. Address format directly governs the transaction fees you pay when spending coins. A legacy P2PKH input weighs 148 virtual bytes, compared to 68 virtual bytes for native SegWit bc1q, and just 57.5 virtual bytes for a Taproot bc1p key-path spend. Legacy addresses starting with 1 or 3 use Base58Check, stripping visually confusing characters like zero and capital O and appending a 4-byte double-SHA-256 checksum. SegWit and Taproot use lowercase Bech32 and Bech32m with a 6-character BCH code that detects up to four typos and pinpoints errors. Bitcoin addresses evolved from raw P2PK public keys in 2009, to hashed P2PKH, to script-hash P2SH in 2012, to malleable-free SegWit in 2017, and finally Taproot in 2021 combining Schnorr signatures with Merkleized Alternative Script Trees. To recap the key takeaways: P2PKH (1...), P2SH (3...), P2WPKH (bc1q...), and P2TR (bc1p...). Native SegWit and Taproot cut input spend weight by 54% to 61%. Bech32m (BIP 350) fixes Bech32&#x27;s length-extension bug for witness v1+. Use the Address &amp; Script Decoder tool to inspect every format live.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 3 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/address-script-decoder.html">Interactive Tool: Address &amp; Script Decoder</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>3.1 What an Address Really Is</h2>
+<p>A Bitcoin address is not an account and not a public key. It is a human-readable encoding of a <strong>locking condition</strong> — usually a hash of a public key or a script — plus metadata that tells wallets which rules apply. The sender's wallet decodes the address and writes the corresponding <strong>scriptPubKey</strong> into a transaction output. The coins stay locked by that script until someone produces the matching unlocking data.</p>
+<p>Addresses exist because raw public keys are long and error-prone to copy, and because hashing the key shortens it and adds a layer of protection (Module 9 explains the quantum angle).</p>
+<figure><img src="diagrams/01-key-to-address-pipelines.png" alt="Pipelines from private key to public key to each address type"><figcaption><span>Figure 3.1 — From private key to public key to the different address formats.</span><a href="diagrams/01-key-to-address-pipelines.svg">Open SVG</a></figcaption></figure>
+
+<h2>3.2 The Output Types</h2>
+<table>
+<thead><tr><th>Type</th><th>Introduced</th><th>scriptPubKey pattern</th><th>Address form</th></tr></thead>
+<tbody>
+<tr><td><strong>P2PK</strong> (pay to public key)</td><td>2009</td><td><code>&lt;pubkey&gt; OP_CHECKSIG</code></td><td>No address; used in early coinbase outputs</td></tr>
+<tr><td><strong>P2PKH</strong> (pay to public key hash)</td><td>2009</td><td><code>OP_DUP OP_HASH160 &lt;20 bytes&gt; OP_EQUALVERIFY OP_CHECKSIG</code></td><td>Base58Check starting with <code>1</code></td></tr>
+<tr><td><strong>P2SH</strong> (pay to script hash)</td><td>2012 (BIP 16)</td><td><code>OP_HASH160 &lt;20 bytes&gt; OP_EQUAL</code></td><td>Base58Check starting with <code>3</code></td></tr>
+<tr><td><strong>P2WPKH</strong> (witness v0 key hash)</td><td>2017 (SegWit)</td><td><code>OP_0 &lt;20 bytes&gt;</code></td><td>Bech32 <code>bc1q…</code>, 42 characters</td></tr>
+<tr><td><strong>P2WSH</strong> (witness v0 script hash)</td><td>2017 (SegWit)</td><td><code>OP_0 &lt;32 bytes&gt;</code></td><td>Bech32 <code>bc1q…</code>, 62 characters</td></tr>
+<tr><td><strong>P2TR</strong> (pay to Taproot)</td><td>2021 (BIP 341)</td><td><code>OP_1 &lt;32-byte x-only output key&gt;</code></td><td>Bech32m <code>bc1p…</code>, 62 characters</td></tr>
+</tbody>
+</table>
+<p><strong>P2SH</strong> moved the burden of complex scripts to the spender: the sender only needs the hash of a <em>redeem script</em>, and the spender reveals the script when spending. It enabled multisig to be paid with a short address. <strong>Nested SegWit</strong> (P2SH-P2WPKH) wraps a SegWit program inside P2SH so older wallets that only understood <code>3…</code> addresses could still pay SegWit recipients.</p>
+<p><strong>Taproot</strong> commits to an output key that is the internal key tweaked by the Merkle root of an optional script tree. The owner can spend with a single Schnorr signature (key path) or reveal one script branch (script path). Both look identical on-chain until spent, and a key-path spend looks like any other single-signature spend.</p>
+
+<h2>3.3 Base58Check</h2>
+<p>Legacy addresses use <strong>Base58Check</strong>:</p>
+<ol>
+<li>Build the payload: a version byte (<code>0x00</code> for mainnet P2PKH, <code>0x05</code> for mainnet P2SH) followed by the 20-byte hash.</li>
+<li>Compute the checksum: the first four bytes of HASH256 of the payload.</li>
+<li>Encode payload ‖ checksum in base 58, using an alphabet that omits <code>0</code>, <code>O</code>, <code>I</code> and <code>l</code> to avoid visual confusion.</li>
+</ol>
+<p>Leading zero bytes become leading <code>1</code> characters, which is why mainnet P2PKH addresses start with 1. The checksum means a mistyped character is almost always rejected by the wallet rather than sending funds to an unrecoverable address. Base58Check is case-sensitive, mixes upper and lower case, and cannot be written entirely in one case for QR efficiency.</p>
+
+<h2>3.4 Bech32 and Bech32m</h2>
+<p><strong>Bech32</strong> (BIP 173) encodes SegWit addresses as: a human-readable part (<code>bc</code> for mainnet, <code>tb</code> for test networks), the separator <code>1</code>, a data part containing the witness version and the program converted from 8-bit to 5-bit groups, and a six-character checksum. It uses a lowercase-only alphabet (<code>qpzry9x8gf2tvdw0s3jn54khce6mua7l</code>) and a BCH code that guarantees detection of up to four errors and supports locating errors.</p>
+<p>Bech32 has a subtle weakness: if the last character before the checksum is <code>p</code>, inserting or deleting <code>q</code> characters next to it can still produce a valid checksum. For witness version 0 the fixed program lengths (20 or 32 bytes) make this harmless, but for longer future programs it would matter. <strong>Bech32m</strong> (BIP 350) fixes it by changing the checksum constant from 1 to <code>0x2bc830a3</code>. The rule is simple: <strong>witness version 0 uses Bech32; witness versions 1 to 16 use Bech32m</strong>.</p>
+<figure><img src="diagrams/03-base58check-vs-bech32m.png" alt="Comparison of Base58Check, Bech32 and Bech32m address encodings"><figcaption><span>Figure 3.3 — Base58Check versus Bech32/Bech32m: alphabets, checksums and error detection.</span><a href="diagrams/03-base58check-vs-bech32m.svg">Open SVG</a></figcaption></figure>
+
+<h2>3.5 Worked Example — Toy Educational Key k = 7 in Every Format</h2>
+<div class="check-box">
+<p><strong>Toy educational example.</strong> Using the compressed public key for k = 7 from Module 2, <code>025cbdf0646e5db4eaa398f365f2ea7a0e3d419b7e0330e39ce92bddedcac4f9bc</code>:</p>
+<pre><code>HASH160(pubkey)      = 5dedfbf9ea599dd4e3ca6a80b333c472fd0b3f69
+P2PKH (compressed)   = 19ZewH8Kk1PDbSNdJ97FP4EiCjTRaZMZQA
+P2PKH (uncompressed) = 1BYbgHpSKQCtMrQfwN6b6n5S718EJkEJ41
+P2SH-P2WPKH          = 3BW9kFfY5TGhjVoRtxoijfjJvfggZgfNDX
+P2WPKH               = bc1qthklh702txwafc72d2qtxv7ywt7sk0mfy3mw6y
+P2TR (key path only) = bc1pr896td3mmjl5vc57mutumgfmeet8hyzy9w6zr6hg5vhrtppevlpsp3x3nm</code></pre>
+<p>Notice that the compressed and uncompressed forms of the <em>same</em> key give different P2PKH addresses, because HASH160 is taken over different bytes. Early wallets used uncompressed keys; today compressed keys are standard. For Taproot, the output key is the x-only internal key tweaked by <code>TapTweak</code> of itself (no script tree), giving output key <code>19cba5b6…843967c3</code>.</p>
+<p>For cross-checking, the well-known toy key k = 1 (the generator point itself) gives the BIP 173 example address <code>bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4</code> and the P2PKH address <code>1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH</code>.</p>
+</div>
+
+<h2>3.6 Fees: Why Address Type Affects Cost</h2>
+<p>The cost of spending an output depends mostly on the size of the unlocking data. Legacy inputs carry signatures and public keys in the scriptSig, which is charged at full weight. SegWit moves that data to the witness, which is discounted by a factor of four, and Taproot key-path spends need only a 64-byte signature. The table below shows typical input sizes for spending each type:</p>
+<table>
+<thead><tr><th>Input type</th><th>Approx. input size when spent</th></tr></thead>
+<tbody>
+<tr><td>P2PKH</td><td>≈ 148 vB</td></tr>
+<tr><td>P2SH-P2WPKH (nested)</td><td>≈ 91 vB</td></tr>
+<tr><td>P2WPKH (native SegWit)</td><td>≈ 68 vB</td></tr>
+<tr><td>P2TR (key path)</td><td>≈ 57.5 vB</td></tr>
+</tbody>
+</table>
+<figure><img src="diagrams/02-address-vbyte-footprint.png" alt="Virtual byte footprint of inputs for each address type"><figcaption><span>Figure 3.2 — Input footprint by address type: native SegWit and Taproot are substantially cheaper to spend.</span><a href="diagrams/02-address-vbyte-footprint.svg">Open SVG</a></figcaption></figure>
+
+<h2>3.7 Evolution of Address Formats</h2>
+<figure><img src="diagrams/04-address-evolution-timeline.png" alt="Timeline of Bitcoin address formats from P2PK to Taproot"><figcaption><span>Figure 3.4 — Timeline: P2PK and P2PKH (2009), P2SH (2012), SegWit (2017) and Taproot (2021).</span><a href="diagrams/04-address-evolution-timeline.svg">Open SVG</a></figcaption></figure>
+<p>All formats remain valid. You can still send to and spend from a <code>1…</code> address created in 2010. Newer formats are cheaper and add features, but nothing forces migration. When receiving, prefer native SegWit or Taproot if your wallet supports them; when sending, always verify the address on a trusted display, ideally the hardware wallet screen.</p>
+<blockquote class="callout warn"><strong>Safety.</strong> Address formats are not interchangeable labels for the same script. Sending to a mistyped or wrong-network address can make funds unrecoverable. The Bech32 checksum catches most typos, but it cannot catch pasting the wrong (valid) address.</blockquote>
+
+<h2>Try It: Address &amp; Script Decoder</h2>
+<p>Paste each of the toy addresses above into the <a href="../tools/address-script-decoder.html">Address &amp; Script Decoder</a>. Confirm the detected type, network, witness version and decoded program, and compare the program bytes with the HASH160 shown in the worked example.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>P2PKH (1...), P2SH (3...), P2WPKH (bc1q...), and P2TR (bc1p...).</li>
+    <li>Native SegWit and Taproot cut input spend weight by 54% to 61%.</li>
+    <li>Bech32m (BIP 350) fixes Bech32's length-extension bug for witness v1+.</li>
+    <li>Use the Address &amp; Script Decoder tool to inspect every format live.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-02-public-key-cryptography/lesson.html"><small>&larr; Previous Module</small>Module 2: Public-Key Cryptography</a>
+    <a class="next" href="../module-04-transactions-at-the-byte-level/lesson.html"><small>Next Module &rarr;</small>Module 4: Transactions at the Byte Level</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

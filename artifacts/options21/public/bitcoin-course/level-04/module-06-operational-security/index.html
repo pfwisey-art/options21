@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 06: Operational Security (Opsec) &amp; Physical Defence | Options21 Bitcoin Course</title>
+<meta name="description" content="Strong cryptography does not protect an exposed target. Master privacy hygiene, $5 wrench attack defences, duress wallets, PGP software verification, and dedicated signing computers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="active">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Module 06</nav>
+<div class="kicker">Level 4 · Module 06 of 10 · Est. 1.5 hrs</div>
+<h1>Operational Security <em>(Opsec)</em> &amp; Physical Defence</h1>
+<p class="lede">Strong cryptography does not protect an exposed target. Master privacy hygiene, $5 wrench attack defences, duress wallets, PGP software verification, and dedicated signing computers.</p>
+<div class="meta">
+  <span class="gold">Est. Study Time: 1.5 hrs</span>
+  <span class="teal">4 Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable PPTX Slides</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul><li>Audit and shrink your public Bitcoin footprint across social media, KYC exchange emails, and shipping addresses.</li><li>Design physical coercion defences using geographic 2-of-3 impossibility and cleanly separated decoy/duress wallets.</li><li>Verify wallet downloads and hardware firmware cryptographically using GPG signatures and SHA-256 checksums.</li><li>Configure a minimal, dedicated signing computer isolated from daily web browsing and browser extensions.</li></ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" src="media/captions.vtt" srclang="en-AU" label="English (Australia)">
+  </video>
+  <div class="vcap">
+    <span>Module 06 Narrated Visual Explainer · Voice: en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Welcome to Module Six: Operational Security and Physical Defence. Even a mathematically unbreakable 2-of-3 multisig fails if reckless boasting paints a bullseye on your front door. Operational security begins with silence: never post your Bitcoin balance, wallet screenshots, hardware purchases, or live holiday travel dates online. Use unique email aliases for Australian exchanges, lock every account with a hardware FIDO2 YubiKey instead of SMS, and ship hardware wallets to a PO Box or commercial address where possible. For physical coercion — the infamous five-dollar wrench attack — geographic multisig is your strongest shield: when only one of three keys lives at home, you physically cannot liquidate your life savings during a home invasion even if you cooperate completely. You can pair that with a plausible, separately funded decoy wallet holding one to three percent of your stack. On the software side, verify every Sparrow download and hardware firmware file with GPG signatures and SHA-256 hashes, and run your coordinator on a clean, dedicated signing laptop stripped of browser extensions.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><small>Presentation</small>Module 06 Slide Deck (PPTX + Notes)</a>
+  <a href="../cards/11-duress-decoy-wallet.html"><small>Topic Card</small>TC-11: Duress / Decoy Wallet Opsec</a><a href="../cards/05-air-gapped-psbt.html"><small>Topic Card</small>TC-05: Air-Gapped PSBT Signing</a>
+  <a href="../tools/failure-mode-simulator.html"><small>Interactive Tool</small>Seed & Multisig Failure-Mode Simulator</a>
+</div>
+
+<h2>1. Privacy Hygiene: The First Law of Opsec Is Silence</h2>
+<p>Most real-world targeted Bitcoin thefts do not begin with zero-day exploits — they begin with <strong>target selection</strong>. Criminals scan X (Twitter), LinkedIn, Facebook, Reddit, and leaked customer databases for people who publicly advertise both wealth and self-custody.</p>
+<p>Adopt four permanent privacy hygiene rules:</p>
+<ul>
+  <li><strong>Never disclose stack size or custody details:</strong> Never post screenshots of Sparrow balances, UTXO counts, exchange buys, or freshly stamped steel plates. Even blurred or partial images leak metadata and invite targeting.</li>
+  <li><strong>Never broadcast live travel ETAs:</strong> Announcing "Off to Europe for three weeks!" tells burglars your home safe is unattended. Post holiday photos only after you return.</li>
+  <li><strong>Segregate KYC identities:</strong> Use a dedicated, non-public email alias (e.g., via Proton Pass / SimpleLogin) exclusively for Australian exchanges, and lock both your email and exchange accounts with <strong>two physical FIDO2 hardware security keys (YubiKey)</strong> — never SMS 2FA.</li>
+  <li><strong>Protect your home shipping address:</strong> Remember the 2020 Ledger e-commerce breach that leaked 272,000 residential addresses globally. Where lawful, ship hardware wallets to a Parcel Locker, PO Box, or business address, or buy locally from a reputable authorised Australian reseller in person.</li>
+</ul><figure>
+  <img src="images/m06-d01-opsec-onion.png" alt="Figure 6.1 — The Layered Opsec Onion: silence, digital hygiene, dedicated device, and geographic multisig.">
+  <figcaption>
+    <span>Figure 6.1 — The Layered Opsec Onion: silence, digital hygiene, dedicated device, and geographic multisig.</span>
+    <span><a href="images/m06-d01-opsec-onion.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m06-d01-opsec-onion.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>2. Physical Security: $5 Wrench Attacks &amp; Decoy Wallets</h2>
+<p>Randall Munroe's famous <em>xkcd</em> cartoon captures Bitcoin's physical reality: why spend $100 million cracking 256-bit cryptography when a $5 wrench persuades the owner to type their PIN? Your objective under physical coercion is <strong>surviving unharmed</strong> — never play hero over money.</p>
+<p>Two complementary architectures neutralise coercion cleanly:</p>
+<ol>
+  <li><strong>Geographic Impossibility (Primary Defence):</strong> In a properly distributed 2-of-3 multisig, only Key 1 is at home; Key 2 sits in a metro private vault and Key 3 is interstate or with a collaborative custodian. Even if an intruder forces you to open your home safe, it is <em>physically impossible</em> to move your main vault during a 20-minute home invasion.</li>
+  <li><strong>Plausible Decoy / Duress Wallet (Secondary Defence):</strong> Maintain a realistic everyday wallet (either a separate mobile/hardware wallet or an empty-passphrase wallet) holding 1–3% of your stack with genuine transaction history. <strong>Critical rule:</strong> Fund your decoy wallet from a separate exchange withdrawal — NEVER fund it directly from your main cold-storage vault, or an attacker inspecting the blockchain will immediately see the giant change output!</li>
+</ol>
+<blockquote class="callout warn"><strong>Be Careful with 'Brick Me' PINs:</strong> Hardware devices like Coldcard offer a PIN that silently wipes the device. Only use destructive PINs if you are certain an attacker does not already know your balance; deliberately bricking a device in front of an armed intruder who knows you hold Bitcoin can escalate violence.</blockquote><figure>
+  <img src="images/m06-d02-physical-coercion-defence.png" alt="Figure 6.2 — Defending against the &#x27;$5 Wrench Attack&#x27; via geographic impossibility and isolated decoy wallets.">
+  <figcaption>
+    <span>Figure 6.2 — Defending against the '$5 Wrench Attack' via geographic impossibility and isolated decoy wallets.</span>
+    <span><a href="images/m06-d02-physical-coercion-defence.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m06-d02-physical-coercion-defence.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>3. Device Security, Dedicated Signing Computers &amp; PGP Verification</h2>
+<p>Your daily work laptop processes untrusted PDFs, email attachments, browser extensions, and video-conferencing apps — a huge attack surface for clipboard hijackers and screen scrapers. For cold storage above AUD $50,000, dedicate a modest, inexpensive laptop (e.g., a AUD $250 refurbished ThinkPad running minimal Ubuntu Linux or Debian) solely as your Bitcoin coordinator: full-disk encrypted, zero browser extensions, zero email client, installing only <strong>Sparrow Wallet</strong> and connecting exclusively to your own node.</p>
+<p>Before installing Sparrow Wallet or flashing hardware wallet firmware, <strong>always verify the cryptographic GPG signature and SHA-256 hash</strong>:</p>
+<pre><code># 1. Import developer's PGP public key (cross-check fingerprint on GitHub + website)
+gpg --keyserver keyserver.ubuntu.com --recv-keys D4D0D3202FC06849A257B38DE94618334C674B40
+
+# 2. Verify the signed SHA-256 manifest
+gpg --verify sparrow-2.x.x-manifest.txt.asc
+
+# 3. Verify your downloaded installer matches the manifest hash byte-for-byte
+sha256sum --ignore-missing -c sparrow-2.x.x-manifest.txt</code></pre>
+<p>Only proceed when GPG prints <code>Good signature</code> AND <code>sha256sum</code> prints <code>OK</code>. This single 60-second habit defeats spoofed download websites, malicious Google Ads, and compromised CDN mirrors completely.</p><figure>
+  <img src="images/m06-d03-pgp-verification-flow.png" alt="Figure 6.3 — Four-step GPG signature + SHA-256 checksum verification before installing wallet software or firmware.">
+  <figcaption>
+    <span>Figure 6.3 — Four-step GPG signature + SHA-256 checksum verification before installing wallet software or firmware.</span>
+    <span><a href="images/m06-d03-pgp-verification-flow.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m06-d03-pgp-verification-flow.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>4. Ongoing Firmware &amp; Hardware Hygiene</h2>
+<p>Do not blindly rush to install every firmware update on the day it ships — wait 2–4 weeks for the Bitcoin security community (and Bitcoin Optech) to vet new releases unless an urgent CVE security patch is announced. Never plug a cold-storage hardware wallet into an untrusted public computer or borrowed USB charging cable, and inspect tamper-evident packaging seals every time you buy new hardware.</p><figure>
+  <img src="images/m06-d04-dedicated-signing-env.png" alt="Figure 6.4 — Daily driver PC risk vs a dedicated minimal Linux signing environment.">
+  <figcaption>
+    <span>Figure 6.4 — Daily driver PC risk vs a dedicated minimal Linux signing environment.</span>
+    <span><a href="images/m06-d04-dedicated-signing-env.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m06-d04-dedicated-signing-env.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+<section class="panel green">
+  <h3>Module 06 Practice Checklist</h3>
+  <ul><li>Read <strong>TC-11 (Duress / Decoy Wallet Opsec)</strong> in full.</li><li>Audit every Australian exchange and email account you own: replace SMS 2FA with FIDO2 hardware keys (YubiKey) or TOTP authenticator apps.</li><li>Download Sparrow Wallet's release manifest and <code>.asc</code> signature file and practise running <code>gpg --verify</code> and <code>sha256sum</code> on your computer.</li></ul>
+</section>
+
+<div class="pager"><a href="../module-05-storage-media/index.html"><small>Previous Module</small>Module 05: Physical Storage Media & Geographic Distribution</a><a class="next" href="../module-07-inheritance-and-estate-planning/index.html"><small>Next Module</small>Module 07: Australian Inheritance & Estate Planning</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

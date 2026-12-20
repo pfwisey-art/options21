@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>URPD Cost-Basis Explorer | Level 7 Tools · Options21</title>
+<meta name="description" content="Interactive UTXO Realised Price Distribution support/resistance histogram and STH vs LTH unrealised P&L simulator.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="onchain-cycle-dashboard.html">Cycle Dashboard</a>
+    <a href="urpd-cost-basis-explorer.html">URPD Explorer</a>
+    <a href="sopr-cdd-calculator.html">SOPR &amp; CDD</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <span>Tool 02: URPD Cost-Basis Explorer</span>
+  </div>
+  <div class="kicker">Interactive Tool 02 of 03 · Support, Resistance &amp; Cohort P&amp;L</div>
+  <h1>URPD <em>Cost-Basis Explorer</em></h1>
+  <p class="lede">Scrub the Spot Price slider across a realistic 19.8M BTC UTXO Realised Price Distribution histogram to observe how Supply in Profit, air gaps, and Short-Term vs Long-Term Holder unrealised P&amp;L react dynamically.</p>
+
+  <div class="tool-panel">
+    <div class="field">
+      <label>Simulated Spot Price (USD) <span id="uSpotVal" style="color:#FBBF24;font-size:15px">$72,000</span></label>
+      <input id="uSpot" type="range" min="18000" max="115000" step="1000" value="72000">
+    </div>
+    <div class="btn-row">
+      <button class="btn secondary" type="button" data-spot="24000">Bear Test ($24k)</button>
+      <button class="btn secondary" type="button" data-spot="62000">Support Shelf ($62k)</button>
+      <button class="btn secondary" type="button" data-spot="78000">Inside Air Gap ($78k)</button>
+      <button class="btn secondary" type="button" data-spot="98000">Overhead Test ($98k)</button>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Supply in Profit</div><div class="kpi-val" id="uProfitPct">--</div><div class="kpi-sub" id="uProfitBtc">--</div></div>
+      <div class="kpi"><div class="kpi-label">STH Unrealised P&amp;L</div><div class="kpi-val" id="uSthPnl">--</div><div class="kpi-sub">STH Avg Cost: ~$71,400</div></div>
+      <div class="kpi"><div class="kpi-label">LTH Unrealised P&amp;L</div><div class="kpi-val" id="uLthPnl">--</div><div class="kpi-sub">LTH Avg Cost: ~$28,600</div></div>
+      <div class="kpi"><div class="kpi-label">Local Structure</div><div class="kpi-val" id="uZone" style="font-size:17px">--</div><div class="kpi-sub" id="uZoneSub">--</div></div>
+    </div>
+
+    <div style="background:#0D0F14;border:1px solid #2A3045;border-radius:10px;padding:12px;margin:14px 0;overflow-x:auto">
+      <svg id="urpdSvg" viewBox="0 0 1000 340" style="width:100%;height:auto;display:block"></svg>
+    </div>
+    <p style="font-size:14px;color:#BCC5D6"><span class="pill teal">Teal = LTH In Profit</span> &nbsp;<span class="pill green">Green = STH In Profit</span> &nbsp;<span class="pill red">Red = Underwater Overhead Supply</span> &nbsp;<span class="pill gold">Gold Line = Spot Price</span></p>
+  </div>
+
+  <nav class="pager">
+    <a href="onchain-cycle-dashboard.html"><small>← Previous Tool</small><strong>Tool 01: Cycle Dashboard</strong></a>
+    <a class="next" href="sopr-cdd-calculator.html"><small>Next Tool →</small><strong>Tool 03: SOPR &amp; CDD Calculator</strong></a>
+  </nav>
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This interactive educational simulator is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and illustrative quantitative modelling only and does not constitute personal financial product advice or a recommendation to buy, sell, or hold Bitcoin.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Interactive Tool · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  // Realistic 19.8M BTC bucket distribution (price bucket in USD, lthM, sthM)
+  var buckets = [
+    { p: 16000, lth: 4.80, sth: 0.00 },
+    { p: 22000, lth: 1.65, sth: 0.05 },
+    { p: 28000, lth: 1.90, sth: 0.05 },
+    { p: 36000, lth: 1.45, sth: 0.10 },
+    { p: 44000, lth: 1.50, sth: 0.15 },
+    { p: 52000, lth: 0.75, sth: 0.20 },
+    { p: 60000, lth: 1.35, sth: 0.65 },
+    { p: 64000, lth: 0.85, sth: 0.95 },
+    { p: 68000, lth: 0.40, sth: 0.85 },
+    { p: 74000, lth: 0.08, sth: 0.22 },
+    { p: 80000, lth: 0.06, sth: 0.18 },
+    { p: 88000, lth: 0.12, sth: 0.68 },
+    { p: 96000, lth: 0.10, sth: 0.92 },
+    { p: 104000, lth: 0.04, sth: 0.45 },
+    { p: 112000, lth: 0.02, sth: 0.28 }
+  ];
+
+  var slider = document.getElementById("uSpot");
+  var svg = document.getElementById("urpdSvg");
+
+  function render() {
+    var spot = +slider.value;
+    document.getElementById("uSpotVal").textContent = "$" + spot.toLocaleString();
+
+    var totalBtc = 0, profitBtc = 0, sthBtc = 0, sthCost = 0, lthBtc = 0, lthCost = 0;
+    var nearest = buckets[0], minDiff = 1e9;
+    buckets.forEach(function(b) {
+      var tot = b.lth + b.sth;
+      totalBtc += tot;
+      if (b.p <= spot) profitBtc += tot;
+      sthBtc += b.sth; sthCost += b.sth * b.p;
+      lthBtc += b.lth; lthCost += b.lth * b.p;
+      if (Math.abs(b.p - spot) < minDiff) { minDiff = Math.abs(b.p - spot); nearest = b; }
+    });
+
+    var sthRp = sthCost / sthBtc;
+    var lthRp = lthCost / lthBtc;
+    var sthPnl = ((spot - sthRp) / sthRp) * 100;
+    var lthPnl = ((spot - lthRp) / lthRp) * 100;
+    var profPct = (profitBtc / totalBtc) * 100;
+
+    document.getElementById("uProfitPct").textContent = profPct.toFixed(1) + "%";
+    document.getElementById("uProfitBtc").textContent = profitBtc.toFixed(2) + "M / " + totalBtc.toFixed(2) + "M BTC";
+    var eSth = document.getElementById("uSthPnl");
+    eSth.textContent = (sthPnl >= 0 ? "+" : "") + sthPnl.toFixed(1) + "%";
+    eSth.style.color = sthPnl >= 0 ? "#22C55E" : "#EF4444";
+    var eLth = document.getElementById("uLthPnl");
+    eLth.textContent = (lthPnl >= 0 ? "+" : "") + lthPnl.toFixed(1) + "%";
+    eLth.style.color = lthPnl >= 0 ? "#22D3EE" : "#EF4444";
+
+    var nearVol = nearest.lth + nearest.sth;
+    var zoneEl = document.getElementById("uZone");
+    var zoneSub = document.getElementById("uZoneSub");
+    if (nearVol < 0.35) {
+      zoneEl.textContent = "THIN AIR GAP";
+      zoneEl.style.color = "#A78BFA";
+      zoneSub.textContent = "Only " + nearVol.toFixed(2) + "M BTC near $" + (nearest.p/1000) + "k — fast traversal";
+    } else if (spot < sthRp) {
+      zoneEl.textContent = "OVERHEAD RESISTANCE";
+      zoneEl.style.color = "#EF4444";
+      zoneSub.textContent = "Spot below STH-RP ($" + Math.round(sthRp).toLocaleString() + ") — break-even sellers";
+    } else {
+      zoneEl.textContent = "DENSE SUPPORT SHELF";
+      zoneEl.style.color = "#22C55E";
+      zoneSub.textContent = nearVol.toFixed(2) + "M BTC anchored near $" + (nearest.p/1000) + "k";
+    }
+
+    // Draw SVG
+    var out = [];
+    var padL = 45, padB = 45, padT = 30, w = 920, h = 250;
+    var maxBar = 2.6; // cap visual height for $16k legacy bar with label
+    var bw = 46, gap = 15;
+    buckets.forEach(function(b, i) {
+      var x = padL + i * (bw + gap);
+      var tot = b.lth + b.sth;
+      var capped = Math.min(tot, maxBar);
+      var bh = (capped / maxBar) * h;
+      var lthH = tot > 0 ? bh * (b.lth / tot) : 0;
+      var sthH = bh - lthH;
+      var inProf = b.p <= spot;
+      var yBase = padT + h;
+      // LTH portion
+      out.push('<rect x="' + x + '" y="' + (yBase - lthH).toFixed(1) + '" width="' + bw + '" height="' + lthH.toFixed(1) + '" rx="3" fill="' + (inProf ? '#22D3EE' : '#991B1B') + '" fill-opacity="0.85"/>');
+      // STH portion stacked
+      out.push('<rect x="' + x + '" y="' + (yBase - lthH - sthH).toFixed(1) + '" width="' + bw + '" height="' + sthH.toFixed(1) + '" rx="3" fill="' + (inProf ? '#22C55E' : '#EF4444') + '" fill-opacity="0.9"/>');
+      out.push('<text x="' + (x + bw/2) + '" y="' + (yBase - bh - 6).toFixed(1) + '" text-anchor="middle" fill="#BCC5D6" font-family="JetBrains Mono,monospace" font-size="10">' + tot.toFixed(1) + 'M</text>');
+      out.push('<text x="' + (x + bw/2) + '" y="' + (yBase + 18) + '" text-anchor="middle" fill="#8892A4" font-family="JetBrains Mono,monospace" font-size="10">$' + (b.p/1000) + 'k</text>');
+    });
+    // Spot vertical line interpolated across buckets
+    var minP = buckets[0].p, maxP = buckets[buckets.length - 1].p;
+    var frac = (spot - minP) / (maxP - minP);
+    var sx = padL + frac * ((buckets.length - 1) * (bw + gap) + bw);
+    out.push('<line x1="' + sx.toFixed(1) + '" y1="12" x2="' + sx.toFixed(1) + '" y2="' + (padT + h) + '" stroke="#FBBF24" stroke-width="3" stroke-dasharray="6 4"/>');
+    out.push('<rect x="' + Math.max(10, Math.min(860, sx - 60)).toFixed(1) + '" y="4" width="120" height="22" rx="5" fill="#F59E0B"/>');
+    out.push('<text x="' + Math.max(70, Math.min(920, sx)).toFixed(1) + '" y="19" text-anchor="middle" fill="#0D0F14" font-family="JetBrains Mono,monospace" font-size="11" font-weight="bold">SPOT $' + (spot/1000) + 'k</text>');
+    svg.innerHTML = out.join("");
+  }
+
+  slider.addEventListener("input", render);
+  document.querySelectorAll("[data-spot]").forEach(function(b) {
+    b.addEventListener("click", function() { slider.value = b.getAttribute("data-spot"); render(); });
+  });
+  render();
+});
+</script>
+</body>
+</html>

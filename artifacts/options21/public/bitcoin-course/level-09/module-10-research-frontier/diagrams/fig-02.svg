@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/>
+    </marker>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+  <rect width="1280" height="6" fill="#F59E0B"/>
+  <text x="56" y="46" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE" letter-spacing="1.4">MODULE 10 · FIGURE 2</text>
+  <text x="56" y="88" font-family="DejaVu Serif, Georgia, serif" font-size="34" font-weight="bold" fill="#F0F2F8">Ark Protocol: Virtual UTXOs (VTXOs) &amp; Zero-Inbound Onboarding</text>
+  <text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#BCC5D6">Receive off-chain Bitcoin instantly without opening a Lightning channel — backed by unilateral L1 exit trees.</text>
+  <line x1="56" y1="136" x2="1224" y2="136" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="56.0" y="185" width="266.5" height="245" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+<rect x="56.0" y="185" width="266.5" height="6" rx="3" fill="#F59E0B"/>
+<rect x="196.5" y="199" width="112" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+<text x="252.5" y="214" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F59E0B">ONBOARD</text>
+<text x="74.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Shared Round Tree</text>
+<text x="74.0" y="245" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Ark Service Provider</text>
+<text x="74.0" y="269" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">(ASP) creates 1 L1</text>
+<text x="74.0" y="293" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">round tx every ~10s-1m</text>
+<text x="74.0" y="317" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">with tree of VTXOs.</text>
+<line x1="326.5" y1="307.5" x2="352.5" y2="307.5" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arr-gold)"/>
+<rect x="356.5" y="185" width="266.5" height="245" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+<rect x="356.5" y="185" width="266.5" height="6" rx="3" fill="#22D3EE"/>
+<rect x="497.0" y="199" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="553.0" y="214" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">SPEND</text>
+<text x="374.5" y="219" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Instant Off-Chain Swap</text>
+<text x="374.5" y="245" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Alice forfeits her</text>
+<text x="374.5" y="269" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">VTXO to ASP in</text>
+<text x="374.5" y="293" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">exchange for Bob's</text>
+<text x="374.5" y="317" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">new VTXO in next round.</text>
+<line x1="627.0" y1="307.5" x2="653.0" y2="307.5" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arr-teal)"/>
+<rect x="657.0" y="185" width="266.5" height="245" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="2"/>
+<rect x="657.0" y="185" width="266.5" height="6" rx="3" fill="#A78BFA"/>
+<rect x="797.5" y="199" width="112" height="22" rx="11" fill="#1C2235" stroke="#A78BFA" stroke-width="1"/>
+<text x="853.5" y="214" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#A78BFA">REFRESH</text>
+<text x="675.0" y="219" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">4-Week Expiry Window</text>
+<text x="675.0" y="245" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Users refresh VTXOs</text>
+<text x="675.0" y="269" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">periodically so ASP</text>
+<text x="675.0" y="293" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">reclaims expired round</text>
+<text x="675.0" y="317" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">liquidity automatically.</text>
+<line x1="927.5" y1="307.5" x2="953.5" y2="307.5" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr-purp)"/>
+<rect x="957.5" y="185" width="266.5" height="245" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+<rect x="957.5" y="185" width="266.5" height="6" rx="3" fill="#22C55E"/>
+<rect x="1098.0" y="199" width="112" height="22" rx="11" fill="#1C2235" stroke="#22C55E" stroke-width="1"/>
+<text x="1154.0" y="214" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22C55E">EXIT</text>
+<text x="975.5" y="219" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Unilateral L1 Escape</text>
+<text x="975.5" y="245" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">If ASP disappears or</text>
+<text x="975.5" y="269" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">censors Alice, she</text>
+<text x="975.5" y="293" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">broadcasts her tree</text>
+<text x="975.5" y="317" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">branch directly to L1!</text><rect x="56" y="470" width="1168" height="165" rx="12" fill="#1C2235" stroke="#22D3EE" stroke-width="2"/>
+<rect x="56" y="470" width="1168" height="6" rx="3" fill="#22D3EE"/>
+<rect x="1098" y="484" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="1154" y="499" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">VTXO LAYER 2</text>
+<text x="74" y="504" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">How Ark Complements Lightning</text>
+<text x="74" y="530" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Solves Lightning's hardest mobile UX pain point: receiving your first payment with zero inbound liquidity setup.</text>
+<text x="74" y="554" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Trade-off: ASP must front round liquidity (capital cost), and VTXOs need periodic refreshes (or covenant soft forks for maximum efficiency).</text>
+  <line x1="56" y1="674" x2="1224" y2="674" stroke="#2A3045" stroke-width="1"/>
+  <text x="56" y="698" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">OPTIONS21 BITCOIN COURSE · LEVEL 9: LAYER 2 &amp; ADVANCED PROTOCOL TOPICS</text>
+  <text x="1224" y="698" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">GENERAL INFORMATION ONLY · AFSL 247412</text>
+</svg>

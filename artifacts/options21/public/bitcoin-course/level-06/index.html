@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Level 6: Acquiring, Trading and Derivatives — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="./../index.html">Course Home</a>
+      <a href="./index.html" class="active">Level 6</a>
+      <a href="./cards/index.html">Topic Cards</a>
+      <a href="./tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="./assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main class="wide">
+    
+<div class="crumbs"><a href="../index.html">Bitcoin Course Home</a> / Level 6</div>
+<div class="kicker">Paul Wise's Bitcoin Course: Beginner to Advanced · Level 06</div>
+<h1>Acquiring, Trading <em>&amp; Derivatives</em></h1>
+<p class="lede">Master every practical rail for acquiring, securing, trading, hedging, and benchmarking Bitcoin — from Australian PayID/Osko spot exchanges and self-custody UTXO sizing to Proof of Reserves, order-book microstructure, CME futures, perpetual swaps, Deribit options, and US/ASX Spot Bitcoin ETFs.</p>
+<div class="meta">
+  <span class="accent">7 Complete Modules</span>
+  <span>28 Bespoke Diagrams (SVG + PNG)</span>
+  <span>12 Ten-Point Topic Cards</span>
+  <span>3 Interactive Calculators</span>
+  <span>30-Question Exam + 3 Projects</span>
+</div>
+
+<section class="video" aria-label="Level 6 AI Presenter Introduction">
+  <video controls preload="metadata" src="assets/presenter-intro.mp4"></video>
+  <div class="vcap">
+    <span><strong>Level 6 Course Introduction</strong> (16s · 720p · en-AU-WilliamNeural)</span>
+    <span class="ai-badge">AI-Generated Presenter</span>
+  </div>
+  <details class="transcript">
+    <summary>Read Presenter Intro Transcript</summary>
+    <p>"G'day, welcome to Level 6: Acquiring, Trading and Derivatives. Across seven modules, we cover Australian on-ramps, Proof of Reserves, order books, CME futures, perpetuals, Deribit options, spot ETFs, and fee benchmarking."</p>
+  </details>
+</section>
+
+<h2>The 12-Venue &amp; Instrument Comparison Table</h2>
+<p>Before deploying a single dollar into Bitcoin spot, ETFs, or derivatives, benchmark all 12 acquisition and trading venues across custody model, Australian regulatory status, fees/spreads, settlement mechanics, liquidity, and best use case. (Always verify current fee schedules, AUSTRAC/ASIC registrations, and issuer PDS/TMDs before transacting.)</p>
+<div class="table-wrap">
+<table>
+  <thead>
+    <tr>
+      <th>Venue / Instrument</th>
+      <th>Custody Model</th>
+      <th>Regulation / AU Status</th>
+      <th>Fees &amp; Spreads</th>
+      <th>Settlement</th>
+      <th>Liquidity</th>
+      <th>Best Use Case</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>1. Independent Reserve</strong><br><small style='color:var(--g1)'>AU Spot Exchange</small></td><td>Exchange IOU until withdrawn</td><td>AUSTRAC DCE (Sydney); SMSF-friendly</td><td>0.50% base (tiers to 0.02%); PayID $0</td><td>PayID/Osko AUD; on-chain BTC w/d</td><td>Deep local AUD/BTC book</td><td>AU pro spot, AutoTrader DCA & SMSF spot</td></tr>
+<tr><td><strong>2. CoinJar</strong><br><small style='color:var(--g1)'>AU Spot Exchange</small></td><td>Exchange IOU until withdrawn</td><td>AUSTRAC DCE (Melbourne, est. 2013)</td><td>0.00–0.10% Exchange; ~1% Instant</td><td>PayID/Osko, BPAY; on-chain BTC</td><td>Good AUD/BTC Exchange book</td><td>Low-maker AU limit buys via CoinJar Exchange</td></tr>
+<tr><td><strong>3. BTC Markets</strong><br><small style='color:var(--g1)'>AU Spot Exchange</small></td><td>Exchange IOU until withdrawn</td><td>AUSTRAC DCE (Melbourne); ISO 27001</td><td>0.85% base (volume/maker tiers)</td><td>PayID/Osko, BPAY; on-chain BTC</td><td>Established AU AUD/BTC liquidity</td><td>Local AU & SMSF spot onboarding</td></tr>
+<tr><td><strong>4. Swyftx</strong><br><small style='color:var(--g1)'>AU Spot Broker</small></td><td>Exchange IOU until withdrawn</td><td>AUSTRAC DCE (Brisbane)</td><td>0.60% fee + aggregated spread</td><td>PayID/Osko; on-chain BTC w/d</td><td>Aggregated global order books</td><td>Beginner mobile UX (compare live spread)</td></tr>
+<tr><td><strong>5. Kraken Australia</strong><br><small style='color:var(--g1)'>AU Spot Exchange</small></td><td>Exchange IOU + regular PoR</td><td>AUSTRAC DCE (AU entity); global tier-1</td><td>Kraken Pro: 0.25% maker / 0.40% taker</td><td>PayID/Osko (NPP); BTC & Lightning</td><td>Deepest global + AU liquidity</td><td>Pro limit execution, PoR & Lightning w/d</td></tr>
+<tr><td><strong>6. Global Spot & Offshore Perps</strong><br><small style='color:var(--g1)'>Binance / Bybit / OKX</small></td><td>Offshore exchange IOU + PoR</td><td>Offshore — ASIC retail restrictions apply</td><td>0.01–0.10% fees + 8h perp funding</td><td>USDT/USDC/BTC collateral; 24/7</td><td>Deepest global 24/7 book</td><td>Live sentiment/funding data; compliant pro use</td></tr>
+<tr><td><strong>7. CME Bitcoin & Micro Futures</strong><br><small style='color:var(--g1)'>BTC (5 BTC) / MBT (0.1)</small></td><td>Regulated FCM + CME Clearing</td><td>US CFTC-regulated; AU via licensed broker</td><td>Low ~$2–$20/side + contango roll</td><td>Cash-settled USD (BRR); Mon–Fri</td><td>Deep institutional USD liquidity</td><td>Regulated hedging & cash-and-carry basis</td></tr>
+<tr><td><strong>8. Deribit BTC Options & Futures</strong><br><small style='color:var(--g1)'>Inverse BTC / USDC Linear</small></td><td>Offshore exchange IOU + PoR</td><td>Offshore (Dubai VARA) — check AU rules</td><td>0.03% capped at 12.5% of option</td><td>European cash-settled 08:00 UTC</td><td>~75–85% global BTC options OI</td><td>Options vol/skew, covered calls & collars</td></tr>
+<tr><td><strong>9. US Spot Bitcoin ETFs</strong><br><small style='color:var(--g1)'>IBIT, FBTC (NASDAQ/Arca)</small></td><td>Qualified custodian (Coinbase/Fidelity)</td><td>US SEC-regulated; W-8BEN / US estate note</td><td>0.19%–0.25% MER + FX + US brok</td><td>USD brokerage T+1; no BTC w/d</td><td>Massive volume; 1–2 bp spreads</td><td>Low-MER brokerage exposure & IBIT options</td></tr>
+<tr><td><strong>10. AU Spot Bitcoin ETFs</strong><br><small style='color:var(--g1)'>VBTC (ASX), EBTC (Cboe)</small></td><td>Qualified custodian (segregated cold)</td><td>ASIC-regulated MIS; AU PDS & TMD</td><td>0.49%–0.59% MER + AU brok + spread</td><td>AUD CHESS/HIN T+2; no BTC w/d</td><td>Moderate local ASX/Cboe depth</td><td>AU SMSF, super wrap & CHESS convenience</td></tr>
+<tr><td><strong>11. Institutional & HNW OTC Desks</strong><br><small style='color:var(--g1)'>Cumberland, B2C2, AU OTC</small></td><td>Direct bank-to-cold-wallet settlement</td><td>AUSTRAC/ASIC wholesale regulated</td><td>Quoted net spread (~0.15%–0.50%)</td><td>Same-day wire → direct cold UTXO</td><td>Zero order-book slippage >A$100k</td><td>Large block buys/sells (A$100k–A$50M+)</td></tr>
+<tr><td><strong>12. P2P & Non-KYC On-Ramps</strong><br><small style='color:var(--g1)'>Bisq, RoboSats, Peach, Hodl</small></td><td>2-of-2 / 2-of-3 multisig escrow</td><td>Decentralised software — verify local law</td><td>3%–8% P2P premium + miner fees</td><td>Direct peer bank/PayID → self-custody</td><td>Smaller ticket sizes; slower fills</td><td>Privacy-prioritised small-batch acquisition</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>7 Core Modules</h2>
+<p>Each module includes a full written lesson, four custom colourful diagrams (SVG &amp; PNG), a downloadable 7-slide PowerPoint deck with speaker notes, and a narrated 720p explainer video.</p>
+<section class="cards" aria-label="Level 6 Modules">
+  <article class="card">
+      <div>
+        <div class="card-num">Module 01</div>
+        <h3><a href="module-01-buying-first-sats/lesson.html" style="color:var(--tx)">Buying Your First Sats</a></h3>
+        <p>AU on-ramps, PayID/Osko funding, spreads vs fees, DCA vs lump sum, and self-custody UTXO sizing.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="card-link" href="module-01-buying-first-sats/lesson.html">Open Lesson →</a>
+        <a class="card-link" style="color:var(--gold2)" href="module-01-buying-first-sats/slides.pptx" download>Slides (.pptx)</a>
+      </div>
+    </article>
+<article class="card">
+      <div>
+        <div class="card-num">Module 02</div>
+        <h3><a href="module-02-exchange-hygiene-por/lesson.html" style="color:var(--tx)">Exchange Hygiene & Proof of Reserves</a></h3>
+        <p>Counterparty risk, Merkle-tree PoR liabilities gaps, Mt. Gox & FTX lessons, API and whitelist hygiene.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="card-link" href="module-02-exchange-hygiene-por/lesson.html">Open Lesson →</a>
+        <a class="card-link" style="color:var(--gold2)" href="module-02-exchange-hygiene-por/slides.pptx" download>Slides (.pptx)</a>
+      </div>
+    </article>
+<article class="card">
+      <div>
+        <div class="card-num">Module 03</div>
+        <h3><a href="module-03-trading-basics/lesson.html" style="color:var(--tx)">Trading Basics & Market Microstructure</a></h3>
+        <p>Limit, market & post-only orders, order book depth, slippage, maker/taker tiers, log charts & CME weekend gaps.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="card-link" href="module-03-trading-basics/lesson.html">Open Lesson →</a>
+        <a class="card-link" style="color:var(--gold2)" href="module-03-trading-basics/slides.pptx" download>Slides (.pptx)</a>
+      </div>
+    </article>
+<article class="card">
+      <div>
+        <div class="card-num">Module 04</div>
+        <h3><a href="module-04-futures-perpetuals/lesson.html" style="color:var(--tx)">Futures & Perpetual Swaps</a></h3>
+        <p>Dated futures vs perps, 8-hour funding mechanics, cash-and-carry basis, CME vs offshore margin & ADL cascades.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="card-link" href="module-04-futures-perpetuals/lesson.html">Open Lesson →</a>
+        <a class="card-link" style="color:var(--gold2)" href="module-04-futures-perpetuals/slides.pptx" download>Slides (.pptx)</a>
+      </div>
+    </article>
+<article class="card">
+      <div>
+        <div class="card-num">Module 05</div>
+        <h3><a href="module-05-bitcoin-options/lesson.html" style="color:var(--tx)">Bitcoin Options on Deribit & CME</a></h3>
+        <p>Inverse coin-margined vs linear USD-settled options, translating ETO strategies to BTC, 25-delta risk reversal & skew.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="card-link" href="module-05-bitcoin-options/lesson.html">Open Lesson →</a>
+        <a class="card-link" style="color:var(--gold2)" href="module-05-bitcoin-options/slides.pptx" download>Slides (.pptx)</a>
+      </div>
+    </article>
+<article class="card">
+      <div>
+        <div class="card-num">Module 06</div>
+        <h3><a href="module-06-spot-bitcoin-etfs/lesson.html" style="color:var(--tx)">Spot Bitcoin ETFs (US & Australian)</a></h3>
+        <p>IBIT, FBTC, VBTC & EBTC mechanics, Authorised Participants, creation/redemption, MER, tracking error & SMSF trade-offs.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="card-link" href="module-06-spot-bitcoin-etfs/lesson.html">Open Lesson →</a>
+        <a class="card-link" style="color:var(--gold2)" href="module-06-spot-bitcoin-etfs/slides.pptx" download>Slides (.pptx)</a>
+      </div>
+    </article>
+<article class="card">
+      <div>
+        <div class="card-num">Module 07</div>
+        <h3><a href="module-07-fee-cost-benchmarking/lesson.html" style="color:var(--tx)">Fee & Cost Benchmarking</a></h3>
+        <p>All-in total cost of ownership across AU spot exchanges, ETFs, CME futures roll, perp funding drag & options spreads.</p>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <a class="card-link" href="module-07-fee-cost-benchmarking/lesson.html">Open Lesson →</a>
+        <a class="card-link" style="color:var(--gold2)" href="module-07-fee-cost-benchmarking/slides.pptx" download>Slides (.pptx)</a>
+      </div>
+    </article>
+</section>
+
+<h2>10-Point Topic Cards, Interactive Labs &amp; Assessment</h2>
+<div class="resources">
+  <a href="cards/index.html"><small>Reference Hub (12 Cards)</small>10-Point Topic Cards Hub →</a>
+  <a href="tools/au-dca-fee-benchmarker.html"><small>Interactive Calculator 01</small>AU DCA &amp; Fee Benchmarker →</a>
+  <a href="tools/cash-and-carry-basis-calculator.html"><small>Interactive Calculator 02</small>Cash-and-Carry Basis Calculator →</a>
+  <a href="tools/btc-options-risk-reversal-lab.html"><small>Interactive Lab 03</small>BTC Options &amp; 25Δ Risk Reversal Lab →</a>
+  <a href="assessment/index.html"><small>Final Assessment</small>30-Question Quiz &amp; 3 Worked Projects →</a>
+  <a href="../index.html"><small>Course Navigation</small>← Back to Bitcoin Course Home</a>
+</div>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

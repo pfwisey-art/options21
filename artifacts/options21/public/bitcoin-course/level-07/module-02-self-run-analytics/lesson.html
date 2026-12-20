@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02: Self-Run Analytics | Options21 Bitcoin Course</title>
+<meta name="description" content="Electrs / Fulcrum + Python Scripts Computing Realised Cap, SOPR, CDD & URPD Locally from Your Own Node">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Module 02: Self-Run Analytics</span>
+  </div>
+  <div class="kicker">Level 7 · Module 02 of 07 · On-Chain Analysis</div>
+  <h1>Module 02: <em>Self-Run Analytics</em></h1>
+  <p class="lede">Electrs / Fulcrum + Python Scripts Computing Realised Cap, SOPR, CDD & URPD Locally from Your Own Node</p>
+
+  <div class="meta">
+    <span class="accent">28 min read</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>7-Slide Deck (PPTX)</span>
+    <span>Narrated Explainer Video</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 02 Narrated Explainer · en-AU-WilliamNeural</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Welcome to Module 2: Self-Run Analytics. Relying solely on third-party dashboards means trusting someone else's uptime, licensing, and hidden clustering tweaks. With a modest two-terabyte NVMe mini-PC running Bitcoin Core with transaction indexing and an Electrum server such as Electrs or Fulcrum, you can query the entire UTXO set directly in Python. We walk step-by-step through taking a UTXO snapshot with dumptxoutset, joining each output's creation height to daily historical prices to compute Realised Cap and Realised Price, and scanning spent inputs to calculate SOPR, aSOPR, and Coin Days Destroyed. Finally, you will bucket the circulating supply by last-moved price to construct your own UTXO Realised Price Distribution histogram, revealing cost-basis support zones and liquidity air gaps.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Deploy a local Bitcoin Core (txindex=1) + Electrs or Fulcrum analytics stack on consumer NVMe hardware.</li><li>Compute Realised Cap and Realised Price from a local UTXO snapshot (dumptxoutset) joined to daily BTC/USD prices.</li><li>Calculate SOPR, aSOPR, Coin Days Destroyed (CDD), and Average Dormancy block-by-block in Python.</li><li>Construct a local UTXO Realised Price Distribution (URPD) histogram and identify support walls and air gaps.</li></ul>
+  </section>
+
+  
+<h2>1. Why Run Your Own On-Chain Analytics?</h2>
+<p>Running your own Bitcoin full node is not merely a privacy habit for spending coins — it is the ultimate analytical superpower. When you query your own node via JSON-RPC or an indexed Electrum server (<strong>Electrs</strong> in Rust or <strong>Fulcrum</strong> in C++), you eliminate API rate limits, avoid proprietary black-box smoothing, and guarantee that every number in your model can be audited down to the individual transaction ID.</p>
+<figure>
+  <img src="diagrams/diag-01.png" alt="Self-Hosted Bitcoin Analytics Architecture — Bitcoin Core, Electrs/Fulcrum, Python ETL, and local Parquet/SQLite storage.">
+  <figcaption>
+    <span><strong>Figure 02.1:</strong> Self-Hosted Bitcoin Analytics Architecture — Bitcoin Core, Electrs/Fulcrum, Python ETL, and local Parquet/SQLite storage.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>In 2026, a practical self-hosted analytics box requires remarkably modest hardware: a 4-core x86 mini-PC, <strong>16 GB RAM</strong>, and a <strong>2 TB NVMe SSD</strong> (~A$400–$500 total). Enable <code>txindex=1</code> and <code>server=1</code> in <code>bitcoin.conf</code> so Bitcoin Core maintains a complete transaction index (~700 GB including blocks). Adding <strong>Fulcrum</strong> (faster for heavy address/scripthash queries, ~110 GB RocksDB index) or <strong>Electrs</strong> (lighter RAM/disk footprint, ~60 GB) lets your Python scripts query any scripthash or UTXO history in milliseconds.</p>
+
+<pre><code># Minimal bitcoin.conf for local self-run analytics
+server=1
+txindex=1
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+dbcache=4096
+maxmempool=512
+</code></pre>
+
+<h2>2. Computing Realised Cap &amp; Realised Price from Raw UTXOs</h2>
+<p>Traditional <strong>Market Capitalisation</strong> multiplies all 19.8+ million mined BTC by the latest marginal trade price on an exchange. That treats a coin bought at US$90,000 yesterday identically to a Satoshi-era coin from 2010 that has not moved in 16 years (and may be permanently lost).</p>
+<p><strong>Realised Capitalisation</strong>, pioneered by Nic Carter and Antoine Le Calvez at Coin Metrics in 2018, fixes this distortion by valuing every live UTXO at the market price <em>at the moment it was last moved on-chain</em>:</p>
+<pre><code>Realised Cap   = Σ (BTC_amount_i × USD_price_at_creation_height_i)   for all live UTXOs i
+Realised Price = Realised Cap / Circulating_Supply
+MVRV           = Market Cap / Realised Cap  =  Spot Price / Realised Price
+</code></pre>
+<figure>
+  <img src="diagrams/diag-02.png" alt="Computing Realised Cap & Realised Price directly from Bitcoin Core UTXO snapshots.">
+  <figcaption>
+    <span><strong>Figure 02.2:</strong> Computing Realised Cap & Realised Price directly from Bitcoin Core UTXO snapshots.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Bitcoin Core 26+ includes the <code>dumptxoutset</code> RPC, which exports a compact binary snapshot of the entire live UTXO set (~170 million outputs) along with each UTXO's creation block height and satoshi value. In Python, you iterate through the snapshot, look up the block height's UTC date in a local daily BTC/USD price table, and accumulate <code>satoshis / 1e8 * price_usd</code>:</p>
+
+<pre><code># Conceptual Python loop computing Realised Cap &amp; URPD from parsed UTXO tuples
+# Each record: (creation_height: int, amount_sats: int)
+from collections import defaultdict
+
+realised_cap = 0.0
+total_btc = 0.0
+urpd_buckets = defaultdict(float)  # USD 2,000 price buckets
+
+for height, sats in utxo_stream:
+    btc = sats / 1e8
+    price = height_to_usd_price[height]
+    realised_cap += btc * price
+    total_btc += btc
+    bucket = int(price // 2000) * 2000
+    urpd_buckets[bucket] += btc
+
+realised_price = realised_cap / total_btc
+mvrv = current_spot_usd / realised_price
+print("Realised Cap (B):", round(realised_cap / 1e9, 2), "| Realised Price:", round(realised_price, 0), "| MVRV:", round(mvrv, 2))
+</code></pre>
+
+<div class="worked-check">
+  <h4>Worked Numerical Example: Computing Realised Price &amp; MVRV</h4>
+  <p>Consider a simplified Bitcoin ledger with <strong>19.8 million BTC</strong> across three cost-basis tranches, with Spot Price at <strong>US$74,344</strong>:</p>
+  <ul>
+    <li>10.0M BTC last moved at US$20,000 → <code>USD 200.0B</code></li>
+    <li>6.0M BTC last moved at US$45,000 → <code>USD 270.0B</code></li>
+    <li>3.8M BTC last moved at US$70,000 → <code>USD 266.0B</code></li>
+  </ul>
+  <p><strong>Realised Cap</strong> = $200B + $270B + $266B = <strong>$736.0B</strong>.<br>
+  <strong>Realised Price</strong> = $736.0B / 19.8M BTC = <strong>$37,172</strong>.<br>
+  <strong>Market Cap</strong> = 19.8M × $74,344 = <strong>$1,472.0B</strong> → <strong>MVRV</strong> = $1,472B / $736B = <strong>2.00</strong> (and NUPL = 1 − 1/2.00 = <strong>0.50</strong>).</p>
+</div>
+
+<h2>3. Calculating SOPR, aSOPR &amp; Coin Days Destroyed Locally</h2>
+<p>Whereas Realised Cap examines the <em>stock</em> of unspent coins, <strong>SOPR</strong> (Spent Output Profit Ratio) and <strong>CDD</strong> (Coin Days Destroyed) examine the <em>flow</em> of coins being spent in each new block. Every time a transaction spends an input, your script looks up the previous output's creation block height and timestamp (either via Bitcoin Core's <code>getblock</code> verbosity=3, which embeds <code>prevout</code> directly, or via Electrs/Fulcrum).</p>
+<figure>
+  <img src="diagrams/diag-03.png" alt="Local Calculation of SOPR, aSOPR, Coin Days Destroyed (CDD), and Average Dormancy.">
+  <figcaption>
+    <span><strong>Figure 02.3:</strong> Local Calculation of SOPR, aSOPR, Coin Days Destroyed (CDD), and Average Dormancy.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ul>
+  <li><strong>SOPR:</strong> Divide total USD value at spend time by total USD value at creation time. When <code>SOPR &gt; 1.0</code>, spenders are realising net profits; when <code>SOPR &lt; 1.0</code>, spenders are realising net losses.</li>
+  <li><strong>aSOPR (Adjusted SOPR):</strong> Simply add <code>if (spend_time - create_time) &lt; 3600: continue</code>. Excluding outputs younger than one hour immediately eliminates change relays, exchange hot-wallet hops, and high-frequency noise!</li>
+  <li><strong>Coin Days Destroyed (CDD):</strong> Accumulate <code>btc * ((spend_time - create_time) / 86400.0)</code>. Spending 10 BTC held for 365 days destroys 3,650 coin-days; spending 10 BTC held for 1 day destroys only 10 coin-days.</li>
+  <li><strong>Average Dormancy:</strong> Divide daily <code>CDD / total_btc_spent</code> to obtain the volume-weighted mean age (in days) of every bitcoin moving today.</li>
+</ul>
+
+<blockquote class="callout try">
+  <p><strong>Hands-On Lab:</strong> Open the interactive <a href="../tools/sopr-cdd-calculator.html">SOPR, CDD &amp; Dormancy Calculator</a> in Tool 03 to test how filtering sub-1-hour outputs changes SOPR and how a single dormant 5-year whale spend spikes Dormancy.</p>
+</blockquote>
+
+<h2>4. Building a Local URPD Cost-Basis Histogram</h2>
+<p>Notice that our 15-line Python loop above built a <strong>UTXO Realised Price Distribution (URPD)</strong> for free alongside Realised Cap! By binning every live UTXO into price buckets (e.g., $1,000 or 2% log-spaced intervals), URPD maps the exact price levels where the current holder base acquired its coins.</p>
+<figure>
+  <img src="diagrams/diag-04.png" alt="UTXO Realised Price Distribution (URPD) — bucketing circulating BTC by last-moved USD price.">
+  <figcaption>
+    <span><strong>Figure 02.4:</strong> UTXO Realised Price Distribution (URPD) — bucketing circulating BTC by last-moved USD price.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Reading URPD is intuitive and powerful:</p>
+<ul>
+  <li><strong>Dense Clusters Below Spot (Support):</strong> When millions of BTC last changed hands between $60k and $64k, holders in that band are in profit and historically defend their cost basis on pullbacks.</li>
+  <li><strong>Overhead Clusters Above Spot (Resistance):</strong> If a large volume of Short-Term Holders bought between $88k and $98k and price drops to $72k, rallies back into the $88k–$95k zone routinely meet break-even selling pressure ("just get me back to even").</li>
+  <li><strong>Air Gaps (Thin Buckets):</strong> When price slices rapidly through a zone on low volume (such as $73k–$80k in the diagram), almost no coins establish cost basis there. Price tends to move swiftly through air gaps in both directions until it reaches the next dense UTXO shelf.</li>
+</ul>
+
+<div class="worked-check">
+  <h4>Self-Check Question</h4>
+  <p>In a single block, Alice spends 2.0 BTC she bought 180 days ago at $40,000 (current spot = $60,000) and Bob spends 1.0 BTC he bought 20 minutes ago at $60,000. What is the difference between raw SOPR and aSOPR for these two spends?</p>
+  <details class="check-ans">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <p><strong>Raw SOPR</strong> = ($120,000 + $60,000) / ($80,000 + $60,000) = $180,000 / $140,000 = <strong>1.286</strong>.<br>
+    <strong>aSOPR</strong> excludes Bob's 20-minute output (&lt; 1 hour), leaving only Alice's spend: $120,000 / $80,000 = <strong>1.500</strong>. Removing sub-1-hour churn reveals the true +50% profit realisation of genuine economic spenders.</p>
+  </details>
+</div>
+
+
+  <h2>Module 02 Resources &amp; Downloads</h2>
+  <div class="resources">
+    <a href="slides.pptx" download><small>PowerPoint Deck · 7 Slides + Notes</small><strong>Download Module 02 slides.pptx</strong></a>
+    <a href="../index.html#metrics"><small>Master Reference</small><strong>21-Metric On-Chain Reference Table</strong></a>
+    <a href="../cards/index.html"><small>10-Point Deep Dives</small><strong>Explore All 12 Topic Cards</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Interactive Lab</small><strong>Launch 10-Metric Cycle Dashboard</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a href="../module-01-data-sources/lesson.html"><small>← Previous</small><strong>Module 01: On-Chain Data Sources</strong></a>
+    <a class="next" href="../module-03-reading-4-year-cycles/lesson.html"><small>Next →</small><strong>Module 03: Reading 4-Year Cycles</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

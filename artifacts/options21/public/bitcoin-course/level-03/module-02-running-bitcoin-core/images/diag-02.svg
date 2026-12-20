@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 2 · FIGURE 2.2</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Initial Block Download (IBD) Lifecycle</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Headers-first sync identifies the heaviest chain in seconds before parallel block validation begins.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/>
+  <circle cx="74" cy="223" r="14" fill="#22D3EE"/>
+  <text x="74" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">1</text>
+  <text x="96" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Headers-First</text>
+  <text x="64" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Fetch 80-byte headers</text>
+  <text x="64" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Height 0 -&gt; Tip (~75 MB)</text>
+  <text x="64" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Verify full PoW chain</text>
+  <text x="64" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Takes ~10–30 seconds</text>
+  <line x1="328" y1="305" x2="346" y2="305" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="350" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/>
+  <circle cx="376" cy="223" r="14" fill="#F59E0B"/>
+  <text x="376" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">2</text>
+  <text x="398" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Parallel Fetch</text>
+  <text x="366" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Download full blocks</text>
+  <text x="366" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">across 8–10 outbound</text>
+  <text x="366" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">peers simultaneously</text>
+  <text x="366" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Written to blocks/</text>
+  <line x1="630" y1="305" x2="648" y2="305" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="652" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/>
+  <circle cx="678" cy="223" r="14" fill="#22C55E"/>
+  <text x="678" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">3</text>
+  <text x="700" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Validate + UTXO</text>
+  <text x="668" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Check PoW, Merkle,</text>
+  <text x="668" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">subsidy &amp; UTXOs in RAM</text>
+  <text x="668" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">assumevalid skips deep</text>
+  <text x="668" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">historical sig math</text>
+  <line x1="932" y1="305" x2="950" y2="305" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="954" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="980" cy="223" r="14" fill="#A78BFA"/>
+  <text x="980" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">4</text>
+  <text x="1002" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Chainstate Flush</text>
+  <text x="970" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Flush dbcache to</text>
+  <text x="970" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">chainstate/ LevelDB</text>
+  <text x="970" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">IBD complete!</text>
+  <text x="970" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Enter live relay mode</text>
+  <rect x="48" y="455" width="1184" height="180" rx="12" fill="#161B27" stroke="#2A3045"/><text x="72" y="492" fill="#FBBF24" font-family="monospace" font-size="14" font-weight="700">PERFORMANCE TUNING: DBCACHE IMPACT ON IBD TIME (TYPICAL N100 + NVME)</text><text x="72" y="530" fill="#BCC5D6" font-family="monospace" font-size="14">dbcache=450  (default)  [██████████████████████████████████      ]  ~14–20 hours (heavy disk I/O)</text><text x="72" y="566" fill="#22D3EE" font-family="monospace" font-size="14">dbcache=4096 (8GB RAM)  [█████████████                           ]  ~5–7 hours</text><text x="72" y="602" fill="#22C55E" font-family="monospace" font-size="14">dbcache=8192 (16GB RAM) [████████                                ]  ~3.5–5 hours (minimal SSD wear)</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

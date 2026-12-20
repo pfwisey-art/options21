@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 2: Running Bitcoin Core | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Spec hardware and bandwidth for a node, understand Initial Block Download (IBD) and assumevalid, configure bitcoin.conf, drive Bitcoin Core via bitcoin-cli/JSON-RPC, and connect Sparrow Wallet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 2</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 2 of 10</div>
+  <h1>Module 2: <em>Running Bitcoin Core</em></h1>
+  <p class="lede">Hardware sizing, Initial Block Download, bitcoin.conf, bitcoin-cli &amp; JSON-RPC, and wallet connection</p>
+  <div class="meta">
+    <span class="accent">Est. 1.5–1.8 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Size hardware, NVMe storage, RAM (dbcache), and monthly NBN bandwidth for an archival or pruned Bitcoin Core node.</li>
+    <li>Explain every phase of Initial Block Download (IBD), headers-first sync, assumevalid, and UTXO chainstate construction.</li>
+    <li>Write a clean, hardened bitcoin.conf for mainnet, Signet, or Testnet4 with RPC authentication and pruning or txindex options.</li>
+    <li>Use essential bitcoin-cli JSON-RPC commands and connect a desktop wallet (such as Sparrow) directly to your own node.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 2: Running Bitcoin Core</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 2: Running Bitcoin Core. Bitcoin Core is the reference implementation of the Bitcoin protocol, maintained by an open global community of contributors. Running it does not require a data centre. A compact mini-PC or Raspberry Pi 5 with eight to sixteen gigabytes of RAM and a two-terabyte NVMe SSD handles an archival node with years of headroom, while a pruned node fits comfortably on a modest laptop SSD. When you start bitcoind for the first time, it performs Initial Block Download, or IBD. First, it downloads the lightweight chain of eighty-byte block headers from peers to identify the most-work chain. Then it fetches blocks in parallel, validates every transaction and proof-of-work target, and builds the live UTXO set in RAM using your dbcache setting. Setting dbcache to four thousand megabytes on an eight-gigabyte machine can cut IBD time from days down to a few hours. Your node&#x27;s behaviour is controlled by bitcoin.conf, where you set pruning, transaction indexing, Tor routing, and RPC access. Once synced, you interact with your node through bitcoin-cli over JSON-RPC on localhost port 8332 — querying blockchain info, mempool fees, and raw transactions — and you point your desktop wallet, such as Sparrow Wallet, directly to your node so every balance check and broadcast is sovereign.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 2 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Theory becomes sovereignty the moment you boot your own node. <strong>Bitcoin Core</strong> (<code>bitcoind</code> for headless servers, <code>bitcoin-qt</code> for graphical desktops) is the most battle-tested software on the Bitcoin network, powering the vast majority of reachable full nodes. This module walks through hardware sizing, Initial Block Download, configuration via <code>bitcoin.conf</code>, driving the node with <code>bitcoin-cli</code>, and connecting a real wallet.</p>
+
+<h2>2.1 Hardware, Storage, and Bandwidth Requirements</h2>
+<p>One of Bitcoin's deliberate engineering priorities is keeping full-node operation affordable for ordinary households. Because block weight is capped at 4 MWU (~1.5–2.5 MB average block size), the blockchain grows by roughly 80–110 GB per year.</p>
+
+<table>
+<thead><tr><th>Component</th><th>Minimum (Pruned Node)</th><th>Recommended (Archival + Explorer/LN)</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td><strong>CPU</strong></td><td>Dual-core x86_64 or ARM64</td><td>Quad-core Intel N100 mini-PC or Raspberry Pi 5</td><td>SHA-NI / ARMv8 crypto extensions speed up IBD significantly</td></tr>
+<tr><td><strong>RAM</strong></td><td>4 GB</td><td>8–16 GB</td><td>Allows <code>dbcache=4000</code>–<code>6000</code> during IBD</td></tr>
+<tr><td><strong>Storage</strong></td><td>50 GB SSD free</td><td>2 TB NVMe SSD (avoid microSD / SMR HDD)</td><td>Random IOPS on <code>chainstate/</code> dominate sync speed</td></tr>
+<tr><td><strong>Bandwidth</strong></td><td>~800 GB one-time IBD + 10–30 GB/mo</td><td>Unlimited NBN plan; cap upload with <code>maxuploadtarget=5000</code></td><td>Upload cap is MiB per 24 hours</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="images/diag-01.png" alt="Bitcoin Core Node Hardware and Storage Architecture">
+  <figcaption><span><strong>Figure 2.1:</strong> Recommended sovereign node hardware and on-disk layout of the Bitcoin Core data directory.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>2.2 Verifying Binaries and Initial Block Download (IBD)</h2>
+<p>Before running Bitcoin Core, always download from <code>bitcoincore.org</code> and verify the SHA-256 checksums and PGP signatures of multiple independent builders (Guix reproducible builds). Never run an unverified binary from a random mirror.</p>
+<p>On first launch, Bitcoin Core enters <strong>Initial Block Download (IBD)</strong>:</p>
+<ol>
+  <li><strong>Headers-First Sync:</strong> Your node asks peers for 80-byte block headers from height 0 to the tip. Because headers are tiny (~75 MB total), your node verifies the entire Proof-of-Work chain in seconds and immediately knows the canonical highest-work chain before downloading a single full block.</li>
+  <li><strong>Parallel Block Download:</strong> Bitcoin Core requests blocks in parallel across up to 8–10 outbound peers, writing raw blocks to <code>blocks/blk*.dat</code> and validating them strictly in height order.</li>
+  <li><strong><code>assumevalid</code> Optimisation:</strong> By default, Bitcoin Core ships with a hardcoded recent block hash (<code>assumevalid</code>). For blocks that are <em>ancestors</em> of that hash, the node still verifies Proof-of-Work, Merkle roots, UTXO existence, supply rules, and transaction structure, while skipping redundant ECDSA/Schnorr signature math on deeply buried historical blocks. Security-maximalist operators can set <code>assumevalid=0</code> to verify every single historical signature back to 2009 — trading a few extra hours of CPU time for zero reliance on the release checkpoint.</li>
+  <li><strong>UTXO Set Construction:</strong> As each block is connected, spent outputs are removed and newly created outputs are inserted into the LevelDB UTXO database (<code>chainstate/</code>). Setting a large <code>dbcache</code> keeps this database in RAM until flushed, cutting NVMe wear and slashing IBD time.</li>
+</ol>
+
+<figure>
+  <img src="images/diag-02.png" alt="Initial Block Download Lifecycle">
+  <figcaption><span><strong>Figure 2.2:</strong> Four stages of Initial Block Download from headers-first discovery through parallel fetch, validation, and UTXO flush.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>2.3 Essential <code>bitcoin.conf</code> Configuration</h2>
+<p>Bitcoin Core reads settings from <code>~/.bitcoin/bitcoin.conf</code> on Linux/macOS (or <code>%APPDATA%\Bitcoin\bitcoin.conf</code> on Windows). Below is a clean, production-grade configuration for an archival node ready for wallet and explorer integration:</p>
+
+<pre><code># Network &amp; Daemon
+daemon=1
+server=1
+listen=1
+
+# Performance (reduce dbcache to 1024 after IBD finishes)
+dbcache=4096
+maxmempool=300
+maxuploadtarget=5000
+
+# Archival Indexing (remove txindex=1 and set prune=10000 for a pruned node)
+txindex=1
+blockfilterindex=1
+peerblockfilters=1
+
+# RPC Security (prefer cookie auth on localhost; use rpcauth for LAN wallets)
+rpcbind=127.0.0.1
+rpcallowip=127.0.0.1
+
+# Optional Tor Routing (when Tor daemon runs on localhost:9050)
+# proxy=127.0.0.1:9050
+# listenonion=1
+
+# Testnet4 / Signet section overrides (never mix with mainnet!)
+[signet]
+server=1
+rpcbind=127.0.0.1
+</code></pre>
+
+<blockquote class="callout warn">
+  <p><strong>Pruned vs <code>txindex=1</code> Conflict:</strong> You cannot enable both <code>prune=&lt;N&gt;</code> and <code>txindex=1</code> simultaneously. Bitcoin Core will refuse to start because a transaction index requires all historical blocks to remain on disk. Choose archival + <code>txindex=1</code> on a 2 TB drive, or pruned without <code>txindex</code> on smaller disks.</p>
+</blockquote>
+
+<figure>
+  <img src="images/diag-04.png" alt="Anatomy of a Production bitcoin.conf">
+  <figcaption><span><strong>Figure 2.3:</strong> Functional groups inside a hardened bitcoin.conf file: performance, indexing, RPC authentication, and privacy transport.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>2.4 Mastering <code>bitcoin-cli</code> and JSON-RPC</h2>
+<p>When <code>server=1</code> is set, <code>bitcoind</code> exposes a JSON-RPC HTTP interface on port <code>8332</code> (mainnet), <code>38332</code> (Signet), or <code>48332</code> (Testnet4). The bundled <code>bitcoin-cli</code> utility wraps those JSON-RPC calls neatly from the terminal:</p>
+
+<pre><code># 1. Check sync progress, chain height, and disk usage
+bitcoin-cli getblockchaininfo
+
+# 2. Inspect connected peers, inbound/outbound counts, and transport (ipv4/onion)
+bitcoin-cli getnetworkinfo
+bitcoin-cli getpeerinfo | jq '.[0] | {addr, subver, inbound, network}'
+
+# 3. Inspect local mempool size, memory usage, and minimum dynamic relay fee
+bitcoin-cli getmempoolinfo
+
+# 4. Estimate fee rate (BTC/kvB) for confirmation within 6 blocks
+bitcoin-cli estimatesmartfee 6
+
+# 5. Fetch and decode a confirmed transaction (requires txindex=1 for arbitrary txids)
+bitcoin-cli getrawtransaction &lt;txid&gt; true
+
+# 6. Inspect a block header and summary stats
+bitcoin-cli getblockhash 840000
+bitcoin-cli getblockstats 840000 '["height","txs","total_weight","avgfeerate","subsidy"]'
+</code></pre>
+
+<p>Every <code>bitcoin-cli</code> command maps 1-to-1 to a JSON-RPC POST request, which means Python analytics scripts (using <code>python-bitcoinrpc</code>) or portfolio audit tools can query your local node directly with zero rate limits and zero third-party dependency.</p>
+
+<h2>2.5 Connecting a Wallet to Your Own Node</h2>
+<p>There are two clean architectures for connecting a desktop wallet such as <strong>Sparrow Wallet</strong> to Bitcoin Core:</p>
+<ul>
+  <li><strong>Direct Bitcoin Core RPC Connection:</strong> Sparrow connects directly to <code>127.0.0.1:8332</code> using Bitcoin Core's <code>.cookie</code> file or <code>rpcauth</code> credentials. Sparrow creates a watch-only descriptor wallet inside Bitcoin Core so Core tracks your UTXOs natively. Zero extra indexers are required — this even works on a pruned node!</li>
+  <li><strong>Private Electrum Server (Electrs / Fulcrum):</strong> If you want instant historical address lookups for arbitrary wallets, mobile wallets over Tailscale/Tor, or a self-hosted Mempool.space explorer, run <strong>Electrs</strong> (Rust, ~80 GB index) or <strong>Fulcrum</strong> (C++, faster, ~120 GB index) against your archival Bitcoin Core node, then point Sparrow to <code>127.0.0.1:50001</code> (TCP) or <code>50002</code> (TLS).</li>
+</ul>
+
+<figure>
+  <img src="images/diag-03.png" alt="Bitcoin Core RPC and Wallet Stack">
+  <figcaption><span><strong>Figure 2.4:</strong> Sovereign wallet connection architectures — direct Bitcoin Core RPC vs private Electrs/Fulcrum server.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<blockquote class="callout try">
+  <p><strong>Hands-On Prep:</strong> In the Level 3 Assessment Practical Lab, you will spin up Bitcoin Core on <strong>Signet</strong> or <strong>Testnet4</strong> (which syncs in minutes and uses free test coins) so you can practise every <code>bitcoin-cli</code> command safely before touching mainnet funds.</p>
+</blockquote>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 2.1 — IBD Speed &amp; dbcache</h4>
+  <p>Your mini-PC has 16 GB of RAM and a 2 TB NVMe SSD. During IBD, Bitcoin Core defaults to dbcache=450 MB and takes ~18 hours. What single bitcoin.conf setting safely speeds up IBD without compromising validation?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Increase dbcache during IBD — for example, dbcache=6000 (6 GB) on a 16 GB machine. Keeping more of the UTXO set in RAM avoids thousands of slow LevelDB disk reads and writes as older UTXOs are created and spent during sync. After IBD completes, you can lower dbcache back to 1000–2000 MB to leave RAM for Electrs or Lightning.</p></details>
+</div><div class="worked-check">
+  <h4>Check 2.2 — Safe RPC Exposure</h4>
+  <p>Why should you never set rpcallowip=0.0.0.0/0 on a node with a public IP address?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Bitcoin Core&#x27;s JSON-RPC interface uses unencrypted HTTP by default and grants full control over any loaded hot wallet and node commands. Binding RPC only to 127.0.0.1 (or a private LAN/VPN subnet) and using cookie authentication or rpcauth (salted SHA-256 hash) prevents remote attackers from intercepting credentials or draining a wallet.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-01-nodes/index.html"><small>&larr; Previous Module</small>Module 1: Nodes</a>
+    <a class="next" href="../module-03-p2p-network/index.html"><small>Next Module &rarr;</small>Module 3: Peer-to-Peer Network</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 07: Record-Keeping &amp; Audit Evidence | Options21 Bitcoin Course</title>
+<meta name="description" content="Turn Australian Bitcoin compliance into a calm, 30-minute quarterly routine: satisfy ATO 5-year post-disposal retention, build an immutable cost-basis ledger, prove self-custody balances without exposing keys, and protect your heirs.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230D0F14%22/%3E%3Crect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 rx=%2212%22 fill=%22none%22 stroke=%22%23F59E0B%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%23F59E0B%22 text-anchor=%22middle%22%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">AU Overview</a>
+    <a href="../index.html#modules">7 Modules</a>
+    <a href="../index.html#tools">3 AU Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<div class="compliance-banner">
+  <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</strong> · General educational information only — <strong>not</strong> personal financial, legal, or tax advice. Always verify current <strong>ATO, AUSTRAC, ASIC &amp; Treasury</strong> guidance before acting.
+</div>
+<main>
+
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">AU Regulatory, Tax &amp; Compliance</a> <span>/</span>
+    <span>Module 07</span>
+  </div>
+  <div class="kicker">Australian Regulatory, Tax &amp; Compliance · Module 07 of 07</div>
+  <h1>Module 07: Record-Keeping &amp; Audit Evidence — <em>ATO Retention, Cryptographic Proofs &amp; Estate Packs</em></h1>
+  <p class="lede">Turn Australian Bitcoin compliance into a calm, 30-minute quarterly routine: satisfy ATO 5-year post-disposal retention, build an immutable cost-basis ledger, prove self-custody balances without exposing keys, and protect your heirs.</p>
+
+  <div class="meta">
+    <span class="accent">Est. 65 mins</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Video Explainer</span>
+    <span>PowerPoint Deck + Notes</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Apply the ATO&#x27;s 5-year post-disposal record retention rule (ITAA 1997 s121-25) and explain why long-term Bitcoin holders must retain records for 15+ years.</li>
+      <li>Architect an immutable AUD cost-basis ledger uniting quarterly exchange CSVs, read-only API feeds, on-chain TxIDs, and consistent AUD FX rates.</li>
+      <li>Generate read-only cryptographic proof of balance and control for auditors using extended public keys (xpub/zpub/descriptors) and BIP-137/BIP-322 signed messages.</li>
+      <li>Assemble a complete Australian Bitcoin Estate &amp; Executor Audit Pack covering Will/BDBN authority, non-public key recovery, and Division 128 cost-base handover.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 07 Narrated Explainer (Record-Keeping &amp; Audit Evidence)</span>
+      <span>Voice: en-AU-WilliamNeural · 720p</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full video narration transcript</summary>
+      <p>Welcome to Module Seven: Record-Keeping, Cryptographic Audit Evidence, and Australian Estate Planning for Bitcoin. Under section 121-25 of the Income Tax Assessment Act, you must retain CGT records for five years after a disposal—or five years after a carried-forward capital loss is finally used. That means buying Bitcoin in 2021 and selling in 2031 requires keeping original purchase records until at least 2037. The gold standard is an immutable cost-basis ledger combining quarterly raw exchange CSV exports, read-only API feeds, on-chain transaction IDs, and consistent AUD valuation rates. When an SMSF auditor or tax reviewer asks to verify self-custody holdings, never hand over a seed phrase—instead provide a watch-only extended public key or output descriptor paired with a fresh BIP-137 or BIP-322 signed message containing the auditor&#x27;s unique nonce. Finally, protect your family with an Australian Executor Audit Pack covering legal authority, secure key recovery without writing seed words inside a public Will, and your historical cost-basis archive.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>
+      <small>Download Slide Deck</small>
+      <strong>Module 07 PowerPoint (7 Slides + Speaker Notes)</strong>
+    </a>
+    <a href="../tools/au-cgt-parcel-calculator.html">
+      <small>Interactive Tool</small>
+      <strong>AU Bitcoin CGT Parcel Calculator</strong>
+    </a>
+    <a href="../tools/smsf-bitcoin-compliance-checklist.html">
+      <small>Interactive Tool</small>
+      <strong>SMSF Bitcoin Compliance Checklist</strong>
+    </a>
+    <a href="../tools/au-regulatory-scope-mapper.html">
+      <small>Interactive Tool</small>
+      <strong>AU Regulatory Scope Mapper</strong>
+    </a>
+  </div>
+
+
+  <h2>1. The ATO 5-Year Post-Disposal Retention Rule (s121-25)</h2>
+  <p>Many taxpayers mistakenly assume Australian tax records only need to be kept for five years from the date of purchase. For Capital Gains Tax assets like Bitcoin, <strong>section 121-25 of the ITAA 1997</strong> imposes a far longer obligation: you must keep CGT records for <strong>five years after it becomes certain that no CGT event can happen</strong>—which in practice means five years after you dispose of the Bitcoin, or five years after the financial year in which a carried-forward capital loss is finally offset against a capital gain.</p>
+
+  <figure>
+  <img src="diagrams/diag-01.png" alt="ATO 5-Year Post-Disposal Record Retention Timeline illustrating why a 10-year hold requires 15+ years of record retention">
+  <figcaption>
+    <span><strong>Diagram 1:</strong> A Bitcoin parcel acquired in 2021 and sold in 2031 requires keeping original 2021 purchase records until at least 2037.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a>
+    </span>
+  </figcaption>
+</figure>
+
+  <p>If you cannot substantiate your original AUD cost base during an ATO review—for example, because an exchange you used in 2019 shut down or purged old CSVs—the ATO may assess your cost base as <strong>A$0</strong>, taxing 100% of your sale proceeds as a capital gain. Under s121-20, your records for every transaction must capture:</p>
+  <ul>
+    <li>Date and exact timestamp (UTC and/or AEST/AWST) of acquisition, transfer, or disposal.</li>
+    <li>AUD value at the time of the transaction and the reputable source of that exchange rate.</li>
+    <li>Purpose of the transaction (spot purchase, disposal, internal wallet transfer, merchant spend, mining reward, or network fee).</li>
+    <li>Counterparty or exchange identifier, on-chain Transaction ID (TxID), and all brokerage/exchange/miner fees in AUD.</li>
+  </ul>
+
+  <h2>2. Building an Immutable Cost-Basis Ledger</h2>
+  <p>Never treat an exchange web portal as your sole filing cabinet. Instead, run a simple 30-minute quarterly archive workflow that fuses three independent data streams into one single source of truth:</p>
+
+  <figure>
+  <img src="diagrams/diag-02.png" alt="Immutable Bitcoin Cost-Basis Ledger Architecture combining exchange CSV/APIs, on-chain provenance, and AUD valuation feeds">
+  <figcaption>
+    <span><strong>Diagram 2:</strong> Reconciling raw exchange exports, watch-only on-chain TxIDs, and consistent AUD pricing into an audit-ready master ledger.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a>
+    </span>
+  </figcaption>
+</figure>
+
+  <ol>
+    <li><strong>Exchange CSV &amp; Read-Only API Snapshots:</strong> Connect your tax software (such as Koinly or CryptoTaxCalculator) using <em>read-only</em> API keys (never enable trade or withdrawal permissions), AND manually download raw CSV trade, deposit, and withdrawal histories every quarter into a local dated folder.</li>
+    <li><strong>On-Chain UTXO Labelling:</strong> In your wallet software (e.g. Sparrow Wallet or Bitcoin Core), label every incoming withdrawal UTXO with its acquisition date and source (e.g. <code>2026-03-15 Independent Reserve DCA 0.05 BTC</code>). That makes Specific Identification and self-transfer reconciliation effortless years later.</li>
+    <li><strong>Consistent AUD Pricing &amp; Checksummed Annual Archive:</strong> At the end of each Australian financial year (30 June), export your reconciled CGT schedule, 30 June holdings statement, and raw CSV folder into an encrypted ZIP archive alongside your lodged tax return, stored in at least two independent backup locations (e.g. encrypted local drive + encrypted cloud backup).</li>
+  </ol>
+
+  <h2>3. Read-Only Cryptographic Proof for Auditors</h2>
+  <p>Whether you are completing an annual SMSF audit or substantiating source-of-wealth for an Australian bank or accountant, Bitcoin gives you a superpower no traditional bearer asset has: <strong>mathematical proof of reserves and key control with zero exposure of private keys</strong>.</p>
+
+  <figure>
+  <img src="diagrams/diag-03.png" alt="Read-Only Cryptographic Proof workflow for auditors using watch-only xpub/descriptors and BIP-137/BIP-322 signed messages">
+  <figcaption>
+    <span><strong>Diagram 3:</strong> Proving both existence (watch-only xpub) and ownership (nonce-signed message) without a seed phrase ever leaving cold storage.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a>
+    </span>
+  </figcaption>
+</figure>
+
+  <ul>
+    <li><strong>Step A — Watch-Only Existence Proof:</strong> Export your extended public key (<code>xpub</code>, <code>zpub</code>, or multisig output descriptor) from your hardware wallet interface. Imported into Sparrow or Bitcoin Core, it lets the auditor verify every historical deposit, withdrawal, and exact 30 June UTXO balance directly against the Bitcoin blockchain—while making it mathematically impossible to spend funds.</li>
+    <li><strong>Step B — Signed-Message Ownership Proof:</strong> Because knowing an address does not prove you control its private key, ask the auditor to email you a unique challenge string (e.g. <code>SMSF Audit 30-Jun-2026 — Smith Super Fund — Ref #8472</code>). Sign that exact message offline on your hardware device using <strong>BIP-137</strong> or <strong>BIP-322</strong> for a funded address and return the short signature string. The auditor verifies it locally in seconds.</li>
+    <li><strong>Privacy Hygiene:</strong> Remember that while an <code>xpub</code> cannot spend your coins, it reveals every address ever derived from that account. Transmit extended public keys strictly over encrypted channels to bound professionals—and never mix personal and SMSF wallets.</li>
+  </ul>
+
+  <h2>4. The Australian Bitcoin Estate &amp; Executor Audit Pack</h2>
+  <p>The hardest compliance failure in Bitcoin is not an ATO audit—it is leaving your spouse or executor with unrecoverable coins or missing cost-base records. A complete Australian Bitcoin Estate Pack coordinates three domains:</p>
+
+  <figure>
+  <img src="diagrams/diag-04.png" alt="Australian Bitcoin Estate and Executor Audit Pack combining Will/BDBN authority, secure key recovery, and Division 128 cost-base rollover">
+  <figcaption>
+    <span><strong>Diagram 4:</strong> Never write seed words inside a Will—pair legal authority with secure multisig recovery and your historical cost-base archive.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a>
+    </span>
+  </figcaption>
+</figure>
+
+  <ul>
+    <li><strong>Legal Authority:</strong> Personal Bitcoin passes via your valid Australian <strong>Will</strong>. SMSF Bitcoin does <em>not</em> automatically form part of your estate—it is governed by your SMSF trust deed, corporate trustee succession, and a valid <strong>Binding Death Benefit Nomination (BDBN)</strong>.</li>
+    <li><strong>Never Put Seed Words Inside a Will:</strong> Once a Will goes through Australian probate, it becomes a <strong>public court record</strong>. Anyone who inspects the probate file could sweep a seed phrase written inside a Will. Instead, keep your recovery protocol in a secure, non-public Letter of Wishes referencing a multisig or geographically distributed key architecture.</li>
+    <li><strong>Division 128 Cost-Base Handover (ITAA 1997 s128-15):</strong> Under Australian tax law, when CGT assets pass from a deceased estate to an Australian-resident beneficiary, the beneficiary generally inherits the deceased's <strong>original cost base and acquisition date</strong> (no immediate CGT on death, except for certain tax-advantaged or non-resident transfers). Handing over your historical AUD cost-basis ledger alongside your recovery instructions can save your heirs tens of thousands of dollars in unnecessary tax reconstruction.</li>
+  </ul>
+
+  <div class="worked-check">
+    <h4>Self-Check Question</h4>
+    <p>Why should an Australian Bitcoin holder NEVER write their 24-word hardware wallet seed phrase inside their formal Will?</p>
+    <details class="check-ans">
+      <summary>Reveal Answer &amp; Explanation</summary>
+      <p>Because a Will becomes a <strong>public document</strong> upon grant of probate in Australia. Writing seed words directly inside a Will exposes the private keys to anyone who obtains a copy of the probate record. Keep key recovery instructions in a separate, secure Letter of Wishes and use multisig or split-custody protocols coordinated with your estate solicitor.</p>
+    </details>
+  </div>
+
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-06-consumer-scams-afca/lesson.html"><small>← Previous</small><strong>Module 06: Consumer Protection, Scams &amp; AFCA</strong></a>
+    <a class="next" href="../assessment/index.html"><small>Next →</small><strong>Module Assessment &amp; Worked Projects</strong></a>
+  </nav>
+
+<section class="disclaimer" aria-label="Regulatory and General Advice Disclaimer">
+  <p><strong>General Educational Information Only — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This module is published for general educational and informational purposes only. It does <strong>not</strong> constitute personal financial product advice, legal advice, or tax advice, and does not take into account your individual objectives, financial situation, tax profile, or needs. Before making any financial, superannuation, custody, or tax decision involving Bitcoin or Bitcoin-related financial products, you should consider the appropriateness of the information for your circumstances and seek independent advice from a suitably licensed Australian financial adviser, a registered Australian tax agent, an accredited SMSF specialist, or a qualified solicitor.</p>
+  <p><strong>Verify Current Official Guidance:</strong> Australian digital-asset regulation, AML/CTF rules, ASIC guidance, and ATO tax interpretations evolve regularly. Always verify current legislation and guidance directly with the <strong>ATO</strong> (<code>ato.gov.au</code>), <strong>AUSTRAC</strong> (<code>austrac.gov.au</code>), <strong>ASIC</strong> (<code>asic.gov.au</code>), and <strong>Commonwealth Treasury</strong> (<code>treasury.gov.au</code>) before acting on any regulatory or tax specifics.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Australian Regulatory, Tax &amp; Compliance Module</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Educational Information Only · Verify current ATO, AUSTRAC, ASIC &amp; Treasury guidance</p>
+</footer>
+</body>
+</html>

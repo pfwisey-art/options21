@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 04: BTC Options Volatility Surface (DVOL / BVIV / Skew) — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="The three-dimensional map of Bitcoin implied volatility across strike (delta skew), maturity (term structure), and tail curvature (butterfly), anchored by DVOL, BVIV, and IBIT/CME IV.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-04-bitcoin-options-surface/lesson.html">Module 04</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <a href="index.html">Topic Cards</a> <span>/</span>
+    <span>Card 04</span>
+  </div>
+  <div class="kicker">10-Point Institutional Topic Card · Card 04 of 10 · Options & Volatility</div>
+  <h1><em>BTC Options Volatility Surface (DVOL / BVIV / Skew)</em></h1>
+  <div class="meta">
+    <span class="accent">10 Required Points</span>
+    <span>Paired with Module 04</span>
+    <span>AU + US Regulatory Contrast</span>
+  </div>
+
+  <div class="resources">
+    <a href="../module-04-bitcoin-options-surface/lesson.html"><small>Full Lesson</small><strong>Open Module 04 →</strong></a>
+    <a href="index.html"><small>Hub</small><strong>All 10 Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+  </div>
+
+  <div class="tp-grid">
+    <div class="tp-point gold">
+      <div class="tp-num">Point 01 of 10</div>
+      <h3>What It Is (One Sentence)</h3>
+      <p>The three-dimensional map of Bitcoin implied volatility across strike (delta skew), maturity (term structure), and tail curvature (butterfly), anchored by DVOL, BVIV, and IBIT/CME IV.</p>
+    </div>
+    <div class="tp-point ">
+      <div class="tp-num">Point 02 of 10</div>
+      <h3>Why It Exists</h3>
+      <p>Options prices encode the market's real-time probability distribution for Bitcoin's future moves, allowing desks to price crash insurance, upside convexity, and macro-event shocks precisely.</p>
+    </div>
+    <div class="tp-point ">
+      <div class="tp-num">Point 03 of 10</div>
+      <h3>How It Works Mechanically End to End</h3>
+      <p>Market makers quote implied volatility across strikes and expiries. Desks extract four numbers daily: ATM 30D IV (DVOL/BVIV), 25Δ Risk Reversal (IV_25C − IV_25P), Term Slope (90D IV − 7D IV), and 25Δ Butterfly (wings minus ATM), comparing implied vol against 30-day Realised Vol (VRP).</p>
+    </div>
+    <div class="tp-point green">
+      <div class="tp-num">Point 04 of 10</div>
+      <h3>Worked Example with Realistic Institutional Market Data</h3>
+      <p>Ahead of US CPI: Spot $95,000, 7D IV = 74%, 30D DVOL = 57%, 90D IV = 60% (front-end inverted by +14 pts), 30D RV = 41% (VRP = +16 pts), 25Δ RR = +6.5% (calls rich). Desk sells 7D $102k call and buys 30D $102k call (defined-risk calendar) to harvest post-CPI front-end vol crush.</p>
+    </div>
+    <div class="tp-point gold">
+      <div class="tp-num">Point 05 of 10</div>
+      <h3>Costs, Fees & Friction</h3>
+      <p>Deribit maker/taker option fees (0.03% of underlying, capped at 12.5% of option price), bid-ask spreads (1–3 vol points on OTM strikes), and inverse BTC-margined collateral convexity (profits/losses paid in BTC).</p>
+    </div>
+    <div class="tp-point red">
+      <div class="tp-num">Point 06 of 10</div>
+      <h3>Attack Surface, Failure Modes & Recovery</h3>
+      <p>Failure modes: selling naked 10-delta wings into a 5-sigma weekend jump (unlimited/catastrophic loss), ignoring inverse BTC-margin liquidation during a crash, and mispricing front-end event gamma. Recovery: strictly enforce defined-risk spreads (calendars, verticals, iron condors) and size max loss to ≤1.5% of desk equity.</p>
+    </div>
+    <div class="tp-point purple">
+      <div class="tp-num">Point 07 of 10</div>
+      <h3>Privacy, Surveillance & Chain-Analysis Exposure</h3>
+      <p>Deribit, CME, and US IBIT options brokers require full KYC; large block trades print publicly on Paradigm/Deribit block tapes and OCC equity option feeds (anonymous to the public, fully audited by regulators).</p>
+    </div>
+    <div class="tp-point purple">
+      <div class="tp-num">Point 08 of 10</div>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+      <p>Australia: Australian retail investors cannot directly trade Deribit without wholesale/offshore eligibility restrictions; Australians can access US-listed IBIT options via international brokers (e.g., Interactive Brokers Australia) subject to options-level approval and ATO CGT/revenue-account rules. US contrast: OCC-cleared IBIT options and CFTC-regulated CME BTC options are broadly accessible.</p>
+    </div>
+    <div class="tp-point green">
+      <div class="tp-num">Point 09 of 10</div>
+      <h3>When to Use and When Not To</h3>
+      <p>Use surface reads before EVERY directional or volatility trade to check whether options are cheap (30D RV/DVOL bottom decile → buy convexity) or rich (high VRP / inverted front-end → sell defined-risk calendars/spreads). Do not sell naked options in Bitcoin.</p>
+    </div>
+    <div class="tp-point gold">
+      <div class="tp-num">Point 10 of 10</div>
+      <h3>Required Practice Exercise</h3>
+      <p>Record today's DVOL, 7D ATM IV, 90D ATM IV, 30D Realised Vol, and 25Δ Risk Reversal; classify the surface as Contango/Inverted, Call-Bid/Put-Bid, and Positive/Negative VRP, then select one defined-risk option structure that fits.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Topic card navigation">
+    <a href="03-perpetual-funding-delta-neutral-carry.html"><small>← Previous Card</small>Card 03: Perpetual Funding &amp; Delta-Neutral Carry</a>
+    <a class="next" href="05-dealer-gamma-vanna-charm-ibit.html"><small>Next Card →</small>Card 05: Dealer Gamma, Vanna, Charm &amp; IBIT Flows</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

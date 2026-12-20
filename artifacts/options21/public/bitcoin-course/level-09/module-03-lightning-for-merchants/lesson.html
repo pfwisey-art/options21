@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 03: Lightning for Merchants | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="Running a self-hosted BTCPay Server stack, sourcing inbound liquidity via LSPs, channel splicing, and Australian merchant GST/CGT workflows.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html">Tools (3)</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9: Layer 2 &amp; Advanced Protocol</a> <span>/</span>
+    <span>Module 03</span>
+  </nav>
+  
+<div class="kicker">Level 9 · Module 03 of 10 · Commerce &amp; Operations</div>
+<h1>Lightning for <em>Merchants</em>: BTCPay, LSPs &amp; Australian POS</h1>
+<p class="lede">For Australian retail, hospitality, and e-commerce businesses, Lightning eliminates 1.5–2.9% card interchange fees, multi-day bank settlement delays, and chargeback fraud. Doing it sovereignly means understanding BTCPay Server, inbound liquidity, channel splicing, and clean ATO record-keeping.</p>
+<div class="meta"><span class="accent">Est. 75–90 min</span><span>4 Protocol Diagrams</span><span>BTCPay · LSPS1/LSPS2 · Splicing</span><span>Australian BAS/GST Context</span></div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Architect a self-hosted BTCPay Server stack connected to Bitcoin Core and LND/CLN with watch-only hardware wallet sweeping.</li>
+    <li>Diagnose the inbound liquidity problem and compare four practical ways to source receiving capacity via LSPs, swaps, and leases.</li>
+    <li>Explain how dynamic channel splicing lets merchants sweep revenue to cold storage without closing active channels.</li>
+    <li>Outline the key Australian GST, ordinary income, and CGT record-keeping checkpoints when accepting Bitcoin (general information only).</li>
+  </ul>
+</div>
+
+<div class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap"><span>Narrated Explainer · Module 03: Lightning for Merchants</span><span class="ai-badge">Voice: en-AU-WilliamNeural</span></div>
+  <details class="transcript"><summary>Read video transcript</summary><p>Welcome to Module Three: Lightning for Merchants. With self-hosted BTCPay Server connected to your own Bitcoin Core and Lightning node, an Australian business can accept instant payments with zero chargebacks and zero card-processing fees. Because new channels start with outbound balance only, merchants source inbound liquidity through Lightning Service Providers, Just-in-Time channels, or submarine swaps. Channel splicing even lets you sweep sales into cold storage without taking the channel offline. For Australian record-keeping, BTCPay exports exact Australian dollar rates per invoice to help track ordinary income, GST on your BAS, and any subsequent CGT if Bitcoin is retained.</p></details>
+</div>
+
+<h2>1. The Self-Hosted BTCPay Server Stack</h2>
+<p><strong>BTCPay Server</strong> is free, open-source, self-hosted Bitcoin payment processor software. Unlike custodial payment gateways that hold your funds, charge 1% fees, and can freeze your merchant account over compliance false positives, BTCPay connects directly to your own Bitcoin Core full node and Lightning node (LND or Core Lightning).</p>
+<p>At checkout—whether on a WooCommerce/Shopify webstore or a tablet Point-of-Sale (POS) terminal on a Perth cafe counter—BTCPay locks the live BTC/AUD exchange rate for 15 minutes and displays a <strong>BIP21 unified QR code</strong> containing both a BOLT11 Lightning invoice and an on-chain fallback address. On-chain payments derive fresh addresses from an imported watch-only extended public key (<code>xpub</code> / output descriptor), so your hardware wallet's private keys never touch the web server.</p>
+
+<figure>
+  <img src="diagrams/fig-01.svg" alt="Self-Hosted BTCPay Server Merchant Stack: Zero-fee, zero-chargeback checkout with watch-only cold-storage sweeping.">
+  <figcaption><span><strong>Figure 1.</strong> Self-Hosted BTCPay Server Merchant Stack: Zero-fee, zero-chargeback checkout with watch-only cold-storage sweeping.</span><span class="fig-links"><a href="diagrams/fig-01.svg" target="_blank">SVG</a><a href="diagrams/fig-01.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>2. Solving the Inbound Liquidity Problem via LSPs</h2>
+<p>Every new Lightning merchant quickly encounters the <strong>inbound liquidity paradox</strong>: when you fund a 2,000,000-sat channel with a peer, all 2,000,000 sats start on <em>your</em> side (outbound capacity). Your remote balance is zero, which means you can spend 2M sats immediately—but you cannot receive a single satoshi from a customer until sats sit on the remote side of your channel.</p>
+<p><strong>Lightning Service Providers (LSPs)</strong> solve this operationally using emerging open specifications (<code>LSPS1</code> for paid channel orders and <code>LSPS2</code> for Just-In-Time channels):</p>
+<ul>
+  <li><strong>Just-In-Time (JIT) Channels (LSPS2):</strong> When your first customer pays a 200,000-sat invoice, the LSP intercepts the HTLC, opens a channel to your node on the fly, and deducts a small channel-opening fee from the payment.</li>
+  <li><strong>Submarine Swaps (Boltz / Loop Out):</strong> You pay a Lightning invoice to a non-custodial swap provider who atomically sends an equal amount of on-chain BTC directly to your hardware cold storage—instantly converting your local balance into fresh inbound capacity.</li>
+  <li><strong>Liquidity Marketplaces (Amboss Magma / Lightning Pool):</strong> Rent a dedicated 5M–20M sat inbound channel from a high-uptime routing node for 90–180 days at an explicit upfront satoshi fee.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/fig-02.svg" alt="Inbound Liquidity & LSPs: Turning outbound-only channels into reliable customer-receiving capacity.">
+  <figcaption><span><strong>Figure 2.</strong> Inbound Liquidity & LSPs: Turning outbound-only channels into reliable customer-receiving capacity.</span><span class="fig-links"><a href="diagrams/fig-02.svg" target="_blank">SVG</a><a href="diagrams/fig-02.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>3. Dynamic Channel Splicing</h2>
+<p>Historically, once a merchant's 5M-sat Lightning channel filled up with customer sales, sweeping profits to cold storage meant closing the channel, waiting for on-chain confirmation, opening a fresh channel, and losing receiving availability for 30–60 minutes. <strong>Channel splicing</strong> (pioneered by ACINQ's Phoenix/Eclair and Core Lightning) eliminates this friction.</p>
+<p>A <strong>splice-out</strong> cooperatively spends the existing 2-of-2 funding UTXO into a new 2-of-2 funding UTXO <em>plus</em> a cold-storage output in a single on-chain transaction. Better still, both peers can continue routing payments over the remaining balance even while the splice transaction is unconfirmed in the mempool—combining zero downtime with 50% fewer on-chain transactions.</p>
+
+<figure>
+  <img src="diagrams/fig-03.svg" alt="Dynamic Channel Splicing: Sweeping merchant sales to cold storage in one L1 transaction with zero POS downtime.">
+  <figcaption><span><strong>Figure 3.</strong> Dynamic Channel Splicing: Sweeping merchant sales to cold storage in one L1 transaction with zero POS downtime.</span><span class="fig-links"><a href="diagrams/fig-03.svg" target="_blank">SVG</a><a href="diagrams/fig-03.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>4. Australian Merchant GST, Ordinary Income &amp; CGT Workflow</h2>
+<blockquote class="callout au">
+  <p><strong>Australian Context (General Information Only):</strong> Under current Australian Taxation Office (ATO) guidance, accepting Bitcoin for goods or services is treated as business ordinary income valued in AUD at the time of receipt—not as a GST-free currency exchange. Always confirm your specific BAS, accounting software integration, and treasury treatment with a registered Australian tax agent.</p>
+</blockquote>
+<p>Practically, Australian merchants follow one of two clean operational models:</p>
+<ol>
+  <li><strong>Instant Auto-Convert to AUD:</strong> Price goods in AUD (e.g. A$110 inclusive of A$10 GST), record the exact AUD invoice value in Xero/MYOB via BTCPay's CSV export, and sweep/convert BTC to AUD via an Australian exchange or OTC desk the same day. This minimises capital gain/loss variance and keeps cashflow matched to AUD rent and payroll.</li>
+  <li><strong>Retain BTC on the Balance Sheet:</strong> Record A$100 ex-GST ordinary income and A$10 GST payable on the BAS at checkout. The A$110 AUD value becomes the <strong>cost base</strong> of the BTC acquired. When the company later sells or spends that BTC, a CGT event arises on the difference between disposal value and cost base (note that Pty Ltd companies are not eligible for the 50% individual CGT discount).</li>
+</ol>
+
+<figure>
+  <img src="diagrams/fig-04.svg" alt="Australian Merchant Payment Flow: Separating checkout GST/income events from subsequent treasury CGT.">
+  <figcaption><span><strong>Figure 4.</strong> Australian Merchant Payment Flow: Separating checkout GST/income events from subsequent treasury CGT.</span><span class="fig-links"><a href="diagrams/fig-04.svg" target="_blank">SVG</a><a href="diagrams/fig-04.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<div class="worked-check">
+  <h4>Self-Check Exercise: Merchant Splicing &amp; Fee Breakeven</h4>
+  <p>A merchant's 5,000,000-sat Lightning channel has accumulated 4,200,000 sats on the local side. They want to sweep 3,500,000 sats to cold storage. Compare the L1 fee at 20 sat/vB of (A) a single Taproot splice-out (~175 vB) versus (B) a cooperative close (~150 vB) plus opening a new channel (~154 vB) plus 45 minutes of POS downtime.</p>
+  <details class="check-ans"><summary>Reveal worked solution</summary>
+    <p><strong>(A) Splice-out:</strong> 175 vB × 20 sat/vB = <strong>3,500 sats</strong> and <strong>0 minutes downtime</strong>.<br>
+    <strong>(B) Close + Reopen:</strong> (150 + 154) vB × 20 sat/vB = <strong>6,080 sats</strong> (74% more expensive) plus 45 minutes of lost Lightning receiving capacity.</p>
+  </details>
+</div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small>Module Slides (.pptx with speaker notes)</a>
+    <a href="../cards/index.html"><small>Quick Reference</small>10-Point Protocol Topic Cards</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html"><small>Interactive Lab</small>Level 9 Protocol Simulators</a>
+    <a href="../assessment/index.html"><small>Check Mastery</small>30-Question Exam &amp; Routing Lab</a>
+  </div>
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-02-lightning-network/lesson.html"><small>Previous</small>Module 02: The Lightning Network</a>
+    <a class="next" href="../module-04-taproot-schnorr-mast-assets/lesson.html"><small>Next</small>Module 04: Taproot, Schnorr, MAST & Taproot Assets</a>
+  </nav>
+  
+<div class="disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is published by Options21 for general educational purposes only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial product advice, legal advice, or tax advice. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>. Before making any financial or tax decision involving Bitcoin or Layer 2 infrastructure, consider its appropriateness and consult a licensed adviser or registered Australian tax agent.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9: Layer 2 and Advanced Protocol Topics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

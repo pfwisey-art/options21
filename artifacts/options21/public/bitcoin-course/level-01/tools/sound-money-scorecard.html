@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Sound Money Scorecard &amp; Comparison Explorer | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive comparison of Bitcoin, Gold, Fiat, and Altcoins across the seven properties of sound money.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a>
+    <a href="../tools/sound-money-scorecard.html">Scorecard</a>
+    <a href="../tools/supply-halving-converter.html">Supply Tool</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+<div class="crumbs"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 1</a> / Sound Money Scorecard</div>
+<span class="kicker">Interactive Tool 1 · Module 1 &amp; Module 10</span>
+<h1>Sound Money <em>Scorecard</em> &amp; Comparison Explorer</h1>
+<p class="lede">Weight the seven canonical properties of sound money according to your own priorities — long-term saving, cross-border settlement, or everyday commerce — and see how Bitcoin, Gold, Fiat (AUD/USD), and Typical Altcoins compare.</p>
+
+<div class="panel">
+  <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:16px;">
+    <strong style="color:var(--gold2);font-family:'JetBrains Mono',monospace;font-size:12px;text-transform:uppercase;">Weighting Presets:</strong>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <button class="btn secondary" type="button" data-preset="equal">Equal Weights</button>
+      <button class="btn secondary" type="button" data-preset="saver">Long-Term Saver</button>
+      <button class="btn secondary" type="button" data-preset="crossborder">Cross-Border Settlement</button>
+      <button class="btn secondary" type="button" data-preset="merchant">Local Everyday Retail</button>
+    </div>
+  </div>
+  <div class="grid-2">
+    <div id="slidersBox"></div>
+    <div>
+      <h3 style="margin-top:0;">Live Weighted Scores (out of 100)</h3>
+      <div id="resultsBox"></div>
+      <div id="insightBox" class="worked-check" style="margin-top:18px;"></div>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h3 style="margin-top:0;">Underlying Property Scores (0–100) — Editable</h3>
+  <p style="color:var(--g2);font-size:14.5px;margin-top:0;">Adjust any cell below to test your own assumptions about each monetary asset. Scores update live above.</p>
+  <table id="scoreTable">
+    <thead>
+      <tr>
+        <th>Monetary Property</th>
+        <th>Bitcoin (BTC)</th>
+        <th>Gold Bullion</th>
+        <th>Fiat (AUD / USD)</th>
+        <th>Typical Altcoin</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+</div>
+
+<nav class="pager">
+  <a href="../index.html"><span>← Back</span>Level 1 Overview</a>
+  <a class="next" href="supply-halving-converter.html"><span>Tool 2 →</span>Bitcoin Supply, Halving &amp; Satoshi Converter</a>
+</nav>
+
+
+<section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General information only.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, <strong>AFSL 247412</strong>, Perth, Western Australia) for education. It is general information only and does not take into account your personal objectives, financial situation, or needs. Consider whether any information is appropriate for you, and seek independent licensed financial, tax, or legal advice before acting on it. Bitcoin is a volatile, non-sovereign digital asset and carries significant market, operational, custody, and regulatory risks. Examples are illustrative, use hypothetical or historical figures, and ignore spreads, brokerage, network fees, and taxes unless stated. Past performance is not a reliable indicator of future performance.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 1: Foundations · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA) · General Information Only</p>
+</footer>
+
+<script>
+(function(){
+  var props = [
+    { id: 'scarcity', name: 'Scarcity', desc: 'Resistance to supply dilution (stock-to-flow)' },
+    { id: 'durability', name: 'Durability', desc: 'Survives across decades without decay' },
+    { id: 'portability', name: 'Portability', desc: 'Speed & low cost of moving value across borders' },
+    { id: 'divisibility', name: 'Divisibility', desc: 'Ability to divide cleanly for small payments' },
+    { id: 'fungibility', name: 'Fungibility', desc: 'Interchangeability of equal units' },
+    { id: 'verifiability', name: 'Verifiability', desc: 'Checking authenticity cheaply without trusting experts' },
+    { id: 'acceptability', name: 'Acceptability', desc: 'Current global merchant & saver network effect' }
+  ];
+
+  var assets = [
+    { id: 'btc', name: 'Bitcoin (BTC)', color: '#F59E0B', scores: { scarcity: 100, durability: 95, portability: 98, divisibility: 100, fungibility: 78, verifiability: 100, acceptability: 68 } },
+    { id: 'gold', name: 'Gold Bullion', color: '#22D3EE', scores: { scarcity: 85, durability: 98, portability: 30, divisibility: 45, fungibility: 90, verifiability: 60, acceptability: 76 } },
+    { id: 'fiat', name: 'Fiat (AUD / USD)', color: '#A78BFA', scores: { scarcity: 20, durability: 55, portability: 80, divisibility: 88, fungibility: 72, verifiability: 70, acceptability: 98 } },
+    { id: 'alt', name: 'Typical Altcoin', color: '#EF4444', scores: { scarcity: 32, durability: 42, portability: 85, divisibility: 90, fungibility: 65, verifiability: 52, acceptability: 25 } }
+  ];
+
+  var weights = { scarcity: 10, durability: 10, portability: 10, divisibility: 10, fungibility: 10, verifiability: 10, acceptability: 10 };
+
+  var presets = {
+    equal:       { scarcity: 10, durability: 10, portability: 10, divisibility: 10, fungibility: 10, verifiability: 10, acceptability: 10 },
+    saver:       { scarcity: 20, durability: 16, portability: 8,  divisibility: 6,  fungibility: 10, verifiability: 16, acceptability: 8  },
+    crossborder: { scarcity: 12, durability: 10, portability: 20, divisibility: 14, fungibility: 12, verifiability: 18, acceptability: 10 },
+    merchant:    { scarcity: 6,  durability: 6,  portability: 14, divisibility: 16, fungibility: 12, verifiability: 10, acceptability: 20 }
+  };
+
+  var slidersBox = document.getElementById('slidersBox');
+  var resultsBox = document.getElementById('resultsBox');
+  var insightBox = document.getElementById('insightBox');
+  var tbody = document.querySelector('#scoreTable tbody');
+
+  function renderSliders(){
+    slidersBox.innerHTML = '';
+    props.forEach(function(p){
+      var row = document.createElement('div');
+      row.style.marginBottom = '14px';
+      row.innerHTML =
+        '<div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;">' +
+        '<span><strong>' + p.name + '</strong> <span style="color:var(--g1);font-size:12.5px;">— ' + p.desc + '</span></span>' +
+        '<code id="w_' + p.id + '">' + weights[p.id] + '</code></div>' +
+        '<input type="range" min="0" max="20" step="1" value="' + weights[p.id] + '" data-prop="' + p.id + '" aria-label="Weight for ' + p.name + '">';
+      slidersBox.appendChild(row);
+    });
+    slidersBox.querySelectorAll('input[type="range"]').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var pid = inp.getAttribute('data-prop');
+        weights[pid] = Number(inp.value);
+        document.getElementById('w_' + pid).textContent = inp.value;
+        updateResults();
+      });
+    });
+  }
+
+  function renderTable(){
+    tbody.innerHTML = '';
+    props.forEach(function(p){
+      var tr = document.createElement('tr');
+      var cells = '<td><strong>' + p.name + '</strong></td>';
+      assets.forEach(function(a){
+        cells += '<td><input type="number" min="0" max="100" value="' + a.scores[p.id] + '" data-asset="' + a.id + '" data-prop="' + p.id + '" style="max-width:86px;padding:5px 8px;"></td>';
+      });
+      tr.innerHTML = cells;
+      tbody.appendChild(tr);
+    });
+    tbody.querySelectorAll('input[type="number"]').forEach(function(inp){
+      inp.addEventListener('input', function(){
+        var aid = inp.getAttribute('data-asset');
+        var pid = inp.getAttribute('data-prop');
+        var val = Math.max(0, Math.min(100, Number(inp.value) || 0));
+        assets.find(function(x){ return x.id === aid; }).scores[pid] = val;
+        updateResults();
+      });
+    });
+  }
+
+  function updateResults(){
+    var wSum = 0;
+    props.forEach(function(p){ wSum += weights[p.id]; });
+    if (wSum === 0) wSum = 1;
+
+    var scored = assets.map(function(a){
+      var total = 0;
+      props.forEach(function(p){ total += a.scores[p.id] * weights[p.id]; });
+      return { asset: a, score: total / wSum };
+    }).sort(function(x, y){ return y.score - x.score; });
+
+    resultsBox.innerHTML = '';
+    scored.forEach(function(item, idx){
+      var wrap = document.createElement('div');
+      wrap.style.marginBottom = '16px';
+      wrap.innerHTML =
+        '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px;">' +
+        '<span><strong style="color:' + item.asset.color + ';">#' + (idx+1) + ' ' + item.asset.name + '</strong></span>' +
+        '<span style="font-family:JetBrains Mono,monospace;font-size:18px;font-weight:700;color:' + item.asset.color + ';">' + item.score.toFixed(1) + ' / 100</span></div>' +
+        '<div style="background:var(--p2);border:1px solid var(--bd);border-radius:8px;height:18px;overflow:hidden;">' +
+        '<div style="width:' + item.score.toFixed(1) + '%;height:100%;background:' + item.asset.color + ';border-radius:7px;transition:width .2s;"></div></div>';
+      resultsBox.appendChild(wrap);
+    });
+
+    var top = scored[0];
+    var second = scored[1];
+    insightBox.innerHTML =
+      '<h4 style="margin:0 0 6px;">Scorecard Takeaway</h4>' +
+      '<p style="margin:0;color:var(--g2);font-size:14.5px;">Under your current weightings, <strong style="color:' + top.asset.color + ';">' + top.asset.name + '</strong> leads at <strong>' + top.score.toFixed(1) + '/100</strong>, ahead of <strong>' + second.asset.name + '</strong> (' + second.score.toFixed(1) + '/100) by <strong>' + (top.score - second.score).toFixed(1) + ' points</strong>. Notice how prioritising <em>Acceptability</em> boosts local fiat, whereas prioritising <em>Scarcity</em>, <em>Portability</em>, and <em>Verifiability</em> separates Bitcoin cleanly from both gold and altcoins.</p>';
+  }
+
+  document.querySelectorAll('[data-preset]').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var key = btn.getAttribute('data-preset');
+      Object.assign(weights, presets[key]);
+      renderSliders();
+      updateResults();
+    });
+  });
+
+  renderSliders();
+  renderTable();
+  updateResults();
+})();
+</script>
+</body>
+</html>

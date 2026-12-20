@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 9: Block Explorers and Public Data | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Interpret every field on mempool.space and blockstream.info, distinguish txid from wtxid and nSequence from nLockTime, and deploy your own private Electrs/Fulcrum + Mempool explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 9</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 9 of 10</div>
+  <h1>Module 9: <em>Block Explorers and Public Data</em></h1>
+  <p class="lede">mempool.space, blockstream.info, reading every transaction &amp; block field, and self-hosting your own explorer</p>
+  <div class="meta">
+    <span class="accent">Est. 1.2–1.4 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Read every field of a Bitcoin transaction on a block explorer: txid, wtxid, version, locktime, inputs (prevout, scriptSig, nSequence/RBF, witness), outputs (value, scriptPubKey), weight, vsize, and fee rate.</li>
+    <li>Read every field of a Bitcoin block: height, hash, timestamp, MTP, Merkle root, version bits, nBits/difficulty, nonce, weight, coinbase reward, and fee distribution.</li>
+    <li>Identify privacy leaks when querying public explorers (mempool.space, blockstream.info) and apply Tor/self-hosting mitigations.</li>
+    <li>Design a self-hosted sovereign explorer stack using Bitcoin Core + Electrs or Fulcrum + local Mempool.space or BTC RPC Explorer.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 9: Block Explorers and Public Data</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 9: Block Explorers and Public Data. A block explorer is your microscope into Bitcoin&#x27;s public ledger. Tools like mempool.space and blockstream.info translate raw hex bytes into human-readable transactions, projected blocks, fee histograms, and mining pool attributions. To read an explorer like a professional, you must know what every field actually means. The txid hashes only non-witness fields, whereas the wtxid includes the witness data. On each input, the prevout points to the exact prior transaction ID and output index being spent; nSequence signals Replace-By-Fee or relative timelocks; and the witness array holds the SegWit or Taproot signatures. At the block level, you can audit the eighty-byte header, total weight out of four million weight units, coinbase subsidy plus fees, and the fee-rate span from top to bottom. However, public explorers come with a major privacy catch: every time you paste your own wallet address or transaction ID into a public website from your home IP, you hand a third party a direct link between your identity and your coins. The sovereign solution is simple: run Electrs or Fulcrum alongside Bitcoin Core and host your own local instance of Mempool.space or BTC RPC Explorer on your home node.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 9 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Every confirmed Bitcoin transaction since 3 January 2009 is permanently auditable. Block explorers index that raw binary ledger so you can inspect any transaction, address, or block in seconds. Fluency with block explorers is essential for debugging stuck payments, verifying OTC settlements, auditing SMSF balances, and spotting privacy leaks.</p>
+
+<h2>9.1 Leading Public Explorers Compared</h2>
+<table>
+<thead><tr><th>Explorer</th><th>Strengths</th><th>Best Used For</th><th>Open-Source / Self-Hostable?</th></tr></thead>
+<tbody>
+<tr><td><strong>mempool.space</strong></td><td>Live projected blocks, RBF/CPFP lineage, audit view, Lightning graph, mining pool stats</td><td>Fee estimation, debugging stuck txs, visualising mempool health</td><td>Yes (AGPLv3 — included on Umbrel/Start9)</td></tr>
+<tr><td><strong>blockstream.info (Esplora)</strong></td><td>Clean REST API, raw hex &amp; script disassembly, Liquid/Testnet support</td><td>Script inspection, developer API lookups</td><td>Yes (MIT — Esplora)</td></tr>
+<tr><td><strong>BTC RPC Explorer</strong></td><td>Lightweight Node.js UI talking directly to <code>bitcoind</code> + optional Electrs</td><td>Low-RAM self-hosted node dashboards</td><td>Yes (MIT)</td></tr>
+</tbody>
+</table>
+
+<h2>9.2 Interpreting Every Transaction Field</h2>
+<p>When you open a transaction on <code>mempool.space</code> and click <strong>Details</strong>, here is what each technical field means:</p>
+<ul>
+  <li><strong><code>txid</code> vs <code>wtxid</code>:</strong> <code>txid</code> is the canonical 32-byte identifier (excluding witness) referenced by child inputs; <code>wtxid</code> includes the witness and is committed in the block's coinbase witness Merkle root.</li>
+  <li><strong><code>version</code>:</strong> Usually <code>1</code> or <code>2</code> (version 2 enables BIP 68 relative timelocks via <code>nSequence</code>; version 3 enables BIP 431 TRUC / Topologically Restricted Until Confirmation transactions for safer Lightning fee bumping).</li>
+  <li><strong><code>locktime</code> (<code>nLockTime</code>):</strong> Values &lt; 500,000,000 are block heights; values ≥ 500,000,000 are Unix timestamps. Modern wallets set <code>locktime = current_height</code> to discourage fee-sniping.</li>
+  <li><strong>Inputs (<code>vin</code>):</strong> Each input lists its <code>prevout</code> (<code>txid:vout</code>), <code>scriptSig</code> (empty for native SegWit/Taproot), <code>witness</code> stack (signatures/pubkeys/scripts), and <code>nSequence</code> (<code>0xfffffffd</code> signals opt-in RBF + locktime enabled; <code>0xfffffffe</code> disables RBF but enables locktime; <code>0xffffffff</code> disables both).</li>
+  <li><strong>Outputs (<code>vout</code>):</strong> Value in satoshis, <code>scriptPubKey</code> (locking script + decoded address), and spent/unspent status (linking directly to the spending transaction if already spent).</li>
+  <li><strong>Weight, Virtual Size, &amp; Fee Rate:</strong> Raw bytes, WU, vB, total fee in sats/BTC, and effective fee rate (including ancestor/descendant package rate if part of a CPFP chain).</li>
+</ul>
+
+<figure>
+  <img src="images/diag-01.png" alt="Complete Anatomy of a Bitcoin Transaction on a Block Explorer">
+  <figcaption><span><strong>Figure 9.1:</strong> Field-by-field anatomy of a native SegWit/Taproot transaction as rendered by mempool.space.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>9.3 Interpreting Every Block Field</h2>
+<p>Clicking any block reveals the 80-byte block header and aggregate economics:</p>
+<ul>
+  <li><strong>Height &amp; Block Hash:</strong> Note the leading zeros in the hex block hash — visual proof that the hash fell below the network difficulty target.</li>
+  <li><strong>Timestamp &amp; Median Time Past (MTP):</strong> Miner-reported Unix time versus consensus MTP of the prior 11 blocks.</li>
+  <li><strong>Merkle Root, <code>nBits</code>, Difficulty, and <code>nonce</code>:</strong> The cryptographic commitments and the 32-bit nonce (plus coinbase <code>extraNonce</code> and version rolling) used to satisfy Proof-of-Work.</li>
+  <li><strong>Weight &amp; Fee Span:</strong> Total weight (e.g., <code>3.99 MWU / 4.00 MWU</code>), transaction count, block subsidy + total fees, and the min/median/max <code>sat/vB</code> range included.</li>
+  <li><strong>Mempool Audit (Health %):</strong> On <code>mempool.space</code>, compares the miner's actual block against the explorer's expected fee-maximising template — revealing out-of-band fee accelerators or censored transactions.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-02.png" alt="Anatomy of a Mined Block Header and Block Summary">
+  <figcaption><span><strong>Figure 9.2:</strong> Mapping the 80-byte block header fields and block-level fee economics on a block explorer.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>9.4 Running Your Own Sovereign Explorer</h2>
+<p>Pasting your personal addresses into a public website from your home NBN connection tells the explorer operator (and any analytics provider watching its logs) your IP address, browser fingerprint, and which UTXOs belong to you. Even if you use a public explorer occasionally, always access it over <strong>Tor Browser</strong> or its <code>.onion</code> mirror — and better yet, host your own:</p>
+<ul>
+  <li><strong>Layer 1 — Bitcoin Core:</strong> Archival node with <code>txindex=1</code> and <code>server=1</code>.</li>
+  <li><strong>Layer 2 — Electrum Indexer:</strong> <strong>Electrs</strong> (Rust, compact ~80 GB index, great for Raspberry Pi 5) or <strong>Fulcrum</strong> (C++, ~120 GB index, blazing fast for large wallets and multi-user queries).</li>
+  <li><strong>Layer 3 — Web Explorer UI:</strong> Self-hosted <strong>Mempool.space</strong> (Docker or one-click app on Umbrel / Start9 / RaspiBlitz) or <strong>BTC RPC Explorer</strong>, accessible privately on your home LAN or remotely over Tailscale/WireGuard.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-03.png" alt="Self-Hosted Sovereign Explorer Stack">
+  <figcaption><span><strong>Figure 9.3:</strong> Full sovereign stack: Bitcoin Core + Electrs/Fulcrum + self-hosted Mempool.space queried exclusively over your private LAN or VPN.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<figure>
+  <img src="images/diag-04.png" alt="Public Explorer vs Private Explorer Privacy Comparison">
+  <figcaption><span><strong>Figure 9.4:</strong> How querying a public block explorer leaks IP-to-address correlations compared with a self-hosted explorer.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+<blockquote class="callout try">
+  <p><strong>Interactive Practice:</strong> Launch the <a href="../tools/block-explorer-trainer.html">Block Explorer Field Anatomy Trainer</a> to click through a real-style SegWit transaction and block header and test your fluency in Challenge Mode.</p>
+</blockquote>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 9.1 — Interpreting nLockTime &amp; nSequence</h4>
+  <p>On mempool.space, you inspect a newly broadcast transaction at block height 880,000. Its locktime is 880000 and its single input has nSequence = 0xfffffffd. What do those two fields tell you?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Locktime = 880000 is standard anti-fee-sniping behaviour used by Bitcoin Core and Sparrow Wallet (preventing miners from profitably re-mining the transaction in an earlier block). nSequence = 0xfffffffd (which is &lt; 0xfffffffe) explicitly signals BIP 125 opt-in Replace-By-Fee (RBF) while keeping nLockTime enabled.</p></details>
+</div><div class="worked-check">
+  <h4>Check 9.2 — Why txid != wtxid</h4>
+  <p>On a SegWit or Taproot transaction, you notice the explorer lists two different 64-character hex hashes: txid and wtxid. Why are they different, and when are they identical?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>For any SegWit/Taproot transaction, txid is double-SHA-256 of the transaction WITHOUT marker, flag, or witness data, while wtxid hashes the FULL serialized transaction including the witness. They are identical only for legacy (non-SegWit) transactions that have no witness data.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-08-protocol-upgrades/index.html"><small>&larr; Previous Module</small>Module 8: Protocol Upgrades</a>
+    <a class="next" href="../module-10-privacy-on-chain/index.html"><small>Next Module &rarr;</small>Module 10: Privacy On-Chain</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

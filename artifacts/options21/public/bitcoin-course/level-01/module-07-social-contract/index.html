@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 7: The social contract | Options21 Bitcoin Course</title>
+<meta name="description" content="Who actually controls Bitcoin? Understanding &#x27;don&#x27;t trust, verify&#x27;, open-source governance, Bitcoin Improvement Proposals (BIPs), and the crucial technical and political difference between soft forks and hard forks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a>
+    <a href="../tools/sound-money-scorecard.html">Scorecard</a>
+    <a href="../tools/supply-halving-converter.html">Supply Tool</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+
+<div class="crumbs"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 1: Foundations</a> / Module 7</div>
+<span class="kicker">Level 1 · Foundation Stage · Module 7 of 10</span>
+<h1>Module 7: The social contract</h1>
+<p class="lede">Who actually controls Bitcoin? Understanding &#x27;don&#x27;t trust, verify&#x27;, open-source governance, Bitcoin Improvement Proposals (BIPs), and the crucial technical and political difference between soft forks and hard forks.</p>
+<div class="meta">
+  <span class="accent">Est. study time: 65–75 min</span>
+  <span>4 Bespoke Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable Slides (PPTX)</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Explain the ethos &#x27;don&#x27;t trust, verify&#x27; and why independent full-node verification underpins Bitcoin&#x27;s 21-million social contract.</li>
+    <li>Map the checks and balances among Bitcoin&#x27;s four stakeholder groups: users/economic nodes, developers, miners, and businesses/exchanges.</li>
+    <li>Describe the Bitcoin Improvement Proposal (BIP) lifecycle from draft to rough consensus and activation.</li>
+    <li>Distinguish clearly between a backwards-compatible soft fork and a non-backwards-compatible hard fork, including why Bitcoin favours conservative soft forks.</li>
+  </ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" srclang="en-AU" label="English (AU)" src="media/captions.vtt" default>
+  </video>
+  <div class="vcap">
+    <span>Module 7 Narrated Explainer · 720p · en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slides (PPTX with Speaker Notes) ↓</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Module Seven asks a question every serious investor should ask: if Bitcoin is just open-source software, who controls it — and what protects the 21-million supply cap?</p>
+    <p>The answer is Bitcoin&#x27;s social contract, captured in three words: don&#x27;t trust, verify. Anyone can edit the code to print more coins, yet every independent full node on Earth will instantly reject those blocks as invalid.</p>
+    <p>Power on Bitcoin is split across four checks and balances: developers write open-source code, miners order transactions, businesses provide liquidity, and economic full nodes enforce the rules.</p>
+    <p>Changes move cautiously through Bitcoin Improvement Proposals, or BIPs — requiring public peer review, testnet trials, and broad rough consensus rather than corporate decrees or narrow majority votes.</p>
+    <p>When upgrades do happen, Bitcoin strongly prefers backwards-compatible soft forks — which tighten rules so un-upgraded nodes stay on the same chain — over hard forks, which loosen rules and split the network.</p>
+    <p>Both SegWit in 2017 and Taproot in 2021 proved that Bitcoin can evolve meaningfully without ever forcing users off the ledger.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><span>Slide Deck</span>Download PPTX with speaker notes</a>
+  <a href="../tools/sound-money-scorecard.html"><span>Interactive Tool</span>Sound Money Scorecard</a>
+  <a href="../tools/supply-halving-converter.html"><span>Interactive Tool</span>Supply &amp; Halving Converter</a>
+  <a href="../assessment/index.html"><span>Assessment</span>30-Q Quiz &amp; Assignments</a>
+</div>
+
+<article>
+
+<h2>1. "Don't trust, verify": what makes the 21-million cap real</h2>
+<p>Sceptics often ask a sharp question: <em>"Bitcoin is just software, and software can be edited. What stops someone from changing the 21-million cap to 42 million?"</em> The answer is not cryptography alone — it is <strong>Bitcoin's social contract</strong> enforced by tens of thousands of independently operated full nodes.</p>
+
+<p>Anyone on Earth can download Bitcoin Core's source code today, change the supply cap to 42 million, compile it, and run it. Nothing stops them. What happens next is the whole secret of Bitcoin: <strong>every existing full node on the network rejects their blocks as invalid</strong>. Their modified software forks off onto a lonely, worthless minority network that no exchange, merchant, wallet, or saver recognises as Bitcoin. To change Bitcoin's rules, you do not need to hack a server or bribe a CEO — you would have to persuade an overwhelming majority of self-interested global holders to voluntarily dilute their own savings. That is why the 21-million cap holds.</p>
+
+<p>This gives rise to Bitcoin's defining motto: <strong>"Don't trust, verify."</strong> In traditional finance, you trust auditors, central banks, and regulators to verify reserves on your behalf. On Bitcoin, a $150 mini-PC running Bitcoin Core verifies every single transaction, signature, and satoshi ever created since 3 January 2009 mathematically, locally, and for free.</p>
+
+<figure>
+  <img src="images/m07-dont-trust-verify.svg" alt="The &#x27;Don&#x27;t Trust, Verify&#x27; principle: auditing the 21M cap yourself" loading="lazy">
+  <figcaption>
+    <span>Figure 7.4 — Running your own full node removes all reliance on third-party explorers, exchanges, or developers to tell you the truth about the ledger.</span>
+    <span><a href="images/m07-dont-trust-verify.svg" download>SVG</a> · <a href="images/m07-dont-trust-verify.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Open-source governance: four checks and balances</h2>
+<p>Because Bitcoin has no CEO, board of directors, or foundation with authority over the protocol, governance works through an adversarial <strong>system of checks and balances</strong> across four distinct groups:</p>
+<ul>
+  <li><strong>Developers (Bitcoin Core &amp; independent contributors):</strong> Propose, review, and write open-source code. They have <em>zero power</em> to force anyone to run a new release.</li>
+  <li><strong>Miners:</strong> Expend Proof-of-Work to produce blocks and signal readiness for upgrades. They can choose which valid transactions to include, but they <em>cannot</em> force invalid blocks onto full nodes.</li>
+  <li><strong>Businesses, exchanges, and custodians:</strong> Provide on-ramps, liquidity, and wallets. They carry commercial influence, yet if they adopt rules that users reject, customers withdraw coins and trade elsewhere (as proven in 2017 — see Module 8).</li>
+  <li><strong>Users &amp; Economic Full Nodes:</strong> Savers, merchants, payment processors, and individuals who independently validate incoming payments. Ultimately, <strong>economic nodes define what "BTC" is</strong>, because miners must sell newly minted coins into the market that economic nodes validate.</li>
+</ul>
+
+<figure>
+  <img src="images/m07-checks-balances.svg" alt="Bitcoin&#x27;s four-way checks and balances: why no single group rules" loading="lazy">
+  <figcaption>
+    <span>Figure 7.1 — Developers write code, miners order blocks, exchanges provide liquidity, and economic full nodes enforce the consensus rules.</span>
+    <span><a href="images/m07-checks-balances.svg" download>SVG</a> · <a href="images/m07-checks-balances.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>3. Bitcoin Improvement Proposals (BIPs)</h2>
+<p>Because changing a global monetary settlement layer carries massive stakes, Bitcoin uses a formal, open technical process modelled on Python's PEPs and the internet's RFCs: <strong>Bitcoin Improvement Proposals (BIPs)</strong>. Anyone — regardless of nationality, credentials, or employer — can draft a BIP and submit it for public scrutiny on the <em>bitcoin-dev</em> mailing list and GitHub.</p>
+
+<p>BIPs fall into three categories: <strong>Standards Track</strong> (changes to consensus rules, peer-to-peer networking, or wallet standards such as BIP-39 seed phrases), <strong>Informational</strong> (design guidelines), and <strong>Process</strong> (changes to the BIP workflow itself). A consensus-layer BIP must survive months or years of hostile peer review, formal security analysis, testing on <em>signet</em> and <em>testnet</em>, and achieve broad <strong>rough consensus</strong> — meaning not a simple 51% majority vote, but the absence of serious unresolved technical or social objection. Bitcoin intentionally moves slowly: "ossification" and conservatism are features, not bugs, in base-layer money.</p>
+
+<figure>
+  <img src="images/m07-bip-lifecycle.svg" alt="The Bitcoin Improvement Proposal (BIP) lifecycle" loading="lazy">
+  <figcaption>
+    <span>Figure 7.2 — Protocol changes move slowly through open peer review, testnets, and rough consensus — never by corporate decree.</span>
+    <span><a href="images/m07-bip-lifecycle.svg" download>SVG</a> · <a href="images/m07-bip-lifecycle.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Soft forks versus hard forks</h2>
+<p>When the Bitcoin community does agree on a protocol upgrade, the mechanism matters enormously. Every consensus change falls into one of two categories:</p>
+
+<table>
+<thead><tr><th>Dimension</th><th>Soft Fork (Backwards-Compatible)</th><th>Hard Fork (Non-Backwards-Compatible)</th></tr></thead>
+<tbody>
+<tr><td><strong>Rule change direction</strong></td><td><strong>Tightens</strong> existing rules (makes previously valid blocks/transactions invalid).</td><td><strong>Loosens</strong> or alters rules (makes previously invalid blocks/transactions valid).</td></tr>
+<tr><td><strong>Effect on un-upgraded old nodes</strong></td><td>Old nodes still recognise new blocks as valid — the network stays unified on one chain.</td><td>Old nodes permanently reject new blocks — splitting the network into two incompatible chains unless 100% upgrade.</td></tr>
+<tr><td><strong>Coercion level</strong></td><td>Opt-in for new features; avoids forced chain splits when activated cleanly.</td><td>Requires universal, coordinated flag-day upgrade; contentious hard forks create rival coins.</td></tr>
+<tr><td><strong>Real Bitcoin examples</strong></td><td>P2SH (2012), CLTV/CSV (2015–16), <strong>SegWit (2017)</strong>, <strong>Taproot (2021)</strong>.</td><td>Bitcoin Cash (BCH, Aug 2017 — contentious split); Bitcoin SV (BSV, 2018).</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="images/m07-soft-vs-hard.svg" alt="Soft fork vs Hard fork: how old nodes treat new blocks" loading="lazy">
+  <figcaption>
+    <span>Figure 7.3 — Soft forks tighten rules so un-upgraded nodes remain on the same chain; hard forks loosen rules and split the network unless everyone upgrades.</span>
+    <span><a href="images/m07-soft-vs-hard.svg" download>SVG</a> · <a href="images/m07-soft-vs-hard.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout key">
+<p><strong>Why Bitcoin favours soft forks:</strong> A monetary base layer should never force every cold-storage holder, hardware wallet, and node operator on Earth to upgrade on a deadline under threat of being kicked off the network. Backwards-compatible soft forks like <strong>SegWit (2017)</strong> and <strong>Taproot (2021)</strong> unlocked massive engineering improvements — fixing transaction malleability, enabling the Lightning Network, and introducing Schnorr signatures — without breaking a single old wallet or splitting the ledger.</p>
+</blockquote>
+
+<div class="worked-check">
+<h4>Worked Check 7.1 — Classifying a proposed rule change</h4>
+<p>Suppose someone proposes two different protocol changes: (A) raising Bitcoin's maximum block weight from 4 MB to 16 MB; (B) adding a new signature rule that restricts a previously unconstrained spending pattern so only valid Schnorr signatures pass. Which is a soft fork and which is a hard fork?</p>
+<details>
+<summary>Show worked answer</summary>
+<p><strong>(A) Raising the block limit to 16 MB is a hard fork</strong>, because it loosens an existing rule — old nodes enforcing the 4 MB cap will reject 16 MB blocks as invalid, splitting the network. <strong>(B) Restricting a previously unconstrained pattern is a soft fork</strong>, because it tightens rules — every block valid under the new rule is still valid under the old rules, keeping un-upgraded nodes on the same chain.</p>
+</details>
+</div>
+
+<div class="worked-check">
+<h4>Worked Check 7.2 — Why "rough consensus" beats 51% voting</h4>
+<p>Why does Bitcoin protocol governance rely on rough consensus rather than simple 51%-majority voting?</p>
+<details>
+<summary>Show worked answer</summary>
+<p>First, on an open network there is no Sybil-proof voter registry ("51% of whom?"). Second, forcing through a contentious rule change with 51% support against 49% opposition would split the network and destroy Bitcoin's credibility as neutral, predictable money. Rough consensus requires near-universal agreement on safety and backwards compatibility before changing base-layer rules.</p>
+</details>
+</div>
+
+</article>
+
+<section class="takeaways">
+  <h3>Module 7 Key Takeaways</h3>
+  <ul>
+    <li>Bitcoin&#x27;s 21-million cap is enforced by the social contract: tens of thousands of independent full nodes reject any block that breaks consensus rules.</li>
+    <li>&#x27;Don&#x27;t trust, verify&#x27; means anyone can audit the entire monetary supply and every transaction locally on inexpensive hardware.</li>
+    <li>Governance balances four checks: developers write code, miners order blocks, exchanges provide liquidity, and economic full nodes enforce rules.</li>
+    <li>Protocol upgrades proceed slowly via open Bitcoin Improvement Proposals (BIPs) requiring rigorous review and rough consensus.</li>
+    <li>Soft forks tighten rules backwards-compatibly (SegWit, Taproot); hard forks loosen rules and risk splitting the network (Bitcoin Cash).</li>
+  </ul>
+  <p style="font-size:13.5px;color:var(--g1);margin-bottom:0;"><strong>Canonical sources:</strong> Bitcoin Core Contribution &amp; BIP-0002 Process; Jonathan Bier, The Blocksize War (2021); Bitcoin Optech Topic Library</p>
+</section>
+
+<nav class="pager" aria-label="Module navigation">
+  <a href="../module-06-units-and-economics/index.html"><span>← Previous Module</span>Module 6: Units and economics at a glance</a>
+  <a class="next" href="../module-08-cultural-history/index.html"><span>Next Module →</span>Module 8: A short cultural history</a>
+</nav>
+
+
+<section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General information only.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, <strong>AFSL 247412</strong>, Perth, Western Australia) for education. It is general information only and does not take into account your personal objectives, financial situation, or needs. Consider whether any information is appropriate for you, and seek independent licensed financial, tax, or legal advice before acting on it. Bitcoin is a volatile, non-sovereign digital asset and carries significant market, operational, custody, and regulatory risks. Examples are illustrative, use hypothetical or historical figures, and ignore spreads, brokerage, network fees, and taxes unless stated. Past performance is not a reliable indicator of future performance.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 1: Foundations · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA) · General Information Only</p>
+</footer>
+
+
+</body>
+</html>

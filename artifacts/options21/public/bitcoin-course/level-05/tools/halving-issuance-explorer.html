@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Halving, 21M Issuance &amp; Security Budget Explorer | Level 5 Bitcoin Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="mining-pnl-hashprice-calculator.html">Mining P&amp;L</a>
+    <a href="attack-cost-difficulty-simulator.html">51% &amp; Difficulty</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <span>Halving &amp; Issuance Explorer</span>
+  </div>
+  <div class="kicker">Interactive Tool 02 · Monetary Policy &amp; Security Budget</div>
+  <h1>Halving, 21M Issuance &amp; <em>Security Budget Explorer</em></h1>
+  <p class="lede">Inspect every Bitcoin halving era from 2009 to 2140 using exact Bitcoin Core integer bit-shift arithmetic, and calculate the Layer-1 fee rate required to sustain any target USD security budget.</p>
+
+  <section class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="eraSlider">Inspect Halving Era: <span id="eraLabel">Era 5 (2024–2028)</span></label>
+        <input id="eraSlider" type="range" min="1" max="34" value="5">
+      </div>
+      <div class="field"><label for="targetSecUsd">Target Annual Security Budget ($ Billions)</label>
+        <input id="targetSecUsd" type="number" value="15" min="1" max="500" step="1">
+      </div>
+      <div class="field"><label for="futureBtcPrice">Assumed Real BTC Price (USD)</label>
+        <input id="futureBtcPrice" type="number" value="250000" min="10000" step="10000">
+      </div>
+    </div>
+  </section>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Block Subsidy</div><div class="kpi-val" id="kSub">-</div><div class="kpi-sub" id="kSats">-</div></div>
+    <div class="kpi"><div class="kpi-label">End-of-Era Supply</div><div class="kpi-val" id="kSup">-</div><div class="kpi-sub" id="kPct">-</div></div>
+    <div class="kpi"><div class="kpi-label">Annual Inflation / SF</div><div class="kpi-val" id="kInf">-</div><div class="kpi-sub" id="kSf">-</div></div>
+    <div class="kpi"><div class="kpi-label">Required Avg Fees</div><div class="kpi-val" id="kFeeBtc">-</div><div class="kpi-sub" id="kFeeSatVb">-</div></div>
+  </div>
+
+  <div class="chart-box">
+    <svg id="issChart" viewBox="0 0 860 280" width="860" height="280" aria-label="21M supply convergence chart"></svg>
+  </div>
+
+  <h3>Exact Bit-Shift Halving Schedule (Key Eras)</h3>
+  <table>
+    <thead><tr><th>Era</th><th>Est. Years</th><th>Start Block</th><th>Subsidy (BTC)</th><th>Era Mined (BTC)</th><th>Cumulative BTC</th><th>Annual Inflation</th></tr></thead>
+    <tbody id="eraTable"></tbody>
+  </table>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This interactive tool is for educational and illustrative modelling only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div><p class="tagline">Level 5 Interactive Tools · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p></footer>
+<script>
+const eras = [];
+let cumSats = 0n;
+for(let h=0; h<34; h++){
+  const subSats = (5000000000n) >> BigInt(h);
+  const eraSats = subSats * 210000n;
+  const startSup = Number(cumSats) / 1e8;
+  cumSats += eraSats;
+  const endSup = Number(cumSats) / 1e8;
+  const subBtc = Number(subSats) / 1e8;
+  const annFlow = subBtc * 52560;
+  const midSup = Math.max(1, (startSup + endSup) / 2);
+  const inf = subBtc === 0 ? 0 : (annFlow / midSup) * 100;
+  const yrStart = 2009 + Math.round(h * 3.92);
+  eras.push({era: h+1, h, yrStart, yrEnd: yrStart + 4, startBlk: h*210000, subSats: Number(subSats), subBtc, eraBtc: Number(eraSats)/1e8, endSup, inf, sf: inf > 0 ? 100/inf : Infinity});
+}
+
+document.getElementById('eraTable').innerHTML = eras.filter(e => e.era <= 10 || e.era >= 32).map(e =>
+  '<tr><td>Era ' + e.era + '</td><td>' + e.yrStart + '–' + e.yrEnd + '</td><td>' + e.startBlk.toLocaleString() +
+  '</td><td>' + e.subBtc.toFixed(8) + '</td><td>' + e.eraBtc.toLocaleString('en-US',{maximumFractionDigits:2}) +
+  '</td><td>' + e.endSup.toLocaleString('en-US',{maximumFractionDigits:4}) + '</td><td>' + e.inf.toFixed(3) + '%</td></tr>'
+).join('');
+
+function update(){
+  const idx = (+document.getElementById('eraSlider').value || 5) - 1;
+  const e = eras[idx];
+  const targetSec = (+document.getElementById('targetSecUsd').value || 15) * 1e9;
+  const btcPrice = +document.getElementById('futureBtcPrice').value || 250000;
+  document.getElementById('eraLabel').textContent = 'Era ' + e.era + ' (' + e.yrStart + '–' + e.yrEnd + ')';
+  document.getElementById('kSub').textContent = e.subBtc.toFixed(e.subBtc >= 0.01 ? 4 : 8) + ' BTC';
+  document.getElementById('kSats').textContent = e.subSats.toLocaleString() + ' satoshis/block';
+  document.getElementById('kSup').textContent = (e.endSup / 1e6).toFixed(4) + 'M BTC';
+  document.getElementById('kPct').textContent = ((e.endSup / 21e6) * 100).toFixed(3) + '% of 21M cap';
+  document.getElementById('kInf').textContent = e.inf.toFixed(3) + '% / yr';
+  document.getElementById('kSf').textContent = Number.isFinite(e.sf) ? ('Stock-to-Flow: ~' + Math.round(e.sf)) : 'Stock-to-Flow: Infinite (0 subsidy)';
+
+  const reqTotalBtcBlk = targetSec / (52560 * btcPrice);
+  const reqFeeBtcBlk = Math.max(0, reqTotalBtcBlk - e.subBtc);
+  const reqSatVb = (reqFeeBtcBlk * 1e8) / 1000000; // 1 MvB full block
+  document.getElementById('kFeeBtc').textContent = reqFeeBtcBlk.toFixed(4) + ' BTC/blk';
+  document.getElementById('kFeeSatVb').textContent = reqFeeBtcBlk === 0 ? 'Subsidy alone exceeds target!' : ('~' + reqSatVb.toFixed(1) + ' sat/vB on a full 1 MvB block');
+
+  // Render SVG cumulative curve (Eras 1..12)
+  const pts = eras.slice(0, 12);
+  let out = '<text x="48" y="22" font-family="JetBrains Mono,monospace" font-size="12" fill="#FBBF24">CUMULATIVE SUPPLY CONVERGENCE (ERAS 1–12)</text>';
+  out += '<line x1="48" y1="240" x2="830" y2="240" stroke="#8892A4" stroke-width="1.5"/>';
+  out += '<line x1="48" y1="45" x2="830" y2="45" stroke="#EF4444" stroke-dasharray="5,4"/>';
+  out += '<text x="828" y="39" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="#EF4444">21.0M CAP</text>';
+  const poly = pts.map((p, i) => {
+    const x = 60 + i * 68;
+    const y = 240 - (p.endSup / 21e6) * 195;
+    return x + ',' + y.toFixed(1);
+  }).join(' ');
+  out += '<polyline points="' + poly + '" fill="none" stroke="#F59E0B" stroke-width="3.5"/>';
+  pts.forEach((p, i) => {
+    const x = 60 + i * 68;
+    const y = 240 - (p.endSup / 21e6) * 195;
+    const isSel = p.era === e.era;
+    out += '<circle cx="' + x + '" cy="' + y.toFixed(1) + '" r="' + (isSel ? 7 : 4) + '" fill="' + (isSel ? '#22C55E' : '#22D3EE') + '"/>';
+    out += '<text x="' + x + '" y="262" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="#BCC5D6">E' + p.era + '</text>';
+  });
+  document.getElementById('issChart').innerHTML = out;
+}
+
+['eraSlider','targetSecUsd','futureBtcPrice'].forEach(id => document.getElementById(id).addEventListener('input', update));
+update();
+</script>
+</body>
+</html>

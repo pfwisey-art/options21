@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 05: Entity-Adjusted Data | Options21 Bitcoin Course</title>
+<meta name="description" content="Common-Input-Ownership Heuristic, Change-Output Detection, Exchange Wallet Clustering & Privacy Limits">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Module 05: Entity-Adjusted Data</span>
+  </div>
+  <div class="kicker">Level 7 · Module 05 of 07 · On-Chain Analysis</div>
+  <h1>Module 05: <em>Entity-Adjusted Data</em></h1>
+  <p class="lede">Common-Input-Ownership Heuristic, Change-Output Detection, Exchange Wallet Clustering & Privacy Limits</p>
+
+  <div class="meta">
+    <span class="accent">24 min read</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>7-Slide Deck (PPTX)</span>
+    <span>Narrated Explainer Video</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 05 Narrated Explainer · en-AU-WilliamNeural</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Welcome to Module 5: Entity-Adjusted Data. One of the fastest ways to misread the Bitcoin blockchain is to treat one address as one person. Modern wallets rotate a fresh address for every receive and every change output, while a single exchange cold wallet can custody coins for hundreds of thousands of customers. To measure real economic activity, analytics engines cluster addresses into entities using the Common-Input-Ownership Heuristic, change-output fingerprinting, and exchange deposit-sweep tracking. In this module, we unpack how clustering works under the hood, why entity adjustment cleans up Realised Cap and SOPR, and exactly where heuristics fail—including CoinJoin, PayJoin, and exchange batch withdrawals.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Explain why raw address counts and unadjusted transaction volume mislead analysts by 3x–10x.</li><li>Apply the Common-Input-Ownership Heuristic (CIOH) and change-output detection mechanics.</li><li>Trace how analytics platforms cluster exchange deposit addresses, hot wallets, and cold vaults.</li><li>Identify exactly how CoinJoin, PayJoin, and batch withdrawals break clustering heuristics.</li></ul>
+  </section>
+
+  
+<h2>1. Why Raw Address Counts Mislead</h2>
+<p>Scroll through financial social media and you will inevitably see headlines proclaiming: <em>"Record 1 million wallets now hold more than 1 BTC!"</em> or <em>"Active Bitcoin addresses plunged 30% this week — network dying!"</em> Both statements commit the classic beginner fallacy of equating <strong>one Bitcoin address</strong> with <strong>one human being</strong>.</p>
+<figure>
+  <img src="diagrams/diag-01.png" alt="Raw Address Counts vs Entity-Adjusted Entities — why unadjusted address metrics mislead.">
+  <figcaption>
+    <span><strong>Figure 05.1:</strong> Raw Address Counts vs Entity-Adjusted Entities — why unadjusted address metrics mislead.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>In reality, Bitcoin's UTXO model and modern Hierarchical Deterministic (HD) wallets (BIP-32/39/84/86) break any one-to-one mapping between addresses and users:</p>
+<ul>
+  <li><strong>One User, Hundreds of Addresses:</strong> A diligent Australian self-custody user who buys BTC weekly via DCA and generates a fresh <code>bc1q...</code> or <code>bc1p...</code> address each time creates 52 distinct addresses per year — plus another 52 change addresses whenever they spend.</li>
+  <li><strong>One Address, 500,000 Users:</strong> Conversely, a single exchange cold-storage multisig address holding 120,000 BTC may represent the pooled balances of half a million retail customers.</li>
+  <li><strong>Internal Self-Spends Inflate Volume:</strong> When a custodian consolidates 10,000 small deposit UTXOs into one vault, raw on-chain volume spikes by billions of dollars even though <em>zero</em> bitcoins changed economic ownership.</li>
+</ul>
+
+<h2>2. Clustering Mechanics: CIOH &amp; Change-Output Detection</h2>
+<p>To reconstruct approximate economic actors ("entities"), chain-analytics firms (Glassnode, Chainalysis, Elliptic, Coin Metrics) run graph-clustering pipelines across the entire transaction history using two foundational heuristics:</p>
+<figure>
+  <img src="diagrams/diag-02.png" alt="Entity-Adjusted Clustering Mechanics — CIOH & Change-Output Detection Flow.">
+  <figcaption>
+    <span><strong>Figure 05.2:</strong> Entity-Adjusted Clustering Mechanics — CIOH & Change-Output Detection Flow.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ol>
+  <li><strong>Common-Input-Ownership Heuristic (CIOH):</strong> If a single Bitcoin transaction spends three different inputs (<code>A</code>, <code>B</code>, and <code>C</code>) together to fund a payment, the signer had to possess the private keys for all three inputs simultaneously. Therefore, CIOH merges <code>A</code>, <code>B</code>, and <code>C</code> into the same entity cluster. Over millions of transactions, transitive closure links entire wallet trees together.</li>
+  <li><strong>Change-Output Detection:</strong> Most Bitcoin payments have two outputs: the actual payment to a counterparty and the leftover change returning to the sender. Analysts identify the change output using multiple fingerprints:
+    <ul>
+      <li><em>Round-Number Payment:</em> Sending <code>0.50000000 BTC</code> with a remainder of <code>0.41982314 BTC</code> strongly flags the messy remainder as change.</li>
+      <li><em>Script-Type Matching:</em> If all inputs are Native SegWit (P2WPKH) and one output is Taproot while the other is P2WPKH, the matching script type is likely change.</li>
+      <li><em>Wallet Fingerprinting:</em> Locktime rules, RBF signalling, BIP-69 lexicographical ordering, and address reuse patterns reveal which wallet software constructed the transaction.</li>
+    </ul>
+  </li>
+</ol>
+
+<blockquote class="callout key">
+  <p><strong>Why This Transforms Macro Metrics:</strong> Once addresses are clustered into entities, an analytics engine can strip out <em>intra-entity transfers</em> (coins moving from one address to another inside the same cluster). That single filter cleans up Realised Cap, SOPR, CDD, and Transaction Volume — turning noisy raw ledger data into genuine economic signal.</p>
+</blockquote>
+
+<h2>3. Exchange Wallet Clustering &amp; Net Flow Feeds</h2>
+<p>Exchange Net Flow (<code>Inflows − Outflows</code>) is one of the most watched metrics in Bitcoin, yet it relies entirely on clustering accuracy. How do Glassnode and CryptoQuant actually know which addresses belong to Binance, Coinbase, Kraken, or Independent Reserve?</p>
+<figure>
+  <img src="diagrams/diag-03.png" alt="Exchange Wallet Clustering — tracking deposit addresses, hot-wallet sweeps, and omnibus cold storage.">
+  <figcaption>
+    <span><strong>Figure 05.3:</strong> Exchange Wallet Clustering — tracking deposit addresses, hot-wallet sweeps, and omnibus cold storage.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>The process starts with <strong>seed discovery</strong>: analysts execute small real-world deposits and withdrawals on each exchange to tag verified deposit and hot-wallet addresses. When the exchange later sweeps 400 user deposit addresses into a single consolidation transaction, CIOH automatically tags all 400 deposit addresses as belonging to that exchange. Tracking large round-number transfers from hot wallets into multi-signature vaults then maps the exchange's cold storage.</p>
+
+<blockquote class="callout au">
+  <p><strong>Australian &amp; Regulatory Privacy Note (AUSTRAC / Travel Rule):</strong> Australian Digital Currency Exchanges (DCEs) registered with AUSTRAC (such as Independent Reserve, CoinSpot, Swyftx, and Kraken Australia) routinely use commercial chain-analysis clustering tools to satisfy AML/CTF transaction monitoring and Travel Rule obligations. For everyday users, this means coins withdrawn directly from a KYC exchange remain graph-linked to your verified identity unless separated carefully — and conversely, you should remember that public blockchains are pseudonymous, never anonymous.</p>
+</blockquote>
+
+<h2>4. When Clustering Heuristics Break</h2>
+<p>Because CIOH and change detection are probabilistic heuristics rather than consensus rules, privacy-enhancing protocols and modern custodian engineering deliberately or accidentally break them:</p>
+<figure>
+  <img src="diagrams/diag-04.png" alt="When Heuristics Break — CoinJoin, PayJoin, batch withdrawals, and custodian migrations.">
+  <figcaption>
+    <span><strong>Figure 05.4:</strong> When Heuristics Break — CoinJoin, PayJoin, batch withdrawals, and custodian migrations.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ul>
+  <li><strong>CoinJoin (WabiSabi, JoinMarket):</strong> Dozens of unrelated users collaborate to sign one single transaction with equal-denomination outputs. A naive CIOH engine would falsely merge 50 strangers into one giant cluster; modern analytics engines detect CoinJoin structures and exclude them from CIOH merging.</li>
+  <li><strong>PayJoin (BIP-78):</strong> Both the payer and the merchant contribute inputs to an ordinary-looking 2-output transaction. Because PayJoin looks indistinguishable from a normal spend, it silently poisons naive CIOH graphs!</li>
+  <li><strong>Exchange Batch Withdrawals:</strong> A single hot-wallet input paying 150 unrelated customer addresses in one transaction does <em>not</em> mean those 150 recipients belong to the same entity — only the hot-wallet change output belongs back to the exchange.</li>
+</ul>
+
+<div class="worked-check">
+  <h4>Self-Check Question</h4>
+  <p>An exchange migrates 65,000 BTC from legacy P2SH cold-storage vaults to modern Taproot multisig vaults in a single afternoon. How should an entity-adjusted analytics platform report this event?</p>
+  <details class="check-ans">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <p><strong>Zero net exchange flow and zero entity-adjusted economic volume.</strong> Because both the source vaults and destination vaults belong to the same custodian entity, entity adjustment strips the internal self-spend out of Realised Cap, SOPR, and Exchange Net Flow. (If the destination vaults are not yet tagged, however, a temporary false "65,000 BTC outflow" alert will appear until analysts update the cluster map!)</p>
+  </details>
+</div>
+
+
+  <h2>Module 05 Resources &amp; Downloads</h2>
+  <div class="resources">
+    <a href="slides.pptx" download><small>PowerPoint Deck · 7 Slides + Notes</small><strong>Download Module 05 slides.pptx</strong></a>
+    <a href="../index.html#metrics"><small>Master Reference</small><strong>21-Metric On-Chain Reference Table</strong></a>
+    <a href="../cards/index.html"><small>10-Point Deep Dives</small><strong>Explore All 12 Topic Cards</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Interactive Lab</small><strong>Launch 10-Metric Cycle Dashboard</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a href="../module-04-cohort-analysis/lesson.html"><small>← Previous</small><strong>Module 04: Cohort Analysis</strong></a>
+    <a class="next" href="../module-06-onchain-and-derivatives/lesson.html"><small>Next →</small><strong>Module 06: Combining On-Chain with Derivatives</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Bitcoin Supply, Halving &amp; Satoshi Converter | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Bitcoin 21-million halving schedule explorer (2009–2140) and live BTC/satoshi/AUD/USD converter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a>
+    <a href="../tools/sound-money-scorecard.html">Scorecard</a>
+    <a href="../tools/supply-halving-converter.html">Supply Tool</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+<div class="crumbs"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 1</a> / Supply, Halving &amp; Satoshi Converter</div>
+<span class="kicker">Interactive Tool 2 · Module 6</span>
+<h1>Bitcoin <em>Supply</em>, Halving &amp; Satoshi Converter</h1>
+<p class="lede">Inspect Bitcoin's exact programmatic issuance across all 33 halving eras through 2140, and convert any AUD, USD, BTC, or satoshi figure instantly to build intuition and eliminate unit bias.</p>
+
+<section class="panel">
+  <h2 style="margin-top:0;border-top:none;padding-top:0;">1. Interactive Halving-Era Explorer (2009–2140)</h2>
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:8px;">
+    <label for="eraSlider"><strong>Select Halving Era:</strong> <code id="eraLabel">Era 5 (2024–2028)</code></label>
+    <span style="color:var(--g1);font-size:13.5px;font-family:'JetBrains Mono',monospace;">210,000 blocks per era · ~4 years</span>
+  </div>
+  <input id="eraSlider" type="range" min="1" max="33" value="5" aria-label="Select Bitcoin halving era">
+
+  <div class="stat-grid">
+    <div class="stat-box"><div class="lbl">Start Block Height</div><div class="val teal" id="stBlock">840,000</div></div>
+    <div class="stat-box"><div class="lbl">Block Subsidy</div><div class="val" id="stSub">3.125 BTC</div></div>
+    <div class="stat-box"><div class="lbl">Daily New BTC</div><div class="val" id="stDaily">450.00 BTC</div></div>
+    <div class="stat-box"><div class="lbl">Cumulative Supply (End of Era)</div><div class="val green" id="stCum">20,343,750</div></div>
+    <div class="stat-box"><div class="lbl">% of 21M Mined</div><div class="val teal" id="stPct">96.88%</div></div>
+    <div class="stat-box"><div class="lbl">Annualised Inflation</div><div class="val" id="stInf">0.83%</div></div>
+  </div>
+
+  <div style="margin-top:16px;background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:12px;">
+    <svg id="supplySvg" viewBox="0 0 960 300" width="100%" style="display:block;"></svg>
+  </div>
+</section>
+
+<section class="panel">
+  <h2 style="margin-top:0;border-top:none;padding-top:0;">2. BTC / Satoshis / AUD / USD Converter</h2>
+  <p style="color:var(--g2);font-size:14.5px;margin-top:0;">Enter an illustrative BTC spot price in AUD or USD, then type in any box below to convert instantly.</p>
+  <div class="grid-2" style="margin-bottom:16px;">
+    <div>
+      <label for="priceAud" style="display:block;font-size:13px;color:var(--g1);margin-bottom:4px;">Illustrative BTC Price (AUD)</label>
+      <input id="priceAud" type="number" min="1" step="1000" value="150000">
+    </div>
+    <div>
+      <label for="priceUsd" style="display:block;font-size:13px;color:var(--g1);margin-bottom:4px;">Illustrative BTC Price (USD)</label>
+      <input id="priceUsd" type="number" min="1" step="1000" value="98000">
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <label for="inAud" style="display:block;font-size:13px;color:var(--gold2);margin-bottom:4px;">Amount in AUD (A$)</label>
+      <input id="inAud" type="number" min="0" step="50" value="500">
+    </div>
+    <div>
+      <label for="inUsd" style="display:block;font-size:13px;color:var(--teal);margin-bottom:4px;">Amount in USD (US$)</label>
+      <input id="inUsd" type="number" min="0" step="50" value="326.67">
+    </div>
+    <div>
+      <label for="inBtc" style="display:block;font-size:13px;color:var(--green);margin-bottom:4px;">Amount in BTC</label>
+      <input id="inBtc" type="number" min="0" step="0.0001" value="0.00333333">
+    </div>
+    <div>
+      <label for="inSats" style="display:block;font-size:13px;color:var(--purple);margin-bottom:4px;">Amount in Satoshis (sats)</label>
+      <input id="inSats" type="number" min="0" step="1000" value="333333">
+    </div>
+  </div>
+  <div id="convSummary" class="worked-check" style="margin-top:18px;margin-bottom:0;"></div>
+</section>
+
+<nav class="pager">
+  <a href="sound-money-scorecard.html"><span>← Tool 1</span>Sound Money Scorecard</a>
+  <a class="next" href="../assessment/index.html"><span>Finish Level 1 →</span>Level 1 Assessment</a>
+</nav>
+
+
+<section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General information only.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, <strong>AFSL 247412</strong>, Perth, Western Australia) for education. It is general information only and does not take into account your personal objectives, financial situation, or needs. Consider whether any information is appropriate for you, and seek independent licensed financial, tax, or legal advice before acting on it. Bitcoin is a volatile, non-sovereign digital asset and carries significant market, operational, custody, and regulatory risks. Examples are illustrative, use hypothetical or historical figures, and ignore spreads, brokerage, network fees, and taxes unless stated. Past performance is not a reliable indicator of future performance.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 1: Foundations · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA) · General Information Only</p>
+</footer>
+
+<script>
+(function(){
+  // Build exact integer-satoshi halving schedule for eras 1..33
+  var eras = [];
+  var subsidySats = 5000000000; // 50 BTC in sats
+  var cumSats = 0;
+  for (var e = 1; e <= 33; e++) {
+    var startBlock = (e - 1) * 210000;
+    var startYear = 2009 + (e - 1) * 4;
+    var eraIssuedSats = subsidySats * 210000;
+    var startCumBtc = cumSats / 1e8;
+    cumSats += eraIssuedSats;
+    var endCumBtc = cumSats / 1e8;
+    var subBtc = subsidySats / 1e8;
+    var dailyBtc = subBtc * 144;
+    var annualBtc = dailyBtc * 365;
+    var infPct = startCumBtc > 0 ? (annualBtc / startCumBtc) * 100 : 100;
+    eras.push({
+      era: e,
+      startBlock: startBlock,
+      startYear: startYear,
+      endYear: startYear + 4,
+      subBtc: subBtc,
+      dailyBtc: dailyBtc,
+      endCumBtc: endCumBtc,
+      pctOf21M: (endCumBtc / 21000000) * 100,
+      infPct: infPct
+    });
+    subsidySats = Math.floor(subsidySats / 2);
+  }
+
+  var slider = document.getElementById('eraSlider');
+  var svg = document.getElementById('supplySvg');
+
+  function renderCurve(selectedEra){
+    var shown = eras.slice(0, 10); // Show eras 1..10 clearly (2009..2049) + highlight if >10
+    var W = 960, H = 300, padL = 70, padR = 30, padT = 26, padB = 40;
+    var plotW = W - padL - padR, plotH = H - padT - padB;
+    function xOf(idx){ return padL + (idx / (shown.length - 1)) * plotW; }
+    function yOf(btc){ return padT + plotH - (btc / 21500000) * plotH; }
+
+    var html = '';
+    // Grid
+    [0, 5, 10, 15, 20].forEach(function(m){
+      var y = yOf(m * 1e6);
+      html += '<line x1="' + padL + '" y1="' + y.toFixed(1) + '" x2="' + (W-padR) + '" y2="' + y.toFixed(1) + '" stroke="#2A3045" stroke-dasharray="3,4"/>';
+      html += '<text x="' + (padL-10) + '" y="' + (y+4).toFixed(1) + '" text-anchor="end" fill="#8892A4" font-family="JetBrains Mono, monospace" font-size="11">' + m + 'M</text>';
+    });
+    // 21M cap line
+    var y21 = yOf(21000000);
+    html += '<line x1="' + padL + '" y1="' + y21.toFixed(1) + '" x2="' + (W-padR) + '" y2="' + y21.toFixed(1) + '" stroke="#EF4444" stroke-dasharray="6,4" stroke-width="1.5"/>';
+    html += '<text x="' + (W-padR) + '" y="' + (y21-6).toFixed(1) + '" text-anchor="end" fill="#EF4444" font-family="JetBrains Mono, monospace" font-size="11">21,000,000 BTC HARD CAP</text>';
+
+    var pts = shown.map(function(d, idx){ return xOf(idx).toFixed(1) + ',' + yOf(d.endCumBtc).toFixed(1); }).join(' ');
+    html += '<polygon points="' + padL + ',' + (padT+plotH) + ' ' + pts + ' ' + (W-padR) + ',' + (padT+plotH) + '" fill="rgba(245,158,11,0.14)"/>';
+    html += '<polyline points="' + pts + '" fill="none" stroke="#F59E0B" stroke-width="3"/>';
+
+    shown.forEach(function(d, idx){
+      var cx = xOf(idx), cy = yOf(d.endCumBtc);
+      var isSel = (d.era === selectedEra);
+      html += '<circle cx="' + cx.toFixed(1) + '" cy="' + cy.toFixed(1) + '" r="' + (isSel ? 8 : 4.5) + '" fill="' + (isSel ? '#22D3EE' : '#F59E0B') + '" stroke="#F0F2F8" stroke-width="' + (isSel ? 2.5 : 1.2) + '"/>';
+      html += '<text x="' + cx.toFixed(1) + '" y="' + (H-14) + '" text-anchor="middle" fill="' + (isSel ? '#22D3EE' : '#8892A4') + '" font-family="JetBrains Mono, monospace" font-size="11">E' + d.era + ' (' + d.startYear + ')</text>';
+    });
+    svg.innerHTML = html;
+  }
+
+  function updateEra(){
+    var e = Number(slider.value);
+    var d = eras[e - 1];
+    document.getElementById('eraLabel').textContent = 'Era ' + d.era + ' (~' + d.startYear + '–' + d.endYear + ')';
+    document.getElementById('stBlock').textContent = d.startBlock.toLocaleString('en-AU');
+    document.getElementById('stSub').textContent = d.subBtc < 0.0001 ? d.subBtc.toFixed(8) + ' BTC' : d.subBtc.toFixed(4) + ' BTC';
+    document.getElementById('stDaily').textContent = d.dailyBtc < 0.01 ? d.dailyBtc.toFixed(6) + ' BTC' : d.dailyBtc.toFixed(2) + ' BTC';
+    document.getElementById('stCum').textContent = Math.round(d.endCumBtc).toLocaleString('en-AU') + ' BTC';
+    document.getElementById('stPct').textContent = d.pctOf21M.toFixed(3) + '%';
+    document.getElementById('stInf').textContent = d.era === 1 ? 'Genesis Era' : d.infPct.toFixed(3) + '%';
+    renderCurve(e);
+  }
+  slider.addEventListener('input', updateEra);
+  updateEra();
+
+  // Converter logic
+  var pAud = document.getElementById('priceAud');
+  var pUsd = document.getElementById('priceUsd');
+  var inAud = document.getElementById('inAud');
+  var inUsd = document.getElementById('inUsd');
+  var inBtc = document.getElementById('inBtc');
+  var inSats = document.getElementById('inSats');
+  var summary = document.getElementById('convSummary');
+
+  function updateSummary(btc){
+    var sats = Math.round(btc * 1e8);
+    var aud = btc * (Number(pAud.value) || 1);
+    var usd = btc * (Number(pUsd.value) || 1);
+    var pctCap = (btc / 21000000) * 100;
+    summary.innerHTML =
+      '<h4 style="margin:0 0 6px;">Unit-Bias Check</h4>' +
+      '<p style="margin:0;color:var(--g2);font-size:14.5px;"><strong>A$' + aud.toLocaleString('en-AU', {maximumFractionDigits:2}) + '</strong> (US$' + usd.toLocaleString('en-AU', {maximumFractionDigits:2}) + ') equals <strong>' + btc.toFixed(8) + ' BTC</strong> — or <strong>' + sats.toLocaleString('en-AU') + ' satoshis</strong>. That represents <code>' + pctCap.toExponential(3) + '%</code> of all 21 million bitcoins that will ever exist.</p>';
+  }
+
+  function fromBtc(btc, skip){
+    var pa = Number(pAud.value) || 150000;
+    var pu = Number(pUsd.value) || 98000;
+    if (skip !== 'aud') inAud.value = (btc * pa).toFixed(2);
+    if (skip !== 'usd') inUsd.value = (btc * pu).toFixed(2);
+    if (skip !== 'btc') inBtc.value = btc.toFixed(8);
+    if (skip !== 'sats') inSats.value = Math.round(btc * 1e8);
+    updateSummary(btc);
+  }
+
+  inAud.addEventListener('input', function(){ fromBtc((Number(inAud.value)||0) / (Number(pAud.value)||1), 'aud'); });
+  inUsd.addEventListener('input', function(){ fromBtc((Number(inUsd.value)||0) / (Number(pUsd.value)||1), 'usd'); });
+  inBtc.addEventListener('input', function(){ fromBtc(Number(inBtc.value)||0, 'btc'); });
+  inSats.addEventListener('input', function(){ fromBtc((Number(inSats.value)||0) / 1e8, 'sats'); });
+  pAud.addEventListener('input', function(){ fromBtc((Number(inAud.value)||0) / (Number(pAud.value)||1), 'aud'); });
+  pUsd.addEventListener('input', function(){ fromBtc((Number(inAud.value)||0) / (Number(pAud.value)||1), 'aud'); });
+
+  fromBtc(500 / 150000, 'aud');
+})();
+</script>
+</body>
+</html>

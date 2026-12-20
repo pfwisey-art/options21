@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 09: 51% Attack & Selfish Mining Game Theory | Level 5 Topic Cards</title>
+<meta name="description" content="Why specialised silicon, coin devaluation, and economic full nodes defeat majority hashpower attacks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-08-game-theory-51-percent-attacks/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 09</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Game Theory · Card 09 of 10</div>
+  <h1><em>51% Attack & Selfish Mining Game Theory</em></h1>
+  <p class="lede">Why specialised silicon, coin devaluation, and economic full nodes defeat majority hashpower attacks.</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Game Theory</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>51% and Selfish Mining Game Theory analyses how Bitcoin's thermodynamic capex, specialised SHA-256 silicon, and validating economic nodes make attacking the chain financially self-destructive.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>Understanding the exact bounds of majority hashpower separates real protocol risks (shallow double-spend reorgs, temporary censorship) from impossible myths (stealing keys or inflating past 21M BTC).</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>In a 51% double-spend, an attacker mines a secret fork excluding their own exchange deposit while withdrawing off-chain assets, then broadcasts the heavier chain. In Eyal-Sirer selfish mining (&alpha; &gt; 25–33.3%), a cartel withholds blocks to orphan honest miners and capture excess share after the next difficulty retarget.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>At 750 EH/s network hashrate, assembling 51% (~383 EH/s of 15 J/TH ASICs) requires ~1.4 million rigs (~$9.5B hardware capex), ~5.7 GW of power substations (~$6B+ infra), and ~$345,000/hour in electricity at $0.06/kWh — all for a single visible reorg that crashes BTC and bricks the attacker's own silicon.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>Defending against double-spends costs receivers nothing except patience: waiting 6 confirmations (~60 minutes) reduces even a 30%-hashrate attacker's reorg probability below 0.5%, while exchanges scale confirmations dynamically for multi-million-dollar deposits.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>Residual edge case is an irrational, non-profit nation-state willing to burn $20B+ purely to disrupt Bitcoin. Recovery path: economic nodes enforce confirmation freezes, monitor reorgs, and retain the ultimate backstop of an emergency PoW algorithm change.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>A 51% reorg or selfish-mining orphan spike is 100% publicly visible on-chain and across global P2P block-monitoring dashboards within minutes, making covert sustained execution impossible.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>Intentional double-spend fraud against an exchange is a serious criminal offence (fraud / cybercrime) in both Australia (Criminal Code Act 1995) and the US (CFAA / wire fraud), regardless of blockchain finality.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Apply this framework when setting confirmation thresholds for merchants, OTC desks, or custodians (1–2 confirms for small retail, 6+ for large settlement, 12+ for multi-million-dollar OTC). Never accept 0-conf for irreversible high-value transfers.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Open the Level 5 51% Attack Simulator, enter 750 EH/s network hashrate, 15 J/TH efficiency, $20/TH capex, and $0.06/kWh power, and compare the attacker's total capex + hourly burn against their honest-mining annual revenue.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="08-grid-demand-response.html"><small>Previous Card</small>&larr; Card 08: Grid Demand-Response & Stranded-Energy Mining</a>
+    <a class="next" href="10-security-budget-fee-market.html"><small>Next Card</small>Card 10: Security Budget & Long-Term Fee Market &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

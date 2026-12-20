@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card 12: Self-Hosted Node Analytics (Electrs / Fulcrum + Python) | Level 7 Topic Cards · Options21</title>
+<meta name="description" content="Running Bitcoin Core with txindex=1, Electrs/Fulcrum, and Python to compute sovereign on-chain metrics locally.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="index.html">All 12 Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 12</span>
+  </div>
+  <div class="kicker">10-Point Topic Card 12 of 12 · Category: Engineering</div>
+  <h1><em>Self-Hosted Node Analytics (Electrs / Fulcrum + Python)</em></h1>
+  <p class="lede">Running Bitcoin Core with txindex=1, Electrs/Fulcrum, and Python to compute sovereign on-chain metrics locally.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Engineering</span>
+    <span>Australia + US Regulatory Contrast</span>
+    <span>Practice Exercise Included</span>
+  </div>
+
+  <div class="tp-grid">
+    <article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">1</span><h3>What It Is in One Sentence</h3></div>
+      <p>Self-hosted node analytics pairs a locally validated Bitcoin Core full node (txindex=1) with an Electrum indexer (Electrs or Fulcrum) and Python scripts to compute UTXO and block metrics directly without relying on third-party APIs.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">2</span><h3>Why It Exists</h3></div>
+      <p>Third-party platforms impose rate limits, monthly fees, data-redistribution bans, and opaque methodology changes. Running your own node delivers 100% auditability, zero API quotas, complete query privacy, and direct verification of Bitcoin's monetary rules.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">3</span><h3>How It Works Mechanically End to End</h3></div>
+      <p>Install Bitcoin Core with server=1 and txindex=1 on a 2 TB NVMe SSD (~700 GB chain data), layer Fulcrum (~110 GB RocksDB) or Electrs (~60 GB) for fast address/scripthash lookups, and connect Python via JSON-RPC (127.0.0.1:8332) or dumptxoutset snapshots to join block heights with daily BTC/USD CSVs and calculate Realised Cap, SOPR, CDD, and URPD locally.</p>
+    </article><article class="tp-point tp-ex">
+      <div class="tp-head"><span class="tp-idx">4</span><h3>Worked Example with Realistic Historical Bitcoin Cycle Numbers</h3></div>
+      <p>On a A$450 refurbished 16 GB RAM / 2 TB NVMe mini-PC in Perth, initial Bitcoin Core sync takes ~18–24 hours, Fulcrum indexing takes ~12–16 hours, a full dumptxoutset Realised Cap + URPD pass takes ~4–8 minutes in optimised Python/Rust, and daily incremental 144-block updates run in under 2 seconds.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">5</span><h3>Costs, Fees & Friction</h3></div>
+      <p>One-time hardware cost: ~A$350–$500 (mini-PC + 2 TB NVMe SSD). Ongoing electricity: ~10–15 W (~A$3–$5/month at WA Synergy tariffs). Zero recurring SaaS subscriptions, zero API keys, and zero rate limits.</p>
+    </article><article class="tp-point tp-warn">
+      <div class="tp-head"><span class="tp-idx">6</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+      <p>Failure modes: (1) Disk exhaustion on 1 TB drives (always start with 2 TB NVMe in 2026); (2) Unclean power shutdown corrupting LevelDB/RocksDB index (mitigate with a small UPS and graceful systemd stop); (3) Exposing RPC port 8332 to the public internet (always bind strictly to 127.0.0.1 and use cookie auth). Recovery: reindex or restore from verified snapshot.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">7</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+      <p>Gold standard for privacy: querying your own local node over localhost or Tor means zero IP leakage, zero third-party knowledge of which addresses or UTXOs you inspect, and zero wallet-balance surveillance.</p>
+    </article><article class="tp-point tp-au">
+      <div class="tp-head"><span class="tp-idx">8</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+      <p>Running a passive validating Bitcoin node and local analytics scripts is 100% legal and unregulated in both Australia and the US — it is non-custodial software reading public data. (Operating a commercial paid data-advisory service on top of it remains subject to standard ASIC/AFSL or SEC rules.)</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">9</span><h3>When to Use and When Not To</h3></div>
+      <p>Use a self-hosted node whenever you want sovereign verification, custom Python backtests, zero-cost URPD/Realised Cap/CDD calculation, or private wallet broadcasting. Do NOT try to rebuild commercial exchange-wallet clustering from scratch alone — pair your node with Checkonchain or BGeometrics for labelled exchange flows.</p>
+    </article><article class="tp-point tp-lab">
+      <div class="tp-head"><span class="tp-idx">10</span><h3>Required Practice Exercise</h3></div>
+      <p>Download and run scripts/onchain_dashboard_starter.py --demo from the Assessment page, inspect its Bitcoin Core RPC connector functions, and review how it scores the 10-metric composite dashboard.</p>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a href="11-entity-adjusted-clustering.html"><small>← Previous</small><strong>Card 11: Entity-Adjusted Clustering & Heuristics</strong></a>
+    <a class="next" href="../tools/onchain-cycle-dashboard.html"><small>Next →</small><strong>Tool 01: Cycle Dashboard</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · 10-Point Topic Cards · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

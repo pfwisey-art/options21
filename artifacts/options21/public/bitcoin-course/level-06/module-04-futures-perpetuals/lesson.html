@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 04: Futures &amp; Perpetual Swaps — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html" class="active">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Module 04</div>
+<div class="kicker">Level 6 · Module 04 · Linear &amp; Inverse Futures, Perps &amp; Basis</div>
+<h1>Futures &amp; <em>Perpetual Swaps</em></h1>
+<p class="lede">Bitcoin derivatives volume routinely dwarfs spot volume. Mastering dated futures term structure, 8-hour perpetual funding mechanics, the institutional cash-and-carry basis trade, and liquidation cascades is essential whether you trade derivatives directly or simply read them as market-sentiment gauges.</p>
+<div class="meta">
+  <span class="accent">7 Modules · Module 04</span>
+  <span>Reading Time: 18 min</span>
+  <span>Derivatives: CME · Perps · Basis · Margin/ADL</span>
+</div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Contrast dated quarterly futures (contango and backwardation) against roll-free perpetual swaps.</li>
+    <li>Compute 8-hour perpetual funding payments and annualised carry drag in Perth (AWST) settlement windows.</li>
+    <li>Construct and risk-manage an annualised cash-and-carry basis trade across CME or Deribit.</li>
+    <li>Trace initial margin, maintenance margin, liquidation cascades, insurance funds, and offshore Auto-Deleveraging (ADL).</li>
+  </ul>
+</div>
+
+<section class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap">
+    <span><strong>Narrated Explainer:</strong> Futures and Perpetual Swaps (720p · en-AU-WilliamNeural)</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read Video Transcript</summary>
+    <p>In Module 4 we cover Bitcoin futures term structure, how 8-hour perpetual funding transfers directly between longs and shorts at 8 AM, 4 PM, and midnight Perth time, how the cash-and-carry basis trade captures contango yield, and how margin breaches trigger liquidation cascades and Auto-Deleveraging.</p>
+  </details>
+</section>
+<h2>1. Dated Futures vs Perpetual Swaps</h2>
+<p>A <strong>dated Bitcoin future</strong> (such as CME's standard 5 BTC contract, Micro 0.1 BTC contract, or Deribit's quarterly futures) obligates buyer and seller to settle at a fixed expiry date (e.g., the last Friday of March, June, September, or December). Because traders will pay a premium for leveraged upside in bull markets, dated futures normally trade above spot — a state called <strong>contango</strong>. The dollar difference (<code>Future - Spot</code>) is the <strong>basis</strong>, which mathematically converges to zero at expiry. During severe bear panics, futures can dip below spot (<strong>backwardation</strong>).</p>
+<p>A <strong>perpetual swap ("perp")</strong> has no expiry date. Invented by crypto-native exchanges in 2016, it keeps its price tethered to a composite spot index through a periodic peer-to-peer payment called the <strong>funding rate</strong>.</p>
+
+<figure>
+  <img src="diagrams/diag-01.png" alt="Dated Futures Term Structure (Contango vs Backwardation) vs Perpetual Swap Spot Anchor.">
+  <figcaption>
+    <span><strong>Figure 1:</strong> Dated Futures Term Structure (Contango vs Backwardation) vs Perpetual Swap Spot Anchor.</span>
+    <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>2. 8-Hour Funding Rate Mechanics</h2>
+<p>On most major global venues, perpetual funding settles every <strong>8 hours</strong> — at <strong>00:00, 08:00, and 16:00 UTC</strong> (which is <strong>08:00, 16:00, and 00:00 AWST in Perth</strong>). The exchange does not collect funding; it transfers directly between opposing traders:</p>
+<ul>
+  <li><strong>Positive Funding (Perp &gt; Spot):</strong> Longs pay shorts. A typical baseline rate of <code>+0.01%</code> per 8 hours equals <code>0.03%/day</code> or <strong>~10.95% annualised</strong>. In euphoric rallies, funding can spike to <code>+0.05%–0.10%/8h</code> (55%–110% annualised), bleeding passive leveraged longs rapidly.</li>
+  <li><strong>Negative Funding (Perp &lt; Spot):</strong> Shorts pay longs, rewarding contrarian longs who provide liquidity during capitulation sell-offs.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/diag-02.png" alt="8-Hour Perpetual Swap Funding Rate Loop & Perth (AWST) Settlement Timestamps.">
+  <figcaption>
+    <span><strong>Figure 2:</strong> 8-Hour Perpetual Swap Funding Rate Loop & Perth (AWST) Settlement Timestamps.</span>
+    <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>3. The Annualised Cash-and-Carry Basis Trade</h2>
+<p>One of institutional Bitcoin's cleanest market-neutral strategies is the <strong>cash-and-carry basis trade</strong>: simultaneously buy 1.0 BTC in the spot market and sell short 1.0 BTC of a dated quarterly future trading in contango. Because your net directional delta is <strong>0.00 BTC</strong>, you lock in the futures premium at expiry regardless of whether Bitcoin rallies to $150,000 or falls to $50,000.</p>
+<pre><code>Annualised Gross Basis (%) = ((Future - Spot) / Spot) × (365 / Days_to_Expiry) × 100
+Example: Spot = $95,000 | 90-Day Future = $97,850
+Gross Basis = $2,850 (+3.00%) → Annualised = 3.00% × (365 / 90) = 12.17% p.a.</code></pre>
+<p>Never confuse cash-and-carry with "risk-free." If you hold spot BTC in custody and short a USD-margined CME future, a sudden +40% Bitcoin rally generates an immediate <strong>cash variation margin call</strong> on your short future before expiry. You must maintain a dedicated USD liquidity buffer (or use regulated cross-margining) to survive mark-to-market swings.</p>
+
+<figure>
+  <img src="diagrams/diag-03.png" alt="Cash-and-Carry Basis Trade Architecture: Locking In Contango Yield & Managing Variation Margin Risk.">
+  <figcaption>
+    <span><strong>Figure 3:</strong> Cash-and-Carry Basis Trade Architecture: Locking In Contango Yield & Managing Variation Margin Risk.</span>
+    <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>4. CME Regulated Futures vs Offshore Perps: Margin &amp; ADL Cascades</h2>
+<p>Leverage is a double-edged sword. On offshore perpetual exchanges offering 20×–100× leverage, a routine 4%–8% Bitcoin swing wipes out Initial Margin (IM) down to Maintenance Margin (MM), handing the position to the liquidation engine. Forced market sells push price lower, triggering the next tier of stops in a <strong>liquidation cascade</strong>. If the exchange's <strong>Insurance Fund</strong> cannot cover bankrupt accounts, offshore venues invoke <strong>Auto-Deleveraging (ADL)</strong> — forcibly closing the most profitable opposing traders to balance the books.</p>
+<p>By contrast, <strong>CME Bitcoin Futures</strong> operate through CFTC-regulated Futures Commission Merchants (FCMs) and CME Clearing, enforcing conservative ~35–45% initial margin (effectively 2–3× max leverage) and eliminating offshore ADL risk.</p>
+
+<figure>
+  <img src="diagrams/diag-04.png" alt="Margin, Maintenance Breach, Liquidation Cascade, Insurance Fund & Auto-Deleveraging (ADL) Waterfall.">
+  <figcaption>
+    <span><strong>Figure 4:</strong> Margin, Maintenance Breach, Liquidation Cascade, Insurance Fund & Auto-Deleveraging (ADL) Waterfall.</span>
+    <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<blockquote class="callout au"><p><strong>Australian Regulatory Note:</strong> ASIC enforces strict retail client leverage limits and product intervention rules on CFDs and retail crypto derivatives. Offshore unregulated perpetual venues may restrict Australian residents. Always verify current ASIC and AFSL product disclosures before trading leveraged derivatives.</p></blockquote>
+
+<div class="resources">
+  <a href="../tools/cash-and-carry-basis-calculator.html"><small>Interactive Tool</small>Cash-and-Carry Basis Calculator →</a>
+  <a href="../cards/06-perpetual-swaps-funding-rates.html"><small>Topic Card 06</small>Perpetual Swaps &amp; Funding Rates →</a>
+  <a href="../cards/07-cash-and-carry-basis-trade.html"><small>Topic Card 07</small>Cash-and-Carry Basis Trade →</a>
+  <a href="slides.pptx" download><small>Slide Deck</small>Download Module 04 Slides (.pptx)</a>
+</div>
+<nav class="pager" aria-label="Module Navigation"><a href="../module-03-trading-basics/lesson.html"><small>Previous Module</small>Module 03: Trading Basics & Market Microstructure</a><a class="next" href="../module-05-bitcoin-options/lesson.html"><small>Next Module</small>Module 05: Bitcoin Options on Deribit & CME →</a></nav>
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

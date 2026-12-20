@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 05: Dealer &amp; Market-Maker Positioning — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Gamma exposure (GEX), vanna, charm, expiry pinning, gamma squeezes, and IBIT options flows.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 05</span>
+  </div>
+  <div class="kicker">Level 10 · Module 05 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 05: <em>Dealer &amp; Market-Maker Positioning</em></h1>
+  <p class="lede">Gamma exposure (GEX), vanna, charm, expiry pinning, gamma squeezes, and IBIT options flows.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 05 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 05: Dealer &amp; Market-Maker Positioning</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 05 Video Transcript</summary>
+      <p>Module Five: Dealer and Market-Maker Positioning. Options dealers stay delta-neutral by hedging continuously in futures and spot. Positive dealer gamma dampens volatility and pins price near major open-interest strikes; negative dealer gamma forces dealers to chase every move, creating explosive gamma squeezes. Second-order Greeks — vanna and charm — drive post-event vol-crush rallies and Friday expiry pins across both Deribit and US IBIT options.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Distinguish Positive Dealer Gamma (+GEX) pinning regimes from Negative Dealer Gamma (−GEX) volatility-amplification regimes.</li>
+      <li>Read a strike-by-strike GEX profile to locate the Gamma Flip boundary, Call Wall resistance, and downside Put Acceleration pocket.</li>
+      <li>Explain how Vanna (∂Delta/∂IV) drives post-event volatility-crush rallies and how Charm (∂Delta/∂Time) governs Friday expiry pinning and post-expiry unclenching.</li>
+      <li>Trace how US-listed IBIT options flows spill over into 24/7 Deribit, CME, and spot Bitcoin books through cross-market dealers.</li>
+    </ul>
+  </div>
+
+  <h2>1. Dealer Delta-Hedging Feedback Loops (+GEX vs −GEX)</h2>
+  <p>Options market makers (Jane Street, Citadel Securities, DRW, Wintermute, QCP) do not run directional bets on Bitcoin. They earn the bid-ask spread and manage inventory by keeping their aggregate book <strong>delta-neutral</strong> through continuous hedging in CME futures, perpetuals, and spot. Because an option's delta changes as spot moves (its <strong>Gamma</strong>), the sign of the dealer community's net gamma determines whether dealer hedging stabilises or destabilises the entire Bitcoin market.</p>
+  <p>When customers <em>sell</em> options to dealers (for instance, institutional call overwriting on Deribit or IBIT covered-call ETFs), dealers are <strong>Long Gamma (+GEX)</strong>. As spot rises, dealers' delta becomes too long, so they mechanically <em>sell</em> futures into the rally; as spot falls, they mechanically <em>buy</em> futures into the dip. Positive GEX acts like a shock absorber, compressing intraday ranges and pinning price near high open-interest strikes.</p>
+  <p>Conversely, when funds and retail traders aggressively <em>buy</em> upside calls or downside puts, dealers become <strong>Short Gamma (−GEX)</strong>. Now, as spot rises, dealers must <em>buy</em> more futures to stay hedged; as spot falls, they must <em>sell</em> futures into the decline. Negative GEX creates a self-reinforcing positive feedback loop — the mechanical engine behind vertical gamma squeezes and air-pocket sell-offs.</p>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Positive Dealer Gamma (+GEX) Pinning vs Negative Dealer Gamma (−GEX) Trend Amplification feedback loops.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Positive Dealer Gamma (+GEX) Pinning vs Negative Dealer Gamma (−GEX) Trend Amplification feedback loops.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Reading Strike-by-Strike GEX &amp; the Gamma Flip Level</h2>
+  <p>Mapping estimated dealer gamma exposure across strikes produces three critical tactical landmarks:</p>
+  <ul>
+    <li><strong>The Gamma Flip Level:</strong> The price threshold where aggregate dealer positioning switches from +GEX to −GEX. Above the flip, dips tend to be absorbed; below the flip, realised volatility expands sharply.</li>
+    <li><strong>The Call Wall:</strong> The strike with the largest concentration of positive call gamma (e.g. $100,000 round-number strikes). Approaching a massive Call Wall pre-expiry often produces sluggish, grinding resistance as dealers sell futures against every tick higher.</li>
+    <li><strong>The Put Acceleration Zone:</strong> Deep downside strikes where dealers are short customer puts (−GEX). Breaking into this zone triggers mechanical dealer selling that accelerates drawdowns.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Strike-by-Strike Net Dealer GEX Profile highlighting the Gamma Flip, $100k Call Wall, and downside Put Acceleration zone.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Strike-by-Strike Net Dealer GEX Profile highlighting the Gamma Flip, $100k Call Wall, and downside Put Acceleration zone.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. Second-Order Greeks: Vanna &amp; Charm</h2>
+  <p>Gamma explains hedging reactions to <em>spot</em> changes, but two second-order Greeks explain why Bitcoin often drifts relentlessly even on quiet news days:</p>
+  <p><strong>Vanna (<code>∂Delta / ∂IV</code>)</strong> measures how option delta shifts when implied volatility changes. Ahead of a high-stakes FOMC meeting, traders buy OTM puts and dealers hedge by shorting futures. The moment the event passes without disaster, DVOL crushes from 68% to 56%. OTM put deltas collapse toward zero, leaving dealers over-short futures. Their mechanical buyback creates a steady, grinding <strong>vanna rally</strong>.</p>
+  <p><strong>Charm (<code>∂Delta / ∂Time</code>)</strong> measures delta decay as expiry approaches. During the final 48 hours before Deribit's Friday 08:00 UTC quarterly expiry (16:00 AWST) or US IBIT Friday 16:00 ET expiry, OTM option deltas bleed rapidly toward zero while ITM deltas snap toward ±1.0. Charm tightens expiry pins — and once the contracts settle and hedges roll off, the market frequently experiences a clean <strong>post-expiry unclench</strong> on Monday–Tuesday.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="Second-Order Greeks: Vanna post-event vol-crush buying and Charm pre-expiry pinning mechanics.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> Second-Order Greeks: Vanna post-event vol-crush buying and Charm pre-expiry pinning mechanics.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Dual-Surface Spillover: US IBIT Options &amp; Deribit</h2>
+  <p>Since the launch and rapid scaling of US-listed options on BlackRock's IBIT, Bitcoin no longer has a single options surface. Cross-market dealers now quote simultaneously on OCC-cleared US equity options (IBIT) and 24/7 inverse crypto options (Deribit), arbitraging volatility spreads between the two and delta-hedging net residual exposure across CME futures and spot. For professional traders, this means heavy Wall Street call-buying or covered-call overwriting in IBIT during New York hours transmits directly into 24/7 Bitcoin spot price action.</p>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="Dual-Surface Spillover showing how cross-market dealers transmit US IBIT options flows into Deribit, CME, and 24/7 spot.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> Dual-Surface Spillover showing how cross-market dealers transmit US IBIT options flows into Deribit, CME, and 24/7 spot.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> It is Thursday evening before a major quarterly Deribit expiry. Spot is $98,200, sitting just below a massive +$45M positive-GEX Call Wall at $100,000, while Gamma Flip sits at $92,500. A trader wants to buy a 1-hour breakout at $99,100 with a tight 0.8% stop. Critique this setup.</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>Poor expectancy. Into a heavy +GEX Call Wall within 24 hours of expiry, dealer delta-hedging and charm flows actively sell every rally approaching $100,000, compressing intraday ranges and repeatedly stopping out tight breakout longs. A professional desk either fades strength into $99.5k–$100k with defined risk, or waits until AFTER Friday 08:00 UTC expiry when the Call Wall gamma rolls off and price can unclench cleanly.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-04-bitcoin-options-surface/lesson.html"><small>← Previous Module</small>Module 04: The Bitcoin Options Surface</a>
+    <a class="next" href="../module-06-etf-flows-ap-custodians/lesson.html"><small>Next Module →</small>Module 06: ETF Flows, Authorised Participants &amp; Custodians</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

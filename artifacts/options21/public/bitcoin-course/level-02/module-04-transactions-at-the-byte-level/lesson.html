@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Transactions at the Byte Level | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="The UTXO model, SegWit wire format, Script stack execution, weight units and vBytes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 4</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 4 of 9</div>
+  <h1>Module 4: <em>Transactions at the Byte Level</em></h1>
+  <p class="lede">The UTXO model, SegWit wire format, Script stack execution, weight units and vBytes</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Explain the UTXO model, change outputs and how the fee is implied rather than written.</li>
+    <li>Decode a raw legacy transaction byte by byte, including the genesis coinbase.</li>
+    <li>Describe the SegWit serialisation and why TXIDs exclude witness data.</li>
+    <li>Trace P2PKH Script execution on the stack and compute weight units and vsize.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-segwit-tx-wire-format.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 4: Transactions at the Byte Level</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 4: Transactions at the Byte Level. In this module we explore UTXOs, SegWit Wire Format, Weight Units &amp; Bitcoin Script. On the wire, a SegWit transaction carries a 4-byte version, a 0x00 marker and 0x01 flag, input and output vectors, a segregated witness stack, and a 4-byte locktime. Crucially, the transaction ID hashes only the non-witness bytes, permanently eliminating third-party signature malleability. Bitcoin does not store account balances. Its global state is the Unspent Transaction Output set. Every transaction consumes entire existing UTXOs as inputs and creates fresh UTXOs as outputs, with the miner fee paid implicitly as total inputs minus total outputs. Spending conditions are enforced by Bitcoin Script, an intentionally non-Turing-complete stack language with no loops. In a P2PKH spend, the unlocking script pushes a signature and public key, then OP_DUP, OP_HASH160, OP_EQUALVERIFY, and OP_CHECKSIG confirm ownership. SegWit replaced the legacy one-megabyte block limit with a four-million weight-unit limit. Non-witness bytes count as four weight units each, while witness bytes count as one weight unit, giving witness-heavy spends a 75 percent fee discount per byte. To recap the key takeaways: UTXOs are atomic: inputs are spent in full, with excess returned as change. Miner Fee = Sum(Inputs) - Sum(Outputs) — never explicitly serialized. TXID excludes witness data, fixing transaction malleability for Layer 2. Bitcoin Script is stack-based and loop-free to prevent node DoS.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 4 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/address-script-decoder.html">Interactive Tool: Address &amp; Script Decoder</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>4.1 The UTXO Model</h2>
+<p>Bitcoin does not keep account balances. It tracks <strong>unspent transaction outputs (UTXOs)</strong>: discrete chunks of value, each locked by a script and each spendable only once. A transaction consumes one or more existing UTXOs as <strong>inputs</strong> and creates new <strong>outputs</strong>. An input names the output it spends by <strong>TXID</strong> and <strong>output index</strong> (together called an <em>outpoint</em>) and supplies unlocking data proving the spender is authorised.</p>
+<p>Two conservation rules follow. First, each input is spent in full; if you want to pay less than the UTXO, the wallet creates a <strong>change</strong> output back to you. Second, the inputs must be worth at least as much as the outputs. The difference is the <strong>fee</strong>, which is never written explicitly in the transaction:</p>
+<pre><code>fee = Σ(input values) − Σ(output values)</code></pre>
+<figure><img src="diagrams/02-utxo-conservation-model.png" alt="UTXO model showing inputs consumed and outputs created with change and fee"><figcaption><span>Figure 4.2 — UTXO conservation: inputs are consumed whole, outputs are created, and the difference is the fee.</span><a href="diagrams/02-utxo-conservation-model.svg">Open SVG</a></figcaption></figure>
+
+<h2>4.2 Anatomy of a Transaction</h2>
+<table>
+<thead><tr><th>Field</th><th>Size</th><th>Meaning</th></tr></thead>
+<tbody>
+<tr><td>version</td><td>4 bytes</td><td>Transaction version (1 or 2; v2 enables relative timelocks)</td></tr>
+<tr><td>marker, flag</td><td>2 bytes</td><td>SegWit only: <code>0x00 0x01</code></td></tr>
+<tr><td>input count</td><td>CompactSize</td><td>Number of inputs</td></tr>
+<tr><td>inputs</td><td>variable</td><td>Each: previous TXID (32 bytes, little-endian), output index (4), scriptSig length, scriptSig, sequence (4)</td></tr>
+<tr><td>output count</td><td>CompactSize</td><td>Number of outputs</td></tr>
+<tr><td>outputs</td><td>variable</td><td>Each: value in satoshis (8 bytes, little-endian), scriptPubKey length, scriptPubKey</td></tr>
+<tr><td>witness</td><td>variable</td><td>SegWit only: for each input, a stack of witness items</td></tr>
+<tr><td>locktime</td><td>4 bytes</td><td>Earliest block height or time at which the transaction may be mined (if any sequence is below 0xffffffff)</td></tr>
+</tbody>
+</table>
+<p><strong>CompactSize</strong> is Bitcoin's variable-length integer: values below 253 take one byte; larger values use a prefix byte (<code>0xfd</code>, <code>0xfe</code>, <code>0xff</code>) followed by 2, 4 or 8 bytes. Multi-byte integers are <strong>little-endian</strong>, least significant byte first.</p>
+
+<h3>Worked Example 4.1 — Decoding the Genesis Coinbase Transaction</h3>
+<div class="check-box">
+<p>The first transaction ever mined is the genesis block's coinbase. It is a legacy (non-SegWit) transaction of 204 bytes:</p>
+<pre><code>01000000                                                          version 1
+01                                                                1 input
+0000000000000000000000000000000000000000000000000000000000000000  prev TXID (all zeros)
+ffffffff                                                          prev index 0xffffffff
+4d                                                                scriptSig length 77
+04ffff001d0104455468652054696d65732030332f4a616e2f323030392043
+68616e63656c6c6f72206f6e206272696e6b206f66207365636f6e64206261
+696c6f757420666f722062616e6b73                                     scriptSig
+ffffffff                                                          sequence
+01                                                                1 output
+00f2052a01000000                                                  value 5,000,000,000 sat (50 BTC)
+43                                                                scriptPubKey length 67
+4104678afdb0fe5548271967f1a67130b7105cd6a828e03909a67962e0ea1f61
+deb649f6bc3f4cef38c4f35504e51ec112de5c384df7ba0b8d578a4c702b6bf
+11d5fac                                                           P2PK: push 65-byte key, OP_CHECKSIG
+00000000                                                          locktime 0</code></pre>
+<p>Reading the value: <code>00f2052a01000000</code> reversed is <code>0x000000012a05f200</code> = 5,000,000,000 satoshis. The scriptSig ends with the ASCII text <em>"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"</em>. The output is <strong>P2PK</strong>: <code>0x41</code> pushes the 65-byte uncompressed key, and <code>0xac</code> is <code>OP_CHECKSIG</code>. Coinbase inputs spend nothing, so they reference a null outpoint. HASH256 of these 204 bytes, shown reversed, is the TXID <code>4a5e1e4b…fdeda33b</code>.</p>
+</div>
+
+<h2>4.3 The SegWit Wire Format</h2>
+<p>Segregated Witness (BIP 141, 2017) moved signatures and scripts out of the part of the transaction that determines its TXID. A SegWit transaction inserts the marker <code>0x00</code> and flag <code>0x01</code> after the version, and appends a witness section before the locktime. Old nodes that do not understand SegWit would read the marker as a zero input count, so the flag tells upgraded nodes that witness data follows. TXIDs are computed over the transaction <em>without</em> marker, flag and witness; the <strong>wTXID</strong> hashes the full serialisation and is used in the witness commitment.</p>
+<figure><img src="diagrams/01-segwit-tx-wire-format.png" alt="Byte layout of a SegWit transaction with marker, flag and witness"><figcaption><span>Figure 4.1 — SegWit serialisation: marker and flag, inputs and outputs, then the witness stacks, then locktime.</span><a href="diagrams/01-segwit-tx-wire-format.svg">Open SVG</a></figcaption></figure>
+<blockquote class="callout key"><strong>Why this fixed malleability.</strong> Before SegWit, a third party could alter the encoding of a signature in the scriptSig, changing the TXID without invalidating the transaction. Because the TXID now excludes witness data, second-layer protocols such as the Lightning Network can safely refer to unconfirmed transactions by TXID.</blockquote>
+
+<h2>4.4 Bitcoin Script and Stack Execution</h2>
+<p><strong>Bitcoin Script</strong> is a small stack-based language. The unlocking script (scriptSig, or witness items) is executed first, then the locking script (scriptPubKey); the spend is valid if the stack ends with a single true value. Script has no loops and a limited set of opcodes, which makes execution predictable and prevents denial-of-service attacks on nodes. SegWit v0 and Taproot scripts are also bounded by size and operation limits.</p>
+<figure><img src="diagrams/03-p2pkh-script-stack.png" alt="Step-by-step stack execution of a P2PKH spend"><figcaption><span>Figure 4.3 — Stack execution of a P2PKH spend, from pushing the signature to the final OP_CHECKSIG result.</span><a href="diagrams/03-p2pkh-script-stack.svg">Open SVG</a></figcaption></figure>
+<h3>Worked Example 4.2 — A P2PKH Spend on the Stack</h3>
+<div class="check-box">
+<pre><code>scriptSig:    &lt;signature&gt; &lt;pubkey&gt;
+scriptPubKey: OP_DUP OP_HASH160 &lt;pubKeyHash&gt; OP_EQUALVERIFY OP_CHECKSIG
+
+Step  Operation        Stack (top on the right)
+1     push signature   [sig]
+2     push pubkey      [sig, pubkey]
+3     OP_DUP           [sig, pubkey, pubkey]
+4     OP_HASH160       [sig, pubkey, HASH160(pubkey)]
+5     push pubKeyHash  [sig, pubkey, HASH160(pubkey), pubKeyHash]
+6     OP_EQUALVERIFY   [sig, pubkey]        (fails unless the hashes match)
+7     OP_CHECKSIG      [true]               (checks signature against pubkey)</code></pre>
+<p>Step 6 proves the spender supplied the public key that the output committed to; step 7 proves the spender controls the matching private key and authorised this transaction.</p>
+</div>
+
+<h2>4.5 Weight Units and Virtual Bytes</h2>
+<p>Since SegWit, block space is measured in <strong>weight units (WU)</strong>, with a maximum of <strong>4,000,000 WU</strong> per block:</p>
+<pre><code>weight = 4 × (bytes of the transaction without witness) + 1 × (witness bytes)
+vsize (vB) = ceil(weight / 4)</code></pre>
+<p>Witness bytes therefore cost a quarter as much as other bytes. This is the "witness discount" that makes SegWit and Taproot spends cheaper. Fees are quoted in satoshis per virtual byte (sat/vB). For legacy transactions, every byte counts four times, so vsize equals byte size.</p>
+<figure><img src="diagrams/04-segwit-weight-units.png" alt="Weight unit calculation showing the witness discount"><figcaption><span>Figure 4.4 — Weight units: non-witness bytes weigh 4 WU, witness bytes weigh 1 WU.</span><a href="diagrams/04-segwit-weight-units.svg">Open SVG</a></figcaption></figure>
+<h3>Worked Example 4.3 — Computing vsize</h3>
+<div class="check-box">
+<p>Suppose a SegWit transaction serialises to 222 bytes in total, of which 109 bytes are marker, flag and witness, leaving 113 non-witness bytes.</p>
+<pre><code>non-witness (base) size = 113 bytes
+witness size            = 109 bytes
+weight = 113 × 4 + 109 × 1 = 452 + 109 = 561 WU
+vsize  = ceil(561 / 4) = ceil(140.25) = 141 vB
+fee at 12 sat/vB = 141 × 12 = 1,692 sat</code></pre>
+<p>The genesis coinbase, being legacy and 204 bytes, has weight 816 WU and vsize 204 vB. Always round vsize <em>up</em> to a whole virtual byte.</p>
+</div>
+
+<h2>4.6 Transaction IDs, Byte Order and Explorers</h2>
+<p>TXIDs are HASH256 of the non-witness serialisation. Internally, and inside the previous-output field of later transactions, the 32 bytes are stored in that natural order. Block explorers display them reversed, which is why the genesis coinbase TXID appears as <code>4a5e1e4b…fdeda33b</code> while the raw bytes begin <code>3ba3edfd…</code>. Module 6 explains the same convention for block hashes. When copying a TXID between tools, check which byte order each tool expects.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>UTXOs are atomic: inputs are spent in full, with excess returned as change.</li>
+    <li>Miner Fee = Sum(Inputs) - Sum(Outputs) — never explicitly serialized.</li>
+    <li>TXID excludes witness data, fixing transaction malleability for Layer 2.</li>
+    <li>Bitcoin Script is stack-based and loop-free to prevent node DoS.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-03-addresses/lesson.html"><small>&larr; Previous Module</small>Module 3: Bitcoin Addresses</a>
+    <a class="next" href="../module-05-merkle-trees/lesson.html"><small>Next Module &rarr;</small>Module 5: Merkle Trees and SPV Proofs</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

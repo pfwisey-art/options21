@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/>
+    </marker>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+  <rect width="1280" height="6" fill="#F59E0B"/>
+  <text x="56" y="46" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE" letter-spacing="1.4">MODULE 04 · FIGURE 2</text>
+  <text x="56" y="88" font-family="DejaVu Serif, Georgia, serif" font-size="34" font-weight="bold" fill="#F0F2F8">Taproot (BIP341): Key-Path Spend vs MAST Script-Path Spend</text>
+  <text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#BCC5D6">Pay-to-Taproot commits to both an internal public key AND a Merkle tree of fallback spending scripts.</text>
+  <line x1="56" y1="136" x2="1224" y2="136" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="420" y="160" width="440" height="105" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+<rect x="420" y="160" width="440" height="6" rx="3" fill="#F59E0B"/>
+<rect x="734" y="174" width="112" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+<text x="790" y="189" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F59E0B">BIP341</text>
+<text x="438" y="194" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Taproot Output Key: Q = P + H(P || MerkleRoot)*G</text>
+<text x="438" y="220" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Single 32-byte x-only pubkey on-chain (bc1p... address)</text><line x1="520" y1="265" x2="300" y2="330" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arr-green)"/><text x="340" y="298" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#22C55E">Cooperative (99% of spends)</text><line x1="760" y1="265" x2="980" y2="330" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arr-teal)"/><text x="930" y="298" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#22D3EE">Unilateral / Fallback</text><rect x="56" y="335" width="530" height="285" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+<rect x="56" y="335" width="530" height="6" rx="3" fill="#22C55E"/>
+<rect x="460" y="349" width="112" height="22" rx="11" fill="#1C2235" stroke="#22C55E" stroke-width="1"/>
+<text x="516" y="364" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22C55E">COOPERATIVE</text>
+<text x="74" y="369" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Key-Path Spend (Fast, Cheap, Private)</text>
+<text x="74" y="395" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• All parties agree (e.g. cooperative LN close or vault spend).</text>
+<text x="74" y="419" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Witness contains ONLY 1 single 64-byte Schnorr signature.</text>
+<text x="74" y="443" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Nobody on earth can tell if a script tree even existed!</text>
+<text x="74" y="467" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Input size: ~57.5 vBytes (smallest standard spend in Bitcoin).</text>
+<text x="74" y="491" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Zero script opcodes revealed on the blockchain.</text><rect x="640" y="335" width="584" height="285" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+<rect x="640" y="335" width="584" height="6" rx="3" fill="#22D3EE"/>
+<rect x="1098" y="349" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="1154" y="364" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">SCRIPT-PATH</text>
+<text x="658" y="369" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Script-Path Spend (MAST — Merkleized Abstract Syntax Tree)</text>
+<text x="658" y="395" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Unilateral dispute, timelocked inheritance, or HTLC claim.</text>
+<text x="658" y="419" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Reveals ONLY the 1 executed Tapscript leaf + Merkle proof.</text>
+<text x="658" y="443" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Unused branches (e.g. 10 other recovery paths) remain</text>
+<text x="658" y="467" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  completely hidden — saving block space and preserving privacy.</text>
+<text x="658" y="491" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Uses BIP342 Tapscript (OP_CHECKSIGADD, 32-byte pubkeys).</text>
+  <line x1="56" y1="674" x2="1224" y2="674" stroke="#2A3045" stroke-width="1"/>
+  <text x="56" y="698" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">OPTIONS21 BITCOIN COURSE · LEVEL 9: LAYER 2 &amp; ADVANCED PROTOCOL TOPICS</text>
+  <text x="1224" y="698" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">GENERAL INFORMATION ONLY · AFSL 247412</text>
+</svg>

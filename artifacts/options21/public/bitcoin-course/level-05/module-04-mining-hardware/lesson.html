@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 04: Mining Hardware | Level 5 Bitcoin Course</title>
+<meta name="description" content="From Satoshi's desktop CPU to 3nm SHA-256d ASICs: mastering Joules per Terahash (J/TH), custom firmware, immersion vs hydro cooling, and hardware depreciation cycles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 04</span>
+  </div>
+  <div class="kicker">Level 5 · Module 04 · Silicon, Efficiency & Thermal Engineering</div>
+  <h1>Module 04: <em>Mining Hardware</em></h1>
+  <p class="lede">From Satoshi's desktop CPU to 3nm SHA-256d ASICs: mastering Joules per Terahash (J/TH), custom firmware, immersion vs hydro cooling, and hardware depreciation cycles.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 04 of 10</span>
+    <span>Reading time: ~14 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Trace the four hardware eras (CPU &rarr; GPU &rarr; FPGA &rarr; ASIC) and explain why general-purpose chips can never compete on SHA-256d.</li><li>Calculate power draw and efficiency in Joules per Terahash (J/TH = Watts / TH/s) for any ASIC model.</li><li>Evaluate air-cooled, direct-to-chip hydro, and dielectric immersion data-centre architectures.</li><li>Model ASIC capex depreciation and secondary-market migration down the global electricity cost curve.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 04 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module four: Mining Hardware. In fifteen years, Bitcoin mining progressed from hobbyist CPUs to GPUs, FPGAs, and finally custom application-specific integrated circuits, or ASICs, delivering a million-fold leap in energy efficiency. The key specification is Joules per Terahash, which measures watts divided by terahashes per second. Modern rigs running at twelve to seventeen point five Joules per Terahash burn less than half the power of 2020-era machines. Industrial operators pair custom firmware with air, direct-to-chip hydro, or dielectric immersion cooling to optimise performance. Crucially, ASICs rarely fail electrically first — instead, halvings and difficulty growth push older machines down the global electricity cost curve toward stranded hydro and flare gas.</p>
+    </details>
+  </section>
+
+  
+<h2>1. The Four Hardware Eras</h2>
+<p>Because SHA-256d is a fixed, simple sequence of 32-bit additions, rotations, and XOR gates, hardware engineers raced to strip away everything a general-purpose computer does and hard-wire SHA-256 directly into silicon:</p>
+<ol>
+  <li><strong>CPU Era (2009–2010):</strong> Satoshi and early adopters mined on ordinary laptops (~5–20 MH/s at ~10,000,000 J/TH).</li>
+  <li><strong>GPU Era (2010–2011):</strong> Graphics cards executed hundreds of parallel integer pipelines (~300–800 MH/s), leaving CPUs obsolete overnight.</li>
+  <li><strong>FPGA Era (2011–2012):</strong> Field-Programmable Gate Arrays cut power draw dramatically (~1 GH/s) as a bridge to custom silicon.</li>
+  <li><strong>ASIC Era (2013–Present):</strong> Application-Specific Integrated Circuits from Bitmain (Antminer), MicroBT (WhatsMiner), Canaan (Avalon), and Auradine/Proto pack thousands of dedicated SHA-256 cores onto 3nm–5nm wafers, delivering <strong>200–500+ TH/s per unit at 12–17.5 J/TH</strong> — a ~1,000,000&times; efficiency leap over CPUs.</li>
+</ol>
+<figure>
+  <img src="diagrams/fig1-hardware-evolution-era.png" alt="Four hardware eras: CPU, GPU, FPGA, and 3nm-5nm SHA-256d ASICs.">
+  <figcaption>
+    <span><strong>Figure 4.1:</strong> Four hardware eras: CPU, GPU, FPGA, and 3nm-5nm SHA-256d ASICs.</span>
+    <span class="fig-links"><a href="diagrams/fig1-hardware-evolution-era.svg" target="_blank">SVG</a><a href="diagrams/fig1-hardware-evolution-era.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Efficiency in Joules per Terahash (J/TH)</h2>
+<p>In Bitcoin mining, <strong>raw hashrate is vanity; efficiency is survival</strong>. Efficiency is measured in <strong>Joules per Terahash (J/TH)</strong> — equivalently, Watts per TH/s:</p>
+<pre><code>Efficiency (J/TH) = Wall Power Draw (Watts) / Hashrate (TH/s)</code></pre>
+<p>For example, an Antminer S21 XP delivering <code>270 TH/s</code> at <code>3,645 W</code> operates at <code>3,645 / 270 = 13.5 J/TH</code>. Over 24 hours, 1 PH/s (1,000 TH/s) of 13.5 J/TH machines consumes <code>13.5 kW &times; 24 h = 324 kWh/day</code>. Compare that to a 2020-era S19 Pro at 29.5 J/TH, which consumes <code>708 kWh/day</code> for the exact same 1 PH/s — more than <strong>double the electricity bill</strong> for identical Bitcoin revenue.</p>
+<figure>
+  <img src="diagrams/fig2-asic-efficiency-jth.png" alt="Generation-by-generation ASIC efficiency curve in Joules per Terahash (J/TH).">
+  <figcaption>
+    <span><strong>Figure 4.2:</strong> Generation-by-generation ASIC efficiency curve in Joules per Terahash (J/TH).</span>
+    <span class="fig-links"><a href="diagrams/fig2-asic-efficiency-jth.svg" target="_blank">SVG</a><a href="diagrams/fig2-asic-efficiency-jth.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>3. Firmware Tuning &amp; Cooling Architectures</h2>
+<p>Stock manufacturer firmware targets a single voltage/frequency point. Industrial operators frequently flash third-party firmware (such as <strong>Braiins OS</strong>, <strong>LuxOS</strong>, or <strong>VNish</strong>) to auto-tune individual hashboards. During low-hashprice bear markets, <em>underclocking</em> drops voltage and improves J/TH by 15–25%. During bull-market hashprice spikes or cheap power windows, <em>overclocking</em> extracts extra TH/s from existing capex.</p>
+<p>Thermal management determines how hard a fleet can run:</p>
+<ul>
+  <li><strong>Air-Cooled:</strong> Lowest upfront capex and easiest maintenance, but loud (~75 dB), dust-sensitive, and prone to thermal throttling in hot climates like regional WA or Texas summers (PUE ~1.10–1.25).</li>
+  <li><strong>Direct-to-Chip Hydro:</strong> Sealed water-plate cold blocks cool hashboards silently at very high rack density (e.g., 473–500+ TH/s S21 XP Hydro), requiring dry coolers or cooling towers (PUE ~1.05–1.10).</li>
+  <li><strong>Dielectric Immersion:</strong> Machines are stripped of fans and submerged in non-conductive engineered fluid (single-phase or two-phase). Eliminates dust and oxidation, extends board life, and enables safe 20–35% overclocking — at higher tank and plumbing capex (PUE ~1.03–1.06).</li>
+</ul>
+<figure>
+  <img src="diagrams/fig3-cooling-architectures.png" alt="Air, hydro, and dielectric immersion cooling trade-offs for industrial fleets.">
+  <figcaption>
+    <span><strong>Figure 4.3:</strong> Air, hydro, and dielectric immersion cooling trade-offs for industrial fleets.</span>
+    <span class="fig-links"><a href="diagrams/fig3-cooling-architectures.svg" target="_blank">SVG</a><a href="diagrams/fig3-cooling-architectures.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Capex Cycles &amp; Economic Depreciation</h2>
+<p>A common trap for new miners is paying peak bull-market prices ($50–$100/TH) for ASICs when hashprice is temporarily elevated. When difficulty catches up or a halving arrives, ASIC resale prices collapse in lockstep with hashprice.</p>
+<p>Importantly, ASICs rarely fail electronically before they fail economically. A 3-year-old rig that becomes unprofitable at $0.06/kWh in Texas is often sold on the secondary market to an operator in Paraguay, Ethiopia, or a remote hydro/flare-gas site paying $0.02/kWh, where it mines profitably for another two years.</p>
+<figure>
+  <img src="diagrams/fig4-asic-depreciation-lifecycle.png" alt="ASIC capex depreciation and migration down the global power cost curve.">
+  <figcaption>
+    <span><strong>Figure 4.4:</strong> ASIC capex depreciation and migration down the global power cost curve.</span>
+    <span class="fig-links"><a href="diagrams/fig4-asic-depreciation-lifecycle.svg" target="_blank">SVG</a><a href="diagrams/fig4-asic-depreciation-lifecycle.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout au">
+  <p><strong>Australian Tax &amp; Import Note:</strong> For Australian businesses operating mining hardware, ASIC rigs are treated as depreciating capital assets under ATO rules (not immediately deductible stock), and commercial importers must factor in 10% GST at customs, 3-phase power infrastructure, and high ambient summer temperatures when modelling PUE.</p>
+</blockquote>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>A miner compares two 1 PH/s (1,000 TH/s) fleets at $0.06/kWh: Fleet A runs at 13.5 J/TH and Fleet B runs at 21.5 J/TH. How much electricity cost does Fleet A save per 30-day month?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p>Fleet A draws <code>13.5 kW</code> &times; 720 h = <code>9,720 kWh/mo</code> &times; $0.06 = <strong>$583.20/mo</strong>. Fleet B draws <code>21.5 kW</code> &times; 720 h = <code>15,480 kWh/mo</code> &times; $0.06 = <strong>$928.80/mo</strong>. Fleet A saves <strong>$345.60 per PH/s every month</strong> ($4,147/year per PH/s).</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 04 Slides (PPTX)</a>
+    <a href="../cards/04-asic-efficiency.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-03-halving-schedule/lesson.html"><small>Previous Module</small>&larr; Module 03: Halving Schedule</a>
+    <a class="next" href="../module-05-miner-business-model-hashprice/lesson.html"><small>Next Module</small>Module 05: Miner Business Model & Hashprice &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

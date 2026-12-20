@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic Card 08: Deribit Inverse BTC Options — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html" class="active">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / <a href="index.html">Topic Cards</a> / Card 08</div>
+<div class="kicker">Level 6 · 10-Point Topic Card 08 · Options &amp; Volatility</div>
+<h1>Deribit Inverse BTC Options</h1>
+<p class="lede">European cash-settled, coin-margined BTC options dominating ~80% of global Bitcoin options open interest.</p>
+<div class="meta">
+  <span class="accent">Card 08 of 12</span>
+  <span>All 10 Mandatory Points</span>
+  <span><a href="../module-05-bitcoin-options/lesson.html">Related Module Lesson →</a></span>
+</div>
+<section class="ten-point-grid" aria-label="10-Point Topic Card">
+  
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 01</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">What It Is (One Sentence)</h2>
+          </div>
+          <p>Deribit inverse BTC options are 24/7 European-style, cash-settled options margined and settled directly in Bitcoin, giving coin-denominated payoff convexity across daily, weekly, monthly, and quarterly expiries.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 02</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Why It Exists</h2>
+          </div>
+          <p>They exist to allow Bitcoin holders, miners, and volatility desks to hedge or monetise BTC holdings directly using Bitcoin as collateral without converting into fiat US dollars.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 03</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">How It Works Mechanically End to End</h2>
+          </div>
+          <p>Options price via Black-76 off the matching dated futures forward price; premiums are quoted in BTC (with USD equivalents shown), no early assignment occurs, and in-the-money options auto-settle in BTC at 08:00 UTC on expiry Friday using a 30-minute TWAP index.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 04</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Worked Example with Realistic Market Data</h2>
+          </div>
+          <p>Long 1.0 BTC $100,000 Call bought for 0.045 BTC ($4,500 at $100k spot): if BTC expires at $125,000, gross payout = (125,000 - 100,000) / 125,000 = 0.200 BTC (worth $25,000 USD), net profit = +0.155 BTC (+$19,375 USD at expiry).</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 05</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Costs, Fees &amp; Friction</h2>
+          </div>
+          <p>Standard trading fee is 0.03% of underlying (0.0003 BTC per 1 BTC contract), capped at 12.5% of the option price; ATM monthly bid-ask spreads run ~1.0%–1.5% of premium, widening sharply on far-OTM weeklies.</p>
+        </article>
+        <article class="point-box p-red">
+          <div class="point-head">
+            <span class="point-num">Point 06</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Attack Surface, Failure Modes &amp; Recovery</h2>
+          </div>
+          <p>Critical failure mode is the &#x27;double-downside&#x27; short inverse put trap: selling a put margined in BTC loses both option value and collateral USD value simultaneously in a crash; also carries offshore counterparty risk. Mitigate by using USDC linear margin for short puts and capping exchange collateral.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 07</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Privacy, Surveillance &amp; Chain-Analysis Exposure</h2>
+          </div>
+          <p>Full KYC is required on Deribit; options trades execute off-chain, while BTC deposits and withdrawals are traceable on-chain to your verified account.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 08</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Regulatory Status in Australia (+ US Contrast)</h2>
+          </div>
+          <p>Deribit is an offshore derivatives exchange (Dubai VARA / Panama lineage) and is restricted for US persons and subject to Australian ASIC retail/wholesale regulatory rules; Australians must verify current eligibility and legal compliance before accessing offshore derivatives.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 09</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">When to Use — and When Not To</h2>
+          </div>
+          <p>Use for covered-call income on BTC collateral, defined-risk verticals, collars, and volatility/skew analysis; never sell naked coin-margined puts during leveraged market regimes.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 10</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Required Practice Exercise</h2>
+          </div>
+          <p>Launch the Level 6 BTC Options &amp; Risk Reversal Lab, compare a $100,000 Call in Inverse (BTC-settled) vs Linear (USD-settled) mode at expiry prices from $80,000 to $140,000, and explain why the BTC payoff curve bends downward (concave).</p>
+        </article>
+</section>
+<nav class="pager" aria-label="Topic Card Navigation"><a href="07-cash-and-carry-basis-trade.html"><small>Previous Card</small>Card 07: Cash-and-Carry Basis Trade</a><a class="next" href="09-25-delta-risk-reversal-skew.html"><small>Next Card</small>Card 09: 25-Delta Risk Reversal & Vol Skew →</a></nav>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

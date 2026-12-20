@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 04: Multisignature &amp; Collaborative Custody | Options21 Bitcoin Course</title>
+<meta name="description" content="Eliminate every single point of failure in one architectural leap: master 2-of-3 sovereign multisig, 3-of-5 institutional governance, collaborative custody providers, and the mandatory descriptor backup rule.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="active">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Module 04</nav>
+<div class="kicker">Level 4 · Module 04 of 10 · Est. 2.0 hrs</div>
+<h1>Multisignature &amp; <em>Collaborative</em> Custody</h1>
+<p class="lede">Eliminate every single point of failure in one architectural leap: master 2-of-3 sovereign multisig, 3-of-5 institutional governance, collaborative custody providers, and the mandatory descriptor backup rule.</p>
+<div class="meta">
+  <span class="gold">Est. Study Time: 2.0 hrs</span>
+  <span class="teal">4 Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable PPTX Slides</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul><li>Design a resilient 2-of-3 household or SMSF multisig separated across 3 hardware vendors, 3 geographic locations, and steel media.</li><li>Explain why backing up the output descriptor (all N xpubs) alongside every seed is non-negotiable in P2WSH multisig.</li><li>Compare DIY sovereign 2-of-3 multisig against collaborative custody (Unchained, Nunchuk, Casa, Theya) on cost, privacy, and Australian inheritance.</li><li>Determine when 3-of-5 or 4-of-7 institutional quorums are warranted — and when they introduce harmful complexity.</li></ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" src="media/captions.vtt" srclang="en-AU" label="English (Australia)">
+  </video>
+  <div class="vcap">
+    <span>Module 04 Narrated Visual Explainer · Voice: en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Welcome to Module Four: Multisignature and Collaborative Custody. Single-signature custody has an unavoidable flaw: a single fire can destroy your seed, or a single burglar can steal it. Native Bitcoin multisignature solves both problems simultaneously. With a 2-of-3 sovereign multisig, you generate three independent keys across three different hardware vendors — for example, a Coldcard, a BitBox02, and a Trezor Safe 5 — and store them in three separate geographic locations. Losing one key or having one location robbed costs you zero satoshis. For corporate treasuries and multi-director trusts, 3-of-5 quorums provide board-level governance, while collaborative custody platforms like Nunchuk, Casa, Theya, and Unchained hold one backup key to assist with recovery and inheritance without ever being able to move your Bitcoin alone. Above all, remember the Multisig Descriptor Trap: in P2WSH multisig, two seeds alone cannot recover your coins unless you also backed up the wallet output descriptor containing all three extended public keys. Store a copy of that descriptor with every single seed.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><small>Presentation</small>Module 04 Slide Deck (PPTX + Notes)</a>
+  <a href="../cards/06-2-of-3-sovereign-multisig.html"><small>Topic Card</small>TC-06: 2-of-3 Sovereign Multisig</a><a href="../cards/07-3-of-5-institutional-multisig.html"><small>Topic Card</small>TC-07: 3-of-5 Institutional Multisig</a><a href="../cards/08-collaborative-custody.html"><small>Topic Card</small>TC-08: Collaborative Custody</a>
+  <a href="../tools/custody-architecture-planner.html"><small>Interactive Tool</small>Sovereign Custody Architecture Planner</a><a href="../tools/failure-mode-simulator.html"><small>Interactive Tool</small>Seed & Multisig Failure-Mode Simulator</a>
+</div>
+
+<h2>1. The 2-of-3 Household &amp; SMSF Gold Standard</h2>
+<p>Once your Bitcoin holdings cross a meaningful threshold — typically around AUD $50,000, or any balance representing material family wealth or an SMSF allocation — single-signature custody becomes structurally fragile. Every measure you take to protect a single-sig seed against <em>theft</em> (hiding it deeper, adding complex passphrases) increases the risk of <em>accidental loss</em>; every measure you take against loss (making extra copies) increases the risk of theft.</p>
+<p><strong>2-of-3 Multisignature</strong> breaks this trade-off completely. Bitcoin's native scripting language locks your UTXOs to a Pay-to-Witness-Script-Hash (<code>P2WSH</code>) script requiring valid signatures from <em>any two of three</em> independent public keys (<code>wsh(sortedmulti(2, K1, K2, K3))</code>). Lose Key 3 in a house fire? Keys 1 and 2 sweep 100% of funds to a fresh quorum. A burglar breaks into your home safe and steals Key 1? They hold a mathematically useless piece of metal — zero satoshis can be moved without a second key.</p><figure>
+  <img src="images/m04-d01-single-sig-vs-2of3.png" alt="Figure 4.1 — Single-Sig vs 2-of-3 Multisig: categorical elimination of single points of failure.">
+  <figcaption>
+    <span>Figure 4.1 — Single-Sig vs 2-of-3 Multisig: categorical elimination of single points of failure.</span>
+    <span><a href="images/m04-d01-single-sig-vs-2of3.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m04-d01-single-sig-vs-2of3.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>2. Three-Axis Key Separation: Vendor, Location &amp; Medium</h2>
+<p>A multisig quorum is only as resilient as the independence of its failure domains. Putting three Trezors in the same bedside drawer is not multisig — it is single-sig with extra steps! Enforce separation across three axes:</p>
+<ul>
+  <li><strong>Vendor Separation:</strong> Use three different hardware wallet manufacturers (e.g., <strong>Coldcard Mk4/Q</strong> + <strong>BitBox02 Bitcoin-only</strong> + <strong>Trezor Safe 5</strong> or <strong>Blockstream Jade</strong>). If one vendor ships a compromised firmware update or suffers a subtle RNG bug, the other two independent devices completely protect your funds.</li>
+  <li><strong>Geographic Separation:</strong> Never store two keys of a 2-of-3 quorum under the same roof or in the same disaster zone. A practical Australian layout: Key 1 in your Perth home safe; Key 2 in a private commercial vault (e.g., Guardian Vaults / safety deposit box); Key 3 with a trusted interstate family member, estate solicitor, or collaborative custody provider.</li>
+  <li><strong>Medium &amp; Coordinator Verification:</strong> Stamp each seed onto 316 marine-grade stainless steel, register the full multisig wallet file onto <em>every</em> hardware device so each signer independently verifies receive and change addresses, and verify every new receive address on at least two devices before funding large amounts.</li>
+</ul><figure>
+  <img src="images/m04-d02-vendor-location-medium.png" alt="Figure 4.2 — Three-axis key separation across independent hardware vendors, geographic cities/vaults, and storage media.">
+  <figcaption>
+    <span>Figure 4.2 — Three-axis key separation across independent hardware vendors, geographic cities/vaults, and storage media.</span>
+    <span><a href="images/m04-d02-vendor-location-medium.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m04-d02-vendor-location-medium.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>3. 3-of-5 / 4-of-7 Institutional Setups &amp; Collaborative Custody</h2>
+<p>For Australian Pty Ltd corporate treasuries, multi-director family trusts, or charities holding AUD $2M+, a <strong>3-of-5 quorum</strong> provides formal dual/triple board approval and survives the simultaneous loss or unavailability of two directors/vaults. <strong>4-of-7</strong> is reserved for large institutions with dedicated treasury operations; for solo investors, anything beyond 2-of-3 almost always backfires through operational friction and estate deadlock.</p>
+<p><strong>Collaborative Custody (Unchained, Nunchuk, Casa, Theya)</strong> bridges DIY sovereignty and concierge support. You hold 2 keys in 2 separate locations; the provider holds the 3rd key inside geographically redundant HSMs. Because the provider holds only 1 of 3 keys, they can never steal, rehypothecate, or freeze your Bitcoin — and you can unilaterally recover with your 2 keys in Sparrow even if the company vanishes. Meanwhile, if you lose a key or pass away, the provider executes a structured identity-verified co-signing or inheritance protocol. Australian investors should note that <strong>Nunchuk</strong>, <strong>Casa</strong>, and <strong>Theya</strong> support Australian residents globally, while <strong>Unchained</strong> focuses primarily on US vaults/IRAs (verify current jurisdictional onboarding before committing).</p><figure>
+  <img src="images/m04-d03-quorum-comparison.png" alt="Figure 4.3 — Comparing 2-of-3 household/SMSF, 3-of-5 corporate/trust, and 4-of-7 institutional quorums.">
+  <figcaption>
+    <span>Figure 4.3 — Comparing 2-of-3 household/SMSF, 3-of-5 corporate/trust, and 4-of-7 institutional quorums.</span>
+    <span><a href="images/m04-d03-quorum-comparison.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m04-d03-quorum-comparison.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>4. The Multisig Descriptor Trap: Mandatory Backup Rules</h2>
+<blockquote class="callout warn"><strong>CRITICAL RULE — NEVER FORGET THIS:</strong> In a 2-of-3 P2WSH multisig, <strong>having 2 of the 3 seed phrases is NOT enough to recover your Bitcoin!</strong> To reconstruct the exact <code>scriptPubKey</code> hash of your addresses, your recovery wallet MUST know <strong>all three extended public keys (xpubs)</strong>, their derivation paths, and the quorum threshold.</blockquote>
+<p>If your laptop dies and Key 3 burns in a fire, holding Seed 1 and Seed 2 without the wallet output descriptor will leave you unable to derive Key 3's public key — permanently locking your funds even though you hold a valid 2-of-3 signing majority.</p>
+<p>The fix is effortless: export your wallet's <strong>Output Descriptor / BSMS file</strong> (both as a plain-text printout / QR code AND on an unencrypted microSD card) and store one copy <strong>with every single seed location</strong> (3 copies total), plus an optional encrypted copy in your password manager. Because the descriptor contains only public keys, an attacker who steals 1 seed + 1 descriptor still cannot spend a single satoshi — they would only gain read-only visibility into your balance, giving you immediate incentive to rotate keys if a tamper-evident seal is ever broken.</p><figure>
+  <img src="images/m04-d04-descriptor-trap.png" alt="Figure 4.4 — The Multisig Descriptor Trap: why 2 seeds alone cannot reconstruct a P2WSH redeem script without all 3 xpubs.">
+  <figcaption>
+    <span>Figure 4.4 — The Multisig Descriptor Trap: why 2 seeds alone cannot reconstruct a P2WSH redeem script without all 3 xpubs.</span>
+    <span><a href="images/m04-d04-descriptor-trap.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m04-d04-descriptor-trap.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+<section class="panel green">
+  <h3>Module 04 Practice Checklist</h3>
+  <ul><li>Read <strong>TC-06 (2-of-3 Sovereign Multisig)</strong>, <strong>TC-07 (3-of-5 Institutional)</strong>, and <strong>TC-08 (Collaborative Custody)</strong>.</li><li>Use the <strong>Seed &amp; Multisig Failure-Mode Simulator</strong> to verify what happens when you lose Key 3 WITH vs WITHOUT a descriptor backup.</li><li>Preview the <strong>Signet 2-of-3 Multisig Lab Guide</strong> in the Assessment section.</li></ul>
+</section>
+
+<div class="pager"><a href="../module-03-wallet-categories/index.html"><small>Previous Module</small>Module 03: Wallet Categories & Air-Gapped Signing</a><a class="next" href="../module-05-storage-media/index.html"><small>Next Module</small>Module 05: Physical Storage Media & Geographic Distribution</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

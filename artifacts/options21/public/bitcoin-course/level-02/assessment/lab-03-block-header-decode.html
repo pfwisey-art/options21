@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 3: Block Header Decode | Level 2 Assessment | Options21 Bitcoin Course</title>
+<meta name="description" content="Level 2 worked assessment lab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <a href="index.html">Assessment</a> <span>/</span>
+    <span>Lab 3</span>
+  </div>
+  <div class="kicker">Level 2 · Assessment Lab 3 of 3</div>
+  <h1>Lab 3: <em>Block Header Decode</em></h1>
+  <p class="lede">Step-by-step little-endian parsing of real mainnet 80-byte headers and double-SHA256 verification.</p>
+  <div class="resources"><a href="scripts/lab3_block_header_decode.py" download>Download lab3_block_header_decode.py</a><a href="index.html">Back to Assessment</a><a href="../module-06-blocks-and-the-blockchain/lesson.html">Review Module 6</a><a href="../module-07-difficulty-target-and-nonce/lesson.html">Review Module 7</a></div>
+  <p>Run <code>python3 lab3_block_header_decode.py</code> to decode the Genesis block and mainnet block 170, or pass any 160-character header hex as an argument. The script uses only the standard library.</p>
+
+  <h2>The Genesis Header (80 bytes)</h2>
+<pre><code>01000000                                                          version
+0000000000000000000000000000000000000000000000000000000000000000  previous block hash
+3ba3edfd7a7b12b27ac72c3e67768f617fc81bc3888a51323a9fb8aa4b1e5e4a  merkle root
+29ab5f49                                                          timestamp
+ffff001d                                                          nBits
+1dac2b7c                                                          nonce</code></pre>
+
+  <h2>Step-by-Step Parsing</h2>
+  <table>
+  <thead><tr><th>Bytes</th><th>Field</th><th>Raw little-endian hex</th><th>Decoded</th></tr></thead>
+  <tbody>
+  <tr><td>0–3</td><td>version</td><td><code>01000000</code></td><td>1</td></tr>
+  <tr><td>4–35</td><td>previous block hash</td><td>32 zero bytes</td><td>No predecessor (genesis)</td></tr>
+  <tr><td>36–67</td><td>merkle root</td><td><code>3ba3edfd…4b1e5e4a</code></td><td>Display: <code>4a5e1e4b…fdeda33b</code> (the coinbase TXID)</td></tr>
+  <tr><td>68–71</td><td>timestamp</td><td><code>29ab5f49</code></td><td>Reverse → <code>495fab29</code> = 1,231,006,505 = 3 Jan 2009 18:15:05 UTC</td></tr>
+  <tr><td>72–75</td><td>nBits</td><td><code>ffff001d</code></td><td>Reverse → <code>1d00ffff</code></td></tr>
+  <tr><td>76–79</td><td>nonce</td><td><code>1dac2b7c</code></td><td>Reverse → <code>7c2bac1d</code> = 2,083,236,893</td></tr>
+  </tbody>
+  </table>
+  <p><strong>Little-endian rule:</strong> the least significant byte is stored first, so reverse the byte order of each multi-byte integer before interpreting it. Hashes are reversed only for display.</p>
+
+  <h2>Decode nBits into the Target</h2>
+<pre><code>nBits = 0x1d00ffff → exponent 0x1d = 29, mantissa 0x00ffff = 65,535
+target = 0xffff × 256^(29 − 3)
+       = 00000000ffff0000000000000000000000000000000000000000000000000000</code></pre>
+
+  <h2>Verify the Block Hash</h2>
+<pre><code>HASH256(header), internal byte order = 6fe28c0ab6f1b372c1a6a246ae63f74f931e8365e15a089c68d6190000000000
+block hash, display order (reversed) = 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f
+hash as a number &lt; target?  Yes → valid proof of work. Difficulty = 1.</code></pre>
+
+  <h2>Second Real Header — Mainnet Block 170</h2>
+<pre><code>0100000055bd840a78798ad0da853f68974f3d183e2bd1db6a842c1feecf222a00000000
+ff104ccb05421ab93e63f8c3ce5c2c2e9dbb37de2764b3a3175c8166562cac7d51b96a49
+ffff001d283e9e70</code></pre>
+  <table>
+  <thead><tr><th>Field</th><th>Decoded value</th></tr></thead>
+  <tbody>
+  <tr><td>version</td><td>1</td></tr>
+  <tr><td>previous block hash</td><td><code>000000002a22cfee1f2c846adbd12b3e183d4f97683f85dad08a79780a84bd55</code></td></tr>
+  <tr><td>merkle root</td><td><code>7dac2c5666815c17a3b36427de37bb9d2e2c5ccec3f8633eb91a4205cb4c10ff</code></td></tr>
+  <tr><td>timestamp</td><td><code>51b96a49</code> → 1,231,731,025 = 12 Jan 2009 03:30:25 UTC</td></tr>
+  <tr><td>nBits</td><td><code>1d00ffff</code> (difficulty 1)</td></tr>
+  <tr><td>nonce</td><td><code>283e9e70</code> → 1,889,418,792</td></tr>
+  <tr><td>block hash</td><td><code>00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee</code></td></tr>
+  </tbody>
+  </table>
+  <p>Block 170 contains the first Bitcoin transaction between two people, sent by Satoshi to Hal Finney in January 2009. Its hash is below the same difficulty-1 target.</p>
+
+  <h2>Exercises</h2>
+  <div class="check-box"><h3>Exercise 1</h3><p>Why does the displayed genesis hash start with zeros when the internal byte string ends with zeros?</p>
+  <details class="check"><summary>Reveal answer</summary><p>Explorers display hashes in reversed byte order. The internal HASH256 output ends in zero bytes, which become leading zeros when reversed for display.</p></details></div>
+  <div class="check-box"><h3>Exercise 2</h3><p>Change the last hex digit of the genesis nonce and recompute the hash with the script.</p>
+  <details class="check"><summary>Reveal answer</summary><p>The hash changes completely (avalanche effect) and will almost certainly no longer be below the target, so the header fails proof of work.</p></details></div>
+
+  <div class="pager"><a href="lab-02-keypair-address-derivation.html"><small>&larr; Previous Lab</small>Lab 2: Keypair &amp; Address Derivation</a><a class="next" href="index.html"><small>Next &rarr;</small>Level 2 Quiz</a></div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

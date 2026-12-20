@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/>
+    </marker>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+  <rect width="1280" height="6" fill="#F59E0B"/>
+  <text x="56" y="46" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE" letter-spacing="1.4">MODULE 05 · FIGURE 1</text>
+  <text x="56" y="88" font-family="DejaVu Serif, Georgia, serif" font-size="34" font-weight="bold" fill="#F0F2F8">Ordinal Theory &amp; Witness Envelope Inscriptions</text>
+  <text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#BCC5D6">How satoshis are numbered in FIFO order and arbitrary data is embedded inside Taproot witness scripts.</text>
+  <line x1="56" y1="136" x2="1224" y2="136" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="56" y="170" width="550" height="250" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+<rect x="56" y="170" width="550" height="6" rx="3" fill="#F59E0B"/>
+<rect x="480" y="184" width="112" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+<text x="536" y="199" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F59E0B">OFF-CHAIN INDEX</text>
+<text x="74" y="204" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Ordinal Theory (Off-Chain Indexing Convention)</text>
+<text x="74" y="230" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Assigns every satoshi a serial number (0 to 2.1×10^15)</text>
+<text x="74" y="254" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  based on the order it was mined and transferred (FIFO).</text>
+<text x="74" y="278" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Bitcoin Core consensus knows NOTHING about Ordinals —</text>
+<text x="74" y="302" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  all satoshis remain 100% fungible at the protocol level.</text>
+<text x="74" y="326" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Requires an external 'ord' indexer to track sat lineage.</text><rect x="674" y="170" width="550" height="250" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+<rect x="674" y="170" width="550" height="6" rx="3" fill="#22D3EE"/>
+<rect x="1098" y="184" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="1154" y="199" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">WITNESS ENVELOPE</text>
+<text x="692" y="204" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Inscription Envelope (BIP342 Tapscript Witness)</text>
+<text x="692" y="230" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Uses an unexecuted conditional branch in Tapscript:</text>
+<text x="692" y="254" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  OP_FALSE OP_IF  'ord'  0x01  'image/png'  0x00  &lt;data&gt;  OP_ENDIF</text>
+<text x="692" y="278" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Commit tx creates Taproot output; Reveal tx spends it.</text>
+<text x="692" y="302" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Data sits in the witness field -&gt; gets 75% SegWit</text>
+<text x="692" y="326" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  weight discount (1 WU per byte vs 4 WU base byte)!</text><line x1="606" y1="295" x2="674" y2="295" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr-purp)"/><text x="640.0" y="285.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#A78BFA">Binds</text><rect x="56" y="455" width="1168" height="180" rx="12" fill="#1C2235" stroke="#EF4444" stroke-width="2"/>
+<rect x="56" y="455" width="1168" height="6" rx="3" fill="#EF4444"/>
+<rect x="1098" y="469" width="112" height="22" rx="11" fill="#1C2235" stroke="#EF4444" stroke-width="1"/>
+<text x="1154" y="484" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#EF4444">PROTOCOL MECHANICS</text>
+<text x="74" y="489" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Why SegWit's 75% Witness Discount Enabled Large Inscriptions</text>
+<text x="74" y="515" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• SegWit (2017) discounted witness bytes 4:1 to incentivise UTXO-set reduction (making inputs cheaper to spend than creating new UTXOs).</text>
+<text x="74" y="539" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Taproot (2021) removed the 10 KB script size limit for Tapscript, inadvertently allowing up to ~4 MB of witness data in a single transaction.</text>
+  <line x1="56" y1="674" x2="1224" y2="674" stroke="#2A3045" stroke-width="1"/>
+  <text x="56" y="698" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">OPTIONS21 BITCOIN COURSE · LEVEL 9: LAYER 2 &amp; ADVANCED PROTOCOL TOPICS</text>
+  <text x="1224" y="698" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">GENERAL INFORMATION ONLY · AFSL 247412</text>
+</svg>

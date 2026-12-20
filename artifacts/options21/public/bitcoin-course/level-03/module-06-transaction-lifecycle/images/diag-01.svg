@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 6 · FIGURE 6.1</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">End-to-End Bitcoin Transaction Lifecycle (7 Stages)</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">From offline PSBT signing and P2P gossip to Proof-of-Work block inclusion and deep settlement.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="200" width="278" height="225" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/>
+  <circle cx="74" cy="228" r="14" fill="#22D3EE"/>
+  <text x="74" y="233" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">1–2</text>
+  <text x="96" y="233" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Build &amp; Sign</text>
+  <text x="64" y="264" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Wallet picks UTXOs</text>
+  <text x="64" y="285" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Creates PSBT (BIP174)</text>
+  <text x="64" y="306" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Hardware wallet signs</text>
+  <text x="64" y="327" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">SIGHASH_ALL digest</text>
+  <line x1="328" y1="312" x2="346" y2="312" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="350" y="200" width="278" height="225" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/>
+  <circle cx="376" cy="228" r="14" fill="#F59E0B"/>
+  <text x="376" y="233" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">3–4</text>
+  <text x="398" y="233" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Broadcast &amp; Pool</text>
+  <text x="366" y="264" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">sendrawtransaction</text>
+  <text x="366" y="285" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">P2P inv/getdata/tx</text>
+  <text x="366" y="306" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Validated into peers&#x27;</text>
+  <text x="366" y="327" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">local RAM mempools</text>
+  <line x1="630" y1="312" x2="648" y2="312" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="652" y="200" width="278" height="225" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/>
+  <circle cx="678" cy="228" r="14" fill="#22C55E"/>
+  <text x="678" y="233" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">5–6</text>
+  <text x="700" y="233" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Mine (1 Conf)</text>
+  <text x="668" y="264" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Top 4 MWU selected</text>
+  <text x="668" y="285" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Valid PoW hash found</text>
+  <text x="668" y="306" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Compact block relay</text>
+  <text x="668" y="327" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">UTXO set updated</text>
+  <line x1="932" y1="312" x2="950" y2="312" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="954" y="200" width="278" height="225" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="980" cy="228" r="14" fill="#A78BFA"/>
+  <text x="980" y="233" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">7</text>
+  <text x="1002" y="233" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Deep Finality</text>
+  <text x="970" y="264" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Each new block +1 conf</text>
+  <text x="970" y="285" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">6 confs (~60 min) =</text>
+  <text x="970" y="306" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">high-value benchmark</text>
+  <text x="970" y="327" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Coinbase: 100 confs</text>
+  <rect x="48" y="465" width="1184" height="170" rx="12" fill="#161B27" stroke="#2A3045"/><text x="72" y="502" fill="#FBBF24" font-family="monospace" font-size="14" font-weight="700">POISSON BLOCK ARRIVAL VARIANCE (MEAN = 10 MINUTES, NOT A FIXED CLOCK)</text><text x="72" y="538" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• ~63.2% of blocks arrive in under 10 minutes; ~36.8% take longer than 10 minutes.</text><text x="72" y="570" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• ~5.0% of blocks take longer than 30 minutes; ~0.25% take over 60 minutes — purely natural variance!</text><text x="72" y="602" fill="#22D3EE" font-family="system-ui,sans-serif" font-size="15">• If your tx sits in Projected Block +1 for 25 minutes with no new block found, nothing is wrong with your fee.</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

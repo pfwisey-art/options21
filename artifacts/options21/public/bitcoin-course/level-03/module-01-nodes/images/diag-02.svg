@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 1 · FIGURE 1.2</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">The Full-Node Consensus Validation Pipeline</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Every incoming block must pass all eight deterministic checks; a single failure drops the block.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/>
+  <circle cx="74" cy="213" r="14" fill="#F59E0B"/>
+  <text x="74" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">1</text>
+  <text x="96" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Header PoW</text>
+  <text x="64" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Double-SHA256 &lt; target</text>
+  <text x="64" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Matches 2,016-block</text>
+  <text x="64" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">difficulty rule</text>
+  <text x="64" y="312" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Timestamp &gt; MTP</text>
+  <line x1="328" y1="287" x2="346" y2="287" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="350" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/>
+  <circle cx="376" cy="213" r="14" fill="#22D3EE"/>
+  <text x="376" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">2</text>
+  <text x="398" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Weight &amp; Root</text>
+  <text x="366" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Weight &lt;= 4,000,000 WU</text>
+  <text x="366" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Recompute txid Merkle</text>
+  <text x="366" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Check witness root</text>
+  <text x="366" y="312" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">in coinbase OP_RETURN</text>
+  <line x1="630" y1="287" x2="648" y2="287" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="652" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/>
+  <circle cx="678" cy="213" r="14" fill="#22C55E"/>
+  <text x="678" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">3</text>
+  <text x="700" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Coinbase Cap</text>
+  <text x="668" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">First tx only</text>
+  <text x="668" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Output &lt;= subsidy + fees</text>
+  <text x="668" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Enforces 21M cap</text>
+  <text x="668" y="312" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">100-block maturity</text>
+  <line x1="932" y1="287" x2="950" y2="287" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="954" y="185" width="278" height="205" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="980" cy="213" r="14" fill="#A78BFA"/>
+  <text x="980" y="218" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">4</text>
+  <text x="1002" y="218" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">UTXO &amp; Scripts</text>
+  <text x="970" y="249" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">All inputs exist in</text>
+  <text x="970" y="270" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">live chainstate UTXO</text>
+  <text x="970" y="291" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Zero double-spends</text>
+  <text x="970" y="312" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">ECDSA/Schnorr valid</text>
+  <rect x="48" y="430" width="570" height="210" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.5"/><text x="72" y="468" fill="#22C55E" font-family="monospace" font-size="15" font-weight="700">PASS ALL CHECKS  ->  ACCEPT &amp; RELAY</text><text x="72" y="502" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Remove spent inputs from chainstate/ UTXO set</text><text x="72" y="532" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Insert newly created outputs into chainstate/</text><text x="72" y="562" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Advance local chain tip &amp; gossip via BIP 152 Compact Block</text><text x="72" y="592" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Remove confirmed transactions from local mempool</text><rect x="662" y="430" width="570" height="210" rx="12" fill="#161B27" stroke="#EF4444" stroke-width="1.5"/><text x="686" y="468" fill="#EF4444" font-family="monospace" font-size="15" font-weight="700">ANY CHECK FAILS  ->  REJECT &amp; BAN PEER</text><text x="686" y="502" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Block is discarded regardless of miner hashrate</text><text x="686" y="532" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Invalid block is NEVER relayed to other peers</text><text x="686" y="562" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Misbehaving peer score rises -> disconnected/banned</text><text x="686" y="592" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Node remains anchored to honest highest-work valid chain</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

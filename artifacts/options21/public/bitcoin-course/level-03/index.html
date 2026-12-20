@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Level 3: The Bitcoin Network and Protocol | Options21 Bitcoin Course</title>
+<meta name="description" content="Trace a Bitcoin transaction from wallet through mempool to confirmation, run Bitcoin Core, master SegWit and Taproot fees, and read a block explorer fluently.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">All Levels</a>
+    <a href="#modules">10 Modules</a>
+    <a href="#tools">Interactive Tools</a>
+    <a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <span>Level 3: The Bitcoin Network and Protocol</span>
+  </div>
+  <div class="kicker">Foundation Stage · Level 3 of 10 · Self-Paced</div>
+  <h1>Level 3: <em>The Bitcoin Network and Protocol</em></h1>
+  <p class="lede">Trace a transaction from wallet through the mempool to deep Proof-of-Work confirmation, run your own Bitcoin Core full node, master SegWit and Taproot fee mechanics, and read any block explorer like a protocol engineer.</p>
+
+  <div class="meta">
+    <span class="accent">Est. 12–14 Hours</span>
+    <span>10 Full Modules</span>
+    <span>40 Bespoke Diagrams</span>
+    <span>10 Narrated Videos + AI Intro</span>
+    <span>3 Interactive Simulators</span>
+    <span>30-Question Exam + Signet Lab</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata">
+      <source src="assets/level-03-presenter-intro.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Level 3 Welcome &amp; Curriculum Overview (15s)</span>
+      <span class="ai-badge">AI-generated presenter</span>
+    </div>
+    <details class="transcript">
+      <summary>Read intro transcript</summary>
+      <p>Welcome to Level 3 of the Options21 Bitcoin Course: The Bitcoin Network and Protocol. Over these ten modules, you will run Bitcoin Core, trace transactions through the mempool, master SegWit and Taproot fees, and verify every rule yourself.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>A Graduate of Level 3 Can...</h3>
+    <ul>
+      <li>Run and configure an archival or pruned <strong>Bitcoin Core</strong> full node, drive it via <code>bitcoin-cli</code> / JSON-RPC, and connect a sovereign desktop wallet.</li>
+      <li>Trace peer discovery, BIP 152 Compact Blocks, Tor/I2P multi-network routing, and Bitcoin Core's eclipse-attack defences.</li>
+      <li>Calculate exact Weight Units (WU) and virtual bytes (vB), read live mempool fee buckets, and rescue stuck payments via <strong>RBF (BIP 125)</strong> or <strong>CPFP</strong>.</li>
+      <li>Decode every standard script type (P2PKH, P2SH, P2WPKH, P2WSH, P2TR, <code>OP_RETURN</code>), explain soft-fork activation and covenants, and audit on-chain privacy heuristics (CIOH, CoinJoin, PayJoin).</li>
+    </ul>
+  </div>
+
+  <h2 id="modules">Curriculum Modules (10 Modules)</h2>
+  <div class="cards">
+    <a class="card" href="module-01-nodes/index.html">
+      <div>
+        <div class="card-num">Module 01 · 1.2–1.5 hrs</div>
+        <h3>Nodes</h3>
+        <p>Compare full, pruned, archival, mining, and SPV nodes; trace every consensus rule a full node enforces; and understand why running your own node eliminates trusted third parties.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-02-running-bitcoin-core/index.html">
+      <div>
+        <div class="card-num">Module 02 · 1.5–1.8 hrs</div>
+        <h3>Running Bitcoin Core</h3>
+        <p>Spec hardware and bandwidth for a node, understand Initial Block Download (IBD) and assumevalid, configure bitcoin.conf, drive Bitcoin Core via bitcoin-cli/JSON-RPC, and connect Sparrow Wallet.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-03-p2p-network/index.html">
+      <div>
+        <div class="card-num">Module 03 · 1.2–1.5 hrs</div>
+        <h3>Peer-to-Peer Network</h3>
+        <p>Trace how a brand-new node discovers peers via DNS seeds, propagates transactions and compact blocks via gossip, routes traffic over Tor/I2P, and defends against eclipse attacks.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-04-mempool/index.html">
+      <div>
+        <div class="card-num">Module 04 · 1.3–1.6 hrs</div>
+        <h3>The Mempool</h3>
+        <p>Distinguish relay policy from consensus rules, understand mempool eviction and dynamic min fees, master RBF and CPFP fee-bumping, and read live fee buckets accurately.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-05-fees/index.html">
+      <div>
+        <div class="card-num">Module 05 · 1.3–1.6 hrs</div>
+        <h3>Fees</h3>
+        <p>Calculate exact transaction weight and virtual bytes across legacy, SegWit, and Taproot scripts; understand block space as a scarce auction; and apply batching and UTXO consolidation strategies.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-06-transaction-lifecycle/index.html">
+      <div>
+        <div class="card-num">Module 06 · 1.2–1.5 hrs</div>
+        <h3>Transaction Lifecycle</h3>
+        <p>Trace a Bitcoin transaction end-to-end from UTXO coin selection and PSBT signing through broadcast, mempool admission, block inclusion, confirmations, and chain reorganisations.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-07-script-types/index.html">
+      <div>
+        <div class="card-num">Module 07 · 1.4–1.6 hrs</div>
+        <h3>Script Types and Standard Transactions</h3>
+        <p>Decode every standard Bitcoin output script from legacy P2PKH and P2SH multisig wrappers to native SegWit P2WPKH/P2WSH, Taproot P2TR, and OP_RETURN data outputs.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-08-protocol-upgrades/index.html">
+      <div>
+        <div class="card-num">Module 08 · 1.2–1.5 hrs</div>
+        <h3>Protocol Upgrades</h3>
+        <p>Distinguish soft forks from hard forks, trace BIP 9, BIP 8, Speedy Trial, and UASF activation mechanisms, review P2SH, SegWit, and Taproot, and survey covenant proposals (OP_CTV, OP_CAT).</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-09-block-explorers/index.html">
+      <div>
+        <div class="card-num">Module 09 · 1.2–1.4 hrs</div>
+        <h3>Block Explorers and Public Data</h3>
+        <p>Interpret every field on mempool.space and blockstream.info, distinguish txid from wtxid and nSequence from nLockTime, and deploy your own private Electrs/Fulcrum + Mempool explorer.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>    <a class="card" href="module-10-privacy-on-chain/index.html">
+      <div>
+        <div class="card-num">Module 10 · 1.4–1.6 hrs</div>
+        <h3>Privacy On-Chain</h3>
+        <p>Understand why Bitcoin is pseudonymous rather than anonymous, master the heuristics chain-analysis firms rely on, compare CoinJoin and PayJoin (BIP 78), and separate surveillance myth from reality.</p>
+      </div>
+      <div class="card-link">Open module &rarr;</div>
+    </a>
+  </div>
+
+  <h2 id="tools">Interactive Protocol Tools (3 Simulators)</h2>
+  <div class="cards">
+    <a class="card" href="tools/weight-fee-calculator.html">
+      <div>
+        <div class="card-num">Interactive Tool 01</div>
+        <h3>Weight &amp; Fee Calculator</h3>
+        <p>Select P2PKH, P2SH-P2WPKH, P2WPKH, P2WSH 2-of-3, or P2TR inputs &amp; outputs, set sat/vB and BTC price (AUD/USD), and model batching &amp; consolidation savings.</p>
+      </div>
+      <div class="card-link">Launch calculator &rarr;</div>
+    </a>
+    <a class="card" href="tools/mempool-rbf-cpfp-simulator.html">
+      <div>
+        <div class="card-num">Interactive Tool 02</div>
+        <h3>Mempool, RBF &amp; CPFP Simulator</h3>
+        <p>Submit a low-fee transaction into live fee buckets, bump it via BIP 125 RBF or attach a CPFP child transaction, inspect package effective sat/vB, and mine blocks.</p>
+      </div>
+      <div class="card-link">Launch simulator &rarr;</div>
+    </a>
+    <a class="card" href="tools/block-explorer-trainer.html">
+      <div>
+        <div class="card-num">Interactive Tool 03</div>
+        <h3>Block Explorer Field Anatomy Trainer</h3>
+        <p>Click every field of an annotated SegWit/Taproot transaction and 80-byte block header (txid vs wtxid, nSequence, locktime, witness, Merkle root) plus Challenge Mode.</p>
+      </div>
+      <div class="card-link">Launch trainer &rarr;</div>
+    </a>
+  </div>
+
+  <h2>Assessment &amp; Practical Lab</h2>
+  <div class="cards">
+    <a class="card" href="assessment/index.html">
+      <div>
+        <div class="card-num">Level 3 Final Assessment</div>
+        <h3>30-Question Exam + Bitcoin Core Signet/Testnet4 Lab</h3>
+        <p>Complete the 30-question graded exam (instant scoring &amp; detailed explanations) plus the step-by-step Bitcoin Core IBD, bitcoin.conf, and Signet/Testnet4 transaction lab with 100-point rubric.</p>
+      </div>
+      <div class="card-link">Open assessment &amp; lab &rarr;</div>
+    </a>
+  </div>
+
+  <h2>Canonical References</h2>
+  <ul>
+    <li><strong>Bitcoin Core Documentation &amp; Developer Reference</strong> — consensus validation, JSON-RPC, P2P protocol, and mempool policy (<code>bitcoincore.org</code> / <code>developer.bitcoin.org</code>).</li>
+    <li><strong>Bitcoin Optech Topic Library</strong> — BIP 125 RBF, CPFP &amp; Package Relay, BIP 152 Compact Blocks, Taproot, and covenant proposals (<code>bitcoinops.org</code>).</li>
+    <li><strong><em>Mastering Bitcoin</em> (3rd ed.)</strong> — Andreas M. Antonopoulos &amp; David A. Harding (Chapters on Transactions, Scripts, P2P Network, and Blockchain).</li>
+    <li><strong><em>Grokking Bitcoin</em></strong> — Kalle Rosenbaum (visual protocol mechanics, SegWit weight, and node verification).</li>
+    <li><strong>mempool.space Documentation</strong> — projected block templates, fee buckets, RBF/CPFP audit views, and self-hosting guides.</li>
+  </ul>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

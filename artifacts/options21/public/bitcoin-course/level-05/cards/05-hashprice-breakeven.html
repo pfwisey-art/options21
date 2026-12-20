@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 05: Hashprice & Break-Even Power Cost | Level 5 Topic Cards</title>
+<meta name="description" content="The daily revenue-per-PH/s benchmark and exact $/kWh shut-off threshold for every mining operation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-05-miner-business-model-hashprice/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 05</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Economics · Card 05 of 10</div>
+  <h1><em>Hashprice & Break-Even Power Cost</em></h1>
+  <p class="lede">The daily revenue-per-PH/s benchmark and exact $/kWh shut-off threshold for every mining operation.</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Economics</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>Hashprice measures expected daily mining revenue per petahash per second (USD/PH/day and BTC/PH/day), from which any miner derives their exact break-even electricity cost in $/kWh.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>It compresses four shifting variables — BTC price, network difficulty, block subsidy, and transaction fees — into one standardised unit-economics ticker comparable across every miner worldwide.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>BTC/PH/day equals (1 / Network_PH) * 144 * (Subsidy + Avg_Fees). Multiplying by BTC spot price gives USD/PH/day. Dividing USD/PH/day by (Fleet_J/TH * 24 hours) yields the gross electricity break-even rate in $/kWh.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>At 750 EH/s, 3.25 BTC/block (3.125 subsidy + 0.125 fees), and $95,000 BTC, Hashprice = (1/750,000)*144*3.25*95,000 = $59.28/PH/day. For a 15 J/TH fleet, raw break-even power = 59.28 / (15 * 24) = $0.1647/kWh.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>True break-even is lower than raw power break-even once you subtract FPPS pool fees (1–2%), PUE overhead (5–20%), site O&amp;M/staffing ($0.005–$0.015/kWh equivalent), and hardware depreciation.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>Failure mode is prolonged hashprice compression (e.g., falling BTC price + rising difficulty + halving) pushing leveraged miners below cash-cost break-even. Recovery options include curtailment, underclocking firmware, hashprice forward hedging (Luxor/CME), or selling unencumbered BTC.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>Revenue flows through KYC'd FPPS pools or public-miner disclosures are transparent to auditors and regulators; private off-grid miners using non-custodial pools retain tighter operational privacy.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>In Australia, hashprice derivatives or forward contracts may fall under ASIC financial product definitions if offered to retail clients; commercial miners report daily AUD value of mined BTC to the ATO. In the US, hashprice forwards trade via CFTC-regulated or institutional OTC desks.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Use hashprice daily to automate fleet curtailment and evaluate hosting contracts. Never evaluate a mining investment using a single static hashprice snapshot without stress-testing +30% difficulty growth and a -40% BTC drawdown.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Open the Level 5 Mining P&amp;L Calculator, enter 5 PH/s at 15 J/TH and $0.055/kWh, enable +3%/month difficulty growth, and export the 12-month CSV to find the exact month where net EBIT turns negative if BTC stays flat.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="04-asic-efficiency.html"><small>Previous Card</small>&larr; Card 04: ASIC Efficiency (J/TH) & Hardware Lifecycle</a>
+    <a class="next" href="06-fpps-vs-pplns-pools.html"><small>Next Card</small>Card 06: FPPS vs PPLNS Mining Pools &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

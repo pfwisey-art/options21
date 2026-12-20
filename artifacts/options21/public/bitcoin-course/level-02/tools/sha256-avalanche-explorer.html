@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live SHA-256, Avalanche Explorer & PoW Miner | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive browser SHA-256, double-SHA-256, avalanche bit-diff visualizer and Proof-of-Work nonce miner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 2 Hub</a>
+    <a href="sha256-avalanche-explorer.html">SHA-256 Explorer</a>
+    <a href="address-script-decoder.html">Address &amp; Script</a>
+    <a href="merkle-spv-builder.html">Merkle &amp; SPV</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+  <nav class="crumbs"><a href="../index.html">Level 2</a> &rsaquo; Interactive Tools &rsaquo; SHA-256 &amp; Avalanche Explorer</nav>
+  <div class="kicker">Interactive Tool 1 &middot; Modules 1 &amp; 7</div>
+  <h1>Live <em>SHA-256</em> &amp; Avalanche Explorer</h1>
+  <p class="lede">Compute real WebCrypto <code>SHA-256</code> and Bitcoin <code>HASH256</code> (double SHA-256) digests live, inspect the 256-bit avalanche heatmap when changing a single character, and mine a toy Proof-of-Work nonce against a target.</p>
+
+  <div class="panel">
+    <h3>1. Avalanche Comparison (Input A vs Input B)</h3>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px">
+      <div>
+        <label class="field-label" for="inpA">Input A</label>
+        <input type="text" id="inpA" value="Options21 Bitcoin">
+        <label class="field-label">SHA-256(A)</label>
+        <div class="mono-out" id="shaA">...</div>
+        <label class="field-label">HASH256(A) = SHA-256(SHA-256(A))</label>
+        <div class="mono-out" id="dshaA" style="color:var(--teal)">...</div>
+      </div>
+      <div>
+        <label class="field-label" for="inpB">Input B (Try changing 1 character)</label>
+        <input type="text" id="inpB" value="Options21 bitcoin">
+        <label class="field-label">SHA-256(B)</label>
+        <div class="mono-out" id="shaB">...</div>
+        <label class="field-label">HASH256(B) = SHA-256(SHA-256(B))</label>
+        <div class="mono-out" id="dshaB" style="color:var(--teal)">...</div>
+      </div>
+    </div>
+
+    <div style="margin-top:20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <div>
+        <span class="badge" id="diffBadge">Calculating...</span>
+        <span class="badge teal" id="dshaDiffBadge" style="margin-left:8px">HASH256 diff...</span>
+      </div>
+      <div style="font-size:13px;color:var(--g2)">Gold cell = bit flipped &nbsp;|&nbsp; Dark cell = bit identical (8 &times; 32 = 256 bits)</div>
+    </div>
+    <div id="bitGrid" style="display:grid;grid-template-columns:repeat(32,1fr);gap:3px;margin-top:12px"></div>
+  </div>
+
+  <div class="panel">
+    <h3>2. Interactive Proof-of-Work Nonce Miner</h3>
+    <p style="color:var(--g2);margin-top:0">Bitcoin miners repeatedly hash the 80-byte block header while incrementing <code>nNonce</code> until <code>HASH256(header)</code> starts with enough leading zeros (i.e. falls below the target). Test this live in your browser.</p>
+    <div style="display:grid;grid-template-columns:2fr 1fr;gap:14px">
+      <div>
+        <label class="field-label" for="blockData">Block Header Payload</label>
+        <input type="text" id="blockData" value="Options21|Prev:000000000019d668|Merkle:4a5e1e4b|Time:1734614400">
+      </div>
+      <div>
+        <label class="field-label" for="zerosSel">Target Difficulty (Leading Hex Zeros)</label>
+        <select id="zerosSel">
+          <option value="2">2 zeros (~256 hashes)</option>
+          <option value="3" selected>3 zeros (~4,096 hashes)</option>
+          <option value="4">4 zeros (~65,536 hashes)</option>
+          <option value="5">5 zeros (~1,048,576 hashes — takes a few sec)</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button class="btn" id="mineBtn">Mine Valid Nonce</button>
+      <button class="btn secondary" id="stopBtn" disabled>Stop</button>
+      <span id="mineStatus" style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--g2)">Ready</span>
+    </div>
+    <div class="mono-out" id="mineResult" style="margin-top:14px;color:var(--green)">Click "Mine Valid Nonce" to begin searching...</div>
+  </div>
+
+  <div class="pager">
+    <a href="../index.html">&larr; Back to Level 2 Hub</a>
+    <a class="next" href="address-script-decoder.html">Next Tool: Address &amp; Script Decoder &rarr;</a>
+  </div>
+<script>
+const enc = new TextEncoder();
+async function sha256Bytes(bytes) {
+  const buf = await crypto.subtle.digest('SHA-256', bytes);
+  return new Uint8Array(buf);
+}
+function toHex(u8) {
+  return Array.from(u8, b => b.toString(16).padStart(2, '0')).join('');
+}
+function countBitDiff(a, b) {
+  let flipped = 0;
+  const bits = [];
+  for (let i = 0; i < 32; i++) {
+    const x = a[i] ^ b[i];
+    for (let bit = 7; bit >= 0; bit--) {
+      const f = (x >> bit) & 1;
+      flipped += f;
+      bits.push(f);
+    }
+  }
+  return { flipped, bits };
+}
+
+async function updateAvalanche() {
+  const aStr = document.getElementById('inpA').value;
+  const bStr = document.getElementById('inpB').value;
+  const hA = await sha256Bytes(enc.encode(aStr));
+  const hB = await sha256Bytes(enc.encode(bStr));
+  const dhA = await sha256Bytes(hA);
+  const dhB = await sha256Bytes(hB);
+
+  document.getElementById('shaA').textContent = toHex(hA);
+  document.getElementById('shaB').textContent = toHex(hB);
+  document.getElementById('dshaA').textContent = toHex(dhA);
+  document.getElementById('dshaB').textContent = toHex(dhB);
+
+  const d1 = countBitDiff(hA, hB);
+  const d2 = countBitDiff(dhA, dhB);
+  document.getElementById('diffBadge').textContent = 'SHA-256: ' + d1.flipped + ' / 256 bits flipped (' + ((d1.flipped / 256) * 100).toFixed(1) + '%)';
+  document.getElementById('dshaDiffBadge').textContent = 'HASH256: ' + d2.flipped + ' / 256 bits flipped (' + ((d2.flipped / 256) * 100).toFixed(1) + '%)';
+
+  const grid = document.getElementById('bitGrid');
+  grid.innerHTML = '';
+  d1.bits.forEach(f => {
+    const cell = document.createElement('div');
+    cell.style.height = '18px';
+    cell.style.borderRadius = '3px';
+    cell.style.background = f ? '#F59E0B' : '#1C2235';
+    cell.style.border = '1px solid #2A3045';
+    grid.appendChild(cell);
+  });
+}
+
+document.getElementById('inpA').addEventListener('input', updateAvalanche);
+document.getElementById('inpB').addEventListener('input', updateAvalanche);
+updateAvalanche();
+
+let mining = false;
+document.getElementById('stopBtn').addEventListener('click', () => { mining = false; });
+document.getElementById('mineBtn').addEventListener('click', async () => {
+  if (mining) return;
+  mining = true;
+  document.getElementById('mineBtn').disabled = true;
+  document.getElementById('stopBtn').disabled = false;
+  const payload = document.getElementById('blockData').value;
+  const zeros = parseInt(document.getElementById('zerosSel').value, 10);
+  const prefix = '0'.repeat(zeros);
+  const statusEl = document.getElementById('mineStatus');
+  const resEl = document.getElementById('mineResult');
+  const t0 = performance.now();
+  let nonce = 0;
+  resEl.textContent = 'Mining...';
+  while (mining) {
+    for (let batch = 0; batch < 250 && mining; batch++) {
+      const h1 = await sha256Bytes(enc.encode(payload + '|' + nonce));
+      const h2 = await sha256Bytes(h1);
+      const hex = toHex(h2);
+      if (hex.startsWith(prefix)) {
+        const dt = ((performance.now() - t0) / 1000).toFixed(3);
+        const rate = Math.round(nonce / Math.max(0.001, (performance.now() - t0) / 1000));
+        resEl.textContent = 'FOUND! Nonce = ' + nonce + ' | HASH256 = ' + hex + ' | Time = ' + dt + 's (~' + rate.toLocaleString() + ' H/s)';
+        statusEl.textContent = 'Valid block hash found.';
+        mining = false;
+        break;
+      }
+      nonce++;
+    }
+    if (mining) {
+      statusEl.textContent = 'Tried ' + nonce.toLocaleString() + ' nonces...';
+      await new Promise(r => setTimeout(r, 0));
+    }
+  }
+  document.getElementById('mineBtn').disabled = false;
+  document.getElementById('stopBtn').disabled = true;
+});
+</script>
+<div class="disclaimer"><p><strong>General information only.</strong> Published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth) for educational purposes. This interactive tool runs entirely in your browser for cryptographic study and does not generate production keys for live funds.</p></div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Bitcoin Course: Beginner to Advanced &middot; Level 2</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information only</div>
+</footer>
+</body>
+</html>

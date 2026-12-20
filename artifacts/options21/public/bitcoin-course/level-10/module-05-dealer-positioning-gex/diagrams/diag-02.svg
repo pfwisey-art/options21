@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22C55E" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22C55E" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EF4444" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#EF4444" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 05 · DEALER POSITIONING</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">Strike-by-Strike Dealer GEX Profile &amp; Gamma Flip</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Mapping the Gamma Flip boundary, $100k Call Wall pin zone, and downside negative-gamma acceleration pocket</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="130" width="912" height="372" rx="10" fill="#161B27" stroke="#2A3045"/>
+  <text x="70" y="158" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="bold">NET DEALER GAMMA EXPOSURE BY STRIKE ($M PER 1% SPOT MOVE) · SPOT = $95,000</text>
+  <line x1="90" y1="315" x2="920" y2="315" stroke="#8892A4" stroke-width="1.4"/>
+  <!-- Bars: negative below 315, positive above 315 -->
+  <rect x="120" y="315" width="54" height="72" rx="3" fill="#EF4444" fill-opacity="0.85"/>
+  <rect x="200" y="315" width="54" height="108" rx="3" fill="#EF4444" fill-opacity="0.9"/>
+  <rect x="280" y="315" width="54" height="58" rx="3" fill="#EF4444" fill-opacity="0.8"/>
+  <rect x="360" y="315" width="54" height="22" rx="3" fill="#EF4444" fill-opacity="0.7"/>
+  <!-- Flip line -->
+  <line x1="435" y1="185" x2="435" y2="445" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="435" y="178" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11.5" font-weight="bold">GAMMA FLIP $92.5k</text>
+  <!-- Positive bars -->
+  <rect x="455" y="265" width="54" height="50" rx="3" fill="#22C55E" fill-opacity="0.8"/>
+  <rect x="535" y="218" width="54" height="97" rx="3" fill="#22C55E" fill-opacity="0.9"/>
+  <rect x="615" y="190" width="54" height="125" rx="3" fill="#22C55E" fill-opacity="0.95"/>
+  <rect x="695" y="245" width="54" height="70" rx="3" fill="#22C55E" fill-opacity="0.85"/>
+  <rect x="775" y="280" width="54" height="35" rx="3" fill="#22C55E" fill-opacity="0.75"/>
+  <rect x="855" y="315" width="54" height="45" rx="3" fill="#EF4444" fill-opacity="0.75"/>
+  <!-- Spot line -->
+  <line x1="562" y1="185" x2="562" y2="445" stroke="#22D3EE" stroke-width="2"/>
+  <text x="562" y="462" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold">SPOT $95k</text>
+  <!-- Strike labels -->
+  <text x="147" y="438" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">$80k</text>
+  <text x="227" y="438" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">$85k</text>
+  <text x="307" y="438" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">$88k</text>
+  <text x="387" y="438" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">$90k</text>
+  <text x="482" y="438" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">$93k</text>
+  <text x="642" y="438" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11" font-weight="bold">$100k WALL</text>
+  <text x="722" y="438" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">$105k</text>
+  <text x="802" y="438" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">$110k</text>
+  <text x="882" y="438" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="11">$120k</text>
+  <text x="642" y="182" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="11">CALL WALL (+$42M)</text>
+  <text x="227" y="405" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="11">PUT ACCEL (-$35M)</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

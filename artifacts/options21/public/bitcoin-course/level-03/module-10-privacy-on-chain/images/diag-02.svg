@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 10 · FIGURE 10.2</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Change-Output Detection &amp; Wallet Fingerprinting Tells</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Analysts score every 2-output transaction across four heuristics to isolate which output is sender change.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="162" width="574" height="230" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="162" width="574" height="6" rx="3" fill="#F59E0B"/>
+  <text x="68" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">1. Round-Number Payment Heuristic</text>
+  <text x="68" y="228" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">HUMAN PAYMENT PATTERNS</text>
+  <text x="68" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Output 0: 0.05000000 BTC (clean round amount)</text>
+  <text x="68" y="276" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Output 1: 0.34997120 BTC (odd leftover minus fee)</text>
+  <text x="68" y="300" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Output 1 is flagged as sender change with high confidence</text>
+  <rect x="658" y="162" width="574" height="230" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="658" y="162" width="574" height="6" rx="3" fill="#22D3EE"/>
+  <text x="678" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">2. Script-Type Mismatch Heuristic</text>
+  <text x="678" y="228" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">WALLET CONSISTENCY</text>
+  <text x="678" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Input: bc1q... (P2WPKH)</text>
+  <text x="678" y="276" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Output 0: bc1p... (P2TR)  |  Output 1: bc1q... (P2WPKH)</text>
+  <text x="678" y="300" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Wallets send change to their own script type -&gt; Output 1 = change</text>
+  <rect x="48" y="415" width="574" height="230" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="415" width="574" height="6" rx="3" fill="#A78BFA"/>
+  <text x="68" y="453" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">3. Unnecessary-Input Heuristic</text>
+  <text x="68" y="481" fill="#A78BFA" font-family="monospace" font-size="12.5" font-weight="600">COIN SELECTION LEAK</text>
+  <text x="68" y="505" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Inputs: 0.30 BTC + 0.20 BTC  |  Outputs: 0.35 BTC + 0.149 BTC</text>
+  <text x="68" y="529" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 0.30 BTC alone could have paid 0.149 BTC, so 0.35 BTC must be</text>
+  <text x="68" y="553" fill="#A78BFA" font-family="monospace" font-size="12.5" font-weight="600">  the payment and 0.149 BTC is change!</text>
+  <rect x="658" y="415" width="574" height="230" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="658" y="415" width="574" height="6" rx="3" fill="#EF4444"/>
+  <text x="678" y="453" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">4. Wallet Metadata Fingerprinting</text>
+  <text x="678" y="481" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">SOFTWARE SIGNATURES</text>
+  <text x="678" y="505" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• nVersion (1 vs 2), nLockTime (0 vs current height)</text>
+  <text x="678" y="529" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• BIP 69 sorted inputs/outputs vs randomized order</text>
+  <text x="678" y="553" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Low-R grinding &amp; RBF nSequence values reveal wallet app</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

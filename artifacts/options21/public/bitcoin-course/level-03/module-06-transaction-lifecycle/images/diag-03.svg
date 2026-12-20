@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 6 · FIGURE 6.3</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Anatomy of a Natural 1-Block Chain Reorganisation (Reorg)</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Simultaneous blocks create a brief tie; the next block resolves it and stale-only txs return to the mempool.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="290" width="170" height="90" rx="10" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+    <text x="133" y="328" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="16" font-weight="700">Block N-1</text>
+    <text x="133" y="354" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Common Ancestor</text>
+
+    <line x1="218" y1="320" x2="340" y2="235" stroke="#EF4444" stroke-width="2.5" marker-end="url(#arrRed)"/>
+    <line x1="218" y1="350" x2="340" y2="435" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+    <rect x="348" y="180" width="240" height="100" rx="10" fill="#161B27" stroke="#EF4444" stroke-width="2" stroke-dasharray="6,4"/>
+    <text x="468" y="216" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="16" font-weight="700">Block N (A) — STALE</text>
+    <text x="468" y="242" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Found in Europe @ 12:00:01</text>
+    <text x="468" y="264" text-anchor="middle" fill="#8892A4" font-family="system-ui,sans-serif" font-size="12.5">Unique txs return to mempool</text>
+
+    <rect x="348" y="390" width="240" height="100" rx="10" fill="#161B27" stroke="#22C55E" stroke-width="2.2"/>
+    <text x="468" y="426" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="16" font-weight="700">Block N (B) — ACTIVE</text>
+    <text x="468" y="452" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Found in Texas @ 12:00:02</text>
+    <text x="468" y="474" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Contains 99% same txs as A</text>
+
+    <line x1="588" y1="440" x2="690" y2="440" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="698" y="390" width="240" height="100" rx="10" fill="#161B27" stroke="#22C55E" stroke-width="2.2"/>
+    <text x="818" y="426" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="16" font-weight="700">Block N+1 (B)</text>
+    <text x="818" y="452" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Breaks tie! Chain B wins</text>
+    <text x="818" y="474" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Most cumulative PoW</text>
+
+    <line x1="938" y1="440" x2="1010" y2="440" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+    <rect x="1018" y="390" width="214" height="100" rx="10" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+    <text x="1125" y="426" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="16" font-weight="700">Block N+2</text>
+    <text x="1125" y="452" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Confirms any tx</text>
+    <text x="1125" y="474" text-anchor="middle" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">re-queued from A</text>
+
+    <rect x="48" y="545" width="1184" height="100" rx="12" fill="#1C2235" stroke="#2A3045"/>
+    <text x="72" y="582" fill="#FBBF24" font-family="monospace" font-size="14" font-weight="700">KEY TAKEAWAY: NATURAL REORGS DO NOT DESTROY COINS</text>
+    <text x="72" y="614" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14.5">Nodes automatically rewind Block N(A), apply N(B) and N+1(B), and re-insert any non-conflicting stale transactions into the mempool.</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

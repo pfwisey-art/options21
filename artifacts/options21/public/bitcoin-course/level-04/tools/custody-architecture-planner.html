@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Sovereign Custody Architecture Planner | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Australian Bitcoin custody architecture planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="active">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Tools</a> / Custody Planner</nav>
+<div class="kicker">Level 4 Interactive Tool 02 · Australian Custody Design</div>
+<h1>Sovereign Custody <em>Architecture</em> Planner</h1>
+<p class="lede">Tailor a battle-tested Australian custody architecture to your AUD value band, technical comfort, legal entity (Personal, Family Trust, SMSF, or Corporate), and beneficiary needs.</p>
+
+<section class="tool-box">
+  <div class="tool-grid">
+    <div class="field">
+      <label for="val">Target Bitcoin Value Band (AUD)</label>
+      <select id="val">
+        <option value="tiny">Under AUD $2,000 (Learning / Spending)</option>
+        <option value="small">AUD $2,000 – $50,000 (Personal Savings)</option>
+        <option value="med" selected>AUD $50,000 – $500,000 (Core Family / SMSF)</option>
+        <option value="high">AUD $500,000 – $2,000,000 (High-Net-Worth Vault)</option>
+        <option value="inst">AUD $2,000,000+ (Institutional / Multi-Family)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="entity">Australian Legal Entity</label>
+      <select id="entity">
+        <option value="personal" selected>Personal Individual / Joint Household</option>
+        <option value="trust">Discretionary Family Trust (Corporate Trustee)</option>
+        <option value="smsf">Australian SMSF (Corporate Trustee)</option>
+        <option value="corp">Pty Ltd Corporate Treasury</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="tech">Technical Comfort Level</label>
+      <select id="tech">
+        <option value="beg">Beginner (Prefer guided UX)</option>
+        <option value="int" selected>Intermediate (Comfortable with Sparrow &amp; Signet)</option>
+        <option value="adv">Advanced (Air-gapped PSBTs &amp; Own Node)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="heir">Inheritance &amp; Beneficiary Profile</label>
+      <select id="heir">
+        <option value="nontech" selected>Non-technical spouse / family (Need guided handover)</option>
+        <option value="tech">Technically capable co-trustee / family member</option>
+      </select>
+    </div>
+  </div>
+  <div id="plan-out"></div>
+</section>
+
+<div class="pager">
+  <a href="hd-derivation-explorer.html"><small>Tool 01</small>HD Derivation Explorer</a>
+  <a class="next" href="failure-mode-simulator.html"><small>Tool 03</small>Failure-Mode Simulator →</a>
+</div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+<script>
+(function(){
+  function render(){
+    var val = document.getElementById('val').value;
+    var entity = document.getElementById('entity').value;
+    var tech = document.getElementById('tech').value;
+    var heir = document.getElementById('heir').value;
+
+    var tier, quorum, vendors, cost, geo, nodeRec;
+    if (val === 'tiny' && entity === 'personal') {
+      tier = "Tier 1 — Spending & Signet Learning Wallet";
+      quorum = "1-of-1 Single-Sig Hot Wallet (BIP 84 Native SegWit)";
+      vendors = "Sparrow Desktop (Signet/Mainnet) or BlueWallet / Phoenix mobile";
+      cost = "AUD $0 software";
+      geo = "Paper backup in locked home desk drawer (upgrade to steel once > AUD $2,000)";
+      nodeRec = "Optional initially; connect to your own node once savings grow.";
+    } else if (val === 'small' && entity === 'personal') {
+      tier = "Tier 2 — Hardware Single-Sig Cold Storage";
+      quorum = "1-of-1 Hardware Signer (BIP 84) + optional BIP 39 Passphrase (backed up separately)";
+      vendors = "BitBox02 Bitcoin-only OR Trezor Safe 5 BTC-only OR Coldcard Mk4 + 1x 316 Steel Plate";
+      cost = "AUD $220 – $480 one-time";
+      geo = "Device + steel plate in bolted home safe; separate passphrase/copy in trusted family safe or bank box";
+      nodeRec = "Strongly recommended: N100 Mini-PC running Start9/Umbrel + Fulcrum (~AUD $420).";
+    } else if (val === 'inst' || entity === 'corp') {
+      tier = "Tier 4 — Institutional Multi-Director Quorum";
+      quorum = "3-of-5 Native SegWit Multisig (BIP 48 P2WSH) with Formal Key Ceremony";
+      vendors = "5 distinct signers across 3+ vendors (Coldcard Q, BitBox02, Trezor Safe 5, Passport, Jade) + 5x 316 Steel Plates";
+      cost = "AUD $2,500 – $6,000+ (incl. commercial vaults)";
+      geo = "3+ Australian cities / vaults (e.g., Perth Director, Perth Vault, Sydney/Melbourne Director, Independent Trustee)";
+      nodeRec = "Mandatory dedicated sovereign Bitcoin Core + Fulcrum node (Start9) + dedicated Linux signing laptop.";
+    } else {
+      var collab = (heir === 'nontech' || tech === 'beg');
+      tier = collab ? "Tier 3A — 2-of-3 Collaborative Custody Multisig" : "Tier 3B — 2-of-3 Sovereign DIY Multisig";
+      quorum = collab
+        ? "2-of-3 Native SegWit Multisig (You hold 2 keys; Nunchuk / Casa / Theya holds Key 3 + inheritance protocol)"
+        : "2-of-3 Native SegWit Multisig (BIP 48 P2WSH) — 100% sovereign across 3 independent locations";
+      vendors = collab
+        ? "Coldcard Mk4/Q + BitBox02 (or Trezor Safe 5) + 2x 316 Steel Plates + Collaborative Key 3"
+        : "Coldcard Mk4/Q + BitBox02 Bitcoin-only + Trezor Safe 5 (or Blockstream Jade) + 3x 316 Steel Plates";
+      cost = collab ? "AUD $650 hardware + ~AUD $250–$900/yr provider plan" : "AUD $950 – $1,400 one-time (+ metro vault lease)";
+      geo = collab
+        ? "Key 1: Perth home safe | Key 2: Metro private vault / trusted family | Key 3: Collaborative provider HSM (+ descriptor exported to Sparrow!)"
+        : "Key 1: Home safe | Key 2: Metro commercial vault (e.g., Guardian Vaults) | Key 3: Interstate trusted family / estate solicitor";
+      nodeRec = "Mandatory: Self-hosted Intel N100 Mini-PC running Start9 or Umbrel + Bitcoin Core + Fulcrum (~AUD $420).";
+    }
+
+    var legalMap = {
+      personal: [
+        "Australian Will includes an explicit Digital Assets Clause (NEVER write seed words inside the Will!).",
+        "Confidential Bitcoin Estate Letter stored separately listing key locations, quorum, and zero-key technical helper.",
+        "Enduring Power of Attorney (Financial EPA) covers incapacity.",
+        "Maintain complete ATO CGT cost-base spreadsheet (dates, AUD purchase amounts, fees) so beneficiaries inherit your true cost base under Div 128."
+      ],
+      trust: [
+        "Confirm Family Trust Deed explicitly permits holding digital assets / Bitcoin.",
+        "Ensure Corporate Trustee directorship & Appointor succession deed align with who holds the multisig keys.",
+        "Maintain completely separate seed/multisig from personal holdings (never share seeds across entities).",
+        "Document annual 30 June trust distribution resolutions and ATO CGT parcel records."
+      ],
+      smsf: [
+        "Use a Corporate Trustee (far cleaner continuity upon member death than individual trustees).",
+        "Execute a valid, non-lapsing Binding Death Benefit Nomination (BDBN) — remember super sits outside your Will!",
+        "Strict SIS Reg 4.09A asset separation: dedicated SMSF-only seed/multisig + dedicated SMSF exchange account.",
+        "Provide watch-only xpub + 30 June signed cryptographic ownership message to your SMSF auditor annually.",
+        "Update SMSF Investment Strategy to explicitly document Bitcoin allocation, volatility, liquidity, and custody controls."
+      ],
+      corp: [
+        "Board resolution approving Bitcoin treasury policy, quorum threshold (3-of-5), and named authorised signers.",
+        "Formal Key Ceremony log + 48-hour mandatory key rotation policy whenever a director/officer resigns.",
+        "Strict segregation between corporate cold treasury and any operational hot wallets.",
+        "Quarterly watch-only balance reconciliation for company accounts and corporate tax reporting."
+      ]
+    };
+
+    var out = '<div class="panel">' +
+      '<div class="kicker">Recommended Architecture</div>' +
+      '<h3 style="margin:.15em 0 .3em">' + tier + '</h3>' +
+      '<p><strong>Quorum &amp; Script:</strong> ' + quorum + '</p>' +
+      '<p><strong>Hardware &amp; Steel Mix:</strong> ' + vendors + '</p>' +
+      '<p><strong>Estimated Setup Cost:</strong> <span class="pill warn">' + cost + '</span></p>' +
+      '<p><strong>Geographic Distribution:</strong> ' + geo + '</p>' +
+      '<p><strong>Node &amp; Privacy Stack:</strong> ' + nodeRec + '</p>' +
+      '</div>' +
+      '<div class="panel purple"><h3 style="margin-top:0">Australian Legal, Tax &amp; Compliance Checklist</h3><ul>' +
+      legalMap[entity].map(function(x){ return '<li>' + x + '</li>'; }).join('') +
+      '</ul></div>' +
+      '<div class="panel green"><h3 style="margin-top:0">Mandatory Verification &amp; Annual Drill Schedule</h3><ul>' +
+      '<li><strong>Before Funding:</strong> Complete the <strong>Three Sweeps Rule</strong> (Receive $50 -> Factory Wipe &amp; Restore from steel + descriptor -> Test Spend).</li>' +
+      '<li><strong>Q1 (March):</strong> Inspect tamper-evident bag serial numbers at reachable locations.</li>' +
+      '<li><strong>Q2 (30 June):</strong> Export Sparrow watch-only CSV for ATO CGT / SMSF audit + sign ownership message if SMSF.</li>' +
+      '<li><strong>Q3 (September):</strong> Power on hardware devices, verify receive address match, check PGP-verified firmware advisories.</li>' +
+      '<li><strong>Q4 (December):</strong> Review Estate Letter with spouse/executor &amp; run a 10-minute Signet refresher.</li>' +
+      '</ul></div>';
+    document.getElementById('plan-out').innerHTML = out;
+  }
+
+  ['val','entity','tech','heir'].forEach(function(id){ document.getElementById(id).addEventListener('change', render); });
+  render();
+})();
+</script>
+</body>
+</html>

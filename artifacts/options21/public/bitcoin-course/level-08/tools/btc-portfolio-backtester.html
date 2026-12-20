@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2017–2026 Bitcoin Portfolio Backtester &amp; Rebalancing Simulator | Level 8 — Options21</title>
+<meta name="description" content="Interactive 2017-2026 AUD Bitcoin portfolio backtester comparing 60/40, +2%/5%/10% BTC, Gold+BTC, and 80/20 Barbell across rebalancing methods and Australian CGT rates.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="position-sizing-kelly-calculator.html">Sizing Calc</a>
+    <a href="smsf-ips-generator.html">IPS Builder</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Tool 01: Portfolio Backtester</span>
+  </div>
+  <div class="kicker">Interactive Simulator · Tool 01 of 3</div>
+  <h1>2017–2026 <em>Portfolio Backtester &amp; Rebalancing Simulator</em></h1>
+  <p class="lede">Compare six institutional AUD portfolio architectures across a realistic 9-year (108-month) 2017–2026 market dataset spanning the 2018 bear market, March 2020 shock, 2022 rate-hike crash, and 2024–2026 ETF regime. Toggle rebalancing frequency and Australian CGT entity rates in real time.</p>
+
+  <div class="tool-panel">
+    <div class="tool-grid">
+      <div class="field">
+        <label for="btStart">Starting Capital (AUD)</label>
+        <input id="btStart" type="number" min="10000" max="50000000" step="10000" value="100000">
+      </div>
+      <div class="field">
+        <label for="btPortfolio">Primary Portfolio Preset</label>
+        <select id="btPortfolio">
+          <option value="p6040">60/40 Traditional Baseline (0% BTC)</option>
+          <option value="p2">60/40 + 2% BTC Sleeve</option>
+          <option value="p5" selected>60/40 + 5% BTC Sleeve</option>
+          <option value="p10">60/40 + 10% BTC Sleeve</option>
+          <option value="pbar">80/20 AUD Cash/T-Bills + BTC Barbell</option>
+          <option value="pgold">75/25 Gold + BTC Hard-Asset Sleeve</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="btRebal">Rebalancing Rule</label>
+        <select id="btRebal">
+          <option value="never">Never Rebalance (Buy &amp; Drift)</option>
+          <option value="annual">Annual Calendar (30 June)</option>
+          <option value="quarterly">Quarterly Calendar</option>
+          <option value="band20" selected>±20% Relative Threshold Band</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="btTax">Australian CGT Tax Entity</label>
+        <select id="btTax">
+          <option value="0.00">SMSF Pension Phase (0% CGT)</option>
+          <option value="0.10" selected>SMSF Accumulation (&gt;12m: 10% CGT)</option>
+          <option value="0.15">SMSF Accumulation (≤12m: 15% CGT)</option>
+          <option value="0.16">Individual 32% Bracket (&gt;12m: 16% CGT)</option>
+          <option value="0.235">Individual 47% Top Rate (&gt;12m: 23.5% CGT)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="btKpis"></div>
+
+  <div class="chart-box">
+    <canvas id="eqChart" width="880" height="320" aria-label="Portfolio Equity Curve 2017 to 2026"></canvas>
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background:#F59E0B"></span>Selected Portfolio (After Est. Rebalance CGT)</span>
+      <span><span class="legend-dot" style="background:#22D3EE"></span>60/40 Traditional Baseline (0% BTC)</span>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <canvas id="ddChart" width="880" height="210" aria-label="Portfolio Drawdown Underwater Curve"></canvas>
+    <div class="legend-row">
+      <span><span class="legend-dot" style="background:#EF4444"></span>Selected Portfolio Underwater Drawdown (%)</span>
+      <span><span class="legend-dot" style="background:#8892A4"></span>60/40 Baseline Drawdown (%)</span>
+    </div>
+  </div>
+
+  <h2>All Six Architectures Side-by-Side (Current Rebalancing &amp; Tax Settings)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Portfolio</th>
+        <th>Ending AUD</th>
+        <th>Net CAGR</th>
+        <th>Ann. Vol</th>
+        <th>Sharpe</th>
+        <th>Sortino</th>
+        <th>Calmar</th>
+        <th>Max DD</th>
+        <th>Est. CGT Paid</th>
+      </tr>
+    </thead>
+    <tbody id="btTableBody"></tbody>
+  </table>
+
+  <nav class="pager" aria-label="Tools Navigation">
+    <a class="prev" href="../cards/index.html"><small>Previous</small><strong>10-Point Topic Cards Hub</strong></a>
+    <a class="next" href="position-sizing-kelly-calculator.html"><small>Next Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This interactive simulator is provided for general educational illustration only. Modelled 2017–2026 return series and CGT estimates are illustrative and do not represent guaranteed future performance or personal financial, SMSF, or tax advice. Verify current ATO, ASIC, and SMSF auditor guidance and seek licensed personal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8 Interactive Tool 01</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Deterministic 108-month (Jan 2017 - Dec 2025, 9 full years) realistic AUD monthly return series
+  // Captures 2017 bull, 2018 -75% bear, 2019 rebound, Mar 2020 shock & stimulus, 2021 peak, 2022 rate/bond/BTC bear, 2023-2025 ETF recovery
+  const MONTHS = 108;
+  const btcYearly = [1.20, -0.70, 0.90, 2.55, 0.65, -0.60, 1.48, 1.32, 0.22];
+  const eqYearly  = [0.14, -0.03, 0.24, 0.09, 0.21, -0.11, 0.17, 0.19, 0.11];
+  const bdYearly  = [0.035, 0.04, 0.07, 0.045, -0.025, -0.11, 0.05, 0.035, 0.048];
+  const auGoldYr  = [0.06, 0.08, 0.19, 0.14, 0.02, 0.07, 0.13, 0.34, 0.16];
+  const cashYr    = [0.018, 0.019, 0.014, 0.004, 0.002, 0.016, 0.041, 0.044, 0.042];
+
+  // Build realistic monthly paths matching each calendar year's compound return & intra-year volatility
+  function buildMonthly(yrArr, volScale, phaseOffset) {
+    const out = [];
+    for (let y = 0; y < 9; y++) {
+      const target = 1 + yrArr[y];
+      const raw = [];
+      let prod = 1;
+      for (let m = 0; m < 12; m++) {
+        const idx = y * 12 + m;
+        // Inject realistic Mar 2020 dip (idx=38) and 2022 May/Nov shocks
+        let wave = Math.sin(idx * 0.72 + phaseOffset) * 0.6 + Math.cos(idx * 1.35 + phaseOffset * 0.5) * 0.4;
+        if (idx === 38) wave -= 1.8; // Mar 2020 COVID shock
+        if (idx === 39) wave += 1.2; // Apr 2020 rebound
+        if (idx === 64 || idx === 70) wave -= 1.1; // 2022 Terra/FTX shocks
+        const r = Math.max(-0.36, wave * volScale);
+        raw.push(r);
+        prod *= (1 + r);
+      }
+      // Rescale monthly growth factors smoothly so annual return hits target
+      const adj = Math.pow(target / prod, 1 / 12);
+      for (let m = 0; m < 12; m++) {
+        out.push((1 + raw[m]) * adj - 1);
+      }
+    }
+    return out;
+  }
+
+  const rBTC  = buildMonthly(btcYearly, 0.135, 0.3);
+  const rEQ   = buildMonthly(eqYearly,  0.032, 1.1);
+  const rBD   = buildMonthly(bdYearly,  0.014, 2.2);
+  const rGOLD = buildMonthly(auGoldYr,  0.028, 3.7);
+  const rCASH = buildMonthly(cashYr,    0.001, 0.0);
+
+  const PRESETS = {
+    p6040: { name: "60/40 Baseline (0% BTC)",   w: { eq: 0.60, bd: 0.40, btc: 0.00, gold: 0.00, cash: 0.00 } },
+    p2:    { name: "60/40 + 2% BTC",            w: { eq: 0.588, bd: 0.392, btc: 0.02, gold: 0.00, cash: 0.00 } },
+    p5:    { name: "60/40 + 5% BTC",            w: { eq: 0.57, bd: 0.38, btc: 0.05, gold: 0.00, cash: 0.00 } },
+    p10:   { name: "60/40 + 10% BTC",           w: { eq: 0.54, bd: 0.36, btc: 0.10, gold: 0.00, cash: 0.00 } },
+    pbar:  { name: "80/20 Cash + BTC Barbell",  w: { eq: 0.00, bd: 0.00, btc: 0.20, gold: 0.00, cash: 0.80 } },
+    pgold: { name: "75/25 Gold + BTC Sleeve",   w: { eq: 0.00, bd: 0.00, btc: 0.25, gold: 0.75, cash: 0.00 } }
+  };
+
+  function runSim(presetKey, rebalMode, taxRate, startCap) {
+    const tgt = PRESETS[presetKey].w;
+    let val = {
+      eq: startCap * tgt.eq, bd: startCap * tgt.bd,
+      btc: startCap * tgt.btc, gold: startCap * tgt.gold, cash: startCap * tgt.cash
+    };
+    let basis = { ...val };
+    const curve = [startCap];
+    const ddCurve = [0];
+    const mRets = [];
+    let peak = startCap;
+    let maxDD = 0;
+    let totalTax = 0;
+    let rebalCount = 0;
+
+    for (let i = 0; i < MONTHS; i++) {
+      const prevTotal = val.eq + val.bd + val.btc + val.gold + val.cash;
+      val.eq   *= (1 + rEQ[i]);
+      val.bd   *= (1 + rBD[i]);
+      val.btc  *= (1 + rBTC[i]);
+      val.gold *= (1 + rGOLD[i]);
+      val.cash *= (1 + rCASH[i]);
+
+      let tot = val.eq + val.bd + val.btc + val.gold + val.cash;
+      let doRebal = false;
+      if (rebalMode === "annual" && (i + 1) % 12 === 6) doRebal = true;
+      if (rebalMode === "quarterly" && (i + 1) % 3 === 0) doRebal = true;
+      if (rebalMode === "band20" && tgt.btc > 0) {
+        const curBtcW = val.btc / tot;
+        if (curBtcW > tgt.btc * 1.20 || curBtcW < tgt.btc * 0.80) doRebal = true;
+      } else if (rebalMode === "band20" && tgt.btc === 0 && (i + 1) % 12 === 6) {
+        doRebal = true;
+      }
+
+      if (doRebal) {
+        rebalCount++;
+        let taxThis = 0;
+        for (const k of ["eq", "bd", "btc", "gold", "cash"]) {
+          const targetVal = tot * tgt[k];
+          if (val[k] > targetVal && val[k] > 0) {
+            const sellAmt = val[k] - targetVal;
+            const sellFrac = sellAmt / val[k];
+            const gain = Math.max(0, sellAmt - basis[k] * sellFrac);
+            taxThis += gain * taxRate;
+            basis[k] *= (1 - sellFrac);
+          }
+        }
+        totalTax += taxThis;
+        const netTot = Math.max(1, tot - taxThis);
+        for (const k of ["eq", "bd", "btc", "gold", "cash"]) {
+          const newV = netTot * tgt[k];
+          if (newV > val[k]) basis[k] += (newV - val[k]);
+          val[k] = newV;
+        }
+        tot = netTot;
+      }
+
+      mRets.push(tot / prevTotal - 1);
+      curve.push(tot);
+      if (tot > peak) peak = tot;
+      const dd = (tot / peak - 1) * 100;
+      ddCurve.push(dd);
+      if (dd < maxDD) maxDD = dd;
+    }
+
+    const endVal = curve[curve.length - 1];
+    const years = MONTHS / 12;
+    const cagr = (Math.pow(endVal / startCap, 1 / years) - 1) * 100;
+    const meanM = mRets.reduce((a, b) => a + b, 0) / mRets.length;
+    const rfM = 0.026 / 12;
+    const varM = mRets.reduce((a, b) => a + Math.pow(b - meanM, 2), 0) / mRets.length;
+    const annVol = Math.sqrt(varM * 12) * 100;
+    const downVar = mRets.reduce((a, b) => a + (b < rfM ? Math.pow(b - rfM, 2) : 0), 0) / mRets.length;
+    const downDev = Math.sqrt(downVar * 12) * 100;
+    const sharpe = annVol > 0 ? ((meanM - rfM) * 12 * 100) / annVol : 0;
+    const sortino = downDev > 0 ? ((meanM - rfM) * 12 * 100) / downDev : 0;
+    const calmar = maxDD < 0 ? cagr / Math.abs(maxDD) : 0;
+
+    return { name: PRESETS[presetKey].name, curve, ddCurve, endVal, cagr, annVol, sharpe, sortino, calmar, maxDD, totalTax, rebalCount };
+  }
+
+  function drawLineChart(canvasId, seriesA, seriesB, colA, colB, isDD) {
+    const cv = document.getElementById(canvasId);
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = "#0D0F14";
+    ctx.fillRect(0, 0, W, H);
+
+    const pad = { l: 64, r: 20, t: 20, b: 30 };
+    const allV = seriesA.concat(seriesB);
+    let minV = isDD ? Math.min(-25, Math.floor(Math.min(...allV) / 10) * 10) : Math.min(...allV) * 0.9;
+    let maxV = isDD ? 0 : Math.max(...allV) * 1.06;
+
+    // Grid
+    ctx.strokeStyle = "#2A3045";
+    ctx.lineWidth = 1;
+    ctx.fillStyle = "#8892A4";
+    ctx.font = "11px 'JetBrains Mono', monospace";
+    for (let g = 0; g <= 4; g++) {
+      const y = pad.t + (H - pad.t - pad.b) * (g / 4);
+      const v = maxV - (maxV - minV) * (g / 4);
+      ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W - pad.r, y); ctx.stroke();
+      const lbl = isDD ? v.toFixed(0) + "%" : "A$" + (v >= 1000000 ? (v / 1e6).toFixed(2) + "M" : Math.round(v / 1000) + "k");
+      ctx.fillText(lbl, 6, y + 4);
+    }
+    for (let y = 0; y <= 9; y++) {
+      const x = pad.l + (W - pad.l - pad.r) * (y / 9);
+      ctx.fillText(String(2017 + y), x - 14, H - 8);
+    }
+
+    function plot(arr, col, width, fillAlpha) {
+      ctx.beginPath();
+      arr.forEach((v, idx) => {
+        const x = pad.l + (W - pad.l - pad.r) * (idx / (arr.length - 1));
+        const y = pad.t + (H - pad.t - pad.b) * ((maxV - v) / (maxV - minV));
+        if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = col;
+      ctx.lineWidth = width;
+      ctx.stroke();
+      if (fillAlpha) {
+        ctx.lineTo(W - pad.r, pad.t);
+        ctx.lineTo(pad.l, pad.t);
+        ctx.closePath();
+        ctx.fillStyle = fillAlpha;
+        ctx.fill();
+      }
+    }
+
+    plot(seriesB, colB, 1.8, null);
+    plot(seriesA, colA, 2.6, isDD ? "rgba(239,68,68,0.14)" : null);
+  }
+
+  function fmtAUD(n) {
+    return "A$" + Math.round(n).toLocaleString("en-AU");
+  }
+
+  function update() {
+    const startCap = Math.max(10000, parseFloat(document.getElementById("btStart").value) || 100000);
+    const key = document.getElementById("btPortfolio").value;
+    const rebal = document.getElementById("btRebal").value;
+    const tax = parseFloat(document.getElementById("btTax").value);
+
+    const sel = runSim(key, rebal, tax, startCap);
+    const base = runSim("p6040", rebal, tax, startCap);
+
+    document.getElementById("btKpis").innerHTML = [
+      { l: "Ending Value (AUD)", v: fmtAUD(sel.endVal), c: "green", s: "vs " + fmtAUD(base.endVal) + " (60/40)" },
+      { l: "Net CAGR (p.a.)", v: sel.cagr.toFixed(1) + "%", c: "", s: "9-yr compound growth" },
+      { l: "Sharpe / Sortino", v: sel.sharpe.toFixed(2) + " / " + sel.sortino.toFixed(2), c: "teal", s: "Risk-adjusted efficiency" },
+      { l: "Calmar Ratio", v: sel.calmar.toFixed(2), c: "", s: "CAGR ÷ |Max Drawdown|" },
+      { l: "Max Drawdown", v: sel.maxDD.toFixed(1) + "%", c: "red", s: "vs " + base.maxDD.toFixed(1) + "% (60/40)" },
+      { l: "Est. Rebalance CGT", v: fmtAUD(sel.totalTax), c: "teal", s: sel.rebalCount + " rebalance events" }
+    ].map(k => '<div class="kpi"><div class="kpi-label">' + k.l + '</div><div class="kpi-val ' + k.c + '">' + k.v + '</div><div class="kpi-sub">' + k.s + '</div></div>').join("");
+
+    drawLineChart("eqChart", sel.curve, base.curve, "#F59E0B", "#22D3EE", false);
+    drawLineChart("ddChart", sel.ddCurve, base.ddCurve, "#EF4444", "#8892A4", true);
+
+    const rows = Object.keys(PRESETS).map(k => {
+      const r = runSim(k, rebal, tax, startCap);
+      const hi = k === key ? ' style="background:rgba(245,158,11,0.10)"' : '';
+      return '<tr' + hi + '><td><strong>' + r.name + '</strong></td><td>' + fmtAUD(r.endVal) + '</td><td>' + r.cagr.toFixed(1) + '%</td><td>' + r.annVol.toFixed(1) + '%</td><td>' + r.sharpe.toFixed(2) + '</td><td>' + r.sortino.toFixed(2) + '</td><td>' + r.calmar.toFixed(2) + '</td><td>' + r.maxDD.toFixed(1) + '%</td><td>' + fmtAUD(r.totalTax) + '</td></tr>';
+    }).join("");
+    document.getElementById("btTableBody").innerHTML = rows;
+  }
+
+  ["btStart", "btPortfolio", "btRebal", "btTax"].forEach(id => {
+    document.getElementById(id).addEventListener("input", update);
+    document.getElementById(id).addEventListener("change", update);
+  });
+  update();
+});
+</script>
+</body>
+</html>

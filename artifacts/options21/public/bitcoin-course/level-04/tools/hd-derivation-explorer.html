@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>HD Derivation Path &amp; Descriptor Explorer | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive BIP 32/44/48/49/84/86 derivation path and descriptor explorer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="active">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Tools</a> / HD Explorer</nav>
+<div class="kicker">Level 4 Interactive Tool 01 · BIP 32 / 44 / 48 / 49 / 84 / 86 / 380</div>
+<h1>HD Derivation Path &amp; <em>Descriptor</em> Explorer</h1>
+<p class="lede">Inspect how purpose, coin type, account, change chain, and address index construct deterministic Bitcoin addresses and BIP 380 output descriptors across single-sig and multisig wallets.</p>
+
+<section class="tool-box">
+  <div class="tool-grid">
+    <div class="field">
+      <label for="std">Script Standard / Quorum</label>
+      <select id="std">
+        <option value="bip84" selected>BIP 84 — Native SegWit Single-Sig (P2WPKH)</option>
+        <option value="bip86">BIP 86 — Taproot Single-Sig (P2TR)</option>
+        <option value="bip48_2of3">BIP 48 — 2-of-3 Native SegWit Multisig (P2WSH)</option>
+        <option value="bip48_3of5">BIP 48 — 3-of-5 Institutional Multisig (P2WSH)</option>
+        <option value="bip49">BIP 49 — Nested SegWit Single-Sig (P2SH-P2WPKH)</option>
+        <option value="bip44">BIP 44 — Legacy Single-Sig (P2PKH)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="net">Network</label>
+      <select id="net">
+        <option value="0" selected>Bitcoin Mainnet (coin = 0')</option>
+        <option value="1">Bitcoin Signet / Testnet (coin = 1')</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="acct">Account Index (Hardened)</label>
+      <input type="number" id="acct" min="0" max="20" value="0">
+    </div>
+    <div class="field">
+      <label for="chain">Chain (0 = Receive, 1 = Change)</label>
+      <select id="chain">
+        <option value="0" selected>0 — External Receive Chain (/0/*)</option>
+        <option value="1">1 — Internal Change Chain (/1/*)</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="idx">Address Index</label>
+      <input type="number" id="idx" min="0" max="999" value="0">
+    </div>
+  </div>
+
+  <div id="t1-svg" style="margin:16px 0;background:#0D0F14;border:1px solid var(--bd);border-radius:10px;padding:10px;overflow-x:auto"></div>
+
+  <div class="panel teal">
+    <h3 style="margin-top:0">Exact Derivation Path &amp; Output Descriptor</h3>
+    <p><strong>Full Address Path:</strong> <code id="out-path"></code></p>
+    <p><strong>Address Prefix &amp; Illustrative Format:</strong> <code id="out-addr"></code></p>
+    <p><strong>BIP 380 Output Descriptor:</strong></p>
+    <pre><code id="out-desc"></code></pre>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Script Type</th><th>1-in-2-out Weight</th><th>Fee @ 10 sat/vB</th><th>Wallet Compatibility</th></tr></thead>
+      <tbody id="out-meta"></tbody>
+    </table>
+  </div>
+</section>
+
+<div class="pager">
+  <a href="index.html"><small>All Tools</small>Tools Directory</a>
+  <a class="next" href="custody-architecture-planner.html"><small>Tool 02</small>Sovereign Custody Planner →</a>
+</div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+<script>
+(function(){
+  var SPECS = {
+    bip44: {
+      name: "P2PKH (Legacy)", purpose: "44'", scriptSuffix: "", vB: 226,
+      prefix0: "1", prefix1: "m / n",
+      sample0: "1A1zP1eP5QGefi2DMPTfTL5SLmv7Divf", sample1: "mipcBbFg9gMiCh81Kj8tqqdgoZub1ZJR",
+      compat: "Universal legacy support (Sparrow, Coldcard, Trezor, BitBox02, Ledger, Electrum). Avoid for new vaults due to highest fees.",
+      wrap: function(c, a, ch, pub){ return "pkh([73c5da0a/44h/" + c + "h/" + a + "h]" + pub + "/" + ch + "/*)#9x4k2m7a"; }
+    },
+    bip49: {
+      name: "P2SH-P2WPKH (Nested SegWit)", purpose: "49'", scriptSuffix: "", vB: 166,
+      prefix0: "3", prefix1: "2",
+      sample0: "3J98t1WpEZ73CNmQviecrnyiWrnqRhWN", sample1: "2MzQwSSnBHWHqSAqtTVQ6v47XtaisrJa",
+      compat: "Wide transitional support across older wallets & exchanges. Replaced by BIP 84 for new setups.",
+      wrap: function(c, a, ch, pub){ return "sh(wpkh([73c5da0a/49h/" + c + "h/" + a + "h]" + pub + "/" + ch + "/*))#4q8v1p2d"; }
+    },
+    bip84: {
+      name: "P2WPKH (Native SegWit)", purpose: "84'", scriptSuffix: "", vB: 141,
+      prefix0: "bc1q (42 chars)", prefix1: "tb1q (42 chars)",
+      sample0: "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306f", sample1: "tb1qcr8te4kr609gcawutmrza0j4xv80jy8zeqch",
+      compat: "Gold-standard single-sig default across Sparrow, Coldcard, BitBox02, Trezor Safe 5, Jade, BlueWallet, and every Australian exchange.",
+      wrap: function(c, a, ch, pub){ return "wpkh([73c5da0a/84h/" + c + "h/" + a + "h]" + pub + "/" + ch + "/*)#8w9x2k3p"; }
+    },
+    bip86: {
+      name: "P2TR (Taproot)", purpose: "86'", scriptSuffix: "", vB: 154,
+      prefix0: "bc1p (62 chars)", prefix1: "tb1p (62 chars)",
+      sample0: "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedr", sample1: "tb1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqp3mv",
+      compat: "Supported by Sparrow, Coldcard Mk4/Q, BitBox02, Trezor Safe 5, Jade, and major AU exchanges. Enables Schnorr signatures & future MuSig2.",
+      wrap: function(c, a, ch, pub){ return "tr([73c5da0a/86h/" + c + "h/" + a + "h]" + pub + "/" + ch + "/*)#2k7m9n4q"; }
+    },
+    bip48_2of3: {
+      name: "P2WSH 2-of-3 Multisig", purpose: "48'", scriptSuffix: "/2'", vB: 262,
+      prefix0: "bc1q (62 chars)", prefix1: "tb1q (62 chars)",
+      sample0: "bc1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l94en8q4qj5a93s4q8m", sample1: "tb1q9vza2e8x573nczrlzms0wvx3gsqjx7vavgkx0l94en8q4qj5a93sxr2t",
+      compat: "Household & SMSF gold standard across Sparrow, Coldcard, BitBox02, Trezor, Jade, Nunchuk, Casa, and Theya. MUST back up descriptor!",
+      wrap: function(c, a, ch, pub){
+        return "wsh(sortedmulti(2,\n" +
+          "  [73c5da0a/48h/" + c + "h/" + a + "h/2h]" + pub + "K1/" + ch + "/*,\n" +
+          "  [a91f02b1/48h/" + c + "h/" + a + "h/2h]" + pub + "K2/" + ch + "/*,\n" +
+          "  [4e88c019/48h/" + c + "h/" + a + "h/2h]" + pub + "K3/" + ch + "/*))#m7r4t9x2";
+      }
+    },
+    bip48_3of5: {
+      name: "P2WSH 3-of-5 Institutional Multisig", purpose: "48'", scriptSuffix: "/2'", vB: 358,
+      prefix0: "bc1q (62 chars)", prefix1: "tb1q (62 chars)",
+      sample0: "bc1q7cyrfmck2ffu2ud3rn5l5a8yv6f0chkp0zpemf03g87v5l9n4z2s6k1w", sample1: "tb1q7cyrfmck2ffu2ud3rn5l5a8yv6f0chkp0zpemf03g87v5l9n4z2s9p3e",
+      compat: "Corporate & multi-director trust standard across Sparrow, Coldcard, BitBox02, Trezor, Passport, and Nunchuk. Register descriptor on all 5 devices.",
+      wrap: function(c, a, ch, pub){
+        return "wsh(sortedmulti(3,\n" +
+          "  [73c5da0a/48h/" + c + "h/" + a + "h/2h]" + pub + "K1/" + ch + "/*,\n" +
+          "  [a91f02b1/48h/" + c + "h/" + a + "h/2h]" + pub + "K2/" + ch + "/*,\n" +
+          "  [4e88c019/48h/" + c + "h/" + a + "h/2h]" + pub + "K3/" + ch + "/*,\n" +
+          "  [b204e811/48h/" + c + "h/" + a + "h/2h]" + pub + "K4/" + ch + "/*,\n" +
+          "  [91cc3a70/48h/" + c + "h/" + a + "h/2h]" + pub + "K5/" + ch + "/*))#p3v8w1k6";
+      }
+    }
+  };
+
+  function update(){
+    var k = document.getElementById('std').value;
+    var c = document.getElementById('net').value;
+    var a = Math.max(0, parseInt(document.getElementById('acct').value || "0", 10));
+    var ch = document.getElementById('chain').value;
+    var idx = Math.max(0, parseInt(document.getElementById('idx').value || "0", 10));
+    var s = SPECS[k];
+    var pub = c === "0" ? "xpub6CatWDiZiodmUeTDp8LT5or..." : "tpubDC8msFGeGuwnKG9Upg7DM2b...";
+    var fullPath = "m / " + s.purpose + " / " + c + "' / " + a + "'" + s.scriptSuffix + " / " + ch + " / " + idx;
+    var sampleBase = c === "0" ? s.sample0 : s.sample1;
+    var idxTag = String(idx).padStart(2, '0');
+    var addr = sampleBase + idxTag + " (Prefix: " + (c === "0" ? s.prefix0 : s.prefix1) + ")";
+
+    document.getElementById('out-path').textContent = fullPath;
+    document.getElementById('out-addr').textContent = addr;
+    document.getElementById('out-desc').textContent = s.wrap(c, a, ch, pub);
+    document.getElementById('out-meta').innerHTML = "<tr><td><strong>" + s.name + "</strong></td><td>~" + s.vB + " vB</td><td>~" + (s.vB * 10).toLocaleString() + " sats</td><td>" + s.compat + "</td></tr>";
+
+    var nodes = [
+      {lbl: "MASTER SEED", sub: "BIP 39 (m)", col: "#F59E0B"},
+      {lbl: "PURPOSE", sub: s.purpose + " (Hardened)", col: "#22D3EE"},
+      {lbl: "COIN TYPE", sub: c + "' (" + (c==="0"?"Mainnet":"Signet") + ")", col: "#A78BFA"},
+      {lbl: "ACCOUNT", sub: a + "'" + s.scriptSuffix, col: "#FBBF24"},
+      {lbl: "CHAIN", sub: "/" + ch + (ch==="0"?" (Receive)":" (Change)"), col: "#22C55E"},
+      {lbl: "ADDRESS", sub: "Index /" + idx, col: "#22D3EE"}
+    ];
+    var svg = '<svg viewBox="0 0 860 118" width="100%" style="min-width:640px;display:block" xmlns="http://www.w3.org/2000/svg">';
+    nodes.forEach(function(n, i){
+      var x = 10 + i * 142;
+      svg += '<rect x="' + x + '" y="18" width="124" height="82" rx="8" fill="#161B27" stroke="' + n.col + '" stroke-width="1.6"/>';
+      svg += '<rect x="' + x + '" y="18" width="124" height="6" rx="3" fill="' + n.col + '"/>';
+      svg += '<text x="' + (x+62) + '" y="47" fill="' + n.col + '" font-family="JetBrains Mono,monospace" font-size="10.5" font-weight="600" text-anchor="middle">' + n.lbl + '</text>';
+      svg += '<text x="' + (x+62) + '" y="72" fill="#F0F2F8" font-family="DM Sans,sans-serif" font-size="12" text-anchor="middle">' + n.sub + '</text>';
+      if (i < nodes.length - 1) {
+        svg += '<line x1="' + (x+124) + '" y1="59" x2="' + (x+140) + '" y2="59" stroke="#8892A4" stroke-width="1.8"/>';
+        svg += '<polygon points="' + (x+140) + ',59 ' + (x+134) + ',55 ' + (x+134) + ',63" fill="#8892A4"/>';
+      }
+    });
+    svg += '</svg>';
+    document.getElementById('t1-svg').innerHTML = svg;
+  }
+
+  ['std','net','acct','chain','idx'].forEach(function(id){ document.getElementById(id).addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>

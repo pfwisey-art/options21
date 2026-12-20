@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 06 · ETF FLOWS & APs</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">Intraday ETF AP Hedging &amp; Settlement Clock</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Why evening ETF flow headlines and T+1 on-chain custody sweeps reflect buying that already executed during NY hours</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="130" width="912" height="372" rx="10" fill="#161B27" stroke="#2A3045"/>
+  <text x="70" y="158" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="bold">INTRADAY AUTHORISED PARTICIPANT HEDGING CLOCK (NEW YORK TIME / PERTH AWST)</text>
+  <line x1="80" y1="265" x2="920" y2="265" stroke="#8892A4" stroke-width="2"/>
+  <!-- 4 key timestamps -->
+  <circle cx="150" cy="265" r="9" fill="#22D3EE"/>
+  <text x="150" y="228" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="bold">09:30 ET</text>
+  <text x="150" y="246" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10.5">(21:30 AWST)</text>
+  <rect x="70" y="290" width="165" height="170" rx="8" fill="#1C2235" stroke="#22D3EE"/>
+  <text x="152" y="315" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12" font-weight="bold">US Equity Open</text>
+  <text x="82" y="340" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• Retail &amp; RIA orders</text>
+  <text x="82" y="358" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  hit IBIT/FBTC books</text>
+  <text x="82" y="378" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• AP sells ETF shares</text>
+  <text x="82" y="396" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  &amp; buys CME futures</text>
+  <text x="82" y="416" fill="#22D3EE" font-family="monospace" font-size="10.5">Instant delta hedge</text>
+
+  <circle cx="385" cy="265" r="9" fill="#F59E0B"/>
+  <text x="385" y="228" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="12" font-weight="bold">15:00–16:00 ET</text>
+  <text x="385" y="246" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10.5">(03:00–04:00 AWST)</text>
+  <rect x="295" y="290" width="180" height="170" rx="8" fill="#1C2235" stroke="#F59E0B"/>
+  <text x="385" y="315" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12" font-weight="bold">BRRNY Fix Window</text>
+  <text x="307" y="340" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• 60-min TWAP across</text>
+  <text x="307" y="358" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  Coinbase, Kraken, etc.</text>
+  <text x="307" y="378" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• AP unwinds CME leg</text>
+  <text x="307" y="396" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  as LP buys spot BTC</text>
+  <text x="307" y="416" fill="#FBBF24" font-family="monospace" font-size="10.5">Peak daily spot volume</text>
+
+  <circle cx="620" cy="265" r="9" fill="#A78BFA"/>
+  <text x="620" y="228" text-anchor="middle" fill="#A78BFA" font-family="monospace" font-size="12" font-weight="bold">18:00–21:00 ET</text>
+  <text x="620" y="246" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10.5">(06:00–09:00 AWST)</text>
+  <rect x="530" y="290" width="180" height="170" rx="8" fill="#1C2235" stroke="#A78BFA"/>
+  <text x="620" y="315" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12" font-weight="bold">Flow Print Published</text>
+  <text x="542" y="340" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• Issuers report daily</text>
+  <text x="542" y="358" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  net creations/redemps</text>
+  <text x="542" y="378" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• Spot buying ALREADY</text>
+  <text x="542" y="396" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  happened 3–8h earlier</text>
+  <text x="542" y="416" fill="#EF4444" font-family="monospace" font-size="10.5">Lagging headline trap</text>
+
+  <circle cx="845" cy="265" r="9" fill="#22C55E"/>
+  <text x="845" y="228" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="12" font-weight="bold">T + 1 SETTLE</text>
+  <text x="845" y="246" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10.5">(On-Chain Vault)</text>
+  <rect x="755" y="290" width="175" height="170" rx="8" fill="#1C2235" stroke="#22C55E"/>
+  <text x="842" y="315" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12" font-weight="bold">Custody Allocation</text>
+  <text x="767" y="340" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• Custodian sweeps BTC</text>
+  <text x="767" y="358" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  into segregated cold</text>
+  <text x="767" y="378" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">  storage addresses</text>
+  <text x="767" y="396" fill="#BCC5D6" font-family="sans-serif" font-size="11.5">• Net settlement only</text>
+  <text x="767" y="416" fill="#22C55E" font-family="monospace" font-size="10.5">Not fresh demand!</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

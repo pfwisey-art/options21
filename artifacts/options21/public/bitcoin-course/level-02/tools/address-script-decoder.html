@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bitcoin Address & Script Decoder | Options21 Bitcoin Course</title>
+<meta name="description" content="Inspect P2PKH, P2SH, P2WPKH, and P2TR Bitcoin addresses with live checksum validation and step-by-step Bitcoin Script stack execution.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 2 Hub</a>
+    <a href="sha256-avalanche-explorer.html">SHA-256 Explorer</a>
+    <a href="address-script-decoder.html">Address &amp; Script</a>
+    <a href="merkle-spv-builder.html">Merkle &amp; SPV</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+  <nav class="crumbs"><a href="../index.html">Level 2</a> &rsaquo; Interactive Tools &rsaquo; Address &amp; Script Decoder</nav>
+  <div class="kicker">Interactive Tool 2 &middot; Modules 3 &amp; 4</div>
+  <h1>Bitcoin <em>Address &amp; Script</em> Decoder</h1>
+  <p class="lede">Decode real mainnet Bitcoin addresses across all four modern generations (P2PKH, P2SH, SegWit v0 Bech32, and Taproot v1 Bech32m) with cryptographic checksum verification, and step through Bitcoin Script stack execution opcode by opcode.</p>
+
+  <div class="panel">
+    <h3>1. Live Address &amp; Checksum Inspector</h3>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px">
+      <button class="btn secondary preset-addr" data-addr="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa">Genesis P2PKH (1...)</button>
+      <button class="btn secondary preset-addr" data-addr="3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy">P2SH (3...)</button>
+      <button class="btn secondary preset-addr" data-addr="bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4">SegWit P2WPKH (bc1q...)</button>
+      <button class="btn secondary preset-addr" data-addr="bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297">Taproot P2TR (bc1p...)</button>
+    </div>
+    <label class="field-label" for="addrInput">Enter Any Mainnet Bitcoin Address (try altering 1 char to test checksum detection)</label>
+    <input type="text" id="addrInput" value="bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4">
+    <div id="addrOut" style="margin-top:16px"></div>
+  </div>
+
+  <div class="panel">
+    <h3>2. Step-by-Step Bitcoin Script Stack Visualizer</h3>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px">
+      <select id="scriptPreset" style="max-width:340px">
+        <option value="p2pkh">P2PKH Standard Spend (OP_DUP OP_HASH160 ...)</option>
+        <option value="p2wpkh">SegWit v0 P2WPKH Implicit Spend</option>
+        <option value="math">Arithmetic Puzzle (OP_ADD OP_EQUAL)</option>
+        <option value="multisig">2-of-3 Bare Multisig (OP_CHECKMULTISIG)</option>
+      </select>
+      <button class="btn" id="stepNext">Step Forward &rarr;</button>
+      <button class="btn secondary" id="stepBack">&larr; Step Back</button>
+      <button class="btn secondary" id="stepReset">Reset</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1.2fr 1fr;gap:18px">
+      <div>
+        <div class="kicker" style="margin-bottom:8px">Script Execution Tape</div>
+        <div id="scriptTape" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+        <div id="scriptExplain" class="mono-out" style="margin-top:14px;color:var(--g2);min-height:80px"></div>
+      </div>
+      <div>
+        <div class="kicker" style="margin-bottom:8px">Main Execution Stack (Top &rarr; Bottom)</div>
+        <div id="stackView" style="background:#0A0D13;border:1px solid var(--bd);border-radius:10px;padding:12px;min-height:190px;display:flex;flex-direction:column;gap:8px"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pager">
+    <a href="sha256-avalanche-explorer.html">&larr; Previous Tool: SHA-256 Explorer</a>
+    <a class="next" href="merkle-spv-builder.html">Next Tool: Merkle Tree &amp; SPV Builder &rarr;</a>
+  </div>
+<script>
+const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+const BECH32_CHARSET = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+
+async function sha256(u8) {
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', u8));
+}
+function hex(u8) { return Array.from(u8, b => b.toString(16).padStart(2, '0')).join(''); }
+
+function decodeBase58(str) {
+  let num = 0n;
+  for (const ch of str) {
+    const idx = B58.indexOf(ch);
+    if (idx < 0) return null;
+    num = num * 58n + BigInt(idx);
+  }
+  const bytes = [];
+  while (num > 0n) { bytes.push(Number(num & 0xffn)); num >>= 8n; }
+  bytes.reverse();
+  let leading = 0;
+  for (const ch of str) { if (ch === '1') leading++; else break; }
+  return new Uint8Array([...new Array(leading).fill(0), ...bytes]);
+}
+
+function bech32Polymod(values) {
+  const GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+  let chk = 1;
+  for (const v of values) {
+    const b = chk >> 25;
+    chk = ((chk & 0x1ffffff) << 5) ^ v;
+    for (let i = 0; i < 5; i++) if ((b >> i) & 1) chk ^= GEN[i];
+  }
+  return chk;
+}
+function hrpExpand(hrp) {
+  const ret = [];
+  for (let i = 0; i < hrp.length; i++) ret.push(hrp.charCodeAt(i) >> 5);
+  ret.push(0);
+  for (let i = 0; i < hrp.length; i++) ret.push(hrp.charCodeAt(i) & 31);
+  return ret;
+}
+function convertBits(data, fromBits, toBits, pad) {
+  let acc = 0, bits = 0;
+  const ret = [], maxv = (1 << toBits) - 1;
+  for (const value of data) {
+    if (value < 0 || (value >> fromBits) !== 0) return null;
+    acc = (acc << fromBits) | value;
+    bits += fromBits;
+    while (bits >= toBits) { bits -= toBits; ret.push((acc >> bits) & maxv); }
+  }
+  if (pad) { if (bits > 0) ret.push((acc << (toBits - bits)) & maxv); }
+  else if (bits >= fromBits || ((acc << (toBits - bits)) & maxv)) return null;
+  return new Uint8Array(ret);
+}
+
+async function decodeAddress(addr) {
+  addr = addr.trim();
+  const out = document.getElementById('addrOut');
+  if (!addr) { out.innerHTML = ''; return; }
+
+  // Bech32 / Bech32m
+  if (addr.toLowerCase().startsWith('bc1')) {
+    const lower = addr.toLowerCase();
+    const pos = lower.lastIndexOf('1');
+    const hrp = lower.slice(0, pos);
+    const dataStr = lower.slice(pos + 1);
+    const data = [];
+    for (const ch of dataStr) {
+      const idx = BECH32_CHARSET.indexOf(ch);
+      if (idx < 0) {
+        out.innerHTML = '<div class="mono-out" style="color:var(--red)">INVALID BECH32 CHARACTER: "' + ch + '"</div>';
+        return;
+      }
+      data.push(idx);
+    }
+    const pm = bech32Polymod(hrpExpand(hrp).concat(data));
+    const witVer = data[0];
+    const expectedConst = witVer === 0 ? 1 : 0x2bc830a3;
+    const valid = pm === expectedConst;
+    const prog = convertBits(data.slice(1, -6), 5, 8, false);
+    const typeName = witVer === 0 && prog && prog.length === 20 ? 'P2WPKH (Native SegWit v0)'
+      : witVer === 0 && prog && prog.length === 32 ? 'P2WSH (Native SegWit v0 Script)'
+      : witVer === 1 && prog && prog.length === 32 ? 'P2TR (Taproot SegWit v1)'
+      : 'SegWit Witness v' + witVer;
+    const scriptPubKey = prog ? ((witVer === 0 ? 'OP_0 ' : 'OP_' + witVer + ' ') + '<' + prog.length + '-byte ' + hex(prog) + '>') : 'Invalid program';
+    const spendVb = witVer === 0 ? '68 vB (input) / 31 vB (output)' : '57.5 vB (key-path input) / 43 vB (output)';
+    out.innerHTML = '<table><tr><th>Field</th><th>Decoded Value</th></tr>' +
+      '<tr><td>Encoding</td><td>' + (witVer === 0 ? 'Bech32 (BIP 173)' : 'Bech32m (BIP 350)') + '</td></tr>' +
+      '<tr><td>Checksum Status</td><td style="color:' + (valid ? 'var(--green)' : 'var(--red)') + ';font-weight:700">' + (valid ? 'VALID BCH CHECKSUM' : 'CHECKSUM FAILED — TYPO DETECTED!') + '</td></tr>' +
+      '<tr><td>Address Type</td><td>' + typeName + '</td></tr>' +
+      '<tr><td>Witness Version</td><td>v' + witVer + ' (HRP: ' + hrp + ')</td></tr>' +
+      '<tr><td>Witness Program (' + (prog ? prog.length : 0) + ' bytes)</td><td><code>' + (prog ? hex(prog) : 'N/A') + '</code></td></tr>' +
+      '<tr><td>scriptPubKey</td><td><code>' + scriptPubKey + '</code></td></tr>' +
+      '<tr><td>Typical On-Chain Weight</td><td>' + spendVb + '</td></tr></table>';
+    return;
+  }
+
+  // Base58Check
+  const raw = decodeBase58(addr);
+  if (!raw || raw.length !== 25) {
+    out.innerHTML = '<div class="mono-out" style="color:var(--red)">INVALID BASE58CHECK ADDRESS (must decode to 25 bytes; check for invalid characters like 0, O, I, l)</div>';
+    return;
+  }
+  const payload = raw.slice(0, 21);
+  const checksum = raw.slice(21, 25);
+  const h = await sha256(await sha256(payload));
+  const valid = checksum.every((b, i) => b === h[i]);
+  const ver = raw[0];
+  const hash160 = hex(raw.slice(1, 21));
+  const isP2PKH = ver === 0x00;
+  const isP2SH = ver === 0x05;
+  const typeName = isP2PKH ? 'P2PKH (Legacy Pay-to-Public-Key-Hash)' : isP2SH ? 'P2SH (Pay-to-Script-Hash, BIP 16)' : 'Version 0x' + ver.toString(16);
+  const spk = isP2PKH ? 'OP_DUP OP_HASH160 <' + hash160 + '> OP_EQUALVERIFY OP_CHECKSIG'
+    : isP2SH ? 'OP_HASH160 <' + hash160 + '> OP_EQUAL' : 'Unknown';
+  out.innerHTML = '<table><tr><th>Field</th><th>Decoded Value</th></tr>' +
+    '<tr><td>Encoding</td><td>Base58Check (4-byte HASH256 checksum)</td></tr>' +
+    '<tr><td>Checksum Status</td><td style="color:' + (valid ? 'var(--green)' : 'var(--red)') + ';font-weight:700">' + (valid ? 'VALID CHECKSUM (' + hex(checksum) + ')' : 'CHECKSUM FAILED! Expected ' + hex(h.slice(0, 4)) + ', got ' + hex(checksum)) + '</td></tr>' +
+    '<tr><td>Address Type</td><td>' + typeName + '</td></tr>' +
+    '<tr><td>Version Byte</td><td><code>0x' + ver.toString(16).padStart(2, '0') + '</code></td></tr>' +
+    '<tr><td>HASH160 Payload (20 bytes)</td><td><code>' + hash160 + '</code></td></tr>' +
+    '<tr><td>scriptPubKey</td><td><code>' + spk + '</code></td></tr>' +
+    '<tr><td>Typical On-Chain Weight</td><td>' + (isP2PKH ? '148 vB (input) / 34 vB (output)' : '91 vB (P2SH-P2WPKH input) / 32 vB (output)') + '</td></tr></table>';
+}
+
+document.getElementById('addrInput').addEventListener('input', e => decodeAddress(e.target.value));
+document.querySelectorAll('.preset-addr').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.getElementById('addrInput').value = btn.dataset.addr;
+    decodeAddress(btn.dataset.addr);
+  });
+});
+decodeAddress(document.getElementById('addrInput').value);
+
+// Script Stack Stepper
+const SCRIPTS = {
+  p2pkh: [
+    { op: '<sig>', stack: ['<sig>'], note: 'scriptSig pushes the 71-byte DER ECDSA signature onto the stack.' },
+    { op: '<pubKey>', stack: ['<pubKey>', '<sig>'], note: 'scriptSig pushes the 33-byte compressed public key onto the stack.' },
+    { op: 'OP_DUP', stack: ['<pubKey>', '<pubKey>', '<sig>'], note: 'scriptPubKey starts: OP_DUP duplicates the top stack item (<pubKey>).' },
+    { op: 'OP_HASH160', stack: ['<HASH160(pubKey)>', '<pubKey>', '<sig>'], note: 'OP_HASH160 pops <pubKey>, computes RIPEMD-160(SHA-256(pubKey)), and pushes the 20-byte hash.' },
+    { op: '<expectedPKH>', stack: ['<expectedPKH>', '<HASH160(pubKey)>', '<pubKey>', '<sig>'], note: 'Pushes the 20-byte recipient public key hash locked inside the UTXO.' },
+    { op: 'OP_EQUALVERIFY', stack: ['<pubKey>', '<sig>'], note: 'Pops top two hashes and verifies they match byte-for-byte. If unequal, script fails immediately.' },
+    { op: 'OP_CHECKSIG', stack: ['TRUE (0x01)'], note: 'Verifies <sig> against transaction sighash using <pubKey>. Pushes TRUE — UTXO spend is VALID!' },
+  ],
+  p2wpkh: [
+    { op: '[Witness: <sig>]', stack: ['<sig>'], note: 'Native SegWit v0 places signature in segregated witness stack (1/4 weight discount).' },
+    { op: '[Witness: <pubKey>]', stack: ['<pubKey>', '<sig>'], note: 'Witness pushes 33-byte compressed public key.' },
+    { op: 'OP_0 <20B-PKH>', stack: ['<pubKey>', '<sig>'], note: 'Node recognises witness v0 + 20-byte program and implicitly enforces P2PKH verification template.' },
+    { op: 'HASH160 == PKH', stack: ['<pubKey>', '<sig>'], note: 'Node confirms HASH160(<pubKey>) matches the 20-byte witness program.' },
+    { op: 'BIP143 CHECKSIG', stack: ['TRUE (0x01)'], note: 'Verifies ECDSA signature using BIP 143 quadratic-hashing-free sighash digest. Spend VALID!' },
+  ],
+  math: [
+    { op: 'OP_2 (scriptSig)', stack: ['2'], note: 'Spender supplies secret integer 2.' },
+    { op: 'OP_3 (scriptSig)', stack: ['3', '2'], note: 'Spender supplies secret integer 3.' },
+    { op: 'OP_ADD', stack: ['5'], note: 'Pops top two integers (3 and 2), adds them, and pushes 5.' },
+    { op: 'OP_5', stack: ['5', '5'], note: 'scriptPubKey pushes target integer 5.' },
+    { op: 'OP_EQUAL', stack: ['TRUE (0x01)'], note: 'Pops 5 and 5, confirms equality, pushes TRUE. (Warning: anyone-can-spend once seen in mempool!)' },
+  ],
+  multisig: [
+    { op: 'OP_0 (dummy)', stack: ['0x00'], note: 'Required dummy element due to Satoshi off-by-one bug in OP_CHECKMULTISIG.' },
+    { op: '<sig1> <sig2>', stack: ['<sig2>', '<sig1>', '0x00'], note: 'Spender provides 2 valid signatures in the same order as the public keys.' },
+    { op: 'OP_2', stack: ['2', '<sig2>', '<sig1>', '0x00'], note: 'Threshold m = 2 required signatures.' },
+    { op: '<PK1> <PK2> <PK3>', stack: ['<PK3>', '<PK2>', '<PK1>', '2', '<sig2>', '<sig1>', '0x00'], note: 'Pushes the 3 authorised public keys.' },
+    { op: 'OP_3', stack: ['3', '<PK3>', '<PK2>', '<PK1>', '2', '<sig2>', '<sig1>', '0x00'], note: 'Total keys n = 3.' },
+    { op: 'OP_CHECKMULTISIG', stack: ['TRUE (0x01)'], note: 'Verifies 2-of-3 signatures (and pops the extra OP_0 dummy). Pushes TRUE — VALID!' },
+  ]
+};
+
+let curScript = 'p2pkh';
+let stepIdx = 0;
+
+function renderScript() {
+  const steps = SCRIPTS[curScript];
+  const tape = document.getElementById('scriptTape');
+  tape.innerHTML = '';
+  steps.forEach((s, i) => {
+    const pill = document.createElement('span');
+    pill.textContent = (i + 1) + '. ' + s.op;
+    pill.style.fontFamily = "'JetBrains Mono', monospace";
+    pill.style.fontSize = '12.5px';
+    pill.style.padding = '5px 10px';
+    pill.style.borderRadius = '6px';
+    pill.style.border = '1px solid ' + (i === stepIdx ? '#F59E0B' : '#2A3045');
+    pill.style.background = i === stepIdx ? 'rgba(245,158,11,0.18)' : (i < stepIdx ? '#1C2235' : '#0A0D13');
+    pill.style.color = i === stepIdx ? '#FBBF24' : (i < stepIdx ? '#22C55E' : '#8892A4');
+    tape.appendChild(pill);
+  });
+  const cur = steps[stepIdx];
+  document.getElementById('scriptExplain').textContent = 'Step ' + (stepIdx + 1) + '/' + steps.length + ': ' + cur.note;
+  const sv = document.getElementById('stackView');
+  sv.innerHTML = '';
+  cur.stack.forEach((item, idx) => {
+    const row = document.createElement('div');
+    row.textContent = item;
+    row.style.fontFamily = "'JetBrains Mono', monospace";
+    row.style.fontSize = '13px';
+    row.style.padding = '8px 12px';
+    row.style.borderRadius = '6px';
+    row.style.textAlign = 'center';
+    row.style.background = item.startsWith('TRUE') ? 'rgba(34,197,94,0.18)' : '#1C2235';
+    row.style.border = '1px solid ' + (item.startsWith('TRUE') ? '#22C55E' : (idx === 0 ? '#22D3EE' : '#2A3045'));
+    row.style.color = item.startsWith('TRUE') ? '#22C55E' : '#F0F2F8';
+    sv.appendChild(row);
+  });
+}
+
+document.getElementById('scriptPreset').addEventListener('change', e => { curScript = e.target.value; stepIdx = 0; renderScript(); });
+document.getElementById('stepNext').addEventListener('click', () => { if (stepIdx < SCRIPTS[curScript].length - 1) stepIdx++; renderScript(); });
+document.getElementById('stepBack').addEventListener('click', () => { if (stepIdx > 0) stepIdx--; renderScript(); });
+document.getElementById('stepReset').addEventListener('click', () => { stepIdx = 0; renderScript(); });
+renderScript();
+</script>
+<div class="disclaimer"><p><strong>General information only.</strong> Published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth) for educational purposes. This interactive tool runs entirely in your browser for cryptographic study and does not generate production keys for live funds.</p></div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Bitcoin Course: Beginner to Advanced &middot; Level 2</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information only</div>
+</footer>
+</body>
+</html>

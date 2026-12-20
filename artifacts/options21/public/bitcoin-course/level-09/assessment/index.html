@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 9 Assessment: 30-Question Exam &amp; 30-Day Lightning Routing Node Lab | Options21</title>
+<meta name="description" content="30-question balanced multiple-choice exam plus the 30-Day Lightning Routing Node Lab runbook, CSV log template, and grading rubric.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html">Tools (3)</a>
+    <a href="index.html" class="active">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9: Layer 2 &amp; Advanced Protocol</a> <span>/</span>
+    <span>Assessment</span>
+  </nav>
+  <div class="kicker">Level 9 Mastery Check · Exam + Applied Routing Lab</div>
+  <h1>Level 9 <em>Assessment</em> &amp; Routing Node Lab</h1>
+  <p class="lede">Verify your command of Bitcoin Layer 2 and advanced protocol topics with the 30-question balanced exam (80% / 24+ recommended pass mark), then complete the hands-on <strong>30-Day Lightning Routing Node Lab</strong>.</p>
+
+  <div class="kpi-grid" id="scoreBar">
+    <div class="kpi"><div class="kpi-label">Answered</div><div class="kpi-val" id="qAnswered">0 / 30</div><div class="kpi-sub">Instant feedback on selection</div></div>
+    <div class="kpi"><div class="kpi-label">Current Score</div><div class="kpi-val" id="qScore">0 / 30</div><div class="kpi-sub" id="qPct">0%</div></div>
+    <div class="kpi"><div class="kpi-label">Mastery Target</div><div class="kpi-val" style="color:var(--teal)">24 / 30</div><div class="kpi-sub">80% Recommended</div></div>
+  </div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px">
+    <button class="btn" id="btnGrade">Grade &amp; Reveal All Explanations</button>
+    <button class="btn secondary" id="btnRetake">Retake Exam</button>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <h2 id="routing-lab">Worked Assessment Project: 30-Day Lightning Routing Node Lab</h2>
+  <p>Theory becomes operational intuition when you run real channels. Complete this 30-day applied project on mainnet (with a modest learning float of 3,000,000–6,000,000 sats) or on Signet/Mutinynet if practising risk-free.</p>
+
+  <div class="objectives">
+    <h3>Lab Requirements &amp; Deliverables</h3>
+    <ul>
+      <li><strong>Node Stack:</strong> Deploy <code>LND</code> or <code>Core Lightning (CLN)</code> over your own synced Bitcoin Core full node (Umbrel, Start9, RaspiBlitz, or Linux server) with Tor enabled and at least <strong>1 watchtower</strong> configured.</li>
+      <li><strong>Channel Topology (&ge;3 Channels):</strong> Open at least <strong>3 public channels</strong> (&ge;1,000,000 sats each) to diverse, high-uptime routing peers (avoid opening all 3 to one single hub). Export and verify your Static Channel Backup (SCB) after every open.</li>
+      <li><strong>Active Routing (&ge;1 Payment):</strong> Configure explicit base fee and ppm fee rates, balance at least one channel (via spending, Loop Out/Boltz, or circular rebalance), and successfully forward at least <strong>1 third-party HTLC payment</strong>.</li>
+      <li><strong>30-Day Log &amp; Fee-Economics Review:</strong> Maintain a weekly balance/fee CSV log and write a concise 400–600 word post-mortem evaluating routing revenue vs L1 opening/rebalancing costs and capital efficiency.</li>
+    </ul>
+  </div>
+
+  <h3>Step-by-Step Runbook</h3>
+  <ol>
+    <li><strong>Day 1 — Provision &amp; Backup:</strong> Sync Bitcoin Core + LND/CLN, write down your 24-word aezeed/BIP39 seed on paper/steel, enable automated SCB backup, and register a watchtower URI (<code>lncli wtclient add &lt;pubkey@host:9911&gt;</code>).</li>
+    <li><strong>Days 2–4 — Channel Opening:</strong> Research 3 reliable peers on Amboss / 1ML (high uptime, median fee &lt;500 ppm, diverse connectivity). Open 3 channels during a low-fee L1 window (&lt;15 sat/vB) using Taproot/SegWit inputs.</li>
+    <li><strong>Days 5–10 — Inbound Liquidity &amp; Fee Policy:</strong> Acquire inbound capacity on at least one channel (e.g. Boltz submarine swap or buying a small 1M-sat Magma lease). Set sensible initial routing fees (e.g. <code>base_fee_msat=1000</code>, <code>fee_rate_ppm=150–350</code>).</li>
+    <li><strong>Days 11–28 — Monitor &amp; Tune:</strong> Log weekly local/remote ratios, forwarding events (<code>lncli fwdinghistory</code>), and HTLC failures. Adjust ppm up on draining channels and down on full outbound channels.</li>
+    <li><strong>Days 29–30 — Economics Review:</strong> Calculate total sats earned, effective annualised yield on locked BTC, and breakeven days vs on-chain open/rebalance miner fees.</li>
+  </ol>
+
+  <h3>Sample CSV Log Template</h3>
+  <pre><code>date,channel_alias,capacity_sats,local_sats,remote_sats,base_msat,fee_ppm,forwards_7d,fees_earned_sats,rebalance_cost_sats,notes
+2026-12-01,ACINQ,2000000,1980000,0,1000,200,0,0,0,Opened at 8 sat/vB (1,232 sats L1 fee)
+2026-12-08,ACINQ,2000000,1150000,830000,1000,250,4,142,85,Swapped 800k via Boltz; first 4 forwards
+2026-12-15,Kraken,1500000,900000,585000,0,180,6,210,0,Organic inbound flow; raised ppm to 220
+2026-12-22,AU-Merchant-Hub,1500000,450000,1035000,1000,350,9,395,110,High outbound demand; tuned fee upward</code></pre>
+
+  <h3>Grading Rubric (100 Points)</h3>
+  <table>
+    <thead><tr><th>Criterion</th><th>Weight</th><th>Pass Standard</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Node Security &amp; Backup Hygiene</strong></td><td>25 pts</td><td>Own Bitcoin Core backend, Tor active, verified SCB backup, &ge;1 watchtower connected.</td></tr>
+      <tr><td><strong>Channel Topology &amp; Liquidity</strong></td><td>25 pts</td><td>&ge;3 channels to diverse peers, documented inbound-liquidity acquisition, sensible fee-rate timing on opens.</td></tr>
+      <tr><td><strong>Verified Routing &amp; Log Accuracy</strong></td><td>25 pts</td><td>&ge;1 third-party payment forwarded with complete 4-week CSV log of balances, ppm settings, and costs.</td></tr>
+      <tr><td><strong>Fee-Economics Post-Mortem</strong></td><td>25 pts</td><td>Honest 400–600 word review comparing sats earned vs L1 open/rebalance costs, capital lockup, and lessons learned.</td></tr>
+    </tbody>
+  </table>
+
+  <div class="disclaimer">
+    <p><strong>General Information Disclaimer:</strong> Educational assessment and technical lab only. Running a mainnet Lightning node involves hot-key and channel-management risks; start with small amounts you can afford to lose or practise on Signet first. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9 Assessment</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  const QUESTIONS = [{"mod":"M01","q":"Why does Bitcoin's base layer retain a 4 MWU block weight limit (~5–7 TPS) rather than scaling to 100 MB+ blocks on Layer 1?","opts":["To keep full-node verification affordable on everyday hardware so users independently enforce the 21M supply cap","Because SHA-256 cannot hash blocks larger than 4 MB","To force all users onto custodial banks","Because Bitcoin miners refuse to process larger blocks"],"ans":0,"exp":"Compact blocks keep bandwidth, storage, and Initial Block Download (IBD) affordable for ordinary full nodes, preserving decentralised verification of Bitcoin's monetary rules."},{"mod":"M01","q":"In historical layered money, how does Bitcoin Layer 1 compare to the classical gold standard?","opts":["It mirrors consumer tap-to-pay credit cards","It functions like physical gold bullion / central-bank settlement reserves—optimised for final settlement rather than retail velocity","It has zero settlement finality","It replaces all higher layers with one single ledger"],"ans":1,"exp":"Base layers optimise for irreversible final settlement and auditability, while upper layers (Lightning, Ark, eCash) optimise for retail speed and UX."},{"mod":"M01","q":"If two peers open one Lightning channel, route 10,000 payments off-chain, and close cooperatively, how many transactions touch Bitcoin L1?","opts":["10,002 transactions","5,000 transactions","2 transactions (1 funding tx + 1 cooperative closing tx)","0 transactions"],"ans":2,"exp":"All 10,000 off-chain state updates compress into just 2 on-chain transactions—a 99.98% reduction in L1 blockspace."},{"mod":"M02","q":"In LN-Penalty Lightning channels, what happens if Alice attempts to cheat by broadcasting a revoked older commitment transaction?","opts":["Only the difference between states is returned to Bob","Both parties lose their coins to miners permanently","The channel pauses for 6 blocks and automatically resets","Bob can use Alice's revocation secret within the OP_CSV delay to sweep 100% of the channel balance via a justice transaction"],"ans":3,"exp":"Asymmetric revocable commitment transactions allow the cheated peer to sweep the entire channel balance as a penalty before the cheater's OP_CSV timelock expires."},{"mod":"M02","q":"How do Hash Time-Locked Contracts (HTLCs) make multi-hop Lightning payments atomic?","opts":["Every hop locks funds to the same hash H = SHA256(R) with decreasing CLTV timelocks; revealing preimage R backwards settles every hop or none","A central Lightning coordinator escrows all funds in transit","Each hop waits for 6 on-chain Bitcoin confirmations","Routing nodes share their private keys with the sender"],"ans":0,"exp":"Staggered CLTV deltas ensure upstream hops have time to claim on-chain if needed, while preimage R makes settlement atomic across all hops."},{"mod":"M02","q":"What does Sphinx onion routing (BOLT #4) hide from an intermediate Lightning routing node?","opts":["The amount to forward to the next hop","The original sender, final recipient, and total route length","The previous peer's node public key","Its own routing fee"],"ans":1,"exp":"Each routing node peels only one encryption layer, learning strictly the previous hop, next hop, forwarded amount, and CLTV expiry."},{"mod":"M02","q":"What is the critical security property of a non-custodial Lightning watchtower?","opts":["It holds a copy of your 24-word seed phrase","It requires trusting the tower not to spend your channel funds","It cannot decrypt the penalty blob unless the revoked commitment txid actually appears on-chain, and the justice tx pays strictly to your sweep address","It replaces the need for any Static Channel Backup"],"ans":2,"exp":"Watchtowers receive encrypted blobs keyed by revoked commitment txids—they learn nothing during normal operation and cannot redirect funds."},{"mod":"M03","q":"A merchant opens a brand-new 3,000,000-sat Lightning channel funded entirely by themselves. Why can't customers pay them through that channel yet?","opts":["BTCPay Server blocks channels under 5M sats","Lightning channels take 102 blocks to activate","They forgot to publish a BOLT12 offer","All 3,000,000 sats are on the local (outbound) side, leaving 0 sats of remote (inbound) receiving capacity"],"ans":3,"exp":"Receiving over Lightning requires remote-side (inbound) liquidity, sourced via JIT LSP channels, submarine swaps (Loop Out/Boltz), or liquidity leases."},{"mod":"M03","q":"What is the operational advantage of dynamic channel splicing (splice-out) for a Lightning merchant?","opts":["It sweeps accumulated local funds to cold storage and refreshes inbound capacity in 1 L1 transaction with zero channel downtime","It avoids all Bitcoin L1 miner fees forever","It eliminates the need for Bitcoin Core","It converts BTC to AUD automatically inside Bitcoin Script"],"ans":0,"exp":"Splicing replaces close + reopen (2 L1 txs + 30–60 min downtime) with 1 on-chain transaction while keeping the channel live."},{"mod":"M03","q":"Under general Australian ATO guidance, how is accepting Bitcoin via BTCPay Server for retail goods priced at A$110 (incl. A$10 GST) treated at checkout?","opts":["Completely exempt from GST and income tax until sold for AUD","Recorded as ordinary business income at AUD market value at receipt, with A$10 GST reported on the BAS in AUD","Treated as a tax-free gift","Taxed at a flat 50% withholding rate"],"ans":1,"exp":"Accepting BTC for goods/services is ordinary income at AUD spot value at receipt, and GST applies normally on taxable supplies (general info only; confirm with a registered tax agent)."},{"mod":"M04","q":"Why do BIP340 Schnorr signatures enable MuSig2 N-of-N key aggregation whereas legacy ECDSA did not?","opts":["Schnorr signatures are 256 bytes long","Schnorr removes elliptic-curve cryptography","Schnorr signatures are mathematically linear, allowing multiple public keys and partial signatures to sum into one 64-byte signature","Schnorr runs only on Lightning, not Layer 1"],"ans":2,"exp":"Linearity lets N-of-N signers combine keys and signatures off-chain into a single 64-byte signature indistinguishable from a 1-of-1 spend."},{"mod":"M04","q":"In a BIP341 Taproot output with a 4-leaf MAST inheritance tree, how many script leaves are revealed on-chain during a cooperative key-path spend?","opts":["All 4 leaves","2 leaves","1 leaf","0 leaves — only a single 64-byte Schnorr signature appears in the witness"],"ans":3,"exp":"Cooperative key-path spends reveal zero script paths (~57.5 vB/input), keeping the entire MAST tree completely private."},{"mod":"M04","q":"What critical trust caveat applies to fiat-backed stablecoins issued via the Taproot Assets protocol?","opts":["They still carry issuer solvency, banking-rail, and redemption trust—only native BTC is trustless bearer money","They require a Bitcoin hard fork to transfer","They bloat every full node's UTXO set with every transfer","They cannot route across Bitcoin Lightning liquidity"],"ans":0,"exp":"Taproot Assets keeps L1 lean via client-side validation and routes over BTC Lightning at the edges, but fiat stablecoins remain IOUs of their issuer."},{"mod":"M05","q":"Why were Ordinals inscriptions able to embed large payloads cheaply inside Taproot witness scripts?","opts":["Miners waived all fees for JPEG files","SegWit's 75% witness weight discount (1 WU/byte vs 4 WU/byte) combined with Taproot's removal of the 10 KB Tapscript size limit","Bitcoin Core added a dedicated OP_JPEG opcode","Inscriptions are stored off-chain on IPFS only"],"ans":1,"exp":"SegWit discounted witness bytes 4:1 to encourage UTXO cleanup, and Taproot lifted the 10 KB Tapscript cap—enabling up to ~4 MB witness envelopes."},{"mod":"M05","q":"Why does the Runes protocol cause far less full-node RAM bloat than BRC-20 inscriptions?","opts":["Runes runs on Ethereum instead of Bitcoin","Runes deletes old Bitcoin blocks automatically","Runes stores compact Runestone messages inside provably unspendable OP_RETURN outputs that never enter the active UTXO set","Runes uses zero on-chain transactions"],"ans":2,"exp":"BRC-20 created tens of millions of 546-sat dust UTXOs; Runes' OP_RETURN outputs are provably unspendable and immediately pruned from chainstate RAM."},{"mod":"M05","q":"What is the best practical defence for a long-term Bitcoin holder against sudden 400–1,200 sat/vB mempool fee waves?","opts":["Keep all savings on a centralised exchange","Split holdings into hundreds of tiny 50,000-sat UTXOs","Disable your full node during fee spikes","Consolidate small UTXOs into Taproot outputs during low-fee regimes and use Lightning for everyday spending"],"ans":3,"exp":"Consolidating small UTXOs when fees are low (e.g. 5–10 sat/vB) prevents high-fee waves from rendering small UTXOs economically unspendable."},{"mod":"M06","q":"Who secures the 2-way peg of the Liquid Network (L-BTC)?","opts":["An 11-of-15 federation of geographically distributed Bitcoin companies operating specialised HSMs","Permissionless Proof-of-Work miners via Drivechains","A single corporate custodian in New York","Individual users via unilateral L1 force-close transactions"],"ans":0,"exp":"Liquid uses an 11-of-15 federated multisig (with 1-minute blocks and Confidential Transactions), trading unilateral L1 exit for speed and amount privacy."},{"mod":"M06","q":"What is the key custody difference between Fedimint and Cashu Chaumian eCash?","opts":["Cashu has unilateral L1 exit while Fedimint does not","Fedimint distributes backing BTC across an M-of-N community guardian federation, whereas a Cashu mint is 100% single-operator custodial","Fedimint has no payment privacy","Cashu requires a Bitcoin soft fork"],"ans":1,"exp":"Both use Chaumian blind signatures for strong payment privacy, but Fedimint splits custody across M-of-N guardians while Cashu relies on one mint operator."},{"mod":"M06","q":"According to the Bitcoin capital-sizing hierarchy, where should 80–95% of long-term cold savings reside?","opts":["Inside a public Cashu eCash mint","Wrapped as WBTC in a DeFi lending pool","In native Bitcoin Layer 1 self-custodial hardware / multisig storage","On a hot merchant Lightning node"],"ans":2,"exp":"Long-term savings belong on native Bitcoin L1 with zero third-party peg, mint, or hot-key exposure; cap Lightning and federated/eCash layers to active spending and pocket cash."},{"mod":"M07","q":"How does a Bitcoin covenant differ from standard Bitcoin Script?","opts":["Covenants eliminate private keys","Covenants only work on altcoins","Covenants double the 21M supply cap","Standard Script checks WHO can spend a UTXO; covenants also constrain WHERE and HOW the outputs of the spending transaction can move"],"ans":3,"exp":"Transaction introspection allows covenants (like OP_CTV, OP_CAT, APO) to enforce multi-step state machines such as time-delayed clawback vaults."},{"mod":"M07","q":"How does a covenant vault defeat an attacker who steals your hot spending key?","opts":["The covenant forces the spend into a time-delayed staging output (e.g. 144 blocks), giving the owner time to broadcast a cold clawback sweep","It reverses confirmed Bitcoin blocks automatically","It asks miners to freeze the attacker's IP address","It burns all 10 BTC permanently"],"ans":0,"exp":"The mandatory OP_CSV unvaulting delay lets watchtowers alert the owner to trigger an emergency cold-storage clawback before the thief can escape."},{"mod":"M07","q":"Which statement accurately describes Discreet Log Contracts (DLCs)?","opts":["They require activating OP_CAT and Drivechains first","They run on Bitcoin mainnet today using pre-signed CETs and Schnorr adaptor signatures from blind oracles, looking like normal 2-of-2 spends on-chain","They expose full strike prices and oracle IDs publicly on Bitcoin L1","They require wrapping BTC into an ERC-20 token"],"ans":1,"exp":"DLCs work on Bitcoin today with no soft fork, preserve on-chain privacy, and keep the oracle blind to the contract's existence."},{"mod":"M08","q":"Why did the 2024 BitGo / BiT Global custody announcement trigger major DeFi protocols to offboard WBTC?","opts":["WBTC's Ethereum smart contract was hacked","Bitcoin L1 stopped confirming WBTC deposits","It demonstrated that WBTC is a corporate-custodied IOU exposed to governance, legal, and change-of-control risk rather than bearer Bitcoin","tBTC banned WBTC"],"ans":2,"exp":"Wrapped tokens backed by corporate vaults inherit custodian governance, insolvency, and seizure risks that native self-custodied BTC avoids."},{"mod":"M08","q":"How does tBTC v2 reduce single-custodian risk compared to WBTC?","opts":["By eliminating smart contracts completely","By using Bitcoin miners to custody funds","By running exclusively on the Lightning Network","By locking BTC in rotating 51-of-100 threshold-signature wallets operated by economically bonded, slashable signers"],"ans":3,"exp":"tBTC v2 replaces single-company custody with rotating threshold signers, though it still carries bridge and destination-chain smart-contract risk."},{"mod":"M08","q":"Under general Australian ATO crypto-asset guidance, what tax trap can arise when wrapping native BTC with a large unrealised gain into WBTC?","opts":["Exchanging native BTC for a different crypto-asset (WBTC) is generally treated as a taxable CGT disposal event immediately","Wrapping BTC qualifies for a 100% tax exemption","WBTC is taxed only when Ethereum upgrades","There is never any CGT consequence on crypto-to-crypto swaps in Australia"],"ans":0,"exp":"ATO guidance generally views crypto-to-crypto swaps (including wrapped tokens) as CGT disposals—unlike moving native BTC to your own L1 wallet or Lightning channel (general info only; consult a tax agent)."},{"mod":"M09","q":"How does PayJoin (BIP78 / V2) defeat the common-input-ownership heuristic without triggering CoinJoin exchange flags?","opts":["By using 100-participant equal-output mixing rounds","Both sender and receiver contribute inputs to a single normal-looking payment transaction, silently poisoning input clustering with zero mix fingerprint","By encrypting the entire Bitcoin blockchain","By routing through a centralised custodial mixer"],"ans":1,"exp":"PayJoin blends seamlessly into ordinary Bitcoin payments while invalidating the assumption that all transaction inputs belong to the sender."},{"mod":"M09","q":"What problem do BIP352 Silent Payments solve?","opts":["Reducing Bitcoin's 10-minute block time to 10 seconds","Eliminating Lightning inbound liquidity","Allowing a receiver to publish one static reusable address (sp1q...) while every sender non-interactively derives a unique, unlinkable Taproot output via ECDH","Replacing Proof-of-Work with Proof-of-Stake"],"ans":2,"exp":"Silent Payments eliminate address reuse on public donation/invoice links without requiring an interactive payment server."},{"mod":"M09","q":"Which statement accurately reflects the Australian regulatory context for Bitcoin privacy tooling (general information only)?","opts":["Running a Bitcoin Core full node is illegal in Australia","Australian exchanges are exempt from AUSTRAC AML/CTF rules","Self-custody hardware wallets require an AFSL","Self-custody wallets remain lawful, while AUSTRAC-regulated DCEs enforce AML/CTF & Travel Rule controls and may flag CoinJoin-tainted deposits"],"ans":3,"exp":"Understanding the boundary between lawful personal privacy hygiene (own node, Lightning, PayJoin, Silent Payments) and regulated DCE compliance avoids unnecessary account freezes."},{"mod":"M10","q":"How does BitVM2 enable trust-minimised bridges and ZK-proof verification on Bitcoin L1 today without a soft fork?","opts":["By committing verifier circuit chunks into a Taproot tree and letting any 1-of-N honest challenger slash a lying operator via a concise on-chain fraud proof","By executing full Solidity smart contracts inside every Bitcoin block","By relying on a 1-of-1 corporate custodian","By raising the Bitcoin block limit to 64 MB"],"ans":0,"exp":"BitVM2 verifies computation optimistically off-chain and falls back to L1 Taproot fraud proofs only if an operator submits a false assertion."},{"mod":"M10","q":"What is the single most important question in the 4-Question Filter for distinguishing a true Bitcoin Layer 2 from a marketing-labelled alt-sidechain?","opts":["Does it have a high-APY governance token?","Can a user unilaterally exit back to Bitcoin Layer 1 with their keys if every L2 operator disappears or censors them?","Does it advertise over 10,000 TPS on social media?","Was it funded by venture capital?"],"ans":1,"exp":"A unilateral L1 escape hatch (as in Lightning and Ark) is the defining cryptographic property of a true Bitcoin Layer 2."}];
+  const LETTERS = ["A", "B", "C", "D"];
+  const state = new Array(QUESTIONS.length).fill(null);
+  const container = document.getElementById("quizContainer");
+
+  function updateScore() {
+    let answered = 0, correct = 0;
+    state.forEach((v, i) => {
+      if (v !== null) {
+        answered++;
+        if (v === QUESTIONS[i].ans) correct++;
+      }
+    });
+    document.getElementById("qAnswered").textContent = answered + " / " + QUESTIONS.length;
+    document.getElementById("qScore").textContent = correct + " / " + QUESTIONS.length;
+    const pct = Math.round((correct / QUESTIONS.length) * 100);
+    document.getElementById("qPct").textContent = pct + "%" + (answered === QUESTIONS.length ? (pct >= 80 ? " · Mastery Achieved!" : " · Review explanations & retake") : "");
+  }
+
+  function renderQuiz() {
+    container.innerHTML = "";
+    QUESTIONS.forEach((item, idx) => {
+      const card = document.createElement("div");
+      card.className = "quiz-card";
+      card.id = "qcard-" + idx;
+
+      const qEl = document.createElement("div");
+      qEl.className = "quiz-q";
+      qEl.innerHTML = "<span style='color:var(--gold);font-family:JetBrains Mono,monospace;font-size:13px;margin-right:8px'>Q" + String(idx+1).padStart(2,"0") + " · " + item.mod + "</span>" + item.q;
+      card.appendChild(qEl);
+
+      const optsDiv = document.createElement("div");
+      optsDiv.className = "quiz-opts";
+
+      const expDiv = document.createElement("div");
+      expDiv.className = "quiz-exp";
+      expDiv.id = "exp-" + idx;
+      expDiv.innerHTML = "<strong>Correct Answer (" + LETTERS[item.ans] + "):</strong> " + item.exp;
+
+      item.opts.forEach((optText, oIdx) => {
+        const lbl = document.createElement("label");
+        lbl.className = "quiz-opt";
+        const inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = "q-" + idx;
+        inp.value = String(oIdx);
+        inp.addEventListener("change", function() {
+          state[idx] = oIdx;
+          optsDiv.querySelectorAll(".quiz-opt").forEach((el, k) => {
+            el.classList.remove("correct", "wrong");
+            if (k === item.ans) el.classList.add("correct");
+            else if (k === oIdx && oIdx !== item.ans) el.classList.add("wrong");
+          });
+          expDiv.classList.add("show");
+          updateScore();
+        });
+        const sp = document.createElement("span");
+        sp.innerHTML = "<strong style='color:var(--teal);margin-right:6px'>" + LETTERS[oIdx] + ".</strong>" + optText;
+        lbl.appendChild(inp);
+        lbl.appendChild(sp);
+        optsDiv.appendChild(lbl);
+      });
+
+      card.appendChild(optsDiv);
+      card.appendChild(expDiv);
+      container.appendChild(card);
+    });
+    updateScore();
+  }
+
+  document.getElementById("btnGrade").addEventListener("click", function() {
+    QUESTIONS.forEach((item, idx) => {
+      const card = document.getElementById("qcard-" + idx);
+      card.querySelectorAll(".quiz-opt").forEach((el, k) => {
+        el.classList.remove("correct", "wrong");
+        if (k === item.ans) el.classList.add("correct");
+        else if (state[idx] === k && k !== item.ans) el.classList.add("wrong");
+      });
+      document.getElementById("exp-" + idx).classList.add("show");
+    });
+    updateScore();
+  });
+
+  document.getElementById("btnRetake").addEventListener("click", function() {
+    state.fill(null);
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderQuiz();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 08: Game Theory, 51% Attacks & Selfish Mining | Level 5 Bitcoin Course</title>
+<meta name="description" content="Why a 51% attack cannot steal your coins or inflate supply, why specialised SHA-256 silicon makes attacking financially suicidal, and how Eyal-Sirer selfish mining works.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 08</span>
+  </div>
+  <div class="kicker">Level 5 · Module 08 · Adversarial Economics</div>
+  <h1>Module 08: <em>Game Theory, 51% Attacks & Selfish Mining</em></h1>
+  <p class="lede">Why a 51% attack cannot steal your coins or inflate supply, why specialised SHA-256 silicon makes attacking financially suicidal, and how Eyal-Sirer selfish mining works.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 08 of 10</span>
+    <span>Reading time: ~15 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Distinguish precisely what a 51% majority hashrate attacker can and cannot do on Bitcoin.</li><li>Quantify the hardware capex, energy infrastructure, and coin-devaluation feedback that make attacking irrational.</li><li>Explain the Eyal-Sirer selfish mining strategy and its 25%–33.3% theoretical profitability thresholds.</li><li>Describe why economic full nodes — not miners — are the ultimate enforcers of Bitcoin's consensus rules.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 08 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module eight: Game Theory, 51 Percent Attacks, and Selfish Mining. A common misconception is that fifty-one percent of hashrate lets an attacker rewrite Bitcoin's rules or steal anyone's coins. In reality, validating full nodes immediately reject invalid signatures or supply inflation. Majority hashpower can only reorganise recent blocks to double-spend the attacker's own transactions or temporarily censor blocks. Because assembling fifty-one percent of specialised SHA-256 silicon and power infrastructure costs tens of billions of dollars, attacking crashes Bitcoin's price and turns the attacker's own hardware into worthless scrap. Similarly, Eyal and Sirer's selfish mining attack requires twenty-five to thirty-three percent hashpower and exposes itself immediately through orphan spikes.</p>
+    </details>
+  </section>
+
+  
+<h2>1. What a 51% Attack Can — and Cannot — Do</h2>
+<p>Hollywood and financial media routinely exaggerate what majority hashpower controls. Every full node on Earth independently validates every transaction and block against Bitcoin's consensus rules. Therefore, even a 99% hashrate attacker <strong>CANNOT</strong>:</p>
+<ul>
+  <li>Steal coins from someone else's wallet (requires ECDSA/Schnorr private keys).</li>
+  <li>Mint more than 21 million BTC or inflate the block subsidy (full nodes instantly reject invalid coinbase amounts).</li>
+  <li>Rewrite ancient history from months or years ago without burning astronomical cumulative energy.</li>
+</ul>
+<p>What a 51% attacker <strong>CAN</strong> do is strictly limited to ordering recent blocks: (1) <strong>Double-spend their own recent transaction</strong> by depositing BTC to an exchange, withdrawing another asset, and publishing a longer secret chain where they sent those same coins back to themselves; or (2) <strong>Temporarily censor transactions / mine empty blocks</strong> while burning millions of dollars per day.</p>
+<figure>
+  <img src="diagrams/fig1-51-percent-double-spend.png" alt="Step-by-step mechanics of a 51% private-chain double-spend reorganisation.">
+  <figcaption>
+    <span><strong>Figure 8.1:</strong> Step-by-step mechanics of a 51% private-chain double-spend reorganisation.</span>
+    <span class="fig-links"><a href="diagrams/fig1-51-percent-double-spend.svg" target="_blank">SVG</a><a href="diagrams/fig1-51-percent-double-spend.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Why a 51% Attack Is Economically Irrational</h2>
+<p>To attack a 750 EH/s network requires acquiring or building roughly <strong>380–750+ EH/s</strong> of SHA-256d ASICs (~1.4–2.8 million frontier machines), ~9–15 GW of dedicated electrical substations (equivalent to ~10 nuclear reactors), and burning over $500,000 per hour in electricity — representing <strong>$15B–$25B+ in capital expenditure</strong>.</p>
+<p>Now consider the fatal game-theoretic trap: <strong>SHA-256 ASICs have zero alternative use</strong> (they cannot train AI or render graphics). The moment an attacker executes a visible multi-block reorg against Bitcoin, global spot prices collapse, exchanges freeze withdrawals within minutes, and the attacker's own $15B+ ASIC fleet instantly turns into worthless scrap aluminium. By contrast, pointing that exact same 51% honestly yields billions of dollars per year in clean BTC rewards while preserving hardware value.</p>
+<figure>
+  <img src="diagrams/fig2-cost-vs-incentive-asymmetry.png" alt="Economic asymmetry between attacking Bitcoin and mining honestly with the same 51%.">
+  <figcaption>
+    <span><strong>Figure 8.2:</strong> Economic asymmetry between attacking Bitcoin and mining honestly with the same 51%.</span>
+    <span class="fig-links"><a href="diagrams/fig2-cost-vs-incentive-asymmetry.svg" target="_blank">SVG</a><a href="diagrams/fig2-cost-vs-incentive-asymmetry.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>3. Selfish Mining (Eyal &amp; Sirer, 2013)</h2>
+<p>In a landmark 2013 paper, Cornell researchers Ittay Eyal and Emin G&uuml;n Sirer showed that a mining cartel with less than 51% of hashrate can theoretically earn a disproportionate share of blocks by <strong>withholding newly mined blocks</strong> in secret and releasing them strategically to orphan honest miners' work.</p>
+<p>The profitability threshold depends on <code>&alpha;</code> (attacker's hashrate fraction) and <code>&gamma;</code> (fraction of honest miners who build on the attacker's block during a tie): at <code>&gamma; = 0</code> (poor connectivity), selfish mining requires <strong>&alpha; &gt; 33.3%</strong>; at <code>&gamma; = 0.5</code>, it drops to <strong>&alpha; &gt; 25%</strong>. Why hasn't selfish mining broken Bitcoin in over a decade? Because (1) it loses money until the next 2,016-block difficulty retarget lowers difficulty, (2) it creates an unmistakable spike in orphan rates that exposes the cartel immediately, and (3) honest miners and pools can counter-react and penalise the culprit.</p>
+<figure>
+  <img src="diagrams/fig3-selfish-mining-threshold.png" alt="Eyal-Sirer selfish mining relative revenue thresholds across network connectivity (gamma).">
+  <figcaption>
+    <span><strong>Figure 8.3:</strong> Eyal-Sirer selfish mining relative revenue thresholds across network connectivity (gamma).</span>
+    <span class="fig-links"><a href="diagrams/fig3-selfish-mining-threshold.svg" target="_blank">SVG</a><a href="diagrams/fig3-selfish-mining-threshold.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Economic Full Nodes: The Ultimate Backstop</h2>
+<p>Miners are paid service providers who order transactions; <strong>economic full nodes</strong> (exchanges, custodians, payment processors, merchants, and self-custody users) are the sovereign judges who define what Bitcoin is. Against a hypothetical nation-state willing to burn $20 billion purely to destroy Bitcoin (an irrational non-profit attacker), economic nodes retain the ultimate nuclear deterrent: coordinating an emergency Proof-of-Work algorithm change that renders the attacker's entire seized ASIC fleet instantly obsolete.</p>
+<figure>
+  <img src="diagrams/fig4-economic-nodes-defense.png" alt="Bitcoin's four-layer defense anchored by validating economic full nodes.">
+  <figcaption>
+    <span><strong>Figure 8.4:</strong> Bitcoin's four-layer defense anchored by validating economic full nodes.</span>
+    <span class="fig-links"><a href="diagrams/fig4-economic-nodes-defense.svg" target="_blank">SVG</a><a href="diagrams/fig4-economic-nodes-defense.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>Could a coalition controlling 60% of global SHA-256 hashrate raise the block subsidy back to 50 BTC per block to boost their revenue?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p><strong>No.</strong> Every validating economic full node (exchanges, wallets, custodians, and users) enforces the 210,000-block halving schedule locally. Any block claiming 50 BTC today is immediately rejected as invalid, meaning the 60% coalition would simply burn electricity mining worthless, unspendable fork coins.</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 08 Slides (PPTX)</a>
+    <a href="../cards/09-51-percent-selfish-mining.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/attack-cost-difficulty-simulator.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-07-energy-climate-geography/lesson.html"><small>Previous Module</small>&larr; Module 07: Energy, Climate & Geography</a>
+    <a class="next" href="../module-09-issuance-curve-stock-to-flow/lesson.html"><small>Next Module</small>Module 09: Issuance Curve & Stock-to-Flow &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/>
+    </marker>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+  <rect width="1280" height="6" fill="#F59E0B"/>
+  <text x="56" y="46" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE" letter-spacing="1.4">MODULE 02 · FIGURE 1</text>
+  <text x="56" y="88" font-family="DejaVu Serif, Georgia, serif" font-size="34" font-weight="bold" fill="#F0F2F8">Lightning 2-of-2 Funding Channel &amp; Asymmetric Commitments</text>
+  <text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#BCC5D6">Each party holds a distinct commitment transaction so cheating by broadcasting an old state is provably punishable.</text>
+  <line x1="56" y1="136" x2="1224" y2="136" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="56" y="165" width="310" height="185" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+<rect x="56" y="165" width="310" height="6" rx="3" fill="#F59E0B"/>
+<rect x="240" y="179" width="112" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+<text x="296" y="194" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F59E0B">L1 ANCHOR</text>
+<text x="74" y="199" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">On-Chain Funding UTXO</text>
+<text x="74" y="225" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">2-of-2 Multisig (P2WSH/P2TR)</text>
+<text x="74" y="249" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Alice: 600,000 sats</text>
+<text x="74" y="273" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Bob: 400,000 sats</text>
+<text x="74" y="297" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Total Capacity: 1,000,000 sats</text>
+<text x="74" y="321" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">Needs both sigs to spend</text><line x1="366" y1="225" x2="445" y2="225" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arr-teal)"/><text x="405.5" y="215.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#22D3EE">Commit #N (Alice)</text><line x1="366" y1="290" x2="445" y2="455" stroke="#A78BFA" stroke-width="2.5" marker-end="url(#arr-purp)"/><text x="392" y="390" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#A78BFA">Commit #N (Bob)</text><rect x="450" y="165" width="774" height="195" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+<rect x="450" y="165" width="774" height="6" rx="3" fill="#22D3EE"/>
+<rect x="1098" y="179" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="1154" y="194" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">ALICE VIEW</text>
+<text x="468" y="199" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Alice's Commitment Tx #N (Broadcastable by Alice)</text>
+<text x="468" y="225" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Output 1 (To Bob — Immediate): 400,000 sats spendable right away by Bob.</text>
+<text x="468" y="249" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Output 2 (To Alice — Revocable): 600,000 sats locked behind OP_CSV delay (e.g. 144 blocks) OR Bob's revocation key.</text>
+<text x="468" y="273" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• If Alice cheats with old Commit #N-1, Bob uses the revocation secret within 144 blocks to sweep ALL 1,000,000 sats!</text><rect x="450" y="390" width="774" height="195" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="2"/>
+<rect x="450" y="390" width="774" height="6" rx="3" fill="#A78BFA"/>
+<rect x="1098" y="404" width="112" height="22" rx="11" fill="#1C2235" stroke="#A78BFA" stroke-width="1"/>
+<text x="1154" y="419" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#A78BFA">BOB VIEW</text>
+<text x="468" y="424" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Bob's Commitment Tx #N (Broadcastable by Bob)</text>
+<text x="468" y="450" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Output 1 (To Alice — Immediate): 600,000 sats spendable right away by Alice.</text>
+<text x="468" y="474" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Output 2 (To Bob — Revocable): 400,000 sats locked behind OP_CSV delay (e.g. 144 blocks) OR Alice's revocation key.</text>
+<text x="468" y="498" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Symmetry of punishment aligns incentives: rational nodes always prefer a cheap cooperative mutual close.</text>
+  <line x1="56" y1="674" x2="1224" y2="674" stroke="#2A3045" stroke-width="1"/>
+  <text x="56" y="698" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">OPTIONS21 BITCOIN COURSE · LEVEL 9: LAYER 2 &amp; ADVANCED PROTOCOL TOPICS</text>
+  <text x="1224" y="698" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">GENERAL INFORMATION ONLY · AFSL 247412</text>
+</svg>

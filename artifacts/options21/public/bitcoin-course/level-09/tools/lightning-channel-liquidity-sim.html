@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lightning Channel Liquidity & Fee Simulator | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Lightning channel balance, HTLC routing fee (base + ppm), splicing vs close/reopen, and force-close breakeven simulator.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="lightning-channel-liquidity-sim.html" class="active">LN Sim</a>
+    <a href="l2-trust-spectrum-comparator.html" class="">L2 Trust</a>
+    <a href="taproot-mast-fee-estimator.html" class="">Taproot Fees</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9</a> <span>/</span>
+    <span>Interactive Tools</span>
+  </nav>
+  
+  <div class="kicker">Interactive Tool 01 · Lightning Network Economics</div>
+  <h1>Lightning Channel <em>Liquidity &amp; Fee</em> Simulator</h1>
+  <p class="lede">Simulate outbound/inbound channel liquidity shifts, multi-hop HTLC routing fees (base + ppm), splicing efficiency, and force-close L1 fee breakeven.</p>
+
+  <div class="tool-panel">
+    <h3 style="margin-top:0">1. Channel Parameters &amp; Fee Policy</h3>
+    <div class="tool-grid">
+      <div class="field"><label for="cap">Channel Capacity (sats)</label><input id="cap" type="number" value="2000000" min="100000" step="100000"></div>
+      <div class="field"><label for="localPct">Initial Local Balance (%)</label><input id="localPct" type="number" value="65" min="5" max="95"></div>
+      <div class="field"><label for="baseFee">Routing Base Fee (sats)</label><input id="baseFee" type="number" value="1" min="0" step="1"></div>
+      <div class="field"><label for="ppm">Fee Rate (ppm)</label><input id="ppm" type="number" value="250" min="0" step="25"></div>
+      <div class="field"><label for="payAmt">Simulated Payment Size (sats)</label><input id="payAmt" type="number" value="150000" min="1000" step="10000"></div>
+      <div class="field"><label for="l1Rate">Bitcoin L1 Fee Rate (sat/vB)</label><input id="l1Rate" type="number" value="25" min="1" step="5"></div>
+      <div class="field"><label for="btcAud">BTC / AUD Spot Rate (A$)</label><input id="btcAud" type="number" value="150000" min="10000" step="5000"></div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+      <button class="btn" id="btnSend">Route Outbound Payment (&rarr;)</button>
+      <button class="btn teal" id="btnRecv">Receive Inbound Payment (&larr;)</button>
+      <button class="btn secondary" id="btnReset">Reset Channel State</button>
+    </div>
+
+    <div style="margin-top:20px">
+      <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g2)">
+        <span id="lblLocal">Local (Outbound): 1,300,000 sats (65%)</span>
+        <span id="lblRemote">Remote (Inbound): 700,000 sats (35%)</span>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-seg" id="barLocal" style="background:var(--gold);width:65%"></div>
+        <div class="bar-seg" id="barRemote" style="background:var(--teal);width:35%"></div>
+      </div>
+      <p id="simStatus" style="font-size:14px;color:var(--g2);margin:6px 0 0">Ready. Click Route Outbound or Receive Inbound to shift channel balances and accrue routing fees.</p>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">HTLC Fee / Forward</div><div class="kpi-val" id="kFee">39 sats</div><div class="kpi-sub" id="kFeeSub">0.026% effective</div></div>
+      <div class="kpi"><div class="kpi-label">Cumulative Fees Earned</div><div class="kpi-val" id="kEarned">0 sats</div><div class="kpi-sub" id="kCount">0 payments routed</div></div>
+      <div class="kpi"><div class="kpi-label">Splice vs Close+Open</div><div class="kpi-val" id="kSplice">4,375 sats</div><div class="kpi-sub" id="kSpliceSub">Saves 3,225 sats vs close+open</div></div>
+      <div class="kpi"><div class="kpi-label">Force-Close Cost (L1)</div><div class="kpi-val" id="kForce">10,000 sats</div><div class="kpi-sub" id="kBreak">Breakeven: 257 forwards</div></div>
+    </div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    let localSats = 1300000, remoteSats = 700000, earned = 0, count = 0;
+    const $ = id => document.getElementById(id);
+    const fmt = n => Math.round(n).toLocaleString("en-AU");
+
+    function initFromInputs() {
+      const cap = Math.max(100000, Number($("cap").value) || 2000000);
+      const pct = Math.min(95, Math.max(5, Number($("localPct").value) || 65));
+      localSats = Math.round(cap * pct / 100);
+      remoteSats = cap - localSats;
+      earned = 0; count = 0;
+      $("simStatus").textContent = "Channel reset to " + fmt(cap) + " sats capacity.";
+      render();
+    }
+
+    function render() {
+      const cap = localSats + remoteSats;
+      const base = Math.max(0, Number($("baseFee").value) || 0);
+      const ppm = Math.max(0, Number($("ppm").value) || 0);
+      const amt = Math.max(1000, Number($("payAmt").value) || 150000);
+      const l1 = Math.max(1, Number($("l1Rate").value) || 25);
+      const audRate = Math.max(1000, Number($("btcAud").value) || 150000);
+
+      const lp = ((localSats / cap) * 100).toFixed(1);
+      const rp = ((remoteSats / cap) * 100).toFixed(1);
+      $("barLocal").style.width = lp + "%";
+      $("barRemote").style.width = rp + "%";
+      $("lblLocal").textContent = "Local (Outbound): " + fmt(localSats) + " sats (" + lp + "%)";
+      $("lblRemote").textContent = "Remote (Inbound): " + fmt(remoteSats) + " sats (" + rp + "%)";
+
+      const fee = Math.round(base + (amt * ppm / 1000000));
+      const eff = ((fee / amt) * 100).toFixed(4);
+      $("kFee").textContent = fmt(fee) + " sats";
+      $("kFeeSub").textContent = eff + "% (A$" + ((fee / 1e8) * audRate).toFixed(3) + ")";
+
+      $("kEarned").textContent = fmt(earned) + " sats";
+      $("kCount").textContent = count + " payments routed";
+
+      const spliceCost = 175 * l1;
+      const closeOpenCost = (150 + 154) * l1;
+      $("kSplice").textContent = fmt(spliceCost) + " sats";
+      $("kSpliceSub").textContent = "Saves " + fmt(closeOpenCost - spliceCost) + " sats vs close+open";
+
+      // Force close commitment (~250 vB) + HTLC/sweep (~150 vB) = ~400 vB
+      const forceCost = 400 * l1;
+      const be = fee > 0 ? Math.ceil(forceCost / fee) : 999999;
+      $("kForce").textContent = fmt(forceCost) + " sats";
+      $("kBreak").textContent = "Breakeven: " + (fee > 0 ? fmt(be) + " forwards" : "N/A (0 fee)");
+    }
+
+    $("btnSend").addEventListener("click", function() {
+      const amt = Math.max(1000, Number($("payAmt").value) || 150000);
+      const reserve = Math.round((localSats + remoteSats) * 0.01);
+      if (localSats - amt < reserve) {
+        $("simStatus").textContent = "Insufficient outbound balance (1% channel reserve must remain). Receive inbound or splice-in first.";
+        return;
+      }
+      const base = Math.max(0, Number($("baseFee").value) || 0);
+      const ppm = Math.max(0, Number($("ppm").value) || 0);
+      const fee = Math.round(base + (amt * ppm / 1000000));
+      localSats -= amt; remoteSats += amt; earned += fee; count++;
+      $("simStatus").textContent = "Forwarded " + fmt(amt) + " sats outbound -> earned " + fmt(fee) + " sats routing fee.";
+      render();
+    });
+
+    $("btnRecv").addEventListener("click", function() {
+      const amt = Math.max(1000, Number($("payAmt").value) || 150000);
+      const reserve = Math.round((localSats + remoteSats) * 0.01);
+      if (remoteSats - amt < reserve) {
+        $("simStatus").textContent = "Insufficient inbound balance (1% reserve). Spend outbound, Loop Out, or splice-out to cold storage.";
+        return;
+      }
+      const base = Math.max(0, Number($("baseFee").value) || 0);
+      const ppm = Math.max(0, Number($("ppm").value) || 0);
+      const fee = Math.round(base + (amt * ppm / 1000000));
+      remoteSats -= amt; localSats += amt; earned += fee; count++;
+      $("simStatus").textContent = "Received " + fmt(amt) + " sats inbound -> earned " + fmt(fee) + " sats.";
+      render();
+    });
+
+    $("btnReset").addEventListener("click", initFromInputs);
+    ["cap","localPct"].forEach(id => $(id).addEventListener("change", initFromInputs));
+    ["baseFee","ppm","payAmt","l1Rate","btcAud"].forEach(id => $(id).addEventListener("input", render));
+    initFromInputs();
+  });
+  </script>
+  
+  <div class="resources">
+    <a href="lightning-channel-liquidity-sim.html"><small>Tool 01</small>Lightning Channel Liquidity &amp; Fee Simulator</a>
+    <a href="l2-trust-spectrum-comparator.html"><small>Tool 02</small>Layer 2 Trust Spectrum Comparator</a>
+    <a href="taproot-mast-fee-estimator.html"><small>Tool 03</small>Taproot MAST Weight &amp; Fee Estimator</a>
+  </div>
+  <div class="disclaimer">
+    <p><strong>General Information Disclaimer:</strong> Interactive calculators use simplified protocol weight and fee models for general educational purposes only. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9 Interactive Protocol Tools</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

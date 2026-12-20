@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 09: Issuance Curve & Stock-to-Flow | Level 5 Bitcoin Course</title>
+<meta name="description" content="Comparing Bitcoin's programmatic disinflation curve against gold, evaluating Stock-to-Flow (S2F) with econometric rigour, and understanding what truly drives monetary premium.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 09</span>
+  </div>
+  <div class="kicker">Level 5 · Module 09 · Monetary Economics</div>
+  <h1>Module 09: <em>Issuance Curve & Stock-to-Flow</em></h1>
+  <p class="lede">Comparing Bitcoin's programmatic disinflation curve against gold, evaluating Stock-to-Flow (S2F) with econometric rigour, and understanding what truly drives monetary premium.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 09 of 10</span>
+    <span>Reading time: ~13 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Distinguish disinflation (falling issuance rate) from deflation (shrinking supply) on Bitcoin's monetary curve.</li><li>Calculate Stock-to-Flow (SF) for Bitcoin across halving eras and compare it with gold and silver.</li><li>Critique deterministic Stock-to-Flow price models rigorously using econometric principles.</li><li>Explain the monetary premium flywheel linking verifiable scarcity, demand, liquidity, and network security.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 09 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module nine: Issuance Curve and Stock-to-Flow. Bitcoin follows a programmatic disinflationary curve whose annualised supply growth fell to point-eight-three percent in April 2024 — roughly half of gold's one-point-seven percent. That pushed Bitcoin's stock-to-flow ratio to roughly one hundred and twenty, twice as hard as gold. However, disciplined analysts must separate descriptive scarcity from deterministic price models. Popular stock-to-flow price regressions suffer from omitted demand variables, spurious time-series correlation, and an asymptotic absurdity where price approaches infinity as issuance nears zero. Scarcity is necessary for sound money, but monetary premium ultimately depends on global demand, deep liquidity, and unbreakable credibility.</p>
+    </details>
+  </section>
+
+  
+<h2>1. Disinflation vs Deflation: Crossing Below Gold</h2>
+<p>Precise terminology matters. Bitcoin's protocol supply is strictly <strong>disinflationary</strong> until ~2140: total supply still increases every 10 minutes, but the <em>annual percentage growth rate</em> steps down by half every four years. (Effective circulating supply can become mildly deflationary only if lost private keys exceed new issuance.)</p>
+<p>Gold has served as humanity's premier store of value for millennia because its global above-ground stock (~212,000 tonnes) grows slowly at roughly <strong>1.6%–1.8% per year</strong>. On 20 April 2024 (block 840,000), Bitcoin's annualised issuance dropped to <strong>~0.83%</strong> — permanently half of gold's inflation rate, with zero possibility of a new asteroid or deep-sea mine expanding supply.</p>
+<figure>
+  <img src="diagrams/fig1-inflation-disinflation-vs-gold.png" alt="Bitcoin's programmatic disinflation curve crossing permanently below gold in 2024.">
+  <figcaption>
+    <span><strong>Figure 9.1:</strong> Bitcoin's programmatic disinflation curve crossing permanently below gold in 2024.</span>
+    <span class="fig-links"><a href="diagrams/fig1-inflation-disinflation-vs-gold.svg" target="_blank">SVG</a><a href="diagrams/fig1-inflation-disinflation-vs-gold.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Stock-to-Flow (SF) as a Scarcity Metric</h2>
+<p>Popularised in monetary economics by Saifedean Ammous (<em>The Bitcoin Standard</em>), <strong>Stock-to-Flow (SF)</strong> equals existing circulating supply divided by annual new production (the reciprocal of the annual inflation rate):</p>
+<pre><code>SF = Existing Stock / Annual Flow = 1 / Annual_Inflation_Rate</code></pre>
+<p>Commodities like copper or wheat have SF &lt; 1 (almost all supply is consumed annually). Silver sits near SF ~22, and gold sits near SF ~60. In Era 5 (2024–2028), Bitcoin's SF jumped to <strong>~120</strong> (~19.8M stock / ~164,250 annual flow) and will double again to <strong>~240</strong> in 2028. As a <em>descriptive measure of monetary hardness</em> — quantifying how resistant a money is to supply dilution — Stock-to-Flow is genuinely illuminating.</p>
+<figure>
+  <img src="diagrams/fig2-stock-to-flow-ratios.png" alt="Stock-to-Flow (SF) hardness comparison across silver, gold, and Bitcoin Eras 4–6.">
+  <figcaption>
+    <span><strong>Figure 9.2:</strong> Stock-to-Flow (SF) hardness comparison across silver, gold, and Bitcoin Eras 4–6.</span>
+    <span class="fig-links"><a href="diagrams/fig2-stock-to-flow-ratios.svg" target="_blank">SVG</a><a href="diagrams/fig2-stock-to-flow-ratios.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>3. Honest Critique of Stock-to-Flow Price Models</h2>
+<p>Where retail investors get burned is confusing a descriptive scarcity ratio with a deterministic price-prediction machine (such as PlanB's 2019 power-law S2F regression). Econometricians (including Nico Cordeiro, Eric Wall, and Vitalik Buterin) identified three fatal flaws in S2F price models:</p>
+<ol>
+  <li><strong>Demand Is Completely Omitted:</strong> Price is determined by the intersection of supply <em>and</em> demand. If I mint 10 hand-numbered pebbles and destroy the mould, my pebbles have an infinite Stock-to-Flow ratio — and a market value of $0.00.</li>
+  <li><strong>Spurious Regression:</strong> Regressing two strongly trending non-stationary time series (a deterministic stair-step clock like Bitcoin's SF against a rapidly adopting asset's market cap) generates artificially high R<sup>2</sup> values (&gt;0.95) that break down out-of-sample — as happened cleanly during 2021–2023 when spot BTC traded 70%+ below the S2F curve.</li>
+  <li><strong>Asymptotic Absurdity:</strong> Because Bitcoin's flow approaches zero by 2140, any positive power-law function of SF predicts an <em>infinite</em> market cap — which is physically impossible in a finite global economy.</li>
+</ol>
+<figure>
+  <img src="diagrams/fig3-s2f-model-critique.png" alt="What Stock-to-Flow gets right vs why it fails as a deterministic price predictor.">
+  <figcaption>
+    <span><strong>Figure 9.3:</strong> What Stock-to-Flow gets right vs why it fails as a deterministic price predictor.</span>
+    <span class="fig-links"><a href="diagrams/fig3-s2f-model-critique.svg" target="_blank">SVG</a><a href="diagrams/fig3-s2f-model-critique.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. What Actually Drives Monetary Premium</h2>
+<p>Monetary premium — the value an asset commands above its industrial utility — emerges from a reinforcing flywheel: <strong>verifiable scarcity</strong> attracts long-term store-of-value savers; savers deepen <strong>global liquidity</strong> (spot ETFs, institutional custody, corporate treasuries); deeper liquidity lowers volatility and raises Bitcoin's <strong>monetary credibility</strong>; and higher market value funds a larger thermodynamic security budget. Scarcity is the prerequisite, but global adoption and macro liquidity cycles determine price.</p>
+<figure>
+  <img src="diagrams/fig4-monetary-premium-flywheel.png" alt="The monetisation flywheel: scarcity, demand, liquidity, and credibility.">
+  <figcaption>
+    <span><strong>Figure 9.4:</strong> The monetisation flywheel: scarcity, demand, liquidity, and credibility.</span>
+    <span class="fig-links"><a href="diagrams/fig4-monetary-premium-flywheel.svg" target="_blank">SVG</a><a href="diagrams/fig4-monetary-premium-flywheel.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>If Bitcoin's circulating supply is 19.85 million BTC and the current block subsidy is 3.125 BTC (52,560 blocks/year), what are Bitcoin's annualised issuance rate and Stock-to-Flow ratio?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p>Annual flow = <code>52,560 &times; 3.125 = 164,250 BTC/year</code>. Annualised issuance = <code>164,250 / 19,850,000 = 0.827%</code>. Stock-to-Flow = <code>19,850,000 / 164,250 = 120.85</code> — roughly double gold's SF of ~60.</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 09 Slides (PPTX)</a>
+    <a href="../cards/03-halving-schedule.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/halving-issuance-explorer.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-08-game-theory-51-percent-attacks/lesson.html"><small>Previous Module</small>&larr; Module 08: Game Theory & 51% Attacks</a>
+    <a class="next" href="../module-10-security-budget-debate/lesson.html"><small>Next Module</small>Module 10: Security Budget Debate &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 03: Reading 4-Year Cycles | Options21 Bitcoin Course</title>
+<meta name="description" content="Accumulation, Markup, Euphoria & Capitulation via MVRV Z-Score, NUPL, Puell Multiple, Reserve Risk & Hash Ribbons">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Module 03: Reading 4-Year Cycles</span>
+  </div>
+  <div class="kicker">Level 7 · Module 03 of 07 · On-Chain Analysis</div>
+  <h1>Module 03: <em>Reading 4-Year Cycles</em></h1>
+  <p class="lede">Accumulation, Markup, Euphoria & Capitulation via MVRV Z-Score, NUPL, Puell Multiple, Reserve Risk & Hash Ribbons</p>
+
+  <div class="meta">
+    <span class="accent">26 min read</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>7-Slide Deck (PPTX)</span>
+    <span>Narrated Explainer Video</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 03 Narrated Explainer · en-AU-WilliamNeural</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Welcome to Module 3: Reading 4-Year Cycles. Bitcoin's programmatic halving schedule and reflexive liquidity waves produce four recurring market regimes: accumulation, markup, euphoria and distribution, and finally capitulation. Instead of guessing tops and bottoms from price action alone, on-chain valuation anchors spot price to aggregate network cost basis. We examine five core cycle indicators in confluence: MVRV Z-Score, Net Unrealised Profit and Loss, the Puell Multiple for miner revenue stress, Reserve Risk for long-term holder conviction, and Hash Ribbons for post-capitulation recovery. Crucially, we also show how diminishing volatility and spot ETF adoption compress peak multiples over time, teaching you to use rolling percentiles and staged risk management rather than rigid 2013 targets.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Map the four recurring Bitcoin market cycle phases using Realised Price and MVRV Z-Score.</li><li>Interpret NUPL's five sentiment bands from Capitulation (< 0) to Euphoria (> 0.75).</li><li>Combine five orthogonal indicators (MVRV Z-Score, NUPL, Puell Multiple, Reserve Risk, Hash Ribbons) into a confluence checklist.</li><li>Adapt cycle top thresholds for diminishing volatility and institutional ETF maturation.</li></ul>
+  </section>
+
+  
+<h2>1. Anatomy of Bitcoin's Four-Phase Cycle</h2>
+<p>Every four years (every 210,000 blocks), Bitcoin's programmatic block subsidy cuts in half — most recently dropping from 6.25 BTC to 3.125 BTC per block in April 2024. While global macro liquidity (central bank balance sheets, real yields, and credit cycles) strongly modulates timing and amplitude, the interplay between programmatic issuance shocks and reflexive human psychology has repeatedly produced four distinct on-chain regimes:</p>
+<figure>
+  <img src="diagrams/diag-01.png" alt="The Four Bitcoin Market Cycle Phases & MVRV Z-Score Regimes across Accumulation, Markup, Distribution, and Capitulation.">
+  <figcaption>
+    <span><strong>Figure 03.1:</strong> The Four Bitcoin Market Cycle Phases & MVRV Z-Score Regimes across Accumulation, Markup, Distribution, and Capitulation.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ol>
+  <li><strong>Accumulation (Post-Capitulation Floor):</strong> Spot price trades below or near Realised Price (<code>MVRV &lt; 1.0</code>, <code>MVRV Z-Score &lt; 0.1</code>). Speculators have been wiped out, daily trading volumes dry up, and high-conviction Long-Term Holders quietly absorb supply. Historically lasted 6–12 months (2015, late 2018–early 2019, late 2022).</li>
+  <li><strong>Markup (Expansion &amp; Belief):</strong> Price breaks decisively above Realised Price and Short-Term Holder Realised Price. MVRV Z-Score climbs through <code>1.5–4.0</code>. Mid-cycle 15%–30% pullbacks reset leverage without breaking structural cost-basis floors.</li>
+  <li><strong>Euphoria &amp; Distribution:</strong> Spot price stretches multiples above Realised Price (<code>MVRV &gt; 3.0–3.5</code>, <code>NUPL &gt; 0.70</code>). Long-Term Holders systematically sell into surging retail, media, and ETF inflows until incoming capital can no longer absorb the distribution wave.</li>
+  <li><strong>Capitulation (Bear Market Reset):</strong> Price cascades below STH Realised Price, triggering forced deleveraging, miner distress, and eventually a final flush below aggregate Realised Price where even veteran holders feel maximum pain.</li>
+</ol>
+
+<h2>2. Reading NUPL Sentiment Regimes</h2>
+<p><strong>Net Unrealised Profit/Loss (NUPL)</strong> expresses the difference between Market Cap and Realised Cap as a fraction of Market Cap: <code>NUPL = (Market Cap − Realised Cap) / Market Cap = 1 − (1 / MVRV)</code>. Because NUPL is bounded above by 1.0, it maps cleanly into five behavioural zones:</p>
+<figure>
+  <img src="diagrams/diag-02.png" alt="Net Unrealised Profit / Loss (NUPL) — mapping five behavioural sentiment regimes from Capitulation to Euphoria.">
+  <figcaption>
+    <span><strong>Figure 03.2:</strong> Net Unrealised Profit / Loss (NUPL) — mapping five behavioural sentiment regimes from Capitulation to Euphoria.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Notice a critical mathematical identity: <code>NUPL = 0.00</code> occurs at the exact same moment as <code>MVRV = 1.00</code> (Spot = Realised Price). Likewise, <code>NUPL = 0.50</code> equals <code>MVRV = 2.00</code>, and <code>NUPL = 0.75</code> equals <code>MVRV = 4.00</code>. Because MVRV and NUPL are algebraic transformations of the same ratio, counting them as "two independent confirmations" is double-counting! True confluence requires pairing a valuation metric (MVRV/NUPL) with <em>orthogonal</em> dimensions: miner economics (Puell Multiple, Hash Ribbons) and holder conviction (Reserve Risk, LTH Supply).</p>
+
+<h2>3. The 5-Indicator Macro Confluence Matrix</h2>
+<p>Disciplined on-chain analysts never act on a single flashing chart. Instead, they require <strong>at least 4-of-5 orthogonal signals</strong> to align before declaring a generational bottom or a late-cycle distribution zone:</p>
+<figure>
+  <img src="diagrams/diag-03.png" alt="Multi-Metric Cycle Confluence Matrix — aligning valuation, holder conviction, and miner economics.">
+  <figcaption>
+    <span><strong>Figure 03.3:</strong> Multi-Metric Cycle Confluence Matrix — aligning valuation, holder conviction, and miner economics.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ul>
+  <li><strong>Puell Multiple:</strong> Divides daily USD block issuance by its 365-day moving average. Below <code>0.50</code>, miners earn less than half their trailing annual revenue, forcing high-cost rigs offline and exhausting forced miner selling — a hallmark of 2015, 2018, 2020, and 2022 bottoms. Remember the halving caveat: right after a halving, the numerator halves overnight, temporarily depressing Puell for ~6 months even in a bull market.</li>
+  <li><strong>Hash Ribbons:</strong> Compares the 30-day moving average of network hashrate to the 60-day moving average. When the 30d drops below the 60d, miner capitulation has begun. When the 30d crosses <em>back above</em> the 60d (confirmed by positive 10d/20d price momentum), surviving miners are expanding again — historically one of Bitcoin's highest-expectancy spot accumulation signals.</li>
+  <li><strong>Reserve Risk:</strong> Divides Spot Price by the <em>HODL Bank</em> (the cumulative opportunity cost Long-Term Holders have resisted selling). Low Reserve Risk (<code>&lt; 0.0015</code>) means conviction is sky-high while price is cheap; high Reserve Risk (<code>&gt; 0.020</code>) warns that price has outrun holder conviction.</li>
+</ul>
+
+<div class="worked-check">
+  <h4>Historical Confluence Case Study: November 2022 vs November 2021</h4>
+  <p><strong>November 2022 (FTX Capitulation Bottom, Spot ~US$16,500):</strong> Realised Price ~$20,200 → MVRV = <code>0.82</code>, MVRV Z-Score = <code>-0.28</code>, NUPL = <code>-0.22</code> (Capitulation), Puell Multiple = <code>0.44</code>, Reserve Risk = <code>0.0008</code>, Hash Ribbons recovering in Jan 2023. <strong>5 of 5 green</strong> → generational accumulation zone.</p>
+  <p><strong>April / November 2021 (Cycle Tops, Spot ~US$64k–$69k):</strong> MVRV Z-Score peaked at <code>7.6</code> (Apr) and <code>3.9</code> (Nov), NUPL hit <code>0.75</code>, Puell hit <code>3.4</code>, Reserve Risk crossed <code>0.020</code>, and LTHs distributed &gt;10% of supply. <strong>4+ of 5 red/amber</strong> → staged de-risking zone.</p>
+</div>
+
+<h2>4. Diminishing Volatility &amp; Adapting Thresholds</h2>
+<p>The single most expensive mistake traders made in 2021 and 2024–2025 was waiting rigidly for 2013/2017 euphoria peaks (<code>MVRV Z-Score &gt; 8</code> or <code>NUPL &gt; 0.80</code>) before trimming risk. As Bitcoin grew from a $10 billion retail experiment to a $1.5+ trillion institutional asset with regulated spot ETFs and CME derivatives, peak valuation multiples structurally compressed.</p>
+<figure>
+  <img src="diagrams/diag-04.png" alt="Diminishing Volatility & Structural Maturation — adapting top thresholds across 2013, 2017, 2021, and 2024–2026.">
+  <figcaption>
+    <span><strong>Figure 03.4:</strong> Diminishing Volatility & Structural Maturation — adapting top thresholds across 2013, 2017, 2021, and 2024–2026.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<blockquote class="callout warn">
+  <p><strong>Asymmetry Rule:</strong> Bitcoin's <em>bottom</em> thresholds (Spot &lt; Realised Price, MVRV &lt; 1.0, Puell &lt; 0.5) are anchored to hard cost-basis and electricity physics and have remained remarkably consistent across all four cycles. Bitcoin's <em>top</em> thresholds compress as liquidity deepens. Always scale out in planned tranches (e.g., at MVRV 2.5, 3.0, 3.5+) using rolling 4-year percentile ranks rather than waiting for a single magic Z-Score.</p>
+</blockquote>
+
+<div class="worked-check">
+  <h4>Self-Check Question</h4>
+  <p>Why is counting "MVRV = 3.0" and "NUPL = 0.67" as two independent bullish/overheated confirmations an analytical error?</p>
+  <details class="check-ans">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <p>Because <code>NUPL = 1 − (1 / MVRV)</code>. When MVRV = 3.0, NUPL is <em>mathematically forced</em> to equal <code>1 − 1/3 = 0.667</code>. They are the exact same underlying data expressed on two different scales. Pair MVRV with an orthogonal signal such as Reserve Risk, Puell Multiple, or LTH Supply change.</p>
+  </details>
+</div>
+
+
+  <h2>Module 03 Resources &amp; Downloads</h2>
+  <div class="resources">
+    <a href="slides.pptx" download><small>PowerPoint Deck · 7 Slides + Notes</small><strong>Download Module 03 slides.pptx</strong></a>
+    <a href="../index.html#metrics"><small>Master Reference</small><strong>21-Metric On-Chain Reference Table</strong></a>
+    <a href="../cards/index.html"><small>10-Point Deep Dives</small><strong>Explore All 12 Topic Cards</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Interactive Lab</small><strong>Launch 10-Metric Cycle Dashboard</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a href="../module-02-self-run-analytics/lesson.html"><small>← Previous</small><strong>Module 02: Self-Run Analytics</strong></a>
+    <a class="next" href="../module-04-cohort-analysis/lesson.html"><small>Next →</small><strong>Module 04: Cohort Analysis</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

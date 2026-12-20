@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131824"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="url(#bgGrad)" rx="14"/>
+  <rect x="1" y="1" width="1198" height="673" fill="none" stroke="#2A3045" stroke-width="2" rx="14"/>
+  <rect x="0" y="0" width="1200" height="4" fill="url(#goldGrad)"/>
+  <text x="48" y="50" font-family="'DejaVu Sans', Arial, sans-serif" font-size="25" font-weight="700" fill="#F0F2F8">Sections 7–8: Merkle Tree Pruning &amp; Simplified Payment Verification</text>
+  <text x="48" y="78" font-family="'DejaVu Sans Mono', monospace" font-size="13" fill="#22D3EE" letter-spacing="0.8">COMPACT CRYPTOGRAPHIC PROOFS WITHOUT DOWNLOADING EVERY TRANSACTION</text>
+  <line x1="48" y1="96" x2="1152" y2="96" stroke="#2A3045" stroke-width="1.5"/>
+  
+      <rect x="460" y="128" width="280" height="58" rx="10" fill="#1C2235" stroke="#F59E0B" stroke-width="2"/>
+      <text x="600" y="154" text-anchor="middle" font-family="'DejaVu Sans', Arial" font-size="15" font-weight="700" fill="#FBBF24">MERKLE ROOT (in 80B Header)</text>
+      <text x="600" y="174" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="12" fill="#BCC5D6">Hash(Hash01 + Hash23)</text>
+      <line x1="530" y1="186" x2="360" y2="246" stroke="#F59E0B" stroke-width="2"/>
+      <line x1="670" y1="186" x2="840" y2="246" stroke="#22D3EE" stroke-width="2"/>
+      <rect x="230" y="246" width="260" height="54" rx="10" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/>
+      <text x="360" y="270" text-anchor="middle" font-family="'DejaVu Sans', Arial" font-size="14.5" font-weight="700" fill="#F0F2F8">Hash 01 (Computed)</text>
+      <text x="360" y="290" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11.5" fill="#BCC5D6">Hash(Hash0 + Hash1)</text>
+      <rect x="710" y="246" width="260" height="54" rx="10" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/>
+      <text x="840" y="270" text-anchor="middle" font-family="'DejaVu Sans', Arial" font-size="14.5" font-weight="700" fill="#22D3EE">Hash 23 (Merkle Branch)</text>
+      <text x="840" y="290" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11.5" fill="#BCC5D6">Pruned subtree — 32 bytes only</text>
+      <line x1="300" y1="300" x2="195" y2="365" stroke="#22D3EE" stroke-width="2"/>
+      <line x1="420" y1="300" x2="525" y2="365" stroke="#22C55E" stroke-width="2.5"/>
+      <line x1="780" y1="300" x2="735" y2="365" stroke="#2A3045" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <line x1="900" y1="300" x2="985" y2="365" stroke="#2A3045" stroke-width="1.5" stroke-dasharray="4,4"/>
+      <rect x="85" y="365" width="220" height="54" rx="8" fill="#161B27" stroke="#22D3EE"/>
+      <text x="195" y="388" text-anchor="middle" font-family="'DejaVu Sans', Arial" font-size="14" font-weight="700" fill="#22D3EE">Hash 0 (Branch)</text>
+      <text x="195" y="408" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11" fill="#BCC5D6">Tx0 pruned after spent</text>
+      <rect x="415" y="365" width="220" height="54" rx="8" fill="#1C2235" stroke="#22C55E" stroke-width="2.2"/>
+      <text x="525" y="388" text-anchor="middle" font-family="'DejaVu Sans', Arial" font-size="14" font-weight="700" fill="#22C55E">Tx 1 (Your Payment)</text>
+      <text x="525" y="408" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="11" fill="#F0F2F8">Verified via Hash0 + Hash23</text>
+      <rect x="665" y="365" width="160" height="54" rx="8" fill="#161B27" stroke="#2A3045" opacity="0.55"/>
+      <text x="745" y="396" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="12" fill="#8892A4">Tx 2 (Pruned)</text>
+      <rect x="895" y="365" width="160" height="54" rx="8" fill="#161B27" stroke="#2A3045" opacity="0.55"/>
+      <text x="975" y="396" text-anchor="middle" font-family="'DejaVu Sans Mono', monospace" font-size="12" fill="#8892A4">Tx 3 (Pruned)</text>
+      <rect x="48" y="460" width="1104" height="145" rx="10" fill="#161B27" stroke="#2A3045"/>
+      <text x="72" y="492" font-family="'DejaVu Sans', Arial" font-size="16" font-weight="700" fill="#FBBF24">Two Engineering Wins from One Data Structure (Sections 7 &amp; 8):</text>
+      <text x="72" y="520" font-family="'DejaVu Sans', Arial" font-size="14" fill="#F0F2F8">1. Disk Pruning (Sec 7): Old spent transactions are discarded without changing the block header hash (~4.2 MB/year for headers).</text>
+      <text x="72" y="546" font-family="'DejaVu Sans', Arial" font-size="14" fill="#F0F2F8">2. SPV Proof (Sec 8): A mobile wallet proves Tx 1 is in a 3,000-tx block using just ~12 hashes (384 bytes) + 80B headers.</text>
+      <text x="72" y="574" font-family="'DejaVu Sans', Arial" font-size="13.5" fill="#EF4444">Satoshi's Warning: SPV trusts miners produced valid blocks; merchants &amp; sovereign holders should run a Full Node.</text>
+    
+  <text x="1152" y="655" text-anchor="end" font-family="'DejaVu Sans Mono', monospace" font-size="11.5" fill="#8892A4">OPTIONS21 · BITCOIN COURSE · LEVEL 1: FOUNDATIONS</text>
+</svg>

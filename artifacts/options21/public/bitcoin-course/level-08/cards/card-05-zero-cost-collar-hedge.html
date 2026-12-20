@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 05: Zero-Cost Collar Hedge | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="10-Point Topic Card for Zero-Cost Collar Hedge in Level 8: Bitcoin in Investment Portfolios.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 05</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Card 05 of 10 · Derivatives & Hedging</div>
+  <h1><em>Zero-Cost Collar Hedge</em></h1>
+  <div class="meta">
+    <span class="accent">10/10 Standard Points</span>
+    <span>Paired with <a href="../module-05-hedging-bitcoin-exposure/lesson.html">Module 05</a></span>
+    <span>Australian &amp; US Lens</span>
+  </div>
+
+  <div class="point-grid">
+    <div class="point-item p-gold">
+      <div class="point-head">1. What It Is (One Sentence)</div>
+      <p>A zero-cost collar protects an existing spot Bitcoin or IBIT position by simultaneously buying an out-of-the-money protective put and selling an out-of-the-money upside call of equal premium, establishing a hard downside floor with zero upfront cash outlay.</p>
+    </div>
+    <div class="point-item p-teal">
+      <div class="point-head">2. Why It Exists</div>
+      <p>Outright protective puts on Bitcoin bleed 12%–18% per year due to high implied volatility; funding the put with a short upside call eliminates cash premium decay ahead of major liquidity or tax-year events.</p>
+    </div>
+    <div class="point-item p-gold">
+      <div class="point-head">3. How It Works Mechanically End to End</div>
+      <p>1) Hold underlying spot BTC or IBIT shares. 2) Select hedge horizon (typically 60–90 days) and floor strike (e.g., 15% below spot). 3) Check put premium, then select an upside call strike (often +25% to +35% above spot thanks to positive BTC call skew) whose bid matches the put ask. 4) Execute as a single combo/spread order. 5) Roll or close before expiry.</p>
+    </div>
+    <div class="point-item p-green">
+      <div class="point-head">4. Worked Example (Realistic AUD / USD Numbers)</div>
+      <p>Investor holds 2.0 BTC at US$100,000 (US$200,000 value, ~A$312,000) ahead of a 90-day settlement. Buys 2× 90-day US$85,000 puts for US$5,200 each (-US$10,400) and sells 2× 90-day US$130,000 calls for US$5,200 each (+US$10,400). Net cost: US$0. Guaranteed minimum value at expiry: US$170,000 (-15%). Maximum upside capped at US$260,000 (+30%).</p>
+    </div>
+    <div class="point-item p-teal">
+      <div class="point-head">5. Costs, Fees, and Friction</div>
+      <p>Zero net upfront option premium, though you pay two-leg bid-ask spreads (~0.4%–1.0% combined), brokerage commissions, and the hidden opportunity cost if Bitcoin rallies past the call cap.</p>
+    </div>
+    <div class="point-item p-red">
+      <div class="point-head">6. Attack Surface, Failure Modes, and Recovery</div>
+      <p>Failure modes: (a) Short-call assignment forces sale of underlying IBIT shares and triggers CGT if not rolled/closed early; (b) Cross-venue mismatch (spot BTC in cold storage vs cash-settled options) creates liquidity risk if BTC surges +50% and the short call requires USD variation margin. Recovery: match settlement venue (e.g., collar directly over IBIT shares in the same brokerage account).</p>
+    </div>
+    <div class="point-item p-purple">
+      <div class="point-head">7. Privacy, Surveillance, and Chain-Analysis Exposure</div>
+      <p>Held inside a regulated brokerage or options venue with full KYC/tax reporting; zero on-chain UTXO privacy leakage if executed over IBIT.</p>
+    </div>
+    <div class="point-item p-purple">
+      <div class="point-head">8. Regulatory Status in Australia (+ US Contrast)</div>
+      <p>Permitted in Australia via regulated international options brokers; confirm ATO tax treatment (whether derivative gains/losses are on revenue or capital account, and avoid wash-sale issues). SMSF trustees must verify trust deed authority and non-recourse/charge rules (SIS Reg 13.14 prohibits giving a charge over fund assets except under narrow regulated derivative exceptions—always verify with an SMSF lawyer).</p>
+    </div>
+    <div class="point-item p-green">
+      <div class="point-head">9. When to Use and When Not To</div>
+      <p>Use for 60–180 day event protection (property settlement, tax bill, pension commencement) when call skew is favourable. Do not run permanently as a static overlay or you will repeatedly cap Bitcoin's multi-cycle right tail.</p>
+    </div>
+    <div class="point-item p-gold">
+      <div class="point-head">10. Required Practice Exercise</div>
+      <p>Design a 90-day zero-cost collar on 100 shares of IBIT trading at US$55: define your floor strike (-15%), cap strike (+30%), worst-case USD loss, and best-case USD gain.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a class="prev" href="card-04-cash-secured-put-accumulation.html"><small>Previous</small><strong>Card 04: Cash-Secured Put Accumulation (IBIT / Deribit)</strong></a>
+    <a class="next" href="card-06-futures-perpetual-delta-hedge.html"><small>Next</small><strong>Card 06: Perpetual & CME Futures Delta Hedge</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All 10-Point Topic Cards are general educational information only and do not constitute personal financial, tax, legal, or superannuation advice. Verify current ATO, ASIC, and approved SMSF auditor guidance and seek licensed personal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: 10-Point Topic Cards</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

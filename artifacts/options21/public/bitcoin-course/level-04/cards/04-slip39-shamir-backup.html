@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-04: SLIP 39 Shamir Backup | Options21 Bitcoin Course</title>
+<meta name="description" content="A SatoshiLabs standard that splits a single master secret into &lt;code&gt;N&lt;/code&gt; cryptographic shares (using Shamir&#x27;s Secret Sharing over GF(256)) such that any threshold &lt;code&gt;M&lt;/code&gt; shares reconstruct the secret while fewer than &lt;code&gt;M&lt;/code&gt; reveal zero bits of information.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-04</nav>
+<div class="kicker">Level 4 Topic Card · TC-04 · Seeds &amp; Key Protection</div>
+<h1>SLIP 39 Shamir Backup</h1>
+<div class="meta">
+  <span class="gold">Tier: Split-Backup Single-Sig Recovery</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-02-seed-phrases/index.html">Module 2</a> · <a href="../module-05-storage-media/index.html">Module 5</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>A SatoshiLabs standard that splits a single master secret into <code>N</code> cryptographic shares (using Shamir's Secret Sharing over GF(256)) such that any threshold <code>M</code> shares reconstruct the secret while fewer than <code>M</code> reveal zero bits of information.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>Splitting a 24-word BIP 39 seed naively (e.g., 12 words in one location and 12 in another) drastically weakens security and creates single points of loss. SLIP 39 provides information-theoretic threshold splitting of a single-sig master secret.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>The hardware wallet generates a master secret, applies Shamir's polynomial interpolation over Galois Field GF(256) to produce <code>N</code> shares (each encoded as 20 or 33 words from a distinct 1,024-word SLIP 39 wordlist with a Reed-Solomon checksum), and optionally supports two-level group thresholds (e.g., 2-of-3 groups). During recovery, entering any <code>M</code> shares into a compatible device reconstructs the exact master secret in RAM to derive keys.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Worked Example (2-of-3 Trezor Safe 5 SLIP 39):</strong> A 128-bit master secret is split into 3 shares of 20 words each (Share 1 in home safe, Share 2 with Perth family trustee, Share 3 in bank safety deposit box). Each share begins with a common 2-word identifier + 1-word group/member header (e.g., <code>academic acid ...</code>). Any 2 shares mathematically reconstruct the exact same <code>m/84'/0'/0'</code> wallet; 1 stolen share yields zero entropy reduction.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Cost:</strong> Compatible hardware wallet (Trezor Safe 3/5, Keystone, Passport) + 3 steel backup plates (~AUD $250–$450 total). <strong>On-chain fee:</strong> Single-sig footprint (~141 vB), cheaper to spend than multisig. <strong>Friction:</strong> Moderate — 20 words per share; recovery requires physically gathering <code>M</code> shares onto one device.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Attack surface &amp; critical limitation:</strong> Unlike multisig, SLIP 39 still has a <strong>single point of compromise at signing and recovery time</strong> — the reconstructed master secret exists in full inside one vendor's hardware device, and you must trust that single vendor's RNG and firmware. Also narrower ecosystem compatibility than BIP 39 + PSBT multisig.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p>On-chain transactions look like ordinary single-sig spends — superior on-chain privacy compared to legacy P2WSH multisig, though Taproot MuSig2 achieves similar privacy without single-device key reconstruction.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> Legal for personal custody; for SMSFs or multi-director entities, auditors and trustees often prefer true multisig because SLIP 39 concentrates active signing power in one device once initialized. <strong>US contrast:</strong> Same — institutional custody standards favour distributed signing (multisig) over split-backup single-sig.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Users committed to Trezor/Keystone who want threshold backup resilience against fire/theft while keeping single-sig transaction fees and operational simplicity. <strong>Do not use when:</strong> You want vendor diversity, distributed signing governance (multiple approvers), or maximum cross-vendor recovery compatibility — use 2-of-3 multisig instead.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>Using Ian Coleman's offline SLIP 39 tool (air-gapped) or a Trezor/Passport simulator on Signet, generate a 2-of-3 SLIP 39 share set, verify that Shares 1+2 and Shares 2+3 reconstruct the exact same master secret and first <code>tb1q</code> address, and confirm that Share 1 alone cannot reconstruct anything.</p>
+</section>
+</div>
+<div class="pager"><a href="03-bip39-passphrase.html"><small>Previous Card</small>TC-03: BIP 39 Passphrase (25th Word)</a><a class="next" href="05-air-gapped-psbt.html"><small>Next Card</small>TC-05: Air-Gapped PSBT Signing (BIP 174)</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

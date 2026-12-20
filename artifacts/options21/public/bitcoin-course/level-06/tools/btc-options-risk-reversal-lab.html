@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BTC Options &amp; 25-Delta Risk Reversal Lab — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html" class="active">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Tools / BTC Options &amp; Risk Reversal Lab</div>
+<div class="kicker">Interactive Lab 03 · Black-76 Pricing, Inverse vs Linear Payoffs &amp; Vol Skew</div>
+<h1>BTC Options &amp; <em>25-Delta Risk Reversal Lab</em></h1>
+<p class="lede">Price Bitcoin options with the Black-76 futures forward model, toggle between Deribit inverse (BTC-settled) and CME linear (USD-settled) payoffs, and visualise how 25-delta risk reversal skew alters zero-cost collar pricing.</p>
+
+<div class="resources" style="margin-top:12px">
+  <a href="au-dca-fee-benchmarker.html"><small>Tool 01</small>AU DCA &amp; Fee Benchmarker →</a>
+  <a href="cash-and-carry-basis-calculator.html"><small>Tool 02</small>Cash-and-Carry Basis Calculator →</a>
+  <a href="btc-options-risk-reversal-lab.html" style="border-color:var(--gold)"><small>Tool 03 (Active)</small>BTC Options &amp; 25Δ Risk Reversal Lab</a>
+</div>
+
+<section class="tool-panel" aria-label="Options Lab Inputs">
+  <h2 style="margin-top:0;border:0;padding:0">1. Black-76 &amp; Skew Inputs</h2>
+  <div class="tool-grid">
+    <div class="field"><label for="op-fwd">BTC Forward Price F (USD)</label><input id="op-fwd" type="number" min="10000" step="1000" value="100000"></div>
+    <div class="field"><label for="op-strike">Option Strike K (USD)</label><input id="op-strike" type="number" min="10000" step="1000" value="105000"></div>
+    <div class="field"><label for="op-dte">Days to Expiry (DTE)</label><input id="op-dte" type="number" min="1" max="365" step="1" value="30"></div>
+    <div class="field"><label for="op-iv">ATM Implied Vol (%)</label><input id="op-iv" type="number" min="15" max="150" step="1" value="60"></div>
+    <div class="field"><label for="op-rr">25Δ Risk Reversal Skew (%)</label><input id="op-rr" type="number" min="-20" max="20" step="1" value="6"></div>
+    <div class="field"><label for="op-type">Option Type</label>
+      <select id="op-type">
+        <option value="call" selected>Long Call</option>
+        <option value="put">Long Put</option>
+      </select>
+    </div>
+    <div class="field"><label for="op-mode">Settlement Geometry</label>
+      <select id="op-mode">
+        <option value="linear" selected>Linear (CME USD-Settled)</option>
+        <option value="inverse">Inverse (Deribit BTC-Settled)</option>
+      </select>
+    </div>
+  </div>
+</section>
+
+<section class="tool-panel" aria-label="Options Outputs">
+  <h2 style="margin-top:0;border:0;padding:0">2. Black-76 Premium, Greeks &amp; 25Δ Collar Pricing</h2>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Option Premium</div><div class="kpi-val" id="op-prem">$4,620</div><div class="kpi-sub" id="op-prem-btc">0.0462 BTC</div></div>
+    <div class="kpi"><div class="kpi-label">Delta / Gamma</div><div class="kpi-val" id="op-delta">0.43</div><div class="kpi-sub" id="op-gamma">Γ 0.000023 / $1</div></div>
+    <div class="kpi"><div class="kpi-label">Daily Theta / Vega</div><div class="kpi-val" id="op-theta">-$106/d</div><div class="kpi-sub" id="op-vega">Vega $112 / 1% IV</div></div>
+    <div class="kpi"><div class="kpi-label">25Δ Collar Net Cost</div><div class="kpi-val" id="op-collar">-$420 Credit</div><div class="kpi-sub" id="op-rr-label">RR25: +6% (Call Skew)</div></div>
+  </div>
+  <div class="chart-box">
+    <svg id="op-svg" viewBox="0 0 860 270" role="img" aria-label="Expiry Payoff Curve"></svg>
+  </div>
+  <div id="op-summary" class="worked-check" style="margin-bottom:0"></div>
+</section>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  var ids = ['op-fwd','op-strike','op-dte','op-iv','op-rr','op-type','op-mode'];
+  var els = {};
+  ids.forEach(function(id) { els[id] = document.getElementById(id); });
+
+  function erf(x) {
+    var sign = x >= 0 ? 1 : -1;
+    x = Math.abs(x);
+    var a1=0.254829592, a2=-0.284496736, a3=1.421413741, a4=-1.453152027, a5=1.061405429, p=0.3275911;
+    var t = 1.0 / (1.0 + p * x);
+    var y = 1.0 - (((((a5*t + a4)*t) + a3)*t + a2)*t + a1)*t*Math.exp(-x*x);
+    return sign * y;
+  }
+  function cnd(x) { return 0.5 * (1.0 + erf(x / Math.SQRT2)); }
+  function pdf(x) { return Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI); }
+
+  function black76(F, K, T, sigma, isCall) {
+    var sqrtT = Math.sqrt(Math.max(1e-6, T));
+    var d1 = (Math.log(F / K) + 0.5 * sigma * sigma * T) / (sigma * sqrtT);
+    var d2 = d1 - sigma * sqrtT;
+    var price = isCall ? (F * cnd(d1) - K * cnd(d2)) : (K * cnd(-d2) - F * cnd(-d1));
+    var delta = isCall ? cnd(d1) : (cnd(d1) - 1);
+    var gamma = pdf(d1) / (F * sigma * sqrtT);
+    var vega = (F * pdf(d1) * sqrtT) / 100; // per 1% IV
+    var theta = -(F * pdf(d1) * sigma) / (2 * sqrtT) / 365; // per day
+    return {price: price, delta: delta, gamma: gamma, vega: vega, theta: theta};
+  }
+
+  function calc() {
+    var F = Math.max(1000, parseFloat(els['op-fwd'].value) || 100000);
+    var K = Math.max(1000, parseFloat(els['op-strike'].value) || 105000);
+    var dte = Math.max(1, parseFloat(els['op-dte'].value) || 30);
+    var atmIv = Math.max(10, parseFloat(els['op-iv'].value) || 60);
+    var rr25 = parseFloat(els['op-rr'].value) || 0;
+    var isCall = els['op-type'].value === 'call';
+    var isInverse = els['op-mode'].value === 'inverse';
+    var T = dte / 365;
+
+    // Skew-adjusted IV for selected strike
+    var moneyness = Math.log(K / F);
+    var strikeIv = Math.max(10, atmIv + (rr25 / 0.30) * moneyness + 18 * moneyness * moneyness);
+    var res = black76(F, K, T, strikeIv / 100, isCall);
+    var premBtc = res.price / F;
+
+    // 25-delta approximate strikes for collar (Long 25d Put + Short 25d Call)
+    var sqrtT = Math.sqrt(T);
+    var kPut25 = F * Math.exp(-0.674 * (atmIv / 100) * sqrtT);
+    var kCall25 = F * Math.exp(0.674 * (atmIv / 100) * sqrtT);
+    var ivPut25 = Math.max(10, atmIv - rr25 / 2 + 2.5);
+    var ivCall25 = Math.max(10, atmIv + rr25 / 2 + 2.5);
+    var put25 = black76(F, kPut25, T, ivPut25 / 100, false).price;
+    var call25 = black76(F, kCall25, T, ivCall25 / 100, true).price;
+    var collarNet = put25 - call25; // negative = net credit!
+
+    document.getElementById('op-prem').textContent = '$' + res.price.toLocaleString('en-US', {maximumFractionDigits:0});
+    document.getElementById('op-prem-btc').textContent = premBtc.toFixed(4) + ' BTC · IV ' + strikeIv.toFixed(1) + '%';
+    document.getElementById('op-delta').textContent = res.delta.toFixed(3);
+    document.getElementById('op-gamma').textContent = 'Γ ' + res.gamma.toExponential(2) + ' / $1';
+    document.getElementById('op-theta').textContent = '-$' + Math.abs(res.theta).toFixed(0) + '/day';
+    document.getElementById('op-vega').textContent = 'Vega $' + res.vega.toFixed(0) + ' / 1% IV';
+
+    var colEl = document.getElementById('op-collar');
+    colEl.textContent = collarNet <= 0 ? '+$' + Math.abs(collarNet).toFixed(0) + ' Credit' : '-$' + collarNet.toFixed(0) + ' Debit';
+    colEl.style.color = collarNet <= 0 ? '#22C55E' : '#FBBF24';
+    document.getElementById('op-rr-label').textContent = 'RR25: ' + (rr25 >= 0 ? '+' : '') + rr25 + '% (' + (rr25 > 0 ? 'Call Skew' : rr25 < 0 ? 'Put Skew' : 'Flat') + ')';
+
+    // Draw payoff SVG from 0.6*F to 1.5*F
+    var sMin = F * 0.60, sMax = F * 1.50;
+    var pts = [], yMin = 1e9, yMax = -1e9;
+    for (var i = 0; i <= 45; i++) {
+      var S = sMin + (sMax - sMin) * (i / 45);
+      var val;
+      if (!isInverse) {
+        val = (isCall ? Math.max(0, S - K) : Math.max(0, K - S)) - res.price;
+      } else {
+        val = (isCall ? Math.max(0, (S - K) / S) : Math.max(0, (K - S) / S)) - premBtc;
+      }
+      pts.push({S: S, y: val});
+      if (val < yMin) yMin = val;
+      if (val > yMax) yMax = val;
+    }
+    var pad = (yMax - yMin) * 0.12 || 1;
+    yMin -= pad; yMax += pad;
+    var x0 = 76, x1 = 830, y0 = 24, y1 = 225;
+    function sx(S) { return x0 + ((S - sMin) / (sMax - sMin)) * (x1 - x0); }
+    function sy(v) { return y1 - ((v - yMin) / (yMax - yMin)) * (y1 - y0); }
+    var yZero = sy(0);
+    var poly = pts.map(function(p) { return sx(p.S).toFixed(1) + ',' + sy(p.y).toFixed(1); }).join(' ');
+
+    var svg = '';
+    svg += '<line x1="' + x0 + '" y1="' + yZero.toFixed(1) + '" x2="' + x1 + '" y2="' + yZero.toFixed(1) + '" stroke="#8892A4" stroke-dasharray="4 4"/>';
+    svg += '<line x1="' + sx(K).toFixed(1) + '" y1="' + y0 + '" x2="' + sx(K).toFixed(1) + '" y2="' + y1 + '" stroke="#2A3045" stroke-dasharray="4 4"/>';
+    svg += '<polyline fill="none" stroke="' + (isInverse ? '#F59E0B' : '#22D3EE') + '" stroke-width="3.2" points="' + poly + '"/>';
+    svg += '<text x="' + x0 + '" y="16" fill="#BCC5D6" font-family="monospace" font-size="11.5">EXPIRY P&amp;L (' + (isInverse ? 'INVERSE BTC UNITS — CONCAVE' : 'LINEAR USD UNITS') + ')</text>';
+    svg += '<text x="' + sx(K).toFixed(1) + '" y="248" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11.5">Strike $' + (K/1000).toFixed(0) + 'k</text>';
+    svg += '<text x="' + x0 + '" y="248" fill="#8892A4" font-family="monospace" font-size="11">$' + (sMin/1000).toFixed(0) + 'k</text>';
+    svg += '<text x="' + x1 + '" y="248" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="11">$' + (sMax/1000).toFixed(0) + 'k</text>';
+    svg += '<text x="' + (x0-8) + '" y="' + (yZero+4).toFixed(1) + '" text-anchor="end" fill="#BCC5D6" font-family="monospace" font-size="11">0</text>';
+    document.getElementById('op-svg').innerHTML = svg;
+
+    document.getElementById('op-summary').innerHTML =
+      '<h4>Skew &amp; Collar Readout</h4><p>At <strong>' + dte + ' DTE</strong> with ATM IV <strong>' + atmIv + '%</strong> and <strong>RR25 = ' + (rr25 >= 0 ? '+' : '') + rr25 + '%</strong>, the 25Δ Put (~$' + (kPut25/1000).toFixed(1) + 'k @ ' + ivPut25.toFixed(1) + '% IV) costs <strong>$' + put25.toFixed(0) + '</strong> while the 25Δ Call (~$' + (kCall25/1000).toFixed(1) + 'k @ ' + ivCall25.toFixed(1) + '% IV) pays <strong>$' + call25.toFixed(0) + '</strong>. ' +
+      (collarNet <= 0 ? 'Positive call skew allows a <strong>net-credit zero-cost collar (+$' + Math.abs(collarNet).toFixed(0) + ')</strong>!' : 'Negative put skew makes downside protection cost a net debit of <strong>$' + collarNet.toFixed(0) + '</strong>.') + '</p>';
+  }
+
+  ids.forEach(function(id) {
+    els[id].addEventListener('input', calc);
+    els[id].addEventListener('change', calc);
+  });
+  calc();
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 08: Systematic Bitcoin Strategies — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Vol-targeted trend, carry overlays, realistic fee/slippage/funding modelling, and walk-forward validation.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 08</span>
+  </div>
+  <div class="kicker">Level 10 · Module 08 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 08: <em>Systematic Bitcoin Strategies</em></h1>
+  <p class="lede">Vol-targeted trend, carry overlays, realistic fee/slippage/funding modelling, and walk-forward validation.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 08 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 08: Systematic Bitcoin Strategies</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 08 Video Transcript</summary>
+      <p>Module Eight: Systematic Strategies. Volatility-targeted trend following scales exposure inversely with realised volatility, slashing max drawdowns while capturing right-tail upside. Pairing trend with a conservative CME basis and T-bill carry sleeve smooths choppy months. Never trust a naive backtest: model fees, weekend slippage, and perpetual funding drag, and validate with anchored walk-forward out-of-sample testing.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Architect a volatility-targeted Bitcoin trend-following system (w = TargetVol / σ_20d) that automatically scales down during crashes.</li>
+      <li>Combine uncorrelated Trend, CME Basis Carry, and T-Bill/Cash sleeves into a resilient multi-sleeve portfolio.</li>
+      <li>Model realistic execution friction — maker/taker fees, weekend slippage, and perpetual funding drag — to audit backtests honestly.</li>
+      <li>Validate systematic rules using anchored walk-forward out-of-sample testing and parameter-plateau robustness checks.</li>
+    </ul>
+  </div>
+
+  <h2>1. Volatility-Targeted Trend Following Architecture</h2>
+  <p>Bitcoin's 24/7 schedule and 55–75% baseline annualised volatility break discretionary discipline. Institutional quant desks (CTAs and systematic crypto funds) solve this with <strong>volatility-targeted trend following</strong>. The pipeline has four clean stages:</p>
+  <ol>
+    <li><strong>Trend Signal:</strong> A slow, robust directional filter — such as a 20/55-day Donchian channel breakout or a blended 20/50/100-day exponential moving average — producing a continuous signal <code>s ∈ [0, +1]</code> (long-only) or <code>[-0.5, +1]</code> (long/short).</li>
+    <li><strong>Inverse-Volatility Sizing:</strong> Position weight scales dynamically to a fixed risk budget: <code>w = min(MaxCap, TargetVol / σ_20d)</code>. If target volatility is 20% and Bitcoin's 20-day realised volatility doubles from 40% to 80% during a crash, exposure automatically cuts in half from 50% to 25% — protecting capital before drawdowns compound.</li>
+    <li><strong>Carry Overlay:</strong> Idle cash sits in T-bills (~4.5%) or conservative CME cash-and-carry when 3M basis exceeds 8% annualised.</li>
+    <li><strong>No-Trade Rebalance Buffer:</strong> Only execute a rebalance when target weight drifts more than ±5% from current weight — cutting annual turnover by ~60% with minimal tracking error.</li>
+  </ol>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Four-Stage Systematic Volatility-Targeted Trend & Carry Pipeline with No-Trade Execution Buffer.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Four-Stage Systematic Volatility-Targeted Trend & Carry Pipeline with No-Trade Execution Buffer.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Backtest Reality Check: Fee, Slippage &amp; Funding Drag</h2>
+  <p>Almost every amateur backtest posted online is an illusion because it assumes zero-slippage execution on daily close bars and ignores derivative carrying costs. Consider a high-turnover breakout strategy turning over 250x per year on offshore perpetuals that prints <strong>+42.0% gross CAGR</strong> on paper:</p>
+  <ul>
+    <li><strong>Taker Fees (5 bps × 250x):</strong> −12.6% annualised drag.</li>
+    <li><strong>Slippage (weekend books + volatility spikes):</strong> −10.8% annualised drag.</li>
+    <li><strong>Perpetual Funding Drag (holding longs in bull regimes):</strong> −8.2% annualised drag.</li>
+  </ul>
+  <p>After realistic friction, 75% of the gross return evaporates, leaving just <strong>+10.4% net CAGR</strong> at a fraction of the advertised Sharpe ratio. Institutional quant engineers obsess over lowering turnover, using post-only maker or CME Globex execution, and routing long-term trend exposure via spot/ETF rather than paying +25% APR perpetual funding.</p>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Annualised Friction Waterfall showing how taker fees, slippage, and perpetual funding erase 75% of naive backtest returns.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Annualised Friction Waterfall showing how taker fees, slippage, and perpetual funding erase 75% of naive backtest returns.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. Anchored Walk-Forward Out-of-Sample Validation</h2>
+  <p>Testing 500 indicator combinations on 2018–2026 Bitcoin history guarantees finding a miraculous curve-fitted backtest that fails immediately in live trading. Professional desks enforce <strong>Anchored Walk-Forward Validation</strong>: train parameters strictly on past data (e.g., 2018–2020), lock them, and evaluate strictly out-of-sample (2021), then expand the training window and step forward fold by fold across bull markets, the 2022 bear collapse, and the 2024–2026 ETF era.</p>
+  <p>A rule only graduates to live capital if (1) neighbouring parameters form a broad <strong>parameter plateau</strong> (e.g., 18D, 20D, 22D, and 25D lookbacks all perform similarly), (2) it survives 2020 and 2022 stress windows without breaching drawdown limits, and (3) stitched out-of-sample Sharpe retains at least 60% of in-sample Sharpe after all friction.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="Anchored Walk-Forward Out-of-Sample Validation across four chronological Bitcoin market folds.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> Anchored Walk-Forward Out-of-Sample Validation across four chronological Bitcoin market folds.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Multi-Sleeve Portfolio Blending</h2>
+  <p>No single strategy wins in every regime. Trend following delivers positive right-tail convexity in big directional moves but bleeds slowly during 6-month sideways chop. CME basis carry delivers steady concave yield during bull ranges but shrinks in bear markets. Blending <strong>50% Vol-Targeted Trend + 30% Conservative CME Basis Carry + 20% Liquid Cash/T-Bills</strong> combines sleeves with ~0.15 correlation, lifting portfolio Sharpe while keeping liquid ballast ready for variation margin or crisis opportunities.</p>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="Multi-Sleeve Systematic Bitcoin Portfolio Blending: Trend (50%), CME Carry (30%), and Liquid T-Bill Ballast (20%).">
+    <figcaption>
+      <span><strong>Figure 4:</strong> Multi-Sleeve Systematic Bitcoin Portfolio Blending: Trend (50%), CME Carry (30%), and Liquid T-Bill Ballast (20%).</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> A junior quant presents a 4-hour Bitcoin perpetual breakout strategy with +38% gross CAGR, 1.9 Sharpe, and 320x annual turnover using market orders, optimised on 2023–2025 data. List three fatal flaws you must fix before allocating a single dollar.</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>(1) Unmodelled Friction: At 320x turnover with market orders, taker fees (~16%/yr), weekend slippage (~12%/yr), and bull-market perp funding drag (~8%/yr) will wipe out the entire +38% gross return. (2) Regime Bias: Training exclusively on the 2023–2025 bull/ETF era excludes a major bear market (2022) and liquidity crash (2020). (3) No Walk-Forward OOS Check: You must slow turnover (daily bars + no-trade buffer), switch to spot/CME maker execution, and verify a broad parameter plateau across anchored walk-forward folds including 2020 and 2022.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-07-macro-cross-asset-drivers/lesson.html"><small>← Previous Module</small>Module 07: Macro &amp; Cross-Asset Drivers</a>
+    <a class="next" href="../module-09-ta-urpd-volatility-regimes/lesson.html"><small>Next Module →</small>Module 09: Integrating TA, On-Chain URPD &amp; Volatility Regimes</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

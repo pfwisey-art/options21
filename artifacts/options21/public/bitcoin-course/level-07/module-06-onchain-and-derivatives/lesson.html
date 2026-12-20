@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 06: Combining On-Chain with Derivatives | Options21 Bitcoin Course</title>
+<meta name="description" content="Pairing STH-SOPR, MVRV & URPD with Perpetual Funding Rates, Open Interest, Futures Basis & Options Skew">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Module 06: Combining On-Chain with Derivatives</span>
+  </div>
+  <div class="kicker">Level 7 · Module 06 of 07 · On-Chain Analysis</div>
+  <h1>Module 06: <em>Combining On-Chain with Derivatives</em></h1>
+  <p class="lede">Pairing STH-SOPR, MVRV & URPD with Perpetual Funding Rates, Open Interest, Futures Basis & Options Skew</p>
+
+  <div class="meta">
+    <span class="accent">26 min read</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>7-Slide Deck (PPTX)</span>
+    <span>Narrated Explainer Video</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 06 Narrated Explainer · en-AU-WilliamNeural</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Welcome to Module 6: Combining On-Chain with Derivatives. On-chain metrics excel at mapping macro valuation and cost-basis support, yet they are too slow for short-term tactical entries. Derivatives fill that gap by exposing crowded leverage in real time. In this module, we pair STH-SOPR, MVRV, and URPD levels with perpetual funding rates, BTC-denominated open interest, CME and offshore futures basis, and options 25-delta skew. You will learn to recognise leveraged long squeezes at URPD resistance, distinguish directional ETF buying from delta-neutral cash-and-carry basis arbitrage, and execute a four-regime playbook that aligns structural on-chain value with clean derivatives resets.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Separate slow structural on-chain context from fast tactical derivatives positioning.</li><li>Identify leveraged long squeezes where URPD overhead supply collides with elevated funding and BTC-denominated Open Interest.</li><li>Compute and interpret annualised futures basis (CME vs offshore) and spot-ETF cash-and-carry arbitrage.</li><li>Use options 25-delta skew to confirm on-chain capitulation bottoms and late-cycle euphoria.</li></ul>
+  </section>
+
+  
+<h2>1. Why On-Chain Alone Is Too Slow for Tactical Timing</h2>
+<p>On-chain analysis answers the most important strategic question in Bitcoin: <em>"Where are we in the macro cycle, and where do real holders sit in profit or loss?"</em> Yet because Layer-1 UTXOs move slowly and daily metrics close every 24 hours, on-chain data alone is a blunt instrument for short-term timing. Spot price can easily drop 15% in six hours during a derivatives liquidation cascade while MVRV barely twitches.</p>
+<p>Conversely, traders who watch <em>only</em> perpetual funding rates and Open Interest get chopped to pieces because they lack macro context — shorting every slight positive funding reading during a structural bull markup. Pairing the two layers unlocks genuine analytical edge:</p>
+<figure>
+  <img src="diagrams/diag-01.png" alt="Macro Context (On-Chain) + Tactical Timing (Derivatives) — combining structural cost basis with real-time leverage.">
+  <figcaption>
+    <span><strong>Figure 06.1:</strong> Macro Context (On-Chain) + Tactical Timing (Derivatives) — combining structural cost basis with real-time leverage.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ul>
+  <li><strong>On-Chain Sets Bias &amp; Structural Levels:</strong> MVRV Z-Score, NUPL, STH Realised Price, and URPD tell you whether you are in a value zone, bull markup, or distribution top — and where spot support/resistance walls sit.</li>
+  <li><strong>Derivatives Time Entries &amp; Risk Reduction:</strong> Perpetual funding rates, BTC-denominated Open Interest, CME/offshore futures basis, and Deribit options 25-delta skew tell you when crowded leverage is about to snap.</li>
+</ul>
+
+<h2>2. Spotting Leveraged Long Squeezes at URPD Resistance</h2>
+<p>One of the highest-probability tactical patterns in Bitcoin occurs when spot price rallies into a heavy overhead URPD cluster (where underwater Short-Term Holders are eager to sell at break-even) at the exact moment offshore perpetual traders pile into leveraged longs:</p>
+<figure>
+  <img src="diagrams/diag-02.png" alt="Anatomy of a Leveraged Long Squeeze at URPD Resistance — funding spikes, BTC OI build-up, and liquidation cascades.">
+  <figcaption>
+    <span><strong>Figure 06.2:</strong> Anatomy of a Leveraged Long Squeeze at URPD Resistance — funding spikes, BTC OI build-up, and liquidation cascades.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Watch three specific derivatives gauges when spot approaches a dense URPD wall:</p>
+<ol>
+  <li><strong>Perpetual Funding Rate:</strong> Normal neutral funding on Binance/Bybit/OKX is <code>+0.01% per 8 hours</code> (~10.95% annualised). When funding jumps above <code>+0.05% to +0.10% / 8h</code> (&gt;55%–110% annualised), leveraged longs are paying exorbitant carry to stay open.</li>
+  <li><strong>BTC-Denominated Open Interest (OI):</strong> Always measure Open Interest in <strong>BTC</strong>, never solely in USD! If Bitcoin rises from $50k to $100k, USD Open Interest doubles automatically even if zero new contracts were opened. A sharp surge in <em>BTC OI</em> alongside elevated funding signals fragile, crowded leverage.</li>
+  <li><strong>The Healthy Flush:</strong> When overhead URPD spot sellers stall the rally, a modest 4%–6% dip triggers forced long liquidations, wiping out 15%–25% of BTC OI in hours and resetting funding to 0% or slightly negative. If spot holds above STH Realised Price and <code>STH-SOPR</code> kisses <code>1.00</code> during that flush, the clean trend-continuation entry has arrived.</li>
+</ol>
+
+<h2>3. Annualised Futures Basis &amp; The ETF Cash-and-Carry Trade</h2>
+<p>Dated futures on the CME (institutional) and Deribit/OKX (crypto-native) normally trade at a premium to spot (<strong>contango</strong>). We standardise this premium into an annualised yield called the <strong>Futures Basis</strong>:</p>
+<pre><code>Annualised Basis (%) = ((Futures_Price − Spot_Price) / Spot_Price) × (365 / Days_to_Expiry) × 100
+</code></pre>
+<figure>
+  <img src="diagrams/diag-03.png" alt="Annualised Futures Basis & Cash-and-Carry Arbitrage — separating directional ETF demand from basis trades.">
+  <figcaption>
+    <span><strong>Figure 06.3:</strong> Annualised Futures Basis & Cash-and-Carry Arbitrage — separating directional ETF demand from basis trades.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<div class="worked-check">
+  <h4>Worked Numerical Example: Computing Annualised CME Basis</h4>
+  <p>Suppose Spot BTC is <strong>US$80,000</strong> and the 90-day CME Bitcoin Future trades at <strong>US$83,600</strong>:</p>
+  <p><code>Basis = ((83,600 − 80,000) / 80,000) × (365 / 90) × 100 = 0.045 × 4.0556 × 100 = <strong>+18.25% annualised</strong></code>.</p>
+  <p>If US Treasury bills yield ~4.5%, a hedge fund can buy $10M of a spot Bitcoin ETF (or spot BTC) and simultaneously short $10M of 90-day CME futures, locking in a <strong>delta-neutral ~13.7% excess yield</strong> with zero directional Bitcoin price exposure! Therefore, seeing "+$500M Spot ETF Inflows" on the same day CME Leveraged Funds add "+$500M net shorts" is <em>arbitrage</em>, not necessarily $500M of directional bullish conviction.</p>
+</div>
+
+<h2>4. Options 25-Delta Skew &amp; The 4-Regime Playbook</h2>
+<p>Options markets on Deribit and CME add a fourth dimension: <strong>25-Delta Skew</strong> (<code>IV_25d_Put − IV_25d_Call</code>). When traders panic and bid up downside protection, Put IV far exceeds Call IV (deeply positive Put Skew). During parabolic blow-off tops, speculators pay huge premiums for upside out-of-the-money calls (strongly negative skew / extreme Call Skew).</p>
+<figure>
+  <img src="diagrams/diag-04.png" alt="4-Regime On-Chain + Derivatives Confluence Playbook — Generational Bottom, Bull Dip, Local Top, and Macro Top.">
+  <figcaption>
+    <span><strong>Figure 06.4:</strong> 4-Regime On-Chain + Derivatives Confluence Playbook — Generational Bottom, Bull Dip, Local Top, and Macro Top.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<blockquote class="callout ex">
+  <p><strong>Putting It All Together:</strong> Never chase a breakout when MVRV is stretched, spot is sitting under a thick URPD resistance band, funding exceeds +0.05%/8h, and 25-delta Call Skew is euphoric. Wait for the leverage flush back toward STH Realised Price where funding neutralises and weak longs have already been liquidated.</p>
+</blockquote>
+
+<div class="worked-check">
+  <h4>Self-Check Question</h4>
+  <p>Why must an analyst track Open Interest in BTC terms rather than USD terms when diagnosing leverage build-up during a bull rally?</p>
+  <details class="check-ans">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <p>Because USD Open Interest equals <code>BTC_OI × Spot_Price</code>. When Bitcoin doubles in price, USD Open Interest doubles mechanically even if the number of open BTC contracts did not increase at all. Tracking BTC-denominated OI isolates true new leverage entering the system.</p>
+  </details>
+</div>
+
+
+  <h2>Module 06 Resources &amp; Downloads</h2>
+  <div class="resources">
+    <a href="slides.pptx" download><small>PowerPoint Deck · 7 Slides + Notes</small><strong>Download Module 06 slides.pptx</strong></a>
+    <a href="../index.html#metrics"><small>Master Reference</small><strong>21-Metric On-Chain Reference Table</strong></a>
+    <a href="../cards/index.html"><small>10-Point Deep Dives</small><strong>Explore All 12 Topic Cards</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Interactive Lab</small><strong>Launch 10-Metric Cycle Dashboard</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a href="../module-05-entity-adjusted-data/lesson.html"><small>← Previous</small><strong>Module 05: Entity-Adjusted Data</strong></a>
+    <a class="next" href="../module-07-limits-and-pitfalls/lesson.html"><small>Next →</small><strong>Module 07: Limits and Pitfalls of On-Chain Analysis</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

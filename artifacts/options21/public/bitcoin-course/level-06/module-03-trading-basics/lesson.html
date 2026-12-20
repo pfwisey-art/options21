@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 03: Trading Basics &amp; Market Microstructure — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html" class="active">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Module 03</div>
+<div class="kicker">Level 6 · Module 03 · Market Microstructure &amp; Order Execution</div>
+<h1>Trading Basics &amp; <em>Market Microstructure</em></h1>
+<p class="lede">Professional execution starts with understanding how a Limit Order Book matches buyers and sellers, how order types determine your fee tier and slippage, why multi-cycle Bitcoin charts demand logarithmic scaling, and how CME's 49-hour weekend closure shapes Monday price action.</p>
+<div class="meta">
+  <span class="accent">7 Modules · Module 03</span>
+  <span>Reading Time: 16 min</span>
+  <span>Microstructure: LOB · Post-Only · Log Charts · CME Gaps</span>
+</div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Interpret Limit Order Book (LOB) depth, bid-ask spread, and calculate exact weighted-average slippage on a market sweep.</li>
+    <li>Select between Limit (Post-Only), Market, Stop-Limit, and IOC/FOK orders to capture maker fee tiers.</li>
+    <li>Explain why logarithmic price scales prevent structural distortion on multi-year Bitcoin charts.</li>
+    <li>Analyse 24/7 global spot Bitcoin trading versus CME futures 49-hour weekend gap dynamics.</li>
+  </ul>
+</div>
+
+<section class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap">
+    <span><strong>Narrated Explainer:</strong> Trading Basics and Market Microstructure (720p · en-AU-WilliamNeural)</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read Video Transcript</summary>
+    <p>Module 3 unpacks Bitcoin market microstructure: reading Limit Order Book depth and calculating market-order slippage, choosing Post-Only Limit orders to capture maker fee tiers, using logarithmic scales on multi-cycle Bitcoin charts, and understanding 24/7 spot trading versus weekend CME futures gaps.</p>
+  </details>
+</section>
+<h2>1. Limit Order Book (LOB) Depth, Spread &amp; Slippage</h2>
+<p>Every spot and derivatives exchange runs a matching engine backed by a <strong>Limit Order Book (LOB)</strong>. Resting buy orders stack on the <strong>bid</strong> side from highest price downward; resting sell orders stack on the <strong>ask</strong> side from lowest price upward. The difference between the Best Ask and Best Bid is the <strong>quoted spread</strong>.</p>
+<p>Quoted spread only applies to small orders that fit inside the top price level. A larger <strong>market order</strong> "sweeps" through multiple resting levels, resulting in <strong>slippage</strong> — the gap between your expected midpoint price and your actual volume-weighted average fill. On thinner AUD/BTC pairs during quiet Asian/Australian morning hours, sweeping 5 BTC with a market order can easily cost 20–40 basis points in avoidable slippage before trading fees are even added.</p>
+
+<figure>
+  <img src="diagrams/diag-01.png" alt="Limit Order Book (LOB) Depth Chart, Bid-Ask Spread & Weighted-Average Slippage on a 5 BTC Market Sweep.">
+  <figcaption>
+    <span><strong>Figure 1:</strong> Limit Order Book (LOB) Depth Chart, Bid-Ask Spread & Weighted-Average Slippage on a 5 BTC Market Sweep.</span>
+    <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>2. Order Types &amp; Maker/Taker Fee Tiers</h2>
+<p>Exchanges reward traders who <em>add</em> resting liquidity to the book (<strong>Makers</strong>) with substantially lower fees than traders who <em>remove</em> liquidity immediately (<strong>Takers</strong>). On many venues, maker fees are 30%–70% cheaper than taker fees, and institutional volume tiers can even reach 0.00% or negative maker rebates.</p>
+<ul>
+  <li><strong>Limit Order (Post-Only):</strong> Rests on the book at your chosen price. The <em>Post-Only</em> flag instructs the matching engine to cancel the order rather than execute immediately if it would accidentally cross the spread — guaranteeing you pay the lower maker fee.</li>
+  <li><strong>Market Order:</strong> Guarantees immediate fill at whatever liquidity is available. Use only for urgent risk reduction on deep books.</li>
+  <li><strong>Stop-Limit Order:</strong> Sits dormant until a trigger (stop) price is touched, then posts a limit order. Protects against wild liquidation wicks, though a fast crash can gap past your limit price and leave you unfilled.</li>
+  <li><strong>IOC (Immediate-or-Cancel) &amp; FOK (Fill-or-Kill):</strong> Caps your maximum sweep price on an aggressive order without leaving an unintended resting order behind.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/diag-02.png" alt="Order Type Execution Matrix & Maker/Taker Fee Tier Impact on A$500,000 Annual Trading Volume.">
+  <figcaption>
+    <span><strong>Figure 2:</strong> Order Type Execution Matrix & Maker/Taker Fee Tier Impact on A$500,000 Annual Trading Volume.</span>
+    <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>3. Linear vs Logarithmic Chart Scaling</h2>
+<p>Because Bitcoin has appreciated across multiple orders of magnitude — from $10 to $1,000 to $100,000+ — viewing multi-year charts on a <strong>linear scale</strong> compresses every earlier cycle into a flat line at the bottom of the screen. On a <strong>logarithmic (log) scale</strong>, equal vertical distances represent equal <em>percentage</em> changes: a 10× move from $1,000 to $10,000 has the exact same visual height as $10,000 to $100,000, and a -75% bear-market drawdown looks structurally identical across cycles.</p>
+
+<figure>
+  <img src="diagrams/diag-03.png" alt="Linear vs Logarithmic Price Scale on Multi-Cycle Bitcoin Charts: Preserving True Percentage Proportion.">
+  <figcaption>
+    <span><strong>Figure 3:</strong> Linear vs Logarithmic Price Scale on Multi-Cycle Bitcoin Charts: Preserving True Percentage Proportion.</span>
+    <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>4. 24/7 Spot Bitcoin vs CME Weekend Gap Dynamics</h2>
+<p>Global Bitcoin spot and offshore derivatives markets trade <strong>24 hours a day, 7 days a week, 365 days a year</strong>. Traditional regulated venues — CME Bitcoin Futures and US/ASX Spot Bitcoin ETFs — close on Friday afternoon (CME closes Friday 16:00 Chicago time / Saturday 06:00 AWST) and reopen Sunday 17:00 CT (Monday 07:00 AWST). When macro news breaks on Saturday, spot Bitcoin reprices immediately while CME is shut, creating a visible <strong>CME weekend gap</strong> on Monday morning's futures chart.</p>
+<p>Retail folklore claims "CME gaps always fill." In reality, many gaps close simply because Bitcoin's high daily volatility frequently revisits prices within a few percent of Friday's close; strong trend-initiation gaps in bull markets have remained unfilled for years. Treat weekend gaps as structural liquidity events — not mechanical trade signals.</p>
+
+<figure>
+  <img src="diagrams/diag-04.png" alt="24/7 Spot Bitcoin vs CME Futures 49-Hour Weekend Gap Dynamics (AWST & Chicago Time).">
+  <figcaption>
+    <span><strong>Figure 4:</strong> 24/7 Spot Bitcoin vs CME Futures 49-Hour Weekend Gap Dynamics (AWST & Chicago Time).</span>
+    <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<div class="resources">
+  <a href="../cards/04-order-book-maker-taker.html"><small>Topic Card 04</small>Order Book &amp; Maker/Taker Execution →</a>
+  <a href="../cards/05-cme-bitcoin-micro-futures.html"><small>Topic Card 05</small>CME Bitcoin &amp; Micro Futures →</a>
+  <a href="slides.pptx" download><small>Slide Deck</small>Download Module 03 Slides (.pptx)</a>
+</div>
+<nav class="pager" aria-label="Module Navigation"><a href="../module-02-exchange-hygiene-por/lesson.html"><small>Previous Module</small>Module 02: Exchange Hygiene & Proof of Reserves</a><a class="next" href="../module-04-futures-perpetuals/lesson.html"><small>Next Module</small>Module 04: Futures & Perpetual Swaps →</a></nav>
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 06: Spot Bitcoin ETFs (US &amp; Australian) — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html" class="active">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Module 06</div>
+<div class="kicker">Level 6 · Module 06 · Exchange-Traded Wrappers (US &amp; Australia)</div>
+<h1>Spot Bitcoin <em>ETFs</em></h1>
+<p class="lede">Regulated Spot Bitcoin ETFs in the United States (IBIT, FBTC) and Australia (ASX-listed VBTC and Cboe AU-listed EBTC) brought institutional-grade Bitcoin price exposure into ordinary CHESS brokerage accounts and SMSFs. Here is how they work mechanically, what they cost over a decade, and where self-custody still wins.</p>
+<div class="meta">
+  <span class="accent">7 Modules · Module 06</span>
+  <span>Reading Time: 15 min</span>
+  <span>ETFs: IBIT · FBTC · VBTC · EBTC · SMSF</span>
+</div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Trace the primary-market creation and redemption mechanism that keeps Spot ETFs tightly anchored to NAV.</li>
+    <li>Compare US Spot ETFs (IBIT, FBTC) against Australian ASX/Cboe AU Spot ETFs (VBTC, EBTC).</li>
+    <li>Quantify how annual Management Expense Ratios (MERs) and tracking error compound over 1-, 5-, and 10-year holds.</li>
+    <li>Apply a structured decision matrix to choose between self-custody spot Bitcoin and an ETF wrapper.</li>
+  </ul>
+</div>
+
+<section class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap">
+    <span><strong>Narrated Explainer:</strong> Spot Bitcoin ETFs (US and Australian) (720p · en-AU-WilliamNeural)</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read Video Transcript</summary>
+    <p>Module 6 examines Spot Bitcoin ETFs in the United States and Australia. We walk through how Authorised Participants keep ETF prices tightly aligned to Net Asset Value, compare IBIT and FBTC against ASX and Cboe Australia funds like VBTC and EBTC, calculate ten-year MER compounding drag, and weigh self-custody against brokerage and SMSF convenience.</p>
+  </details>
+</section>
+<h2>1. Creation, Redemption &amp; Authorised Participants (APs)</h2>
+<p>Unlike legacy closed-end trusts that once traded at wild +30% premiums or -45% discounts to Net Asset Value (NAV), modern <strong>Spot Bitcoin ETFs</strong> use an open-ended creation/redemption pipeline operated by institutional <strong>Authorised Participants (APs)</strong> (market makers such as Jane Street, Virtu, or JPMorgan). When investor buying pushes an ETF above NAV, APs sell ETF shares on the secondary market and deliver cash (or BTC under in-kind models) to the Trust to mint fresh shares, pocketing the tiny arbitrage spread and snapping price back to NAV. Qualified custodians (such as Coinbase Custody or Fidelity Digital Assets) hold the underlying Bitcoin in segregated, audited cold storage.</p>
+
+<figure>
+  <img src="diagrams/diag-01.png" alt="Spot Bitcoin ETF Creation & Redemption Pipeline: Retail Broker -> Authorised Participant -> Trust -> Qualified Custodian.">
+  <figcaption>
+    <span><strong>Figure 1:</strong> Spot Bitcoin ETF Creation & Redemption Pipeline: Retail Broker -> Authorised Participant -> Trust -> Qualified Custodian.</span>
+    <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>2. US Spot ETFs (IBIT, FBTC) vs Australian Spot ETFs (VBTC, EBTC)</h2>
+<p>Australian investors can access Spot Bitcoin ETFs either locally in AUD or internationally in USD via a global brokerage account:</p>
+<ul>
+  <li><strong>US Spot ETFs (e.g., BlackRock IBIT, Fidelity FBTC):</strong> Listed on NASDAQ/NYSE Arca with ultra-low MERs (~0.19%–0.25% p.a.), razor-thin 1–2 bp bid-ask spreads, and even listed US equity options chains (enabling covered calls and collars on IBIT inside traditional brokerages). Australian buyers must handle AUD/USD FX conversion, W-8BEN tax forms, overnight US trading hours, and potential US situs estate-tax considerations above US$60,000 for non-US residents.</li>
+  <li><strong>Australian Spot ETFs (e.g., VanEck VBTC on ASX, Global X 21Shares EBTC on Cboe AU):</strong> Traded in AUD during local ASX/Cboe hours (10:00–16:00 AEST/AEDT), held directly on a CHESS HIN or SMSF wrap, with standard Australian AMMA tax statements and ASIC-regulated PDS/TMD disclosures. Management fees (~0.49%–0.59% p.a., subject to current PDS) are higher than US equivalents, and order books are smaller — always use limit orders.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/diag-02.png" alt="US Spot Bitcoin ETFs (IBIT, FBTC) vs Australian ASX/Cboe AU Spot ETFs (VBTC, EBTC) Structural Comparison.">
+  <figcaption>
+    <span><strong>Figure 2:</strong> US Spot Bitcoin ETFs (IBIT, FBTC) vs Australian ASX/Cboe AU Spot ETFs (VBTC, EBTC) Structural Comparison.</span>
+    <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>3. MER Compounding &amp; Tracking Error</h2>
+<p>An ETF does not invoice you for its annual Management Expense Ratio (MER). Instead, the Trust accrues the fee daily and periodically sells a sliver of Bitcoin to pay the issuer and custodian, gradually reducing the <strong>BTC-per-share ratio</strong>. Over 10 years, a 0.25% MER erodes <strong>2.47%</strong> of your initial Bitcoin exposure (<code>1 - 0.9975¹⁰</code>), while a 0.59% MER erodes <strong>5.75%</strong> (<code>1 - 0.9941¹⁰</code>). Additional tracking error comes from entry/exit spreads, small cash buffers, creation fees, and weekend valuation gaps.</p>
+
+<figure>
+  <img src="diagrams/diag-03.png" alt="MER Compounding & Tracking Error Drag Over 10 Years: Self-Custody vs US ETF vs AU ETF vs Legacy Trust.">
+  <figcaption>
+    <span><strong>Figure 3:</strong> MER Compounding & Tracking Error Drag Over 10 Years: Self-Custody vs US ETF vs AU ETF vs Legacy Trust.</span>
+    <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>4. Self-Custody vs Brokerage / SMSF Convenience</h2>
+<p>A Spot ETF gives you <em>Bitcoin price exposure</em>, not <em>Bitcoin itself</em>. You cannot withdraw coins to a hardware wallet, spend over Lightning, or sell on a Saturday afternoon during a macro shock. Yet for an Australian <strong>Self-Managed Super Fund (SMSF)</strong>, family trust, or investor who refuses seed-phrase operational risk, an ASIC-regulated CHESS-held ETF dramatically simplifies annual audits, investment-strategy compliance, and estate transfer. Many experienced Australians use both: regulated ETFs inside super/SMSFs and self-custody cold storage for personal long-term holdings.</p>
+
+<figure>
+  <img src="diagrams/diag-04.png" alt="Self-Custody Spot Bitcoin vs Regulated Spot ETF Decision Matrix for Australian Investors.">
+  <figcaption>
+    <span><strong>Figure 4:</strong> Self-Custody Spot Bitcoin vs Regulated Spot ETF Decision Matrix for Australian Investors.</span>
+    <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<blockquote class="callout au"><p><strong>Verify Before Investing:</strong> ETF MERs, fee waivers, custodian arrangements, and creation/redemption structures evolve over time. Always read the issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong> before transacting.</p></blockquote>
+
+<div class="resources">
+  <a href="../cards/11-au-spot-bitcoin-etfs.html"><small>Topic Card 11</small>Australian Spot Bitcoin ETFs (VBTC / EBTC) →</a>
+  <a href="../cards/12-us-spot-bitcoin-etfs.html"><small>Topic Card 12</small>US Spot Bitcoin ETFs (IBIT / FBTC) →</a>
+  <a href="slides.pptx" download><small>Slide Deck</small>Download Module 06 Slides (.pptx)</a>
+</div>
+<nav class="pager" aria-label="Module Navigation"><a href="../module-05-bitcoin-options/lesson.html"><small>Previous Module</small>Module 05: Bitcoin Options on Deribit & CME</a><a class="next" href="../module-07-fee-cost-benchmarking/lesson.html"><small>Next Module</small>Module 07: Fee & Cost Benchmarking →</a></nav>
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

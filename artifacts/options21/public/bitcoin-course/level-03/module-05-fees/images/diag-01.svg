@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 5 · FIGURE 5.1</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Weight Units (WU), Virtual Bytes (vB) &amp; the 4 MWU Cap</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Non-witness base bytes cost 4 WU each; SegWit witness bytes cost 1 WU each — the 4x witness discount.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="1184" height="122" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.5"/>
+    <text x="76" y="198" fill="#FBBF24" font-family="monospace" font-size="18" font-weight="700">Weight (WU) = (4 × Base_Bytes) + (1 × Witness_Bytes)</text>
+    <text x="76" y="232" fill="#22D3EE" font-family="monospace" font-size="18" font-weight="700">Virtual Size (vB) = ceil(Weight / 4)   |   Total Fee = vB × sat/vB</text>
+    <text x="76" y="264" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">Consensus Block Limit: 4,000,000 WU (1,000,000 vB) — yields ~1.6–2.4 MB raw blocks on modern SegWit/Taproot traffic.</text>
+  <rect x="48" y="304" width="574" height="286" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="304" width="574" height="6" rx="3" fill="#F59E0B"/>
+  <text x="68" y="342" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Base Data — 4 WU per byte</text>
+  <text x="68" y="370" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">NON-WITNESS FIELDS</text>
+  <text x="68" y="394" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Version, locktime, input/output counts</text>
+  <text x="68" y="418" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Input outpoints (36 B), scriptSig, nSequence</text>
+  <text x="68" y="442" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Output values (8 B) &amp; scriptPubKey (UTXO growth)</text>
+  <text x="68" y="466" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">WORKED P2WPKH 1-IN / 2-OUT</text>
+  <rect x="66" y="474" width="538" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="74" y="490" fill="#FBBF24" font-family="monospace" font-size="12.5">113 base bytes × 4 = 452 WU</text>
+  <rect x="658" y="304" width="574" height="286" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="658" y="304" width="574" height="6" rx="3" fill="#22D3EE"/>
+  <text x="678" y="342" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Witness Data — 1 WU per byte</text>
+  <text x="678" y="370" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">SEGWIT / TAPROOT SIGNATURES (75% OFF)</text>
+  <text x="678" y="394" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 2-byte marker/flag + witness stack items</text>
+  <text x="678" y="418" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• ECDSA / Schnorr sigs, pubkeys, redeem scripts</text>
+  <text x="678" y="442" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Prunable after validation; shrinks UTXO set</text>
+  <text x="678" y="466" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">WORKED P2WPKH 1-IN / 2-OUT</text>
+  <rect x="676" y="474" width="538" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="684" y="490" fill="#FBBF24" font-family="monospace" font-size="12.5">109 witness bytes × 1 = 109 WU</text>
+  <rect x="48" y="608" width="1184" height="48" rx="10" fill="#1C2235" stroke="#22C55E"/><text x="640" y="638" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="15" font-weight="700">TOTAL = 452 + 109 = 561 WU  ->  ceil(561 / 4) = 141 vB  (37.6% smaller than 226 vB Legacy P2PKH)</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

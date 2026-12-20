@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.38"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#goldGrad)"/>
+  <text x="48" y="40" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#22D3EE" letter-spacing="1.5">OPTIONS21 BITCOIN COURSE · LEVEL 5</text>
+  <text x="48" y="76" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#F0F2F8">Nakamoto Consensus: Fork Resolution by Cumulative Work</text>
+  <text x="48" y="104" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#BCC5D6">Competing valid blocks resolve automatically as miners extend the heaviest valid chain</text>
+  <line x1="48" y1="120" x2="1152" y2="120" stroke="#2A3045" stroke-width="1.5"/>
+  
+  <rect x="60" y="300" width="130" height="80" rx="10" fill="#1C2235" stroke="#22D3EE" stroke-width="2"/>
+  <text x="125" y="335" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#F0F2F8">Block N-1</text>
+  <text x="125" y="360" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#22D3EE">Work: W0</text>
+  <line x1="190" y1="340" x2="255" y2="340" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+  <rect x="260" y="300" width="130" height="80" rx="10" fill="#1C2235" stroke="#22D3EE" stroke-width="2"/>
+  <text x="325" y="335" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#F0F2F8">Block N</text>
+  <text x="325" y="360" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#22D3EE">Fork Point</text>
+  <path d="M 390,320 L 475,235" fill="none" stroke="#22C55E" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <rect x="480" y="190" width="150" height="86" rx="10" fill="#10291B" stroke="#22C55E" stroke-width="2.5"/>
+  <text x="555" y="224" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#22C55E">Block N+1a</text>
+  <text x="555" y="248" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#BCC5D6">Miner A (00:00.2s)</text>
+  <line x1="630" y1="233" x2="705" y2="233" stroke="#22C55E" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <rect x="710" y="190" width="150" height="86" rx="10" fill="#10291B" stroke="#22C55E" stroke-width="2.5"/>
+  <text x="785" y="224" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#22C55E">Block N+2a</text>
+  <text x="785" y="248" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#BCC5D6">Next block builds here</text>
+  <line x1="860" y1="233" x2="935" y2="233" stroke="#22C55E" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <rect x="940" y="190" width="200" height="86" rx="10" fill="#10291B" stroke="#FBBF24" stroke-width="2.5"/>
+  <text x="1040" y="224" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#FBBF24">ACTIVE CHAIN</text>
+  <text x="1040" y="248" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="13" fill="#22C55E">Highest cumulative work</text>
+  <path d="M 390,360 L 475,445" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="6,4" marker-end="url(#arrRed)"/>
+  <rect x="480" y="405" width="150" height="86" rx="10" fill="#2B1418" stroke="#EF4444" stroke-width="2" stroke-dasharray="6,4"/>
+  <text x="555" y="439" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="700" fill="#EF4444">Block N+1b</text>
+  <text x="555" y="463" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="12.5" fill="#BCC5D6">Stale / Orphaned</text>
+  <rect x="680" y="400" width="460" height="100" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <text x="704" y="432" font-family="DejaVu Sans Mono, monospace" font-size="14" font-weight="700" fill="#FBBF24">KEY RULE: MOST WORK, NOT MOST BLOCKS</text>
+  <text x="704" y="458" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#BCC5D6">Nodes sum 2^256 / (target + 1) across valid headers.</text>
+  <text x="704" y="482" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#BCC5D6">Txs unique to N+1b return to mempool; coinbase N+1b vanishes.</text>
+  <rect x="60" y="538" width="1080" height="72" rx="10" fill="#161B27" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="84" y="568" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#FBBF24">CONVERGENCE WITHOUT A LEADER:</text>
+  <text x="84" y="593" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#F0F2F8">Temporary 1-block forks occur naturally (~1-2x/month). The very next valid block breaks the tie globally without any central coordinator.</text>
+
+  <text x="48" y="657" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#8892A4">Options21 Bitcoin Course · Level 5: Mining, Consensus &amp; Economics · General information only (AFSL 247412)</text>
+</svg>

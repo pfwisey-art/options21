@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SOPR, CDD & Dormancy Calculator | Level 7 Tools · Options21</title>
+<meta name="description" content="Interactive Bitcoin UTXO transaction-batch calculator computing raw SOPR, aSOPR (<1h excluded), Coin Days Destroyed, ASOL, and Average Dormancy.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="onchain-cycle-dashboard.html">Cycle Dashboard</a>
+    <a href="urpd-cost-basis-explorer.html">URPD Explorer</a>
+    <a href="sopr-cdd-calculator.html">SOPR &amp; CDD</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <span>Tool 03: SOPR, CDD &amp; Dormancy Calculator</span>
+  </div>
+  <div class="kicker">Interactive Tool 03 of 03 · UTXO Spent-Output Lab</div>
+  <h1>SOPR, CDD &amp; <em>Dormancy Calculator</em></h1>
+  <p class="lede">Edit any spent UTXO row below — or load one of three historical Bitcoin presets — to compute Raw SOPR, Adjusted SOPR (excluding &lt;1h outputs), Net Realised P&amp;L, Coin Days Destroyed (CDD), ASOL, and Average Dormancy in real time.</p>
+
+  <div class="btn-row">
+    <button class="btn secondary" type="button" data-batch="pullback">Preset: Bull Pullback Reset</button>
+    <button class="btn secondary" type="button" data-batch="dist">Preset: LTH Distribution Wave</button>
+    <button class="btn secondary" type="button" data-batch="cap">Preset: Capitulation Flush</button>
+    <button class="btn green" type="button" id="addRowBtn">+ Add Spent UTXO Row</button>
+  </div>
+
+  <div class="tool-panel">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Raw SOPR</div><div class="kpi-val" id="cSopr">--</div><div class="kpi-sub">All spent outputs</div></div>
+      <div class="kpi"><div class="kpi-label">aSOPR (&gt; 1 Hour)</div><div class="kpi-val" id="cAsopr">--</div><div class="kpi-sub">Noise-filtered ratio</div></div>
+      <div class="kpi"><div class="kpi-label">Net Realised P&amp;L</div><div class="kpi-val" id="cPnl">--</div><div class="kpi-sub">USD realised in batch</div></div>
+      <div class="kpi"><div class="kpi-label">Coin Days Destroyed</div><div class="kpi-val" id="cCdd">--</div><div class="kpi-sub">Σ (BTC × Days Held)</div></div>
+      <div class="kpi"><div class="kpi-label">Average Dormancy</div><div class="kpi-val" id="cDorm">--</div><div class="kpi-sub">CDD / Total BTC Spent</div></div>
+      <div class="kpi"><div class="kpi-label">ASOL (Mean Age)</div><div class="kpi-val" id="cAsol">--</div><div class="kpi-sub">Unweighted mean days</div></div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>UTXO Label</th>
+          <th>Amount (BTC)</th>
+          <th>Create Price (USD)</th>
+          <th>Spend Price (USD)</th>
+          <th>Age (Days, 0.02 = 30m)</th>
+          <th>Cohort / Filter</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody id="utxoBody"></tbody>
+    </table>
+    <div id="batchVerdict" class="worked-check"></div>
+  </div>
+
+  <nav class="pager">
+    <a href="urpd-cost-basis-explorer.html"><small>← Previous Tool</small><strong>Tool 02: URPD Cost-Basis Explorer</strong></a>
+    <a class="next" href="../assessment/index.html"><small>Next →</small><strong>Level 7 Assessment &amp; Python Project</strong></a>
+  </nav>
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This interactive educational simulator is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and illustrative quantitative modelling only and does not constitute personal financial product advice or a recommendation to buy, sell, or hold Bitcoin.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Interactive Tool · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var presets = {
+    pullback: [
+      { label: "Exchange Hot Relay", btc: 12.0, p0: 75000, p1: 75050, days: 0.02 },
+      { label: "Recent STH Buyer A", btc: 4.5,  p0: 76200, p1: 75050, days: 18 },
+      { label: "Recent STH Buyer B", btc: 6.0,  p0: 72500, p1: 75050, days: 45 },
+      { label: "Mid-Term Holder",    btc: 2.0,  p0: 64000, p1: 75050, days: 130 }
+    ],
+    dist: [
+      { label: "Sub-1h Change Output", btc: 8.0,  p0: 98000, p1: 98100, days: 0.01 },
+      { label: "2022 Cycle LTH Whale", btc: 25.0, p0: 19500, p1: 98100, days: 780 },
+      { label: "2023 LTH Accumulator", btc: 14.0, p0: 31000, p1: 98100, days: 420 },
+      { label: "Momentum STH Trader",  btc: 9.0,  p0: 88000, p1: 98100, days: 22 }
+    ],
+    cap: [
+      { label: "Panic STH Liquidated", btc: 18.0, p0: 68000, p1: 51000, days: 35 },
+      { label: "Late Top Buyer",       btc: 11.0, p0: 73000, p1: 51000, days: 95 },
+      { label: "Stressed Miner Sale",  btc: 6.25, p0: 62000, p1: 51000, days: 60 },
+      { label: "Hot Wallet Relay",     btc: 5.0,  p0: 51000, p1: 51000, days: 0.02 }
+    ]
+  };
+
+  var rows = JSON.parse(JSON.stringify(presets.pullback));
+  var tbody = document.getElementById("utxoBody");
+
+  function drawTable() {
+    tbody.innerHTML = "";
+    rows.forEach(function(r, idx) {
+      var tr = document.createElement("tr");
+      var tag = r.days < (1/24) ? '<span class="pill">Filtered (&lt;1h)</span>' : (r.days >= 155 ? '<span class="pill green">LTH (&ge;155d)</span>' : '<span class="pill gold">STH (&lt;155d)</span>');
+      tr.innerHTML =
+        '<td><input type="text" value="' + r.label + '" data-i="' + idx + '" data-k="label" style="width:170px;background:#1C2235;border:1px solid #2A3045;color:#F0F2F8;padding:6px 8px;border-radius:6px"></td>'
+        + '<td><input type="number" step="0.1" min="0.01" value="' + r.btc + '" data-i="' + idx + '" data-k="btc" style="width:90px;background:#1C2235;border:1px solid #2A3045;color:#F0F2F8;padding:6px 8px;border-radius:6px"></td>'
+        + '<td><input type="number" step="500" min="100" value="' + r.p0 + '" data-i="' + idx + '" data-k="p0" style="width:105px;background:#1C2235;border:1px solid #2A3045;color:#F0F2F8;padding:6px 8px;border-radius:6px"></td>'
+        + '<td><input type="number" step="500" min="100" value="' + r.p1 + '" data-i="' + idx + '" data-k="p1" style="width:105px;background:#1C2235;border:1px solid #2A3045;color:#F0F2F8;padding:6px 8px;border-radius:6px"></td>'
+        + '<td><input type="number" step="1" min="0.01" value="' + r.days + '" data-i="' + idx + '" data-k="days" style="width:95px;background:#1C2235;border:1px solid #2A3045;color:#F0F2F8;padding:6px 8px;border-radius:6px"></td>'
+        + '<td>' + tag + '</td>'
+        + '<td><button type="button" class="btn secondary" data-del="' + idx + '" style="padding:5px 10px;font-size:12px">Remove</button></td>';
+      tbody.appendChild(tr);
+    });
+    tbody.querySelectorAll("input").forEach(function(inp) {
+      inp.addEventListener("input", function() {
+        var i = +inp.getAttribute("data-i"), k = inp.getAttribute("data-k");
+        rows[i][k] = k === "label" ? inp.value : Math.max(0.001, +inp.value || 0.001);
+        calc();
+      });
+    });
+    tbody.querySelectorAll("[data-del]").forEach(function(b) {
+      b.addEventListener("click", function() {
+        if (rows.length > 1) { rows.splice(+b.getAttribute("data-del"), 1); drawTable(); calc(); }
+      });
+    });
+  }
+
+  function calc() {
+    var rawNum = 0, rawDen = 0, adjNum = 0, adjDen = 0, cdd = 0, totBtc = 0, sumAge = 0;
+    rows.forEach(function(r) {
+      var v0 = r.btc * r.p0, v1 = r.btc * r.p1;
+      rawNum += v1; rawDen += v0;
+      if (r.days >= (1 / 24)) { adjNum += v1; adjDen += v0; }
+      cdd += r.btc * r.days;
+      totBtc += r.btc;
+      sumAge += r.days;
+    });
+    var sopr = rawDen > 0 ? rawNum / rawDen : 1;
+    var asopr = adjDen > 0 ? adjNum / adjDen : sopr;
+    var pnl = rawNum - rawDen;
+    var dorm = totBtc > 0 ? cdd / totBtc : 0;
+    var asol = rows.length > 0 ? sumAge / rows.length : 0;
+
+    document.getElementById("cSopr").textContent = sopr.toFixed(3);
+    var eAsopr = document.getElementById("cAsopr");
+    eAsopr.textContent = asopr.toFixed(3);
+    eAsopr.style.color = asopr >= 1.0 ? "#22C55E" : "#EF4444";
+    var ePnl = document.getElementById("cPnl");
+    ePnl.textContent = (pnl >= 0 ? "+$" : "-$") + Math.abs(Math.round(pnl)).toLocaleString();
+    ePnl.style.color = pnl >= 0 ? "#22C55E" : "#EF4444";
+    document.getElementById("cCdd").textContent = Math.round(cdd).toLocaleString();
+    document.getElementById("cDorm").textContent = dorm.toFixed(1) + " d";
+    document.getElementById("cAsol").textContent = asol.toFixed(1) + " d";
+
+    var interp = asopr < 0.98
+      ? "Loss-realisation / capitulation batch: sellers are crystallising net losses below cost basis."
+      : (asopr > 1.25 && dorm > 180
+        ? "Heavy Long-Term Holder distribution: old dormant coins (Dormancy " + dorm.toFixed(0) + "d) are locking in substantial profits."
+        : "Balanced profit/break-even reset: typical of healthy mid-cycle bull pullbacks near SOPR = 1.00.");
+    document.getElementById("batchVerdict").innerHTML = "<h4>Batch Interpretation</h4><p>" + interp + "</p>";
+  }
+
+  document.querySelectorAll("[data-batch]").forEach(function(b) {
+    b.addEventListener("click", function() {
+      rows = JSON.parse(JSON.stringify(presets[b.getAttribute("data-batch")]));
+      drawTable(); calc();
+    });
+  });
+  document.getElementById("addRowBtn").addEventListener("click", function() {
+    rows.push({ label: "Custom UTXO", btc: 3.0, p0: 60000, p1: 75000, days: 90 });
+    drawTable(); calc();
+  });
+
+  drawTable();
+  calc();
+});
+</script>
+</body>
+</html>

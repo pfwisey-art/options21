@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 05: Bitcoin Options on Deribit &amp; CME — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html" class="active">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Module 05</div>
+<div class="kicker">Level 6 · Module 05 · Volatility, Skew &amp; Options Structuring</div>
+<h1>Bitcoin Options on <em>Deribit &amp; CME</em></h1>
+<p class="lede">If you have studied Options21's Exchange-Traded Options (ETO) curriculum (Levels 4–7), you already own 80% of the mental toolkit for Bitcoin options. The remaining 20% is crucial: inverse coin-margined convexity, Black-76 forward pricing, 24/7 European settlement, and Bitcoin's unique call-skew volatility smile.</p>
+<div class="meta">
+  <span class="accent">7 Modules · Module 05</span>
+  <span>Reading Time: 18 min</span>
+  <span>Options: Deribit · CME · Black-76 · 25Δ RR</span>
+</div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Contrast inverse coin-margined BTC options (Deribit) against linear USD-settled options (CME &amp; Deribit USDC).</li>
+    <li>Translate classic ETO strategies (covered calls, cash-secured puts, verticals, calendars, collars) cleanly to Bitcoin.</li>
+    <li>Interpret Bitcoin's volatility smile and 25-delta risk reversal (RR25) across bull call-skew and bear put-skew regimes.</li>
+    <li>Compare Deribit and CME contract specifications, portfolio margin, and Australian access considerations.</li>
+  </ul>
+</div>
+
+<section class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap">
+    <span><strong>Narrated Explainer:</strong> Bitcoin Options on Deribit and CME (720p · en-AU-WilliamNeural)</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read Video Transcript</summary>
+    <p>Module 5 bridges Options21's equity ETO strategies directly into Bitcoin options. We compare Deribit's coin-margined inverse contracts against CME's linear USD-settled options, map covered calls, cash-secured puts, verticals, and collars onto BTC, and show how to read the 25-delta risk reversal and volatility smile.</p>
+  </details>
+</section>
+<h2>1. Inverse Coin-Margined vs Linear USD-Settled Options</h2>
+<p>Traditional equity options (ASX ETOs or US equity options) and <strong>CME Bitcoin Options</strong> are <strong>linear</strong>: you post USD collateral, pay premium in USD, and receive linear USD payoff at expiry (<code>max(0, S - K)</code> for a call). <strong>Deribit's flagship BTC options</strong> are <strong>inverse (coin-margined)</strong>: you post BTC collateral, pay premium in BTC, and settle in BTC:</p>
+<pre><code>Inverse Call Payoff (in BTC) = max(0, (S - K) / S)
+Inverse Put Payoff  (in BTC) = max(0, (K - S) / S)</code></pre>
+<p>Notice the denominator <code>S</code>. For a long inverse call, as BTC surges higher, each dollar of profit buys slightly less BTC, creating a concave BTC payoff curve — though in USD terms your payoff is still linear <code>S - K</code>. Conversely, for a <strong>short inverse put</strong>, if BTC crashes, your option loss grows sharply in BTC terms <em>at the exact same moment</em> your BTC collateral loses USD value. That "double-downside" trap is why experienced traders write cash-secured puts using <strong>USD or USDC linear margin</strong>, reserving BTC inverse margin for covered calls.</p>
+
+<figure>
+  <img src="diagrams/diag-01.png" alt="Inverse (Coin-Margined BTC) vs Linear (USD-Settled CME) Option Payoff Convexity.">
+  <figcaption>
+    <span><strong>Figure 1:</strong> Inverse (Coin-Margined BTC) vs Linear (USD-Settled CME) Option Payoff Convexity.</span>
+    <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>2. Translating ETO Course Strategies (Levels 4–7) to Bitcoin</h2>
+<p>Bitcoin options trade at dramatically higher implied volatility (typically <strong>45%–80% IV</strong>) than blue-chip equities (15%–25% IV), generating rich option premiums — and demanding disciplined risk sizing:</p>
+<ul>
+  <li><strong>Covered Call (Long 1 BTC + Short OTM Call):</strong> Natural fit for coin-margined BTC collateral. Selling a 30-day 20–25Δ call earns substantial BTC yield in sideways/grinding markets, at the cost of capping upside above the strike.</li>
+  <li><strong>Cash-Secured Put (Short OTM Put + USD/USDC Cash):</strong> Paid to set a limit buy below spot. Always hold linear cash/stablecoin collateral — never coin-margined BTC — so a crash does not liquidate your collateral.</li>
+  <li><strong>Vertical Spreads (Bull Call / Bear Put):</strong> Defined-risk directional plays that offset Bitcoin's high IV by selling a further-OTM wing against your long option.</li>
+  <li><strong>Calendar Spreads:</strong> Sell near-dated high-IV theta against a longer-dated option when front-end event volatility (e.g., FOMC, CPI, ETF flows) spikes.</li>
+  <li><strong>Zero-Cost Collar (Long BTC + Long OTM Put + Short OTM Call):</strong> Widely used by Bitcoin treasuries and miners to establish a hard downside floor funded by selling upside call skew.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/diag-02.png" alt="Translating ETO Course Strategies (Levels 4–7) to Bitcoin: Covered Calls, CSPs, Verticals & Collars.">
+  <figcaption>
+    <span><strong>Figure 2:</strong> Translating ETO Course Strategies (Levels 4–7) to Bitcoin: Covered Calls, CSPs, Verticals & Collars.</span>
+    <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>3. The Volatility Smile &amp; 25-Delta Risk Reversal (Skew)</h2>
+<p>Black-76 prices Bitcoin options off the <em>matching dated futures forward price</em> (embedding contango basis), not spot. Plotting implied volatility across strikes produces the <strong>volatility smile</strong>. Traders summarise its tilt with the <strong>25-Delta Risk Reversal (RR25)</strong>:</p>
+<pre><code>25Δ Risk Reversal (RR25) = IV(25Δ OTM Call) − IV(25Δ OTM Put)</code></pre>
+<p>In equity indices (ASX 200, S&amp;P 500), RR25 is almost permanently negative because institutions pay up for crash puts. Bitcoin is different: during bull-market breakouts, traders aggressively bid up OTM calls for convex upside, flipping RR25 strongly <strong>positive (+5 to +12 vol points)</strong>. When call skew is rich, zero-cost collars become extraordinarily favourable — you sell expensive call IV to finance cheaper downside put protection.</p>
+
+<figure>
+  <img src="diagrams/diag-03.png" alt="Bitcoin Volatility Smile & 25-Delta Risk Reversal: Bull Call-Skew vs Fear Put-Skew Regimes.">
+  <figcaption>
+    <span><strong>Figure 3:</strong> Bitcoin Volatility Smile & 25-Delta Risk Reversal: Bull Call-Skew vs Fear Put-Skew Regimes.</span>
+    <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>4. Deribit vs CME Bitcoin Options</h2>
+<p><strong>Deribit</strong> commands ~75–85% of global Bitcoin options open interest, offering 24/7 trading, granular strikes, European cash settlement at 08:00 UTC Fridays, and Portfolio Margin that nets multi-leg risk. <strong>CME Group</strong> offers CFTC-regulated USD-settled options on both Standard (5 BTC) and Micro (0.1 BTC) futures through institutional clearinghouses — trading Monday–Friday with weekend closure.</p>
+
+<figure>
+  <img src="diagrams/diag-04.png" alt="Deribit vs CME Bitcoin Options: Contract Specifications, Margin Models & Access Comparison.">
+  <figcaption>
+    <span><strong>Figure 4:</strong> Deribit vs CME Bitcoin Options: Contract Specifications, Margin Models & Access Comparison.</span>
+    <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<div class="resources">
+  <a href="../tools/btc-options-risk-reversal-lab.html"><small>Interactive Lab</small>BTC Options &amp; 25Δ Risk Reversal Lab →</a>
+  <a href="../cards/08-deribit-inverse-btc-options.html"><small>Topic Card 08</small>Deribit Inverse BTC Options →</a>
+  <a href="../cards/09-25-delta-risk-reversal-skew.html"><small>Topic Card 09</small>25Δ Risk Reversal &amp; Vol Skew →</a>
+  <a href="../cards/10-translating-eto-strategies-btc.html"><small>Topic Card 10</small>Translating ETO Strategies to BTC →</a>
+  <a href="slides.pptx" download><small>Slide Deck</small>Download Module 05 Slides (.pptx)</a>
+</div>
+<nav class="pager" aria-label="Module Navigation"><a href="../module-04-futures-perpetuals/lesson.html"><small>Previous Module</small>Module 04: Futures & Perpetual Swaps</a><a class="next" href="../module-06-spot-bitcoin-etfs/lesson.html"><small>Next Module</small>Module 06: Spot Bitcoin ETFs (US & Australian) →</a></nav>
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

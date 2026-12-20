@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 8 · FIGURE 8.2</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Soft-Fork Activation State Machine (BIP 9 / BIP 8)</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Deployments transition across 2,016-block difficulty retarget windows (~2 weeks each).</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#8892A4" stroke-width="1.8"/>
+  <circle cx="74" cy="223" r="14" fill="#8892A4"/>
+  <text x="74" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">1</text>
+  <text x="96" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">DEFINED</text>
+  <text x="64" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">BIP coded &amp; merged</text>
+  <text x="64" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Waiting for start</text>
+  <text x="64" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">height / MTP window</text>
+  <text x="64" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">No signalling yet</text>
+  <line x1="328" y1="305" x2="346" y2="305" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="350" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/>
+  <circle cx="376" cy="223" r="14" fill="#F59E0B"/>
+  <text x="376" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">2</text>
+  <text x="398" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">STARTED</text>
+  <text x="366" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Miners set version bit</text>
+  <text x="366" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">in block headers</text>
+  <text x="366" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Threshold: 90%–95%</text>
+  <text x="366" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">in a 2,016-block period</text>
+  <line x1="630" y1="305" x2="648" y2="305" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="652" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/>
+  <circle cx="678" cy="223" r="14" fill="#22D3EE"/>
+  <text x="678" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">3</text>
+  <text x="700" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">LOCKED_IN</text>
+  <text x="668" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Threshold met!</text>
+  <text x="668" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Grace period for</text>
+  <text x="668" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">remaining nodes to</text>
+  <text x="668" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">upgrade smoothly</text>
+  <line x1="932" y1="305" x2="950" y2="305" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="954" y="195" width="278" height="220" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/>
+  <circle cx="980" cy="223" r="14" fill="#22C55E"/>
+  <text x="980" y="228" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">4</text>
+  <text x="1002" y="228" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">ACTIVE</text>
+  <text x="970" y="259" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Consensus rules live!</text>
+  <text x="970" y="280" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Invalid blocks rejected</text>
+  <text x="970" y="301" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">New script/opcode</text>
+  <text x="970" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">ready for wallets</text>
+  <rect x="48" y="455" width="574" height="185" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="455" width="574" height="6" rx="3" fill="#22D3EE"/>
+  <text x="68" y="493" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">If Timeout Arrives Without Signalling: LOT=false</text>
+  <text x="68" y="521" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">BIP 9 / SPEEDY TRIAL / BIP 8 (LOT=false)</text>
+  <text x="68" y="545" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• State moves cleanly to FAILED — no chain split</text>
+  <text x="68" y="569" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Community revises proposal or activation params</text>
+  <rect x="658" y="455" width="574" height="185" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="658" y="455" width="574" height="6" rx="3" fill="#F59E0B"/>
+  <text x="678" y="493" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">If Timeout Arrives Without Signalling: LOT=true</text>
+  <text x="678" y="521" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">BIP 8 (LOT=true) / BIP 148 UASF</text>
+  <text x="678" y="545" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Nodes reject non-signalling blocks in final window</text>
+  <text x="678" y="569" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Forces LOCKED_IN if economic majority backs upgrade</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

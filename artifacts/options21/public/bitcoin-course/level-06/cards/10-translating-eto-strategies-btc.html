@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic Card 10: Translating ETO Income Strategies to BTC — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html" class="active">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / <a href="index.html">Topic Cards</a> / Card 10</div>
+<div class="kicker">Level 6 · 10-Point Topic Card 10 · Options &amp; Volatility</div>
+<h1>Translating ETO Income Strategies to BTC</h1>
+<p class="lede">Adapting Options21 Levels 4–7 equity strategies (covered calls, CSPs, verticals, calendars, collars) to Bitcoin&#x27;s 24/7 high-IV market.</p>
+<div class="meta">
+  <span class="accent">Card 10 of 12</span>
+  <span>All 10 Mandatory Points</span>
+  <span><a href="../module-05-bitcoin-options/lesson.html">Related Module Lesson →</a></span>
+</div>
+<section class="ten-point-grid" aria-label="10-Point Topic Card">
+  
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 01</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">What It Is (One Sentence)</h2>
+          </div>
+          <p>Translating ETO strategies to Bitcoin means mapping proven equity options structures — covered calls, cash-secured puts, vertical spreads, calendars, and collars — onto Deribit, CME, or US IBIT options while adjusting for 50–80% IV and European cash settlement.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 02</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Why It Exists</h2>
+          </div>
+          <p>It exists because Options21 students already understand Greeks, theta decay, and defined-risk spreads from equity ETOs, and need a disciplined bridge to apply those exact mechanics to Bitcoin without falling into crypto-specific margin traps.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 03</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">How It Works Mechanically End to End</h2>
+          </div>
+          <p>Choose linear USD/USDC margin for short puts and vertical credit spreads, coin-margined BTC only for covered calls/collars against held BTC, price strikes off the futures forward (Black-76), and size notional to survive 20% weekly spot moves.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 04</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Worked Example with Realistic Market Data</h2>
+          </div>
+          <p>Holding 1.0 BTC at $100,000, selling a 30-day 20Δ Call ($118,000 strike) at 62% IV collects ~0.019 BTC (~$1,900, ~23% annualised yield if uncalled); if BTC stays below $118k, you keep 100% of the premium, while upside above $118k is capped.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 05</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Costs, Fees &amp; Friction</h2>
+          </div>
+          <p>High Bitcoin IV creates rich premiums, but wider spreads (1%–4% on 20–25Δ strikes) and rapid gamma movement mean rolling losing short calls can be expensive if spot gaps +15% over a weekend.</p>
+        </article>
+        <article class="point-box p-red">
+          <div class="point-head">
+            <span class="point-num">Point 06</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Attack Surface, Failure Modes &amp; Recovery</h2>
+          </div>
+          <p>Failure modes include getting &#x27;steamrolled&#x27; on covered calls during parabolic breakouts (opportunity loss), writing short puts with BTC collateral (double downside), and over-leveraging short strangles; mitigate with defined-risk wings and disciplined strike selection.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 07</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Privacy, Surveillance &amp; Chain-Analysis Exposure</h2>
+          </div>
+          <p>Options executed on CME or via IBIT in a regulated brokerage keep full traditional brokerage privacy/reporting with zero on-chain footprint; Deribit carries KYC exchange records.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 08</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Regulatory Status in Australia (+ US Contrast)</h2>
+          </div>
+          <p>In Australia, ASX equity ETOs are ASIC-regulated with standard PDS/TMD frameworks; for Bitcoin, Australian investors can access regulated US IBIT options or CME options via licensed international brokers, whereas offshore crypto venues require checking current ASIC restrictions.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 09</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">When to Use — and When Not To</h2>
+          </div>
+          <p>Use covered calls in range-bound/grinding regimes, cash-secured puts (USD-margined) to accumulate dips, and collars to protect treasury floors; avoid selling naked calls or short strangles into major macro/halving catalysts.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 10</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Required Practice Exercise</h2>
+          </div>
+          <p>Design a 30-day covered call and a 30-day zero-cost collar on 1.0 BTC using the Level 6 BTC Options Lab, noting breakeven, max profit, max loss, and the exact scenario where each strategy outperforms holding unhedged spot.</p>
+        </article>
+</section>
+<nav class="pager" aria-label="Topic Card Navigation"><a href="09-25-delta-risk-reversal-skew.html"><small>Previous Card</small>Card 09: 25-Delta Risk Reversal & Vol Skew</a><a class="next" href="11-au-spot-bitcoin-etfs.html"><small>Next Card</small>Card 11: Australian Spot Bitcoin ETFs (VBTC / EBTC) →</a></nav>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

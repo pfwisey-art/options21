@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 01: How a Wallet Actually Works | Options21 Bitcoin Course</title>
+<meta name="description" content="A Bitcoin wallet never stores coins. It is a cryptographic key manager and transaction signing engine that proves your right to spend Unspent Transaction Outputs (UTXOs) recorded on the global blockchain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="active">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Module 01</nav>
+<div class="kicker">Level 4 · Module 01 of 10 · Est. 1.5 hrs</div>
+<h1>How a Wallet <em>Actually</em> Works</h1>
+<p class="lede">A Bitcoin wallet never stores coins. It is a cryptographic key manager and transaction signing engine that proves your right to spend Unspent Transaction Outputs (UTXOs) recorded on the global blockchain.</p>
+<div class="meta">
+  <span class="gold">Est. Study Time: 1.5 hrs</span>
+  <span class="teal">4 Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable PPTX Slides</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul><li>Distinguish between what lives inside your wallet (private keys, descriptors, signing logic) and what lives on the Bitcoin blockchain (UTXOs and locking scripts).</li><li>Trace deterministic key derivation from master seed through BIP 32, BIP 39, and BIP 44/49/84/86 derivation paths.</li><li>Read and verify a BIP 380 output descriptor including script wrapper, key fingerprint, derivation path, extended public key, and checksum.</li><li>Explain why watch-only wallets allow safe 24/7 monitoring, DCA receiving, and 30 June SMSF audits without ever touching private keys.</li></ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" src="media/captions.vtt" srclang="en-AU" label="English (Australia)">
+  </video>
+  <div class="vcap">
+    <span>Module 01 Narrated Visual Explainer · Voice: en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Welcome to Module One: How a Wallet Actually Works. The single most important mental shift in Bitcoin self-custody is realising that your wallet never holds a single satoshi. Every Bitcoin exists permanently on the public blockchain as an Unspent Transaction Output, or UTXO, locked to a mathematical spending condition. Your wallet is simply a keychain and signing engine holding the private keys that unlock those UTXOs. If you drop your hardware wallet into the Swan River tomorrow, zero Bitcoin is lost — provided you backed up your seed phrase and descriptor. Modern wallets are Hierarchical Deterministic, built on BIP 32 and BIP 39. From one master seed, your wallet deterministically derives an entire tree of accounts, receive addresses, and change addresses using hardened derivation paths like m slash 84 apostrophe slash 0 apostrophe slash 0 apostrophe for Native SegWit bc1q addresses, or m slash 86 apostrophe for Taproot bc1p addresses. Finally, BIP 380 output descriptors bundle your script type, key fingerprint, derivation path, and extended public key into one checksummed string — enabling safe watch-only monitoring and foolproof multisig recovery.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><small>Presentation</small>Module 01 Slide Deck (PPTX + Notes)</a>
+  <a href="../cards/01-single-sig-hot-wallet.html"><small>Topic Card</small>TC-01: Single-Sig Hot Wallet</a><a href="../cards/10-watch-only-wallet-descriptors.html"><small>Topic Card</small>TC-10: Watch-Only & Descriptors</a>
+  <a href="../tools/hd-derivation-explorer.html"><small>Interactive Tool</small>HD Derivation & Descriptor Explorer</a>
+</div>
+
+<h2>1. Key Manager, Not Coin Container</h2>
+<p>The English word <em>wallet</em> is one of Bitcoin's most misleading metaphors. A physical leather wallet holds banknotes; if it burns in a house fire, your purchasing power turns to ash. A Bitcoin wallet holds <strong>no coins at all</strong>. Every bitcoin in circulation exists solely as an entry inside the Unspent Transaction Output (UTXO) set replicated across tens of thousands of validating Bitcoin Core nodes worldwide.</p>
+<p>Each UTXO is locked by a cryptographic puzzle called a <code>scriptPubKey</code> (typically requiring a valid digital signature from a specific public key, or two of three public keys in multisig). Your wallet software or hardware device performs three jobs: it generates and safeguards the private keys capable of solving those puzzles, it monitors the blockchain to find which UTXOs belong to your public keys, and it constructs and signs valid transactions when you wish to spend.</p>
+<blockquote class="callout key"><strong>Mental Model Check:</strong> Think of your Bitcoin wallet as a <strong>keychain + notary stamp</strong>, not a vault. The vault is the global Bitcoin blockchain. Destroying a hardware wallet destroys only one physical copy of the keys — never the UTXOs themselves.</blockquote>
+<p>This distinction immediately clarifies why backing up a <em>wallet file</em> is rarely the right long-term strategy for modern wallets, whereas backing up the <strong>master seed</strong> (and, for multisig, the <strong>output descriptor</strong>) allows you to reconstruct your entire financial history and spending authority on brand-new hardware from a completely different vendor decades from now.</p><figure>
+  <img src="images/m01-d01-keys-not-coins.png" alt="Figure 1.1 — Key Manager vs Coin Container: UTXOs live on the global blockchain; your wallet holds only keys and signing logic.">
+  <figcaption>
+    <span>Figure 1.1 — Key Manager vs Coin Container: UTXOs live on the global blockchain; your wallet holds only keys and signing logic.</span>
+    <span><a href="images/m01-d01-keys-not-coins.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m01-d01-keys-not-coins.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>2. Hierarchical Deterministic (HD) Wallets: BIP 32 &amp; BIP 39</h2>
+<p>In Bitcoin's earliest days (2009–2012), Bitcoin Core generated a pool of 100 unrelated random private keys ("JBOK" — Just a Bunch of Keys). Once you created your 101st address, your old backup became dangerously stale: restoring it would silently omit any funds sent to newer addresses. <strong>BIP 32 (Hierarchical Deterministic Wallets)</strong> solved this permanently in 2012.</p>
+<p>An HD wallet starts from a single root of high-quality randomness (128 or 256 bits of entropy), encoded for humans via <strong>BIP 39</strong> as 12 or 24 mnemonic words. Those words are stretched via 2,048 rounds of <code>PBKDF2-HMAC-SHA512</code> into a 512-bit binary seed, which then produces a <strong>Master Extended Private Key (<code>xprv</code>)</strong> and a 256-bit <strong>Chain Code</strong>.</p>
+<p>From that single root, mathematical child-key derivation (<code>CKD</code>) produces a deterministic tree up to 2<sup>31</sup> branches deep at every level:</p>
+<ul>
+  <li><strong>Hardened derivation (marked with <code>'</code> or <code>h</code>):</strong> Uses the parent <em>private</em> key plus chain code to derive children. Crucial for upper levels (purpose, coin type, account) because leaking an account-level <code>xpub</code> plus a single unhardened child private key can mathematically reveal the parent private key — hardened boundaries act as cryptographic firewalls between accounts.</li>
+  <li><strong>Unhardened derivation (no apostrophe):</strong> Uses only the parent <em>public</em> key (<code>xpub</code>) plus chain code. This is the mathematical magic behind <strong>watch-only wallets</strong>: your internet-connected Sparrow desktop or mobile app can derive millions of fresh receive addresses (<code>/0/0</code>, <code>/0/1</code>, <code>/0/2</code>...) without ever touching a single private key.</li>
+</ul>
+<p>Every HD wallet separates addresses into two internal chains beneath each account: <strong>External / Receive chain (<code>/0/*</code>)</strong> for addresses you hand out to exchanges or counterparties, and <strong>Internal / Change chain (<code>/1/*</code>)</strong> for returning leftover UTXO value back to yourself when spending.</p><figure>
+  <img src="images/m01-d02-hd-key-tree.png" alt="Figure 1.2 — BIP 32/39 Hierarchical Deterministic Key Tree: one backup deterministically derives billions of isolated addresses.">
+  <figcaption>
+    <span>Figure 1.2 — BIP 32/39 Hierarchical Deterministic Key Tree: one backup deterministically derives billions of isolated addresses.</span>
+    <span><a href="images/m01-d02-hd-key-tree.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m01-d02-hd-key-tree.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>3. Derivation Paths: BIP 44, BIP 49, BIP 84, BIP 86 &amp; BIP 48</h2>
+<p>Because BIP 32 allows billions of valid key trees, early wallet vendors risked inventing incompatible paths — meaning your 24-word seed from Wallet A would show a zero balance when imported into Wallet B. The Bitcoin community standardised <strong>purpose-based derivation paths</strong> so any wallet knows exactly where to look:</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Standard</th><th>Derivation Path (Mainnet)</th><th>Script Type</th><th>Address Prefix</th><th>Typical 1-in-2-out Size</th><th>When to Use Today</th></tr></thead>
+  <tbody>
+    <tr><td><strong>BIP 44</strong></td><td><code>m/44'/0'/0'</code></td><td>P2PKH (Legacy)</td><td><code>1...</code></td><td>~226 vB</td><td>Legacy recovery only; highest fees</td></tr>
+    <tr><td><strong>BIP 49</strong></td><td><code>m/49'/0'/0'</code></td><td>P2SH-P2WPKH (Nested SegWit)</td><td><code>3...</code></td><td>~166 vB</td><td>Transitional legacy compatibility</td></tr>
+    <tr><td><strong>BIP 84</strong></td><td><code>m/84'/0'/0'</code></td><td>P2WPKH (Native SegWit)</td><td><code>bc1q...</code></td><td>~141 vB</td><td><strong>Standard default</strong> for single-sig</td></tr>
+    <tr><td><strong>BIP 86</strong></td><td><code>m/86'/0'/0'</code></td><td>P2TR (Taproot)</td><td><code>bc1p...</code></td><td>~154 vB (1-in-2-out)</td><td>Modern single-sig &amp; future MuSig2</td></tr>
+    <tr><td><strong>BIP 48</strong></td><td><code>m/48'/0'/0'/2'</code></td><td>P2WSH (Native SegWit Multisig)</td><td><code>bc1q...</code> (62 chars)</td><td>~262 vB (2-of-3)</td><td><strong>Standard default</strong> for 2-of-3 / 3-of-5</td></tr>
+  </tbody>
+</table></div>
+<p>Notice the second index: <code>0'</code> denotes Bitcoin <strong>Mainnet</strong>, while <code>1'</code> denotes <strong>Testnet / Signet</strong> (producing <code>tb1q...</code> or <code>tb1p...</code> addresses). The third index is the <strong>Account</strong> (<code>0'</code> for Account 0, <code>1'</code> for Account 1). For example, an Australian investor might keep personal savings on <code>m/84'/0'/0'</code> — though for an SMSF or Family Trust, you should ALWAYS use a completely separate seed phrase rather than a separate account index under the same seed, to preserve strict legal separation of assets under SIS Regulation 4.09A.</p>
+<blockquote class="callout au"><strong>Australian SMSF &amp; Tax Segregation Rule:</strong> Never mix personal Bitcoin and SMSF Bitcoin under the same master seed (even on different account paths like <code>0'</code> vs <code>1'</code>). Australian SMSF auditors require unambiguous legal and cryptographic separation of fund assets from personal assets.</blockquote><figure>
+  <img src="images/m01-d03-derivation-paths.png" alt="Figure 1.3 — BIP 44, 49, 84, and 86 derivation paths, script types, address prefixes, and transaction vByte weights.">
+  <figcaption>
+    <span>Figure 1.3 — BIP 44, 49, 84, and 86 derivation paths, script types, address prefixes, and transaction vByte weights.</span>
+    <span><a href="images/m01-d03-derivation-paths.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m01-d03-derivation-paths.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>4. Output Descriptors (BIP 380–386) &amp; Watch-Only Verification</h2>
+<p>Historically, recovering a wallet meant guessing: <em>Was this seed BIP 44, BIP 49, or BIP 84? Was it Account 0 or Account 2? What were the other two xpubs in my 2-of-3 multisig?</em> <strong>Output Descriptors</strong> (introduced in Bitcoin Core and formalised in BIPs 380–386) eliminate every shred of guesswork.</p>
+<p>An output descriptor is a compact, human-readable string that completely specifies how to generate every locking script in a wallet:</p>
+<pre><code>wpkh([73c5da0a/84h/0h/0h]xpub6CatWDiZiodmUeTDp8LT5or8nmbKNcuyvz7WyksVFkKB4RHwCD3XyuvPEbvqAQY3rAPshWcMLoP2fMFMKHPJ4ZeZXYVUhLv1VMrjPC7PW6V/0/*)#8w9x2k3p</code></pre>
+<p>Reading it left to right: <code>wpkh(...)</code> declares Native SegWit Pay-to-Witness-Public-Key-Hash; <code>[73c5da0a/84h/0h/0h]</code> records the 8-hex-character master key fingerprint (the first 4 bytes of HASH160 of the master public key) and exact hardened derivation path; <code>xpub6Cat...</code> supplies the account extended public key; <code>/0/*</code> denotes the receive chain wildcard; and <code>#8w9x2k3p</code> is an 8-character error-detecting BCH checksum.</p>
+<p>Importing this descriptor into Sparrow Wallet or BlueWallet creates a <strong>watch-only wallet</strong>. You can generate fresh receive addresses for weekly Australian exchange DCA withdrawals, monitor incoming confirmations, export CSV tax logs for your ATO CGT return, and prepare unsigned PSBTs — all while your private keys sit offline in a bolted safe. Because descriptors contain only public keys, a watch-only wallet can never sign a spend; however, treat your descriptor as <strong>financially private</strong>, because anyone who obtains it can see every past and future transaction in that wallet.</p><figure>
+  <img src="images/m01-d04-output-descriptor.png" alt="Figure 1.4 — Anatomy of a BIP 380 Output Descriptor removing all recovery ambiguity.">
+  <figcaption>
+    <span>Figure 1.4 — Anatomy of a BIP 380 Output Descriptor removing all recovery ambiguity.</span>
+    <span><a href="images/m01-d04-output-descriptor.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m01-d04-output-descriptor.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+<section class="panel green">
+  <h3>Module 01 Practice Checklist</h3>
+  <ul><li>Open the <strong>HD Derivation Path &amp; Descriptor Explorer</strong> in Level 4 Tools and compare BIP 44, BIP 49, BIP 84, BIP 86, and 2-of-3 BIP 48 descriptors.</li><li>Review <strong>TC-01 (Single-Sig Hot Wallet)</strong> and <strong>TC-10 (Watch-Only Wallet &amp; Descriptors)</strong> in the Topic Card deck.</li><li>In Sparrow Wallet on Signet, create a disposable wallet, inspect its Settings tab to locate the 8-character Master Fingerprint and Derivation Path, and export its Output Descriptor.</li></ul>
+</section>
+
+<div class="pager"><a href="../index.html"><small>Overview</small>Level 4 Home</a><a class="next" href="../module-02-seed-phrases/index.html"><small>Next Module</small>Module 02: Seed Phrases, Passphrases & Shamir Backup</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

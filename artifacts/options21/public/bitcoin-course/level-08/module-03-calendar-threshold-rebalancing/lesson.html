@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 03: Calendar and Threshold Rebalancing | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="Controlling risk drift, harvesting Shannon's rebalancing bonus, and minimising Australian CGT drag across SMSF and personal tax wrappers.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Module 03: Calendar & Threshold Rebalancing</span>
+  </div>
+  <div class="kicker">Level 8: Bitcoin in Investment Portfolios · Module 03 of 10</div>
+  <h1>Module 03: <em>Calendar and Threshold Rebalancing</em></h1>
+  <p class="lede">Controlling risk drift, harvesting Shannon's rebalancing bonus, and minimising Australian CGT drag across SMSF and personal tax wrappers.</p>
+  <div class="meta">
+    <span class="accent">Est. 75–90 mins</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer Video</span>
+    <span>Downloadable Slide Deck</span>
+    <span>Australian &amp; Global Lens</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Compare never rebalancing against quarterly, annual, and ±20%/±25% relative threshold band rebalancing.</li><li>Explain the mathematics of Shannon's Demon and how volatility harvesting boosts compound portfolio returns.</li><li>Quantify Australian CGT drag across SMSF pension (0%), SMSF accumulation (10%/15%), and personal marginal rates (up to 23.5%/47%).</li><li>Implement cash-flow rebalancing and specific parcel selection (&gt;12-month lots) to reduce tax friction.</li></ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 03 Narrated Explainer · 720p H.264/AAC · Australian Voice</span>
+      <a href="slides.pptx" download>Download Slide Deck (slides.pptx)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Transcript</summary>
+      <p>Module Three: Calendar and Threshold Rebalancing. Without a written rebalancing rule, a successful Bitcoin allocation inevitably grows until it hijacks your entire portfolio's risk profile. Compare never rebalancing against annual calendar rebalancing and a relative twenty percent threshold band. Bands keep your five percent target inside a disciplined four-to-six percent corridor, responding only when price action actually warrants a trade. This mechanical buy-low, trim-high loop is known as Shannon's demon—harvesting Bitcoin's extreme volatility into steady compounding alpha while locking gains into defensive AUD assets. In Australia, however, every trim is a capital gains tax event. Inside an SMSF in accumulation phase, discounted CGT is ten percent, and zero percent in pension phase—whereas an individual on the top marginal rate pays twenty-three point five percent after twelve months, or forty-seven percent under twelve months. Use cash-flow rebalancing first, hold lots past the twelve-month CGT discount mark where practical, and prefer wider twenty-five percent bands in high-tax personal accounts. General information only, AFSL 247412.</p>
+    </details>
+  </div>
+
+  
+  <h2>1. Why Unrebalanced Bitcoin Hijacks Your Portfolio</h2>
+  <p>Sizing sets your initial risk budget; <strong>rebalancing enforces it</strong>. Suppose in January 2019 you allocated 5% of a A$500,000 portfolio (A$25,000) to Bitcoin and never rebalanced. By late 2021, Bitcoin's rally would have expanded that 5% sleeve to well over 25%–35% of your total portfolio—transforming a balanced retirement fund into a concentrated crypto bet right before the 2022 -77% bear market. Conversely, disciplined rebalancing systematically trims euphoria and recycles profits into defensive assets, then buys discounted satoshis when sentiment collapses.</p>
+
+  <figure>
+    <img src="diagrams/diag-01.png" alt="Bitcoin weight drift under never rebalanced, annual calendar, and ±20% threshold band rules">
+    <figcaption>
+      <span><strong>Figure 3.1:</strong> Without rebalancing, a 5% Bitcoin sleeve drifts past 35% of portfolio capital during bull cycles. A ±20% relative threshold band keeps weight cleanly inside a 4.0%–6.0% corridor.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg">SVG</a> · <a href="diagrams/diag-01.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Calendar Rebalancing vs Threshold Band Rebalancing</h2>
+  <p>There are two primary rebalancing architectures:</p>
+  <ul>
+    <li><strong>Calendar Rebalancing (Quarterly or Annual):</strong> You reset weights back to target on fixed dates (e.g., 31 March, 30 June, 30 September, 31 December). It is easy to calendarise, but it is blind to market action—sometimes forcing tiny, wasteful trades in flat markets while missing massive intra-quarter +60% rallies that reverse before quarter-end.</li>
+    <li><strong>Threshold Band Rebalancing (±20% or ±25% Relative Bands):</strong> You monitor portfolio weight monthly (or via price alerts) and trade <em>only</em> when Bitcoin breaches a pre-set relative corridor. For a <strong>5.0% target</strong> with a <strong>±20% relative band</strong>, you do nothing while BTC sits between <strong>4.0% and 6.0%</strong>. If BTC rallies to 6.1%, you trim back to 5.0%. If BTC drops to 3.9%, you top up back to 5.0%.</li>
+  </ul>
+  <p>Across volatile assets like Bitcoin, threshold bands consistently outperform rigid calendar schedules because they harvest extreme volatility peaks while avoiding unnecessary churn and transaction friction during quiet periods.</p>
+
+  <h2>3. Shannon's Demon: Turning Volatility into Compounding Alpha</h2>
+  <p>Information theorist Claude Shannon demonstrated a remarkable mathematical phenomenon now called <strong>Shannon's Demon</strong>: if you pair a highly volatile asset (even one with zero net long-term price drift) with a stable cash anchor and rebalance mechanically, the combined portfolio achieves a <em>positive geometric compound return</em>. Consider a simplified example: you hold A$50,000 in cash and A$50,000 in a volatile asset (total A$100,000). The asset doubles to A$100,000 (total A$150,000). You rebalance back to 50/50 (A$75,000 cash, A$75,000 asset). Next period, the asset halves back to its exact starting price—your asset falls to A$37,500, while your cash stays at A$75,000. Total portfolio value is now <strong>A$112,500</strong> (+12.5%) even though the volatile asset finished exactly where it started!</p>
+
+  <figure>
+    <img src="diagrams/diag-02.png" alt="Shannon's Demon mechanical volatility harvesting loop">
+    <figcaption>
+      <span><strong>Figure 3.2:</strong> Shannon's Demon in action: trimming above the upper band and topping up below the lower band mechanically harvests Bitcoin's cycle swings into real portfolio compounding.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg">SVG</a> · <a href="diagrams/diag-02.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Australian CGT Tax Drag: SMSF vs Personal Marginal Rates</h2>
+  <p>In academic backtests, quarterly rebalancing looks free. In Australia, every trim of appreciated Bitcoin (or a Bitcoin ETF) is a <strong>CGT Event A1</strong>. If you rebalance aggressively inside a high-income personal account, capital gains tax can consume more than half of Shannon's rebalancing bonus!</p>
+
+  <figure>
+    <img src="diagrams/diag-03.png" alt="Australian CGT rebalancing drag across SMSF pension, SMSF accumulation, and personal marginal brackets">
+    <figcaption>
+      <span><strong>Figure 3.3:</strong> Illustrative annualised CGT drag by Australian entity and holding period. Wider ±25% threshold bands and cash-flow rebalancing cut tax drag dramatically.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg">SVG</a> · <a href="diagrams/diag-03.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr><th>Australian Entity / Phase</th><th>Held ≤ 12 Months</th><th>Held &gt; 12 Months (CGT Discount)</th><th>Recommended Rebalance Rule</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>SMSF — Retirement Pension Phase</strong> (up to Transfer Balance Cap)</td><td>0%</td><td>0%</td><td>±20% relative bands or quarterly (zero CGT friction)</td></tr>
+      <tr><td><strong>SMSF — Accumulation Phase</strong></td><td>15%</td><td>10% (one-third discount)</td><td>±20% to ±25% bands; prioritise parcels held &gt;12 months</td></tr>
+      <tr><td><strong>Individual — 32% Marginal Rate (incl. Medicare)</strong></td><td>32%</td><td>16% (50% discount)</td><td>±25% bands + cash-flow rebalancing first</td></tr>
+      <tr><td><strong>Individual — 47% Top Marginal Rate (incl. Medicare)</strong></td><td>47%</td><td>23.5% (50% discount)</td><td>Wider ±25%–±30% bands; never trim &lt;12m parcels unless risk-critical</td></tr>
+    </tbody>
+  </table>
+
+  <h2>5. Tax-Aware Rebalancing Tactics for Australian Investors</h2>
+  <p>You can preserve nearly all of the risk-control benefits of rebalancing while slashing CGT drag using three practical rules:</p>
+  <ol>
+    <li><strong>Cash-Flow Rebalancing First:</strong> Before selling a single satoshi, direct new superannuation contributions, salary savings, dividends, and bond interest into whichever sleeve is underweight. Buying underweight assets triggers zero CGT.</li>
+    <li><strong>Specific Parcel Selection (HIFO / &gt;12m Lots):</strong> Under ATO rules, if you maintain accurate parcel records (date, AUD cost base, fees, and quantity per lot), you may select specific parcels when trimming—choosing lots held longer than 12 months with the highest AUD cost base to minimise realised capital gain.</li>
+    <li><strong>Asymmetric Bands in Taxable Accounts:</strong> Allow a slightly wider upper band (e.g., +25% or +30%) so you let winners cross the 12-month CGT discount threshold, while keeping a tighter lower band (-20%) to buy drawdowns tax-free.</li>
+  </ol>
+
+  <figure>
+    <img src="diagrams/diag-04.png" alt="Tax-aware threshold rebalancing decision flowchart for Australian investors">
+    <figcaption>
+      <span><strong>Figure 3.4:</strong> Step-by-step tax-aware threshold rebalancing workflow integrating the Australian 12-month CGT discount and cash-flow redirection.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg">SVG</a> · <a href="diagrams/diag-04.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <div class="worked-check">
+    <h4>Worked Example: ±20% Band Trim on a A$1,000,000 SMSF</h4>
+    <p>Your SMSF (accumulation phase) has a 5.0% Bitcoin target (A$50,000) with ±20% relative bands (4.0%–6.0%). Bitcoin rallies +45% while the rest of the fund is flat. Your BTC sleeve is now A$72,500 out of A$1,022,500 total (<strong>7.09%</strong>), breaching the 6.0% upper band. Target BTC is <code>5% × A$1,022,500 = A$51,125</code>. You trim <strong>A$21,375</strong> from a parcel held &gt;12 months with a cost base of A$14,000, realising a A$7,375 gain. At the SMSF discounted 10% CGT rate, tax payable is just <strong>A$737.50</strong>—locking A$20,637.50 net into your defensive sleeve.</p>
+  </div>
+
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Presentation</small><strong>Download Module 03 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards Hub</strong></a>
+    <a href="../tools/btc-portfolio-backtester.html"><small>Interactive Tool</small><strong>2017–2026 Portfolio Backtester</strong></a>
+    <a href="../tools/position-sizing-kelly-calculator.html"><small>Interactive Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a class="prev" href="../module-02-sizing-frameworks/lesson.html"><small>Previous</small><strong>Module 02: Sizing Frameworks</strong></a>
+    <a class="next" href="../module-04-accumulation-strategies/lesson.html"><small>Next</small><strong>Module 04: Accumulation Strategies</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All content in Level 8 of the Options21 Bitcoin Course is general educational information only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial, legal, superannuation, or tax advice.</p>
+  <p><strong>SMSF &amp; Australian Tax Caution:</strong> Superannuation law (SIS Act 1993 and SIS Regulations 1994), ATO rulings on crypto assets, capital gains tax (CGT) rules, and ASIC product settings change over time. Readers and SMSF trustees must verify current ATO, ASIC, and approved SMSF auditor guidance before establishing, modifying, or auditing any SMSF Bitcoin holding or executing tax-sensitive rebalancing strategies, and should obtain licensed personal advice from a qualified SMSF specialist, registered tax agent, and AFSL-authorised adviser.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: Bitcoin in Investment Portfolios</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

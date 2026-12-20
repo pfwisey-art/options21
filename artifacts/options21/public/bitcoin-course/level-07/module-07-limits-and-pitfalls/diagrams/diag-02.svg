@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="rgba(34,197,94,0.08)"/>
+      <stop offset="100%" stop-color="rgba(34,197,94,0.45)"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(239,68,68,0.45)"/>
+      <stop offset="100%" stop-color="rgba(239,68,68,0.06)"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <!-- Top Header -->
+  <rect x="24" y="24" width="1232" height="86" rx="16" fill="#1C2235"/>
+  <rect x="24" y="94" width="1232" height="16" fill="#1C2235"/>
+  <line x1="24" y1="110" x2="1256" y2="110" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="42" width="6" height="50" rx="3" fill="#F59E0B"/>
+  <text x="68" y="68" fill="#F0F2F8" font-family="DejaVu Serif, Georgia, serif" font-size="27" font-weight="bold">Lightning Network Opacity — What L1 Sees vs What L2 Does</text>
+  <text x="68" y="94" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5">Layer-2 payment channels compress thousands of Bitcoin payments into two on-chain transactions</text>
+  <text x="1228" y="68" text-anchor="end" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="bold">OPTIONS21 · LEVEL 7</text>
+  <text x="1228" y="90" text-anchor="end" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="11">ON-CHAIN ANALYSIS</text>
+  <!-- Body -->
+  <rect x="54.0" y="155" width="273.5" height="310" rx="12" fill="#1C2235" stroke="#F59E0B" stroke-width="1.8"/>
+  <rect x="54.0" y="155" width="273.5" height="6" rx="3" fill="#F59E0B"/>
+  <text x="70.0" y="179" fill="#F59E0B" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold">STEP 1</text>
+  <text x="70.0" y="201" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold">1. Channel Open (L1)</text>
+  <text x="70.0" y="225" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">2-of-2 multisig</text>
+  <text x="70.0" y="245" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">funding tx recorded</text>
+  <text x="70.0" y="265" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">on Layer-1.</text>
+  <text x="70.0" y="285" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Visible to chain</text>
+  <text x="70.0" y="305" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">analysts.</text>
+  <line x1="330.5" y1="310.0" x2="348.5" y2="310.0" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrowGold)"/>
+  <rect x="353.5" y="155" width="273.5" height="310" rx="12" fill="#1C2235" stroke="#A78BFA" stroke-width="1.8"/>
+  <rect x="353.5" y="155" width="273.5" height="6" rx="3" fill="#A78BFA"/>
+  <text x="369.5" y="179" fill="#A78BFA" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold">STEP 2</text>
+  <text x="369.5" y="201" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold">2. Off-Chain Routing</text>
+  <text x="369.5" y="225" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">10,000+ HTLC</text>
+  <text x="369.5" y="245" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">payments routed</text>
+  <text x="369.5" y="265" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">peer-to-peer.</text>
+  <text x="369.5" y="285" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">ZERO L1 footprint;</text>
+  <text x="369.5" y="305" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">onion-encrypted.</text>
+  <line x1="630.0" y1="310.0" x2="648.0" y2="310.0" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrowGold)"/>
+  <rect x="653.0" y="155" width="273.5" height="310" rx="12" fill="#1C2235" stroke="#22D3EE" stroke-width="1.8"/>
+  <rect x="653.0" y="155" width="273.5" height="6" rx="3" fill="#22D3EE"/>
+  <text x="669.0" y="179" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold">STEP 3</text>
+  <text x="669.0" y="201" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold">3. Splicing / Rebalance</text>
+  <text x="669.0" y="225" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Liquidity shifts</text>
+  <text x="669.0" y="245" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">between nodes</text>
+  <text x="669.0" y="265" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">off-chain; public</text>
+  <text x="669.0" y="285" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">capacity != true</text>
+  <text x="669.0" y="305" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">payment velocity.</text>
+  <line x1="929.5" y1="310.0" x2="947.5" y2="310.0" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrowGold)"/>
+  <rect x="952.5" y="155" width="273.5" height="310" rx="12" fill="#1C2235" stroke="#22C55E" stroke-width="1.8"/>
+  <rect x="952.5" y="155" width="273.5" height="6" rx="3" fill="#22C55E"/>
+  <text x="968.5" y="179" fill="#22C55E" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="bold">STEP 4</text>
+  <text x="968.5" y="201" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="bold">4. Channel Close (L1)</text>
+  <text x="968.5" y="225" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Only final net</text>
+  <text x="968.5" y="245" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">balances settle</text>
+  <text x="968.5" y="265" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">back to Layer-1.</text>
+  <text x="968.5" y="285" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">Intermediate hops</text>
+  <text x="968.5" y="305" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13">invisible forever.</text>
+  <rect x="54" y="505" width="1172" height="118" rx="12" fill="#1C2235" stroke="#22D3EE" stroke-width="1.5"/>
+  <rect x="54" y="505" width="8" height="118" rx="4" fill="#22D3EE"/>
+  <text x="80" y="538" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="13" font-weight="bold">IMPLICATION FOR VELOCITY &amp; FEE METRICS</text>
+  <text x="80" y="565" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5">Do not mistake flat Layer-1 transaction counts for stagnant Bitcoin usage: retail commerce migrates to Lightning &amp; eCash.</text>
+  <text x="80" y="587" fill="#F0F2F8" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5">Layer-1 increasingly becomes a high-value settlement rail, making Fee Ratio Multiple (FRM) and USD settlement value more relevant than raw tx count.</text>
+  <!-- Footer -->
+  <line x1="48" y1="654" x2="1232" y2="654" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="678" fill="#8892A4" font-family="DejaVu Sans Mono, monospace" font-size="11.5">Options21 Bitcoin Course · Level 7: On-Chain Analysis</text>
+  <text x="1232" y="678" text-anchor="end" fill="#8892A4" font-family="DejaVu Sans Mono, monospace" font-size="11.5">General Information Only · AFSL 247412</text>
+</svg>

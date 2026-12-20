@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australian SMSF &amp; Personal Bitcoin IPS Builder | Level 8 — Options21</title>
+<meta name="description" content="Generate an exportable Markdown and print-ready Australian SMSF or Personal Bitcoin Investment Policy Statement (IPS) with rebalancing bands, custody controls, and AFSL 247412 disclaimer.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="btc-portfolio-backtester.html">Backtester</a>
+    <a href="position-sizing-kelly-calculator.html">Sizing Calc</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Tool 03: SMSF / Personal IPS Builder</span>
+  </div>
+  <div class="kicker">Interactive Document Builder · Tool 03 of 3</div>
+  <h1>Australian SMSF &amp; Personal <em>Bitcoin IPS Builder</em></h1>
+  <p class="lede">Turn your portfolio rules into a written Ulysses Contract. Configure your entity type, target weight, rebalancing corridor, custody wrapper, liquidity bucket, and audit checklist—then export as Markdown (<code>.md</code>) or print directly to PDF.</p>
+
+  <blockquote class="callout au no-print">
+    <p><strong>General Information Only (AFSL 247412):</strong> This builder generates an educational draft template only. SMSF trustees must have their formal Investment Strategy and Trust Deed reviewed against current ATO, ASIC, and approved SMSF auditor requirements and seek licensed personal advice before adoption.</p>
+  </blockquote>
+
+  <div class="tool-panel no-print">
+    <div class="tool-grid">
+      <div class="field">
+        <label for="ipsEntityName">Fund / Portfolio Name</label>
+        <input id="ipsEntityName" type="text" value="Bayside Family Superannuation Fund">
+      </div>
+      <div class="field">
+        <label for="ipsEntityType">Entity Structure</label>
+        <select id="ipsEntityType">
+          <option value="smsf_accum" selected>Australian SMSF — Accumulation Phase</option>
+          <option value="smsf_pension">Australian SMSF — Retirement Pension Phase</option>
+          <option value="personal">Australian Personal / Family Trust Portfolio</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ipsSize">Total Portfolio Value (AUD)</label>
+        <input id="ipsSize" type="number" min="25000" max="50000000" step="25000" value="1000000">
+      </div>
+      <div class="field">
+        <label for="ipsTarget">Target Bitcoin Weight (%)</label>
+        <input id="ipsTarget" type="number" min="1" max="20" step="0.5" value="5">
+      </div>
+      <div class="field">
+        <label for="ipsBand">Relative Rebalance Band (±%)</label>
+        <select id="ipsBand">
+          <option value="20" selected>±20% Relative Band (e.g. 4.0%–6.0%)</option>
+          <option value="25">±25% Relative Band (e.g. 3.75%–6.25%)</option>
+          <option value="30">±30% Relative Band (High-Tax Personal)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ipsWrapper">Approved Holding Wrapper</label>
+        <select id="ipsWrapper">
+          <option value="au_etf" selected>ASX / Cboe AU Spot ETF (e.g., VBTC / EBTC via CHESS HIN)</option>
+          <option value="direct_multisig">Direct Spot BTC — Dedicated Entity 2-of-3 Hardware Multisig</option>
+          <option value="hybrid">Hybrid (ASX Spot ETF Core + Dedicated Multisig Reserve)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ipsCash">Dedicated AUD Cash / Liquidity Buffer (Months)</label>
+        <input id="ipsCash" type="number" min="6" max="48" step="6" value="24">
+      </div>
+      <div class="field">
+        <label for="ipsHedge">Derivatives &amp; Yield Policy</label>
+        <select id="ipsHedge">
+          <option value="none" selected>Unhedged Spot Only · Strictly Zero CeFi/DeFi Lending</option>
+          <option value="event_collar">Event-Driven Zero-Cost Collar Permitted · Zero Lending</option>
+        </select>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="btnDownloadMd" type="button">Download Markdown (.md)</button>
+      <button class="btn teal" id="btnCopyMd" type="button">Copy to Clipboard</button>
+      <button class="btn secondary" id="btnPrint" type="button">Print / Save PDF</button>
+      <span id="ipsStatus" style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#22C55E;align-self:center"></span>
+    </div>
+  </div>
+
+  <h2>Live Investment Policy Statement Draft</h2>
+  <div class="ips-preview" id="ipsOutput"></div>
+
+  <nav class="pager" aria-label="Tools Navigation">
+    <a class="prev" href="position-sizing-kelly-calculator.html"><small>Previous Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+    <a class="next" href="../assessment/index.html"><small>Next Section</small><strong>Level 8 Assessment &amp; Capstone IPS</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This interactive simulator is provided for general educational illustration only. Modelled 2017–2026 return series and CGT estimates are illustrative and do not represent guaranteed future performance or personal financial, SMSF, or tax advice. Verify current ATO, ASIC, and SMSF auditor guidance and seek licensed personal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8 Interactive Tool 03</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  function generateText() {
+    const name = document.getElementById("ipsEntityName").value.trim() || "Sample Portfolio";
+    const type = document.getElementById("ipsEntityType").value;
+    const size = Math.max(10000, parseFloat(document.getElementById("ipsSize").value) || 1000000);
+    const tgt = Math.max(0.5, parseFloat(document.getElementById("ipsTarget").value) || 5);
+    const band = parseFloat(document.getElementById("ipsBand").value) || 20;
+    const wrap = document.getElementById("ipsWrapper").value;
+    const cashMo = parseInt(document.getElementById("ipsCash").value, 10) || 24;
+    const hedge = document.getElementById("ipsHedge").value;
+
+    const audTgt = Math.round(size * tgt / 100).toLocaleString("en-AU");
+    const audSize = Math.round(size).toLocaleString("en-AU");
+    const lo = (tgt * (1 - band / 100)).toFixed(2);
+    const hi = (tgt * (1 + band / 100)).toFixed(2);
+    const hardCap = Math.min(25, tgt * 1.5).toFixed(1);
+    const crash75 = Math.round((size * tgt / 100) * 0.75).toLocaleString("en-AU");
+    const crashPct = (tgt * 0.75).toFixed(2);
+
+    const entityLabels = {
+      smsf_accum: "Australian Self-Managed Superannuation Fund (Accumulation Phase — 15% tax / 10% CGT >12m)",
+      smsf_pension: "Australian Self-Managed Superannuation Fund (Retirement Pension Phase — 0% tax up to TBC)",
+      personal: "Australian Personal / Family Trust Investment Portfolio"
+    };
+    const wrapLabels = {
+      au_etf: "ASX / Cboe Australia regulated spot Bitcoin ETF (e.g., VBTC or EBTC) held under dedicated entity CHESS HIN",
+      direct_multisig: "Direct Spot Bitcoin held in a dedicated entity-only 2-of-3 hardware multisignature wallet with signed Declaration of Trust",
+      hybrid: "Hybrid structure combining an ASX/Cboe AU spot Bitcoin ETF core sleeve with a dedicated entity multisig reserve"
+    };
+    const hedgeLabels = {
+      none: "Unhedged spot exposure only. Risk is controlled strictly via position sizing and rebalancing. Zero leverage, zero margin borrowing, and strictly ZERO CeFi/DeFi Bitcoin lending or yield accounts.",
+      event_collar: "Normally unhedged spot; short-term (60–180 day) zero-cost collars permitted only ahead of pre-defined liquidity events (subject to trust deed & SIS Reg 13.14 legal verification). Strictly ZERO CeFi/DeFi lending or rehypothecation."
+    };
+
+    const isSmsf = type.startsWith("smsf");
+    const smsfSection = isSmsf ? `
+## 6. Australian SMSF Statutory Governance (SIS Act 1993 / SIS Regs 1994)
+- **Trust Deed Authority:** Trustees confirm the current Trust Deed explicitly permits investment in digital assets / spot Bitcoin ETFs and the approved custody method.
+- **Sole Purpose Test (s62 SIS Act):** The Bitcoin sleeve is held strictly to provide retirement benefits for members (or death benefits to dependants). Zero personal use, personal rewards, or related-party benefit is permitted.
+- **Strict Separation of Assets (SIS Reg 4.09A):** All bank feeds, brokerage HINs, exchange accounts, and hardware wallets are registered exclusively in the corporate trustee's name ATF ${name}. Zero commingling with personal holdings. No prohibited in-specie transfers of personal Bitcoin (s66 SIS Act).
+- **Annual 30 June Valuation & Audit Pack (SIS Reg 8.02B):** Trustees compile objective 30 June AUD closing market valuations, CHESS/UTXO ownership verification, full AUD trade/CGT ledgers, and signed annual investment strategy review minutes for the approved SMSF auditor.
+- **Member Insurance Review:** Trustees have formally considered life, TPD, and income protection insurance for all members as required under SIS Reg 4.09.` : `
+## 6. Australian Tax & Parcel Record-Keeping Protocol
+- **AUD Cost-Base Ledger:** Every purchase, rebalancing trim, brokerage fee, and on-chain network fee is logged in AUD with exact UTC/AEST timestamps.
+- **12-Month CGT Discount Priority:** Upper-band trims prioritise specific parcels held longer than 12 months with the highest AUD cost base (HIFO) to minimise Australian CGT drag.`;
+
+    return `# BITCOIN INVESTMENT POLICY STATEMENT (IPS) — EDUCATIONAL DRAFT
+**Entity:** ${name}
+**Structure:** ${entityLabels[type]}
+**Total Portfolio Value:** A$${audSize}
+**Draft Date:** ${new Date().toISOString().slice(0, 10)}
+
+---
+
+## 1. Purpose & Bitcoin-Only Scope
+This Investment Policy Statement establishes pre-committed, rules-based governance for a disciplined Bitcoin allocation within ${name}. **Bitcoin (BTC) is the sole digital asset authorised under this mandate.** Altcoins, speculative tokens, NFTs, and unsecured DeFi/CeFi yield products are expressly prohibited.
+
+## 2. Strategic Target Allocation & Risk Budget
+- **Target Bitcoin Weight:** ${tgt}% of total portfolio (approx. A$${audTgt})
+- **Permitted Rebalancing Corridor (±${band}% relative):** ${lo}% (Lower Band) to ${hi}% (Upper Band)
+- **Hard Maximum Allocation Ceiling:** ${hardCap}% (mandatory risk-committee trim if breached)
+- **Drawdown Stress-Test Acknowledgement:** Trustees/investors explicitly acknowledge that a historical -75% Bitcoin crash equates to an estimated **-A$${crash75} (-${crashPct}% total portfolio impact)** and confirm this loss is fully survivable without forced liquidation.
+
+## 3. Rebalancing & Cash-Flow Rules
+1. **Review Cadence:** Portfolio weights are reviewed monthly and upon ±20% spot price alerts.
+2. **Inside Corridor (${lo}%–${hi}%):** Take no action (zero unnecessary turnover or CGT).
+3. **Below Lower Band (<${lo}%):** Direct new contributions, dividends, and bond interest into Bitcoin first; if still below target, top up from defensive AUD cash/bonds back to ${tgt}%.
+4. **Above Upper Band (>${hi}%):** Trim back to ${tgt}%, prioritising CGT parcels held >12 months, and route net proceeds into defensive AUD fixed income / cash.
+
+## 4. Approved Custody Wrapper & Counterparty Guardrails
+- **Authorised Vehicle:** ${wrapLabels[wrap]}
+- **Derivatives & Yield Policy:** ${hedgeLabels[hedge]}
+- **Liquidity Bucket:** Maintain at least **${cashMo} months** of anticipated fund expenses / pension withdrawals in liquid AUD cash or short-term deposits to eliminate sequence-of-returns forced selling.
+
+## 5. Behavioural Firewall & Benchmark Measurement
+- **72-Hour Cooling-Off Rule:** Any discretionary change to the target weight outside the rebalancing bands requires a written rationale memo and a mandatory 72-hour cooling-off period before execution.
+- **Pre-Committed Benchmarks (Net Real AUD):**
+  1. Australian CPI + 4.0% p.a. (real purchasing-power hurdle)
+  2. Traditional 60/40 Counterfactual (0% BTC) to verify incremental Sharpe, Sortino & Calmar lift
+  3. Dual return tracking: Time-Weighted Return (TWRR) AND Money-Weighted Return (MWRR / XIRR) post-fee and post-tax.
+${smsfSection}
+
+---
+**GENERAL INFORMATION DISCLAIMER — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):**
+This IPS draft is generated for general educational purposes only and does not constitute personal financial, superannuation, legal, or tax advice. Trustees and investors must verify current ATO, ASIC, and approved SMSF auditor guidance and obtain licensed personal advice before executing or adopting any investment strategy.`;
+  }
+
+  let currentMd = "";
+  function render() {
+    currentMd = generateText();
+    document.getElementById("ipsOutput").textContent = currentMd;
+  }
+
+  ["ipsEntityName","ipsEntityType","ipsSize","ipsTarget","ipsBand","ipsWrapper","ipsCash","ipsHedge"].forEach(id => {
+    document.getElementById(id).addEventListener("input", render);
+    document.getElementById(id).addEventListener("change", render);
+  });
+
+  document.getElementById("btnDownloadMd").addEventListener("click", () => {
+    const blob = new Blob([currentMd], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "bitcoin-investment-policy-statement.md";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    document.getElementById("ipsStatus").textContent = "Downloaded bitcoin-investment-policy-statement.md";
+  });
+
+  document.getElementById("btnCopyMd").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(currentMd);
+      document.getElementById("ipsStatus").textContent = "Copied IPS Markdown to clipboard!";
+    } catch {
+      document.getElementById("ipsStatus").textContent = "Select text below to copy manually.";
+    }
+  });
+
+  document.getElementById("btnPrint").addEventListener("click", () => window.print());
+
+  render();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 08: Systematic Trend &amp; Vol-Targeted Carry — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="A rules-based multi-sleeve Bitcoin portfolio combining inverse-volatility trend following, conservative CME basis/T-bill carry, no-trade rebalance buffers, and walk-forward validation.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-08-systematic-strategies/lesson.html">Module 08</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <a href="index.html">Topic Cards</a> <span>/</span>
+    <span>Card 08</span>
+  </div>
+  <div class="kicker">10-Point Institutional Topic Card · Card 08 of 10 · Systematic & Quant</div>
+  <h1><em>Systematic Trend &amp; Vol-Targeted Carry</em></h1>
+  <div class="meta">
+    <span class="accent">10 Required Points</span>
+    <span>Paired with Module 08</span>
+    <span>AU + US Regulatory Contrast</span>
+  </div>
+
+  <div class="resources">
+    <a href="../module-08-systematic-strategies/lesson.html"><small>Full Lesson</small><strong>Open Module 08 →</strong></a>
+    <a href="index.html"><small>Hub</small><strong>All 10 Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+  </div>
+
+  <div class="tp-grid">
+    <div class="tp-point gold">
+      <div class="tp-num">Point 01 of 10</div>
+      <h3>What It Is (One Sentence)</h3>
+      <p>A rules-based multi-sleeve Bitcoin portfolio combining inverse-volatility trend following, conservative CME basis/T-bill carry, no-trade rebalance buffers, and walk-forward validation.</p>
+    </div>
+    <div class="tp-point ">
+      <div class="tp-num">Point 02 of 10</div>
+      <h3>Why It Exists</h3>
+      <p>Bitcoin's 24/7 60% volatility destroys discretionary consistency; inverse-volatility sizing cuts 75% buy-and-hold drawdowns in half while preserving right-tail upside.</p>
+    </div>
+    <div class="tp-point ">
+      <div class="tp-num">Point 03 of 10</div>
+      <h3>How It Works Mechanically End to End</h3>
+      <p>Daily trend rules (e.g., 20/55D Donchian or EMA blend) output signal s ∈ [0, 1]. Position size scales by w = min(Cap, TargetVol / σ_20d). A ±5% no-trade buffer suppresses churn. Idle cash earns T-bills or ≤1.5x CME basis carry when contango exceeds 8%.</p>
+    </div>
+    <div class="tp-point green">
+      <div class="tp-num">Point 04 of 10</div>
+      <h3>Worked Example with Realistic Institutional Market Data</h3>
+      <p>A naive 250x-turnover perp breakout prints +42.0% gross CAGR, but 5 bps taker fees (-12.6%), weekend slippage (-10.8%), and perp funding (-8.2%) leave only +10.4% net. Switching to daily 20/55D spot/CME trend with a ±5% buffer cuts turnover 65% and lifts OOS net Sharpe from 0.45 to 1.38.</p>
+    </div>
+    <div class="tp-point gold">
+      <div class="tp-num">Point 05 of 10</div>
+      <h3>Costs, Fees & Friction</h3>
+      <p>Spot/CME maker fees (1–10 bps), modest annual turnover (15–35x vs 250x), T-bill/ETF expense drag (~15–25 bps), and quant infrastructure/data feeds ($50–$300/month).</p>
+    </div>
+    <div class="tp-point red">
+      <div class="tp-num">Point 06 of 10</div>
+      <h3>Attack Surface, Failure Modes & Recovery</h3>
+      <p>Failure modes: curve-fitting parameters to a single bull market, omitting funding/slippage in backtests, and whipsaw bleed during extended 6-month sideways chop. Recovery: enforce anchored walk-forward OOS tests across 2020/2022 stress periods, require broad parameter plateaus, and blend a 30% carry sleeve.</p>
+    </div>
+    <div class="tp-point purple">
+      <div class="tp-num">Point 07 of 10</div>
+      <h3>Privacy, Surveillance & Chain-Analysis Exposure</h3>
+      <p>API-automated trading requires exchange KYC and IP whitelisting; API keys must be restricted to trade-only (withdrawals disabled) to protect custody.</p>
+    </div>
+    <div class="tp-point purple">
+      <div class="tp-num">Point 08 of 10</div>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+      <p>Australia: Automated trading on personal/SMSF accounts is legal; high-frequency or systematic revenue-account trading may be assessed by the ATO as carrying on a trading business (ordinary income vs CGT 50% discount — obtain Australian tax advice). Managing third-party money requires an AFSL. US contrast: Managing external futures pools requires CFTC/NFA CTA/CPO registration.</p>
+    </div>
+    <div class="tp-point green">
+      <div class="tp-num">Point 09 of 10</div>
+      <h3>When to Use and When Not To</h3>
+      <p>Use as the core institutional engine for compounding Bitcoin across multi-year cycles with controlled drawdowns. Do not deploy any systematic rule live without realistic fee/slippage/funding modelling and out-of-sample verification.</p>
+    </div>
+    <div class="tp-point gold">
+      <div class="tp-num">Point 10 of 10</div>
+      <h3>Required Practice Exercise</h3>
+      <p>Open the Level 10 Systematic Trend + Vol-Targeting + Carry Simulator, run a 20% target-vol backtest with 2 bps maker vs 8 bps taker + 12% perp funding drag, and document the exact net CAGR and Sharpe impact.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Topic card navigation">
+    <a href="07-global-m2-real-yield-macro-regime.html"><small>← Previous Card</small>Card 07: Global M2 &amp; Real-Yield Macro Regime Model</a>
+    <a class="next" href="09-ta-urpd-volatility-regime-integration.html"><small>Next Card →</small>Card 09: TA + URPD + Volatility Regime Integration</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

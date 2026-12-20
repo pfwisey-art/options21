@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 10: Reading the Tape Across Venues — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Spot vs perp CVD divergence, open interest &amp; liquidation heatmaps, spoofing detection, and session lead-lag.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 10</span>
+  </div>
+  <div class="kicker">Level 10 · Module 10 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 10: <em>Reading the Tape Across Venues</em></h1>
+  <p class="lede">Spot vs perp CVD divergence, open interest &amp; liquidation heatmaps, spoofing detection, and session lead-lag.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 10 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 10: Reading the Tape Across Venues</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 10 Video Transcript</summary>
+      <p>Module Ten: Reading the Tape Across Venues. Comparing spot Cumulative Volume Delta on Coinbase and Kraken against offshore perpetual CVD reveals whether institutions are absorbing panic selling or distributing into a leveraged retail breakout. Combine CVD with open interest and funding, ignore fleeting resting walls in favour of executed iceberg fills, and respect the global session lead-lag clock across Asia, London, and New York.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Read Spot Cumulative Volume Delta (CVD) vs Offshore Perpetual CVD divergences to separate institutional absorption from fragile leveraged pumps.</li>
+      <li>Use the 4-State Price + Open Interest + Funding matrix to distinguish fresh positioning from short squeezes and long liquidation flushes.</li>
+      <li>Interpret liquidation heatmaps accurately and distinguish fleeting offshore order-book spoofing from genuine institutional iceberg absorption.</li>
+      <li>Align execution with the 24-hour global session lead-lag clock across Asia/Perth, London, and New York.</li>
+    </ul>
+  </div>
+
+  <h2>1. Spot CVD vs Perpetual CVD Divergence Playbook</h2>
+  <p><strong>Cumulative Volume Delta (CVD)</strong> tracks the running net balance of aggressive market buys minus aggressive market sells (<code>Σ Buy_Market_Vol − Σ Sell_Market_Vol</code>). Looking at aggregate CVD across all exchanges blurs the signal; the real institutional edge comes from <strong>splitting Spot CVD (Coinbase, Kraken, Bitstamp) from Offshore Perpetual CVD (Binance, Bybit, OKX)</strong>.</p>
+  <ul>
+    <li><strong>Bullish Spot Absorption:</strong> Price drifts lower or holds flat while Offshore Perp CVD dumps hard and Regulated Spot CVD climbs steadily. Panic shorts are hitting the bid on offshore perps while institutional spot buyers quietly absorb every coin on Coinbase — a classic springboard for a violent short squeeze.</li>
+    <li><strong>Fragile Perp-Led Breakout:</strong> Price breaks a local high on surging Offshore Perp CVD while Spot CVD trends down (spot holders selling into strength). Without real fiat demand backing the move, these breakouts routinely fail in a sharp long-liquidation sweep back inside the range.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Spot CVD vs Perpetual CVD Divergence Playbook showing Bullish Spot Absorption vs Fragile Perp-Led Breakouts.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Spot CVD vs Perpetual CVD Divergence Playbook showing Bullish Spot Absorption vs Fragile Perp-Led Breakouts.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. The 4-State Price + Open Interest + Funding Matrix</h2>
+  <p>Open Interest (OI) measures total active futures and perpetual contracts outstanding. Pairing price direction with OI delta and funding gives an unambiguous real-time read of who is trapped:</p>
+  <ul>
+    <li><strong>Price ↑ + OI ↑ + Moderate Funding:</strong> Fresh long build — healthy directional trend continuation.</li>
+    <li><strong>Price ↑ + OI ↓ + Negative Funding:</strong> Short squeeze / forced covering — fast vertical spike that stalls unless spot bids follow through.</li>
+    <li><strong>Price ↓ + OI ↑ + Falling Funding:</strong> Aggressive short build — active downside momentum; do not blindly catch the first knife.</li>
+    <li><strong>Price ↓ + OI ↓↓ (-10% to -25%) + Funding Reset:</strong> Long liquidation flush — excess leverage cleared out, setting up high-value reversal entries at URPD support shelves.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Four-State Price, Open Interest, and Funding Matrix for real-time tape diagnostics.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Four-State Price, Open Interest, and Funding Matrix for real-time tape diagnostics.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. Liquidation Heatmaps &amp; Order-Book Spoofing Detection</h2>
+  <p>Liquidation heatmaps estimate where leveraged stop-outs cluster based on open interest builds and standard 10x–50x margin thresholds. Large institutional desks often allow price to sweep right through a dense $400M–$600M liquidation pocket because forced market orders provide instant counterparty liquidity to fill massive blocks with minimal slippage — after which price snaps back sharply.</p>
+  <p>Never confuse <strong>resting order-book walls</strong> with true institutional intent. On lightly regulated offshore venues, spoofing algorithms routinely flash 200–500 BTC bids or asks 0.3% away from spot and cancel them in under 500 milliseconds the moment price approaches (a practice strictly illegal on CME and ASIC-regulated venues). Genuine institutional absorption looks the exact opposite: an <strong>iceberg order</strong> that shows only 5–10 BTC at top-of-book, yet repeatedly refreshes while hundreds of BTC of aggressive sells print on the executed tape without pushing price lower.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="Liquidation Heatmap Magnet Mechanics and Spotting Offshore Spoofing vs Genuine Institutional Iceberg Absorption.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> Liquidation Heatmap Magnet Mechanics and Spotting Offshore Spoofing vs Genuine Institutional Iceberg Absorption.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Global Session Lead-Lag Clock (Perth AWST Reference)</h2>
+  <p>Price-discovery leadership rotates predictably around the globe every 24 hours. For traders operating from Perth (AWST, UTC+8):</p>
+  <ul>
+    <li><strong>Asia / Perth Session (08:00–16:00 AWST):</strong> Offshore perpetuals (Binance, OKX, Bybit) and Korean spot lead. Watch 08:00 AWST (00:00 UTC) and 16:00 AWST (08:00 UTC) funding timestamps and Deribit's 16:00 AWST options expiry.</li>
+    <li><strong>London Session (16:00–22:00 AWST):</strong> Transition window; European ETPs and London OTC desks come online, frequently sweeping Asia highs or lows ahead of US macro prints (20:30/21:30 AWST).</li>
+    <li><strong>New York Session (21:30–05:00 AWST):</strong> Peak global liquidity. CME futures, Coinbase spot (watch the <strong>Coinbase Premium Index</strong>), and IBIT ETF/options flows lead offshore venues by 50–300 milliseconds on institutional catalysts.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="Global 24-Hour Session Lead-Lag Clock across Asia/Perth, London, and New York.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> Global 24-Hour Session Lead-Lag Clock across Asia/Perth, London, and New York.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> At 22:30 AWST (NY Open), BTC drops -3.2% in 12 minutes into a major URPD support shelf at $91,500. Offshore Perp CVD falls -$380M, aggregate Open Interest drops -13%, funding resets to 0.00%, and Coinbase Spot CVD jumps +$160M as repeated 10 BTC iceberg bids absorb aggressive market sells without ticking below $91,450. What is the tape telling you?</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>Textbook long-liquidation flush met by genuine institutional spot absorption during peak New York liquidity. Excess offshore leverage has just been cleared (-13% OI reset), panic perp sellers are exhausted, and Coinbase institutional buyers are absorbing every market sell at a major URPD cost-basis shelf. This is a high-expectancy long entry with a crisp, tight invalidation just below the $91,450 absorption low.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-09-ta-urpd-volatility-regimes/lesson.html"><small>← Previous Module</small>Module 09: Integrating TA, On-Chain URPD &amp; Volatility Regimes</a>
+    <a class="next" href="../cards/index.html"><small>Next Section →</small>10-Point Topic Cards Hub</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

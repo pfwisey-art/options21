@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 3: Peer-to-Peer Network | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Trace how a brand-new node discovers peers via DNS seeds, propagates transactions and compact blocks via gossip, routes traffic over Tor/I2P, and defends against eclipse attacks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 3</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 3 of 10</div>
+  <h1>Module 3: <em>Peer-to-Peer Network</em></h1>
+  <p class="lede">DNS seeds, gossip protocol, compact blocks (BIP 152), Tor &amp; I2P, and node-level privacy</p>
+  <div class="meta">
+    <span class="accent">Est. 1.2–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Trace peer discovery from hardcoded DNS seeds and fallback seeds through version/verack handshake and addr/addrv2 gossip.</li>
+    <li>Map the core P2P gossip messages (inv, getdata, tx, block, headers) and explain how BIP 152 Compact Blocks cut block relay bandwidth by &gt;95%.</li>
+    <li>Compare Clearnet (IPv4/IPv6), Tor v3 (.onion), I2P, and CJDNS transports for reachability and node privacy.</li>
+    <li>Explain eclipse attacks, transaction-origin spying, and how Bitcoin Core&#x27;s outbound bucketing and Tor mitigate them.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 3: Peer-to-Peer Network</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 3: The Peer-to-Peer Network. Bitcoin has no central directory or master server. When a fresh node boots up for the first time, it queries a small set of community-maintained DNS seeds to obtain an initial list of IP addresses, completes a version and verack handshake on port 8333, and then relies on peer-to-peer addrv2 gossip to maintain its own database of thousands of peers. Transactions spread across the network through an inventory gossip protocol: a node announces a hash with an inv message, peers that do not yet have it reply with getdata, and the full transaction is sent. For newly mined blocks, sending two megabytes of transactions that peers already hold in their mempools would waste bandwidth and slow propagation. BIP 152 Compact Blocks solves this by sending only the eighty-byte block header and six-byte short transaction IDs, allowing peers to reconstruct the full block from their own mempool in milliseconds — cutting block relay bandwidth by over ninety-five percent. Finally, we examine network privacy and resilience: running over Tor v3 and I2P hides your home IP address, while maintaining diverse outbound connections across distinct IP subnets and networks protects your node against eclipse attacks and transaction-origin surveillance.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 3 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Bitcoin's ledger is replicated across tens of thousands of independently operated nodes with no central coordinator. That raises three classic distributed-systems problems: how does a brand-new node find honest peers without a central directory? How do transactions and blocks cross the planet in under a second? And how do you prevent adversaries from isolating your node or linking your transactions to your home IP address?</p>
+
+<h2>3.1 Peer Discovery: DNS Seeds, Handshakes, and <code>peers.dat</code></h2>
+<p>When Bitcoin Core starts with an empty <code>peers.dat</code> file, it bootstraps using <strong>DNS seeds</strong> — special DNS servers operated by long-standing Bitcoin Core developers that crawl the network and return a rotating set of reachable full-node IP addresses. If DNS is blocked or unavailable, Core falls back to a hardcoded list of seed IPs compiled into the release.</p>
+<p>Once your node has candidate addresses, it opens outbound TCP connections (default port <code>8333</code> on mainnet) and runs a four-step handshake:</p>
+<ol>
+  <li><code>version</code>: Both peers exchange protocol version, supported services bitmask (e.g., <code>NODE_NETWORK</code>, <code>NODE_WITNESS</code>, <code>NODE_COMPACT_FILTERS</code>), current chain height, and a random nonce to detect self-connections.</li>
+  <li><code>wtxidrelay</code> / <code>sendaddrv2</code>: Negotiated before <code>verack</code> to enable witness-txid relay (BIP 339) and extended address formats (BIP 155, required for Tor v3 and I2P addresses).</li>
+  <li><code>verack</code>: Both peers acknowledge compatibility and enter normal operation.</li>
+  <li><strong>Ongoing Address Gossip:</strong> Peers exchange <code>addrv2</code> messages announcing reachable nodes. Bitcoin Core stores learned addresses in two hash-bucketed tables (<code>new</code> and <code>tried</code>) saved to <code>peers.dat</code> — on subsequent restarts, your node connects directly to previously reliable peers without touching DNS seeds at all.</li>
+</ol>
+
+<figure>
+  <img src="images/diag-01.png" alt="Peer Discovery and Handshake Sequence">
+  <figcaption><span><strong>Figure 3.1:</strong> Bootstrapping from DNS seeds through version/verack negotiation into Bitcoin Core's tried/new peer buckets.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>3.2 The Gossip Protocol and Compact Blocks (BIP 152)</h2>
+<p>Bitcoin uses a pull-based <strong>gossip (flooding) protocol</strong> so nodes never waste bandwidth pushing data a peer already has:</p>
+<ul>
+  <li><strong>Transaction Relay:</strong> Node A validates a new transaction and sends an <code>inv</code> (inventory) message containing its 32-byte <code>wtxid</code> to peers (with randomized Poisson delays — "trickling" — to obscure origin timing). If Node B does not recognise the hash, it replies with <code>getdata</code>, and Node A sends the full <code>tx</code> message.</li>
+  <li><strong>BIP 152 Compact Block Relay:</strong> Historically, relaying a 1–2 MB block hop-by-hop caused multi-second delays, increasing stale block rates and favouring large mining pools. BIP 152 exploits the fact that well-connected nodes already share ~99% of the same mempool. When a new block arrives, a peer sends a <code>cmpctblock</code> containing the 80-byte header, the coinbase transaction, and <strong>6-byte short transaction IDs</strong> (SipHash-2-4 keyed by header + nonce). Receiving nodes match those short IDs against their local mempool and reconstruct the entire block in milliseconds, requesting only the rare missing transactions via <code>getblocktxn</code> / <code>blocktxn</code>.</li>
+  <li><strong>BIP 324 (v2 P2P Encrypted Transport):</strong> Enabled by default in modern Bitcoin Core releases (v26+), BIP 324 opportunistically encrypts peer-to-peer traffic using Elliptic Curve Diffie-Hellman and ChaCha20-Poly1305. While it does not authenticate peers against active MITM attacks on its own, it eliminates passive ISP traffic sniffing and makes opportunistic BGP/ISP censorship far harder.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-02.png" alt="Transaction Gossip vs BIP 152 Compact Block Relay">
+  <figcaption><span><strong>Figure 3.2:</strong> Side-by-side comparison of standard transaction gossip (inv/getdata/tx) and BIP 152 Compact Block reconstruction.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>3.3 Clearnet, Tor v3, I2P, and CJDNS</h2>
+<p>Bitcoin Core is transport-agnostic and supports four overlay/underlay networks simultaneously:</p>
+
+<table>
+<thead><tr><th>Transport</th><th>Address Format</th><th>Privacy Benefit</th><th>Latency / Trade-off</th></tr></thead>
+<tbody>
+<tr><td><strong>Clearnet (IPv4/IPv6)</strong></td><td><code>203.0.113.10:8333</code></td><td>None — exposes ISP IP</td><td>Lowest latency; highest peer diversity</td></tr>
+<tr><td><strong>Tor v3 (.onion)</strong></td><td>56-char base32 <code>.onion:8333</code></td><td>Hides home IP; bypasses NAT/firewalls</td><td>Higher latency (~200–600 ms); Sybil-cheaper for attackers</td></tr>
+<tr><td><strong>I2P (BIP 155)</strong></td><td><code>.b32.i2p</code> SAM session</td><td>Garlic-routed, peer-to-peer anonymity</td><td>Requires local <code>i2pd</code> router; growing peer set</td></tr>
+<tr><td><strong>CJDNS</strong></td><td><code>fc00::/8</code> IPv6 mesh</td><td>End-to-end encrypted mesh routing</td><td>Smaller peer pool</td></tr>
+</tbody>
+</table>
+
+<p><strong>Best Practice:</strong> If your threat model is hiding your home IP while maintaining strong anti-eclipse resilience, you can run <strong>Tor-only</strong> (<code>onlynet=onion</code>) for maximum IP privacy, OR run <strong>hybrid Clearnet + Tor</strong> (connecting outbound over both while advertising only your <code>.onion</code> address) so an attacker must simultaneously control both IPv4/IPv6 BGP space and Tor onion circuits to partition you.</p>
+
+<figure>
+  <img src="images/diag-03.png" alt="Multi-Network Node Connectivity">
+  <figcaption><span><strong>Figure 3.3:</strong> Multi-network node architecture bridging Clearnet, Tor v3 onion services, and I2P to resist both surveillance and partitioning.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>3.4 Eclipse Attacks, Block-Relay-Only Peers, and Origin Privacy</h2>
+<p>In an <strong>eclipse attack</strong>, an adversary monopolises all of a victim node's incoming and outgoing connections, feeding it a fabricated view of the blockchain (for example, hiding confirmations or enabling a 0-confirmation double-spend against a merchant).</p>
+<p>Bitcoin Core deploys layered defences against eclipse and spy-node attacks:</p>
+<ul>
+  <li><strong>8 Full-Relay + 2 Block-Relay-Only Outbound Peers:</strong> Two of your 10 outbound connections exchange <em>only</em> blocks and headers — never transactions or <code>addr</code> messages. Because they do not participate in transaction gossip, spy nodes cannot easily map your node's topology or identify those secret block anchors.</li>
+  <li><strong>Netgroup Diversity &amp; ASMAP:</strong> Bitcoin Core refuses to make multiple outbound connections to the same <code>/16</code> IPv4 subnet (or same Autonomous System when configured with an <code>asmap</code> file), preventing a single hosting provider from dominating your peer set.</li>
+  <li><strong>Anchor Connections on Restart:</strong> On clean shutdown, Bitcoin Core saves its two block-relay-only peers to <code>anchors.dat</code> and reconnects to them immediately on reboot.</li>
+  <li><strong>Transaction-Origin Privacy:</strong> Spy nodes connect to thousands of reachable nodes simultaneously to watch which IP announces a transaction first. Broadcasting your own wallet's transactions over Tor (or using a dedicated Tor-only broadcast session) prevents passive listeners from tagging your home IP to your UTXOs.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-04.png" alt="Eclipse Attack vs Bitcoin Core Defences">
+  <figcaption><span><strong>Figure 3.4:</strong> Anatomy of an eclipse attack and Bitcoin Core's four structural defences: netgroup diversity, block-relay-only peers, anchors, and multi-network routing.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 3.1 — Compact Block Bandwidth Savings</h4>
+  <p>A newly mined block contains 2,500 transactions totalling 1.8 MB. Your node already has 2,495 of those transactions in its mempool. Roughly how much data does a BIP 152 Compact Block message transmit before requesting the 5 missing transactions?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Roughly 15–17 KB! The compact block contains the 80-byte header, the full coinbase transaction (~300 bytes), an 8-byte nonce, and 2,499 short txids of 6 bytes each (~15 KB). Your node reconstructs 99.8% of the block locally and issues a single getblocktxn request for just the 5 missing transactions.</p></details>
+</div><div class="worked-check">
+  <h4>Check 3.2 — Why Inbound Connections Do Not Guarantee Safety</h4>
+  <p>Your node has 60 inbound connections from random peers and only 1 outbound connection. Why is this dangerous?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Anyone on the internet can open inbound connections to you — an attacker can easily open all 60 inbound slots. Bitcoin Core relies on its 10 automatic outbound connections (8 full-relay + 2 block-relay-only) spread across distinct /16 IP subnets and networks to anchor you to the honest global chain and resist eclipse attacks.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-02-running-bitcoin-core/index.html"><small>&larr; Previous Module</small>Module 2: Running Bitcoin Core</a>
+    <a class="next" href="../module-04-mempool/index.html"><small>Next Module &rarr;</small>Module 4: The Mempool</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 06: ETF Flows, Authorised Participants &amp; Custodians — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Cash vs in-kind arbitrage, intraday AP hedging clocks, Coinbase/Fidelity custody, and flow noise.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 06</span>
+  </div>
+  <div class="kicker">Level 10 · Module 06 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 06: <em>ETF Flows, Authorised Participants &amp; Custodians</em></h1>
+  <p class="lede">Cash vs in-kind arbitrage, intraday AP hedging clocks, Coinbase/Fidelity custody, and flow noise.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 06 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 06: ETF Flows, Authorised Participants &amp; Custodians</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 06 Video Transcript</summary>
+      <p>Module Six: ETF Flows, Authorised Participants, and Custodians. When investors buy IBIT or FBTC during New York hours, Authorised Participants sell shares and hedge immediately on CME futures, then settle spot Bitcoin around the four p.m. Eastern BRRNY fix. Evening flow headlines and T+1 custody sweeps reflect buying that already executed hours earlier. Pair five-day and twenty-day rolling net flows with CME open interest to separate genuine directional wealth inflows from delta-neutral hedge-fund basis trades.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Trace the complete Authorised Participant (AP) creation and redemption arbitrage pipeline for both cash-create and in-kind spot Bitcoin ETFs.</li>
+      <li>Map the intraday AP hedging clock (09:30 ET open → 15:00–16:00 ET BRRNY fix → evening flow print → T+1 cold storage sweep) and avoid trading lagging headlines.</li>
+      <li>Filter daily ETF flow noise using 5-day and 20-day rolling averages paired with CME open interest changes.</li>
+      <li>Evaluate institutional custodian concentration across Coinbase Custody, Fidelity Digital Assets, and Australian ASX/Cboe spot Bitcoin ETFs.</li>
+    </ul>
+  </div>
+
+  <h2>1. Cash-Create vs In-Kind ETF Arbitrage Pipelines</h2>
+  <p>Spot Bitcoin ETFs (led by BlackRock's IBIT, Fidelity's FBTC, Bitwise's BITB, and in Australia ASX-listed IBTC and Cboe-listed EBTC) keep their share prices tightly tethered to Net Asset Value (NAV) through <strong>Authorised Participants (APs)</strong> — Tier-1 market makers such as Jane Street, JP Morgan, Virtu, and Macquarie. Whenever retail or wealth-adviser demand pushes IBIT shares to a slight premium over NAV, APs sell ETF shares into the market and create new creation baskets directly with the issuer.</p>
+  <p>Under the <strong>Cash Creation</strong> model used at US launch, APs wire USD cash to the trust, and an approved Liquidity Provider (LP) executes spot Bitcoin purchases around the 16:00 ET BRRNY benchmark before sweeping BTC into the custodian's segregated cold vault. Under <strong>In-Kind Creation</strong>, APs source Bitcoin directly across 24/7 global liquidity at their optimal execution cost and deliver BTC straight into the vault in exchange for ETF shares — eliminating cash-conversion spreads, improving tax efficiency, and reducing 16:00 ET benchmark congestion.</p>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Cash Creation vs In-Kind Spot Bitcoin ETF Creation/Redemption Pipeline.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Cash Creation vs In-Kind Spot Bitcoin ETF Creation/Redemption Pipeline.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. The Intraday AP Hedging Clock &amp; the Lagging Headline Trap</h2>
+  <p>One of the most expensive retail mistakes in the post-ETF era is buying Bitcoin at 07:30 AWST (Wednesday morning in Perth) because social media just posted a "+$600M US Spot ETF Inflow!" graphic from Tuesday night. Understanding the intraday clock exposes why that headline is already stale:</p>
+  <ol>
+    <li><strong>09:30–15:00 ET (21:30–03:00 AWST):</strong> Investor buy orders hit IBIT/FBTC. APs sell shares and <em>immediately</em> buy CME Bitcoin futures to stay delta-neutral. Price moves <strong>here</strong>.</li>
+    <li><strong>15:00–16:00 ET (03:00–04:00 AWST):</strong> During the 60-minute BRRNY fix window, LPs buy spot BTC on Coinbase, Kraken, and Bitstamp while APs unwind their temporary CME futures hedge.</li>
+    <li><strong>18:00–21:00 ET (06:00–09:00 AWST):</strong> Issuers publish daily net creation/redemption tables. The actual spot buying finished 3 to 8 hours earlier.</li>
+    <li><strong>T+1 Settlement:</strong> Coinbase Prime or Fidelity sweeps net settled BTC on-chain into cold-storage vault addresses. On-chain alert bots screaming "Whale moved 6,000 BTC to BlackRock!" are merely observing yesterday's bookkeeping.</li>
+  </ol>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Intraday Authorised Participant Hedging & Settlement Clock in New York ET and Perth AWST.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Intraday Authorised Participant Hedging & Settlement Clock in New York ET and Perth AWST.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. Separating Daily Flow Noise from Structural Inflows</h2>
+  <p>Single-day ETF flow prints are noisy: model-portfolio rebalances, tax-loss harvesting, and hedge-fund basis entries routinely swing daily prints by ±$300M without changing the medium-term trend. Institutional desks smooth daily flows into <strong>5-day and 20-day rolling net totals</strong> and cross-check every major inflow wave against <strong>CME Futures Open Interest</strong>.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="Daily ETF Flow Noise vs 5-Day and 20-Day Rolling Structural Trend.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> Daily ETF Flow Noise vs 5-Day and 20-Day Rolling Structural Trend.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Custodian Concentration &amp; the ETF + CME OI Matrix</h2>
+  <p>Roughly 80% of US spot Bitcoin ETF assets sit with Coinbase Custody, ~15% with Fidelity Digital Assets (self-custodying FBTC), and ~5% across BitGo, Gemini, and regional custodians. While segregated institutional cold storage is audited and bankruptcy-remote under US trust law, this concentration represents an institutional governance bottleneck — never a Bitcoin protocol vulnerability — and reinforces why long-term sovereign holders complement ETF exposure with direct self-custody.</p>
+  <p>Tactically, pair ETF flows with CME Open Interest every week:</p>
+  <ul>
+    <li><strong>ETF Flows ↑ + CME OI Flat/↓:</strong> Unhedged directional spot demand from RIAs, wealth advisers, and SMSFs — the strongest bullish structural signal.</li>
+    <li><strong>ETF Flows ↑ + CME OI ↑ Equally:</strong> Delta-neutral cash-and-carry arbitrage (long IBIT / short CME). Net market delta is zero, and these flows will reverse as soon as basis compresses.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="Spot ETF Custodian Concentration and the ETF Flow vs CME Open Interest Signal Matrix.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> Spot ETF Custodian Concentration and the ETF Flow vs CME Open Interest Signal Matrix.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> US Spot Bitcoin ETFs report +$540M in daily net inflows at 08:00 AWST, while overnight CME Bitcoin futures open interest increased by +$490M and 3-month CME basis jumped to +14.5% annualised. Should you treat this as pure directional institutional buying?</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>No. Because CME Open Interest rose almost dollar-for-dollar (+$490M) alongside the +$540M ETF inflow while basis widened to +14.5%, roughly 85–90% of that print reflects hedge funds putting on delta-neutral cash-and-carry trades (long IBIT / short CME), not unhedged directional demand. Moreover, the spot execution already occurred during New York hours. Wait for organic spot CVD confirmation rather than chasing the morning headline.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-05-dealer-positioning-gex/lesson.html"><small>← Previous Module</small>Module 05: Dealer &amp; Market-Maker Positioning</a>
+    <a class="next" href="../module-07-macro-cross-asset-drivers/lesson.html"><small>Next Module →</small>Module 07: Macro &amp; Cross-Asset Drivers</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

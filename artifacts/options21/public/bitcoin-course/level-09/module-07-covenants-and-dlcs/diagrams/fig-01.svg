@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/>
+    </marker>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+  <rect width="1280" height="6" fill="#F59E0B"/>
+  <text x="56" y="46" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE" letter-spacing="1.4">MODULE 07 · FIGURE 1</text>
+  <text x="56" y="88" font-family="DejaVu Serif, Georgia, serif" font-size="34" font-weight="bold" fill="#F0F2F8">What Is a Bitcoin Covenant? Constraining Future Spends</text>
+  <text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#BCC5D6">Standard Bitcoin Script checks WHO can spend; covenants also constrain WHERE and HOW coins can be spent next.</text>
+  <line x1="56" y1="136" x2="1224" y2="136" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="56" y="175" width="540" height="235" rx="12" fill="#161B27" stroke="#8892A4" stroke-width="2"/>
+<rect x="56" y="175" width="540" height="6" rx="3" fill="#8892A4"/>
+<rect x="470" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#8892A4" stroke-width="1"/>
+<text x="526" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#8892A4">WHO CAN SPEND</text>
+<text x="74" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Standard Bitcoin Script (Today)</text>
+<text x="74" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Checks witness conditions: signature, hash preimage,</text>
+<text x="74" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  or timelock (OP_CLTV / OP_CSV).</text>
+<text x="74" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Once Alice signs, she can send the coins to ANY</text>
+<text x="74" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  address in the universe.</text>
+<text x="74" y="331" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Cannot enforce multi-step state machines or</text>
+<text x="74" y="355" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  withdrawal delays on-chain natively.</text><rect x="684" y="175" width="540" height="235" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+<rect x="684" y="175" width="540" height="6" rx="3" fill="#F59E0B"/>
+<rect x="1098" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+<text x="1154" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F59E0B">WHERE IT GOES</text>
+<text x="702" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Covenant-Enabled Script (Proposed Soft Forks)</text>
+<text x="702" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Introspects the spending transaction's outputs!</text>
+<text x="702" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Enforces: 'This UTXO may ONLY be spent into a</text>
+<text x="702" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  timelocked unvault address or a cold recovery key.'</text>
+<text x="702" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Unlocks native vaults, congestion-control trees,</text>
+<text x="702" y="331" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  Lightning channel factories, and non-interactive Ark.</text><line x1="596" y1="292" x2="684" y2="292" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arr-gold)"/><text x="640.0" y="282.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#F59E0B">Adds</text><rect x="56" y="445" width="1168" height="190" rx="12" fill="#1C2235" stroke="#22D3EE" stroke-width="2"/>
+<rect x="56" y="445" width="1168" height="6" rx="3" fill="#22D3EE"/>
+<rect x="1098" y="459" width="112" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+<text x="1154" y="474" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22D3EE">SOFT-FORK DEBATE</text>
+<text x="74" y="479" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Three Leading Covenant Proposals Under Active Research</text>
+<text x="74" y="505" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• OP_CHECKTEMPLATEVERIFY (BIP119 / OP_CTV): Commits to an exact template hash of future outputs. Simple, safe, enables vaults &amp; congestion control.</text>
+<text x="74" y="529" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• SIGHASH_ANYPREVOUT (BIP118 / APO): Allows signatures that don't commit to a specific previous txid — key enabler for LN-Symmetry (Eltoo).</text>
+<text x="74" y="553" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• OP_CAT (BIP347): Restores 13-line byte concatenation opcode — general-purpose building block for vaults, tree signatures, and STARK verifiers.</text>
+  <line x1="56" y1="674" x2="1224" y2="674" stroke="#2A3045" stroke-width="1"/>
+  <text x="56" y="698" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">OPTIONS21 BITCOIN COURSE · LEVEL 9: LAYER 2 &amp; ADVANCED PROTOCOL TOPICS</text>
+  <text x="1224" y="698" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">GENERAL INFORMATION ONLY · AFSL 247412</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 9 · FIGURE 9.3</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Self-Hosted Sovereign Block Explorer Stack</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Run your own private Mempool.space or BTC RPC Explorer at home — zero IP or address leaks.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="205" width="278" height="235" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="1.8"/>
+  <circle cx="74" cy="233" r="14" fill="#F59E0B"/>
+  <text x="74" y="238" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">L1</text>
+  <text x="96" y="238" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Bitcoin Core</text>
+  <text x="64" y="269" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Archival node</text>
+  <text x="64" y="290" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">txindex=1, server=1</text>
+  <text x="64" y="311" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">~850 GB NVMe</text>
+  <text x="64" y="332" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Source of truth</text>
+  <line x1="328" y1="322" x2="346" y2="322" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="350" y="205" width="278" height="235" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="1.8"/>
+  <circle cx="376" cy="233" r="14" fill="#22D3EE"/>
+  <text x="376" y="238" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">L2</text>
+  <text x="398" y="238" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Electrs / Fulcrum</text>
+  <text x="366" y="269" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Indexes all addresses</text>
+  <text x="366" y="290" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Electrs ~80 GB (Rust)</text>
+  <text x="366" y="311" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Fulcrum ~120 GB (C++)</text>
+  <text x="366" y="332" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Port 50001 / 50002</text>
+  <line x1="630" y1="322" x2="648" y2="322" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="652" y="205" width="278" height="235" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="1.8"/>
+  <circle cx="678" cy="233" r="14" fill="#22C55E"/>
+  <text x="678" y="238" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">L3</text>
+  <text x="700" y="238" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">Mempool / Explorer</text>
+  <text x="668" y="269" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Local Mempool.space</text>
+  <text x="668" y="290" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">or BTC RPC Explorer</text>
+  <text x="668" y="311" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Live fee buckets &amp;</text>
+  <text x="668" y="332" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">full tx/block audit</text>
+  <line x1="932" y1="322" x2="950" y2="322" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+  <rect x="954" y="205" width="278" height="235" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="1.8"/>
+  <circle cx="980" cy="233" r="14" fill="#A78BFA"/>
+  <text x="980" y="238" text-anchor="middle" fill="#0D0F14" font-family="monospace" font-size="13" font-weight="700">NET</text>
+  <text x="1002" y="238" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15.5" font-weight="700">LAN / Tailscale</text>
+  <text x="970" y="269" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Access from laptop</text>
+  <text x="970" y="290" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">or phone anywhere</text>
+  <text x="970" y="311" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Encrypted WireGuard</text>
+  <text x="970" y="332" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="13">Zero public API logs</text>
+  <rect x="48" y="485" width="1184" height="150" rx="12" fill="#161B27" stroke="#2A3045"/><text x="72" y="522" fill="#22D3EE" font-family="monospace" font-size="14" font-weight="700">TURNKEY SOVEREIGN NODE DISTRIBUTIONS (1-CLICK EXPLORER + ELECTRS)</text><text x="72" y="556" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• Umbrel / Start9 / RaspiBlitz / MyNode bundle Bitcoin Core + Electrs + Mempool.space with automatic Tor .onion access.</text><text x="72" y="588" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15">• If you must check a public explorer while travelling, always open its .onion mirror inside Tor Browser.</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1: 90-Day Sovereign Stack Project | Options21 Bitcoin Course</title>
+<meta name="description" content="Complete 90-day operational sovereignty project: Bitcoin Core IBD, 2-of-3 multi-vendor multisig with Signet recovery, Lightning routing node, local Mempool explorer, failure drills, and 100-point rubric.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Capstone Hub</a>
+    <a href="../part-01-sovereign-stack/lesson.html" class="active">3-Part Capstone</a>
+    <a href="../practice-tools.html">Resources</a>
+    <a href="../tools/capstone-90-day-tracker.html">Tools</a>
+    <a href="../assessment/index.html">Mastery Exam</a>
+  </nav>
+</header>
+<main>
+
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Section 12: Capstone</a> <span>/</span>
+    <span>Part 1: 90-Day Sovereign Stack</span>
+  </div>
+  <div class="kicker">Capstone Part 1 of 3 · Practical Operational Sovereignty · 100 Points</div>
+  <h1>Part 1: <em>90-Day Sovereign Stack</em> Project</h1>
+  <p class="lede">Build, verify, stress-test, and document a four-layer self-hosted Bitcoin stack: a full Bitcoin Core node, a 2-of-3 multi-vendor multisig vault proven on Signet, a routing Lightning node, and a private Electrs/Mempool block explorer.</p>
+
+  <div class="meta">
+    <span class="accent">Duration: 90 Calendar Days</span>
+    <span>Pass Mark: ≥ 80 / 100</span>
+    <span>Distinction: ≥ 90 / 100</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Video + Slide Deck</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Part 1 Explainer Video · 90-Day Sovereign Stack Blueprint</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Transcript</summary>
+      <p>Capstone Part One is your ninety-day Sovereign Stack project. You will move from theory to full operational independence across four layers. In Days 1–21, you GPG-verify Bitcoin Core, complete a full initial block download from genesis, and index the chain locally with Electrs and Mempool so your wallet never leaks an xpub. In Days 22–45, you build a 2-of-3 multisig vault across three separate hardware vendors, back up both steel seeds and complete output descriptors, and prove recovery on Signet by deleting your coordinator and sweeping with two keys. In Days 46–70, you deploy a Lightning node with at least three balanced channels, configure Static Channel Backups and a watchtower, and verify at least one routed payment. Finally, in Days 71–90, you run power-loss and estate-handover drills to earn at least 80 out of 100 points.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Mandatory Capstone Outcomes</h3>
+    <ul>
+      <li><strong>Verify Don't Trust:</strong> Independently validate the entire Bitcoin blockchain from the 2009 genesis block on your own hardware without relying on third-party RPCs or public explorers.</li>
+      <li><strong>Eliminate Single Points of Failure:</strong> Construct a <code>2-of-3</code> Native SegWit (<code>P2WSH</code>) multisig vault across three distinct hardware signing vendors and prove end-to-end disaster recovery on Signet before committing mainnet capital.</li>
+      <li><strong>Operate Layer 2 Live:</strong> Manage an LND or Core Lightning (CLN) node with at least 3 active channels, balanced inbound/outbound liquidity, automated Static Channel Backups (SCB), and at least 1 verified routed payment.</li>
+      <li><strong>Document for Continuity:</strong> Produce a redacted evidence dossier and plain-English recovery runbook that a nominated co-signer or executor could follow without your presence.</li>
+    </ul>
+  </div>
+
+  <h2>1. Four-Layer Sovereign Stack Architecture</h2>
+  <p>Most retail Bitcoin holders outsource verification to exchange databases or hardware-wallet vendor servers, leaking their entire transaction history (via xpubs) and trusting someone else's view of consensus. Your 90-day build replaces every trusted intermediary with open-source infrastructure you control.</p>
+
+  <figure>
+    <img src="images/diag-01.png" alt="90-Day Sovereign Stack Architecture showing Bitcoin Core, Electrs and Mempool, 2-of-3 Multisig Vault, and LND/CLN Lightning Node">
+    <figcaption>
+      <span>Figure 1.1 — The four self-hosted layers of the Capstone Sovereign Stack and their required verification artefacts.</span>
+      <span class="fig-links"><a href="images/diag-01.svg" target="_blank">Open SVG</a> · <a href="images/diag-01.png" target="_blank">Open PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h3>Recommended Hardware Baseline</h3>
+  <ul>
+    <li><strong>Node Host:</strong> Mini-PC (Intel N100/N150 or equivalent, 16 GB RAM) or Raspberry Pi 5 (8 GB RAM) with a <strong>2 TB NVMe SSD</strong> (avoid microSD or spinning HDDs for IBD), Ethernet connection, and an Uninterruptible Power Supply (UPS) to prevent database corruption during Perth or regional power outages.</li>
+    <li><strong>OS Options:</strong> Bare-metal Debian/Ubuntu (preferred for advanced control), Start9 StartOS, Umbrel, or RaspiBlitz. Regardless of distribution, you must verify release SHA-256 checksums and GPG signatures before flashing.</li>
+    <li><strong>Three Distinct Hardware Signers:</strong> Example combination: <strong>Coldcard Q / Mk4</strong> (air-gapped microSD PSBT), <strong>SeedSigner or Krux</strong> (stateless air-gapped QR camera), and <strong>Blockstream Jade or BitBox02 Bitcoin-Only</strong> (open-source firmware). Never use three devices from the same manufacturer.</li>
+  </ul>
+
+  <h2>2. 2-of-3 Multi-Vendor Multisig &amp; Signet Recovery Protocol</h2>
+  <p>A <code>2-of-3</code> quorum protects simultaneously against single-key theft (an attacker with 1 seed cannot move funds) and single-key loss (losing 1 seed or 1 vendor device does not lock you out). However, multisig introduces a critical new requirement: <strong>output descriptors</strong>. Unlike single-sig, holding 2 of 3 BIP-39 seed phrases is <em>not sufficient</em> to recover funds if you do not also possess the third extended public key (<code>xpub</code>), master fingerprints, and derivation paths encoded in the wallet output descriptor.</p>
+
+  <figure>
+    <img src="images/diag-02.png" alt="2-of-3 Multi-Vendor Multisig and Signet Recovery Protocol diagram">
+    <figcaption>
+      <span>Figure 1.2 — Multi-vendor quorum topology, watch-only Sparrow coordinator, and the mandatory zero-funds Signet failure drill.</span>
+      <span class="fig-links"><a href="images/diag-02.svg" target="_blank">Open SVG</a> · <a href="images/diag-02.png" target="_blank">Open PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout warn">
+    <p><strong>Golden Redaction Rule:</strong> Your Capstone submission dossier must <strong>never</strong> contain live mainnet BIP-39 seed words, passphrases, private keys, or unredacted home street addresses. Submit only Signet test descriptors, redacted mainnet xpub fingerprints (first 4 and last 4 characters), and public block-explorer TXIDs.</p>
+  </blockquote>
+
+  <h3>Output Descriptor Backup Standard</h3>
+  <p>Store a complete copy of the Sparrow/BSMS output descriptor alongside <em>every</em> steel seed plate at all three geographic locations. Anyone who finds one location obtains 1 seed + the watch-only descriptor (allowing balance visibility, not spending). Losing one location leaves you with 2 seeds + 2 copies of the descriptor—enough to sweep 100% of funds immediately.</p>
+  <pre><code># Example Redacted P2WSH Output Descriptor Structure (Signet Testnet Format)
+wsh(sortedmulti(2,
+  [a1b2c3d4/48h/1h/0h/2h]tpubDF...[KEY_A_VENDOR_1]/&lt;0;1&gt;/*,
+  [e5f6a7b8/48h/1h/0h/2h]tpubDG...[KEY_B_VENDOR_2]/&lt;0;1&gt;/*,
+  [9c0d1e2f/48h/1h/0h/2h]tpubDH...[KEY_C_VENDOR_3]/&lt;0;1&gt;/*
+))#checksum</code></pre>
+
+  <h2>3. Lightning Node Channel Topology &amp; Routing Proof</h2>
+  <p>Running a Lightning node bridges theoretical Layer 2 knowledge with real channel management: on-chain fee timing, channel reserve rules, inbound vs outbound liquidity, watchtower protection, and Static Channel Backups (SCB).</p>
+
+  <figure>
+    <img src="images/diag-03.png" alt="Lightning Node Channel Topology showing 3 channels with outbound, balanced, and inbound liquidity">
+    <figcaption>
+      <span>Figure 1.3 — Minimum 3-channel Lightning topology demonstrating balanced outbound/inbound liquidity and HTLC forwarding.</span>
+      <span class="fig-links"><a href="images/diag-03.svg" target="_blank">Open SVG</a> · <a href="images/diag-03.png" target="_blank">Open PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>Minimum Channel Specification:</strong> Open at least 3 channels (recommended ≥500,000–1,000,000 sats each on mainnet, or equivalent on Mutinynet/Signet if completing the sandbox track first) to distinct, high-uptime peers.</li>
+    <li><strong>Inbound Liquidity Acquisition:</strong> Use a submarine swap (Loop Out / Boltz), dual-funded channel, or liquidity marketplace so at least one channel holds ≥30% remote balance capable of receiving and routing.</li>
+    <li><strong>Verified Routing Receipt:</strong> Capture at least one successful forwarded HTLC via <code>lncli fwdinghistory</code> (LND) or <code>lightning-cli listforwards</code> (CLN) showing timestamp, incoming channel, outgoing channel, amount, and earned fee in millisatoshis.</li>
+  </ul>
+
+  <h2>4. 90-Day Milestone Schedule &amp; Failure-Drill Protocol</h2>
+  <figure>
+    <img src="images/diag-04.png" alt="90-Day Milestone Schedule across 4 sprints and 100-point rubric weighting">
+    <figcaption>
+      <span>Figure 1.4 — Four-sprint 90-day execution schedule and 100-point Part 1 grading weights.</span>
+      <span class="fig-links"><a href="images/diag-04.svg" target="_blank">Open SVG</a> · <a href="images/diag-04.png" target="_blank">Open PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Sprint</th>
+        <th>Days</th>
+        <th>Core Build Tasks</th>
+        <th>Required Verification Artefacts</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Sprint 1: Node &amp; Indexer</strong></td>
+        <td>Days 1–21</td>
+        <td>GPG-verify Bitcoin Core, complete full unpruned IBD, enable Tor v3, sync Electrs/Fulcrum and local Mempool.space, point Sparrow Wallet exclusively to local server.</td>
+        <td><code>bitcoin-cli getblockchaininfo</code> output (<code>initialblockdownload: false</code>), GPG verification log, Sparrow green local-server screenshot, local Mempool block query.</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 2: Multisig &amp; Signet Drill</strong></td>
+        <td>Days 22–45</td>
+        <td>Initialise 3 distinct hardware vendors, verify receive addresses on all 3 screens, stamp steel plates, archive descriptors, execute full Signet wipe &amp; 2-of-3 sweep drill.</td>
+        <td>Redacted output descriptor, photo of blank/test steel stamping method, Signet funding + recovery sweep TXIDs, timestamped recovery drill log (&lt;45 min target).</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 3: Lightning &amp; Routing</strong></td>
+        <td>Days 46–70</td>
+        <td>Deploy LND or CLN over your own Bitcoin Core node, open ≥3 channels, balance inbound/outbound liquidity, enable automated SCB off-device backup + watchtower, route ≥1 payment.</td>
+        <td><code>lncli getinfo</code> &amp; <code>listchannels</code> output (≥3 active), <code>fwdinghistory</code> JSON showing ≥1 routed payment, SCB backup verification log.</td>
+      </tr>
+      <tr>
+        <td><strong>Sprint 4: Failure Drills &amp; Runbook</strong></td>
+        <td>Days 71–90</td>
+        <td>Execute UPS/power-cut reboot test, verify clean Core + Electrs + LND recovery, conduct plain-English inheritance runbook walkthrough with co-signer/executor, log 90-day uptime.</td>
+        <td>Signed Failure-Drill Log (4 drills), redacted Sovereign Recovery Runbook (2–4 pages), final 90-day node health summary.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>Mandatory Failure-Drill Protocol (4 Drills)</h3>
+  <ol>
+    <li><strong>Drill 1 — Coordinator Loss (Signet):</strong> Delete Sparrow Wallet completely, reinstall on a fresh profile, import your archived output descriptor, confirm identical receive address #0, and sign a sweep using Keys B + C.</li>
+    <li><strong>Drill 2 — Hardware Signer Loss (Signet):</strong> Lock Key A away, verify Keys B + C construct and sign a valid PSBT with verified change output on both device screens.</li>
+    <li><strong>Drill 3 — Power-Cut &amp; Reboot Resilience:</strong> Simulate mains power loss on UPS, trigger graceful shutdown (or test clean restart), and verify Bitcoin Core, Electrs, and Lightning reconnect to peers with zero corrupted chainstate.</li>
+    <li><strong>Drill 4 — Inheritance Table-Top Walkthrough:</strong> Hand your redacted Recovery Runbook to your nominated executor or trusted partner (without giving them 2 keys) and confirm they can explain the exact recovery steps in plain English.</li>
+  </ol>
+
+  <h2>5. Part 1 Grading Rubric (100 Points)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Criterion</th>
+        <th>Weight</th>
+        <th>Distinction (90–100%)</th>
+        <th>Pass (80–89%)</th>
+        <th>Remediation Required (&lt;80%)</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Bitcoin Core IBD &amp; Local Explorer</strong></td>
+        <td>25 pts</td>
+        <td>GPG-verified binary, unpruned IBD complete, Tor v3 active, Electrs + local Mempool serving Sparrow with zero external RPC leaks.</td>
+        <td>Synced node + local Electrs connected to Sparrow; minor documentation gap on GPG or Tor configuration.</td>
+        <td>Pruned/public RPC used instead of local node, or Sparrow still querying public Electrum servers.</td>
+      </tr>
+      <tr>
+        <td><strong>2-of-3 Multisig &amp; Signet Recovery</strong></td>
+        <td>35 pts</td>
+        <td>3 distinct hardware vendors, steel + descriptor backups across 3 sites, full Signet coordinator-wipe &amp; 2-of-3 sweep TXID verified.</td>
+        <td>3 vendors and Signet recovery completed, but descriptor backup or geographic separation notes need tightening.</td>
+        <td>Single vendor used, missing output descriptor backup, or Signet recovery drill not executed.</td>
+      </tr>
+      <tr>
+        <td><strong>Lightning Node &amp; Routing Proof</strong></td>
+        <td>25 pts</td>
+        <td>≥3 balanced channels, SCB off-device backup + watchtower active, ≥1 verified routed payment in forwarding history.</td>
+        <td>≥3 channels active and SCB configured; routing achieved on Mutinynet/Signet or with manual rebalance.</td>
+        <td>Fewer than 3 channels, custodial Lightning wallet used, or no SCB backup configured.</td>
+      </tr>
+      <tr>
+        <td><strong>Failure Drills &amp; Continuity Runbook</strong></td>
+        <td>15 pts</td>
+        <td>All 4 failure drills logged with timestamps; crisp, jargon-free inheritance runbook tested with executor/co-signer.</td>
+        <td>3 of 4 drills logged and coherent written runbook submitted.</td>
+        <td>No failure drills performed, or live seed phrases accidentally exposed in dossier.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="pager">
+    <a href="../index.html"><small>← Previous</small><strong>Section 12: Capstone Hub</strong></a>
+    <a class="next" href="../part-02-investment-tax-pack/lesson.html"><small>Next →</small><strong>Part 2: Investment &amp; Tax Pack</strong></a>
+  </div>
+
+
+  <div class="disclaimer">
+    <p><strong>General Information Only — AFSL 247412:</strong> This material is published by Options21 for educational purposes only and is general information provided under Australian Financial Services Licence <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>. It does not take into account your personal objectives, financial situation, or needs, and is not personal financial, legal, accounting, or tax advice. Bitcoin is a volatile digital asset and self-custody carries irreversible loss risks if keys or descriptors are mismanaged. Always verify current <strong>ATO</strong>, <strong>AUSTRAC</strong>, and <strong>ASIC</strong> guidance and consult a licensed Australian financial adviser, registered tax agent, or approved SMSF auditor before acting.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="logo" style="font-size:22px">Options<span>21</span> · Bitcoin Course</div>
+  <div class="tagline">Section 12: Capstone, Assessment, Practice Tools, Reading List, Ongoing Learning &amp; Sources</div>
+  <div class="lic">AFSL 247412 · Ivanhoe International Pty Ltd · Perth, Western Australia · General Information Only</div>
+</footer>
+
+</body>
+</html>

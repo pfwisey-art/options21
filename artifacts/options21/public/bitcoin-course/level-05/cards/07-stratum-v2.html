@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 07: Stratum v2 & Decentralised Job Negotiation | Level 5 Topic Cards</title>
+<meta name="description" content="Encrypted binary mining protocol returning block-template construction from pools back to miners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-06-mining-pools/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 07</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Pools · Card 07 of 10</div>
+  <h1><em>Stratum v2 & Decentralised Job Negotiation</em></h1>
+  <p class="lede">Encrypted binary mining protocol returning block-template construction from pools back to miners.</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Pools</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>Stratum v2 is the next-generation open-source mining communication protocol that adds AEAD encryption, compact binary framing, and miner-side Job Declaration to decentralise transaction selection.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>Legacy Stratum v1 transmits plaintext JSON over TCP and gives giant pool operators sole control over which transactions enter blocks — creating both man-in-the-middle hashrate theft and censorship risks.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>Stratum v2 uses Noise NX authenticated encryption between ASICs (or a local Translation Proxy) and the pool. With the Job Declaration Protocol (JDP), the miner runs their own Bitcoin Core full node, builds a custom block template, declares its transaction set to the pool, and hashes their own Merkle root while still receiving pooled payouts.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>Migrating a 50 MW remote mining site over satellite internet from Stratum v1 JSON to Stratum v2 binary cuts protocol bandwidth by ~50–70% and reduces stale-share latency, recovering ~0.3–0.8% in previously wasted hashpower.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>Running Stratum v2 via a local Translation Proxy (for legacy ASICs) or native firmware (Braiins OS / Demand / SRI) adds modest DevOps setup time and requires running a well-connected local Bitcoin Core full node for Job Declaration.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>Failure modes include misconfigured local full nodes producing stale templates or poorly synced mempools missing high-fee transactions. Recovery is automatic fallback to pool-provided templates if the local node drops offline.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>Stratum v2's end-to-end encryption hides worker names, shares, and hashrate telemetry from ISPs, hosting providers, and network eavesdroppers — eliminating silent ISP/BGP hashrate hijacking.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>Open-source communication protocol with zero special regulatory restrictions in Australia or the US. Indirectly reduces regulatory choke-point exposure by removing single-operator transaction-filtering control from pools.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Adopt Stratum v2 immediately on any fleet running compatible firmware or via a local SRI Translation Proxy — especially on remote/high-latency links or when prioritising censorship resistance. Not needed only if using a locked stock firmware with no proxy host.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Inspect the open-source Stratum Reference Implementation (SRI) architecture diagram in Module 06 and list the four sub-protocols (Mining, Job Declaration, Template Distribution, and Proxy).</p>
+  </section>
+
+  <nav class="pager">
+    <a href="06-fpps-vs-pplns-pools.html"><small>Previous Card</small>&larr; Card 06: FPPS vs PPLNS Mining Pools</a>
+    <a class="next" href="08-grid-demand-response.html"><small>Next Card</small>Card 08: Grid Demand-Response & Stranded-Energy Mining &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

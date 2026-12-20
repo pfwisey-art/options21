@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 03: Perpetual Funding &amp; Delta-Neutral Carry — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="An expiry-free Bitcoin derivative tethered to spot by 8-hour funding transfers between longs and shorts, enabling floating-rate carry trades that carry severe collateral and ADL hazards.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-03-perpetual-funding-blowups/lesson.html">Module 03</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <a href="index.html">Topic Cards</a> <span>/</span>
+    <span>Card 03</span>
+  </div>
+  <div class="kicker">10-Point Institutional Topic Card · Card 03 of 10 · Basis & Carry</div>
+  <h1><em>Perpetual Funding &amp; Delta-Neutral Carry</em></h1>
+  <div class="meta">
+    <span class="accent">10 Required Points</span>
+    <span>Paired with Module 03</span>
+    <span>AU + US Regulatory Contrast</span>
+  </div>
+
+  <div class="resources">
+    <a href="../module-03-perpetual-funding-blowups/lesson.html"><small>Full Lesson</small><strong>Open Module 03 →</strong></a>
+    <a href="index.html"><small>Hub</small><strong>All 10 Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+  </div>
+
+  <div class="tp-grid">
+    <div class="tp-point gold">
+      <div class="tp-num">Point 01 of 10</div>
+      <h3>What It Is (One Sentence)</h3>
+      <p>An expiry-free Bitcoin derivative tethered to spot by 8-hour funding transfers between longs and shorts, enabling floating-rate carry trades that carry severe collateral and ADL hazards.</p>
+    </div>
+    <div class="tp-point ">
+      <div class="tp-num">Point 02 of 10</div>
+      <h3>Why It Exists</h3>
+      <p>Perpetuals eliminate monthly contract rolling and concentrate 24/7 global liquidity into one continuous book, using floating funding payments to pull perpetual price back toward the spot index.</p>
+    </div>
+    <div class="tp-point ">
+      <div class="tp-num">Point 03 of 10</div>
+      <h3>How It Works Mechanically End to End</h3>
+      <p>Every 8 hours (00:00, 08:00, 16:00 UTC), exchanges compute the Premium Index versus spot and transfer Funding_8h × Notional from longs to shorts when positive (or shorts to longs when negative). Carry desks hold long spot and short perp to collect positive funding.</p>
+    </div>
+    <div class="tp-point green">
+      <div class="tp-num">Point 04 of 10</div>
+      <h3>Worked Example with Realistic Institutional Market Data</h3>
+      <p>Desk holds 50 BTC spot ($4.75M) + shorts 50 BTC perp earning +0.025% per 8h (+27.38% APR = $3,562/day). If a Saturday +20% spike hits while spot sits at a separate custodian and the perp leg is 4x margined, the short leg liquidates at the wick peak before Monday wires open, leaving 50 BTC unhedged into a -12% pullback.</p>
+    </div>
+    <div class="tp-point gold">
+      <div class="tp-num">Point 05 of 10</div>
+      <h3>Costs, Fees & Friction</h3>
+      <p>Maker/taker entry & exit fees (2–5 bps perp, 5–15 bps spot), negative funding flips during sell-offs, stablecoin conversion spreads, and hidden liquidation/ADL penalty fees (50–100 bps).</p>
+    </div>
+    <div class="tp-point red">
+      <div class="tp-num">Point 06 of 10</div>
+      <h3>Attack Surface, Failure Modes & Recovery</h3>
+      <p>Failure modes: cross-venue collateral stranding, offshore exchange insolvency (FTX-style counterparty wipeout), and Auto-Deleveraging (ADL) forcibly closing profitable short hedges during crashes. Recovery: use unified portfolio margin or 1x coin-margined inverse shorts, cap leverage ≤2x, and exit immediately if ADL lights hit 4/5.</p>
+    </div>
+    <div class="tp-point purple">
+      <div class="tp-num">Point 07 of 10</div>
+      <h3>Privacy, Surveillance & Chain-Analysis Exposure</h3>
+      <p>Offshore exchanges require full KYC for institutional tiers, log all API IPs and funding histories, and share tax/compliance records under OECD CARF frameworks; on-chain stablecoin/BTC transfers between venues are trivially clustered.</p>
+    </div>
+    <div class="tp-point purple">
+      <div class="tp-num">Point 08 of 10</div>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+      <p>Australia: ASIC banned retail binary options and strictly caps retail crypto CFD leverage at 2:1 (ASIC Product Intervention Order); offshore perpetual exchanges are restricted for Australian retail users and carry zero Australian compensation-scheme protection. US contrast: CFTC bans retail access to unregulated offshore perpetuals; regulated Coinbase Derivatives offers US perpetual-style futures.</p>
+    </div>
+    <div class="tp-point green">
+      <div class="tp-num">Point 09 of 10</div>
+      <h3>When to Use and When Not To</h3>
+      <p>Use as a market-wide sentiment and crowding indicator for every trader; deploy capital into perp carry ONLY with institutional unified margin or 1x coin-margined structures when funding is persistently above +15% APR. Do not split spot and leveraged short margin across separate venues.</p>
+    </div>
+    <div class="tp-point gold">
+      <div class="tp-num">Point 10 of 10</div>
+      <h3>Required Practice Exercise</h3>
+      <p>Track Binance/Bybit 8-hour BTC funding for 7 consecutive days, convert each print to annualised APR (× 1,095), plot it against CME 3-month basis, and flag any divergence wider than 15 percentage points.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Topic card navigation">
+    <a href="02-cme-spot-futures-basis-roll.html"><small>← Previous Card</small>Card 02: CME Spot-Futures Basis &amp; Roll</a>
+    <a class="next" href="04-btc-options-volatility-surface.html"><small>Next Card →</small>Card 04: BTC Options Volatility Surface (DVOL / BVIV / Skew)</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

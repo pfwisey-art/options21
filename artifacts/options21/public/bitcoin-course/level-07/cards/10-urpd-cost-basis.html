@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card 10: UTXO Realised Price Distribution (URPD) | Level 7 Topic Cards · Options21</title>
+<meta name="description" content="On-chain volume-by-price histogram mapping exact support shelves, overhead supply resistance, and air gaps.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="index.html">All 12 Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 10</span>
+  </div>
+  <div class="kicker">10-Point Topic Card 10 of 12 · Category: Cost Basis</div>
+  <h1><em>UTXO Realised Price Distribution (URPD)</em></h1>
+  <p class="lede">On-chain volume-by-price histogram mapping exact support shelves, overhead supply resistance, and air gaps.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Cost Basis</span>
+    <span>Australia + US Regulatory Contrast</span>
+    <span>Practice Exercise Included</span>
+  </div>
+
+  <div class="tp-grid">
+    <article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">1</span><h3>What It Is in One Sentence</h3></div>
+      <p>UTXO Realised Price Distribution (URPD) is a bar histogram showing the exact quantity of circulating BTC that last moved on-chain within each USD price bucket.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">2</span><h3>Why It Exists</h3></div>
+      <p>Traditional exchange volume profiles capture only a single venue's order flow over a short window; URPD reveals the cost-basis distribution of the entire global Layer-1 holder base simultaneously.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">3</span><h3>How It Works Mechanically End to End</h3></div>
+      <p>Scan every live UTXO in the current set (via local dumptxoutset or Glassnode's entity-adjusted URPD engine), map its creation height to historical BTC/USD price, assign its BTC amount into fixed-width or 2% log-spaced price bins, and optionally split each bin into STH (<155d) vs LTH (≥155d) colours.</p>
+    </article><article class="tp-point tp-ex">
+      <div class="tp-head"><span class="tp-idx">4</span><h3>Worked Example with Realistic Historical Bitcoin Cycle Numbers</h3></div>
+      <p>In mid-2024 after Bitcoin consolidated for six months between $58,000 and $68,000, URPD built a massive 2.4M+ BTC cost-basis shelf in that range, which subsequently acted as rock-solid support before the Q4 breakout toward $100,000. Above $73,000–$85,000, URPD showed a wide 'air gap' with thin supply, allowing price to traverse $12,000 in days.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">5</span><h3>Costs, Fees & Friction</h3></div>
+      <p>Free on Glassnode T1 (static/delayed) and Checkonchain; 100% free and customisable locally from your own Bitcoin Core node in Python (~30 lines of code from dumptxoutset).</p>
+    </article><article class="tp-point tp-warn">
+      <div class="tp-head"><span class="tp-idx">6</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+      <p>Failure modes: (1) Static snapshot only — URPD does not show resting exchange limit orders or leveraged futures liquidation clusters; (2) Spot ETF secondary trading does not update Layer-1 URPD buckets; (3) Exchange internal cold-wallet shuffles can artificially create a giant fake 'support wall' at whatever price the shuffle occurred on raw (unadjusted) URPD. Recovery: use entity-adjusted URPD and pair with exchange order-book depth and derivatives OI.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">7</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+      <p>Aggregate histogram across ~170M UTXOs — exposes no individual wallet identity.</p>
+    </article><article class="tp-point tp-au">
+      <div class="tp-head"><span class="tp-idx">8</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+      <p>Unregulated public-chain analytical tool in Australia and the US; general educational guidance only under AFSL 247412.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">9</span><h3>When to Use and When Not To</h3></div>
+      <p>Use URPD to identify high-probability structural support shelves, overhead break-even resistance zones, and thin air-gap acceleration zones. Do NOT treat a URPD bar as a guaranteed hard stop-loss floor during macro liquidity shocks.</p>
+    </article><article class="tp-point tp-lab">
+      <div class="tp-head"><span class="tp-idx">10</span><h3>Required Practice Exercise</h3></div>
+      <p>Open Tool 02 (URPD Cost-Basis Explorer), move the Spot Price slider into the overhead air gap ($74k–$82k) and then below the $60k support shelf, and note the jump in underwater STH supply.</p>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a href="09-reserve-risk-thermocap.html"><small>← Previous</small><strong>Card 09: Reserve Risk & Thermocap</strong></a>
+    <a class="next" href="11-entity-adjusted-clustering.html"><small>Next →</small><strong>Card 11: Entity-Adjusted Clustering & Heuristics</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · 10-Point Topic Cards · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

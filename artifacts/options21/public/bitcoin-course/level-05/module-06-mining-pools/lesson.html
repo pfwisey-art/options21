@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 06: Mining Pools & Stratum v2 | Level 5 Bitcoin Course</title>
+<meta name="description" content="How mining pools eliminate multi-year payout variance via PPS, FPPS, and PPLNS, the risks of block-template centralisation, and how Stratum v2 restores transaction selection to miners.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 06</span>
+  </div>
+  <div class="kicker">Level 5 · Module 06 · Coordination & Decentralisation</div>
+  <h1>Module 06: <em>Mining Pools & Stratum v2</em></h1>
+  <p class="lede">How mining pools eliminate multi-year payout variance via PPS, FPPS, and PPLNS, the risks of block-template centralisation, and how Stratum v2 restores transaction selection to miners.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 06 of 10</span>
+    <span>Reading time: ~14 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Quantify solo mining payout variance and explain how share-based pools smooth cashflow.</li><li>Compare PPS, FPPS, and PPLNS payout models across variance bearing, fee inclusion, and pool fees.</li><li>Assess mining pool centralisation risks versus actual underlying ASIC hardware ownership.</li><li>Explain how Stratum v2 encryption, binary framing, and Job Declaration decentralise block construction.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 06 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module six: Mining Pools and Stratum v2. A single petahash miner facing today's network would wait over fourteen years on average to find one solo block, while power bills arrive every thirty days. Mining pools solve this variance problem by crediting miners for valid low-difficulty shares. Full Pay Per Share, or FPPS, pays a predictable daily rate covering both subsidy and average transaction fees, while PPLNS charges lower fees by letting miners share pool luck. The trade-off is block-template centralisation: the top two pools currently construct over half of all blocks. Stratum v2 solves this with encrypted binary framing and Job Declaration, allowing individual miners to build their own block templates without giving up smooth pool payouts.</p>
+    </details>
+  </section>
+
+  
+<h2>1. Why Mining Pools Exist: The Variance Problem</h2>
+<p>Solo mining is mathematically fair — your expected revenue equals your share of global hashrate — but operationally impossible for most businesses. At a 750 EH/s global network, a respectable <strong>1 PH/s</strong> miner (roughly four S21 XP units drawing 13.5 kW) controls <code>1 / 750,000</code> of the network. With 52,560 blocks per year, that miner expects to find one block every <strong>14.27 years</strong>! Meanwhile, electricity utilities demand payment every 30 days.</p>
+<p>Mining pools solve this by coordinating thousands of independent hashers. Miners submit <strong>shares</strong> — valid block headers meeting a much easier pool target (say 1-in-a-million instead of 1-in-10<sup>23</sup>) — which cryptographically prove the miner's exact hashrate. Whenever any member hits the real mainnet target, the pool distributes rewards proportionally every day.</p>
+<figure>
+  <img src="diagrams/fig1-solo-vs-pool-variance.png" alt="Solo mining lottery variance compared to smooth daily pooled payouts.">
+  <figcaption>
+    <span><strong>Figure 6.1:</strong> Solo mining lottery variance compared to smooth daily pooled payouts.</span>
+    <span class="fig-links"><a href="diagrams/fig1-solo-vs-pool-variance.svg" target="_blank">SVG</a><a href="diagrams/fig1-solo-vs-pool-variance.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Payout Schemes: PPS, FPPS, and PPLNS</h2>
+<table>
+  <thead><tr><th>Model</th><th>Variance Bearer</th><th>Includes Tx Fees?</th><th>Typical Fee</th><th>Best Fit</th></tr></thead>
+  <tbody>
+    <tr><td><strong>PPS</strong> (Pay Per Share)</td><td>Pool Operator</td><td>No (subsidy only)</td><td>2.0%–3.5%</td><td>Predictable baseline; misses fee spikes</td></tr>
+    <tr><td><strong>FPPS</strong> (Full Pay Per Share)</td><td>Pool Operator</td><td>Yes (network avg)</td><td>1.0%–2.5%</td><td>Institutional / public miners needing smooth USD cashflow</td></tr>
+    <tr><td><strong>PPLNS</strong> (Pay Per Last N Shares)</td><td>Miners (shared)</td><td>Yes (actual block fees)</td><td>0.0%–1.0%</td><td>Long-term miners minimising fees; resists pool-hopping</td></tr>
+  </tbody>
+</table>
+<p>Under <strong>FPPS</strong> (the dominant institutional standard used by Foundry USA, AntPool, and Luxor), the pool guarantees a fixed payout per valid share covering both the 3.125 BTC subsidy and the day's average transaction fees. Because the pool takes on luck variance, it requires a large BTC reserve buffer and charges a higher fee. Under <strong>PPLNS</strong> (or Ocean's transparent <strong>TIDES</strong> non-custodial coinbase payouts), miners pay lower fees and receive payouts directly when the pool finds blocks.</p>
+<figure>
+  <img src="diagrams/fig2-pps-pplns-fpps-comparison.png" alt="Comparison of PPS, FPPS, and PPLNS payout models.">
+  <figcaption>
+    <span><strong>Figure 6.2:</strong> Comparison of PPS, FPPS, and PPLNS payout models.</span>
+    <span class="fig-links"><a href="diagrams/fig2-pps-pplns-fpps-comparison.svg" target="_blank">SVG</a><a href="diagrams/fig2-pps-pplns-fpps-comparison.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>3. Pool Centralisation vs Hardware Ownership</h2>
+<p>At first glance, seeing two pools (Foundry USA and AntPool) produce over 50% of Bitcoin blocks looks alarming. However, it is vital to distinguish <strong>pool coordination</strong> from <strong>hardware ownership</strong>. Pools do not own the ASICs pointed at them; thousands of independent facilities point their hashpower via a single configuration URL and can redirect it to a rival pool in under five minutes if a pool misbehaves.</p>
+<p>Still, Stratum v1 pools present two genuine vulnerabilities: <em>transaction censorship</em> (a regulator pressuring a US-based pool to exclude sanctioned UTXOs from its block template) and <em>custodial payout risk</em> (a pool holding miners' unpaid balances before hitting payout thresholds).</p>
+<figure>
+  <img src="diagrams/fig3-pool-centralisation-risk.png" alt="Illustrative global pool concentration and block-template censorship risks.">
+  <figcaption>
+    <span><strong>Figure 6.3:</strong> Illustrative global pool concentration and block-template censorship risks.</span>
+    <span class="fig-links"><a href="diagrams/fig3-pool-centralisation-risk.svg" target="_blank">SVG</a><a href="diagrams/fig3-pool-centralisation-risk.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Stratum v2: Decentralising Block Templates</h2>
+<p><strong>Stratum v2</strong> (pioneered by Braiins, Matt Corallo, and the SRI open-source community) modernises mining communication in three major ways:</p>
+<ol>
+  <li><strong>AEAD Encryption (Noise NX):</strong> Replaces plaintext JSON-RPC so ISPs or BGP hijackers cannot silently steal hashrate via man-in-the-middle attacks.</li>
+  <li><strong>Compact Binary Framing:</strong> Cuts bandwidth overhead by 50–70%, reducing stale shares on remote satellite/rural links.</li>
+  <li><strong>Job Declaration Protocol (JDP):</strong> Allows individual miners running their own Bitcoin Core node to <em>construct their own block templates</em> and declare them to the pool. Even if a giant pool controls 35% of hashrate, transaction selection decentralises back to thousands of independent miners — combining pooled variance smoothing with solo censorship resistance.</li>
+</ol>
+<figure>
+  <img src="diagrams/fig4-stratum-v1-vs-v2.png" alt="Protocol comparison: legacy plaintext Stratum v1 vs encrypted Stratum v2.">
+  <figcaption>
+    <span><strong>Figure 6.4:</strong> Protocol comparison: legacy plaintext Stratum v1 vs encrypted Stratum v2.</span>
+    <span class="fig-links"><a href="diagrams/fig4-stratum-v1-vs-v2.svg" target="_blank">SVG</a><a href="diagrams/fig4-stratum-v1-vs-v2.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>Why can an FPPS mining pool go insolvent if it lacks a sufficient capital buffer, whereas a PPLNS pool cannot suffer luck-driven insolvency?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p>An <strong>FPPS pool</strong> promises miners a fixed payout per share regardless of whether the pool actually finds blocks; a prolonged unlucky streak forces the pool to pay miners out of its own reserves. A <strong>PPLNS pool</strong> only distributes rewards from blocks actually found, so miners — not the pool operator — absorb short-term luck variance.</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 06 Slides (PPTX)</a>
+    <a href="../cards/06-fpps-vs-pplns-pools.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-05-miner-business-model-hashprice/lesson.html"><small>Previous Module</small>&larr; Module 05: Miner Business Model & Hashprice</a>
+    <a class="next" href="../module-07-energy-climate-geography/lesson.html"><small>Next Module</small>Module 07: Energy, Climate & Geography &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

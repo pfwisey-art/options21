@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 04: ASIC Efficiency (J/TH) & Hardware Lifecycle | Level 5 Topic Cards</title>
+<meta name="description" content="Joules per Terahash (Watts / TH/s): the decisive engineering metric governing miner survival.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-04-mining-hardware/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 04</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Hardware · Card 04 of 10</div>
+  <h1><em>ASIC Efficiency (J/TH) & Hardware Lifecycle</em></h1>
+  <p class="lede">Joules per Terahash (Watts / TH/s): the decisive engineering metric governing miner survival.</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Hardware</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>ASIC Efficiency — measured in Joules per Terahash (J/TH) — quantifies how many watts of electrical power a SHA-256d mining machine consumes to generate one terahash per second of compute.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>Because electricity is 70–85% of a miner's ongoing operating cost, J/TH determines whether a fleet survives post-halving hashprice compression or must be unplugged.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>Custom 3nm–5nm SHA-256d ASIC chips pack thousands of hard-wired hashing cores onto hashboards cooled by air, hydro plates, or dielectric immersion fluid. Efficiency equals Wall Watts divided by TH/s; custom firmware (Braiins OS, LuxOS) tunes voltage/frequency curves dynamically.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>An Antminer S21 XP produces 270 TH/s at 3,645 W = 13.5 J/TH, burning 324 kWh/day per PH/s. A 2020 Antminer S19 Pro at 29.5 J/TH burns 708 kWh/day per PH/s — 118% more electricity for the exact same Bitcoin output.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>Frontier ASICs carry steep capex ($15–$35/TH depending on cycle), import tariffs/GST, shipping, 3-phase PDU infrastructure, and PUE cooling overhead (1.05x–1.25x on top of nameplate J/TH).</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>Failure modes include hashboard overheating, capacitor failure in dusty/humid air, firmware bricking, and premature economic obsolescence after overpaying at bull-market peaks. Recovery requires spare-parts inventory, conservative capex timing, and secondary-market resale.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>Purchasing ASICs from manufacturers or brokers involves KYC, shipping addresses, and customs manifests; large commercial power hookups are visible to utilities and local regulators.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>In Australia, ASICs imported commercially incur 10% GST and must comply with RCM electrical safety standards; ATO treats commercial rigs as depreciating capital assets. In the US, imported Chinese-origin ASICs face Section 301 tariffs (up to 25%+), driving domestic assembly (e.g., Auradine, Proto).</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Invest in frontier low-J/TH rigs when hosting at $0.05–$0.07/kWh where power dominates P&amp;L. Consider discounted older-gen rigs only when you control ultra-cheap (&lt;$0.03/kWh) stranded or intermittent power where capex minimisation beats efficiency.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Compare a 13.5 J/TH fleet ($24/TH capex) against a 21.5 J/TH fleet ($8/TH capex) at $0.04/kWh vs $0.08/kWh in the Level 5 Mining P&amp;L Calculator to find the crossover power rate.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="03-halving-schedule.html"><small>Previous Card</small>&larr; Card 03: Halving & 21M Supply Schedule</a>
+    <a class="next" href="05-hashprice-breakeven.html"><small>Next Card</small>Card 05: Hashprice & Break-Even Power Cost &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

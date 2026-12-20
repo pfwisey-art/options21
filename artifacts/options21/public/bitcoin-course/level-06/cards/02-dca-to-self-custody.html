@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic Card 02: Dollar-Cost Averaging to Self-Custody — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html" class="active">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / <a href="index.html">Topic Cards</a> / Card 02</div>
+<div class="kicker">Level 6 · 10-Point Topic Card 02 · Spot &amp; Custody</div>
+<h1>Dollar-Cost Averaging to Self-Custody</h1>
+<p class="lede">Scheduled AUD Bitcoin accumulation paired with batched &gt;=0.01 BTC withdrawals to prevent UTXO dust.</p>
+<div class="meta">
+  <span class="accent">Card 02 of 12</span>
+  <span>All 10 Mandatory Points</span>
+  <span><a href="../module-01-buying-first-sats/lesson.html">Related Module Lesson →</a></span>
+</div>
+<section class="ten-point-grid" aria-label="10-Point Topic Card">
+  
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 01</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">What It Is (One Sentence)</h2>
+          </div>
+          <p>Dollar-Cost Averaging (DCA) to self-custody is a systematic rule that buys a fixed AUD amount of Bitcoin on a fixed schedule and sweeps accumulated coins to a hardware wallet only once they reach a clean UTXO threshold.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 02</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Why It Exists</h2>
+          </div>
+          <p>It exists to eliminate emotional market-timing paralysis across Bitcoin&#x27;s 30%–70% volatility cycles while simultaneously preventing exchange counterparty accumulation and future on-chain UTXO fee bloat.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 03</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">How It Works Mechanically End to End</h2>
+          </div>
+          <p>An automated PayID transfer funds your exchange weekly or fortnightly, a scheduled buy or limit order converts AUD to BTC, the balance accrues temporarily on-venue until reaching &gt;=0.01 BTC (1,000,000 sats), and one batched withdrawal moves a single clean UTXO to a fresh hardware-verified bc1q/bc1p address.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 04</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Worked Example with Realistic Market Data</h2>
+          </div>
+          <p>Buying A$500 every fortnight for 12 months (A$13,000 total) at an average BTC/AUD of A$140,000 acquires 0.09286 BTC; sweeping quarterly (~0.023 BTC per sweep) produces 4 clean UTXOs that cost &lt;0.3% to spend even in a 100 sat/vB fee spike, versus 26 tiny UTXOs costing 6× more in future vBytes.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 05</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Costs, Fees &amp; Friction</h2>
+          </div>
+          <p>Pro order-book execution runs 0.10%–0.50% per buy; quarterly withdrawal batching cuts flat exchange withdrawal fees by 75%–90% compared to withdrawing every individual purchase.</p>
+        </article>
+        <article class="point-box p-red">
+          <div class="point-head">
+            <span class="point-num">Point 06</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Attack Surface, Failure Modes &amp; Recovery</h2>
+          </div>
+          <p>Failure modes include forgetting to sweep (leaving years of DCA exposed to exchange failure), withdrawing dust UTXOs (&lt;100k sats) that become uneconomical to spend, or failing to log individual AUD purchase dates for tax; recover by calendaring quarterly sweeps and exporting CSVs monthly.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 07</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Privacy, Surveillance &amp; Chain-Analysis Exposure</h2>
+          </div>
+          <p>Each withdrawal links your KYC exchange identity to the destination UTXO; never reuse addresses, and avoid recklessly consolidating KYC UTXOs with non-KYC coins in the same transaction.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 08</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Regulatory Status in Australia (+ US Contrast)</h2>
+          </div>
+          <p>In Australia, each individual DCA purchase creates a separate ATO CGT parcel with its own acquisition date and AUD cost base (holding &gt;12 months may qualify eligible individuals for the 50% CGT discount); US investors similarly track separate IRS tax lots (FIFO/SpecID) with 1-year long-term capital gains thresholds.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 09</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">When to Use — and When Not To</h2>
+          </div>
+          <p>Use for ongoing salary/business cash-flow accumulation over multi-year horizons; do not use for deploying a short-term trading balance or withdrawing tiny A$50 amounts on-chain.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 10</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Required Practice Exercise</h2>
+          </div>
+          <p>Open the Level 6 AU DCA &amp; Fee Benchmarker tool, model A$400/week for 52 weeks across Instant-Buy vs Pro Limit, and determine the optimal sweep frequency that keeps withdrawal fees under 0.25% and UTXOs &gt;= 1,000,000 sats.</p>
+        </article>
+</section>
+<nav class="pager" aria-label="Topic Card Navigation"><a href="01-au-regulated-spot-onramps.html"><small>Previous Card</small>Card 01: Australian Regulated Spot On-Ramps</a><a class="next" href="03-proof-of-reserves-audits.html"><small>Next Card</small>Card 03: Proof of Reserves Audits →</a></nav>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

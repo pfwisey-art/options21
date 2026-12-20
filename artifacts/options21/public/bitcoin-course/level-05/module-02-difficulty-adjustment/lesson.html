@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 02: Difficulty Adjustment | Level 5 Bitcoin Course</title>
+<meta name="description" content="How Bitcoin's 2,016-block retarget algorithm keeps average block intervals locked near 10 minutes — making Bitcoin the world's first perfectly supply-inelastic monetary asset.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 02</span>
+  </div>
+  <div class="kicker">Level 5 · Module 02 · Consensus Thermostat</div>
+  <h1>Module 02: <em>Difficulty Adjustment</em></h1>
+  <p class="lede">How Bitcoin's 2,016-block retarget algorithm keeps average block intervals locked near 10 minutes — making Bitcoin the world's first perfectly supply-inelastic monetary asset.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 02 of 10</span>
+    <span>Reading time: ~14 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Calculate the exact 2,016-block difficulty retarget from elapsed epoch timestamps.</li><li>Explain why single-epoch adjustments are hard-clamped to [0.25x, 4.0x].</li><li>Identify Satoshi's off-by-one bug (2,015 vs 2,016 intervals) and explain why consensus preserves it.</li><li>Analyse how Bitcoin survived the May–July 2021 China mining ban with 100% uptime.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 02 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module two: Difficulty Adjustment. Bitcoin's difficulty adjustment is the thermostat that makes its monetary policy unbreakable. Every two thousand and sixteen blocks, every full node independently measures how long those blocks took compared to the two-week target of one million two hundred and nine thousand six hundred seconds. If hashrate surges and blocks arrive too fast, difficulty rises; if miners unplug, difficulty falls. Single adjustments are clamped between a quarter and four times to prevent timestamp attacks. Even Satoshi's famous off-by-one bug, which measures two thousand and fifteen intervals instead of two thousand and sixteen, is preserved because consensus stability matters more than a point-zero-five percent tweak. In 2021, when China banned mining and half the network went dark, Bitcoin's record minus twenty-eight percent retarget healed block times automatically with zero downtime.</p>
+    </details>
+  </section>
+
+  
+<h2>1. Why Difficulty Must Adjust</h2>
+<p>In almost every commodity market on Earth, rising prices trigger higher production. If gold doubles in price, mining companies fire up marginal ore bodies and increase global supply. Without a difficulty adjustment, Bitcoin would suffer the exact same fate: a surge in price or a breakthrough in chip manufacturing would cause blocks to be mined every few seconds, exhausting the 21 million cap in months and flooding the P2P network with orphan forks.</p>
+<p>Satoshi Nakamoto prevented this with a brilliantly simple closed-loop feedback controller: <strong>every 2,016 blocks</strong> (exactly two weeks at 10 minutes per block, or <code>2,016 &times; 600 = 1,209,600 seconds</code>), every full node recalculates the required proof-of-work target deterministically from the blockchain's own timestamps.</p>
+<figure>
+  <img src="diagrams/fig1-retarget-2016-loop.png" alt="The self-regulating 2,016-block difficulty feedback loop.">
+  <figcaption>
+    <span><strong>Figure 2.1:</strong> The self-regulating 2,016-block difficulty feedback loop.</span>
+    <span class="fig-links"><a href="diagrams/fig1-retarget-2016-loop.svg" target="_blank">SVG</a><a href="diagrams/fig1-retarget-2016-loop.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. The Retarget Formula &amp; Worked Example</h2>
+<p>Difficulty (<code>D</code>) is inversely proportional to the 256-bit target (<code>T</code>): <code>D = T_max / T</code>, where <code>T_max</code> is the Genesis block target (difficulty 1). At the end of each 2,016-block epoch, nodes compute:</p>
+<pre><code>T_new = T_old * (Actual_Elapsed_Seconds / 1,209,600)
+D_new = D_old * (1,209,600 / Actual_Elapsed_Seconds)</code></pre>
+<p><strong>Worked Example:</strong> Suppose current difficulty is <code>100.0 T</code> (100 trillion) and a wave of new S21 XP deployments pushes global hashrate up by 20%. The 2,016 blocks are mined in just <strong>11.67 days</strong> (<code>1,008,000 seconds</code>) instead of 14 days:</p>
+<ul>
+  <li>Target shrinks by <code>1,008,000 / 1,209,600 = 0.8333</code>.</li>
+  <li>Difficulty rises to <code>100.0 T &times; (1,209,600 / 1,008,000) = 120.0 T</code> (+20.0%).</li>
+  <li>Average block time immediately snaps back to 10.0 minutes, and per-terahash BTC earnings drop proportionally.</li>
+</ul>
+
+<h2>3. The 4&times; Clamp Bounds</h2>
+<p>To prevent extreme oscillations or timestamp-manipulation attacks, Bitcoin Core enforces hard bounds on <code>Actual_Elapsed_Seconds</code> before computing <code>T_new</code>:</p>
+<ul>
+  <li><strong>Minimum elapsed time clamped at 3.5 days</strong> (<code>1,209,600 / 4 = 302,400 s</code>): Difficulty can at most <strong>quadruple (+300%)</strong> in one epoch.</li>
+  <li><strong>Maximum elapsed time clamped at 56 days</strong> (<code>1,209,600 &times; 4 = 4,838,400 s</code>): Difficulty can at most fall by <strong>75% (0.25&times;)</strong> in one epoch.</li>
+</ul>
+<p>If an even larger shock occurred (say 90% of hashrate vanished overnight), the adjustment would simply hit the 0.25&times; floor on epoch one and finish converging on epoch two.</p>
+<figure>
+  <img src="diagrams/fig2-4x-clamp-bounds.png" alt="Difficulty multiplier curve showing the hard 0.25x floor and 4.0x ceiling.">
+  <figcaption>
+    <span><strong>Figure 2.2:</strong> Difficulty multiplier curve showing the hard 0.25x floor and 4.0x ceiling.</span>
+    <span class="fig-links"><a href="diagrams/fig2-4x-clamp-bounds.svg" target="_blank">SVG</a><a href="diagrams/fig2-4x-clamp-bounds.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Satoshi's Off-by-One Bug</h2>
+<p>When Satoshi wrote the original retarget code in 2009, he calculated elapsed time as <code>timestamp(block 2015) - timestamp(block 0)</code> and compared it against <code>2016 &times; 600s</code>. Look closely: between block 0 and block 2015, there are only <strong>2,015 intervals</strong>, not 2,016! The interval between block 2015 and block 2016 is never measured by either epoch.</p>
+<p>This introduces a tiny systematic upward bias of <code>2016 / 2015 = +0.0496%</code> (~0.3 seconds per block). Why hasn't Bitcoin Core fixed it? Because changing a consensus rule requires a backwards-incompatible hard fork across every node on Earth — and risking a network split over 0.3 seconds per block is completely irrational. It remains one of the best illustrations of Bitcoin's conservative engineering culture.</p>
+<figure>
+  <img src="diagrams/fig3-off-by-one-bug.png" alt="Satoshi's off-by-one timestamp interval bug (2,015 vs 2,016 intervals).">
+  <figcaption>
+    <span><strong>Figure 2.3:</strong> Satoshi's off-by-one timestamp interval bug (2,015 vs 2,016 intervals).</span>
+    <span class="fig-links"><a href="diagrams/fig3-off-by-one-bug.svg" target="_blank">SVG</a><a href="diagrams/fig3-off-by-one-bug.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>5. Real-World Stress Test: The 2021 China Mining Ban</h2>
+<p>In May 2021, China — then hosting roughly half of all Bitcoin mining on Earth — ordered industrial farms offline. Block times stretched temporarily toward 14–18 minutes as exahashes went dark. Skeptics predicted a "death spiral." Instead, Bitcoin executed its protocol exactly as designed:</p>
+<p>Across three consecutive negative adjustments — culminating in a historic <strong>-27.94% drop on 3 July 2021</strong> (from 19.93T to 14.36T) — difficulty fell until remaining miners outside China suddenly earned ~39% more BTC per terahash overnight. That automatic profit signal funded the rapid relocation of machines to North America, Northern Europe, Central Asia, and South America, proving Bitcoin's antifragility under real geopolitical fire.</p>
+<figure>
+  <img src="diagrams/fig4-china-ban-2021-adjustment.png" alt="Mainnet difficulty self-healing through the 2021 China mining ban.">
+  <figcaption>
+    <span><strong>Figure 2.4:</strong> Mainnet difficulty self-healing through the 2021 China mining ban.</span>
+    <span class="fig-links"><a href="diagrams/fig4-china-ban-2021-adjustment.svg" target="_blank">SVG</a><a href="diagrams/fig4-china-ban-2021-adjustment.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout key">
+  <p><strong>The Economic Bottom Line:</strong> Because of the difficulty adjustment, Bitcoin's supply elasticity is strictly <strong>zero</strong>. Throwing ten times more capital and energy at Bitcoin mining does not produce a single extra coin per day — it only strengthens the thermodynamic security wall protecting the ledger.</p>
+</blockquote>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>If 2,016 blocks are mined in exactly 16.8 days (1,451,520 seconds) when current difficulty is 90.0 T, what will the new difficulty be after the retarget?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p><code>D_new = 90.0 T &times; (1,209,600 / 1,451,520) = 90.0 T &times; 0.8333 = 75.0 T</code> — a <strong>-16.67%</strong> downward adjustment, which immediately lowers the hashing requirement so mean block time returns to 10 minutes.</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 02 Slides (PPTX)</a>
+    <a href="../cards/02-difficulty-adjustment.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/attack-cost-difficulty-simulator.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-01-proof-of-work/lesson.html"><small>Previous Module</small>&larr; Module 01: Proof of Work</a>
+    <a class="next" href="../module-03-halving-schedule/lesson.html"><small>Next Module</small>Module 03: Halving Schedule &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

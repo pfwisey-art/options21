@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 8: Protocol Upgrades | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Distinguish soft forks from hard forks, trace BIP 9, BIP 8, Speedy Trial, and UASF activation mechanisms, review P2SH, SegWit, and Taproot, and survey covenant proposals (OP_CTV, OP_CAT).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 8</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 8 of 10</div>
+  <h1>Module 8: <em>Protocol Upgrades</em></h1>
+  <p class="lede">Soft forks vs hard forks, BIP 8/9 &amp; UASF activation, P2SH/SegWit/Taproot history, and covenants</p>
+  <div class="meta">
+    <span class="accent">Est. 1.2–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Define soft forks (tightening rules, backward-compatible) versus hard forks (loosening/changing rules, non-backward-compatible chain split).</li>
+    <li>Trace Bitcoin&#x27;s soft-fork activation mechanisms: IsSuperMajority, BIP 9 (versionbits), BIP 148 UASF, Speedy Trial, and BIP 8 (LOT=true vs LOT=false).</li>
+    <li>Summarise the technical purpose and governance lessons of Bitcoin&#x27;s three landmark upgrades: P2SH (2012), SegWit (2017), and Taproot (2021).</li>
+    <li>Explain what Bitcoin covenants are and compare leading open proposals: OP_CHECKTEMPLATEVERIFY (BIP 119), OP_CAT (BIP 347), and OP_VAULT (BIP 345).</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 8: Protocol Upgrades</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 8: Protocol Upgrades. Changing the rules of a trillion-dollar decentralized monetary network with no CEO is one of the hardest governance problems in software engineering. Bitcoin distinguishes sharply between two classes of consensus change. A soft fork tightens the rules: every block valid under the new rules is still valid under the old rules, so unupgraded full nodes stay on the same chain without being forced to upgrade. A hard fork loosens or alters rules so that unupgraded nodes reject the new blocks, causing a permanent chain split unless one hundred percent of the ecosystem coordinates simultaneously. For that reason, Bitcoin has evolved exclusively via backward-compatible soft forks: Pay-to-Script-Hash in 2012, SegWit in 2017 — activated only after users deployed the BIP 148 User-Activated Soft Fork to overcome miner stalling — and Taproot in 2021 via a three-month Speedy Trial window. Today, protocol researchers are debating the next generation of opt-in soft forks centred on covenants: rules that constrain how a coin can be spent in future transactions. Proposals such as OP_CHECKTEMPLATEVERIFY, OP_CAT, and OP_VAULT aim to enable native custody vaults with clawback windows, congestion-controlled batching, and more scalable Layer 2 architectures — while preserving Bitcoin&#x27;s trademark conservatism and ossification discipline.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 8 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Bitcoin's monetary credibility rests on predictability: nobody should be able to wake up tomorrow and arbitrarily rewrite the 21 million supply cap or confiscate coins. Yet Bitcoin is also living engineering — it has upgraded its script engine, signature scheme, and block weight accounting without a single day of downtime. Understanding how Bitcoin upgrades — and why upgrading is intentionally slow — is essential for every serious participant.</p>
+
+<h2>8.1 Soft Forks vs Hard Forks</h2>
+<p>Every consensus rule change falls into one of two mathematical categories:</p>
+<ul>
+  <li><strong>Soft Fork (Rule Tightening — Backward-Compatible):</strong> The new valid set of blocks is a <em>strict subset</em> of the old valid set. Upgraded nodes reject blocks that violate the new rule, while unupgraded nodes still accept every block produced by upgraded miners as valid. Soft forks avoid coercive chain splits and allow users to opt into new features (like SegWit or Taproot) at their own pace.</li>
+  <li><strong>Hard Fork (Rule Loosening/Replacement — Not Backward-Compatible):</strong> The new rules permit blocks that unupgraded nodes consider <em>invalid</em> (for example, raising the block weight cap above 4 MWU or changing the supply schedule). Unless virtually 100% of economic nodes upgrade together, the network fractures into two competing ledgers and two competing coins (as occurred with Bitcoin Cash in August 2017).</li>
+</ul>
+
+<figure>
+  <img src="images/diag-01.png" alt="Soft Fork vs Hard Fork Compatibility Matrix">
+  <figcaption><span><strong>Figure 8.1:</strong> Soft forks restrict the valid block set so old nodes stay in sync; hard forks expand it, causing old nodes to reject new blocks.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>8.2 Activation Mechanisms: BIP 9, UASF, Speedy Trial, and BIP 8</h2>
+<p>Even when developers agree a soft fork is safe, the network must coordinate <em>when</em> nodes start enforcing the new rule so upgraded miners and nodes do not accidentally split:</p>
+<ol>
+  <li><strong>BIP 9 (Versionbits — 2016):</strong> Uses bits in the block header's <code>nVersion</code> field. Over a 2,016-block difficulty period, if ≥95% of blocks signal readiness, the soft fork moves from <code>STARTED</code> to <code>LOCKED_IN</code> and becomes <code>ACTIVE</code> one period later. Lesson learned in 2017: a 95% miner threshold gave a 6% mining minority an effective veto over user-desired upgrades.</li>
+  <li><strong>UASF — User-Activated Soft Fork (BIP 148, 2017):</strong> When SegWit stalled under BIP 9 despite broad user/exchange support, users deployed BIP 148 nodes configured to reject non-signalling blocks after 1 August 2017. Faced with economic nodes rejecting their blocks, miners signalled SegWit ahead of the deadline and SegWit locked in cleanly without a split.</li>
+  <li><strong>Speedy Trial (Taproot, 2021):</strong> A short 3-month BIP 9-style window with a 90% signalling threshold and a 3-month grace period before activation. Taproot locked in smoothly in June 2021 and activated at block 709,632 in November 2021.</li>
+  <li><strong>BIP 8 (Height-Based Activation with <code>LOT</code>):</strong> Improves on BIP 9 by using block heights instead of timestamps and introduces the <code>lockinontimeout</code> (LOT) parameter — letting the community choose between clean failure (<code>LOT=false</code>) or forced user activation (<code>LOT=true</code>).</li>
+</ol>
+
+<figure>
+  <img src="images/diag-02.png" alt="Soft-Fork Activation State Machine">
+  <figcaption><span><strong>Figure 8.2:</strong> Lifecycle states of a soft-fork deployment across 2,016-block retarget windows under BIP 9, Speedy Trial, and BIP 8.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>8.3 Historic Landmark Upgrades</h2>
+<table>
+<thead><tr><th>Year</th><th>Upgrade (BIP)</th><th>Mechanism</th><th>What It Unlocked</th></tr></thead>
+<tbody>
+<tr><td><strong>2012</strong></td><td>P2SH (BIP 16)</td><td>Flag-day / miner signalling</td><td>Standardised multisig addresses (<code>3...</code>) and sender-agnostic script hashes.</td></tr>
+<tr><td><strong>2015–16</strong></td><td>CLTV (BIP 65) &amp; CSV (BIP 112)</td><td>ISM / BIP 9</td><td>Absolute and relative timelocks — the building blocks of Lightning HTLCs and inheritance vaults.</td></tr>
+<tr><td><strong>2017</strong></td><td>SegWit (BIP 141/143/147)</td><td>BIP 9 + BIP 148 UASF</td><td>Eliminated txid malleability, introduced 4 MWU weight &amp; witness discount, enabled Lightning Network.</td></tr>
+<tr><td><strong>2021</strong></td><td>Taproot (BIP 340/341/342)</td><td>Speedy Trial (90%)</td><td>Schnorr signatures, key aggregation (MuSig2), MAST script privacy, and Tapscript extensibility.</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="images/diag-03.png" alt="Timeline of Landmark Bitcoin Consensus Upgrades">
+  <figcaption><span><strong>Figure 8.3:</strong> Fifteen years of backward-compatible soft forks — from P2SH and timelocks to SegWit, Taproot, and open covenant proposals.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>8.4 Open Proposals: Covenants (<code>OP_CTV</code>, <code>OP_CAT</code>, <code>OP_VAULT</code>)</h2>
+<p>Traditional Bitcoin Script restricts <em>who</em> can spend a coin (e.g., "provide a valid signature from Alice"), but once Alice signs, she can send the coins anywhere. A <strong>covenant</strong> restricts <em>how and where</em> the coin can be spent in the next transaction:</p>
+<ul>
+  <li><strong><code>OP_CHECKTEMPLATEVERIFY</code> (<code>OP_CTV</code>, BIP 119):</strong> Commits a UTXO to an exact template hash of the spending transaction's outputs. Enables pre-committed cold-storage vaults, non-interactive payment pools, Ark/Timeout Trees for Layer 2 scaling, and congestion-controlled batching. Simple, minimal, and widely studied, though some critics want a more general primitive.</li>
+  <li><strong><code>OP_CAT</code> (BIP 347):</strong> Re-enables a tiny 13-line opcode Satoshi disabled in 2010 that concatenates two stack items (up to 520 bytes). Combined with Tapscript, <code>OP_CAT</code> unlocks transaction introspection, vaults, BitVM bridges, and quantum-resistant Lamport/Winternitz signatures — at the cost of a much wider, harder-to-predict design space.</li>
+  <li><strong><code>OP_VAULT</code> (BIP 345):</strong> Purpose-built opcodes for self-custody vaults: spending from cold storage starts a mandatory delay window (e.g., 144 blocks / 24 hours) during which a watchtower or recovery key can claw funds back to a deeper emergency cold wallet if an attacker steals your signing key.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-04.png" alt="How Covenants Work: OP_CTV, OP_CAT and Vaults">
+  <figcaption><span><strong>Figure 8.4:</strong> How a covenant-enforced Bitcoin vault inserts a timelocked unvaulting window with an emergency clawback path.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 8.1 — Soft Fork or Hard Fork? Classify each hypothetical change</h4>
+  <p>(a) Reducing the maximum block weight from 4 MWU to 2 MWU; (b) Raising the maximum block weight from 4 MWU to 8 MWU; (c) Redefining an unused OP_NOP4 opcode to enforce a new timelock check.</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>(a) Soft fork (tightens rules — every ≤2 MWU block is already valid under the 4 MWU rule). (b) Hard fork (loosens rules — old nodes immediately reject any block &gt;4 MWU, splitting the chain). (c) Soft fork (OP_NOP4 previously always succeeded; making it fail unless a condition is met strictly tightens validity).</p></details>
+</div><div class="worked-check">
+  <h4>Check 8.2 — BIP 8 LOT=true vs LOT=false</h4>
+  <p>What is the key governance difference between BIP 8 with Lock-in On Timeout set to false versus true?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>With LOT=false, if miners do not reach the signalling threshold (e.g., 90% in a 2,016-block window) before timeout, the proposal simply fails cleanly without risking a chain split. With LOT=true, if timeout arrives without miner signalling, nodes force a mandatory lock-in (requiring miners to signal in the final window or have their blocks rejected) — effectively encoding a User-Activated Soft Fork.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-07-script-types/index.html"><small>&larr; Previous Module</small>Module 7: Script Types and Standard Transactions</a>
+    <a class="next" href="../module-09-block-explorers/index.html"><small>Next Module &rarr;</small>Module 9: Block Explorers and Public Data</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="580" rx="14" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="1098" height="578" rx="14" fill="none" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1100" height="6" rx="3" fill="url(#goldGrad)"/>
+  <text x="36" y="46" fill="#F0F2F8" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600">Cryptographic Proof-of-Reserve &amp; Auditor Evidence Pack</text>
+  <text x="36" y="72" fill="#8892A4" font-family="Arial, Helvetica, sans-serif" font-size="14">How an Australian SMSF auditor verifies existence, ownership, valuation, and separation without touching private keys</text>
+  <text x="1064" y="44" text-anchor="end" fill="#F59E0B" font-family="'Courier New', monospace" font-size="12" font-weight="700">OPTIONS21 · BITCOIN CAPSTONE</text>
+  <line x1="36" y1="86" x2="1064" y2="86" stroke="#2A3045" stroke-width="1"/>
+  
+  <!-- Step 1 -->
+  <rect x="40" y="122" width="225" height="360" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+  <text x="152" y="152" text-anchor="middle" fill="#22D3EE" font-family="'Courier New', monospace" font-size="12" font-weight="700">1. WATCH-ONLY XPUB</text>
+  <text x="152" y="182" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">Output Descriptor</text>
+  <text x="58" y="218" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Trustee supplies read-only</text>
+  <text x="58" y="238" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">descriptor / xpub to auditor.</text>
+  <text x="58" y="274" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Auditor derives all addresses</text>
+  <text x="58" y="294" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">and checks 30 June block</text>
+  <text x="58" y="314" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">height balance independently.</text>
+  <rect x="58" y="356" width="188" height="96" rx="8" fill="#0D0F14" stroke="#2A3045"/>
+  <text x="152" y="384" text-anchor="middle" fill="#22C55E" font-family="'Courier New', monospace" font-size="11.5">PROVES: EXISTENCE</text>
+  <text x="152" y="408" text-anchor="middle" fill="#8892A4" font-family="Arial, sans-serif" font-size="12">Exact BTC UTXO balance</text>
+  <text x="152" y="428" text-anchor="middle" fill="#8892A4" font-family="Arial, sans-serif" font-size="12">at 30 June 23:59 AEST</text>
+
+  <line x1="265" y1="302" x2="298" y2="302" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arrTeal)"/>
+
+  <!-- Step 2 -->
+  <rect x="304" y="122" width="225" height="360" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+  <text x="416" y="152" text-anchor="middle" fill="#FBBF24" font-family="'Courier New', monospace" font-size="12" font-weight="700">2. SIGNED MESSAGE</text>
+  <text x="416" y="182" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">BIP-322 / Hardware Sig</text>
+  <text x="322" y="218" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Auditor issues unique nonce:</text>
+  <text x="322" y="242" fill="#FBBF24" font-family="'Courier New', monospace" font-size="11">"Wise SMSF Audit 30-06-2026"</text>
+  <text x="322" y="274" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Trustee signs with hardware</text>
+  <text x="322" y="294" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">keys (or executes 1,000-sat</text>
+  <text x="322" y="314" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">micro-spend to self).</text>
+  <rect x="322" y="356" width="188" height="96" rx="8" fill="#0D0F14" stroke="#2A3045"/>
+  <text x="416" y="384" text-anchor="middle" fill="#FBBF24" font-family="'Courier New', monospace" font-size="11.5">PROVES: CONTROL</text>
+  <text x="416" y="408" text-anchor="middle" fill="#8892A4" font-family="Arial, sans-serif" font-size="12">Trustee controls private</text>
+  <text x="416" y="428" text-anchor="middle" fill="#8892A4" font-family="Arial, sans-serif" font-size="12">keys without exposing seeds</text>
+
+  <line x1="529" y1="302" x2="562" y2="302" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+
+  <!-- Step 3 -->
+  <rect x="568" y="122" width="225" height="360" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="2"/>
+  <text x="680" y="152" text-anchor="middle" fill="#A78BFA" font-family="'Courier New', monospace" font-size="12" font-weight="700">3. BANK → UTXO TRAIL</text>
+  <text x="680" y="182" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">Source of Funds Audit</text>
+  <text x="586" y="218" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• SMSF bank statement AUD</text>
+  <text x="586" y="242" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• Exchange trade confirmations</text>
+  <text x="586" y="266" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• Withdrawal TXIDs matching</text>
+  <text x="586" y="286" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">  SMSF multisig UTXOs</text>
+  <text x="586" y="314" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• Signed Trustee Attestation</text>
+  <rect x="586" y="356" width="188" height="96" rx="8" fill="#0D0F14" stroke="#2A3045"/>
+  <text x="680" y="384" text-anchor="middle" fill="#A78BFA" font-family="'Courier New', monospace" font-size="11.5">PROVES: SEPARATION</text>
+  <text x="680" y="408" text-anchor="middle" fill="#8892A4" font-family="Arial, sans-serif" font-size="12">Beneficial ownership by</text>
+  <text x="680" y="428" text-anchor="middle" fill="#8892A4" font-family="Arial, sans-serif" font-size="12">SMSF (SIS Reg 4.09A)</text>
+
+  <line x1="793" y1="302" x2="826" y2="302" stroke="#22C55E" stroke-width="2.5" marker-end="url(#arrGreen)"/>
+
+  <!-- Step 4 -->
+  <rect x="832" y="122" width="228" height="360" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+  <text x="946" y="152" text-anchor="middle" fill="#22C55E" font-family="'Courier New', monospace" font-size="12" font-weight="700">4. AUDITOR SIGN-OFF</text>
+  <text x="946" y="182" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">Unqualified Opinion</text>
+  <text x="850" y="218" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• Part A: Financial Report</text>
+  <text x="850" y="242" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• Part B: SIS Compliance</text>
+  <text x="850" y="266" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• Market Value verified via</text>
+  <text x="850" y="286" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">  AUD exchange close</text>
+  <text x="850" y="314" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">• Zero ACR contraventions</text>
+  <rect x="850" y="356" width="192" height="96" rx="8" fill="#22C55E" fill-opacity="0.12" stroke="#22C55E"/>
+  <text x="946" y="394" text-anchor="middle" fill="#22C55E" font-family="'Courier New', monospace" font-size="12" font-weight="700">CLEAN AUDIT PACK</text>
+  <text x="946" y="420" text-anchor="middle" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12">Ready for SMSF Annual</text>
+  <text x="946" y="438" text-anchor="middle" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12">Return (SAR) lodgement</text>
+
+  <text x="36" y="564" fill="#64748B" font-family="'Courier New', monospace" font-size="11">Options21 Bitcoin Course · Section 12 Capstone &amp; Resources · General Information Only (AFSL 247412)</text>
+</svg>

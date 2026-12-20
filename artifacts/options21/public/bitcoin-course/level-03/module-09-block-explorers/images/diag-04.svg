@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 9 · FIGURE 9.4</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Public Explorer vs Private Self-Hosted Explorer Privacy</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Searching your own address on a public website links your home IP directly to your on-chain balance.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="574" height="430" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="574" height="6" rx="3" fill="#EF4444"/>
+  <text x="68" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Querying Public Explorer (Clearnet)</text>
+  <text x="68" y="226" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">SILENT IDENTITY CORRELATION</text>
+  <text x="68" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Browser sends HTTPS request from home IP</text>
+  <text x="68" y="274" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Server logs: IP + timestamp + queried txid</text>
+  <text x="68" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Checking 3 personal addresses clusters them</text>
+  <text x="68" y="322" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">  even BEFORE they are ever spent together!</text>
+  <text x="68" y="346" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• CDN / analytics scripts see browser fingerprint</text>
+  <text x="68" y="370" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Relies on third party&#x27;s view of mempool</text>
+  <rect x="658" y="160" width="574" height="430" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="658" y="160" width="574" height="6" rx="3" fill="#22C55E"/>
+  <text x="678" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Querying Your Self-Hosted Explorer</text>
+  <text x="678" y="226" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">COMPLETE AUDIT SOVEREIGNTY</text>
+  <text x="678" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Queries stay inside 192.168.x.x / Tailscale</text>
+  <text x="678" y="274" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Zero external servers learn which UTXOs you own</text>
+  <text x="678" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Backed 100% by your own validating bitcoind</text>
+  <text x="678" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• No rate limits for Python/SMSF audit scripts</text>
+  <text x="678" y="346" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Instant local RBF/CPFP &amp; mempool inspection</text>
+  <rect x="48" y="610" width="1184" height="48" rx="10" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+  <text x="640" y="639" text-anchor="middle" fill="#FBBF24" font-family="system-ui,sans-serif" font-size="14.5" font-weight="600">Rule of Thumb: Never paste a personal address or xpub into a public clearnet explorer from your home IP.</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

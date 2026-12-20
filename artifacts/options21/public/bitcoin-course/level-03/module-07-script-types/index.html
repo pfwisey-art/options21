@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 7: Script Types and Standard Transactions | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Decode every standard Bitcoin output script from legacy P2PKH and P2SH multisig wrappers to native SegWit P2WPKH/P2WSH, Taproot P2TR, and OP_RETURN data outputs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 7</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 7 of 10</div>
+  <h1>Module 7: <em>Script Types and Standard Transactions</em></h1>
+  <p class="lede">P2PKH, P2SH, P2WPKH, P2WSH, P2TR (Taproot), and OP_RETURN data carriers</p>
+  <div class="meta">
+    <span class="accent">Est. 1.4–1.6 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Identify all five spendable standard script types (P2PKH, P2SH, P2WPKH, P2WSH, P2TR) by their address prefix, encoding (Base58Check vs Bech32/Bech32m), and scriptPubKey template.</li>
+    <li>Explain how P2SH shifts script complexity from sender to spender and enabled both multisig and backward-compatible Wrapped SegWit.</li>
+    <li>Contrast Taproot (P2TR) key-path spending (single Schnorr signature, indistinguishable from single-sig) with script-path spending (MAST leaf reveal).</li>
+    <li>Evaluate OP_RETURN as a provably unspendable data carrier, its standardness size limits, and the ongoing block-space controversy.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 7: Script Types and Standard Transactions</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 7: Script Types and Standard Transactions. Bitcoin does not store account balances; it locks satoshis inside tiny, stack-based spending puzzles written in Bitcoin Script. Over Bitcoin&#x27;s history, five standard spendable script templates have emerged. Legacy Pay-to-Public-Key-Hash, or P2PKH, uses Base58Check addresses starting with 1 and places signatures inside scriptSig. Pay-to-Script-Hash, or P2SH, uses addresses starting with 3 and lets a sender pay a short hash while deferring complex multisig or wrapped SegWit scripts to the spender. Native SegWit — P2WPKH and P2WSH — uses lowercase Bech32 addresses starting with bc1q, moving signatures into the discounted witness structure and eliminating third-party transaction malleability. Taproot, or P2TR, uses Bech32m addresses starting with bc1p and introduces Schnorr signatures plus Merklised Alternative Script Trees, or MAST. In the cooperative key-path case, a multi-party vault or Lightning channel close looks identical on-chain to a simple single-signature spend — delivering both lower fees and superior privacy. Finally, we examine OP_RETURN: a provably unspendable output that lets nodes omit embedded metadata from the precious UTXO set, alongside the perennial debate over non-monetary data on Bitcoin&#x27;s base layer.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 7 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Every Bitcoin output is locked by a small program called a <code>scriptPubKey</code>, written in <strong>Bitcoin Script</strong> — a deliberately non-Turing-complete, stack-based language with no loops (so execution always terminates in bounded time). While Script supports thousands of theoretical combinations, Bitcoin Core relays only a tight set of <strong>standard transaction templates</strong>.</p>
+
+<h2>7.1 The Five Spendable Standard Script Types</h2>
+
+<table>
+<thead><tr><th>Type</th><th>Prefix &amp; Encoding</th><th><code>scriptPubKey</code> Template</th><th>Unlocking Data</th><th>Primary Use</th></tr></thead>
+<tbody>
+<tr><td><strong>P2PKH</strong></td><td><code>1...</code> (Base58Check)</td><td><code>OP_DUP OP_HASH160 &lt;20B_hash&gt; OP_EQUALVERIFY OP_CHECKSIG</code></td><td><code>scriptSig: &lt;sig&gt; &lt;pubkey&gt;</code></td><td>Original 2009 legacy single-sig</td></tr>
+<tr><td><strong>P2SH</strong> (BIP 16)</td><td><code>3...</code> (Base58Check)</td><td><code>OP_HASH160 &lt;20B_script_hash&gt; OP_EQUAL</code></td><td><code>scriptSig: &lt;sigs...&gt; &lt;redeemScript&gt;</code></td><td>Legacy multisig &amp; Wrapped SegWit</td></tr>
+<tr><td><strong>P2WPKH</strong> (BIP 141)</td><td><code>bc1q...</code> (Bech32, 42 ch)</td><td><code>OP_0 &lt;20B_pubkey_hash&gt;</code></td><td><code>witness: [&lt;sig&gt;, &lt;pubkey&gt;]</code></td><td>Modern single-sig default</td></tr>
+<tr><td><strong>P2WSH</strong> (BIP 141)</td><td><code>bc1q...</code> (Bech32, 62 ch)</td><td><code>OP_0 &lt;32B_script_sha256&gt;</code></td><td><code>witness: [&lt;inputs&gt;, &lt;witnessScript&gt;]</code></td><td>Native SegWit multisig &amp; HTLCs</td></tr>
+<tr><td><strong>P2TR</strong> (BIP 341)</td><td><code>bc1p...</code> (Bech32m, 62 ch)</td><td><code>OP_1 &lt;32B_xonly_pubkey&gt;</code></td><td><code>witness: [&lt;64B_schnorr_sig&gt;]</code> (key-path)</td><td>Next-gen single-sig, MuSig2, MAST vaults</td></tr>
+</tbody>
+</table>
+
+<figure>
+  <img src="images/diag-01.png" alt="Evolution of Bitcoin Standard Script Types">
+  <figcaption><span><strong>Figure 7.1:</strong> Evolution of Bitcoin's five standard output scripts from 2009 P2PKH through SegWit v0 to Taproot (SegWit v1).</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>7.2 From Legacy P2PKH &amp; P2SH to Native SegWit</h2>
+<p>In legacy <strong>P2PKH</strong>, the spender places their ECDSA signature inside <code>scriptSig</code> — which is hashed into the <code>txid</code>. Because ECDSA signatures could be slightly modified by a third party without invalidating them, an attacker could mutate the <code>txid</code> of an unconfirmed transaction (<strong>transaction malleability</strong>), breaking unconfirmed transaction chains required by Layer 2 protocols like the Lightning Network.</p>
+<p><strong>P2SH (2012)</strong> improved usability by letting a sender pay a fixed 20-byte hash of a complex <code>redeemScript</code> (such as a 2-of-3 multisig), shifting the fee burden of revealing that script onto the spender. When SegWit launched in 2017, wallets used <strong>P2SH-P2WPKH</strong> (<code>3...</code>) as a transitional bridge so legacy wallets could pay SegWit receivers.</p>
+<p><strong>Native SegWit (P2WPKH / P2WSH)</strong> moves all signatures and witness scripts out of <code>scriptSig</code> (leaving <code>scriptSig</code> empty) and into the separate <code>witness</code> array. Because <code>txid</code> hashes only non-witness fields, third-party malleability is eliminated completely, witness bytes receive the 4× weight discount, and <strong>Bech32</strong> encoding provides case-insensitive QR efficiency and superior typo detection.</p>
+
+<figure>
+  <img src="images/diag-02.png" alt="Stack Execution: P2PKH vs Native SegWit P2WPKH">
+  <figcaption><span><strong>Figure 7.2:</strong> Comparing P2PKH and P2WPKH — separating witness data fixes txid malleability and unlocks the 4× witness discount.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>7.3 Taproot (P2TR): Schnorr Signatures &amp; MAST</h2>
+<p>Activated at block 709,632 in November 2021 (BIPs 340, 341, 342), <strong>Pay-to-Taproot (P2TR)</strong> is Bitcoin's cleanest script design yet. A P2TR output commits to a single 32-byte x-only public key <em>Q</em> that secretly tweaks an internal key <em>P</em> with the Merkle root of a tree of alternative scripts (<strong>MAST</strong> — Merklised Alternative Script Trees):</p>
+<ul>
+  <li><strong>Key-Path Spend (Cooperative):</strong> If all parties agree (whether a single user, a 2-of-3 MuSig2 multisig, or a cooperative Lightning channel close), they produce a single 64-byte <strong>Schnorr signature</strong>. On-chain, nobody can tell whether that output was a single key, a 5-of-7 corporate treasury, or a timelocked inheritance vault!</li>
+  <li><strong>Script-Path Spend (Fallback):</strong> Only if cooperation fails (e.g., a lost key triggering a 1-year inheritance timelock) does the spender reveal the single specific script leaf being executed plus a short Merkle proof — all unused fallback branches remain permanently private and never consume block space.</li>
+  <li><strong>Bech32m (BIP 350):</strong> Taproot addresses use Bech32m (<code>bc1p...</code>), fixing a subtle length-extension checksum edge case in original Bech32 for witness version ≥ 1.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-03.png" alt="Taproot Key-Path vs MAST Script-Path">
+  <figcaption><span><strong>Figure 7.3:</strong> Taproot's dual spend paths — cooperative spends collapse to one 64-byte Schnorr signature; fallback scripts reveal only the executed leaf.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>7.4 <code>OP_RETURN</code>, Data Carriers, and Block-Space Controversies</h2>
+<p>An <strong><code>OP_RETURN</code></strong> output has the locking script <code>OP_RETURN &lt;data&gt;</code> and normally carries 0 satoshis. Whenever Script encounters <code>OP_RETURN</code>, execution immediately fails — making the output <strong>provably unspendable</strong>. Full nodes therefore skip inserting <code>OP_RETURN</code> outputs into the RAM-resident UTXO set, keeping <code>chainstate/</code> clean.</p>
+<p>Historically, Bitcoin Core's default relay policy limited standard <code>OP_RETURN</code> payloads to <strong>80 bytes</strong> (<code>-datacarriersize=83</code> bytes total script) to anchor cryptographic commitments (such as OpenTimestamps hashes or sidechain proofs) without encouraging bulk file storage. In recent years (2023–2026), witness-based inscriptions (Ordinals) and debates over relaxing or removing the 80-byte <code>OP_RETURN</code> policy limit (notably Bitcoin Core v30 discussions in 2025) sparked intense community debate:</p>
+<ul>
+  <li><strong>Policy Relaxers argue:</strong> Trying to filter arbitrary data via mempool policy fails when miners accept out-of-band payments, and pushing data into fake UTXOs or witness scripts is worse for node health than transparent, prunable <code>OP_RETURN</code> outputs.</li>
+  <li><strong>Policy Conservatives argue:</strong> Keeping tight default relay filters signals Bitcoin's monetary purpose and raises friction against non-financial spam bloating archival disks.</li>
+</ul>
+<p>Crucially, remember Module 4: <code>datacarriersize</code> is a <strong>local relay policy</strong>, not a consensus rule — every node operator remains free to configure their own mempool policy while staying 100% in consensus on mined blocks.</p>
+
+<figure>
+  <img src="images/diag-04.png" alt="OP_RETURN Outputs: UTXO Hygiene vs Block-Space Debates">
+  <figcaption><span><strong>Figure 7.4:</strong> How OP_RETURN avoids permanent UTXO-set bloat compared with fake-pubkey data embedding, and the policy debate surrounding data carriers.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 7.1 — Address Recognition Drill</h4>
+  <p>You are given four mainnet addresses: (a) 1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa, (b) 3J98t1WpEZ73CNmQviecrnyiWrnqRhWNLy, (c) bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4, (d) bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297. Identify the script type and encoding of each.</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>(a) P2PKH (Legacy, Base58Check); (b) P2SH (Base58Check — could be multisig or wrapped SegWit P2SH-P2WPKH); (c) P2WPKH (Native SegWit v0, Bech32, 42 chars); (d) P2TR (Taproot / SegWit v1, Bech32m, 62 chars).</p></details>
+</div><div class="worked-check">
+  <h4>Check 7.2 — Why OP_RETURN Beats Fake-Pubkey Data Embedding</h4>
+  <p>Why did Bitcoin Core developers introduce OP_RETURN as a standard output instead of banning data completely?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Because anyone can disguise arbitrary bytes as a fake 20-byte pubkey hash in a P2PKH output — and full nodes cannot tell it is unspendable, so those fake UTXOs bloat the RAM-critical UTXO set forever! OP_RETURN is provably unspendable at validation time, so full nodes never insert it into chainstate/.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-06-transaction-lifecycle/index.html"><small>&larr; Previous Module</small>Module 6: Transaction Lifecycle</a>
+    <a class="next" href="../module-08-protocol-upgrades/index.html"><small>Next Module &rarr;</small>Module 8: Protocol Upgrades</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

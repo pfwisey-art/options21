@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Card 10: Security Budget & Long-Term Fee Market | Level 5 Topic Cards</title>
+<meta name="description" content="Transitioning Bitcoin's multi-billion-dollar PoW defense from declining subsidy to Layer-1 settlement fees.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../module-10-security-budget-debate/lesson.html">Related Module</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 10</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Economics · Card 10 of 10</div>
+  <h1><em>Security Budget & Long-Term Fee Market</em></h1>
+  <p class="lede">Transitioning Bitcoin's multi-billion-dollar PoW defense from declining subsidy to Layer-1 settlement fees.</p>
+  <div class="meta">
+    <span class="accent">All 10 Required Sections</span>
+    <span>Category: Economics</span>
+    <span>Australia + US Regulatory Contrast</span>
+  </div>
+
+  <section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">01</span>
+      <h3>What It Is in One Sentence</h3>
+    </div>
+    <p>Bitcoin's Security Budget is the total real-value revenue (subsidy plus transaction fees) paid annually to miners, which must transition from declining block subsidies to sustainable Layer-1 fees while preserving the 21 million cap.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">02</span>
+      <h3>Why It Exists</h3>
+    </div>
+    <p>As halvings reduce subsidy toward 0.78 BTC (2032) and 0.19 BTC (2040), Bitcoin's long-term resistance to 51% attacks depends on real-world purchasing power paid via fees for scarce blockspace.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">03</span>
+      <h3>How It Works Mechanically End to End</h3>
+    </div>
+    <p>Users bid in satoshis per virtual byte (sat/vB) for inclusion in 4 million weight-unit (~1 MB vSize) blocks. High-value settlement (Lightning/L2 anchoring, institutional transfers, custody sweeps) pays miners directly; RBF, CPFP, Package Relay, and Core's nLockTime protect against fee-sniping MEV and private accelerators.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">04</span>
+      <h3>Worked Example (Real / Mainnet Numbers)</h3>
+    </div>
+    <p>In Era 9 (2040, 0.1953 BTC subsidy), if average fees reach 0.8047 BTC/block (~80 sat/vB on a full 1 MvB block) and BTC's real purchasing power is $400,000, total miner revenue = 52,560 * 1.0 * $400,000 = $21.02 billion/year.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">05</span>
+      <h3>Costs, Fees, and Friction</h3>
+    </div>
+    <p>Sustaining a healthy fee market means Layer-1 on-chain fees will naturally rise over decades during peak demand — making batched payouts, SegWit/Taproot efficiency, and Layer-2 (Lightning) essential for small everyday payments.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">06</span>
+      <h3>Attack Surface, Failure Modes, and Recovery</h3>
+    </div>
+    <p>Failure modes include chronically empty mempools leading to shrinking hashpower, out-of-band fee accelerators centralising large pools, or fee-sniping reorgs. Mitigations: growing L2 settlement utility, Stratum v2, Package Relay, and rejecting destructive tail-emission forks.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">07</span>
+      <h3>Privacy, Surveillance, and Chain-Analysis Exposure</h3>
+    </div>
+    <p>Rising Layer-1 fees encourage UTXO consolidation and Layer-2 usage; while Lightning improves retail privacy, careless UTXO consolidation merges address clusters on-chain unless managed with coin control.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">08</span>
+      <h3>Regulatory Status in Australia (+ US Contrast)</h3>
+    </div>
+    <p>Transaction fees paid to move Bitcoin are generally added to cost base or deducted from disposal proceeds under ATO CGT rules (Australia) and IRS property rules (US). Protocol-level fee markets require no regulatory approval.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">09</span>
+      <h3>When to Use and When Not To</h3>
+    </div>
+    <p>Monitor fee-to-subsidy ratios and real USD security budget trends when evaluating Bitcoin's 10–30 year thesis. Consolidate small UTXOs proactively during low-fee weekends (&lt;5 sat/vB) so they do not become uneconomic dust in a future high-fee era.</p>
+  </section><section class="tc-section">
+    <div class="tc-section-head">
+      <span class="tc-num">10</span>
+      <h3>Required Practice Exercise</h3>
+    </div>
+    <p>Open the Level 5 Halving &amp; Issuance Explorer, select Era 8 (2036, 0.3906 BTC subsidy), and calculate the exact average fee per vByte (sat/vB) needed to maintain a $15 billion annual security budget at $300,000/BTC.</p>
+  </section>
+
+  <nav class="pager">
+    <a href="09-51-percent-selfish-mining.html"><small>Previous Card</small>&larr; Card 09: 51% Attack & Selfish Mining Game Theory</a>
+    <a class="next" href="../assessment/index.html"><small>Assessment</small>Level 5 Quiz &amp; Projects &rarr;</a>
+  </nav>
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is general educational information only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Options21 Bitcoin Course · Level 5 10-Point Topic Cards · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

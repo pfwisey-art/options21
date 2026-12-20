@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-08: Collaborative Custody (Unchained / Nunchuk / Casa / Theya) | Options21 Bitcoin Course</title>
+<meta name="description" content="A 2-of-3 (or 3-of-5) multisig arrangement where you hold the majority of keys (e.g., 2 of 3) and a specialised Bitcoin company holds a single backup/co-signing key — never able to move funds alone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-08</nav>
+<div class="kicker">Level 4 Topic Card · TC-08 · Multisignature Custody</div>
+<h1>Collaborative Custody (Unchained / Nunchuk / Casa / Theya)</h1>
+<div class="meta">
+  <span class="gold">Tier: Assisted Sovereign 2-of-3 Custody &amp; Inheritance</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-04-multisignature/index.html">Module 4</a> · <a href="../module-07-inheritance-and-estate-planning/index.html">Module 7</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>A 2-of-3 (or 3-of-5) multisig arrangement where you hold the majority of keys (e.g., 2 of 3) and a specialised Bitcoin company holds a single backup/co-signing key — never able to move funds alone.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>Many investors want sovereign multisig protection and guided inheritance support without managing three geographic vaults or forcing non-technical spouses and executors to master Sparrow Wallet alone during bereavement.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>You generate 2 independent hardware keys in two locations (e.g., home safe + trusted relative/bank box). The provider (Unchained, Nunchuk, Casa, or Theya) supplies the 3rd xpub from its HSM/vault infrastructure. You hold the full output descriptor (so you can always recover sovereignly with your 2 keys even if the provider vanishes). If you lose 1 key, the provider verifies your identity (video KYC / inheritance protocol) and co-signs a sweep to a new vault.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Workflow Example (Nunchuk Honey Badger / Casa / Unchained):</strong> User holds Key A (Coldcard, Perth home) and Key B (Trezor, family safe). Provider holds Key C. If Key A is destroyed in a fire, user authenticates with provider, signs PSBT with Key B, provider countersigns with Key C, and funds move to a fresh 2-of-3 quorum. Conversely, if the provider shuts down tomorrow, user signs directly with Key A + Key B in Sparrow using the exported descriptor.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Cost:</strong> Typically USD $150–$2,100/year depending on tier (Nunchuk, Casa, Theya, Unchained) plus your 2 hardware wallets (~AUD $500). <strong>On-chain fee:</strong> Standard 2-of-3 P2WSH (~262 vB). <strong>Friction:</strong> Low — polished mobile/desktop apps and guided key-health checks.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Attack surface:</strong> Provider social-engineering risk (attacker tries to impersonate you to get Key C — still insufficient without one of your keys!), vendor lock-in if you forget to export your BSMS/output descriptor, or provider bankruptcy. <strong>Golden rule:</strong> Always export and test-recover the descriptor in Sparrow independently.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p><strong>Privacy trade-off:</strong> The collaborative provider knows your full xpub, every UTXO, your balance history, and your real-world KYC identity. Acceptable for many compliant Australian SMSFs and estate plans, but weaker privacy than DIY 2-of-3.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> Non-custodial (provider cannot unilaterally move or freeze assets), though check provider terms for Australian residency support (Nunchuk, Casa, Theya serve Australian residents globally; Unchained's IRA/loan products are US-centric while vaults have jurisdiction rules). Works smoothly with Australian wills and SMSF audits because the provider can issue formal balance/attestation statements. <strong>US contrast:</strong> Unchained also offers US Bitcoin-backed loans and IRA custody.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Busy professionals, families with non-technical beneficiaries, and SMSF trustees who want guided recovery and inheritance protocols without surrendering sovereignty. <strong>Avoid when:</strong> Strict financial privacy from third-party KYC databases is your top priority.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>Compare Nunchuk, Casa, Theya, and Unchained across 5 criteria (annual fee in AUD, Australian residency eligibility, descriptor export format, inheritance trigger mechanism, and supported hardware wallets) and verify whether each allows unilateral 2-key recovery in Sparrow without contacting the company.</p>
+</section>
+</div>
+<div class="pager"><a href="07-3-of-5-institutional-multisig.html"><small>Previous Card</small>TC-07: 3-of-5 Institutional Multisig</a><a class="next" href="09-steel-seed-backup.html"><small>Next Card</small>TC-09: Steel Seed Backup</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

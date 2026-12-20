@@ -181,6 +181,14 @@
       .nav-link{font-size:11px}
       .group-panel{grid-template-columns:1fr 320px;gap:42px}
     }
+    /* Bitcoin Course nav link: switch to the mobile menu before the 10-item desktop nav overflows */
+    @media(max-width:1160px){
+      .nav-links{display:none}
+      .mobile-toggle{display:block;margin-left:auto}
+      .nav-cta{display:none}
+      .nav.open .nav-links{position:absolute;top:68px;left:0;right:0;display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:10px 20px 18px;background:rgba(13,15,20,.98);border-bottom:1px solid var(--border)}
+      .nav.open .nav-link{display:block;width:100%;padding:11px 0}
+    }
     @media(max-width:900px){
       .nav-links{display:none}
       .mobile-toggle{display:block;margin-left:auto}
@@ -232,6 +240,7 @@
         <li><a class="nav-link active" href="index.html" aria-current="page">Home</a></li>
         <li><a class="nav-link" href="courses.html">Education</a></li>
         <li><a class="nav-link" href="/options-course/">Options Course</a></li>
+        <li><a class="nav-link" href="/bitcoin-course/">Bitcoin Course</a></li>
         <li><a class="nav-link" href="traders-group.html">Traders Group</a></li>
         <li><a class="nav-link" href="ai-trading.html">AI Chart Research</a></li>
         <li><a class="nav-link" href="ai-research.html">AI Equity Research</a></li>

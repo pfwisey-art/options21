@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 04: Accumulation Strategies | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="Deploying capital systematically into Bitcoin: fixed DCA, value averaging, cash-secured puts on IBIT and Deribit, and why covered call overlays often cap Bitcoin's best months.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Module 04: Accumulation Strategies</span>
+  </div>
+  <div class="kicker">Level 8: Bitcoin in Investment Portfolios · Module 04 of 10</div>
+  <h1>Module 04: <em>Accumulation Strategies</em></h1>
+  <p class="lede">Deploying capital systematically into Bitcoin: fixed DCA, value averaging, cash-secured puts on IBIT and Deribit, and why covered call overlays often cap Bitcoin's best months.</p>
+  <div class="meta">
+    <span class="accent">Est. 75–90 mins</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer Video</span>
+    <span>Downloadable Slide Deck</span>
+    <span>Australian &amp; Global Lens</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Contrast Fixed Dollar-Cost Averaging (DCA) with Value Averaging across a volatile 4-year Bitcoin cycle.</li><li>Structure a fully cash-secured put (CSP) on IBIT or Deribit, calculating effective acquisition breakeven and upside miss risk.</li><li>Explain why continuous covered call overlays conflict with Bitcoin's positively skewed return distribution.</li><li>Use tactical covered calls strictly as paid limit-sell orders at upper IPS rebalancing bands.</li></ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 04 Narrated Explainer · 720p H.264/AAC · Australian Voice</span>
+      <a href="slides.pptx" download>Download Slide Deck (slides.pptx)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Transcript</summary>
+      <p>Module Four: Accumulation Strategies. How you build your target Bitcoin allocation determines both your average cost basis and your emotional resilience. Fixed Dollar-Cost Averaging is the gold standard for investors deploying regular Australian dollar cash flows, removing timing anxiety completely. Value Averaging can lower cost basis further by buying heavier during deep drawdowns, provided you maintain dedicated dry powder. Advanced investors with brokerage access to IBIT or Deribit options sometimes sell cash-secured puts during high implied volatility—collecting option premium to buy below spot, at the risk of missing a sudden vertical rally. By contrast, selling covered calls over a long-term Bitcoin holding is usually a trap. Bitcoin's returns are heavily right-skewed, with most multi-year gains occurring in a handful of explosive weeks—exactly when covered calls cap your upside and trigger unwanted capital gains tax. General information only, AFSL 247412.</p>
+    </details>
+  </div>
+
+  
+  <h2>1. From Lump Sum to Systematic Accumulation</h2>
+  <p>Deciding on a 5% target Bitcoin allocation is only half the operational problem; the other half is <em>how you build that position</em> without falling prey to top-ticking FOMO or paralysis during bear markets. While historical studies show lump-sum investing wins roughly two-thirds of the time in positively drifting assets, Bitcoin's extreme -50% to -80% drawdowns mean that deploying a large lump sum right before a cycle peak can inflict years of underwater regret. Systematic accumulation methods smooth entry risk and turn regular AUD cash flows into an advantage.</p>
+
+  <h2>2. Dollar-Cost Averaging (DCA) vs Value Averaging</h2>
+  <ul>
+    <li><strong>Fixed Dollar-Cost Averaging (DCA):</strong> You invest a constant AUD amount (e.g., A$2,000 per month or A$500 per week) on a fixed schedule regardless of price. When Bitcoin falls -50%, your A$2,000 automatically buys twice as many satoshis. DCA requires zero market timing, eliminates emotional hesitation, and pairs effortlessly with salary or employer Superannuation Guarantee contributions.</li>
+    <li><strong>Value Averaging (VA):</strong> Instead of a fixed dollar contribution, you set a target <em>portfolio value path</em> (e.g., grow the Bitcoin sleeve by A$2,000 per month). If Bitcoin drops and your sleeve falls below the target path, you contribute <em>more</em> cash that month; if Bitcoin surges ahead of the path, you contribute less (or pause). Over a full volatile 4-year cycle, Value Averaging typically accumulates 8%–15% more BTC per AUD deployed than fixed DCA—provided you keep a dedicated AUD liquidity reserve so you never run out of cash during a deep bear market.</li>
+  </ul>
+
+  <figure>
+    <img src="diagrams/diag-01.png" alt="4-year cycle accumulation comparing Fixed DCA and Value Averaging with equal A$96,000 deployed">
+    <figcaption>
+      <span><strong>Figure 4.1:</strong> Over an illustrative 4-year volatile cycle deploying the exact same A$96,000, Value Averaging tilts purchases into deep drawdowns and finishes with a lower average cost basis than fixed DCA.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg">SVG</a> · <a href="diagrams/diag-01.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. Cash-Secured Puts (IBIT / Deribit): Getting Paid to Acquire Below Spot</h2>
+  <p>Experienced options investors with access to US spot Bitcoin ETF options (<strong>IBIT</strong> via international brokers) or regulated/offshore crypto options venues (<strong>Deribit</strong>) can accumulate Bitcoin by selling <strong>Cash-Secured Puts (CSPs)</strong>. Mechanics:</p>
+  <ol>
+    <li>Hold 100% of the strike notional in USD cash or T-bills (zero leverage).</li>
+    <li>Sell a 30-to-45-day out-of-the-money (OTM) put option (e.g., 25–30 delta, ~10%–15% below spot).</li>
+    <li>Collect upfront option premium immediately.</li>
+    <li><strong>Outcome A (Price stays above strike):</strong> Put expires worthless; you keep the premium as cash yield and repeat next month.</li>
+    <li><strong>Outcome B (Price drops below strike):</strong> You are assigned and purchase IBIT shares or BTC at the strike price, with your effective cost basis lowered by the premium collected.</li>
+  </ol>
+
+  <figure>
+    <img src="diagrams/diag-02.png" alt="Cash-secured put payoff diagram showing US$85k strike and US$80.8k effective breakeven">
+    <figcaption>
+      <span><strong>Figure 4.2:</strong> Selling a 45-day US$85,000 Cash-Secured Put for US$4,200 premium lowers your effective acquisition price to US$80,800 if assigned—at the opportunity cost of missing a vertical rally if BTC rips to US$130,000.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg">SVG</a> · <a href="diagrams/diag-02.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout key">
+    <p><strong>The Hidden Risk of CSP Accumulation:</strong> Cash-secured puts are <em>not</em> free money. Their primary risk in Bitcoin is <strong>upside miss risk</strong>. If Bitcoin breaks out +40% in three weeks, your short put earns only the small upfront premium while your cash sits on the sidelines watching the breakout leave without you. CSPs work best when Implied Volatility (IV) is elevated (&gt;65%) during fearful sell-offs—not when IV is compressed before a breakout.</p>
+  </blockquote>
+
+  <h2>4. Covered Call Overlays &amp; The Upside Capping Trap</h2>
+  <p>Many equity income investors instinctively try to generate "yield" on their Bitcoin by selling monthly out-of-the-money covered calls on IBIT or Deribit. In Bitcoin, this strategy carries a severe structural flaw: <strong>extreme positive skewness</strong>. Empirically, a large share of Bitcoin's multi-year compound returns occurs in just 10 to 20 explosive trading days per cycle. When you sell covered calls continuously, you retain 100% of the -50% bear-market downside (minus a tiny 2%–3% monthly premium cushion), while forfeiting the exact +40% breakout months that justify holding Bitcoin in the first place.</p>
+
+  <figure>
+    <img src="diagrams/diag-03.png" alt="Covered call overlay payoff showing capped right-tail upside">
+    <figcaption>
+      <span><strong>Figure 4.3:</strong> Covered call overlays trade away Bitcoin's defining right-tail convexity for modest upfront premium—and can force unwanted CGT realisation upon share assignment.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg">SVG</a> · <a href="diagrams/diag-03.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <p>Covered call writing on Bitcoin should be reserved strictly for <em>tactical rebalancing trims</em>: for example, if your 5% target has drifted to 5.8% and you are genuinely happy to sell down to 5.0% at a 15% higher price (your upper rebalance band), selling a short-dated OTM call at that exact trim strike turns your rebalance order into a paid limit sell.</p>
+
+  <figure>
+    <img src="diagrams/diag-04.png" alt="Accumulation strategy selection matrix matching DCA, Value Averaging, CSPs, and Covered Calls to investor profiles">
+    <figcaption>
+      <span><strong>Figure 4.4:</strong> Selecting the right accumulation engine based on cash-flow regularity, volatility regime, tax wrapper, and options capability.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg">SVG</a> · <a href="diagrams/diag-04.png">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <div class="worked-check">
+    <h4>Check Your Understanding</h4>
+    <p><strong>Question:</strong> Why can a continuous 30-delta covered call overlay underperform simple spot Bitcoin by 20%–40% during a bull cycle, even if the option expires worthless 70% of the time?</p>
+    <details class="check-ans">
+      <summary>Reveal Explanation</summary>
+      <p>Because the 30% of months where Bitcoin surges violently past the call strike are the exact months that drive the bulk of Bitcoin's long-term compounding. You collect small 2%–3% premiums in quiet months, then get capped during +35% breakout months—and must buy back higher or remain under-exposed, creating severe negative convexity.</p>
+    </details>
+  </div>
+
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Presentation</small><strong>Download Module 04 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards Hub</strong></a>
+    <a href="../tools/btc-portfolio-backtester.html"><small>Interactive Tool</small><strong>2017–2026 Portfolio Backtester</strong></a>
+    <a href="../tools/position-sizing-kelly-calculator.html"><small>Interactive Tool</small><strong>Sizing &amp; Kelly Calculator</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a class="prev" href="../module-03-calendar-threshold-rebalancing/lesson.html"><small>Previous</small><strong>Module 03: Calendar & Threshold Rebalancing</strong></a>
+    <a class="next" href="../module-05-hedging-bitcoin-exposure/lesson.html"><small>Next</small><strong>Module 05: Hedging Bitcoin Exposure</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All content in Level 8 of the Options21 Bitcoin Course is prepared for general educational and informational purposes only. It does not constitute personal financial product advice, tax advice, superannuation advice, or a recommendation to buy, sell, hold, or hedge Bitcoin or any financial product. It does not take into account your objectives, financial situation, or needs. Past performance and historical backtests (2017–2026) are illustrative only and are not reliable indicators of future results. Before making any investment, SMSF, or tax decision, consider the appropriateness of the information and seek licensed personal financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: Bitcoin in Investment Portfolios</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<title>Interactive Mempool, RBF &amp; CPFP Simulator | Level 3 | Options21</title>
+<style>
+.blocks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}
+.blk{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:14px}
+.blk.b1{border-top:4px solid var(--gold)}
+.blk.b2{border-top:4px solid var(--teal)}
+.blk.b3{border-top:4px solid var(--purple)}
+.tx-pill{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;margin:5px 0;border-radius:6px;background:var(--p1);border:1px solid var(--bd);font-family:'JetBrains Mono',monospace;font-size:12px}
+.tx-pill.yours{border-color:var(--green);background:rgba(34,197,94,.14);color:#fff}
+.tx-pill.child{border-color:var(--teal);background:rgba(34,211,238,.12);color:#fff}
+.status-box{padding:12px 16px;border-radius:8px;background:var(--p2);border-left:4px solid var(--gold);margin:14px 0;font-size:15px}
+@media(max-width:760px){.blocks-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="weight-fee-calculator.html">Fee Calc</a>
+    <a href="mempool-rbf-cpfp-simulator.html">Mempool Sim</a>
+    <a href="block-explorer-trainer.html">Explorer Trainer</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs"><a href="../index.html">Level 3</a> <span>/</span> <span>Interactive Tool 02</span></div>
+  <div class="kicker">Interactive Protocol Tool · Module 4: The Mempool</div>
+  <h1>Interactive <em>Mempool, RBF &amp; CPFP Simulator</em></h1>
+  <p class="lede">Submit a low-fee transaction into simulated 4 MWU (1 MvB) projected blocks, rescue it with BIP 125 Replace-By-Fee or a CPFP child transaction, and mine blocks to observe confirmation.</p>
+
+  <div class="tool-panel">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+      <div class="field" style="flex:1;min-width:140px"><label for="txVb">Your Tx Size (vB)</label><input id="txVb" type="number" min="110" max="1000" value="200"></div>
+      <div class="field" style="flex:1;min-width:140px"><label for="txRate">Initial Fee Rate (sat/vB)</label><input id="txRate" type="number" min="1" max="100" value="4"></div>
+      <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap">
+        <button class="btn" id="btnSubmit">1. Broadcast Tx</button>
+        <button class="btn green" id="btnMine">Mine Next Block</button>
+        <button class="btn secondary" id="btnReset">Reset Mempool</button>
+      </div>
+    </div>
+
+    <div class="status-box" id="statusBox">Click <strong>1. Broadcast Tx</strong> to submit a 200 vB transaction at 4 sat/vB into the live mempool, then try bumping it via RBF or CPFP.</div>
+
+    <div class="tool-grid" id="bumpControls" style="margin-top:14px">
+      <div class="tool-panel" style="margin:0">
+        <h4 style="margin-top:0;color:var(--gold2)">Option A: Replace-By-Fee (RBF · BIP 125)</h4>
+        <div class="field"><label for="rbfRate">Replacement Fee Rate (sat/vB)</label><input id="rbfRate" type="number" min="2" max="200" value="26"></div>
+        <button class="btn" id="btnRbf">Apply RBF Replacement</button>
+      </div>
+      <div class="tool-panel" style="margin:0">
+        <h4 style="margin-top:0;color:var(--teal)">Option B: Child-Pays-For-Parent (CPFP)</h4>
+        <div class="tool-grid">
+          <div class="field"><label for="cpfpVb">Child Size (vB)</label><input id="cpfpVb" type="number" min="110" max="400" value="150"></div>
+          <div class="field"><label for="cpfpRate">Child Fee Rate (sat/vB)</label><input id="cpfpRate" type="number" min="5" max="300" value="56"></div>
+        </div>
+        <button class="btn teal" id="btnCpfp">Attach CPFP Child</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="simKpis"></div>
+  <div class="blocks-grid" id="blocksView"></div>
+
+  <div class="pager">
+    <a href="weight-fee-calculator.html"><small>&larr; Previous Tool</small>Weight &amp; Fee Calculator</a>
+    <a class="next" href="block-explorer-trainer.html"><small>Next Tool &rarr;</small>Block Explorer Anatomy Trainer</a>
+  </div>
+<div class="disclaimer"><p><strong>General information only.</strong> Published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth WA) for education. Illustrative calculations only; always verify live mempool conditions on your own node before broadcasting mainnet transactions.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div><div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div><div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+<script>
+(function(){
+  const BLK_CAP = 1000000; // 1 MvB = 4 MWU
+  let height = 885000;
+  let pool = [];
+  let userTx = null; // { id, vb, fee, child: null | { vb, fee }, status: 'mempool'|'confirmed', confHeight }
+
+  function seedPool(){
+    pool = [
+      { id:"bg-1", label:"Exchange Batch", vb:340000, rate:42 },
+      { id:"bg-2", label:"Urgent OTC",     vb:330000, rate:30 },
+      { id:"bg-3", label:"High Priority",  vb:330000, rate:24 },
+      { id:"bg-4", label:"Standard Swaps", vb:350000, rate:19 },
+      { id:"bg-5", label:"Normal Retail",  vb:350000, rate:15 },
+      { id:"bg-6", label:"Mid Queue",      vb:300000, rate:11 },
+      { id:"bg-7", label:"Low Priority",   vb:400000, rate:7  },
+      { id:"bg-8", label:"Consolidations", vb:400000, rate:3  }
+    ];
+  }
+
+  function effectiveRate(tx){
+    if(!tx) return 0;
+    if(tx.child){
+      return (tx.fee + tx.child.fee) / (tx.vb + tx.child.vb);
+    }
+    return tx.fee / tx.vb;
+  }
+
+  function render(msg){
+    if(msg) document.getElementById("statusBox").innerHTML = msg;
+    const all = pool.map(p => ({ ...p, eff: p.rate, kind: "bg" }));
+    if(userTx && userTx.status === "mempool"){
+      const eff = effectiveRate(userTx);
+      const totVb = userTx.vb + (userTx.child ? userTx.child.vb : 0);
+      all.push({
+        id:"USER",
+        label: userTx.child ? "YOUR PACKAGE (Parent+Child)" : "YOUR TX (RBF-enabled)",
+        vb: totVb,
+        eff: eff,
+        kind: userTx.child ? "child" : "yours"
+      });
+    }
+    all.sort((a,b) => b.eff - a.eff);
+
+    const blocks = [[],[],[]];
+    const used = [0,0,0];
+    let userBlockIdx = -1;
+    for(const item of all){
+      let placed = false;
+      for(let b=0; b<3; b++){
+        if(used[b] + item.vb <= BLK_CAP || blocks[b].length === 0){
+          blocks[b].push(item);
+          used[b] += item.vb;
+          if(item.id === "USER") userBlockIdx = b + 1;
+          placed = true;
+          break;
+        }
+      }
+      if(!placed){
+        blocks[2].push(item);
+        used[2] += item.vb;
+        if(item.id === "USER") userBlockIdx = 3;
+      }
+    }
+
+    const effStr = userTx ? effectiveRate(userTx).toFixed(2) + " sat/vB" : "—";
+    const totFee = userTx ? (userTx.fee + (userTx.child ? userTx.child.fee : 0)).toLocaleString() + " sats" : "—";
+    const posStr = !userTx ? "Not broadcast" : (userTx.status === "confirmed" ? "Confirmed in #" + userTx.confHeight : "Projected Block +" + userBlockIdx);
+
+    document.getElementById("simKpis").innerHTML =
+      '<div class="kpi"><div class="kpi-label">Chain Tip Height</div><div class="kpi-val">#' + height.toLocaleString() + '</div><div class="kpi-sub">Block limit: 4.00 MWU</div></div>' +
+      '<div class="kpi"><div class="kpi-label">Your Effective Rate</div><div class="kpi-val">' + effStr + '</div><div class="kpi-sub">' + (userTx && userTx.child ? "CPFP Package Rate" : "Single Tx Rate") + '</div></div>' +
+      '<div class="kpi"><div class="kpi-label">Total Fee Paid</div><div class="kpi-val">' + totFee + '</div><div class="kpi-sub">' + (userTx ? (userTx.vb + (userTx.child?userTx.child.vb:0)) + " total vB" : "—") + '</div></div>' +
+      '<div class="kpi"><div class="kpi-label">Queue Position</div><div class="kpi-val" style="font-size:16px">' + posStr + '</div><div class="kpi-sub">Sorted by descendant sat/vB</div></div>';
+
+    const titles = ["Projected Block +1 (Next)", "Projected Block +2 (~20m)", "Projected Block +3+ (~30m+)"];
+    const cls = ["b1","b2","b3"];
+    document.getElementById("blocksView").innerHTML = blocks.map((blk, i) => {
+      const minR = blk.length ? Math.min(...blk.map(x=>x.eff)).toFixed(1) : "0";
+      const maxR = blk.length ? Math.max(...blk.map(x=>x.eff)).toFixed(1) : "0";
+      return '<div class="blk ' + cls[i] + '"><div class="kicker">' + titles[i] + '</div>' +
+        '<div style="font-size:13px;color:var(--g2);margin:4px 0 10px">Span: ' + minR + '–' + maxR + ' sat/vB &middot; ' + (used[i]/1e6).toFixed(2) + ' MvB</div>' +
+        blk.map(tx => '<div class="tx-pill ' + (tx.kind==="bg"?"":tx.kind) + '"><span>' + tx.label + '</span><span>' + tx.eff.toFixed(1) + ' sat/vB</span></div>').join("") +
+        '</div>';
+    }).join("");
+  }
+
+  document.getElementById("btnSubmit").addEventListener("click", () => {
+    const vb = Math.max(110, parseInt(document.getElementById("txVb").value, 10) || 200);
+    const rate = Math.max(1, parseFloat(document.getElementById("txRate").value) || 4);
+    userTx = { vb, fee: Math.round(vb * rate), child: null, status: "mempool", confHeight: null };
+    render("Broadcasted <strong>" + vb + " vB</strong> transaction paying <strong>" + userTx.fee.toLocaleString() + " sats (" + rate + " sat/vB)</strong>. Notice it sits below Block +1's clearing floor (24 sat/vB) — try RBF or CPFP!");
+  });
+
+  document.getElementById("btnRbf").addEventListener("click", () => {
+    if(!userTx || userTx.status !== "mempool"){ render("Broadcast an unconfirmed transaction first."); return; }
+    const newRate = Math.max(1, parseFloat(document.getElementById("rbfRate").value) || 26);
+    const oldFee = userTx.fee + (userTx.child ? userTx.child.fee : 0);
+    const newFee = Math.round(userTx.vb * newRate);
+    const minReq = oldFee + userTx.vb; // BIP 125 incremental relay fee = 1 sat/vB
+    if(newFee < minReq || newRate <= effectiveRate(userTx)){
+      render("<strong style='color:var(--red)'>BIP 125 RBF Rejected:</strong> Replacement must pay a strictly higher fee rate AND at least <strong>" + minReq.toLocaleString() + " sats</strong> (original fee + 1 sat/vB relay bandwidth).");
+      return;
+    }
+    userTx.fee = newFee;
+    userTx.child = null;
+    render("<strong style='color:var(--green)'>RBF Accepted!</strong> Replaced original tx with same size (" + userTx.vb + " vB) paying <strong>" + newFee.toLocaleString() + " sats (" + newRate + " sat/vB)</strong>. Click <em>Mine Next Block</em> to confirm!");
+  });
+
+  document.getElementById("btnCpfp").addEventListener("click", () => {
+    if(!userTx || userTx.status !== "mempool"){ render("Broadcast an unconfirmed transaction first."); return; }
+    const cVb = Math.max(110, parseInt(document.getElementById("cpfpVb").value, 10) || 150);
+    const cRate = Math.max(1, parseFloat(document.getElementById("cpfpRate").value) || 56);
+    const cFee = Math.round(cVb * cRate);
+    userTx.child = { vb: cVb, fee: cFee };
+    const eff = effectiveRate(userTx);
+    render("<strong style='color:var(--teal)'>CPFP Child Attached!</strong> Parent (" + userTx.fee + "s / " + userTx.vb + "vB) + Child (" + cFee + "s / " + cVb + "vB) = <strong>" + eff.toFixed(2) + " sat/vB effective package rate</strong> across " + (userTx.vb+cVb) + " vB.");
+  });
+
+  document.getElementById("btnMine").addEventListener("click", () => {
+    height += 1;
+    // Remove top 1 MvB from pool (and confirm userTx if in top 1 MvB)
+    const all = pool.map(p => ({ ...p, eff: p.rate }));
+    if(userTx && userTx.status === "mempool"){
+      all.push({ id:"USER", vb: userTx.vb + (userTx.child?userTx.child.vb:0), eff: effectiveRate(userTx) });
+    }
+    all.sort((a,b) => b.eff - a.eff);
+    let cap = 0;
+    const minedIds = new Set();
+    for(const item of all){
+      if(cap + item.vb <= BLK_CAP || minedIds.size === 0){
+        minedIds.add(item.id);
+        cap += item.vb;
+      }
+    }
+    pool = pool.filter(p => !minedIds.has(p.id));
+    // Add fresh incoming traffic so mempool stays lively
+    pool.push({ id:"new-"+height, label:"New Incoming #" + height, vb:320000, rate: Math.max(8, Math.round(14 + (height % 5) * 3)) });
+    if(minedIds.has("USER")){
+      userTx.status = "confirmed";
+      userTx.confHeight = height;
+      render("<strong style='color:var(--green)'>Block #" + height.toLocaleString() + " Mined!</strong> Your transaction" + (userTx.child ? " (and CPFP child package)" : "") + " was INCLUDED and now has <strong>1 confirmation</strong>!");
+    } else {
+      render("Block #" + height.toLocaleString() + " mined (" + (cap/1e6).toFixed(2) + " MvB cleared). " + (userTx && userTx.status==="mempool" ? "Your transaction is still unconfirmed — bump with RBF/CPFP or mine another block!" : ""));
+    }
+  });
+
+  document.getElementById("btnReset").addEventListener("click", () => {
+    height = 885000; userTx = null; seedPool();
+    render("Mempool reset to realistic 3-block backlog. Broadcast a low-fee transaction to begin.");
+  });
+
+  seedPool();
+  render();
+})();
+</script>
+</body>
+</html>

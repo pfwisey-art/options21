@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 7: On-Chain Analysis | Options21 Bitcoin Course</title>
+<meta name="description" content="Master Bitcoin on-chain analysis: 21 core metrics, self-hosted Electrs/Fulcrum Python analytics, 4-year cycle confluence, STH/LTH cohorts, entity clustering, derivatives pairing, and off-chain pitfalls.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Course Home</a>
+    <a href="#metrics">21 Metrics</a>
+    <a href="#modules">7 Modules</a>
+    <a href="cards/index.html">Topic Cards</a>
+    <a href="#tools">3 Tools</a>
+    <a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main class="wide">
+  <div class="crumbs">
+    <a href="../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <span>Level 7: On-Chain Analysis</span>
+  </div>
+  <div class="kicker">Advanced Stage · Level 7 of 10 · Self-Paced · Bitcoin-Only</div>
+  <h1>Level 7: <em>On-Chain Analysis</em></h1>
+  <p class="lede">Read Bitcoin's public, auditable UTXO ledger directly — from Realised Cap, MVRV Z-Score, and 155-day holder cohorts to self-hosted Electrs/Fulcrum Python scripts, derivatives confluence, and the exact blind spots created by spot ETFs and the Lightning Network.</p>
+
+  <div class="meta">
+    <span class="accent">Est. 14–16 Hours</span>
+    <span>7 Full Modules</span>
+    <span>21 Core Metrics Reference</span>
+    <span>12 Ten-Point Topic Cards</span>
+    <span>28 Bespoke Diagrams</span>
+    <span>3 Interactive Tools</span>
+    <span>30-Question Quiz + Python Project</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="assets/presenter-intro.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Level 7 Course Introduction · Narrated in Australian English (en-AU-WilliamNeural)</span>
+      <span class="ai-badge">AI-Generated Presenter</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Presenter Intro Transcript</summary>
+      <p>Welcome to Level 7 of the Options21 Bitcoin Course: On-Chain Analysis. I am your AI-generated presenter. Over seven modules, twenty-one core metrics, and three interactive tools, you will learn to read Bitcoin's public ledger directly—from Realised Cap and MVRV to self-hosted Python analytics.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>What Sets Bitcoin On-Chain Analysis Apart</h3>
+    <p>Unlike traditional equities that report balance sheets quarterly with a 45-day lag, Bitcoin publishes a cryptographically verified, real-time global ledger every ~10 minutes. Every unspent transaction output (UTXO) carries an immutable timestamp and creation block height, allowing any analyst with a home full node to measure aggregate cost basis, unrealised profit and loss, holder conviction, and miner economics directly. In Level 7, you will build both the quantitative intuition and the statistical scepticism required to use on-chain data like an institutional researcher — without falling for social-media whale-alert noise or small-sample curve-fitting.</p>
+  </section>
+
+  <h2 id="modules">7 Complete Modules</h2>
+  <p>Each module includes a full written lesson, four bespoke dark-theme analytical diagrams (PNG + downloadable SVG), a downloadable PowerPoint deck (<code>slides.pptx</code>) with speaker notes, and an Australian-narrated explainer video.</p>
+  <div class="cards">
+    <a class="card" href="module-01-data-sources/lesson.html">
+      <div>
+        <div class="card-num">Module 01 · Data Infrastructure</div>
+        <h3>On-Chain Data Sources</h3>
+        <p>Glassnode, CryptoQuant, Checkonchain, BGeometrics, Coin Metrics, Mempool.space, and Bitcoin Core RPC — free vs paid tiers, licensing, and reproducibility.</p>
+      </div>
+      <div class="card-link">Open Lesson · 4 Diagrams · Slides · Video →</div>
+    </a>
+    <a class="card" href="module-02-self-run-analytics/lesson.html">
+      <div>
+        <div class="card-num">Module 02 · Sovereign Engineering</div>
+        <h3>Self-Run Analytics</h3>
+        <p>Electrs / Fulcrum + Python scripts querying your own UTXO set to compute Realised Cap, SOPR, Coin Days Destroyed, and URPD locally.</p>
+      </div>
+      <div class="card-link">Open Lesson · 4 Diagrams · Slides · Video →</div>
+    </a>
+    <a class="card" href="module-03-reading-4-year-cycles/lesson.html">
+      <div>
+        <div class="card-num">Module 03 · Macro Valuation</div>
+        <h3>Reading 4-Year Cycles</h3>
+        <p>Accumulation, markup, euphoria/distribution, and capitulation through 5-metric confluence: MVRV Z-Score, NUPL, Puell Multiple, Reserve Risk, and Hash Ribbons.</p>
+      </div>
+      <div class="card-link">Open Lesson · 4 Diagrams · Slides · Video →</div>
+    </a>
+    <a class="card" href="module-04-cohort-analysis/lesson.html">
+      <div>
+        <div class="card-num">Module 04 · Holder Behaviour</div>
+        <h3>Cohort Analysis</h3>
+        <p>The 155-day STH/LTH threshold, STH Realised Price as dynamic bull-market support, LTH distribution waves, and Realised Cap HODL Waves.</p>
+      </div>
+      <div class="card-link">Open Lesson · 4 Diagrams · Slides · Video →</div>
+    </a>
+    <a class="card" href="module-05-entity-adjusted-data/lesson.html">
+      <div>
+        <div class="card-num">Module 05 · Clustering Mechanics</div>
+        <h3>Entity-Adjusted Data</h3>
+        <p>Common-input-ownership heuristic (CIOH), change-output detection, exchange wallet clustering, why raw address counts mislead, and CoinJoin/PayJoin limits.</p>
+      </div>
+      <div class="card-link">Open Lesson · 4 Diagrams · Slides · Video →</div>
+    </a>
+    <a class="card" href="module-06-onchain-and-derivatives/lesson.html">
+      <div>
+        <div class="card-num">Module 06 · Tactical Timing</div>
+        <h3>Combining On-Chain with Derivatives</h3>
+        <p>Pairing STH-SOPR, MVRV, and URPD with perpetual funding rates, BTC open interest, CME/offshore futures basis, and options 25-delta skew.</p>
+      </div>
+      <div class="card-link">Open Lesson · 4 Diagrams · Slides · Video →</div>
+    </a>
+    <a class="card" href="module-07-limits-and-pitfalls/lesson.html">
+      <div>
+        <div class="card-num">Module 07 · Epistemic Hygiene</div>
+        <h3>Limits &amp; Pitfalls of On-Chain Analysis</h3>
+        <p>Spot ETFs and omnibus custodians moving volume off-chain, Lightning Network opacity, exchange cold-wallet shuffles, look-ahead bias, and N = 4 overfitting.</p>
+      </div>
+      <div class="card-link">Open Lesson · 4 Diagrams · Slides · Video →</div>
+    </a>
+  </div>
+
+  <h2 id="metrics">Complete 21-Metric On-Chain Reference Table</h2>
+  <p>Use this master reference table across all seven modules, your interactive lab exercises, and the final assessment brief. Type any metric name, formula term, or pitfall below to filter instantly.</p>
+  <input id="metricSearch" class="search-bar" type="search" placeholder="Filter all 21 metrics (e.g. MVRV, SOPR, 155, ETF, Puell, URPD, Hash Ribbons)..." aria-label="Filter 21 on-chain metrics">
+  <table id="metricsTable">
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Metric</th>
+        <th>Formula / Definition</th>
+        <th>What It Measures</th>
+        <th>Typical Cycle Zones</th>
+        <th>Key Pitfalls &amp; Blind Spots</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+      <td><code>1</code></td>
+      <td><strong>Realised Price</strong></td>
+      <td><code>Realised Cap / Circulating Supply</code></td>
+      <td>Aggregate on-chain cost basis of every BTC, valuing each UTXO at the market price when it last moved.</td>
+      <td>Bear bottom: Spot < Realised Price; Bull expansion: Spot 1.5x–3.5x above RP.</td>
+      <td>Lost Satoshi-era coins drag RP lower; ETF omnibus trades occur off-chain without updating UTXOs.</td>
+    </tr><tr>
+      <td><code>2</code></td>
+      <td><strong>MVRV (Market Value to Realised Value)</strong></td>
+      <td><code>Market Cap / Realised Cap (= Spot / Realised Price)</code></td>
+      <td>Average unrealised profit/loss multiple held across the entire Bitcoin network.</td>
+      <td>Deep value: < 1.0; Healthy bull: 1.5–2.8; Overheated: > 3.5.</td>
+      <td>Peak multiples have compressed from ~5.5 (2013) toward ~3.0–3.8 as market cap matured.</td>
+    </tr><tr>
+      <td><code>3</code></td>
+      <td><strong>MVRV Z-Score</strong></td>
+      <td><code>(Market Cap − Realised Cap) / σ(Market Cap)</code></td>
+      <td>Standard-deviation stretch of Market Cap away from Realised Cap across all-time history.</td>
+      <td>Green value zone: < 0.1; Neutral: 1.0–3.5; Red euphoria zone: > 6.0.</td>
+      <td>Using full-history σ(Market Cap) can compress modern peaks; compare with rolling 4-year Z-Score.</td>
+    </tr><tr>
+      <td><code>4</code></td>
+      <td><strong>NUPL (Net Unrealised Profit/Loss)</strong></td>
+      <td><code>(Market Cap − Realised Cap) / Market Cap = 1 − (1/MVRV)</code></td>
+      <td>Proportion of Bitcoin's total market capitalisation sitting in unrealised profit vs loss.</td>
+      <td>Capitulation < 0; Hope 0–0.25; Optimism 0.25–0.50; Belief 0.50–0.75; Euphoria > 0.75.</td>
+      <td>Identical information to MVRV mathematically; lost coins keep aggregate NUPL slightly elevated.</td>
+    </tr><tr>
+      <td><code>5</code></td>
+      <td><strong>SOPR (Spent Output Profit Ratio)</strong></td>
+      <td><code>Σ(UTXO_i × P_spend) / Σ(UTXO_i × P_create)</code></td>
+      <td>Realised profit or loss ratio on all coins actually moved on-chain in a given day.</td>
+      <td>SOPR > 1.0 = profit taking; SOPR = 1.0 = bull support / bear resistance; SOPR < 1.0 = capitulation.</td>
+      <td>Raw SOPR includes same-block change outputs and exchange relays (< 1h), diluting signal clarity.</td>
+    </tr><tr>
+      <td><code>6</code></td>
+      <td><strong>aSOPR, STH-SOPR & LTH-SOPR</strong></td>
+      <td><code>SOPR filtered by lifespan (>1h; <155d; ≥155d)</code></td>
+      <td>Separates noise-free spending (aSOPR), reactive short-term traders (STH), and conviction holders (LTH).</td>
+      <td>Bull pullback reset: STH-SOPR kisses 1.00 and bounces; Cycle top: LTH-SOPR > 3.0–5.0.</td>
+      <td>Single-day LTH-SOPR spikes can be caused by custodian cold-wallet migrations rather than selling.</td>
+    </tr><tr>
+      <td><code>7</code></td>
+      <td><strong>Realised Profit & Loss (Realised P&L)</strong></td>
+      <td><code>Σ(P_spend − P_create) × BTC_i (split >0 vs <0)</code></td>
+      <td>Absolute USD value of profits locked in and losses crystallised on-chain each day.</td>
+      <td>Capitulation bottoms: Net Realised Loss > $1B–$3B/day; Bull tops: Net Realised Profit > $2B+/day.</td>
+      <td>Must be normalised by Market Cap or Realised Cap when comparing 2017 ($300B) to 2026 ($1.5T+).</td>
+    </tr><tr>
+      <td><code>8</code></td>
+      <td><strong>Coin Days Destroyed (CDD)</strong></td>
+      <td><code>Σ(BTC_i × Days_Held_i) across all spent UTXOs</code></td>
+      <td>Lifespan-weighted volume showing whether old, dormant coins are waking up and moving.</td>
+      <td>Low baseline in accumulation; sharp multi-week spikes during LTH distribution or panic flushes.</td>
+      <td>Exchange internal vault upgrades moving 5-year-old coins cause massive non-economic CDD spikes.</td>
+    </tr><tr>
+      <td><code>9</code></td>
+      <td><strong>Average Spent Output Lifespan (ASOL) / Dormancy</strong></td>
+      <td><code>ASOL = mean(Age_i); Dormancy = CDD / Total BTC Spent</code></td>
+      <td>Mean age (in days) of spent outputs (ASOL) or volume-weighted mean age per BTC spent (Dormancy).</td>
+      <td>Dormancy Flow < 250k = macro bottom zone; surging Dormancy in rallies = old hands distributing.</td>
+      <td>Dormancy is distorted by tiny high-frequency dust/inscription outputs unless value-weighted.</td>
+    </tr><tr>
+      <td><code>10</code></td>
+      <td><strong>HODL Waves & Realised Cap HODL Waves</strong></td>
+      <td><code>Share of BTC (or Realised Cap) in each UTXO age band</code></td>
+      <td>Distribution of supply across age cohorts (<24h, 1w–3m, 6m–1y, 1y–2y, 5y+).</td>
+      <td>Bull tops: RC-HODL < 3m surges > 45%–60%; Bear bottoms: 1y+ supply exceeds 65%–70%.</td>
+      <td>Raw HODL Waves underweight young high-cost-basis coins; always prefer Realised Cap HODL Waves.</td>
+    </tr><tr>
+      <td><code>11</code></td>
+      <td><strong>LTH / STH Supply (155-Day Threshold)</strong></td>
+      <td><code>Supply aged ≥155d (LTH) vs <155d (STH), logistic transition</code></td>
+      <td>Structural split between price-insensitive conviction holders and reactive recent buyers.</td>
+      <td>Bear bottoms: LTH Supply peaks > 75%; Bull tops: LTH Supply drops 10%–15% into STH hands.</td>
+      <td>Coins age into LTH automatically 155 days after a rally peak — a mechanical echo, not fresh buying.</td>
+    </tr><tr>
+      <td><code>12</code></td>
+      <td><strong>Exchange Net Flows & Balances</strong></td>
+      <td><code>Inflows_exchange − Outflows_exchange (entity-adjusted)</code></td>
+      <td>Net BTC moving onto (potential sell pressure) or off (self-custody / cold storage) tracked exchanges.</td>
+      <td>Sustained negative net flows = supply squeeze; sudden multi-day inflows = sell-side overhang.</td>
+      <td>Untagged new exchange cold wallets masquerade as 'massive outflows'; ETF custody shifts skew totals.</td>
+    </tr><tr>
+      <td><code>13</code></td>
+      <td><strong>Miner Net Position Change</strong></td>
+      <td><code>30-day rolling change in tracked miner treasury balances</code></td>
+      <td>Whether Bitcoin miners are accumulating block rewards or liquidating reserves to cover opex.</td>
+      <td>Red distribution during post-halving stress; green accumulation during early bull expansion.</td>
+      <td>Miners increasingly route OTC sales via prime brokers and hashprice hedges, bypassing old pool tags.</td>
+    </tr><tr>
+      <td><code>14</code></td>
+      <td><strong>Puell Multiple</strong></td>
+      <td><code>Daily Coin Issuance (USD) / 365-day MA of Daily Issuance (USD)</code></td>
+      <td>Miner revenue profitability relative to their trailing one-year average revenue.</td>
+      <td>Macro bottom: < 0.50 (miner capitulation); Neutral: 0.8–2.0; Overheated top: > 3.5–4.0.</td>
+      <td>Every 4-year halving cuts the numerator in half overnight, artificially depressing Puell for ~6 months.</td>
+    </tr><tr>
+      <td><code>15</code></td>
+      <td><strong>Hash Ribbons</strong></td>
+      <td><code>30-day MA(Hashrate) vs 60-day MA(Hashrate) + 10d/20d Price MA</code></td>
+      <td>Detects miner capitulation (30d < 60d) and post-capitulation recovery ('Buy' cross back above).</td>
+      <td>Historical high-conviction macro buy signal after miner stress clears and price momentum turns up.</td>
+      <td>Can trigger prematurely during protracted macro bear markets (e.g., mid-2022 before FTX).</td>
+    </tr><tr>
+      <td><code>16</code></td>
+      <td><strong>Difficulty Ribbon</strong></td>
+      <td><code>8 simple moving averages of Mining Difficulty (9d to 200d)</code></td>
+      <td>Visualises compression and inversion of difficulty growth as weak miners shut down.</td>
+      <td>Ribbon compression / inversion = miner capitulation bottom; wide upward fan = healthy bull.</td>
+      <td>Modern public miners with low-cost power and debt lines stay online longer, softening inversions.</td>
+    </tr><tr>
+      <td><code>17</code></td>
+      <td><strong>Reserve Risk</strong></td>
+      <td><code>Spot Price / HODL Bank (cumulative opportunity cost of HODLing)</code></td>
+      <td>Risk/reward ratio comparing current price to the accumulated conviction of Long-Term Holders.</td>
+      <td>Green zone < 0.0015 = exceptional risk/reward; Red zone > 0.020 = poor risk/reward / top risk.</td>
+      <td>Depends on entity-adjusted VOCD (Value of Coin Days Destroyed); methodology updates shift bands.</td>
+    </tr><tr>
+      <td><code>18</code></td>
+      <td><strong>Thermocap & Market Cap to Thermocap</strong></td>
+      <td><code>Thermocap = Σ(Block_Subsidy + Fees)_USD; Ratio = MCap / Thermocap</code></td>
+      <td>Cumulative USD paid to miners since Genesis Block (security spend) vs current market valuation.</td>
+      <td>Value zone: MCap/Thermocap < 8–12 (or Thermocap Multiple < 0.0000004); Top: > 32–40.</td>
+      <td>Overemphasises early 2010–2013 low-USD blocks; modern analysts often prefer Thermo-adjusted or Cointime.</td>
+    </tr><tr>
+      <td><code>19</code></td>
+      <td><strong>Active & New Addresses (Entity-Adjusted)</strong></td>
+      <td><code>Count of unique active/new addresses (or clustered entities) / day</code></td>
+      <td>Rough proxy for on-chain user participation and network adoption momentum.</td>
+      <td>Rising entity-adjusted active entities confirms bull demand; divergence warns of thin rallies.</td>
+      <td>Raw address counts are heavily polluted by HD wallet rotation, exchange sweeps, and Ordinals/Runes.</td>
+    </tr><tr>
+      <td><code>20</code></td>
+      <td><strong>Fee Ratio Multiple (FRM)</strong></td>
+      <td><code>Total Miner Revenue (Subsidy + Fees) / Transaction Fee Revenue</code></td>
+      <td>How much security revenue relies on block subsidy vs organic fee market demand.</td>
+      <td>Lower FRM (e.g., < 10–15) = strong fee-market security; High FRM (> 50) = subsidy-dependent.</td>
+      <td>Temporary inscription or mempool congestion spikes briefly crash FRM without sustainable fee growth.</td>
+    </tr><tr>
+      <td><code>21</code></td>
+      <td><strong>UTXO Realised Price Distribution (URPD)</strong></td>
+      <td><code>Histogram of circulating BTC grouped by last-moved USD price bucket</code></td>
+      <td>Exact on-chain support/resistance map showing where current holders established cost basis.</td>
+      <td>Dense clusters below spot = support; overhead clusters = break-even resistance; thin zones = air gaps.</td>
+      <td>Static snapshot only — does not show derivatives leverage or off-chain ETF buyer cost basis.</td>
+    </tr>
+    </tbody>
+  </table>
+
+  <h2 id="cards">10-Point Topic Cards Hub (12 Core Metrics &amp; Techniques)</h2>
+  <p>Every Topic Card follows the Options21 10-Point Deep-Dive Standard — covering one-sentence definition, rationale, end-to-end mechanics, realistic historical cycle worked numbers, costs/friction, failure modes, privacy exposure, Australian (ATO/AUSTRAC/ASIC) + US regulatory status, when to use/avoid, and a required practice exercise.</p>
+  <div class="resources">
+    <a href="cards/index.html"><small>Master Hub · 12 Cards</small><strong>Open All 12 Ten-Point Topic Cards →</strong></a>
+    <a href="cards/01-realised-cap-and-price.html"><small>Card 01</small><strong>Realised Cap &amp; Realised Price</strong></a>
+    <a href="cards/02-mvrv-and-z-score.html"><small>Card 02</small><strong>MVRV &amp; MVRV Z-Score</strong></a>
+    <a href="cards/04-sopr-sth-lth.html"><small>Card 04</small><strong>SOPR, aSOPR, STH-SOPR &amp; LTH-SOPR</strong></a>
+    <a href="cards/10-urpd-cost-basis.html"><small>Card 10</small><strong>UTXO Realised Price Distribution (URPD)</strong></a>
+    <a href="cards/12-self-hosted-node-analytics.html"><small>Card 12</small><strong>Self-Hosted Node Analytics (Electrs/Fulcrum)</strong></a>
+  </div>
+
+  <h2 id="tools">3 Self-Contained Interactive Tools</h2>
+  <p>Run scenarios directly in your browser with zero external dependencies or API keys required.</p>
+  <div class="cards">
+    <a class="card" href="tools/onchain-cycle-dashboard.html">
+      <div>
+        <div class="card-num">Tool 01 · Macro Regime Classifier</div>
+        <h3>10-Metric On-Chain Cycle Dashboard</h3>
+        <p>Adjust Realised Price, Spot, MVRV Z-Score, NUPL, STH-SOPR, Puell Multiple, Exchange Net Flow, LTH Supply %, Reserve Risk, and Hash Ribbons for a live composite score, regime verdict, and printable brief.</p>
+      </div>
+      <div class="card-link">Launch Cycle Dashboard →</div>
+    </a>
+    <a class="card" href="tools/urpd-cost-basis-explorer.html">
+      <div>
+        <div class="card-num">Tool 02 · Support &amp; Resistance Simulator</div>
+        <h3>URPD Cost-Basis Explorer</h3>
+        <p>Scrub spot price across an interactive UTXO Realised Price Distribution histogram to visualise support walls, overhead supply, air gaps, and live STH vs LTH unrealised P&amp;L.</p>
+      </div>
+      <div class="card-link">Launch URPD Explorer →</div>
+    </a>
+    <a class="card" href="tools/sopr-cdd-calculator.html">
+      <div>
+        <div class="card-num">Tool 03 · UTXO Transaction Lab</div>
+        <h3>SOPR, CDD &amp; Dormancy Calculator</h3>
+        <p>Edit a live batch of spent Bitcoin UTXOs (or load Bull Pullback, LTH Distribution, and Capitulation presets) to compute SOPR, aSOPR, Coin Days Destroyed, ASOL, and Dormancy.</p>
+      </div>
+      <div class="card-link">Launch SOPR &amp; CDD Calculator →</div>
+    </a>
+  </div>
+
+  <h2 id="assessment">Level 7 Assessment &amp; Capstone Project</h2>
+  <div class="cards">
+    <a class="card" href="assessment/index.html">
+      <div>
+        <div class="card-num">Assessment · 30 Questions + Capstone</div>
+        <h3>Level 7 Quiz &amp; 10-Metric Macro Brief Project</h3>
+        <p>Test your mastery with a balanced 30-question exam (instant explanations and retake support), then build your own 10-Metric On-Chain Dashboard using our runnable Python starter script (<code>scripts/onchain_dashboard_starter.py</code>) and sample 1-page macro brief.</p>
+      </div>
+      <div class="card-link">Open Assessment &amp; Python Starter →</div>
+    </a>
+  </div>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var input = document.getElementById("metricSearch");
+  var table = document.getElementById("metricsTable");
+  if (!input || !table) return;
+  var rows = Array.prototype.slice.call(table.querySelectorAll("tbody tr"));
+  input.addEventListener("input", function() {
+    var q = input.value.trim().toLowerCase();
+    rows.forEach(function(r) {
+      r.style.display = r.textContent.toLowerCase().indexOf(q) !== -1 ? "" : "none";
+    });
+  });
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 08: Recovery Drills, Three Sweeps &amp; Annual Audits | Options21 Bitcoin Course</title>
+<meta name="description" content="An untested backup is not a backup — it is a prayer. Master the Three Sweeps pre-funding protocol, Signet wipe-and-restore drills, quarterly custody audits, and emergency key rotation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="active">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Module 08</nav>
+<div class="kicker">Level 4 · Module 08 of 10 · Est. 1.5 hrs</div>
+<h1>Recovery Drills, <em>Three Sweeps</em> &amp; Annual Audits</h1>
+<p class="lede">An untested backup is not a backup — it is a prayer. Master the Three Sweeps pre-funding protocol, Signet wipe-and-restore drills, quarterly custody audits, and emergency key rotation.</p>
+<div class="meta">
+  <span class="gold">Est. Study Time: 1.5 hrs</span>
+  <span class="teal">4 Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable PPTX Slides</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul><li>Execute the 'Three Sweeps' verification rule before depositing meaningful savings into any new wallet.</li><li>Run a full Signet wipe-and-restore multisig recovery drill using only physical backups and the saved output descriptor.</li><li>Implement a lightweight quarterly/annual custody audit calendar aligned with Australia's 30 June financial year.</li><li>Execute a calm, zero-downtime emergency key rotation if one key in a 2-of-3 quorum is lost, damaged, or suspected compromised.</li></ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" src="media/captions.vtt" srclang="en-AU" label="English (Australia)">
+  </video>
+  <div class="vcap">
+    <span>Module 08 Narrated Visual Explainer · Voice: en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Welcome to Module Eight: Recovery Drills, Three Sweeps, and Annual Audits. In self-custody, an untested backup is not a backup — it is wishful thinking. Before you ever transfer serious savings into a newly created hardware wallet or multisig vault, enforce the Three Sweeps Rule. Sweep one: generate the wallet, stamp your steel backup, verify a receive address on the hardware screen, and deposit a small test amount like fifty dollars. Sweep two: deliberately factory-wipe the hardware wallet and delete the Sparrow wallet file, then restore everything solely from your physical steel backup and saved output descriptor. Sweep three: confirm the exact same addresses and balance reappear, then sign and broadcast a small test spend back to yourself. Only when all three sweeps pass cleanly do you fund the vault. Thereafter, run four quick quarterly checks each year — inspecting tamper-evident seals, exporting your 30 June ATO and SMSF watch-only snapshot, checking device health, and walking through your estate letter. And if a multisig key is ever lost or suspected exposed, rotate promptly to a fresh 2-of-3 quorum.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><small>Presentation</small>Module 08 Slide Deck (PPTX + Notes)</a>
+  <a href="../cards/06-2-of-3-sovereign-multisig.html"><small>Topic Card</small>TC-06: 2-of-3 Sovereign Multisig</a><a href="../cards/10-watch-only-wallet-descriptors.html"><small>Topic Card</small>TC-10: Watch-Only & Descriptors</a>
+  <a href="../tools/failure-mode-simulator.html"><small>Interactive Tool</small>Seed & Multisig Failure-Mode Simulator</a>
+</div>
+
+<h2>1. The 'Three Sweeps' Pre-Funding Protocol</h2>
+<p>Most tragic self-custody losses occur at the very moment a wallet is created: a user writes down Word 17 inaccurately, skips checking their passphrase fingerprint, or forgets to export their multisig descriptor — then immediately withdraws $100,000 from an exchange and locks the paper in a safe. Two years later, when the hardware wallet breaks, they discover their backup is broken.</p>
+<p>The <strong>Three Sweeps Rule</strong> makes that failure mode impossible:</p>
+<ol>
+  <li><strong>Sweep 1 — Controlled Receive:</strong> Initialise the wallet offline, record the seed onto steel (and export the descriptor for multisig), verify your first receive address character-by-character on the hardware screen, and send a tiny test amount (e.g., AUD $30–$50 on mainnet, or 0.01 sBTC on Signet).</li>
+  <li><strong>Sweep 2 — Destructive Wipe &amp; Cold Restore:</strong> Intentionally factory-reset the hardware wallet (and delete the Sparrow wallet profile). Now reconstruct the wallet <strong>strictly from your physical steel backup and saved descriptor</strong>. If you made a stamping typo, a passphrase mistake, or missed an xpub, you discover it right here while only $50 is at risk!</li>
+  <li><strong>Sweep 3 — Signed Spend Verification:</strong> Confirm the exact same receive addresses and balance appear, then construct, sign, and broadcast a small spend back to your own next receive address. Once confirmed on-chain, your custody pipeline is mathematically proven end-to-end.</li>
+</ol><figure>
+  <img src="images/m08-d01-three-sweeps-rule.png" alt="Figure 8.1 — The &#x27;Three Sweeps&#x27; Rule: Receive, Wipe &amp; Restore from Physical Backup, and Spend before full funding.">
+  <figcaption>
+    <span>Figure 8.1 — The 'Three Sweeps' Rule: Receive, Wipe & Restore from Physical Backup, and Spend before full funding.</span>
+    <span><a href="images/m08-d01-three-sweeps-rule.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m08-d01-three-sweeps-rule.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>2. Signet Dry Runs &amp; Recovery Drills</h2>
+<p>Before touching mainnet funds with a new technique — especially your first 2-of-3 multisig, BIP 39 passphrase, or air-gapped PSBT — run a full dry run on <strong>Bitcoin Signet</strong> (<code>sparrow --network signet</code>). Signet behaves identically to Bitcoin Mainnet (same BIP 39 seeds, same BIP 48 multisig descriptors, same BIP 174 PSBTs, realistic 10-minute blocks) while using worthless <code>tb1q...</code> test coins from free public faucets. Practising your entire wipe-and-restore workflow on Signet removes anxiety and exposes every subtle UI quirk before real wealth is on the line.</p><figure>
+  <img src="images/m08-d02-signet-dry-run.png" alt="Figure 8.2 — Disposable Signet wipe-and-restore workflow proving end-to-end recovery with zero financial risk.">
+  <figcaption>
+    <span>Figure 8.2 — Disposable Signet wipe-and-restore workflow proving end-to-end recovery with zero financial risk.</span>
+    <span><a href="images/m08-d02-signet-dry-run.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m08-d02-signet-dry-run.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>3. The Annual Custody Audit Cycle (Aligned with 30 June)</h2>
+<p>Hardware ages, safe combinations get forgotten, vault leases expire, and family circumstances change. Schedule four 20-minute quarterly health checks on your calendar:</p>
+<ul>
+  <li><strong>Q1 (March) — Physical Inspection:</strong> Visually verify the tamper-evident bag serial numbers at every reachable location (home safe + metro vault); confirm your interstate/collaborative keyholder's contact details are current. <em>Never</em> break seals unnecessarily or photograph seeds.</li>
+  <li><strong>Q2 (30 June) — Australian Financial Year &amp; SMSF Snapshot:</strong> Export your watch-only UTXO list and transaction CSV from Sparrow; reconcile your ATO CGT cost-base spreadsheet; if holding inside an SMSF, sign a fresh 30 June cryptographic ownership message (using Sparrow's Sign Message tool) for your auditor.</li>
+  <li><strong>Q3 (September) — Device &amp; Firmware Health:</strong> Power on rechargeable hardware devices (e.g., Blockstream Jade / Passport) to prevent deep battery degradation; verify each signer still displays a matching receive address; review Bitcoin Optech / vendor advisories for any critical PGP-verified firmware patches.</li>
+  <li><strong>Q4 (December) — Estate &amp; Refresher Drill:</strong> Review your Bitcoin Estate Letter with your spouse or executor; verify all 3 descriptor copies match your live wallet; run a quick 10-minute Signet signing refresher so your skills stay sharp.</li>
+</ul><figure>
+  <img src="images/m08-d03-annual-audit-cycle.png" alt="Figure 8.3 — Australian Q1–Q4 annual custody audit calendar aligned with 30 June ATO/SMSF reporting.">
+  <figcaption>
+    <span>Figure 8.3 — Australian Q1–Q4 annual custody audit calendar aligned with 30 June ATO/SMSF reporting.</span>
+    <span><a href="images/m08-d03-annual-audit-cycle.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m08-d03-annual-audit-cycle.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>4. Emergency Key Rotation Procedure</h2>
+<p>Suppose a tamper-evident seal on Key 1 is broken, or Key 3's vault is damaged in a flood. Because you run a 2-of-3 multisig, <strong>zero funds are immediately at risk</strong> — do not panic or rush into sloppy mistakes. However, you are now operating at a degraded <strong>2-of-2</strong> (zero remaining redundancy!). Within 48–72 hours: (1) provision a brand-new Key 4 on fresh hardware and steel; (2) build a new 2-of-3 wallet combining surviving Keys 1+2 with new Key 4; (3) back up the new descriptor 3× and test-receive; (4) sign a clean sweep PSBT with Keys 1+2 transferring 100% of UTXOs into the new vault; (5) wait for 6 confirmations, retire the old wallet, and update your Estate Letter.</p><figure>
+  <img src="images/m08-d04-emergency-key-rotation.png" alt="Figure 8.4 — Four-step emergency key rotation when a single multisig key is lost or compromised.">
+  <figcaption>
+    <span>Figure 8.4 — Four-step emergency key rotation when a single multisig key is lost or compromised.</span>
+    <span><a href="images/m08-d04-emergency-key-rotation.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m08-d04-emergency-key-rotation.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+<section class="panel green">
+  <h3>Module 08 Practice Checklist</h3>
+  <ul><li>Complete the full <strong>Signet 2-of-3 Multisig Build &amp; Wipe-Restore Lab</strong> in the Assessment section.</li><li>Add four recurring quarterly custody check reminders (March, 30 June, September, December) to your calendar.</li><li>Test signing a non-spending message in Sparrow Wallet (<em>Tools -> Sign/Verify Message</em>) to see how 30 June Australian SMSF ownership proof works.</li></ul>
+</section>
+
+<div class="pager"><a href="../module-07-inheritance-and-estate-planning/index.html"><small>Previous Module</small>Module 07: Australian Inheritance & Estate Planning</a><a class="next" href="../module-09-common-attacks-and-failure-modes/index.html"><small>Next Module</small>Module 09: Common Attacks, Malware & Failure Modes</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

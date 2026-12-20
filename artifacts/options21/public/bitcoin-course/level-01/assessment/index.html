@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Level 1 Assessment | Options21 Bitcoin Course</title>
+<meta name="description" content="Level 1 Bitcoin Foundations Assessment: 30-question balanced multiple-choice exam plus 2 written assignments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a>
+    <a href="../tools/sound-money-scorecard.html">Scorecard</a>
+    <a href="../tools/supply-halving-converter.html">Supply Tool</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+
+<div class="crumbs"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 1</a> / Assessment</div>
+<span class="kicker">Level 1 Graduation Gate · Pass Mark 80% (24/30) + 2 Written Assignments</span>
+<h1>Level 1: <em>Foundations Assessment</em></h1>
+<p class="lede">Test your mastery across all ten Level 1 modules with this 30-question graded exam, then complete the two structured written deliverables below to cement your understanding before advancing to Level 2.</p>
+
+<div class="stat-grid">
+  <div class="stat-box"><div class="lbl">Exam Format</div><div class="val">30 Questions</div></div>
+  <div class="stat-box"><div class="lbl">Pass Benchmark</div><div class="val green">24 / 30 (80%)</div></div>
+  <div class="stat-box"><div class="lbl">Your Saved Best</div><div class="val teal" id="savedBest">Not taken</div></div>
+  <div class="stat-box"><div class="lbl">Written Tasks</div><div class="val">2 Deliverables</div></div>
+</div>
+
+<h2>Part 1 — 30-Question Multiple-Choice Exam</h2>
+<div id="quizBanner" class="panel" style="display:none;border-color:var(--gold);"></div>
+<form id="quizForm"></form>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 36px;">
+  <button id="gradeBtn" type="button" class="btn">Grade My Exam (30 Questions)</button>
+  <button id="resetBtn" type="button" class="btn secondary">Reset Answers</button>
+</div>
+
+<h2>Part 2 — Written Assignment 1: 500-Word Plain-English Explanation</h2>
+<div class="panel">
+  <span class="kicker">Deliverable 1 · Target 450–550 Words · Communication Mastery</span>
+  <h3 style="margin-top:6px;">Explain Bitcoin to a Sceptical Friend</h3>
+  <p>Write a calm, jargon-free <strong>500-word explanation</strong> of what Bitcoin is, why it was created, how it solves double-spending without a bank, and how it differs from speculative crypto — written for an intelligent Australian friend who has never studied cryptography.</p>
+  <p><a class="btn secondary" href="assignment-1-rubric.md" download>Download Rubric &amp; Model Outline (.md) ↓</a></p>
+  <label for="a1Text" style="display:block;font-size:13px;color:var(--g1);margin:14px 0 6px;">Optional Draft Scratchpad (saved locally in your browser · live word count):</label>
+  <textarea id="a1Text" rows="7" style="width:100%;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:12px;font:15px/1.6 'DM Sans',sans-serif;" placeholder="Draft your 500-word plain-English explanation here..."></textarea>
+  <div style="margin-top:8px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--teal);" id="a1Count">Word count: 0 / 500 (target 450–550)</div>
+</div>
+
+<h2>Part 3 — Written Assignment 2: Whitepaper Section-by-Section Summary</h2>
+<div class="panel">
+  <span class="kicker">Deliverable 2 · All 9 Core Sections + Sections 10–11</span>
+  <h3 style="margin-top:6px;">Summarise Satoshi Nakamoto's 2008 Whitepaper</h3>
+  <p>For each of the 9 core architectural sections of <em>Bitcoin: A Peer-to-Peer Electronic Cash System</em> (plus Privacy &amp; Calculations), write 2–3 sentences stating <strong>(1) the problem solved</strong> and <strong>(2) the mechanism specified</strong>. Use the downloadable checklist and worked model template below to audit your summary.</p>
+  <p><a class="btn secondary" href="assignment-2-template.md" download>Download Worked Model Template &amp; Checklist (.md) ↓</a></p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:8px;margin-top:14px;" id="wpChecklist">
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 1: Introduction (trustless proof)</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 2: Transactions (sig chain)</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 3: Timestamp Server</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 4: Proof-of-Work &amp; Difficulty</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 5: Network (6-step loop)</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 6: Incentive (subsidy → fees)</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 7: Reclaiming Disk Space (Merkle)</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 8: SPV (headers + branch)</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 9: Combining &amp; Splitting (UTXOs)</label>
+    <label style="display:flex;gap:8px;align-items:center;font-size:14px;"><input type="checkbox"> Sec 10–11: Privacy &amp; Attack Math</label>
+  </div>
+</div>
+
+<nav class="pager">
+  <a href="../module-10-bitcoin-vs-crypto/index.html"><span>← Review Module 10</span>Why Bitcoin Stands Apart from Crypto</a>
+  <a class="next" href="../index.html"><span>Level 1 Home →</span>Return to Level 1 Overview</a>
+</nav>
+
+
+<section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General information only.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, <strong>AFSL 247412</strong>, Perth, Western Australia) for education. It is general information only and does not take into account your personal objectives, financial situation, or needs. Consider whether any information is appropriate for you, and seek independent licensed financial, tax, or legal advice before acting on it. Bitcoin is a volatile, non-sovereign digital asset and carries significant market, operational, custody, and regulatory risks. Examples are illustrative, use hypothetical or historical figures, and ignore spreads, brokerage, network fees, and taxes unless stated. Past performance is not a reliable indicator of future performance.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 1: Foundations · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA) · General Information Only</p>
+</footer>
+
+<script>
+(function(){
+  var QUESTIONS = [{"m": 1, "q": "What economic problem does money fundamentally solve in a barter economy?", "opts": ["The double coincidence of wants across scale, time, and location", "The absence of commercial banking charters", "The inability of governments to collect sales tax", "The shortage of paper printing technology"], "ans": 0, "exp": "Money solves the coincidence-of-wants problem so strangers can specialise and trade across time, scale, and geography without matching immediate needs."}, {"m": 1, "q": "What happened on 15 August 1971 under President Richard Nixon?", "opts": ["The Bitcoin whitepaper was first circulated", "The US suspended dollar-to-gold convertibility, ending the Bretton Woods gold anchor", "Australia introduced the decimal Australian dollar", "The classical gold standard began in Europe"], "ans": 1, "exp": "On 15 August 1971, the US closed the gold window, transitioning the entire global monetary system to pure fiat currency with no physical Layer 1 anchor."}, {"m": 1, "q": "Why does a high stock-to-flow ratio make an asset superior as long-term sound money?", "opts": ["It guarantees zero short-term price volatility", "It ensures the asset is backed by a sovereign central bank", "New annual production is small relative to existing stock, preventing supply dilution when demand rises", "It makes the asset physically lighter to transport across borders"], "ans": 2, "exp": "High stock-to-flow means rising demand cannot trigger a supply flood that dilutes savers' purchasing power."}, {"m": 2, "q": "Why was digital bearer cash considered impossible for decades before 2008?", "opts": ["Public-key cryptography did not exist until 2008", "Internet speeds were too slow to send 250-byte messages", "Governments banned SHA-256 hashing", "Digital files can be copied effortlessly, creating the double-spend problem without a central ledger"], "ans": 3, "exp": "Copying digital bits is trivial; preventing double-spending without a trusted central server was the unsolved engineering hurdle."}, {"m": 2, "q": "Which cypherpunk predecessor supplied the Proof-of-Work hash puzzle that Satoshi adapted for Bitcoin?", "opts": ["Adam Back's Hashcash", "David Chaum's blind-signature eCash", "Nick Szabo's smart contracts", "Ralph Merkle's signature trees"], "ans": 0, "exp": "Adam Back invented Hashcash (1997/2002) as a Proof-of-Work anti-spam mechanism; Satoshi cited it directly in Section 4 of the whitepaper."}, {"m": 2, "q": "Why does 'one IP address, one vote' fail to secure consensus on an open internet?", "opts": ["IPv4 addresses cannot carry cryptographic hashes", "An attacker can cheaply rent millions of virtual identities to launch a Sybil attack", "Internet service providers charge fees per vote", "It requires miners to run ASIC hardware"], "ans": 1, "exp": "Virtual identities are cheap to forge; Proof-of-Work defeats Sybil attacks by anchoring consensus weight to unforgeable physical energy and hardware."}, {"m": 3, "q": "When was Satoshi Nakamoto's Bitcoin whitepaper published, and when was the Genesis Block mined?", "opts": ["3 January 2008 and 31 October 2008", "15 August 2008 and 1 January 2009", "31 October 2008 and 3 January 2009", "12 January 2009 and 22 May 2010"], "ans": 2, "exp": "Satoshi published the 9-page whitepaper on 31 October 2008 and mined Block 0 (the Genesis Block) on 3 January 2009."}, {"m": 3, "q": "What technical purpose did embedding the 3 January 2009 London Times headline in Block 0 accomplish?", "opts": ["It registered Bitcoin as a UK financial instrument", "It encrypted Satoshi's private key inside the block", "It increased the block size limit to 4 MB", "It served as a cryptographic timestamp proving the Genesis Block could not have been pre-mined earlier"], "ans": 3, "exp": "Because nobody could know the Times front-page headline before 3 January 2009, embedding it proved there was no secret premine."}, {"m": 3, "q": "In Section 8 of the whitepaper (SPV), how does a lightweight client verify a transaction without downloading full blocks?", "opts": ["By storing only 80-byte block headers and requesting the compact Merkle branch linking the transaction to its block", "By trusting a central bank's monthly audit letter", "By re-mining the last 6 blocks locally on a phone", "By asking the sender for their private seed phrase"], "ans": 0, "exp": "Simplified Payment Verification (SPV) checks inclusion via block headers plus a logarithmic Merkle branch — though Satoshi warned merchants to run full nodes for full security."}, {"m": 4, "q": "By standard technical convention, what does 'Bitcoin' (capital B) refer to versus 'bitcoin' (lowercase b)?", "opts": ["Capital B is the ETF ticker; lowercase b is the Lightning Network", "Capital B is the open protocol and network; lowercase b is the native monetary asset/unit", "Capital B is 1 BTC; lowercase b is 1 satoshi", "Capital B is Proof-of-Work; lowercase b is Proof-of-Stake"], "ans": 1, "exp": "Bitcoin (capital B) names the protocol and peer-to-peer network; bitcoin (lowercase b, BTC) names the scarce monetary asset."}, {"m": 4, "q": "Why is a discounted cash-flow (DCF) equity valuation model inappropriate for valuing Bitcoin?", "opts": ["Because Bitcoin's cash flows are paid in satoshis instead of AUD", "Because Bitcoin's CEO refuses to publish quarterly earnings", "Because Bitcoin is a non-cash-flow monetary bearer asset, like gold bullion, rather than a share in a business", "Because DCF models only work on companies listed in Australia"], "ans": 2, "exp": "Monetary assets store purchasing power and settle obligations; they do not generate corporate dividends or earnings."}, {"m": 4, "q": "Which of the following instruments is truly NOBODY's financial liability?", "opts": ["An Australian bank savings deposit", "A corporate-issued USD stablecoin (USDC/USDT)", "Bitcoin held inside a custodial exchange account", "Bitcoin held in your own self-custodied hardware wallet"], "ans": 3, "exp": "Bank deposits, stablecoins, and exchange balances are all counterparty IOUs; self-custodied bitcoin is a pure bearer asset."}, {"m": 5, "q": "What does a Bitcoin wallet actually store?", "opts": ["Private keys (and seed derivation paths) used to sign transactions — not the coins themselves", "Encrypted copies of the physical bitcoins on your phone", "The entire global mempool of every node on Earth", "Your exchange login password and KYC documents"], "ans": 0, "exp": "Coins always exist as UTXOs on the global blockchain; a wallet is a keychain that stores private keys and constructs signed transactions."}, {"m": 5, "q": "Alice holds one 0.50 BTC UTXO and pays Bob 0.15 BTC with a 0.0001 BTC fee. What happens to her 0.50 BTC UTXO?", "opts": ["The network subtracts 0.1501 BTC from her account balance, leaving the same UTXO at 0.3499 BTC", "The entire 0.50 BTC UTXO is consumed, creating a 0.15 BTC output for Bob and a 0.3499 BTC change output back to Alice", "Miners lock the leftover 0.3499 BTC until the next halving", "The transaction fails because UTXOs cannot be split"], "ans": 1, "exp": "UTXOs are consumed in full like physical banknotes, producing new payment and change outputs with the implicit remainder paid to the miner."}, {"m": 5, "q": "What is the distinct role of a Bitcoin full node compared to a miner?", "opts": ["Full nodes mine blocks while miners run mobile wallets", "Full nodes only exist on centralised exchanges", "Full nodes independently validate every consensus rule as referees, whereas miners expend Proof-of-Work to order transactions into blocks", "Full nodes vote on the daily BTC/AUD exchange rate"], "ans": 2, "exp": "Full nodes enforce the rules and instantly reject invalid blocks; miners order transactions and compete via Proof-of-Work."}, {"m": 6, "q": "How many satoshis make up 1.00000000 BTC?", "opts": ["1,000 satoshis", "1,000,000 satoshis", "21,000,000 satoshis", "100,000,000 satoshis"], "ans": 3, "exp": "1 BTC divides cleanly to eight decimal places: 100,000,000 satoshis (giving 2.1 quadrillion satoshis across the 21M cap)."}, {"m": 6, "q": "How does Bitcoin keep average block arrival near 10 minutes even when global mining hashpower surges?", "opts": ["Every 2,016 blocks (~2 weeks), full nodes automatically adjust the Proof-of-Work difficulty target", "Bitcoin Core developers manually vote to slow miners down", "Miners agree by treaty to cap electricity consumption", "Block subsidies drop immediately whenever hashpower doubles"], "ans": 0, "exp": "The 2,016-block automatic difficulty adjustment keeps issuance pinned to schedule, giving Bitcoin strictly zero supply elasticity to price."}, {"m": 6, "q": "After the April 2024 halving (block 840,000), what is Bitcoin's block subsidy and approximate daily new issuance?", "opts": ["6.25 BTC per block (~900 BTC/day)", "3.125 BTC per block (~450 BTC/day)", "1.5625 BTC per block (~225 BTC/day)", "12.5 BTC per block (~1,800 BTC/day)"], "ans": 1, "exp": "Era 5 (blocks 840,000–1,049,999) issues 3.125 BTC per block × ~144 blocks/day ≈ 450 BTC/day (~0.82% annual inflation)."}, {"m": 7, "q": "If a developer edits Bitcoin Core's code to raise the supply cap from 21 million to 42 million, what happens?", "opts": ["Bitcoin's global supply immediately doubles across all wallets", "Miners are legally required to adopt the developer's update", "Every honest full node rejects those blocks as invalid, isolating the modified code onto a worthless minority fork", "The BIP committee fines the developer"], "ans": 2, "exp": "Developers have zero coercive power; independent economic full nodes enforce the 21-million social contract by rejecting invalid blocks."}, {"m": 7, "q": "How does a soft fork differ from a hard fork?", "opts": ["A soft fork splits the network into two coins; a hard fork keeps one chain", "A soft fork is voted on by exchanges; a hard fork is voted on by governments", "A soft fork only applies to the Lightning Network", "A soft fork tightens rules backwards-compatibly so un-upgraded nodes stay on the same chain, whereas a hard fork loosens rules and splits un-upgraded nodes"], "ans": 3, "exp": "Soft forks (like SegWit and Taproot) restrict valid rules so old nodes still accept new blocks; hard forks loosen rules and cause chain splits."}, {"m": 7, "q": "What does 'rough consensus' mean in Bitcoin's BIP governance process?", "opts": ["Broad community alignment with no serious unresolved technical or social objection — not a simple 51% majority vote", "A binding 51% vote by registered mining pools", "Approval by a majority of Bitcoin Foundation board members", "A unanimous vote by central banks"], "ans": 0, "exp": "Because open networks lack Sybil-proof voting and a 51%/49% split would fracture money, Bitcoin requires conservative rough consensus."}, {"m": 8, "q": "What enduring cultural lesson did the 2014 collapse of the Mt. Gox exchange (~850,000 BTC lost) forge?", "opts": ["Proof-of-Work cannot secure a global ledger", "'Not your keys, not your coins' — highlighting exchange counterparty risk vs sovereign self-custody", "Only Japanese exchanges should list Bitcoin", "Bitcoin requires a 32 MB Layer 1 block size"], "ans": 1, "exp": "Mt. Gox's failure was custodial, not protocol-level, cementing Bitcoin's self-custody ethos."}, {"m": 8, "q": "What was the decisive outcome of the 2015–2017 Blocksize Wars (SegWit & BIP-148 UASF)?", "opts": ["The SegWit2x corporate hard fork replaced Bitcoin Core", "Bitcoin switched from Proof-of-Work to Proof-of-Stake", "Economic full nodes enforced SegWit via soft fork and defeated the 80%-hashpower SegWit2x hard fork, proving users govern consensus", "Miners permanently raised the base block size to 32 MB"], "ans": 2, "exp": "The Blocksize War proved that even an 80%+ cartel of miners and major businesses cannot force a contentious hard fork past economic full nodes."}, {"m": 8, "q": "What major technical features did the November 2021 Taproot soft fork introduce?", "opts": ["A 42-million supply cap and faster 1-minute blocks", "Built-in KYC identity fields on every address", "Removal of the UTXO model in favour of bank-style accounts", "Schnorr signatures and MAST, making complex multisig spends look like ordinary single-signature transactions"], "ans": 3, "exp": "Taproot (BIPs 340–342) brought Schnorr signatures and MAST, upgrading privacy, multisig efficiency, and smart-contract flexibility backwards-compatibly."}, {"m": 9, "q": "Why do competitive Bitcoin miners naturally gravitate toward stranded hydro, flared gas, and curtailed renewable electricity?", "opts": ["Because miners are location-agnostic and interruptible, profit survival pushes them to the world's cheapest surplus power rather than peak urban grids", "Because the Bitcoin protocol rejects blocks mined with fossil electricity", "Because ASIC chips only run on solar DC current", "Because governments subsidise all Bitcoin mining worldwide"], "ans": 0, "exp": "Electricity is miners' dominant operating cost; their mobility and instant shut-off capability let them monetise wasted/curtailed energy and stabilise grids."}, {"m": 9, "q": "What happened to the Bitcoin network when China banned domestic Bitcoin mining in May 2021?", "opts": ["The blockchain halted for three weeks until developers reset difficulty", "Blocks kept arriving with zero downtime, difficulty automatically adjusted downward, and global hashpower recovered to new highs within seven months", "The 21-million supply cap was temporarily suspended", "Over half of all users lost access to their wallets"], "ans": 1, "exp": "China's ban demonstrated that states can create severe local friction, yet cannot shut down or halt the global decentralised protocol."}, {"m": 9, "q": "What do empirical blockchain-forensics studies consistently find regarding illicit use of cryptocurrency?", "opts": ["Over 45% of all Bitcoin transactions are illicit", "Bitcoin is completely untraceable by law enforcement", "Illicit activity represents under 1% of measured volume, and Bitcoin's permanently public ledger is a poor hiding place compared to cash", "Only Proof-of-Stake coins can be traced by investigators"], "ans": 2, "exp": "Forensics firms (Chainalysis, TRM Labs, Elliptic) consistently find <1% illicit share, and permanent ledger transparency has repeatedly enabled law enforcement seizures."}, {"m": 10, "q": "What does 'immaculate conception' refer to in describing Bitcoin's origin?", "opts": ["Bitcoin's code was formally audited by the US SEC in 2009", "Bitcoin launched with a 50% foundation reserve for marketing", "Satoshi patented SHA-256 for Bitcoin users", "Zero premine, zero ICO, zero VC allocation, open mining from Day 1, and an anonymous founder who walked away permanently"], "ans": 3, "exp": "Bitcoin's unrepeatable fair launch and absent founder eliminate founder/treasury risk and distinguish it structurally from modern pre-mined tokens."}, {"m": 10, "q": "How does Proof-of-Work differ from Proof-of-Stake in terms of monetary neutrality and entrenchment?", "opts": ["Proof-of-Work forces continual external energy competition, whereas Proof-of-Stake lets large incumbent insiders compound yield and governance control with zero external cost", "Proof-of-Stake uses more electricity than Proof-of-Work", "Proof-of-Work gives extra voting rights to early founders", "There is no structural difference between the two mechanisms"], "ans": 0, "exp": "PoW mimics open commodity mining; PoS mimics incumbent capital-weighted governance where early large holders entrench perpetual control."}, {"m": 10, "q": "Anyone can copy Bitcoin's open-source code on GitHub in five minutes. Why doesn't that dilute Bitcoin's 21-million scarcity?", "opts": ["Because GitHub copyright law forbids copying Bitcoin's code", "Because copied chains cannot run SHA-256", "Because copying source code cannot copy Bitcoin's global network effect, liquidity, independent full nodes, Proof-of-Work security, and 17-year immutability track record", "Because only 21 million copies of Bitcoin Core can be downloaded"], "ans": 2, "exp": "Thousands of Bitcoin code clones exist, yet money is a winner-take-most network where liquidity, security, and trust compound on the leader."}];
+  var LETTERS = ['A', 'B', 'C', 'D'];
+  var STORAGE_KEY = 'options21_btc_l1_best';
+  var form = document.getElementById('quizForm');
+  var banner = document.getElementById('quizBanner');
+  var savedEl = document.getElementById('savedBest');
+
+  function loadBest(){
+    try {
+      var b = localStorage.getItem(STORAGE_KEY);
+      if (b) savedEl.textContent = b + ' / 30';
+    } catch(e) {}
+  }
+
+  function renderQuiz(){
+    form.innerHTML = '';
+    QUESTIONS.forEach(function(item, idx){
+      var fs = document.createElement('fieldset');
+      fs.className = 'panel';
+      fs.style.margin = '16px 0';
+      fs.id = 'qcard_' + idx;
+      var h = '<legend style="font-family:JetBrains Mono,monospace;font-size:11.5px;color:var(--teal);padding:0 6px;">QUESTION ' + (idx+1) + ' OF 30 · MODULE ' + item.m + '</legend>';
+      h += '<p style="margin:4px 0 12px;font-weight:600;font-size:16.5px;">' + (idx+1) + '. ' + item.q + '</p>';
+      item.opts.forEach(function(opt, oi){
+        h += '<label style="display:flex;align-items:flex-start;gap:10px;padding:8px 10px;margin:6px 0;border-radius:8px;background:var(--p2);border:1px solid var(--bd);cursor:pointer;">' +
+             '<input type="radio" name="q' + idx + '" value="' + oi + '" style="margin-top:5px;">' +
+             '<span><strong style="color:var(--gold2);font-family:JetBrains Mono,monospace;margin-right:6px;">' + LETTERS[oi] + '.</strong>' + opt + '</span></label>';
+      });
+      h += '<div id="exp_' + idx + '" style="display:none;margin-top:10px;padding:10px 12px;border-radius:8px;font-size:14.5px;"></div>';
+      fs.innerHTML = h;
+      form.appendChild(fs);
+    });
+  }
+
+  document.getElementById('gradeBtn').addEventListener('click', function(){
+    var score = 0;
+    var answered = 0;
+    QUESTIONS.forEach(function(item, idx){
+      var sel = form.querySelector('input[name="q' + idx + '"]:checked');
+      var expEl = document.getElementById('exp_' + idx);
+      var card = document.getElementById('qcard_' + idx);
+      expEl.style.display = 'block';
+      if (sel) {
+        answered++;
+        var val = Number(sel.value);
+        if (val === item.ans) {
+          score++;
+          card.style.borderColor = '#22C55E';
+          expEl.style.background = 'rgba(34,197,94,0.12)';
+          expEl.style.color = '#F0F2F8';
+          expEl.innerHTML = '<strong style="color:#22C55E;">✓ Correct (' + LETTERS[item.ans] + ').</strong> ' + item.exp;
+        } else {
+          card.style.borderColor = '#EF4444';
+          expEl.style.background = 'rgba(239,68,68,0.12)';
+          expEl.style.color = '#F0F2F8';
+          expEl.innerHTML = '<strong style="color:#EF4444;">✗ Incorrect.</strong> Correct answer: <strong>' + LETTERS[item.ans] + '</strong>. ' + item.exp;
+        }
+      } else {
+        card.style.borderColor = '#F59E0B';
+        expEl.style.background = 'rgba(245,158,11,0.12)';
+        expEl.style.color = '#F0F2F8';
+        expEl.innerHTML = '<strong style="color:#FBBF24;">Unanswered.</strong> Correct answer: <strong>' + LETTERS[item.ans] + '</strong>. ' + item.exp;
+      }
+    });
+
+    var pct = Math.round((score / QUESTIONS.length) * 100);
+    var passed = score >= 24;
+    banner.style.display = 'block';
+    banner.style.borderColor = passed ? '#22C55E' : '#F59E0B';
+    banner.innerHTML =
+      '<h3 style="margin:0 0 6px;color:' + (passed ? '#22C55E' : '#FBBF24') + ';">Score: ' + score + ' / 30 (' + pct + '%) — ' + (passed ? 'PASSED LEVEL 1!' : 'Review & Retry (Pass mark: 24/30)') + '</h3>' +
+      '<p style="margin:0;color:var(--g2);font-size:15px;">You answered ' + answered + ' of 30 questions. Review the explanations below for any missed topics.</p>';
+    banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    try {
+      var prev = Number(localStorage.getItem(STORAGE_KEY) || 0);
+      if (score > prev) {
+        localStorage.setItem(STORAGE_KEY, String(score));
+        savedEl.textContent = score + ' / 30';
+      }
+    } catch(e) {}
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function(){
+    banner.style.display = 'none';
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Assignment 1 scratchpad word counter & local persistence
+  var a1 = document.getElementById('a1Text');
+  var a1c = document.getElementById('a1Count');
+  function updA1(){
+    var words = a1.value.trim() ? a1.value.trim().split(/\s+/).length : 0;
+    var ok = words >= 450 && words <= 550;
+    a1c.style.color = ok ? '#22C55E' : '#22D3EE';
+    a1c.textContent = 'Word count: ' + words + ' / 500 (target 450–550)' + (ok ? ' — In target range!' : '');
+    try { localStorage.setItem('options21_btc_l1_a1', a1.value); } catch(e) {}
+  }
+  try {
+    var savedA1 = localStorage.getItem('options21_btc_l1_a1');
+    if (savedA1) a1.value = savedA1;
+  } catch(e) {}
+  a1.addEventListener('input', updA1);
+  updA1();
+
+  // Expose helper for QA verification
+  window.__LEVEL1_QUIZ_ANSWERS__ = QUESTIONS.map(function(q){ return q.ans; });
+
+  renderQuiz();
+  loadBest();
+})();
+</script>
+</body>
+</html>

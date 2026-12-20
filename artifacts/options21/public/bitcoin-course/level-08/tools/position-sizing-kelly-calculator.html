@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility-Targeted &amp; Fractional Kelly Sizing Calculator | Level 8 — Options21</title>
+<meta name="description" content="Interactive Volatility-Targeted and Fractional Kelly Bitcoin position sizing, risk contribution, and AUD drawdown survival calculator.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="btc-portfolio-backtester.html">Backtester</a>
+    <a href="smsf-ips-generator.html">IPS Builder</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <span>Tool 02: Sizing &amp; Kelly Calculator</span>
+  </div>
+  <div class="kicker">Interactive Calculator · Tool 02 of 3</div>
+  <h1>Volatility-Targeted &amp; <em>Fractional Kelly Sizing Calculator</em></h1>
+  <p class="lede">Triangulate your Bitcoin sleeve weight across three institutional lenses simultaneously: <strong>Volatility-Targeted Sizing</strong>, <strong>Fractional Kelly Criterion</strong>, and your <strong>Sleep-at-Night AUD Drawdown Ceiling</strong>.</p>
+
+  <div class="tool-panel">
+    <div class="tool-grid">
+      <div class="field">
+        <label for="ksPort">Total Portfolio Value (AUD)</label>
+        <input id="ksPort" type="number" min="10000" max="100000000" step="25000" value="1000000">
+      </div>
+      <div class="field">
+        <label for="ksVolBudget">BTC Sleeve Vol Budget (% p.a.)</label>
+        <input id="ksVolBudget" type="number" min="0.5" max="15" step="0.5" value="3.0">
+      </div>
+      <div class="field">
+        <label for="ksBtcVol">BTC Realised Annualised Vol (%)</label>
+        <input id="ksBtcVol" type="number" min="25" max="120" step="5" value="60">
+      </div>
+      <div class="field">
+        <label for="ksExpRet">Conservative BTC Expected Return (% p.a.)</label>
+        <input id="ksExpRet" type="number" min="5" max="45" step="1" value="18">
+      </div>
+      <div class="field">
+        <label for="ksRf">RBA Risk-Free Rate (% p.a.)</label>
+        <input id="ksRf" type="number" min="0" max="10" step="0.25" value="4.0">
+      </div>
+      <div class="field">
+        <label for="ksKellyFrac">Kelly Safety Multiplier: <span id="ksKellyLbl">0.20x</span></label>
+        <input id="ksKellyFrac" type="range" min="0.10" max="0.50" step="0.05" value="0.20">
+      </div>
+      <div class="field">
+        <label for="ksMaxLoss">Max Tolerable Portfolio Hit in -75% BTC Crash (%)</label>
+        <input id="ksMaxLoss" type="number" min="1" max="25" step="0.5" value="4.5">
+      </div>
+      <div class="field">
+        <label for="ksBaseVol">Rest-of-Portfolio Annual Vol (%)</label>
+        <input id="ksBaseVol" type="number" min="3" max="20" step="1" value="10">
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid" id="ksKpis"></div>
+
+  <blockquote class="callout key" id="ksVerdict"></blockquote>
+
+  <h2>Crash Stress-Test Table (Based on Recommended Binding Weight)</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Bitcoin Drawdown Scenario</th>
+        <th>BTC Sleeve Loss (AUD)</th>
+        <th>Total Portfolio Impact (%)</th>
+        <th>Remaining BTC Sleeve (AUD)</th>
+        <th>Cash Required to Rebalance Back to Target</th>
+      </tr>
+    </thead>
+    <tbody id="ksStressBody"></tbody>
+  </table>
+
+  <nav class="pager" aria-label="Tools Navigation">
+    <a class="prev" href="btc-portfolio-backtester.html"><small>Previous Tool</small><strong>2017–2026 Portfolio Backtester</strong></a>
+    <a class="next" href="smsf-ips-generator.html"><small>Next Tool</small><strong>Australian SMSF / Personal IPS Builder</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This interactive simulator is provided for general educational illustration only. Modelled 2017–2026 return series and CGT estimates are illustrative and do not represent guaranteed future performance or personal financial, SMSF, or tax advice. Verify current ATO, ASIC, and SMSF auditor guidance and seek licensed personal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8 Interactive Tool 02</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  function fmtAUD(n) { return "A$" + Math.round(n).toLocaleString("en-AU"); }
+
+  function calc() {
+    const port = Math.max(10000, parseFloat(document.getElementById("ksPort").value) || 1000000);
+    const volBudget = Math.max(0.5, parseFloat(document.getElementById("ksVolBudget").value) || 3.0);
+    const btcVol = Math.max(20, parseFloat(document.getElementById("ksBtcVol").value) || 60);
+    const expRet = parseFloat(document.getElementById("ksExpRet").value) || 18;
+    const rf = parseFloat(document.getElementById("ksRf").value) || 4.0;
+    const kFrac = parseFloat(document.getElementById("ksKellyFrac").value) || 0.20;
+    const maxLossPct = Math.max(0.5, parseFloat(document.getElementById("ksMaxLoss").value) || 4.5);
+    const baseVol = Math.max(2, parseFloat(document.getElementById("ksBaseVol").value) || 10);
+
+    document.getElementById("ksKellyLbl").textContent = kFrac.toFixed(2) + "x";
+
+    // 1. Vol-targeted weight (%)
+    const wVol = Math.min(25, (volBudget / btcVol) * 100);
+
+    // 2. Fractional Kelly weight (%)
+    const excess = Math.max(0, (expRet - rf) / 100);
+    const sig = btcVol / 100;
+    const fullKelly = (excess / (sig * sig)) * 100;
+    const wKelly = Math.min(25, fullKelly * kFrac);
+
+    // 3. Sleep-at-night drawdown ceiling weight (%)
+    const wSleep = Math.min(25, maxLossPct / 0.75);
+
+    // Binding conservative recommendation = minimum of the three guardrails
+    const wRec = Math.min(wVol, wKelly, wSleep);
+    const audRec = port * (wRec / 100);
+
+    // Approximate risk contribution (assuming rho = 0.25)
+    const wb = wRec / 100, wr = 1 - wb, rho = 0.25;
+    const sb = btcVol / 100, sr = baseVol / 100;
+    const portVar = wb*wb*sb*sb + wr*wr*sr*sr + 2*wb*wr*rho*sb*sr;
+    const mrcB = (wb*sb*sb + wr*rho*sb*sr);
+    const riskSharePct = portVar > 0 ? ((wb * mrcB) / portVar) * 100 : 0;
+
+    document.getElementById("ksKpis").innerHTML = [
+      { l: "Binding Recommended Weight", v: wRec.toFixed(2) + "%", c: "green", s: fmtAUD(audRec) + " AUD allocation" },
+      { l: "Vol-Targeted Weight", v: wVol.toFixed(2) + "%", c: "teal", s: volBudget.toFixed(1) + "% ÷ " + btcVol + "% vol" },
+      { l: "Fractional Kelly (" + kFrac.toFixed(2) + "x)", v: wKelly.toFixed(2) + "%", c: "", s: "Full Kelly = " + fullKelly.toFixed(1) + "%" },
+      { l: "Sleep-at-Night Cap", v: wSleep.toFixed(2) + "%", c: "red", s: "≤ -" + maxLossPct.toFixed(1) + "% on -75% crash" },
+      { l: "BTC Share of Total Risk", v: riskSharePct.toFixed(1) + "%", c: "", s: "Capital weight = " + wRec.toFixed(1) + "%" }
+    ].map(k => '<div class="kpi"><div class="kpi-label">' + k.l + '</div><div class="kpi-val ' + k.c + '">' + k.v + '</div><div class="kpi-sub">' + k.s + '</div></div>').join("");
+
+    let limiter = "Volatility-Targeted Budget";
+    if (wRec === wKelly) limiter = "Fractional Kelly Criterion";
+    if (wRec === wSleep) limiter = "Sleep-at-Night Drawdown Ceiling";
+
+    document.getElementById("ksVerdict").innerHTML =
+      "<p><strong>Sizing Verdict:</strong> Your binding constraint is the <strong>" + limiter + "</strong>, yielding a disciplined target of <strong>" + wRec.toFixed(2) + "% (" + fmtAUD(audRec) + ")</strong>. Even though Bitcoin is just " + wRec.toFixed(1) + "% of capital, it represents approximately <strong>" + riskSharePct.toFixed(1) + "%</strong> of your total portfolio variance (assuming ρ = 0.25). Set ±20% relative rebalance bands at <strong>" + (wRec * 0.8).toFixed(2) + "% – " + (wRec * 1.2).toFixed(2) + "%</strong>.</p>";
+
+    const scenarios = [
+      { lbl: "Routine Correction (-30%)", dd: 0.30 },
+      { lbl: "Severe Bear Market (-50%)", dd: 0.50 },
+      { lbl: "Deep Cycle Trough (-70%)", dd: 0.70 },
+      { lbl: "Extreme Historical Stress (-80%)", dd: 0.80 }
+    ];
+    document.getElementById("ksStressBody").innerHTML = scenarios.map(sc => {
+      const loss = audRec * sc.dd;
+      const remBtc = audRec - loss;
+      const newPort = port - loss;
+      const targetAfter = newPort * (wRec / 100);
+      const topUp = Math.max(0, targetAfter - remBtc);
+      return '<tr><td><strong>' + sc.lbl + '</strong></td><td style="color:#EF4444">-' + fmtAUD(loss) + '</td><td>-' + ((loss / port) * 100).toFixed(2) + '%</td><td>' + fmtAUD(remBtc) + '</td><td style="color:#22D3EE">' + fmtAUD(topUp) + '</td></tr>';
+    }).join("");
+  }
+
+  ["ksPort","ksVolBudget","ksBtcVol","ksExpRet","ksRf","ksKellyFrac","ksMaxLoss","ksBaseVol"].forEach(id => {
+    document.getElementById(id).addEventListener("input", calc);
+    document.getElementById(id).addEventListener("change", calc);
+  });
+  calc();
+});
+</script>
+</body>
+</html>

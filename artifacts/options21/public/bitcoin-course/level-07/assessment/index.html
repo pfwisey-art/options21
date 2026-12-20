@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 7 Assessment &amp; Capstone Project | Options21 Bitcoin Course</title>
+<meta name="description" content="30-question balanced Bitcoin on-chain analysis exam with instant explanations plus the 10-Metric On-Chain Dashboard Python capstone project and sample 1-page macro brief.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="#quiz">30-Q Exam</a>
+    <a href="#capstone">Capstone Project</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Assessment &amp; Capstone</span>
+  </div>
+  <div class="kicker">Level 7 Final Assessment · Exam + Applied Python Project</div>
+  <h1>Level 7 <em>Assessment &amp; Capstone</em></h1>
+  <p class="lede">Verify your command of all 21 on-chain metrics, self-hosted analytics, cohort behaviour, entity clustering, derivatives pairing, and off-chain pitfalls through a 30-question exam and a runnable Python macro-brief project.</p>
+
+  <div class="meta">
+    <span class="accent">30 Questions (Pass: 80% / 24+)</span>
+    <span>Balanced A/B/C/D Answers</span>
+    <span>Instant Explanations + Retake</span>
+    <span>Runnable Python Starter Script</span>
+  </div>
+
+  <h2 id="quiz">Part 1: 30-Question Mastery Exam</h2>
+  <div class="tool-panel">
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Answered</div><div class="kpi-val" id="qAnswered">0 / 30</div><div class="kpi-sub">Select one option per question</div></div>
+      <div class="kpi"><div class="kpi-label">Current Score</div><div class="kpi-val" id="qScore">0 / 30</div><div class="kpi-sub" id="qPct">0% · Target 80%+</div></div>
+      <div class="kpi"><div class="kpi-label">Status</div><div class="kpi-val" id="qStatus" style="font-size:18px">IN PROGRESS</div><div class="kpi-sub">Instant feedback enabled</div></div>
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn" id="gradeQuizBtn">Grade &amp; Reveal All</button>
+      <button type="button" class="btn secondary" id="retakeQuizBtn">Retake Quiz</button>
+    </div>
+  </div>
+
+  <div id="quizContainer"></div>
+
+  <h2 id="capstone">Part 2: Worked Capstone Project — 10-Metric On-Chain Dashboard &amp; 1-Page Macro Brief</h2>
+  <p>Your applied deliverable for Level 7 is to build and run a reproducible <strong>10-Metric On-Chain Dashboard</strong> combining your own node (or zero-key Mempool.space API) with free public on-chain data, and produce a dated <strong>1-Page Macro Brief</strong>.</p>
+
+  <div class="resources">
+    <a href="../scripts/onchain_dashboard_starter.py" download><small>Runnable Python 3 Script</small><strong>Download onchain_dashboard_starter.py</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Browser Companion</small><strong>Open Interactive 10-Metric Dashboard</strong></a>
+  </div>
+
+  <h3>Running the Starter Script Locally</h3>
+  <pre><code># 1. Run offline deterministic demo mode (zero network calls)
+python3 scripts/onchain_dashboard_starter.py --demo
+
+# 2. Enrich with live Mempool.space difficulty &amp; fee-market data (zero API key)
+python3 scripts/onchain_dashboard_starter.py --live
+</code></pre>
+
+  <h3>Sample 1-Page Macro Brief (Reference Standard)</h3>
+  <div class="worked-check">
+    <h4>Weekly Bitcoin On-Chain Macro Brief — Sample Submission (Perth AWST)</h4>
+    <p><strong>Provenance Log:</strong> Pulled 08:15 AWST (00:15 UTC) · Chain health via local Bitcoin Core + Mempool.space; entity-adjusted valuation via Checkonchain / BGeometrics.</p>
+    <ul>
+      <li><strong>Valuation Pillar (Heat 52/100):</strong> Spot US$76,500 vs Realised Price US$36,200 → MVRV = <code>2.11×</code>, MVRV Z-Score = <code>2.35</code>, NUPL = <code>0.53</code> (Belief/Optimism). Well above deep value, well below historical euphoria (&gt;3.5×).</li>
+      <li><strong>Cohort &amp; Flow Pillar (Heat 46/100):</strong> 7d STH-SOPR = <code>1.005</code> (healthy break-even reset), LTH Supply = <code>71.5%</code> (modest early distribution), 30d Exchange Net Flow = <code>−28,000 BTC</code> (mild structural outflow).</li>
+      <li><strong>Miner &amp; Conviction Pillar (Heat 38/100):</strong> Puell Multiple = <code>1.32</code> (sustainable miner margins), Reserve Risk = <code>0.0044</code> (balanced), Hash Ribbons = <code>Healthy Expansion</code>.</li>
+      <li><strong>Derivatives &amp; Off-Chain Check:</strong> Perpetual funding neutral (+0.01%/8h), CME 90d basis +11% annualised (normal contango), spot ETF weekly flows net positive (+$420M). No unverified whale-alert anomalies.</li>
+      <li><strong>Regime Verdict:</strong> <strong>Mid-Cycle Bull Expansion (Composite 48.2/100)</strong>. Structural cost-basis support sits at STH Realised Price (~$68,500) and the dense $60k–$64k URPD shelf. <em>(General educational information only — AFSL 247412.)</em></li>
+    </ul>
+  </div>
+
+  <h3>Capstone Grading Rubric (100 Points)</h3>
+  <table>
+    <thead>
+      <tr><th>Criterion</th><th>Weight</th><th>Pass Standard (80%+)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>1. Provenance &amp; Reproducibility</strong></td><td>20 pts</td><td>Logs exact UTC/AWST pull timestamp, data source, raw vs entity-adjusted tier, and runs cleanly via Python without hardcoded broken links.</td></tr>
+      <tr><td><strong>2. Complete 10-Metric Coverage</strong></td><td>25 pts</td><td>Accurately computes/reports all 10 dashboard metrics (Spot, Realised Price, MVRV Z-Score, NUPL, STH-SOPR, Puell, Exchange Net Flow, LTH Supply %, Reserve Risk, Hash Ribbons) without double-counting MVRV/NUPL in narrative conclusions.</td></tr>
+      <tr><td><strong>3. Derivatives &amp; Off-Chain Cross-Check</strong></td><td>20 pts</td><td>Integrates perpetual funding, BTC-denominated OI, CME basis, and spot ETF net flow context alongside Layer-1 URPD levels.</td></tr>
+      <tr><td><strong>4. Epistemic Hygiene &amp; Pitfall Audit</strong></td><td>20 pts</td><td>Explicitly states what could invalidate the thesis (cold-wallet shuffles, ETF omnibus stasis, N = 4 peak compression) and uses probability zones instead of rigid single-dollar targets.</td></tr>
+      <tr><td><strong>5. 1-Page Executive Clarity</strong></td><td>15 pts</td><td>Fits cleanly on one printed page with clear regime verdict, scannable KPIs, and general-information framing.</td></tr>
+    </tbody>
+  </table>
+
+  <nav class="pager">
+    <a href="../tools/sopr-cdd-calculator.html"><small>← Previous</small><strong>Tool 03: SOPR &amp; CDD Calculator</strong></a>
+    <a class="next" href="../index.html"><small>Back to Start →</small><strong>Level 7: On-Chain Analysis Home</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+    <p><strong>General Information Only — AFSL 247412:</strong> This educational assessment is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information only and does not constitute personal financial product advice or a recommendation to buy, sell, or hold Bitcoin.</p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Assessment &amp; Capstone · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var QUESTIONS = [["Which layer of the on-chain data pipeline is 100% deterministic across every Bitcoin Core full node?", ["Raw consensus data (block heights, UTXO values, timestamps, and difficulty)", "Exchange wallet clustering labels", "Entity-adjusted Active Entities", "Hourly VWAP spot price attribution"], 0, "Consensus data is verified identically by every Bitcoin Core node; discrepancies enter later during price joining and entity clustering."], ["Why do Glassnode and Coin Metrics occasionally report a 3%\u20136% difference in Realised Price on the exact same UTC day?", ["They run different Bitcoin consensus rules", "Differences in entity-adjustment filtering, circulating supply denominators, and price-feed timestamping", "One of them excludes Taproot outputs", "Realised Price is randomly sampled from 10% of blocks"], 1, "Discrepancies stem from raw vs entity-adjusted self-spend filtering, excluded unspendable outputs, and hourly vs daily price stamping."], ["At what Perth (AWST, UTC+8) time do global 00:00 UTC daily on-chain candles close?", ["06:00 AWST", "10:00 AWST", "08:00 AWST", "Midnight AWST"], 2, "Perth is UTC+8 year-round, so 00:00 UTC closes at 08:00 AWST."], ["Which Bitcoin Core JSON-RPC command exports a snapshot of the entire live UTXO set for local Realised Cap and URPD computation?", ["getmempoolancestors", "listunspent", "getmininginfo", "dumptxoutset"], 3, "Bitcoin Core's dumptxoutset exports a compact binary snapshot of all ~170M live UTXOs along with creation block heights."], ["What is the primary purpose of running Electrs or Fulcrum alongside Bitcoin Core (txindex=1) in a self-hosted analytics stack?", ["Fast indexed queries over scripthashes, address histories, and UTXO lookups in milliseconds", "Mining new Bitcoin blocks solo", "Replacing Proof-of-Work validation", "Hiding your transactions from the mempool"], 0, "Electrs (Rust) and Fulcrum (C++) build RocksDB indexes on top of bitcoind for fast analytical and wallet queries."], ["How is Realised Capitalisation defined?", ["Circulating supply multiplied by the 200-week moving average", "The sum of every live UTXO valued at the market price when it last moved on-chain", "Total USD fees paid to miners since Genesis", "Market Cap minus Exchange Reserves"], 1, "Realised Cap prices each UTXO at its last-moved price, discounting lost or ancient coins bought at low valuations."], ["If Bitcoin's Spot Price is US$74,000 and Realised Price is US$37,000, what are MVRV and NUPL?", ["MVRV = 1.50, NUPL = 0.33", "MVRV = 2.00, NUPL = 0.75", "MVRV = 2.00, NUPL = 0.50", "MVRV = 0.50, NUPL = \u22120.50"], 2, "MVRV = 74,000 / 37,000 = 2.00, and NUPL = 1 \u2212 (1 / 2.00) = 0.50."], ["Why is counting 'MVRV = 3.0' and 'NUPL = 0.67' as two independent cycle-top confirmations an analytical error?", ["NUPL only measures miner wallets", "MVRV ignores circulating supply", "NUPL uses a 365-day moving average while MVRV does not", "NUPL is an exact algebraic transformation of MVRV: NUPL = 1 \u2212 (1 / MVRV)"], 3, "Because NUPL = 1 \u2212 (1/MVRV), they convey identical underlying information; pair MVRV with orthogonal metrics like Puell or Reserve Risk."], ["What does MVRV Z-Score below 0.1 (green zone) historically signify?", ["Deep bear-market capitulation / generational value zone where Spot trades near or below Realised Price", "Parabolic late-cycle euphoria", "Miner hashrate reaching an all-time high", "Extreme perpetual futures contango"], 0, "MVRV Z-Score < 0.1 has marked every major macro Bitcoin bottom (2015, 2018, 2020, 2022)."], ["Why have Bitcoin's cycle-top MVRV Z-Score peaks compressed from ~11.5 (2013) toward lower highs in 2021 and 2024\u20132025?", ["Bitcoin's 21M supply cap was increased", "Deeper institutional liquidity, spot ETFs, regulated derivatives, and growing all-time \u03c3(Market Cap)", "Miners stopped selling block rewards", "UTXOs can no longer be tracked after SegWit"], 1, "As Bitcoin matured into a multi-trillion-dollar asset with institutional hedging, upside multiples compressed while bottom floors stayed remarkably consistent."], ["What distinguishes Adjusted SOPR (aSOPR) from raw SOPR?", ["aSOPR only counts transactions over 100 BTC", "aSOPR divides by circulating supply", "aSOPR excludes spent outputs with a lifespan shorter than 1 hour to strip change and relay noise", "aSOPR uses AUD instead of USD"], 2, "Filtering outputs younger than 1 hour removes same-block change relays and exchange hot-wallet hops."], ["In a healthy Bitcoin bull market, what does 7-day STH-SOPR dipping down to 1.00 and bouncing upward indicate?", ["Immediate transition into a multi-year bear market", "Long-Term Holders are capitulating at a loss", "Miners have turned off 50% of network hashrate", "Short-Term Holders defended their break-even cost basis and dip-selling pressure is exhausted"], 3, "In bull regimes, STH-SOPR = 1.0 acts as support as recent buyers refuse to sell at a loss; in bear regimes, 1.0 acts as resistance."], ["If 20 BTC sat unspent for 500 days and are then spent in one transaction, how many Coin Days are Destroyed (CDD)?", ["10,000 coin-days", "520 coin-days", "25 coin-days", "1,000 coin-days"], 0, "CDD = BTC \u00d7 Days Held = 20 \u00d7 500 = 10,000 coin-days."], ["How is Average Dormancy calculated from Coin Days Destroyed (CDD)?", ["CDD multiplied by Spot Price", "CDD divided by total BTC spent in that period", "CDD divided by circulating supply", "Total BTC spent divided by CDD"], 1, "Average Dormancy = CDD / Total BTC Spent, giving the volume-weighted mean age (in days) of coins moved."], ["What is the empirical UTXO age threshold that separates Short-Term Holders (STH) from Long-Term Holders (LTH)?", ["30 days", "90 days", "155 days (with a 10-day logistic transition)", "365 days"], 2, "Empirical spend-probability studies show conditional spend probability flattens sharply around 155 days (~5 months)."], ["How does Australia's ATO Capital Gains Tax 50% discount holding period compare to the on-chain LTH threshold?", ["Both are 155 days", "ATO requires 90 days while on-chain LTH is 365 days", "ATO has no holding-period discount for Bitcoin", "ATO requires holding >12 months (>365 days), more than double the 155-day on-chain LTH line"], 3, "On-chain LTH is a statistical behavioural boundary (155d), completely distinct from Australia's >12-month ATO CGT discount rule."], ["What is the '155-Day Echo Effect' pitfall in LTH Supply analysis?", ["Coins bought near a rally top mechanically cross 155 days and inflate LTH Supply without any fresh smart-money buying", "Bitcoin's difficulty adjusts every 155 days", "Exchanges delete order-book logs after 155 days", "Miners must hold block rewards for 155 days"], 0, "Five months after a blow-off top, underwater buyers who simply stopped selling graduate into LTH Supply mechanically \u2014 always check URPD cost basis."], ["Why do analysts generally prefer Realised Cap HODL Waves over raw BTC HODL Waves for spotting bull-market tops?", ["Raw HODL Waves ignore Taproot UTXOs", "Realised Cap weighting scales each age band by USD cost basis, spotlighting frothy young-coin capital dominance", "Realised Cap HODL Waves only track exchange wallets", "Raw HODL Waves cannot be computed past 1 year"], 1, "Because ancient lost coins have tiny USD cost bases, weighting by Realised Cap highlights when young high-cost-basis coins (>45%\u201360% <3m) dominate."], ["What does the Puell Multiple measure, and what mechanical distortion occurs right after a Bitcoin halving?", ["Hashrate divided by difficulty; it doubles after a halving", "Exchange inflows divided by outflows; unaffected by halvings", "Daily USD coin issuance divided by its 365-day MA; halving cuts the numerator in half overnight for ~6 months", "Fee revenue divided by Market Cap; it spikes after a halving"], 2, "Puell = Daily Issuance (USD) / 365d MA. A halving cuts BTC issuance by 50% immediately, artificially depressing Puell for ~6 months."], ["When does the Hash Ribbons indicator generate its classic historical 'Buy / Recovery' signal?", ["When hashrate hits an all-time high", "When mining difficulty drops by 1%", "When the 30-day hashrate MA drops below the 60-day MA", "After miner capitulation, when the 30-day hashrate MA crosses back above the 60-day MA with positive price momentum"], 3, "Hash Ribbons flags capitulation when 30d < 60d and triggers recovery buy once surviving miners expand again (30d > 60d) and price turns up."], ["What does a low Reserve Risk reading (< 0.0015) signify?", ["High Long-Term Holder conviction relative to a cheap Spot Price \u2014 an attractive long-term risk/reward zone", "Miners are earning record transaction fees", "Short-Term Holders are in extreme profit", "Exchange reserves are at an all-time high"], 0, "Reserve Risk = Spot Price / HODL Bank; low readings mean strong holder conviction paired with depressed prices."], ["What does a lower Fee Ratio Multiple (FRM = Total Miner Revenue / Fee Revenue) indicate about Bitcoin's long-term security budget?", ["Miners are shutting down due to low fees", "Organic transaction fees are funding a larger, healthier share of miner security revenue relative to block subsidy", "Bitcoin's block subsidy has increased", "The mempool is completely empty"], 1, "Lower FRM means fees comprise a higher fraction of miner revenue, reducing long-term reliance on the declining block subsidy."], ["In a UTXO Realised Price Distribution (URPD) histogram, what is an 'air gap'?", ["A gap between two Bitcoin block timestamps", "A period when Bitcoin Core stops syncing", "A price band with very few UTXOs established, through which Spot Price tends to move rapidly in either direction", "An air-gapped hardware wallet"], 2, "Thin URPD buckets contain very few holders with cost basis at those levels, resulting in minimal psychological support or break-even resistance."], ["Why are raw unadjusted 'Active Addresses' counts frequently misleading?", ["Bitcoin does not record addresses on the blockchain", "Only miners can create new addresses", "Addresses expire after 155 days", "HD wallets rotate fresh receive and change addresses constantly, while one exchange cold wallet holds funds for hundreds of thousands of users"], 3, "There is no 1:1 mapping between addresses and people; entity-adjusted active entities is far more reliable."], ["How does the Common-Input-Ownership Heuristic (CIOH) cluster addresses, and what privacy technique deliberately breaks it?", ["Assumes co-spent transaction inputs share one owner; broken by collaborative CoinJoin and PayJoin (BIP-78) transactions", "Assumes all outputs share one owner; broken by SegWit", "Clusters addresses by alphabetical prefix; broken by Bech32", "Links addresses by IP broadcast; broken by Tor"], 0, "CIOH merges co-spent inputs into one entity; CoinJoin and PayJoin combine inputs from unrelated users to break that assumption."], ["Why should an analyst measure perpetual futures Open Interest (OI) in BTC terms rather than solely in USD terms?", ["Exchanges only report OI in BTC", "USD Open Interest rises mechanically whenever BTC's price rallies, even if zero new contracts were opened", "BTC OI is always higher than USD OI", "USD OI excludes CME futures"], 1, "Measuring OI in BTC isolates true new leverage entering or leaving derivatives markets from simple price appreciation."], ["If Spot BTC is $80,000 and a 90-day CME future trades at $83,600 (+18.25% annualised basis), why might a +$500M Spot ETF inflow NOT represent $500M of directional bullishness?", ["CME futures are settled in gold", "ETFs cannot hold Bitcoin for more than 90 days", "Hedge funds may be buying the Spot ETF while simultaneously shorting CME futures to capture a delta-neutral cash-and-carry yield", "CME basis is always negative during ETF inflows"], 2, "Cash-and-carry arbitrage pairs long Spot ETF with short CME futures to harvest the basis spread with zero net directional BTC exposure."], ["How do Spot Bitcoin ETFs (such as IBIT or ASX:IBTC) and omnibus exchanges create blind spots for traditional Layer-1 metrics?", ["They run on a separate altcoin blockchain", "They make Bitcoin transactions anonymous", "They disable Bitcoin Core's gettxoutsetinfo RPC", "Billions in daily secondary share/order-book turnover occur off-chain without updating Layer-1 UTXOs, dampening Realised Cap and SOPR"], 3, "Secondary ETF and internal CEX trades stay inside off-chain ledgers; only net T+1 creation/redemption baskets touch Layer-1."], ["What is the first thing a disciplined analyst should verify before reacting to a viral '80,000 BTC Whale Alert' post?", ["Check entity-adjusted Exchange Net Flows and custodian notices to rule out an internal exchange cold-wallet migration", "Immediately market-short perpetual futures", "Assume Satoshi Nakamoto is selling", "Check raw Active Addresses on a 5-minute chart"], 0, "Internal exchange cold-wallet upgrades routinely trigger massive raw CDD/whale alerts with zero economic selling."], ["Why does fitting a 10-parameter on-chain timing model to Bitcoin's historical tops carry extreme out-of-sample risk?", ["Bitcoin's blockchain data is encrypted before 2017", "Bitcoin has only 4 complete halving cycles (N = 4), causing severe small-sample overfitting \u2014 often compounded by look-ahead bias in re-labelled entity data", "Python cannot process more than 5 indicators", "MVRV cannot be backtested before 2020"], 1, "With N = 4 cycles, complex curve-fitted models lack statistical degrees of freedom and break out-of-sample; prefer simple first-principles ratios and broad zones."]];
+  var LETTERS = ["A", "B", "C", "D"];
+  var container = document.getElementById("quizContainer");
+  var state = new Array(QUESTIONS.length).fill(null);
+
+  function updateKpis() {
+    var answered = 0, correct = 0;
+    for (var i = 0; i < QUESTIONS.length; i++) {
+      if (state[i] !== null) {
+        answered++;
+        if (state[i] === QUESTIONS[i][2]) correct++;
+      }
+    }
+    var pct = Math.round((correct / QUESTIONS.length) * 100);
+    document.getElementById("qAnswered").textContent = answered + " / " + QUESTIONS.length;
+    document.getElementById("qScore").textContent = correct + " / " + QUESTIONS.length;
+    document.getElementById("qPct").textContent = pct + "% · Target 80%+";
+    var st = document.getElementById("qStatus");
+    if (answered < QUESTIONS.length) {
+      st.textContent = "IN PROGRESS";
+      st.style.color = "#FBBF24";
+    } else if (pct >= 80) {
+      st.textContent = "PASSED (" + pct + "%)";
+      st.style.color = "#22C55E";
+    } else {
+      st.textContent = "REVIEW & RETAKE (" + pct + "%)";
+      st.style.color = "#EF4444";
+    }
+  }
+
+  function renderQuiz() {
+    container.innerHTML = "";
+    QUESTIONS.forEach(function(item, qi) {
+      var card = document.createElement("div");
+      card.className = "quiz-card";
+      card.id = "qcard-" + qi;
+      var qHtml = '<div class="quiz-q">' + (qi + 1) + '. ' + item[0] + '</div><div class="quiz-opts">';
+      item[1].forEach(function(opt, oi) {
+        qHtml += '<label class="quiz-opt" data-qi="' + qi + '" data-oi="' + oi + '">'
+          + '<input type="radio" name="q_' + qi + '" value="' + oi + '"> '
+          + '<span><strong>' + LETTERS[oi] + ')</strong> ' + opt + '</span></label>';
+      });
+      qHtml += '</div><div class="quiz-exp" id="qexp-' + qi + '"><strong>Answer: ' + LETTERS[item[2]] + '.</strong> ' + item[3] + '</div>';
+      card.innerHTML = qHtml;
+      container.appendChild(card);
+    });
+
+    container.querySelectorAll("input[type='radio']").forEach(function(rad) {
+      rad.addEventListener("change", function() {
+        var qi = parseInt(rad.name.split("_")[1], 10);
+        var oi = parseInt(rad.value, 10);
+        state[qi] = oi;
+        markQuestion(qi);
+        updateKpis();
+      });
+    });
+    updateKpis();
+  }
+
+  function markQuestion(qi) {
+    var card = document.getElementById("qcard-" + qi);
+    var correctIdx = QUESTIONS[qi][2];
+    var chosen = state[qi];
+    card.querySelectorAll(".quiz-opt").forEach(function(lbl) {
+      lbl.classList.remove("correct", "wrong");
+      var oi = parseInt(lbl.getAttribute("data-oi"), 10);
+      if (oi === correctIdx) lbl.classList.add("correct");
+      else if (chosen === oi && chosen !== correctIdx) lbl.classList.add("wrong");
+    });
+    document.getElementById("qexp-" + qi).classList.add("show");
+  }
+
+  document.getElementById("gradeQuizBtn").addEventListener("click", function() {
+    for (var i = 0; i < QUESTIONS.length; i++) markQuestion(i);
+    updateKpis();
+  });
+
+  document.getElementById("retakeQuizBtn").addEventListener("click", function() {
+    state = new Array(QUESTIONS.length).fill(null);
+    renderQuiz();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  renderQuiz();
+});
+</script>
+</body>
+</html>

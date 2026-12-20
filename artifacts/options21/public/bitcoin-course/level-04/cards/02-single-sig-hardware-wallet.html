@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-02: Single-Sig Hardware Wallet | Options21 Bitcoin Course</title>
+<meta name="description" content="A dedicated, single-purpose physical signing device that generates and stores your master private key inside an isolated secure element so the key never touches an internet-connected computer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-02</nav>
+<div class="kicker">Level 4 Topic Card · TC-02 · Wallets &amp; Architecture</div>
+<h1>Single-Sig Hardware Wallet</h1>
+<div class="meta">
+  <span class="gold">Tier: Personal Savings (AUD $2,000 – $50,000)</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-03-wallet-categories/index.html">Module 3</a> · <a href="../module-05-storage-media/index.html">Module 5</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>A dedicated, single-purpose physical signing device that generates and stores your master private key inside an isolated secure element so the key never touches an internet-connected computer.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>General-purpose computers and phones run millions of lines of attackable code; isolating private-key storage and transaction signing onto a minimal, offline device eliminates remote key theft even if your laptop is compromised.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>The hardware wallet generates 128 or 256 bits of entropy using its internal TRNG (often mixed with dice rolls), displays the 12 or 24 BIP 39 words only on its own trusted screen, and exports only the extended public key (<code>xpub</code>/<code>zpub</code>) to your coordinator software (e.g., Sparrow). To spend, the coordinator builds an unsigned PSBT, transfers it via USB, microSD, or QR code to the device, you visually verify the destination address and amount on the hardware screen, press confirm, and the device returns only the digital signature.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Signet Example (BitBox02 / Coldcard + Sparrow):</strong> Hardware device exports master fingerprint <code>73c5da0a</code> and account xpub at <code>m/84'/1'/0'</code>. Sparrow constructs a 1-input, 2-output PSBT (141 vB). On the device screen you verify recipient <code>tb1q...</code> (0.025 sBTC) and fee (350 sats). After physical PIN + button confirmation, the signed PSBT is finalised in Sparrow and broadcast, yielding a valid 64-byte ECDSA/Schnorr witness.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Hardware cost:</strong> AUD $130–$360 (Trezor Safe 5, BitBox02 Bitcoin-only, Coldcard Mk4/Q, Blockstream Jade). <strong>On-chain fee:</strong> Identical to single-sig hot wallet (~141 vB P2WPKH or ~154 vB P2TR). <strong>Friction:</strong> Low-to-moderate — 1–3 minutes to retrieve device, enter PIN, verify screen, and sign.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Attack surface:</strong> Physical theft of the seed backup (single point of failure), supply-chain tampering, evil-maid attack on an unattended device, or user blindly clicking confirm without checking the hardware screen (clipboard swap malware on the host PC). <strong>Failure modes:</strong> Losing the seed backup and forgetting the PIN; fire/flood destroying the single backup. <strong>Recovery:</strong> Enter the 12/24-word seed on any BIP 39 hardware or software wallet.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p>Using the vendor's default cloud companion app (e.g., Ledger Live or Trezor Suite default backend) exposes your addresses and IP to the vendor's servers. Pair the hardware wallet with Sparrow connected to your own node for full query privacy, and prefer Bitcoin-only open-source firmware.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> Widely accepted for personal and sole-member SMSF self-custody provided ownership and separation of assets (SIS Reg 4.09A) are documented and the auditor can verify the xpub/signed message at 30 June. <strong>US contrast:</strong> Self-custody hardware wallets are similarly legal for individuals; IRA/401(k) custodians typically require an IRS-approved qualified custodian or checkbook LLC structure.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Personal savings from a few thousand to ~AUD $50,000, or as an individual cosigner inside a multisig quorum. <strong>Do not rely on single-sig alone for:</strong> Large family wealth, multi-trustee SMSFs, or high-value holdings where a single physical seed theft or house fire would be catastrophic.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>Initialise a hardware wallet (or Jade/Coldcard emulator on Signet), pair it with Sparrow as a watch-only coordinator, verify a receive address on the hardware screen character-by-character before sending Signet coins, then verify you can wipe and restore the device from your written seed.</p>
+</section>
+</div>
+<div class="pager"><a href="01-single-sig-hot-wallet.html"><small>Previous Card</small>TC-01: Single-Sig Hot Wallet</a><a class="next" href="03-bip39-passphrase.html"><small>Next Card</small>TC-03: BIP 39 Passphrase (25th Word)</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

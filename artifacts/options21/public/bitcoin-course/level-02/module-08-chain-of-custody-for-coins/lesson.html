@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 8: Chain of Custody for Coins | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="UTXO lineage, change outputs, coin control and UTXO consolidation economics">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 8</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 8 of 9</div>
+  <h1>Module 8: <em>Chain of Custody for Coins</em></h1>
+  <p class="lede">UTXO lineage, change outputs, coin control and UTXO consolidation economics</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Trace a satoshi's lineage from coinbase reward to current UTXO.</li>
+    <li>Explain change outputs and the common-input-ownership heuristic.</li>
+    <li>Use coin control concepts to select inputs and protect privacy.</li>
+    <li>Estimate consolidation costs at different fee rates and relate UTXO records to Australian CGT record-keeping.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-satoshi-utxo-lineage.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 8: Chain of Custody for Coins</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 8: Chain of Custody for Coins. In this module we explore UTXO Lineage, Change Outputs, Privacy Heuristics &amp; Coin Control. Every spendable satoshi carries an unbroken cryptographic lineage back to its originating coinbase block reward. Full nodes independently verify every signature link in that directed acyclic graph without trusting any custodian or exchange. Because Bitcoin&#x27;s ledger is public, chain analysis firms apply the Common-Input-Ownership Heuristic — assuming co-spent inputs belong to the same entity — and identify change outputs via round payment amounts and matching script types. Each UTXO you spend adds input weight to your transaction. Holding ten tiny UTXOs costs ten times more in network fees to spend than one consolidated UTXO. In high-fee spikes, very small UTXOs can become economically unspendable dust. Good coin control means labelling every UTXO on receipt, segregating KYC exchange withdrawals from private peers, consolidating small UTXOs during calm low-fee periods, and using exact-match coin selection when possible. For Australian holders, clean UTXO labels also support ATO specific-identification CGT records. To recap the key takeaways: Every satoshi traces an auditable signature chain back to a coinbase tx. Avoid address reuse and never blindly co-spend unrelated UTXO silos. Consolidate small UTXOs during low-fee regimes (&lt; 5 sat/vB). UTXO labelling supports both on-chain privacy and Australian ATO CGT parcel tracking.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 8 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/address-script-decoder.html">Interactive Tool: Address &amp; Script Decoder</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>8.1 Coins as a Chain of Outputs</h2>
+<p>In Module 4 we saw that Bitcoin tracks unspent transaction outputs rather than balances. This module follows individual coins through time. Each satoshi is created in a <strong>coinbase transaction</strong> — the first transaction of a block, which pays the block subsidy plus fees to the miner. From then on, every time it moves, it is consumed as an input to a new transaction and reappears in a new output. The result is an unbroken, publicly verifiable <strong>lineage</strong> from the coinbase to the current UTXO.</p>
+<figure><img src="diagrams/01-satoshi-utxo-lineage.png" alt="Lineage of satoshis from a coinbase transaction through successive spends to cold storage"><figcaption><span>Figure 8.1 — UTXO lineage: every satoshi traces back through signed spends to a coinbase reward.</span><a href="diagrams/01-satoshi-utxo-lineage.svg">Open SVG</a></figcaption></figure>
+<p>The lineage shows <em>which outputs</em> were spent, not <em>who</em> controlled them. Addresses are pseudonyms. Still, because every spend is public, patterns in how outputs are combined and split can reveal relationships, which is the subject of on-chain analysis.</p>
+
+<h2>8.2 Change Outputs</h2>
+<p>Outputs are spent whole. If you hold a UTXO of 0.80 BTC and want to pay 0.30 BTC, your wallet creates at least two outputs: 0.30 BTC to the recipient and about 0.50 BTC minus the fee back to an address you control — the <strong>change</strong>. Change usually goes to a fresh address generated by your wallet, but it is still an output you own.</p>
+<p>An outside observer cannot always tell which output is change. Wallets try to make change indistinguishable, but several heuristics exist:</p>
+<ul>
+<li><strong>Address type matching:</strong> if the inputs are native SegWit and only one output is native SegWit, that output may be change.</li>
+<li><strong>Round amounts:</strong> payments are often round numbers, while change is usually not.</li>
+<li><strong>Reuse and fresh addresses:</strong> a newly seen output may be change, while a reused address that has received before may be the payment.</li>
+<li><strong>Unnecessary input heuristic:</strong> if removing one input would still cover one output, that output may be the payment.</li>
+</ul>
+<figure><img src="diagrams/02-change-and-cioh-leaks.png" alt="How change outputs and common-input-ownership reveal links between addresses"><figcaption><span>Figure 8.2 — Change outputs and the common-input-ownership heuristic can link addresses.</span><a href="diagrams/02-change-and-cioh-leaks.svg">Open SVG</a></figcaption></figure>
+
+<h2>8.3 The Common-Input-Ownership Heuristic</h2>
+<p>The <strong>common-input-ownership heuristic (CIOH)</strong> assumes that all inputs to a transaction are controlled by the same entity, because ordinarily one party signs all of them. If you combine coins from an exchange withdrawal, a friend's payment and your salary in one transaction, an analyst may link all three sources to you. The heuristic is not always right — CoinJoin transactions deliberately combine inputs from different people — but it is widely used.</p>
+<blockquote class="callout warn"><strong>Privacy hygiene.</strong> Avoid address reuse, keep coins with different histories separate where possible, and be aware that consolidating UTXOs links them publicly. Privacy is not the same as secrecy from the tax office: Australian taxpayers must still keep records of their crypto transactions.</blockquote>
+
+<h2>8.4 Coin Control</h2>
+<p><strong>Coin control</strong> is the ability to choose exactly which UTXOs a transaction spends, instead of letting the wallet choose automatically. Wallets such as Sparrow, Electrum and Bitcoin Core provide it. With coin control you can:</p>
+<ul>
+<li>keep coins from different sources separate (for example, exchange purchases versus peer-to-peer purchases);</li>
+<li>select larger UTXOs when fees are high to reduce the number of inputs;</li>
+<li>direct change to a chosen address or label;</li>
+<li><strong>freeze</strong> UTXOs so they are never selected automatically;</li>
+<li>label UTXOs so you remember their origin for privacy and record-keeping.</li>
+</ul>
+<figure><img src="diagrams/04-coin-control-workflow.png" alt="Coin control workflow from labelling UTXOs to building and reviewing a transaction"><figcaption><span>Figure 8.4 — A coin-control workflow: label, select, review inputs and change, then sign.</span><a href="diagrams/04-coin-control-workflow.svg">Open SVG</a></figcaption></figure>
+
+<h2>8.5 UTXO Consolidation Economics</h2>
+<p>Many small UTXOs are costly later. Each input adds bytes to a transaction, so spending many small outputs during a high-fee period can cost more than the outputs are worth. <strong>Consolidation</strong> means combining several small UTXOs into one larger UTXO in a transaction that pays only yourself. It is cheapest when fees are low, for example below about 5 sat/vB, although what counts as low changes with market conditions.</p>
+<figure><img src="diagrams/03-utxo-consolidation-economics.png" alt="Comparison of consolidation cost at low and high fee rates"><figcaption><span>Figure 8.3 — Consolidation economics: the same inputs cost far more to combine when fee rates are high.</span><a href="diagrams/03-utxo-consolidation-economics.svg">Open SVG</a></figcaption></figure>
+<h3>Worked Example 8.1 — Consolidating Twenty P2WPKH UTXOs</h3>
+<div class="check-box">
+<p>A consolidation of 20 native SegWit (P2WPKH) inputs into 1 P2WPKH output has an approximate size of:</p>
+<pre><code>overhead        ≈ 10.5 vB
+20 inputs       ≈ 20 × 68 = 1,360 vB
+1 output        ≈ 31 vB
+total           ≈ 1,401.5 vB ≈ 1,402 vB
+
+at 3 sat/vB:    1,402 × 3  = 4,206 sat
+at 50 sat/vB:   1,402 × 50 = 70,100 sat</code></pre>
+<p>If each small UTXO holds 20,000 sat, the high-fee consolidation costs about 3,505 sat per input, around 17.5% of each UTXO, versus about 210 sat per input (about 1%) at the low rate. Consolidating in quiet periods can therefore save a large share of small balances. The trade-off is privacy: consolidation publicly links the inputs.</p>
+</div>
+<p>A UTXO is considered <strong>uneconomical</strong> or "dust-like" in practice when the fee to spend it approaches its value, even if it is above the protocol's dust limit. Wallets may avoid selecting such outputs when fees are high.</p>
+
+<h2>8.6 Custody, Records and Australian Tax</h2>
+<p>Custody means who controls the keys. If you hold your own keys, you control the UTXOs; if an exchange holds them, your "balance" is a claim against the exchange, which manages its own UTXOs. Proof of reserves for custodians typically involves demonstrating control of on-chain outputs, often by signing messages with the relevant keys.</p>
+<blockquote class="callout au"><strong>Australian CGT records.</strong> The ATO generally treats cryptocurrency as a CGT asset. Disposals — including selling, swapping or spending — can trigger capital gains or losses. Records should show dates, values in Australian dollars, the purpose, and details of the other party or wallet where relevant, and should generally be kept for five years. UTXO labels and TXIDs help tie each disposal to a specific parcel and cost base. This is general information only; seek advice from a registered tax agent for your circumstances.</blockquote>
+
+<h3>Worked Example 8.2 — Choosing Inputs with Coin Control</h3>
+<div class="check-box">
+<p>You hold three P2WPKH UTXOs: A = 150,000 sat from an exchange purchase, B = 900,000 sat from savings, and C = 40,000 sat received from a friend. You want to pay 120,000 sat at 10 sat/vB.</p>
+<ul>
+<li><strong>Spend A alone:</strong> 1 input, 2 outputs ≈ 10.5 + 68 + 31 + 31 = 140.5 vB → fee ≈ 1,405 sat; change ≈ 28,595 sat. This keeps B and C separate.</li>
+<li><strong>Combine C with A:</strong> C alone (40,000 sat) cannot cover the payment, but adding A links the friend's payment to your exchange purchase under the common-input-ownership heuristic.</li>
+<li><strong>Automatic selection</strong> might pick several inputs, linking sources unnecessarily.</li>
+</ul>
+<p>Using coin control to spend A alone pays the recipient, produces change, and avoids linking unrelated coins.</p>
+</div>
+
+<h2>8.7 Putting It Together</h2>
+<p>Think of your wallet as a collection of labelled coins rather than a single balance. Knowing where each UTXO came from, choosing which to spend, keeping change under control, and consolidating when fees are low all reduce cost and protect privacy. The same records support accurate tax reporting.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>Every satoshi traces an auditable signature chain back to a coinbase tx.</li>
+    <li>Avoid address reuse and never blindly co-spend unrelated UTXO silos.</li>
+    <li>Consolidate small UTXOs during low-fee regimes (&lt; 5 sat/vB).</li>
+    <li>UTXO labelling supports both on-chain privacy and Australian ATO CGT parcel tracking.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-07-difficulty-target-and-nonce/lesson.html"><small>&larr; Previous Module</small>Module 7: Difficulty, Target and Nonce</a>
+    <a class="next" href="../module-09-cryptographic-assumptions-and-failure-modes/lesson.html"><small>Next Module &rarr;</small>Module 9: Cryptographic Assumptions and Failure Modes</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

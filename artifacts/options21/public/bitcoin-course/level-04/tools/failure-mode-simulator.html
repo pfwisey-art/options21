@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Seed &amp; Multisig Failure-Mode Simulator | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive simulator testing custody architectures against disasters and attacks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="active">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Tools</a> / Failure-Mode Simulator</nav>
+<div class="kicker">Level 4 Interactive Tool 03 · Adversary &amp; Disaster Stress Test</div>
+<h1>Seed &amp; Multisig <em>Failure-Mode</em> Simulator</h1>
+<p class="lede">Select a custody setup and toggle one or more real-world disasters or attacks to see immediately whether your Bitcoin remains safe, recoverable, compromised, or permanently lost.</p>
+
+<section class="tool-box">
+  <div class="field" style="margin-bottom:16px">
+    <label for="arch">Custody Architecture Under Test</label>
+    <select id="arch">
+      <option value="s1_paper">1-of-1 Single-Sig (Paper Backup at Home)</option>
+      <option value="s1_steel">1-of-1 Single-Sig (316 Steel Backup at Home)</option>
+      <option value="s1_pp">1-of-1 Single-Sig + Strong BIP 39 Passphrase (Stored Separately)</option>
+      <option value="m23_full" selected>2-of-3 Sovereign Multisig (3 Vendors, 3 Locations, Descriptors Backed Up 3x)</option>
+      <option value="m23_nodesc">2-of-3 Multisig (3 Locations, NO Output Descriptor Backup!)</option>
+      <option value="m23_collab">2-of-3 Collaborative Custody (2 User Keys + 1 Provider Key + Exported Descriptor)</option>
+      <option value="m35_inst">3-of-5 Institutional Multisig (3+ Vendors, 5 Locations, Descriptors Backed Up)</option>
+    </select>
+  </div>
+
+  <div class="kicker" style="margin-bottom:8px">Toggle Failure / Attack Scenarios (Select One or More)</div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;margin-bottom:18px" id="events">
+    <label class="quiz-opt"><input type="checkbox" value="lose1"> Lose 1 seed / hardware key</label>
+    <label class="quiz-opt"><input type="checkbox" value="lose2"> Lose 2 seeds / hardware keys simultaneously</label>
+    <label class="quiz-opt"><input type="checkbox" value="losedesc"> Laptop dies / wallet file lost</label>
+    <label class="quiz-opt"><input type="checkbox" value="losepp"> Forget / lose BIP 39 passphrase</label>
+    <label class="quiz-opt"><input type="checkbox" value="fire"> Severe house fire (950°C) at primary home</label>
+    <label class="quiz-opt"><input type="checkbox" value="theft1"> Burglar steals 1 key/backup from home</label>
+    <label class="quiz-opt"><input type="checkbox" value="vendor"> 1 hardware vendor ships malicious RNG / firmware</label>
+    <label class="quiz-opt"><input type="checkbox" value="wrench"> Physical coercion at home ($5 wrench attack)</label>
+  </div>
+
+  <div id="sim-result"></div>
+</section>
+
+<div class="pager">
+  <a href="custody-architecture-planner.html"><small>Tool 02</small>Custody Architecture Planner</a>
+  <a class="next" href="../assessment/index.html"><small>Final Step</small>30-Question Assessment &amp; Capstone Lab →</a>
+</div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+<script>
+(function(){
+  function evaluate(){
+    var arch = document.getElementById('arch').value;
+    var checked = Array.prototype.slice.call(document.querySelectorAll('#events input:checked')).map(function(x){ return x.value; });
+    function has(k){ return checked.indexOf(k) !== -1; }
+    var status = "safe", badge = "SAFE — FUNDS PROTECTED", summary = "";
+
+    if (checked.length === 0) {
+      summary = "No disaster or attack events active. Select one or more scenarios above to stress-test this architecture.";
+    } else if (arch === "s1_paper") {
+      if (has("lose1") || has("lose2") || has("fire")) {
+        status = "danger"; badge = "PERMANENT TOTAL LOSS";
+        summary = "Your sole paper seed backup was lost or incinerated (paper ignites at ~233°C). Without a surviving seed, 100% of Bitcoin is permanently unrecoverable.";
+      } else if (has("theft1") || has("vendor") || has("wrench")) {
+        status = "danger"; badge = "COMPROMISED — FUNDS STOLEN";
+        summary = "Single-sig has zero defence against a stolen seed, a compromised single vendor, or home coercion. An attacker can sweep 100% of funds in minutes.";
+      } else {
+        status = "safe"; badge = "RECOVERABLE — RESTORE FROM PAPER";
+        summary = "Laptop loss alone does not lose funds on single-sig (standard BIP 84 path restores from paper), but upgrade immediately to 316 steel!";
+      }
+    } else if (arch === "s1_steel") {
+      if (has("lose1") || has("lose2")) {
+        status = "danger"; badge = "PERMANENT TOTAL LOSS";
+        summary = "Losing your sole single-sig seed results in permanent loss of all funds.";
+      } else if (has("theft1") || has("vendor") || has("wrench")) {
+        status = "danger"; badge = "COMPROMISED — FUNDS STOLEN";
+        summary = "316 steel survives fire, but a stolen plate, single-vendor RNG bug, or physical coercion at home still exposes 100% of funds.";
+      } else if (has("fire")) {
+        status = "safe"; badge = "SAFE — STEEL SURVIVED FIRE";
+        summary = "316 stainless steel (melts ~1,375°C) survives a 950°C residential fire. Retrieve the plate from the ashes and sweep to a fresh wallet.";
+      } else {
+        status = "safe"; badge = "SAFE — RECOVERABLE";
+        summary = "Your steel backup cleanly restores your BIP 84 single-sig wallet on any compatible device.";
+      }
+    } else if (arch === "s1_pp") {
+      if (has("losepp") || has("lose1") || has("lose2")) {
+        status = "danger"; badge = "PERMANENT TOTAL LOSS";
+        summary = "A BIP 39 passphrase has zero redundancy: losing EITHER the base seed OR the exact case-sensitive passphrase permanently locks your funds forever.";
+      } else if (has("vendor")) {
+        status = "danger"; badge = "COMPROMISED — SINGLE VENDOR RISK";
+        summary = "A compromised single hardware vendor can exfiltrate both the seed and the passphrase typed into the device.";
+      } else if (has("theft1")) {
+        status = "warn"; badge = "SAFE FOR NOW — ROTATE IMMEDIATELY";
+        summary = "The thief only obtained the base seed (decoy wallet). Provided your passphrase is strong and stored elsewhere, sweep main funds to a brand-new seed immediately.";
+      } else if (has("wrench")) {
+        status = "warn"; badge = "PARTIAL DEFENCE — DECOY SURRENDER";
+        summary = "You can surrender the empty-passphrase decoy balance, though if the attacker knows your real balance, coercion may continue — geographic 2-of-3 multisig is stronger.";
+      } else {
+        status = "safe"; badge = "SAFE — FUNDS PROTECTED";
+        summary = "Steel base seed survives fire and laptop loss; verify your 8-character master fingerprint upon restore.";
+      }
+    } else if (arch === "m23_nodesc") {
+      if ((has("losedesc") && (has("lose1") || has("fire"))) || has("lose2")) {
+        status = "danger"; badge = "PERMANENT LOSS — THE DESCRIPTOR TRAP!";
+        summary = "CATASTROPHIC MULTISIG TRAP: Losing your laptop AND 1 key without a backed-up output descriptor makes it mathematically impossible to reconstruct the P2WSH script even though you hold 2 seeds!";
+      } else if (has("lose1") || has("fire")) {
+        status = "warn"; badge = "RECOVERABLE ONLY WHILE LAPTOP LIVES — EXPORT DESCRIPTOR NOW!";
+        summary = "Because your laptop still has the descriptor, you can sweep with the 2 surviving keys — back up the descriptor to all 3 locations immediately.";
+      } else if (has("theft1") || has("vendor") || has("wrench")) {
+        status = "warn"; badge = "FUNDS SAFE — ROTATE COMPROMISED KEY";
+        summary = "1 stolen key or 1 buggy vendor cannot spend 2-of-3 funds, and home coercion cannot assemble 2 keys. Export your descriptor 3x and rotate the affected key.";
+      } else {
+        status = "warn"; badge = "FRAGILE — EXPORT DESCRIPTOR IMMEDIATELY";
+        summary = "If all 3 keys still exist you can re-derive the descriptor, but you are one lost key away from permanent lock-out.";
+      }
+    } else if (arch === "m23_full" || arch === "m23_collab") {
+      if (has("lose2")) {
+        status = "danger"; badge = "PERMANENT TOTAL LOSS (BELOW QUORUM)";
+        summary = "Losing 2 of 3 keys simultaneously drops you below the 2-key signing threshold. Funds cannot be spent.";
+      } else if (has("theft1") && has("vendor")) {
+        status = "danger"; badge = "HIGH RISK — 2 OF 3 POTENTIALLY EXPOSED";
+        summary = "If an attacker controls both a stolen physical key AND a separate compromised vendor's key, quorum could be reached. Sweep immediately to a new quorum!";
+      } else if (has("lose1") || has("fire") || has("theft1") || has("vendor")) {
+        status = "warn"; badge = "FUNDS 100% SAFE — ROTATE AFFECTED KEY";
+        summary = "Your 2-of-3 quorum absorbed the blow with zero Bitcoin lost! Because you backed up the output descriptor at every location, your 2 surviving independent keys can calmly sweep 100% of funds into a fresh 2-of-3 quorum.";
+      } else if (has("wrench")) {
+        status = "safe"; badge = "STRONG DEFENCE — GEOGRAPHIC IMPOSSIBILITY";
+        summary = "Only 1 key lives at home; Keys 2 and 3 sit in a metro vault / interstate / collaborative HSM. You physically cannot liquidate the vault during a home invasion.";
+      } else {
+        status = "safe"; badge = "SAFE — FULL RECOVERY FROM DESCRIPTOR";
+        summary = "Laptop death is a non-event: install PGP-verified Sparrow on a new computer, import your backed-up output descriptor, and full watch-only + signing capability returns in 2 minutes.";
+      }
+    } else if (arch === "m35_inst") {
+      if (has("lose2") && has("fire")) {
+        status = "danger"; badge = "AT RISK — VERIFY SURVIVING QUORUM (>=3 KEYS)";
+        summary = "If 3 distinct keys were destroyed simultaneously, funds are lost. If only 2 unique keys were affected (e.g. fire was 1 of the 2 lost), 3 surviving keys + descriptor still recover 100% of funds.";
+      } else if (has("lose1") || has("lose2") || has("fire") || has("theft1") || has("vendor")) {
+        status = "warn"; badge = "FUNDS 100% SAFE — EXECUTE BOARD KEY ROTATION";
+        summary = "3-of-5 survives up to TWO lost or compromised keys simultaneously! Convene 3 surviving directors/signers with the backed-up descriptor and rotate to a fresh 3-of-5 vault.";
+      } else {
+        status = "safe"; badge = "SAFE — INSTITUTIONAL RESILIENCE";
+        summary = "Laptop loss or single-location physical coercion cannot reach the 3-key signing quorum.";
+      }
+    }
+
+    var pillCls = status === "safe" ? "safe" : (status === "warn" ? "warn" : "danger");
+    var borderCol = status === "danger" ? "var(--red)" : (status === "warn" ? "var(--gold)" : "var(--green)");
+    document.getElementById('sim-result').innerHTML =
+      '<div class="panel" style="border-left-color:' + borderCol + '">' +
+      '<div style="margin-bottom:8px"><span class="pill ' + pillCls + '">' + badge + '</span></div>' +
+      '<p style="margin:6px 0 0;font-size:16.5px">' + summary + '</p></div>';
+  }
+
+  document.getElementById('arch').addEventListener('change', evaluate);
+  Array.prototype.slice.call(document.querySelectorAll('#events input')).forEach(function(el){
+    el.addEventListener('change', evaluate);
+  });
+  evaluate();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 7 · FIGURE 7.4</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">OP_RETURN Data Carriers: UTXO Hygiene vs Policy Debates</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">OP_RETURN outputs are provably unspendable so nodes skip chainstate/ — unlike disguised fake-pubkey outputs.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="574" height="430" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="574" height="6" rx="3" fill="#EF4444"/>
+  <text x="68" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Fake-Pubkey Data Embedding (Harmful)</text>
+  <text x="68" y="226" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">PERMANENT UTXO-SET BLOAT</text>
+  <text x="68" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Embeds arbitrary bytes as fake 20B hash</text>
+  <text x="68" y="274" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">  inside standard P2PKH / multisig outputs</text>
+  <text x="68" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Full nodes CANNOT prove it is unspendable</text>
+  <text x="68" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Must stay in RAM-critical chainstate/ FOREVER</text>
+  <text x="68" y="346" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Raises hardware cost for every node on Earth</text>
+  <rect x="66" y="354" width="538" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="74" y="370" fill="#FBBF24" font-family="monospace" font-size="12.5">OP_DUP OP_HASH160 &lt;FAKE_DATA&gt; ...</text>
+  <rect x="658" y="160" width="574" height="430" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="658" y="160" width="574" height="6" rx="3" fill="#22C55E"/>
+  <text x="678" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">OP_RETURN Output (Prunable &amp; Clean)</text>
+  <text x="678" y="226" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">PROVABLY UNSPENDABLE</text>
+  <text x="678" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Locking script begins with OP_RETURN</text>
+  <text x="678" y="274" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Immediately fails if anyone tries to spend</text>
+  <text x="678" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Full nodes NEVER insert into chainstate/!</text>
+  <text x="678" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Default relay policy historically 80 bytes</text>
+  <text x="678" y="346" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Used for OpenTimestamps &amp; commitments</text>
+  <text x="678" y="370" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Relay size limit is local policy, not consensus</text>
+  <rect x="676" y="378" width="538" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="684" y="394" fill="#FBBF24" font-family="monospace" font-size="12.5">OP_RETURN &lt;commitment_hash&gt; (0 sats)</text>
+  <rect x="48" y="610" width="1184" height="48" rx="10" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+  <text x="640" y="639" text-anchor="middle" fill="#FBBF24" font-family="system-ui,sans-serif" font-size="14.5" font-weight="600">Debate (2023–2026): Filtering non-monetary data via mempool policy vs keeping UTXO-clean OP_RETURN open.</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

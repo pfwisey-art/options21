@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Level 4 Assessment &amp; Capstone Lab | Options21 Bitcoin Course</title>
+<meta name="description" content="30-question balanced Level 4 Bitcoin custody exam, Signet multisig lab, and Australian estate letter template.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="active">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Assessment</nav>
+<div class="kicker">Level 4 · Final Assessment &amp; Practical Capstone</div>
+<h1>Level 4 <em>Assessment</em> &amp; Capstone Lab</h1>
+<p class="lede">Test your mastery across all 10 modules with the 30-question exam (80% / 24+ to pass), complete the Signet 2-of-3 multisig full-recovery lab, and customise your Australian Bitcoin Estate Letter.</p>
+<div class="meta">
+  <span class="gold">30 Balanced Questions (A/B/C/D)</span>
+  <span class="teal">Instant Grading &amp; Explanations</span>
+  <span>Signet 2-of-3 Recovery Lab</span>
+  <span>Downloadable AU Estate Letter (.docx)</span>
+</div>
+
+<div class="resources">
+  <a href="signet-multisig-lab.html"><small>Hands-On Capstone</small>2-of-3 Multisig Signet Full-Recovery Lab + Rubric</a>
+  <a href="Australian-Bitcoin-Estate-Letter-Template.docx" download><small>Word Template (.docx)</small>Download Australian Bitcoin Estate Letter</a>
+  <a href="../tools/index.html"><small>Practice Tools</small>Launch All 3 Interactive Custody Tools</a>
+</div>
+
+<h2>Part 1 — 30-Question Level 4 Knowledge Exam</h2>
+<p>Select one answer for each question, then click <strong>Grade Exam</strong> at the bottom for instant scoring and detailed explanations.</p>
+
+<form id="l4-quiz" onsubmit="return false;">
+<article class="quiz-q" id="qbox-0">
+  <h4>1. Where do your bitcoins actually live when you use a self-custody hardware wallet?</h4>
+  <label class="quiz-opt" data-q="0" data-o="0"><input type="radio" name="q0" value="0"> <strong>A.</strong> As Unspent Transaction Outputs (UTXOs) recorded on the global Bitcoin blockchain; the wallet holds only private keys and signing logic.</label><label class="quiz-opt" data-q="0" data-o="1"><input type="radio" name="q0" value="1"> <strong>B.</strong> Encrypted inside the hardware wallet&#x27;s flash memory chip, which is why breaking the device destroys the coins.</label><label class="quiz-opt" data-q="0" data-o="2"><input type="radio" name="q0" value="2"> <strong>C.</strong> Inside the Sparrow Wallet desktop database file stored on your computer&#x27;s hard drive.</label><label class="quiz-opt" data-q="0" data-o="3"><input type="radio" name="q0" value="3"> <strong>D.</strong> On the hardware wallet manufacturer&#x27;s cloud servers, synced to your device via USB.</label>
+  <div class="quiz-exp" id="qexp-0"><strong>Explanation:</strong> Bitcoin never leaves the blockchain. A wallet is solely a cryptographic key manager and transaction signer; losing the physical hardware destroys zero coins if your seed and descriptor survive.</div>
+</article><article class="quiz-q" id="qbox-1">
+  <h4>2. Which BIP derivation path and address prefix correspond to standard Native SegWit (P2WPKH) single-sig wallets on Bitcoin Mainnet?</h4>
+  <label class="quiz-opt" data-q="1" data-o="0"><input type="radio" name="q1" value="0"> <strong>A.</strong> m/44&#x27;/0&#x27;/0&#x27; producing 1... addresses</label><label class="quiz-opt" data-q="1" data-o="1"><input type="radio" name="q1" value="1"> <strong>B.</strong> m/84&#x27;/0&#x27;/0&#x27; producing bc1q... addresses</label><label class="quiz-opt" data-q="1" data-o="2"><input type="radio" name="q1" value="2"> <strong>C.</strong> m/49&#x27;/0&#x27;/0&#x27; producing 3... addresses</label><label class="quiz-opt" data-q="1" data-o="3"><input type="radio" name="q1" value="3"> <strong>D.</strong> m/86&#x27;/1&#x27;/0&#x27; producing tb1p... addresses</label>
+  <div class="quiz-exp" id="qexp-1"><strong>Explanation:</strong> BIP 84 (m/84&#x27;/0&#x27;/0&#x27;) is the universal Native SegWit single-sig standard on Mainnet (coin type 0&#x27;), generating 42-character bc1q... addresses (~141 vB for a 1-in-2-out spend).</div>
+</article><article class="quiz-q" id="qbox-2">
+  <h4>3. What is the primary security risk if someone obtains your watch-only extended public key (xpub) or output descriptor (without any private keys)?</h4>
+  <label class="quiz-opt" data-q="2" data-o="0"><input type="radio" name="q2" value="0"> <strong>A.</strong> They can immediately spend 100% of your UTXOs without needing a signature.</label><label class="quiz-opt" data-q="2" data-o="1"><input type="radio" name="q2" value="1"> <strong>B.</strong> They can alter your derivation path and redirect future mining rewards.</label><label class="quiz-opt" data-q="2" data-o="2"><input type="radio" name="q2" value="2"> <strong>C.</strong> Permanent loss of financial privacy — they can view every past and future address and balance in that account.</label><label class="quiz-opt" data-q="2" data-o="3"><input type="radio" name="q2" value="3"> <strong>D.</strong> Zero risk of any kind; xpubs are completely anonymous and cannot link addresses.</label>
+  <div class="quiz-exp" id="qexp-2"><strong>Explanation:</strong> An xpub or descriptor cannot spend funds on its own (absent a leaked unhardened child private key), but it exposes your entire historical and future transaction graph forever.</div>
+</article><article class="quiz-q" id="qbox-3">
+  <h4>4. How does BIP 39 catch most transcription typos when you restore a 12-word or 24-word seed phrase?</h4>
+  <label class="quiz-opt" data-q="3" data-o="0"><input type="radio" name="q3" value="0"> <strong>A.</strong> By querying an online BIP 39 validation server to check whether your phrase has a balance.</label><label class="quiz-opt" data-q="3" data-o="1"><input type="radio" name="q3" value="1"> <strong>B.</strong> By requiring every word to be spelled with at least six letters.</label><label class="quiz-opt" data-q="3" data-o="2"><input type="radio" name="q3" value="2"> <strong>C.</strong> By encrypting the words with your hardware wallet&#x27;s PIN.</label><label class="quiz-opt" data-q="3" data-o="3"><input type="radio" name="q3" value="3"> <strong>D.</strong> By embedding a SHA-256 checksum (4 bits for 12 words; 8 bits for 24 words) inside the final word of the mnemonic.</label>
+  <div class="quiz-exp" id="qexp-3"><strong>Explanation:</strong> BIP 39 hashes the raw entropy with SHA-256 and appends the first ENT/32 bits before slicing into 11-bit word indices, so the final word validates the integrity of the entire phrase offline.</div>
+</article><article class="quiz-q" id="qbox-4">
+  <h4>5. What happens if you mistype a single character (such as a capital letter or trailing space) when entering a BIP 39 passphrase (&#x27;25th word&#x27;)?</h4>
+  <label class="quiz-opt" data-q="4" data-o="0"><input type="radio" name="q4" value="0"> <strong>A.</strong> The wallet silently derives a completely different, valid, EMPTY wallet with a different master fingerprint — throwing no error message.</label><label class="quiz-opt" data-q="4" data-o="1"><input type="radio" name="q4" value="1"> <strong>B.</strong> BIP 39 immediately rejects the passphrase with an &#x27;Invalid Checksum&#x27; error.</label><label class="quiz-opt" data-q="4" data-o="2"><input type="radio" name="q4" value="2"> <strong>C.</strong> The hardware wallet locks permanently after three passphrase typos.</label><label class="quiz-opt" data-q="4" data-o="3"><input type="radio" name="q4" value="3"> <strong>D.</strong> It opens the same wallet but disables SegWit change addresses.</label>
+  <div class="quiz-exp" id="qexp-4"><strong>Explanation:</strong> BIP 39 passphrases have no checksum; any string alters the PBKDF2 salt and produces an unrelated master key. Always record and verify your 8-character master key fingerprint!</div>
+</article><article class="quiz-q" id="qbox-5">
+  <h4>6. Why is naively splitting a 24-word BIP 39 seed (12 words in Safe A, 12 words in Safe B) strongly discouraged compared to SLIP 39 or 2-of-3 multisig?</h4>
+  <label class="quiz-opt" data-q="5" data-o="0"><input type="radio" name="q5" value="0"> <strong>A.</strong> Because BIP 39 forbids storing words on two separate pieces of steel.</label><label class="quiz-opt" data-q="5" data-o="1"><input type="radio" name="q5" value="1"> <strong>B.</strong> Because it destroys redundancy (losing either half = 100% total loss) AND cuts cryptographic security in half if one half leaks.</label><label class="quiz-opt" data-q="5" data-o="2"><input type="radio" name="q5" value="2"> <strong>C.</strong> Because hardware wallets cannot import words 13–24 after words 1–12.</label><label class="quiz-opt" data-q="5" data-o="3"><input type="radio" name="q5" value="3"> <strong>D.</strong> Because splitting a seed doubles on-chain transaction fees.</label>
+  <div class="quiz-exp" id="qexp-5"><strong>Explanation:</strong> Naive splitting gives you the worst of both worlds: zero fault tolerance against loss and weakened entropy if one fragment is compromised. Use 2-of-3 multisig (or SLIP 39) instead.</div>
+</article><article class="quiz-q" id="qbox-6">
+  <h4>7. When signing a Bitcoin transaction with a hardware wallet connected to a potentially infected laptop, what is your decisive defence against malware swapping the destination address?</h4>
+  <label class="quiz-opt" data-q="6" data-o="0"><input type="radio" name="q6" value="0"> <strong>A.</strong> Installing two antivirus programs on the laptop.</label><label class="quiz-opt" data-q="6" data-o="1"><input type="radio" name="q6" value="1"> <strong>B.</strong> Checking that the first 4 characters look familiar inside Sparrow Wallet on the laptop screen.</label><label class="quiz-opt" data-q="6" data-o="2"><input type="radio" name="q6" value="2"> <strong>C.</strong> Visually verifying the full destination address, amount, and fee on the hardware wallet&#x27;s own physical screen before pressing confirm.</label><label class="quiz-opt" data-q="6" data-o="3"><input type="radio" name="q6" value="3"> <strong>D.</strong> Using a USB-C cable instead of a USB-A cable.</label>
+  <div class="quiz-exp" id="qexp-6"><strong>Explanation:</strong> Assume the host PC is compromised. The hardware wallet&#x27;s trusted screen displays what it is actually signing — verifying address and amount there defeats host malware.</div>
+</article><article class="quiz-q" id="qbox-7">
+  <h4>8. How does BIP 174 (PSBT) enable completely air-gapped cold-storage signing?</h4>
+  <label class="quiz-opt" data-q="7" data-o="0"><input type="radio" name="q7" value="0"> <strong>A.</strong> By transmitting private keys over Bluetooth Low Energy directly to the Bitcoin P2P network.</label><label class="quiz-opt" data-q="7" data-o="1"><input type="radio" name="q7" value="1"> <strong>B.</strong> By storing your seed phrase inside a cloud-synced browser extension.</label><label class="quiz-opt" data-q="7" data-o="2"><input type="radio" name="q7" value="2"> <strong>C.</strong> By allowing miners to sign transactions on your behalf for a higher fee.</label><label class="quiz-opt" data-q="7" data-o="3"><input type="radio" name="q7" value="3"> <strong>D.</strong> By packaging unsigned transaction data, UTXO proofs, and derivation paths into a portable file or animated QR code that moves between an online watch-only coordinator and an offline signer.</label>
+  <div class="quiz-exp" id="qexp-7"><strong>Explanation:</strong> BIP 174 standardises Partially Signed Bitcoin Transactions so watch-only coordinators (Sparrow) and offline signers (Coldcard, Jade, Passport) cooperate via microSD or QR with zero USB cables.</div>
+</article><article class="quiz-q" id="qbox-8">
+  <h4>9. Why do serious Bitcoin self-custody practitioners prefer Bitcoin-only, reproducible open-source hardware firmware over closed-source multi-coin firmware?</h4>
+  <label class="quiz-opt" data-q="8" data-o="0"><input type="radio" name="q8" value="0"> <strong>A.</strong> Smaller codebase means dramatically smaller attack surface, and independent researchers can verify the compiled binary matches public audited source code.</label><label class="quiz-opt" data-q="8" data-o="1"><input type="radio" name="q8" value="1"> <strong>B.</strong> Bitcoin-only firmware eliminates Bitcoin miner fees.</label><label class="quiz-opt" data-q="8" data-o="2"><input type="radio" name="q8" value="2"> <strong>C.</strong> Closed-source firmware cannot generate bc1q SegWit addresses.</label><label class="quiz-opt" data-q="8" data-o="3"><input type="radio" name="q8" value="3"> <strong>D.</strong> AUSTRAC requires Australian citizens to run open-source firmware.</label>
+  <div class="quiz-exp" id="qexp-8"><strong>Explanation:</strong> Every extra altcoin parser adds thousands of lines of attackable code; open-source reproducible Bitcoin-only firmware minimises bugs and lets researchers audit RNG and signing logic.</div>
+</article><article class="quiz-q" id="qbox-9">
+  <h4>10. In a 2-of-3 Native SegWit (P2WSH) multisig, you lose Key 3 in a fire AND your laptop dies. You still hold Seeds 1 and 2, but you NEVER backed up your output descriptor. What is the outcome?</h4>
+  <label class="quiz-opt" data-q="9" data-o="0"><input type="radio" name="q9" value="0"> <strong>A.</strong> Full recovery: any 2 seeds are always sufficient to rebuild a P2WSH multisig wallet.</label><label class="quiz-opt" data-q="9" data-o="1"><input type="radio" name="q9" value="1"> <strong>B.</strong> Permanent loss of funds: without Key 3&#x27;s extended public key (from the output descriptor), you cannot mathematically reconstruct the 2-of-3 redeem script.</label><label class="quiz-opt" data-q="9" data-o="2"><input type="radio" name="q9" value="2"> <strong>C.</strong> You can ask Bitcoin Core developers to reset Key 3&#x27;s xpub.</label><label class="quiz-opt" data-q="9" data-o="3"><input type="radio" name="q9" value="3"> <strong>D.</strong> Funds are recoverable only after waiting 365 days.</label>
+  <div class="quiz-exp" id="qexp-9"><strong>Explanation:</strong> This is the Multisig Descriptor Trap: P2WSH hashes all 3 public keys into the locking script. Always store a copy of the output descriptor (all 3 xpubs) alongside EVERY seed location!</div>
+</article><article class="quiz-q" id="qbox-10">
+  <h4>11. Which combination best exemplifies proper 3-axis key separation for an Australian household 2-of-3 sovereign multisig?</h4>
+  <label class="quiz-opt" data-q="10" data-o="0"><input type="radio" name="q10" value="0"> <strong>A.</strong> Three Trezor devices all locked in the same home safe.</label><label class="quiz-opt" data-q="10" data-o="1"><input type="radio" name="q10" value="1"> <strong>B.</strong> One Coldcard at home plus two photos of its seed saved in iCloud and Google Drive.</label><label class="quiz-opt" data-q="10" data-o="2"><input type="radio" name="q10" value="2"> <strong>C.</strong> Coldcard (home safe) + BitBox02 (metro commercial vault) + Trezor Safe 5 (interstate trusted family/solicitor), each on 316 steel with a descriptor copy.</label><label class="quiz-opt" data-q="10" data-o="3"><input type="radio" name="q10" value="3"> <strong>D.</strong> Three Ledger devices kept in three different rooms of the same house.</label>
+  <div class="quiz-exp" id="qexp-10"><strong>Explanation:</strong> True resilience separates keys across 3 independent vendors, 3 separate geographic locations (outside the same fire/flood/burglary perimeter), and durable 316 steel with descriptor copies.</div>
+</article><article class="quiz-q" id="qbox-11">
+  <h4>12. In a 2-of-3 collaborative custody setup (e.g., Nunchuk, Casa, or Theya where you hold 2 keys and the provider holds 1), what happens if the provider goes bankrupt tomorrow?</h4>
+  <label class="quiz-opt" data-q="11" data-o="0"><input type="radio" name="q11" value="0"> <strong>A.</strong> Your Bitcoin is frozen in bankruptcy court alongside the provider&#x27;s corporate assets.</label><label class="quiz-opt" data-q="11" data-o="1"><input type="radio" name="q11" value="1"> <strong>B.</strong> You lose 1/3 of your Bitcoin balance.</label><label class="quiz-opt" data-q="11" data-o="2"><input type="radio" name="q11" value="2"> <strong>C.</strong> You must wait 90 days for a court-appointed liquidator to release Key 3.</label><label class="quiz-opt" data-q="11" data-o="3"><input type="radio" name="q11" value="3"> <strong>D.</strong> Your funds remain 100% under your sovereign control — you load your exported output descriptor into Sparrow Wallet and sign unilaterally with your 2 keys.</label>
+  <div class="quiz-exp" id="qexp-11"><strong>Explanation:</strong> Because you hold 2 of 3 keys AND your exported output descriptor, a collaborative custody provider can never freeze, steal, or trap your Bitcoin — even if they shut down permanently.</div>
+</article><article class="quiz-q" id="qbox-12">
+  <h4>13. Why is marine-grade 316 stainless steel (or Grade 5 titanium) strongly preferred over aluminium or paper for Australian seed backups?</h4>
+  <label class="quiz-opt" data-q="12" data-o="0"><input type="radio" name="q12" value="0"> <strong>A.</strong> Paper ignites at ~233°C and aluminium melts at ~660°C, whereas 316 steel survives ~1,375°C house/bushfire heat and resists coastal Australian salt corrosion.</label><label class="quiz-opt" data-q="12" data-o="1"><input type="radio" name="q12" value="1"> <strong>B.</strong> Aluminium blocks radio waves needed by hardware wallets.</label><label class="quiz-opt" data-q="12" data-o="2"><input type="radio" name="q12" value="2"> <strong>C.</strong> Paper seeds expire cryptographically after 5 years.</label><label class="quiz-opt" data-q="12" data-o="3"><input type="radio" name="q12" value="3"> <strong>D.</strong> 316 stainless steel automatically encrypts BIP 39 words.</label>
+  <div class="quiz-exp" id="qexp-12"><strong>Explanation:</strong> Australian residential fires and bushfire fronts routinely reach 850–1,100°C. Marine-grade 316 steel resists both fire and coastal humidity in cities like Perth, Sydney, and Brisbane.</div>
+</article><article class="quiz-q" id="qbox-13">
+  <h4>14. Why do you only need to stamp the first FOUR letters of each BIP 39 word onto a steel plate?</h4>
+  <label class="quiz-opt" data-q="13" data-o="0"><input type="radio" name="q13" value="0"> <strong>A.</strong> Because hardware wallets ignore the remaining letters for speed.</label><label class="quiz-opt" data-q="13" data-o="1"><input type="radio" name="q13" value="1"> <strong>B.</strong> Because the 2,048-word BIP 39 English wordlist was specifically engineered so every word is uniquely identifiable by its first 4 characters.</label><label class="quiz-opt" data-q="13" data-o="2"><input type="radio" name="q13" value="2"> <strong>C.</strong> Because 4 letters provide extra encryption against burglars.</label><label class="quiz-opt" data-q="13" data-o="3"><input type="radio" name="q13" value="3"> <strong>D.</strong> Because steel plates only fit 4 characters per line.</label>
+  <div class="quiz-exp" id="qexp-13"><strong>Explanation:</strong> Every word in BIP 39 has a globally unique 4-letter prefix (3-letter words like &#x27;art&#x27; are unique as-is), cutting steel-stamping labour in half with zero recovery ambiguity.</div>
+</article><article class="quiz-q" id="qbox-14">
+  <h4>15. Why did solid single-piece stamped/punched steel plates outperform flat sliding-tile cassettes in destructive fire and crush stress tests?</h4>
+  <label class="quiz-opt" data-q="14" data-o="0"><input type="radio" name="q14" value="0"> <strong>A.</strong> Sliding tiles cannot encode 24 words.</label><label class="quiz-opt" data-q="14" data-o="1"><input type="radio" name="q14" value="1"> <strong>B.</strong> Sliding-tile cassettes are always made of aluminium.</label><label class="quiz-opt" data-q="14" data-o="2"><input type="radio" name="q14" value="2"> <strong>C.</strong> Extreme heat and 20-ton crush debris can warp cassette rails and scatter loose letter tiles into unreadable ash, whereas solid plates deform characters into one piece of metal.</label><label class="quiz-opt" data-q="14" data-o="3"><input type="radio" name="q14" value="3"> <strong>D.</strong> Solid plates are legally required by AUSTRAC.</label>
+  <div class="quiz-exp" id="qexp-14"><strong>Explanation:</strong> Jameson Lopp&#x27;s stress tests repeatedly showed multi-piece sliding frames failing under crush/heat; solid stamped/punched 316 plates and bolted 316 washer stacks retain every letter intact.</div>
+</article><article class="quiz-q" id="qbox-15">
+  <h4>16. What is the single strongest physical defence against a home-invasion &#x27;$5 wrench attack&#x27;?</h4>
+  <label class="quiz-opt" data-q="15" data-o="0"><input type="radio" name="q15" value="0"> <strong>A.</strong> Bricking your hardware wallet with a wipe PIN in front of an armed intruder who knows you hold Bitcoin.</label><label class="quiz-opt" data-q="15" data-o="1"><input type="radio" name="q15" value="1"> <strong>B.</strong> Memorising a 30-character passphrase with no backup.</label><label class="quiz-opt" data-q="15" data-o="2"><input type="radio" name="q15" value="2"> <strong>C.</strong> Keeping all 3 multisig keys in a heavier safe inside the same bedroom.</label><label class="quiz-opt" data-q="15" data-o="3"><input type="radio" name="q15" value="3"> <strong>D.</strong> Silence about your holdings PLUS geographic 2-of-3 multisig so you physically hold only 1 key at home and cannot liquidate your main vault during a robbery.</label>
+  <div class="quiz-exp" id="qexp-15"><strong>Explanation:</strong> Geographic impossibility removes the attacker&#x27;s ability to extract your main vault at gunpoint, and silence prevents you from being targeted in the first place.</div>
+</article><article class="quiz-q" id="qbox-16">
+  <h4>17. If you maintain a decoy/duress wallet alongside a main cold-storage vault, what critical on-chain mistake must you avoid?</h4>
+  <label class="quiz-opt" data-q="16" data-o="0"><input type="radio" name="q16" value="0"> <strong>A.</strong> Funding the decoy wallet directly from your main cold-storage vault (which leaks your massive change UTXO on-chain to anyone inspecting the transaction).</label><label class="quiz-opt" data-q="16" data-o="1"><input type="radio" name="q16" value="1"> <strong>B.</strong> Using Native SegWit addresses on the decoy wallet.</label><label class="quiz-opt" data-q="16" data-o="2"><input type="radio" name="q16" value="2"> <strong>C.</strong> Holding between 1% and 3% of your stack in the decoy wallet.</label><label class="quiz-opt" data-q="16" data-o="3"><input type="radio" name="q16" value="3"> <strong>D.</strong> Documenting both wallets in your private ATO CGT records.</label>
+  <div class="quiz-exp" id="qexp-16"><strong>Explanation:</strong> Always fund a decoy wallet from a completely separate exchange withdrawal — never from your main vault, or blockchain inspection immediately exposes your primary stack.</div>
+</article><article class="quiz-q" id="qbox-17">
+  <h4>18. Before installing a downloaded Sparrow Wallet installer or flashing hardware firmware, what two cryptographic checks should you perform?</h4>
+  <label class="quiz-opt" data-q="17" data-o="0"><input type="radio" name="q17" value="0"> <strong>A.</strong> Check the file size in megabytes and scan it with Windows Defender only.</label><label class="quiz-opt" data-q="17" data-o="1"><input type="radio" name="q17" value="1"> <strong>B.</strong> Verify the developer&#x27;s GPG signature on the release manifest AND verify that your downloaded file&#x27;s SHA-256 hash matches that signed manifest.</label><label class="quiz-opt" data-q="17" data-o="2"><input type="radio" name="q17" value="2"> <strong>C.</strong> Confirm the download URL starts with https:// and check the file modification date.</label><label class="quiz-opt" data-q="17" data-o="3"><input type="radio" name="q17" value="3"> <strong>D.</strong> Upload the installer to a public block explorer.</label>
+  <div class="quiz-exp" id="qexp-17"><strong>Explanation:</strong> A spoofed website or compromised CDN still has valid HTTPS! Only verifying the developer&#x27;s GPG signature + matching the SHA-256 hash proves the binary is authentic.</div>
+</article><article class="quiz-q" id="qbox-18">
+  <h4>19. Why must you NEVER write your 12-word or 24-word seed phrase inside your Australian Will?</h4>
+  <label class="quiz-opt" data-q="18" data-o="0"><input type="radio" name="q18" value="0"> <strong>A.</strong> Because Australian solicitors are prohibited from witnessing documents containing English word lists.</label><label class="quiz-opt" data-q="18" data-o="1"><input type="radio" name="q18" value="1"> <strong>B.</strong> Because Bitcoin seeds are not recognised as property under Australian law.</label><label class="quiz-opt" data-q="18" data-o="2"><input type="radio" name="q18" value="2"> <strong>C.</strong> Because once a Grant of Probate is issued by an Australian Supreme Court, your Will becomes a public record anyone can inspect.</label><label class="quiz-opt" data-q="18" data-o="3"><input type="radio" name="q18" value="3"> <strong>D.</strong> Because putting a seed in a Will triggers an immediate 45% ATO penalty tax.</label>
+  <div class="quiz-exp" id="qexp-18"><strong>Explanation:</strong> Put a Digital Assets Clause in your Will granting executor authority, and keep key locations (with ZERO seed words) in a separate confidential Bitcoin Estate Letter.</div>
+</article><article class="quiz-q" id="qbox-19">
+  <h4>20. Which statement about holding Bitcoin inside an Australian SMSF is CORRECT?</h4>
+  <label class="quiz-opt" data-q="19" data-o="0"><input type="radio" name="q19" value="0"> <strong>A.</strong> SMSF Bitcoin passes automatically under your personal Will.</label><label class="quiz-opt" data-q="19" data-o="1"><input type="radio" name="q19" value="1"> <strong>B.</strong> You can safely store SMSF Bitcoin on Account 1 (m/84&#x27;/0&#x27;/1&#x27;) of the exact same master seed as your personal Bitcoin on Account 0.</label><label class="quiz-opt" data-q="19" data-o="2"><input type="radio" name="q19" value="2"> <strong>C.</strong> SMSF trustees are exempt from maintaining asset separation under SIS Regulation 4.09A.</label><label class="quiz-opt" data-q="19" data-o="3"><input type="radio" name="q19" value="3"> <strong>D.</strong> SMSF assets sit outside your Will — you need a Corporate Trustee, a valid Binding Death Benefit Nomination (BDBN), strict cryptographic separation from personal seeds, and 30 June audit proof (watch-only xpub + signed message).</label>
+  <div class="quiz-exp" id="qexp-19"><strong>Explanation:</strong> Superannuation is governed by the SMSF Trust Deed and BDBN (not your Will), and SIS Reg 4.09A requires unambiguous separation of SMSF assets from personal holdings.</div>
+</article><article class="quiz-q" id="qbox-20">
+  <h4>21. Under Division 128 of Australia&#x27;s ITAA 1997, why is leaving complete ATO CGT acquisition records in your Bitcoin Estate Letter so important for your family?</h4>
+  <label class="quiz-opt" data-q="20" data-o="0"><input type="radio" name="q20" value="0"> <strong>A.</strong> Because resident beneficiaries generally inherit your original cost base upon death; without acquisition records, they risk overpaying CGT or struggling to substantiate cost base to the ATO when selling.</label><label class="quiz-opt" data-q="20" data-o="1"><input type="radio" name="q20" value="1"> <strong>B.</strong> Because beneficiaries cannot move UTXOs on-chain without uploading ATO receipts.</label><label class="quiz-opt" data-q="20" data-o="2"><input type="radio" name="q20" value="2"> <strong>C.</strong> Because the ATO charges a 50% estate duty on all inherited Bitcoin.</label><label class="quiz-opt" data-q="20" data-o="3"><input type="radio" name="q20" value="3"> <strong>D.</strong> Because cost-base records are required to reconstruct a BIP 380 descriptor.</label>
+  <div class="quiz-exp" id="qexp-20"><strong>Explanation:</strong> Death is generally a CGT rollover (not an immediate taxing point) for resident beneficiaries, so preserving original AUD purchase dates, prices, and fees protects your heirs from massive unnecessary tax.</div>
+</article><article class="quiz-q" id="qbox-21">
+  <h4>22. What are the three mandatory stages of the &#x27;Three Sweeps&#x27; Rule before funding a new cold-storage wallet with serious savings?</h4>
+  <label class="quiz-opt" data-q="21" data-o="0"><input type="radio" name="q21" value="0"> <strong>A.</strong> Buy from 3 exchanges, use 3 computers, and wait 3 weeks.</label><label class="quiz-opt" data-q="21" data-o="1"><input type="radio" name="q21" value="1"> <strong>B.</strong> 1) Receive a tiny test amount ($50); 2) Factory-wipe the device/software and restore strictly from your physical steel backup + descriptor; 3) Sign and broadcast a small test spend.</label><label class="quiz-opt" data-q="21" data-o="2"><input type="radio" name="q21" value="2"> <strong>C.</strong> Stamp 3 steel plates, verify 3 words, and send 3 transactions to different people.</label><label class="quiz-opt" data-q="21" data-o="3"><input type="radio" name="q21" value="3"> <strong>D.</strong> Run 3 antivirus scans, update firmware 3 times, and change your PIN 3 times.</label>
+  <div class="quiz-exp" id="qexp-21"><strong>Explanation:</strong> An untested backup is just a hope. Wiping and restoring strictly from your physical backup while only $50 is at risk catches stamping errors, passphrase typos, and missing descriptors safely.</div>
+</article><article class="quiz-q" id="qbox-22">
+  <h4>23. During your quarterly check, you discover the tamper-evident seal on Key 1 of your 2-of-3 multisig has been broken. What is the right operational response?</h4>
+  <label class="quiz-opt" data-q="22" data-o="0"><input type="radio" name="q22" value="0"> <strong>A.</strong> Ignore it — 1 key cannot steal funds, so you never need to rotate.</label><label class="quiz-opt" data-q="22" data-o="1"><input type="radio" name="q22" value="1"> <strong>B.</strong> Destroy Key 1 and keep operating permanently as a 2-of-2 wallet.</label><label class="quiz-opt" data-q="22" data-o="2"><input type="radio" name="q22" value="2"> <strong>C.</strong> Stay calm (funds are safe), provision a fresh Key 4 on new hardware/steel, build a new 2-of-3 (K1-surviving, K2, K4), back up the new descriptor 3x, and sweep 100% of funds using your two uncompromised keys.</label><label class="quiz-opt" data-q="22" data-o="3"><input type="radio" name="q22" value="3"> <strong>D.</strong> Post on social media asking if anyone accessed your safe.</label>
+  <div class="quiz-exp" id="qexp-22"><strong>Explanation:</strong> 1 compromised key cannot spend 2-of-3 funds, giving you calm breathing room — but never keep operating at degraded security. Rotate cleanly to a fresh 2-of-3 quorum promptly.</div>
+</article><article class="quiz-q" id="qbox-23">
+  <h4>24. Which Australian financial-year task belongs in your Q2 (30 June) custody health check?</h4>
+  <label class="quiz-opt" data-q="23" data-o="0"><input type="radio" name="q23" value="0"> <strong>A.</strong> Wiping all three hardware wallets simultaneously.</label><label class="quiz-opt" data-q="23" data-o="1"><input type="radio" name="q23" value="1"> <strong>B.</strong> Moving all cold-storage Bitcoin back onto an exchange for 24 hours.</label><label class="quiz-opt" data-q="23" data-o="2"><input type="radio" name="q23" value="2"> <strong>C.</strong> Publishing your output descriptor publicly for transparency.</label><label class="quiz-opt" data-q="23" data-o="3"><input type="radio" name="q23" value="3"> <strong>D.</strong> Exporting your watch-only UTXO &amp; transaction CSV from Sparrow for ATO CGT records and (for SMSFs) signing a non-spending 30 June ownership verification message for your auditor.</label>
+  <div class="quiz-exp" id="qexp-23"><strong>Explanation:</strong> Your watch-only Sparrow wallet provides clean 30 June UTXO snapshots and cryptographic ownership proofs without ever exposing private keys.</div>
+</article><article class="quiz-q" id="qbox-24">
+  <h4>25. How does an &#x27;address poisoning&#x27; attack trick victims WITHOUT installing any malware on their computer?</h4>
+  <label class="quiz-opt" data-q="24" data-o="0"><input type="radio" name="q24" value="0"> <strong>A.</strong> The attacker sends a tiny dust transaction using a vanity address matching the first 6 and last 6 characters of a legitimate counterparty, hoping the victim lazily copies it from recent transaction history.</label><label class="quiz-opt" data-q="24" data-o="1"><input type="radio" name="q24" value="1"> <strong>B.</strong> The attacker injects malicious opcodes into the Bitcoin Core mempool.</label><label class="quiz-opt" data-q="24" data-o="2"><input type="radio" name="q24" value="2"> <strong>C.</strong> The attacker poisons the SHA-256 checksum of BIP 39.</label><label class="quiz-opt" data-q="24" data-o="3"><input type="radio" name="q24" value="3"> <strong>D.</strong> The attacker intercepts your NBN router and modifies TLS certificates.</label>
+  <div class="quiz-exp" id="qexp-24"><strong>Explanation:</strong> Address poisoning exploits human habit: never copy addresses from past transaction history, and always verify the MIDDLE characters as well as the ends on your hardware screen.</div>
+</article><article class="quiz-q" id="qbox-25">
+  <h4>26. What is the most effective way to stop an Australian telco SIM-swap attack from draining your exchange account?</h4>
+  <label class="quiz-opt" data-q="25" data-o="0"><input type="radio" name="q25" value="0"> <strong>A.</strong> Switching from Telstra to Optus.</label><label class="quiz-opt" data-q="25" data-o="1"><input type="radio" name="q25" value="1"> <strong>B.</strong> Removing SMS 2FA completely from your exchange and email accounts, enabling FIDO2 hardware security keys (YubiKey), and withdrawing accumulated BTC to self-custody.</label><label class="quiz-opt" data-q="25" data-o="2"><input type="radio" name="q25" value="2"> <strong>C.</strong> Using a longer numeric PIN on your mobile phone lock screen.</label><label class="quiz-opt" data-q="25" data-o="3"><input type="radio" name="q25" value="3"> <strong>D.</strong> Enabling iCloud backup for your authenticator app.</label>
+  <div class="quiz-exp" id="qexp-25"><strong>Explanation:</strong> SMS is fundamentally vulnerable to telco social engineering. Replace SMS 2FA with FIDO2 hardware keys (or offline TOTP) everywhere, and move long-term holdings off exchanges.</div>
+</article><article class="quiz-q" id="qbox-26">
+  <h4>27. You buy a heavily discounted hardware wallet from a third-party marketplace and find a helpful pre-printed scratch-off card inside with 24 words ready to use. What is this?</h4>
+  <label class="quiz-opt" data-q="26" data-o="0"><input type="radio" name="q26" value="0"> <strong>A.</strong> A legitimate factory convenience feature to save setup time.</label><label class="quiz-opt" data-q="26" data-o="1"><input type="radio" name="q26" value="1"> <strong>B.</strong> A standard BIP 39 test vector for Signet.</label><label class="quiz-opt" data-q="26" data-o="2"><input type="radio" name="q26" value="2"> <strong>C.</strong> A classic supply-chain theft scam — the attacker already knows those 24 words and will sweep your Bitcoin the instant you deposit funds.</label><label class="quiz-opt" data-q="26" data-o="3"><input type="radio" name="q26" value="3"> <strong>D.</strong> An official AUSTRAC-registered recovery certificate.</label>
+  <div class="quiz-exp" id="qexp-26"><strong>Explanation:</strong> Never use a pre-generated seed! Always buy hardware directly from the manufacturer or authorised distributor, verify firmware, and generate your own fresh seed offline.</div>
+</article><article class="quiz-q" id="qbox-27">
+  <h4>28. What privacy and trust risk remains if you use a 2-of-3 hardware multisig in Sparrow Wallet while still connected to a Public Electrum Server?</h4>
+  <label class="quiz-opt" data-q="27" data-o="0"><input type="radio" name="q27" value="0"> <strong>A.</strong> The public Electrum server can extract your private keys from your Coldcard.</label><label class="quiz-opt" data-q="27" data-o="1"><input type="radio" name="q27" value="1"> <strong>B.</strong> The public server can spend your multisig UTXOs without your hardware devices.</label><label class="quiz-opt" data-q="27" data-o="2"><input type="radio" name="q27" value="2"> <strong>C.</strong> None — multisig automatically encrypts your addresses from Electrum servers.</label><label class="quiz-opt" data-q="27" data-o="3"><input type="radio" name="q27" value="3"> <strong>D.</strong> Your wallet sends every address you own alongside your IP address to a third-party server, linking your entire UTXO set and forcing you to trust their view of blockchain validity.</label>
+  <div class="quiz-exp" id="qexp-27"><strong>Explanation:</strong> Hardware wallets guard private keys; your own validating Bitcoin Core + Fulcrum/Electrs node guards financial privacy and consensus truth.</div>
+</article><article class="quiz-q" id="qbox-28">
+  <h4>29. What happens to your cold-storage Bitcoin if your self-hosted Bitcoin Core mini-PC&#x27;s NVMe SSD dies completely in a power surge?</h4>
+  <label class="quiz-opt" data-q="28" data-o="0"><input type="radio" name="q28" value="0"> <strong>A.</strong> Nothing — a full node holds ZERO cold-storage private keys; your Bitcoin remains 100% safe on-chain while you replace the SSD and re-sync.</label><label class="quiz-opt" data-q="28" data-o="1"><input type="radio" name="q28" value="1"> <strong>B.</strong> You permanently lose all Bitcoin received since the last block.</label><label class="quiz-opt" data-q="28" data-o="2"><input type="radio" name="q28" value="2"> <strong>C.</strong> You must pay a penalty fee to re-index your UTXOs.</label><label class="quiz-opt" data-q="28" data-o="3"><input type="radio" name="q28" value="3"> <strong>D.</strong> Your 2-of-3 multisig descriptor is invalidated across the Bitcoin network.</label>
+  <div class="quiz-exp" id="qexp-28"><strong>Explanation:</strong> Your sovereign node is purely a verification and query-privacy engine — it never holds your cold-storage keys. (Still use a small UPS to avoid annoying re-syncs!)</div>
+</article><article class="quiz-q" id="qbox-29">
+  <h4>30. When running Fulcrum (C++) or Electrs (Rust) on your home Start9 or Umbrel node, how should you connect your mobile wallet while travelling away from home?</h4>
+  <label class="quiz-opt" data-q="29" data-o="0"><input type="radio" name="q29" value="0"> <strong>A.</strong> Forward TCP port 50001 directly to the public internet on your home NBN router.</label><label class="quiz-opt" data-q="29" data-o="1"><input type="radio" name="q29" value="1"> <strong>B.</strong> Connect via your node&#x27;s built-in Tor .onion hidden service or an encrypted private VPN (Tailscale / WireGuard) — never expose Electrum ports publicly.</label><label class="quiz-opt" data-q="29" data-o="2"><input type="radio" name="q29" value="2"> <strong>C.</strong> Switch back to a public Electrum server whenever you leave Perth.</label><label class="quiz-opt" data-q="29" data-o="3"><input type="radio" name="q29" value="3"> <strong>D.</strong> Email your wallet file to yourself before travelling.</label>
+  <div class="quiz-exp" id="qexp-29"><strong>Explanation:</strong> Never port-forward RPC or Electrum ports to the public internet. Tor .onion or WireGuard/Tailscale gives you private, encrypted remote access to your own node anywhere on Earth.</div>
+</article>
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:24px 0">
+  <button type="button" class="btn" id="btn-grade">Grade All 30 Questions</button>
+  <button type="button" class="btn secondary" id="btn-reset">Reset Quiz</button>
+  <div id="quiz-score" style="font-family:'JetBrains Mono',monospace;font-size:15px;color:var(--gold2)"></div>
+</div>
+</form>
+
+<h2>Part 2 — Practical Capstone Lab &amp; Australian Estate Letter Preview</h2>
+<div class="cards">
+  <article class="card">
+    <div>
+      <div class="kicker">Capstone Lab · 100-Point Rubric</div>
+      <h3><a href="signet-multisig-lab.html">2-of-3 Multisig Build &amp; Wipe-Restore Lab</a></h3>
+      <p>Provision 3 independent signers on Signet (Coldcard + BitBox02 + Trezor Safe 5 or Sparrow signers), back up the BIP 48 output descriptor, sign with Keys 1+2, wipe everything, and prove cold recovery with Keys 2+3.</p>
+    </div>
+    <div class="card-foot"><span>Pass: 85 / 100</span><a href="signet-multisig-lab.html">Open Lab Guide →</a></div>
+  </article>
+  <article class="card">
+    <div>
+      <div class="kicker">Australian Succession Template</div>
+      <h3><a href="Australian-Bitcoin-Estate-Letter-Template.docx" download>Australian Bitcoin Estate Letter (.docx)</a></h3>
+      <p>Ready-to-customise Word template designed for a non-technical Australian spouse or executor. Covers Personal Wills, Family Trusts, SMSF Corporate Trustees &amp; BDBNs, ATO Div 128 CGT cost-base files, and a 6-step recovery guide — with ZERO seed words exposed.</p>
+    </div>
+    <div class="card-foot"><span>Microsoft Word .docx</span><a href="Australian-Bitcoin-Estate-Letter-Template.docx" download>Download .docx →</a></div>
+  </article>
+</div>
+
+<section class="panel purple">
+  <h3 style="margin-top:0">HTML Preview — Australian Bitcoin Estate Letter Structure</h3>
+  <ol>
+    <li><strong>Orientation &amp; Anti-Scam Warning:</strong> Calm instructions for a grieving beneficiary; iron law never to type 12/24 words into any website or share them with callers.</li>
+    <li><strong>Australian Legal Entity Register:</strong> Explicit separation of Personal Will assets, Discretionary Family Trust (Appointor/Trustee), SMSF (Corporate Trustee + BDBN outside the Will), and Financial EPA.</li>
+    <li><strong>Trusted Contacts:</strong> Estate solicitor, tax accountant/SMSF auditor, collaborative custody provider (if used), and a zero-key technical helper.</li>
+    <li><strong>Custody Architecture &amp; Key Map (Zero Seeds!):</strong> Quorum type (e.g., 2-of-3), physical locations of Keys 1–3, tamper-bag serials, and descriptor backup locations.</li>
+    <li><strong>ATO CGT Cost-Base Archive:</strong> Exact location of historical acquisition records (dates, AUD prices, exchange CSVs) to preserve Division 128 rollover cost base.</li>
+    <li><strong>6-Step Plain-English Recovery Walkthrough &amp; Annual Review Sign-Off.</strong></li>
+  </ol>
+</section>
+
+<div class="pager">
+  <a href="../module-10-running-your-own-stack/index.html"><small>Previous</small>Module 10: Running Your Own Stack</a>
+  <a class="next" href="../index.html"><small>Overview</small>Level 4 Home</a>
+</div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+<script>
+(function(){
+  var ANSWERS = [0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1];
+  document.getElementById('btn-grade').addEventListener('click', function(){
+    var correct = 0, answered = 0;
+    for (var i = 0; i < ANSWERS.length; i++) {
+      var sel = document.querySelector('input[name="q' + i + '"]:checked');
+      var opts = document.querySelectorAll('label.quiz-opt[data-q="' + i + '"]');
+      opts.forEach(function(lbl){ lbl.classList.remove('correct', 'wrong'); });
+      if (sel) {
+        answered++;
+        var val = parseInt(sel.value, 10);
+        if (val === ANSWERS[i]) {
+          correct++;
+          opts[val].classList.add('correct');
+        } else {
+          opts[val].classList.add('wrong');
+          opts[ANSWERS[i]].classList.add('correct');
+        }
+      } else {
+        opts[ANSWERS[i]].classList.add('correct');
+      }
+      document.getElementById('qexp-' + i).classList.add('show');
+    }
+    var pct = Math.round((correct / ANSWERS.length) * 100);
+    var status = correct >= 24 ? "PASS" : "REVIEW & RETRY";
+    document.getElementById('quiz-score').textContent = "Score: " + correct + " / " + ANSWERS.length + " (" + pct + "%) — " + status + " (Answered: " + answered + "/30)";
+  });
+
+  document.getElementById('btn-reset').addEventListener('click', function(){
+    document.getElementById('l4-quiz').reset();
+    document.querySelectorAll('label.quiz-opt').forEach(function(lbl){ lbl.classList.remove('correct', 'wrong'); });
+    document.querySelectorAll('.quiz-exp').forEach(function(e){ e.classList.remove('show'); });
+    document.getElementById('quiz-score').textContent = "";
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Hash Functions | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="SHA-256, RIPEMD-160, HASH256, HASH160 and the avalanche effect">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 1</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 1 of 9</div>
+  <h1>Module 1: <em>Hash Functions</em></h1>
+  <p class="lede">SHA-256, RIPEMD-160, HASH256, HASH160 and the avalanche effect</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Describe the core properties of a cryptographic hash function and compute SHA-256 padding by hand.</li>
+    <li>Explain the avalanche effect and why it makes mining an independent lottery.</li>
+    <li>Distinguish HASH256 from HASH160 and state where each is used in Bitcoin.</li>
+    <li>Compare preimage, second-preimage and collision resistance, including the birthday bound.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-sha256-pipeline.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 1: Hash Functions</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 1: Hash Functions. In this module we explore SHA-256, RIPEMD-160, HASH256, HASH160 &amp; the Avalanche Effect. SHA-256 takes any input message of arbitrary length, pads it to a multiple of 512 bits, and runs it through 64 rounds of bitwise mixing to produce a deterministic 256-bit digest. Because the function is one-way, you can verify a hash in microseconds, yet inverting it requires an infeasible brute-force search across two to the power of 256 possibilities. Flipping a single character from uppercase B to lowercase b in &#x27;Options21 Bitcoin&#x27; flips roughly half of all 256 output bits. This strict avalanche property ensures miners cannot &#x27;get warmer&#x27; when searching for a valid block hash; every attempt is an independent lottery ticket. Bitcoin relies on two composite hash constructions. Double SHA-256, called HASH256, secures block headers, transaction IDs, and Merkle trees while defending against length-extension attacks. HASH160 applies SHA-256 followed by RIPEMD-160, compressing public keys and scripts to compact 20-byte hashes for addresses. Pre-image resistance for SHA-256 stands at 256 bits, while birthday collision resistance is 128 bits. For 160-bit RIPEMD-160, collision resistance is 80 bits, which is why modern SegWit v0 script hashes and Taproot commitments moved to full 256-bit SHA-256. To recap the key takeaways: Deterministic, one-way, collision-resistant, and avalanche-sensitive. HASH256 = SHA-256(SHA-256(m)) secures PoW, TXIDs, and Merkle roots. HASH160 = RIPEMD-160(SHA-256(m)) creates 20-byte P2PKH/P2SH/P2WPKH hashes. Test the live SHA-256 &amp; Avalanche Explorer tool after this lesson.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 1 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Interactive Tool: SHA-256 &amp; Avalanche Explorer</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>1.1 What a Cryptographic Hash Function Does</h2>
+<p>A <strong>cryptographic hash function</strong> takes an input of any length — a single byte, a sentence, or a four-megabyte block of transactions — and produces a fixed-length fingerprint called a <em>digest</em>. Bitcoin relies on two such functions: <strong>SHA-256</strong>, which outputs 256 bits (32 bytes, written as 64 hexadecimal characters), and <strong>RIPEMD-160</strong>, which outputs 160 bits (20 bytes, 40 hex characters). Everything else in this level — transaction IDs, addresses, Merkle roots, block hashes and proof of work — is built from these two primitives.</p>
+<p>For a hash function to be useful in money, it must satisfy four properties:</p>
+<ul>
+<li><strong>Deterministic:</strong> the same input always produces exactly the same digest, on any computer, in any software.</li>
+<li><strong>Fixed output size:</strong> the digest length never changes with the input length.</li>
+<li><strong>Efficient to compute:</strong> hashing a block takes microseconds, which matters when every full node re-hashes every block.</li>
+<li><strong>One-way and collision-resistant:</strong> the security properties described in section 1.4.</li>
+</ul>
+<p>The NIST test vector for the ASCII string <code>abc</code> is a good anchor, because every SHA-256 implementation in the world must reproduce it:</p>
+<pre><code>SHA-256("abc") =
+ba7816bf 8f01cfea 414140de 5dae2223 b00361a3 96177a9c b410ff61 f20015ad</code></pre>
+
+<h2>1.2 Inside SHA-256: Padding, Schedule and Compression</h2>
+<p>SHA-256 processes data in <strong>512-bit (64-byte) blocks</strong>. Before hashing, the message is padded so its length is a multiple of 64 bytes:</p>
+<ol>
+<li>Append a single <code>1</code> bit, written as the byte <code>0x80</code>.</li>
+<li>Append <code>0x00</code> bytes until the length is 56 bytes modulo 64.</li>
+<li>Append the original message length in <em>bits</em> as a 64-bit big-endian integer.</li>
+</ol>
+<p>Each block is split into sixteen 32-bit words <code>W[0]…W[15]</code>, which are then expanded into a 64-word <strong>message schedule</strong> using two mixing functions (σ0 and σ1). The compression function keeps eight 32-bit working variables <code>a…h</code>, initialised from the fractional parts of the square roots of the first eight primes, and runs <strong>64 rounds</strong>. Each round uses one schedule word, one of 64 round constants (from the cube roots of the first 64 primes), and the bitwise functions Ch (<em>choose</em>) and Maj (<em>majority</em>). After 64 rounds the working variables are added back into the state. The final state, written as 64 hex characters, is the digest.</p>
+<figure><img src="diagrams/01-sha256-pipeline.png" alt="SHA-256 compression pipeline from message padding to 256-bit digest"><figcaption><span>Figure 1.1 — The SHA-256 pipeline: padding, 512-bit blocks, message schedule and 64 compression rounds.</span><a href="diagrams/01-sha256-pipeline.svg">Open SVG</a></figcaption></figure>
+
+<h3>Worked Example 1.1 — Padding "abc" by Hand</h3>
+<div class="check-box">
+<p>"abc" is 3 bytes = 24 bits = <code>0x18</code>. Append <code>0x80</code>, then zeros until byte 56, then the 8-byte length <code>0000000000000018</code>. The result is exactly one 64-byte block:</p>
+<pre><code>61626380 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000018</code></pre>
+<p>So <code>W[0] = 0x61626380</code>, <code>W[1]…W[14] = 0</code> and <code>W[15] = 0x00000018</code>. The first expanded word is <code>W[16] = W[0] + σ0(W[1]) + W[9] + σ1(W[14]) = 0x61626380</code>, and <code>W[17] = 0x000f0000</code>.</p>
+<p><strong>Round 0.</strong> Starting from the initial state, the round computes <code>T1 = h + Σ1(e) + Ch(e,f,g) + K[0] + W[0] = 0x54da50e8</code> and <code>T2 = Σ0(a) + Maj(a,b,c) = 0x08909ae5</code>. The registers then shift along, giving the new state:</p>
+<pre><code>a=5d6aebcd  b=6a09e667  c=bb67ae85  d=3c6ef372
+e=fa2a4622  f=510e527f  g=9b05688c  h=1f83d9ab</code></pre>
+<p>After all 64 rounds the working variables are added to the initial state, producing the digest <code>ba7816bf…f20015ad</code> shown above. The assessment lab <a href="../assessment/lab-01-sha256-by-hand.html">SHA-256 by Hand</a> walks through every one of these steps with a downloadable Python script.</p>
+</div>
+
+<h2>1.3 The Avalanche Effect</h2>
+<p>A good hash behaves like a well-shuffled deck: changing the input by even one bit should change about half of the output bits, and which bits change should be unpredictable. This is the <strong>avalanche effect</strong>. Consider the course's own example string:</p>
+<pre><code>SHA-256("Options21 Bitcoin") = d7b4ef22837cedd87d1f7514ba0d5abc3a8a6a68ab03a60f8d316b3aea8d3a9e
+SHA-256("Options21 bitcoin") = 8e05abdc5ee09802dcaa10f39d85ab12fd8e48efc84b819c34ee65c85cafa15c
+Bits that differ: 132 of 256  (one letter changed case: 'B' → 'b')</code></pre>
+<p>The avalanche effect is what makes mining a lottery. A miner cannot nudge the nonce and "get closer" to a valid hash; each candidate header produces an output that is statistically independent of the previous one. It also means a corrupted download is trivially detected: one flipped bit anywhere in a block changes its hash completely.</p>
+<figure><img src="diagrams/02-avalanche-heatmap.png" alt="Heatmap showing roughly half of the output bits flipping after a one-bit input change"><figcaption><span>Figure 1.2 — Avalanche heatmap: flipping a single input bit changes about half of the 256 output bits.</span><a href="diagrams/02-avalanche-heatmap.svg">Open SVG</a></figcaption></figure>
+
+<h2>1.4 HASH256 and HASH160: Bitcoin's Two Composite Hashes</h2>
+<p>Bitcoin almost never uses a raw hash on its own. It defines two composite functions:</p>
+<table>
+<thead><tr><th>Name</th><th>Definition</th><th>Output</th><th>Used for</th></tr></thead>
+<tbody>
+<tr><td><strong>HASH256</strong></td><td>SHA-256(SHA-256(m))</td><td>32 bytes</td><td>Block hashes, TXIDs, Merkle trees, proof of work, Base58Check checksums</td></tr>
+<tr><td><strong>HASH160</strong></td><td>RIPEMD-160(SHA-256(m))</td><td>20 bytes</td><td>P2PKH, P2SH and P2WPKH addresses; redeem-script hashes</td></tr>
+</tbody>
+</table>
+<p>Double hashing defends against <strong>length-extension attacks</strong>. SHA-256 is a Merkle–Damgård construction, so its output <em>is</em> its internal state; knowing SHA-256(m) lets an attacker compute SHA-256(m ‖ padding ‖ extra) without knowing m. Hashing the digest a second time hides that internal state. Bitcoin rarely relies on hashes as secret-keyed authenticators, but the double hash is cheap insurance and has been part of the protocol since 2009.</p>
+<p>HASH160 exists for compactness. When Satoshi designed Bitcoin, a 20-byte identifier was a sensible compromise between size and security, and it keeps legacy addresses short. The trade-off is a lower collision margin, discussed next.</p>
+<figure><img src="diagrams/03-hash256-vs-hash160.png" alt="Side-by-side pipelines of HASH256 and HASH160"><figcaption><span>Figure 1.3 — HASH256 (double SHA-256, 32 bytes) versus HASH160 (SHA-256 then RIPEMD-160, 20 bytes).</span><a href="diagrams/03-hash256-vs-hash160.svg">Open SVG</a></figcaption></figure>
+<pre><code>Input "abc"
+  HASH256 = 4f8b42c22dd3729b519ba6f68d2da7cc5b2d606d05daed5ad5128cc03e6c6358
+  HASH160 = bb1be98c142444d7a56aa3981c3942a978e4dc33</code></pre>
+
+<h2>1.5 Preimage, Second-Preimage and Collision Resistance</h2>
+<p>Three distinct security properties matter, and they have different strengths:</p>
+<table>
+<thead><tr><th>Property</th><th>Attacker's goal</th><th>SHA-256 strength</th><th>RIPEMD-160 strength</th></tr></thead>
+<tbody>
+<tr><td>Preimage resistance</td><td>Given h, find any m with hash(m) = h</td><td>256 bits</td><td>160 bits</td></tr>
+<tr><td>Second-preimage resistance</td><td>Given m1, find m2 ≠ m1 with the same hash</td><td>256 bits</td><td>160 bits</td></tr>
+<tr><td>Collision resistance</td><td>Find any two messages with the same hash</td><td>128 bits</td><td>80 bits</td></tr>
+</tbody>
+</table>
+<p>Collision resistance is weaker because of the <strong>birthday paradox</strong>: among roughly the square root of the output space of random digests, a collision becomes likely. For a 256-bit output that is about 2<sup>128</sup> attempts; for 160 bits it is about 2<sup>80</sup>. Eighty bits is no longer comfortable against well-funded attackers, which is one reason SegWit v0 pay-to-witness-script-hash and Taproot commitments use full 32-byte SHA-256 hashes instead of HASH160.</p>
+<p>In Bitcoin the practical difference is about <em>who controls the inputs</em>. Preimage resistance protects you when someone else chose the committed data. Collision resistance matters when an attacker can choose <em>both</em> messages — for example, preparing two contracts that hash to the same value and later swapping one for the other.</p>
+<figure><img src="diagrams/04-security-bits-comparison.png" alt="Bar chart comparing security bits of SHA-256, RIPEMD-160 and HASH160"><figcaption><span>Figure 1.4 — Security margins: preimage strength equals the output length, while collision strength is halved by the birthday bound.</span><a href="diagrams/04-security-bits-comparison.svg">Open SVG</a></figcaption></figure>
+
+<h3>Worked Example 1.2 — Why 2<sup>128</sup> Is Out of Reach</h3>
+<div class="check-box">
+<p>Suppose the entire Bitcoin mining network, hashing at roughly 10<sup>21</sup> hashes per second (about 1,000 EH/s, an illustrative order of magnitude), were redirected to finding a SHA-256 collision. There are about 3.16 × 10<sup>7</sup> seconds in a year, so the network performs roughly 3 × 10<sup>28</sup> hashes per year, which is about 2<sup>95</sup>. Reaching 2<sup>128</sup> would therefore take about 2<sup>33</sup> ≈ 8.6 billion years at today's hashrate. Preimage search at 2<sup>256</sup> is 2<sup>128</sup> times harder again. These margins are why Bitcoin treats SHA-256 as effectively unbreakable by classical computers; Module 9 revisits the quantum case.</p>
+</div>
+
+<h2>1.6 Where Hashes Appear in Bitcoin</h2>
+<ul>
+<li><strong>Block hashes and proof of work:</strong> HASH256 of the 80-byte header must fall below the target (Modules 6 and 7).</li>
+<li><strong>Transaction IDs:</strong> HASH256 of the non-witness serialisation of a transaction.</li>
+<li><strong>Merkle roots:</strong> HASH256 applied pairwise up a tree of TXIDs (Module 5).</li>
+<li><strong>Addresses:</strong> HASH160 of a public key or script, encoded with a checksum (Module 3).</li>
+<li><strong>Checksums:</strong> the first four bytes of HASH256 protect Base58Check addresses against typos.</li>
+<li><strong>Tagged hashes:</strong> BIP 340 and Taproot use <code>SHA256(SHA256(tag) ‖ SHA256(tag) ‖ m)</code> to keep different hashing contexts separate.</li>
+</ul>
+<blockquote class="callout au"><strong>Australian context.</strong> Hash fingerprints are widely used in record-keeping and audit trails. If you keep Bitcoin transaction records for capital gains tax purposes, storing the TXID alongside each disposal gives your accountant a unique, tamper-evident reference to the on-chain event.</blockquote>
+
+<h2>Try It: SHA-256 &amp; Avalanche Explorer</h2>
+<p>Open the <a href="../tools/sha256-avalanche-explorer.html">SHA-256 &amp; Avalanche Explorer</a> and type <code>Options21 Bitcoin</code>, then change one character. Watch how many of the 256 output bits flip, then switch to the proof-of-work mode and try to find a hash with leading zeros.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>Deterministic, one-way, collision-resistant, and avalanche-sensitive.</li>
+    <li>HASH256 = SHA-256(SHA-256(m)) secures PoW, TXIDs, and Merkle roots.</li>
+    <li>HASH160 = RIPEMD-160(SHA-256(m)) creates 20-byte P2PKH/P2SH/P2WPKH hashes.</li>
+    <li>Test the live SHA-256 &amp; Avalanche Explorer tool after this lesson.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../index.html"><small>&larr; Level Overview</small>Level 2: Cryptography and the Blockchain</a>
+    <a class="next" href="../module-02-public-key-cryptography/lesson.html"><small>Next Module &rarr;</small>Module 2: Public-Key Cryptography</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

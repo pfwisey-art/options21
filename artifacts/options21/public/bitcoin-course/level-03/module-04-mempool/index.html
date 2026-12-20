@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 4: The Mempool | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Distinguish relay policy from consensus rules, understand mempool eviction and dynamic min fees, master RBF and CPFP fee-bumping, and read live fee buckets accurately.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 4</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 4 of 10</div>
+  <h1>Module 4: <em>The Mempool</em></h1>
+  <p class="lede">Relay policy vs consensus, eviction, RBF (BIP 125), CPFP, and reading fee buckets</p>
+  <div class="meta">
+    <span class="accent">Est. 1.3–1.6 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Contrast consensus rules (strictly identical across all nodes) with local mempool relay policy (standardness, dust limits, minrelaytxfee).</li>
+    <li>Explain how the 300 MB default mempool fills, raises its dynamic minimum fee, and evicts lowest-feerate transactions.</li>
+    <li>Compare Replace-By-Fee (BIP 125 opt-in RBF &amp; full-RBF) with Child-Pays-For-Parent (CPFP) and compute exact package effective fee rates.</li>
+    <li>Read mempool.space fee-bucket visualisations to choose an appropriate confirmation target without overpaying.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 4: The Mempool</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 4: The Mempool. People often speak of &#x27;the&#x27; mempool as if it were a single global waiting room. In reality, every Bitcoin full node maintains its own local mempool in RAM — a staging area of valid, unconfirmed transactions waiting to be mined. Crucially, mempool admission is governed by local relay policy, not consensus. A transaction must pass standardness checks, stay above the dust threshold, and pay at least the node&#x27;s minimum relay fee, normally one satoshi per virtual byte. When demand spikes and the mempool hits its default three-hundred-megabyte RAM cap, the node evicts the lowest-feerate transactions and raises its dynamic minimum fee. What if your transaction gets stuck because fees surged right after you broadcast it? You have two powerful fee-bumping tools. With Replace-By-Fee, or RBF, the sender broadcasts a revised transaction spending at least one of the same inputs at a strictly higher fee rate and higher absolute fee. With Child-Pays-For-Parent, or CPFP, either the recipient or the sender&#x27;s change output creates a new child transaction paying enough fee to pull both parent and child into a block together. Understanding package effective fee rates and reading live fee buckets on mempool.space lets you settle reliably without ever overpaying.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 4 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Between the moment you click "Send" in your wallet and the moment a miner seals your transaction inside a block, your transaction lives in the <strong>mempool</strong> (memory pool). Mastering how mempools work explains why transactions occasionally stall, why two block explorers sometimes disagree on unconfirmed transactions, and how to rescue any stuck payment deterministically.</p>
+
+<h2>4.1 There Is No Single Global Mempool: Policy vs Consensus</h2>
+<p>Every full node operates its own independent mempool in RAM. Two nodes on opposite sides of the globe can hold slightly different sets of unconfirmed transactions due to network propagation delay, different <code>maxmempool</code> RAM limits, or different relay policies.</p>
+<p>This introduces a vital distinction in Bitcoin engineering:</p>
+<ul>
+  <li><strong>Consensus Rules</strong> apply to mined blocks and must be 100% identical across all nodes — any divergence risks a chain split.</li>
+  <li><strong>Mempool / Relay Policy (Standardness)</strong> applies only to unconfirmed transactions a node chooses to accept into RAM and relay to peers. Policy protects nodes against CPU/memory denial-of-service attacks and keeps upgrade paths clean. A non-standard transaction (for instance, one using a future witness version or paying 0 sat/vB) will not be relayed by default nodes, yet if a miner includes it in a valid block, every node accepts it under consensus.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-01.png" alt="Consensus Rules vs Local Mempool Policy">
+  <figcaption><span><strong>Figure 4.1:</strong> Consensus rules form a strict universal boundary; local mempool policy is a tighter, configurable filter protecting node RAM and CPU.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>4.2 Standardness, Dust Limits, and Mempool Eviction</h2>
+<p>By default, Bitcoin Core's mempool enforces several standardness guards:</p>
+<ul>
+  <li><strong>Minimum Relay Fee (<code>minrelaytxfee</code>):</strong> Default <code>0.00001 BTC/kvB</code> (1 sat/vB). Transactions below this floor are ignored to prevent free spam from flooding node bandwidth.</li>
+  <li><strong>Dust Limit:</strong> An output is rejected as "dust" if spending it later at the dust relay fee (3 sat/vB) would cost more in fees than the output itself is worth (e.g., 546 sats for P2PKH, 294 sats for P2WPKH, 330 sats for P2TR).</li>
+  <li><strong>Maximum Standard Transaction Weight:</strong> 400,000 WU (100,000 vB).</li>
+  <li><strong>Ancestor / Descendant Limits:</strong> At most 25 unconfirmed transactions (or 101 kvB) in a single unconfirmed chain, preventing quadratic mining-template calculation attacks.</li>
+</ul>
+<p><strong>Eviction &amp; Dynamic Minimum Fee:</strong> Bitcoin Core caps mempool memory usage at <code>maxmempool=300</code> MB by default (roughly 80–100 MvB of serialized transactions once in-memory indexing overhead is counted). When demand exceeds 300 MB, the node sorts unconfirmed packages by descendant fee rate, evicts the lowest-feerate tail, and raises its dynamic <code>mempoolminfee</code> (minimum fee to enter) to the evicted rate plus 1 sat/vB. Transactions also expire from default mempools after 14 days (<code>mempoolexpiry=336</code> hours) if still unconfirmed.</p>
+
+<figure>
+  <img src="images/diag-02.png" alt="Mempool Eviction and Dynamic Minimum Fee">
+  <figcaption><span><strong>Figure 4.2:</strong> When mempool RAM reaches 300 MB, Bitcoin Core evicts the lowest-feerate tail and dynamically lifts mempoolminfee.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>4.3 Fee-Bumping: Replace-By-Fee (RBF) and Child-Pays-For-Parent (CPFP)</h2>
+<p>Because mempool demand fluctuates continuously, a fee rate that looked ample at 9:00 AM AWST can fall behind by 9:15 AM. Bitcoin provides two native fee-bumping mechanisms:</p>
+
+<h3>Replace-By-Fee (RBF — BIP 125 &amp; Full-RBF)</h3>
+<p><strong>Who can use it:</strong> The <em>sender</em> (who controls the private keys for the original inputs).<br>
+<strong>How it works:</strong> You construct a new transaction spending at least one of the same UTXOs, paying a higher fee rate (often by reducing your own change output), and broadcast it. Under BIP 125 opt-in RBF, any input with <code>nSequence &lt; 0xfffffffe</code> signals replaceability. Furthermore, since Bitcoin Core v28 (October 2024), <strong><code>mempoolfullrbf=1</code> is enabled by default</strong>, meaning most nodes and miners now replace unconfirmed transactions strictly on fee economics even without the opt-in signal.</p>
+<p><strong>Key RBF Replacement Rules:</strong></p>
+<ol>
+  <li>The replacement must pay a strictly higher <strong>absolute fee</strong> than the sum of all transactions it evicts, plus at least <code>incrementalrelayfee</code> (1 sat/vB × replacement vB) to pay for relay bandwidth.</li>
+  <li>The replacement must achieve a higher <strong>fee rate</strong> than the transaction(s) being replaced.</li>
+  <li>No more than 100 transactions (including descendants) may be evicted in a single replacement.</li>
+</ol>
+
+<h3>Child-Pays-For-Parent (CPFP)</h3>
+<p><strong>Who can use it:</strong> Either the <em>recipient</em> (spending the incoming unconfirmed output) or the <em>sender</em> (spending their own unconfirmed change output).<br>
+<strong>How it works:</strong> Because a miner cannot include a child transaction without also including its unconfirmed parent in the same block, rational miners evaluate the <strong>package effective fee rate</strong>:</p>
+<pre><code>Effective Package Rate (sat/vB) = (Parent Fee + Child Fee) / (Parent vB + Child vB)</code></pre>
+<p>Notice that CPFP costs more total block space (and therefore more total sats) than RBF because both parent and child must be mined. Use <strong>RBF</strong> whenever you are the sender; use <strong>CPFP</strong> when you are the recipient rescuing an incoming payment (or in Lightning anchor channels). Modern Bitcoin Core (v28+) also supports <strong>1-parent-1-child (1P1C) Package Relay</strong>, allowing a 0-fee or sub-<code>mempoolminfee</code> parent to enter mempools together with its high-fee child.</p>
+
+<figure>
+  <img src="images/diag-03.png" alt="Fee-Bumping Mechanics: RBF vs CPFP">
+  <figcaption><span><strong>Figure 4.3:</strong> RBF swaps out the unconfirmed transaction for a higher-fee replacement; CPFP attaches a high-fee child so miners include both as a package.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>4.4 Reading Fee Buckets and Confirmation Estimates</h2>
+<p>Block explorers such as <code>mempool.space</code> sort the node's mempool into projected <strong>1 MvB (4 MWU) block templates</strong> from highest fee rate to lowest. Instead of blindly trusting a wallet's lagging "high/medium/low" estimate, inspect the projected blocks directly:</p>
+<ul>
+  <li><strong>Projected Block +1 (Next Block):</strong> Look at the <em>minimum</em> fee rate at the bottom edge of Block +1. Paying 1–2 sat/vB above that boundary puts you comfortably inside the next block unless a sudden burst of higher-fee transactions arrives.</li>
+  <li><strong>Projected Blocks +2 to +3:</strong> Ideal for non-urgent payments — often 20–50% cheaper than chasing the very tip of Block +1.</li>
+  <li><strong>Deep Backlog / Weekend Lulls:</strong> Consolidation and cold-storage rebalancing transactions can target the clearing floor during quieter global hours (often late Saturday/Sunday UTC, which corresponds to Sunday morning/afternoon AWST).</li>
+</ul>
+
+<figure>
+  <img src="images/diag-04.png" alt="Reading Mempool Fee Buckets and Block Templates">
+  <figcaption><span><strong>Figure 4.4:</strong> How miners slice the mempool into 4 MWU (1 MvB) projected blocks by descending fee rate.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+<blockquote class="callout try">
+  <p><strong>Interactive Practice:</strong> Open the <a href="../tools/mempool-rbf-cpfp-simulator.html">Mempool, RBF &amp; CPFP Simulator</a> in the Level 3 Tools section to submit a low-fee transaction, bump it via RBF or CPFP, and mine blocks live.</p>
+</blockquote>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 4.1 — CPFP Package Fee Rate Calculation</h4>
+  <p>A stuck parent transaction is 200 vB and paid 400 sats (2 sat/vB). Current next-block confirmation requires 20 sat/vB. You create a 150 vB child transaction spending your change output. What minimum fee (in sats) and child fee rate (sat/vB) must the child pay to achieve a 20 sat/vB package rate?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Total package size = 200 + 150 = 350 vB. Target total package fee = 350 vB × 20 sat/vB = 7,000 sats. Since the parent already paid 400 sats, the child must pay 7,000 − 400 = 6,600 sats, which is 6,600 / 150 = 44 sat/vB on the child alone.</p></details>
+</div><div class="worked-check">
+  <h4>Check 4.2 — RBF Absolute Fee Rule</h4>
+  <p>You broadcast a 200 vB transaction at 5 sat/vB (1,000 sats). You want to replace it with a smaller 140 vB transaction at 7 sat/vB (980 sats). Will Bitcoin Core accept this RBF replacement?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>No! Even though the fee rate rose from 5 to 7 sat/vB, BIP 125 requires the replacement to pay a strictly higher ABSOLUTE fee than the original (plus enough additional fee to cover its own relay bandwidth at minrelaytxfee, here at least 1,000 + 140 = 1,140 sats). Raising the replacement fee to 1,200 sats (8.57 sat/vB) satisfies both rules.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-03-p2p-network/index.html"><small>&larr; Previous Module</small>Module 3: Peer-to-Peer Network</a>
+    <a class="next" href="../module-05-fees/index.html"><small>Next Module &rarr;</small>Module 5: Fees</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

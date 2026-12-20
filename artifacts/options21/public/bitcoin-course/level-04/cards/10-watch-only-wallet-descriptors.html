@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>TC-10: Watch-Only Wallet &amp;amp; xpub / Output Descriptor Verification | Options21 Bitcoin Course</title>
+<meta name="description" content="A wallet containing only extended public keys (&lt;code&gt;xpub&lt;/code&gt;/&lt;code&gt;zpub&lt;/code&gt;) or a full BIP 380 output descriptor — allowing unlimited address generation, balance monitoring, and PSBT drafting with zero ability to spend.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / <a href="index.html">Topic Cards</a> / TC-10</nav>
+<div class="kicker">Level 4 Topic Card · TC-10 · Monitoring &amp; Auditing</div>
+<h1>Watch-Only Wallet &amp; xpub / Output Descriptor Verification</h1>
+<div class="meta">
+  <span class="gold">Tier: Essential for All Cold Storage &amp; SMSFs</span>
+  <span class="teal">10-Point Topic Card Standard</span>
+  <span>Related: <a href="../module-01-how-a-wallet-works/index.html">Module 1</a> · <a href="../module-04-multisignature/index.html">Module 4</a></span>
+</div>
+<div class="topic-grid">
+<section class="topic-item">
+  <div class="t-num">Point 01 of 10</div>
+  <h3>What it is, in one sentence</h3>
+  <p>A wallet containing only extended public keys (<code>xpub</code>/<code>zpub</code>) or a full BIP 380 output descriptor — allowing unlimited address generation, balance monitoring, and PSBT drafting with zero ability to spend.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 02 of 10</div>
+  <h3>Why it exists (the problem it solves)</h3>
+  <p>Opening your hardware wallet or touching your steel backup just to check a balance or receive a DCA deposit needlessly exposes your keys. Watch-only wallets let you monitor, receive, and audit 24/7 while private keys stay locked in cold storage.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 03 of 10</div>
+  <h3>How it works, mechanically, end to end</h3>
+  <p>An output descriptor (BIP 380–386) encodes the exact script template, derivation paths, key fingerprints, extended public keys, and an 8-character checksum (e.g., <code>wpkh([73c5da0a/84h/0h/0h]xpub.../0/*)#checksum</code>). Importing this into Sparrow, BlueWallet, or Sentinel lets the app derive all receive (<code>/0/*</code>) and change (<code>/1/*</code>) addresses and track UTXOs — without holding a single private key.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 04 of 10</div>
+  <h3>Worked example (real data or Signet/testnet)</h3>
+  <p><strong>Verification Workflow:</strong> Receive a 0.05 BTC DCA withdrawal from an Australian exchange: 1) Copy next unused address from watch-only Sparrow. 2) For large deposits, independently verify that exact address on your hardware wallet screen before sending. 3) At 30 June, export the CSV transaction &amp; UTXO history from watch-only Sparrow for your ATO CGT report and SMSF auditor.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 05 of 10</div>
+  <h3>Costs, fees and friction</h3>
+  <p><strong>Cost:</strong> $0 (built into Sparrow, BlueWallet, Nunchuk, Bitcoin Core). <strong>Friction:</strong> Near zero once imported.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 06 of 10</div>
+  <h3>Attack surface, failure modes and recovery</h3>
+  <p><strong>Attack surface:</strong> A leaked <code>xpub</code> or descriptor <strong>cannot steal your Bitcoin</strong>, EXCEPT in the rare legacy BIP 32 edge case where an attacker has BOTH the parent xpub AND a single unhardened child private key (never share child private keys!). The real risk of leaking an xpub is <strong>permanent total loss of financial privacy</strong> — anyone with your xpub sees every past and future transaction forever.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 07 of 10</div>
+  <h3>Privacy, surveillance and chain-analysis exposure</h3>
+  <p><strong>High privacy sensitivity:</strong> Never paste your mainnet xpub into public web block explorers! Query watch-only wallets exclusively through your own Bitcoin Core + Fulcrum/Electrs node (Module 10).</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 08 of 10</div>
+  <h3>Regulatory status in Australia (with US contrast)</h3>
+  <p><strong>Australia:</strong> The gold-standard mechanism for Australian SMSF annual audits (30 June balance verification) and ATO tax record-keeping — gives your accountant/auditor read-only cryptographic proof of holdings without ever touching private keys. <strong>US contrast:</strong> Widely used for CPA audit trails and proof-of-reserves verification.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 09 of 10</div>
+  <h3>When to use it — and when not to</h3>
+  <p><strong>Use for:</strong> Every cold-storage wallet, DCA receiving workflow, and SMSF/trust audit pack. <strong>Never:</strong> Upload your xpub to untrusted third-party portfolio trackers or public block explorers.</p>
+</section><section class="topic-item">
+  <div class="t-num">Point 10 of 10</div>
+  <h3>Required practice exercise</h3>
+  <p>Export the output descriptor from a Signet wallet in Sparrow, import it into a separate watch-only wallet instance (e.g., BlueWallet or a fresh Sparrow profile), confirm the first 5 receive addresses match character-for-character, and verify that attempting to send produces an unsigned PSBT rather than a signed transaction.</p>
+</section>
+</div>
+<div class="pager"><a href="09-steel-seed-backup.html"><small>Previous Card</small>TC-09: Steel Seed Backup</a><a class="next" href="11-duress-decoy-wallet.html"><small>Next Card</small>TC-11: Duress / Decoy Wallet Opsec</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

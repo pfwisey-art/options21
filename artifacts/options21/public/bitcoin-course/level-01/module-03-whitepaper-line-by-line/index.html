@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 3: The whitepaper, read line by line | Options21 Bitcoin Course</title>
+<meta name="description" content="A complete, structured walkthrough of Satoshi Nakamoto&#x27;s nine-page paper published on 31 October 2008, the genesis block of 3 January 2009, and the exact engineering problem solved by each of its sections.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a>
+    <a href="../tools/sound-money-scorecard.html">Scorecard</a>
+    <a href="../tools/supply-halving-converter.html">Supply Tool</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+
+<div class="crumbs"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 1: Foundations</a> / Module 3</div>
+<span class="kicker">Level 1 · Foundation Stage · Module 3 of 10</span>
+<h1>Module 3: The whitepaper, read line by line</h1>
+<p class="lede">A complete, structured walkthrough of Satoshi Nakamoto&#x27;s nine-page paper published on 31 October 2008, the genesis block of 3 January 2009, and the exact engineering problem solved by each of its sections.</p>
+<div class="meta">
+  <span class="accent">Est. study time: 75–90 min</span>
+  <span>5 Bespoke Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable Slides (PPTX)</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Recall the publication date (31 October 2008), title, and historical context of Satoshi Nakamoto&#x27;s whitepaper and the 3 January 2009 genesis block.</li>
+    <li>Summarise every core section of the whitepaper — from Introduction and Transactions through Proof-of-Work, Incentives, SPV, Privacy, and Calculations — and state what problem each solves.</li>
+    <li>Explain the significance of the Times headline embedded in the genesis block coinbase parameter.</li>
+    <li>Distinguish what the whitepaper specified directly from later refinements introduced in Bitcoin Core (such as difficulty retargeting details and the UTXO set model).</li>
+  </ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" srclang="en-AU" label="English (AU)" src="media/captions.vtt" default>
+  </video>
+  <div class="vcap">
+    <span>Module 3 Narrated Explainer · 720p · en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slides (PPTX with Speaker Notes) ↓</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Module Three walks through Satoshi Nakamoto&#x27;s nine-page Bitcoin whitepaper, published on 31 October 2008, and the Genesis Block mined on 3 January 2009.</p>
+    <p>Inside Block Zero, Satoshi embedded the London Times headline about a second bailout for banks — proving the block was not pre-mined earlier and anchoring Bitcoin to the 2008 financial crisis.</p>
+    <p>Sections One and Two define the problem: replacing trusted intermediaries with cryptographic proof, where coins move as a chain of digital signatures.</p>
+    <p>Sections Three through Six solve double-spending using a distributed timestamp server, SHA-256 Proof-of-Work, simple node consensus rules, and block-reward incentives that later transition to transaction fees.</p>
+    <p>Sections Seven through Nine make the design practical: Merkle trees allow disk pruning and lightweight SPV verification, while multi-input and output transactions split and combine value into UTXOs.</p>
+    <p>Finally, Sections Ten and Eleven explain pseudonymous privacy and prove with Poisson math that once a transaction collects six confirmations, reversal by a minority attacker becomes exponentially improbable.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><span>Slide Deck</span>Download PPTX with speaker notes</a>
+  <a href="../tools/sound-money-scorecard.html"><span>Interactive Tool</span>Sound Money Scorecard</a>
+  <a href="../tools/supply-halving-converter.html"><span>Interactive Tool</span>Supply &amp; Halving Converter</a>
+  <a href="../assessment/index.html"><span>Assessment</span>30-Q Quiz &amp; Assignments</a>
+</div>
+
+<article>
+
+<h2>1. Halloween 2008 and the Genesis Block</h2>
+<p>On <strong>31 October 2008</strong> — weeks after Lehman Brothers filed for bankruptcy and global credit markets froze — a pseudonymous researcher named <strong>Satoshi Nakamoto</strong> posted a nine-page PDF to the Cryptography Mailing List titled <em>Bitcoin: A Peer-to-Peer Electronic Cash System</em>. Unlike academic papers bloated with jargon or promotional whitepapers promising guaranteed returns, Satoshi's document is astonishingly concise: 3,190 words, six simple diagrams, one probability calculation, and eight references.</p>
+
+<p>Two months later, on <strong>3 January 2009 at 18:15:05 UTC</strong> (4 January 2009, 02:15 AM Perth time), Satoshi mined <strong>Block 0</strong> — the <em>Genesis Block</em> — launching the live Bitcoin network. Embedded in the raw hex of its coinbase transaction (an arbitrary data field) was the front-page headline of that morning's London <em>Times</em>:</p>
+<pre><code>The Times 03/Jan/2009 Chancellor on brink of second bailout for banks</code></pre>
+<p>That single line accomplished two things simultaneously. Technically, it served as a <strong>cryptographic timestamp</strong> proving the Genesis Block could not have been mined before 3 January 2009 (no hidden premine). Philosophically, it anchored Bitcoin's origin directly to the fragility of fractional-reserve banking and sovereign bailouts.</p>
+
+<figure>
+  <img src="images/m03-genesis.svg" alt="Anatomy of the Genesis Block (Block 0 — 3 January 2009)" loading="lazy">
+  <figcaption>
+    <span>Figure 3.1 — Satoshi embedded the 3 January 2009 headline of The Times inside the coinbase transaction, proving the block could not have been pre-mined earlier.</span>
+    <span><a href="images/m03-genesis.svg" download>SVG</a> · <a href="images/m03-genesis.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Reading the whitepaper section by section</h2>
+<p>Notice a famous numbering quirk: the whitepaper has 12 numbered sections total — Sections 1 through 11 plus Section 12 (Conclusion) — with Sections 1–9 forming the core architectural design (and Sections 10–11 covering Privacy and the Mathematical Attacker Calculation). Below we walk through the entire paper so you can map every section to the exact problem it solves — directly preparing you for Written Assignment 2 in the Level 1 Assessment.</p>
+
+<h3>Abstract &amp; Section 1 — Introduction</h3>
+<p><strong>Problem solved:</strong> Defining why internet commerce needs non-reversible peer-to-peer payments without trusted third parties. Satoshi explains that trust-based mediation raises transaction costs, prevents small casual transactions, and forces merchants to collect intrusive personal information from customers. The proposal: an electronic payment system based on <em>cryptographic proof instead of trust</em>, protected from double-spending by a peer-to-peer distributed timestamp server.</p>
+
+<h3>Section 2 — Transactions</h3>
+<p><strong>Problem solved:</strong> Proving ownership and transfer of a digital coin. Satoshi defines an electronic coin as a <strong>chain of digital signatures</strong>. Each owner transfers the coin by digitally signing a hash of the previous transaction and the public key of the next owner, appending these to the end of the coin. A payee can verify the signatures to verify the chain of ownership. However, signatures alone cannot prove that a previous owner did not sign an earlier transaction sending the same coin to someone else. That sets up the need for a public, ordered history.</p>
+
+<figure>
+  <img src="images/m03-tx-chain.svg" alt="Section 2: Electronic coins as a chain of digital signatures" loading="lazy">
+  <figcaption>
+    <span>Figure 3.2 — Each owner signs a hash of the previous transaction and the next owner&#x27;s public key, proving ownership — while the timestamp server prevents double-spends.</span>
+    <span><a href="images/m03-tx-chain.svg" download>SVG</a> · <a href="images/m03-tx-chain.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h3>Section 3 — Timestamp Server</h3>
+<p><strong>Problem solved:</strong> Proving chronological order without a central clock. A timestamp server takes a hash of a block of items to be timestamped and widely publishes the hash (like a newspaper notice). Each timestamp includes the previous timestamp in its hash, forming a <strong>chain</strong> where each additional timestamp reinforces the ones before it.</p>
+
+<h3>Section 4 — Proof-of-Work</h3>
+<p><strong>Problem solved:</strong> Decentralising the timestamp server and defeating Sybil attacks. To implement a distributed timestamp server on a peer-to-peer basis, Satoshi adapts Adam Back's Hashcash using SHA-256. Miners increment a <code>nonce</code> inside the block header until the resulting double-SHA-256 hash begins with the required number of leading zero bits. The work is exponential to find, yet trivial for any node to verify in one hash. Once found, changing an old block requires redoing the work for that block <em>and every block chained after it</em>. Crucially, Satoshi specifies an automatic <strong>difficulty adjustment</strong> (moving average targeting a constant rate of blocks per hour — implemented as 10 minutes per block, retargeted every 2,016 blocks) to compensate for faster hardware and changing participation.</p>
+
+<figure>
+  <img src="images/m03-pow-chain.svg" alt="Sections 3–4: Timestamp server and Proof-of-Work block chaining" loading="lazy">
+  <figcaption>
+    <span>Figure 3.3 — Each block hashes the previous block&#x27;s header plus new transactions and a nonce; altering any past block requires re-mining every block after it.</span>
+    <span><a href="images/m03-pow-chain.svg" download>SVG</a> · <a href="images/m03-pow-chain.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h3>Section 5 — Network</h3>
+<p><strong>Problem solved:</strong> Coordinating independent nodes into a single consensus state. Satoshi lays out the six-step heartbeat of the Bitcoin network:</p>
+<ol>
+  <li>New transactions are broadcast to all nodes.</li>
+  <li>Each node collects new transactions into a block.</li>
+  <li>Each node works on finding a difficult Proof-of-Work for its block.</li>
+  <li>When a node finds a Proof-of-Work, it broadcasts the block to all nodes.</li>
+  <li>Nodes accept the block <em>only</em> if all transactions in it are valid and not already spent.</li>
+  <li>Nodes express acceptance by working on creating the next block in the chain, using the hash of the accepted block as the previous hash.</li>
+</ol>
+<p>Nodes always consider the longest chain (technically, the valid chain with the <strong>greatest cumulative Proof-of-Work</strong>) to be the correct one. Ties break naturally as soon as the next block is mined.</p>
+
+<h3>Section 6 — Incentive</h3>
+<p><strong>Problem solved:</strong> Paying for security and distributing new coins fairly without a central issuer. By convention, the first transaction in a block (the coinbase transaction) creates a new coin owned by the block's creator. This provides both an incentive for nodes to stay honest and a way to initially distribute coins into circulation — analogous to gold miners expending resources to add gold to circulation. Once the predetermined supply enters circulation, the incentive transitions smoothly to <strong>transaction fees</strong>. Satoshi notes a vital game-theoretic insight: if a greedy attacker assembles more CPU power than all honest nodes, it is still more profitable to play by the rules and earn new coins than to undermine the system and destroy the value of their own wealth.</p>
+
+<h3>Section 7 — Reclaiming Disk Space</h3>
+<p><strong>Problem solved:</strong> Preventing blockchain storage growth from crushing full nodes. Transactions inside a block are hashed in a <strong>Merkle Tree</strong>, with only the Merkle root stored in the 80-byte block header. Old spent transactions can be pruned off the tree to save disk space without breaking the block's hash. Even in 2008, Satoshi calculated that block headers alone grow at just ~4.2 MB per year (80 bytes × 6 blocks/hour × 24 × 365).</p>
+
+<h3>Section 8 — Simplified Payment Verification (SPV)</h3>
+<p><strong>Problem solved:</strong> Letting lightweight devices verify payments without downloading the full blockchain. A user can verify a transaction by keeping only the chain of block headers and requesting the compact <strong>Merkle branch</strong> linking their transaction to its block. Satoshi candidly warns that SPV is less secure than running a full node — an attacker with majority hashpower can fabricate transactions that fool SPV clients — which is why businesses receiving frequent payments should run their own full nodes.</p>
+
+<figure>
+  <img src="images/m03-merkle-spv.svg" alt="Sections 7–8: Merkle tree pruning and Simplified Payment Verification" loading="lazy">
+  <figcaption>
+    <span>Figure 3.4 — Merkle trees allow old spent transactions to be pruned and let lightweight clients verify inclusion with a tiny logarithmic branch.</span>
+    <span><a href="images/m03-merkle-spv.svg" download>SVG</a> · <a href="images/m03-merkle-spv.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<h3>Section 9 — Combining and Splitting Value</h3>
+<p><strong>Problem solved:</strong> Handling arbitrary payment amounts cleanly without tracking individual coins one by one. Rather than making a separate transaction for every cent, transactions contain <strong>multiple inputs and outputs</strong>. Normally there is either a single input from a larger previous transaction or multiple inputs combining smaller amounts, and at most two outputs: one for the payment, and one returning <em>change</em> back to the sender. This is the foundation of Bitcoin's <strong>UTXO (Unspent Transaction Output)</strong> model.</p>
+
+<h3>Sections 10, 11 &amp; 12 — Privacy, Calculations, and Conclusion</h3>
+<p><strong>Section 10 (Privacy)</strong> explains Bitcoin's privacy model: traditional banking achieves privacy by hiding information behind trusted intermediaries, whereas Bitcoin must publish all transactions openly. Privacy is preserved instead by breaking the flow of information at another point — keeping <strong>public keys anonymous (pseudonymous)</strong> and using a fresh key pair for every transaction so inputs cannot trivially be linked to a single real-world identity. <strong>Section 11 (Calculations)</strong> applies a Poisson distribution and Gambler's Ruin math to prove that an attacker with less than 50% of hashpower sees their probability of catching up drop <em>exponentially</em> with each confirmation (at 10% attacker hashpower, 6 confirmations yields less than 0.024% chance of reversal). <strong>Section 12 (Conclusion)</strong> summarises the achievement: a system for electronic transactions without relying on trust.</p>
+
+<figure>
+  <img src="images/m03-wp-map.svg" alt="Complete map of the Bitcoin whitepaper: problem solved by every section" loading="lazy">
+  <figcaption>
+    <span>Figure 3.5 — How the whitepaper&#x27;s sections interlock into one self-contained protocol specification.</span>
+    <span><a href="images/m03-wp-map.svg" download>SVG</a> · <a href="images/m03-wp-map.png" download>PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout ex">
+<p><strong>Study tip:</strong> Read the original nine-page PDF at least once during Level 1. Every concept in Levels 2 through 9 — cryptography, UTXOs, mining, privacy, SPV, Lightning — traces directly back to one of the sections you just mapped.</p>
+</blockquote>
+
+<div class="worked-check">
+<h4>Worked Check 3.1 — Why the Genesis Block headline matters</h4>
+<p>What two distinct purposes did Satoshi achieve by embedding <em>"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"</em> into Block 0?</p>
+<details>
+<summary>Show worked answer</summary>
+<p>First, a <strong>technical proof of no premine</strong>: because nobody could know the London Times front-page headline before 3 January 2009, the Genesis Block could not have been secretly mined in advance. Second, a <strong>historical and monetary statement</strong>: linking Bitcoin's launch to the fragility of bank bailouts during the Global Financial Crisis.</p>
+</details>
+</div>
+
+<div class="worked-check">
+<h4>Worked Check 3.2 — Full node vs SPV security</h4>
+<p>In Section 8 of the whitepaper, what does an SPV client download instead of full blocks, and what security assumption does it accept that a full node does not?</p>
+<details>
+<summary>Show worked answer</summary>
+<p>An SPV client downloads only the 80-byte <strong>block headers</strong> plus the specific <strong>Merkle branch</strong> proving its transaction sits inside a mined block. Unlike a full node, it does <em>not</em> validate every transaction in every block — so it trusts that the longest Proof-of-Work chain contains only valid transactions, leaving it vulnerable if a majority-hashpower attacker fabricates invalid transactions.</p>
+</details>
+</div>
+
+</article>
+
+<section class="takeaways">
+  <h3>Module 3 Key Takeaways</h3>
+  <ul>
+    <li>Satoshi Nakamoto published the 9-page Bitcoin whitepaper on 31 October 2008 and mined the Genesis Block on 3 January 2009.</li>
+    <li>The Times headline in Block 0 proved no secret premine occurred and framed Bitcoin&#x27;s origin in the 2008 banking crisis.</li>
+    <li>Sections 1–6 establish peer-to-peer transactions, hash-chained timestamps, Proof-of-Work consensus, network rules, and miner incentives.</li>
+    <li>Sections 7–9 introduce Merkle-tree pruning, Simplified Payment Verification (SPV), and multi-input/output value splitting (UTXOs).</li>
+    <li>Sections 10–11 establish pseudonymity via fresh keys and prove mathematically that reversal probability decays exponentially with confirmations.</li>
+  </ul>
+  <p style="font-size:13.5px;color:var(--g1);margin-bottom:0;"><strong>Canonical sources:</strong> Satoshi Nakamoto, Bitcoin: A Peer-to-Peer Electronic Cash System (31 Oct 2008); Bitcoin Core Genesis Block (3 Jan 2009)</p>
+</section>
+
+<nav class="pager" aria-label="Module navigation">
+  <a href="../module-02-problems-bitcoin-solves/index.html"><span>← Previous Module</span>Module 2: The problems Bitcoin was built to solve</a>
+  <a class="next" href="../module-04-what-bitcoin-is-and-is-not/index.html"><span>Next Module →</span>Module 4: What Bitcoin is, and is not</a>
+</nav>
+
+
+<section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General information only.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, <strong>AFSL 247412</strong>, Perth, Western Australia) for education. It is general information only and does not take into account your personal objectives, financial situation, or needs. Consider whether any information is appropriate for you, and seek independent licensed financial, tax, or legal advice before acting on it. Bitcoin is a volatile, non-sovereign digital asset and carries significant market, operational, custody, and regulatory risks. Examples are illustrative, use hypothetical or historical figures, and ignore spreads, brokerage, network fees, and taxes unless stated. Past performance is not a reliable indicator of future performance.</p>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 1: Foundations · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA) · General Information Only</p>
+</footer>
+
+
+</body>
+</html>

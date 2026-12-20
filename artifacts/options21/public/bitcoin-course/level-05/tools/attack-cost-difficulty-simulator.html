@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>51% Attack Cost &amp; Difficulty Retarget Simulator | Level 5 Bitcoin Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="mining-pnl-hashprice-calculator.html">Mining P&amp;L</a>
+    <a href="halving-issuance-explorer.html">Issuance Explorer</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5</a> <span>/</span>
+    <span>51% Attack &amp; Difficulty Simulator</span>
+  </div>
+  <div class="kicker">Interactive Tool 03 · Adversarial Game Theory &amp; Retarget Math</div>
+  <h1>51% Attack Cost &amp; <em>Difficulty Simulator</em></h1>
+  <p class="lede">Quantify the real-world capital, energy, and opportunity cost of mounting a 51% majority attack, and simulate how Bitcoin's 2,016-block difficulty retarget responds to extreme hashrate shocks.</p>
+
+  <h2>Part A: 51% Attack Cost &amp; Incentive Asymmetry</h2>
+  <section class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="aNetEh">Honest Network Hashrate (EH/s)</label><input id="aNetEh" type="number" value="750" min="100" step="25"></div>
+      <div class="field"><label for="aJth">Attacker ASIC Efficiency (J/TH)</label><input id="aJth" type="number" value="15" min="8" max="40" step="0.5"></div>
+      <div class="field"><label for="aCapex">ASIC Hardware Price ($/TH)</label><input id="aCapex" type="number" value="20" min="5" max="80" step="1"></div>
+      <div class="field"><label for="aInfra">Substation / Site Infra ($M per GW)</label><input id="aInfra" type="number" value="800" min="100" max="3000" step="50"></div>
+      <div class="field"><label for="aPower">Electricity Cost ($/kWh)</label><input id="aPower" type="number" value="0.06" min="0.01" max="0.25" step="0.005"></div>
+      <div class="field"><label for="aBtc">BTC Spot Price (USD)</label><input id="aBtc" type="number" value="95000" min="10000" step="5000"></div>
+    </div>
+  </section>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Required Attack Hash</div><div class="kpi-val" id="kAttEh">-</div><div class="kpi-sub" id="kAttGw">-</div></div>
+    <div class="kpi"><div class="kpi-label">Total Hardware + Infra</div><div class="kpi-val" id="kAttCapex">-</div><div class="kpi-sub">Sunk capex at risk of $0 scrap</div></div>
+    <div class="kpi"><div class="kpi-label">Hourly Power Burn</div><div class="kpi-val" id="kAttBurn">-</div><div class="kpi-sub" id="kAttDayBurn">-</div></div>
+    <div class="kpi"><div class="kpi-label">Honest Annual Revenue</div><div class="kpi-val" id="kHonestRev" style="color:#22C55E">-</div><div class="kpi-sub">If same 51% mines honestly</div></div>
+  </div>
+
+  <h2>Part B: 2,016-Block Difficulty Retarget Simulator</h2>
+  <section class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="dCurr">Current Difficulty (Trillions)</label><input id="dCurr" type="number" value="100" min="1" step="5"></div>
+      <div class="field"><label for="dShock">Hashrate Shock (%): <span id="dShockLbl">-30%</span></label>
+        <input id="dShock" type="range" min="-85" max="400" value="-30" step="5">
+      </div>
+    </div>
+  </section>
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Mean Block Interval</div><div class="kpi-val" id="kBlkMin">-</div><div class="kpi-sub">Target is 10.00 min</div></div>
+    <div class="kpi"><div class="kpi-label">2,016-Block Epoch Time</div><div class="kpi-val" id="kEpochDays">-</div><div class="kpi-sub">Target is 14.00 days</div></div>
+    <div class="kpi"><div class="kpi-label">Clamped Adjustment</div><div class="kpi-val" id="kAdjPct">-</div><div class="kpi-sub" id="kClampNote">-</div></div>
+    <div class="kpi"><div class="kpi-label">New Difficulty</div><div class="kpi-val" id="kNewDiff">-</div><div class="kpi-sub">Includes 2015/2016 off-by-one note</div></div>
+  </div>
+  <div class="chart-box">
+    <svg id="diffGauge" viewBox="0 0 860 130" width="860" height="130" aria-label="Difficulty adjustment clamp gauge"></svg>
+  </div>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This interactive tool is for educational and illustrative modelling only and does not constitute personal financial product advice or tax advice. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>.</p>
+</aside>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div><p class="tagline">Level 5 Interactive Tools · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p></footer>
+<script>
+function fmt(n, d=2){ return Number(n).toLocaleString('en-US',{minimumFractionDigits:d, maximumFractionDigits:d}); }
+function updateAttack(){
+  const netEh = +document.getElementById('aNetEh').value || 750;
+  const jth = +document.getElementById('aJth').value || 15;
+  const capexTh = +document.getElementById('aCapex').value || 20;
+  const infraGw = +document.getElementById('aInfra').value || 800;
+  const rate = +document.getElementById('aPower').value || 0.06;
+  const btc = +document.getElementById('aBtc').value || 95000;
+
+  // To exceed existing honest fleet by 51/49 requires ~1.041x honest fleet if adding new hash
+  const attEh = netEh * 1.041;
+  const attTh = attEh * 1e6;
+  const gw = (attTh * jth) / 1e9;
+  const hwCapex = (attTh * capexTh) / 1e9; // $B
+  const siteCapex = (gw * infraGw) / 1e3; // $B
+  const totCapex = hwCapex + siteCapex;
+  const hrBurn = gw * 1e6 * rate; // $/hr
+  const honestAnnual = 0.51 * 52560 * 3.25 * btc / 1e9; // $B
+
+  document.getElementById('kAttEh').textContent = fmt(attEh, 0) + ' EH/s';
+  document.getElementById('kAttGw').textContent = fmt(gw, 2) + ' GW continuous draw';
+  document.getElementById('kAttCapex').textContent = '$' + fmt(totCapex, 2) + 'B';
+  document.getElementById('kAttBurn').textContent = '$' + fmt(hrBurn, 0) + '/hr';
+  document.getElementById('kAttDayBurn').textContent = '$' + fmt(hrBurn * 24 / 1e6, 2) + 'M / day electricity';
+  document.getElementById('kHonestRev').textContent = '$' + fmt(honestAnnual, 2) + 'B / yr';
+}
+
+function updateDiff(){
+  const dCurr = +document.getElementById('dCurr').value || 100;
+  const shock = +document.getElementById('dShock').value;
+  document.getElementById('dShockLbl').textContent = (shock >= 0 ? '+' : '') + shock + '%';
+  const mult = Math.max(0.05, 1 + shock / 100);
+  const blkMin = 10 / mult;
+  const epochDays = (2016 * blkMin) / 1440;
+  const rawRatio = 14 / epochDays;
+  const clamped = Math.min(4.0, Math.max(0.25, rawRatio));
+  const pct = (clamped - 1) * 100;
+  const newDiff = dCurr * clamped;
+
+  document.getElementById('kBlkMin').textContent = fmt(blkMin, 2) + ' min';
+  document.getElementById('kEpochDays').textContent = fmt(epochDays, 2) + ' days';
+  document.getElementById('kAdjPct').textContent = (pct >= 0 ? '+' : '') + fmt(pct, 2) + '%';
+  document.getElementById('kAdjPct').style.color = pct >= 0 ? '#FBBF24' : '#22C55E';
+  document.getElementById('kClampNote').textContent = rawRatio > 4 ? 'HIT 4.0x (+300%) UPPER CLAMP!' : (rawRatio < 0.25 ? 'HIT 0.25x (-75%) FLOOR CLAMP!' : 'Within [0.25x, 4.0x] normal bounds');
+  document.getElementById('kNewDiff').textContent = fmt(newDiff, 2) + ' T';
+
+  // Gauge SVG from 0.25x to 4.0x (log scale)
+  const pos = (Math.log2(clamped) - (-2)) / 4; // 0..1
+  const x = 60 + pos * 740;
+  document.getElementById('diffGauge').innerHTML =
+    '<text x="60" y="24" font-family="JetBrains Mono,monospace" font-size="12" fill="#22D3EE">PROTOCOL CLAMP GAUGE (LOG2 SCALE: 0.25x TO 4.0x)</text>' +
+    '<rect x="60" y="48" width="740" height="22" rx="11" fill="#161B27" stroke="#2A3045" stroke-width="2"/>' +
+    '<line x1="430" y1="40" x2="430" y2="78" stroke="#8892A4" stroke-dasharray="4,3"/>' +
+    '<circle cx="' + x.toFixed(1) + '" cy="59" r="12" fill="#F59E0B" stroke="#0D0F14" stroke-width="3"/>' +
+    '<text x="60" y="102" font-family="JetBrains Mono,monospace" font-size="12" fill="#22C55E">0.25x (-75%)</text>' +
+    '<text x="430" y="102" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#BCC5D6">1.0x (0%)</text>' +
+    '<text x="800" y="102" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="12" fill="#EF4444">4.0x (+300%)</text>';
+}
+
+['aNetEh','aJth','aCapex','aInfra','aPower','aBtc'].forEach(id => document.getElementById(id).addEventListener('input', updateAttack));
+['dCurr','dShock'].forEach(id => document.getElementById(id).addEventListener('input', updateDiff));
+updateAttack(); updateDiff();
+</script>
+</body>
+</html>

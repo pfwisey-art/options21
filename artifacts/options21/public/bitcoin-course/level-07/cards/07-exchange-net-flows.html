@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card 07: Exchange Net Flows & Balances | Level 7 Topic Cards · Options21</title>
+<meta name="description" content="Net BTC moving onto or off tracked centralised exchanges to gauge immediate sell-side liquidity vs self-custody.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="index.html">All 12 Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 07</span>
+  </div>
+  <div class="kicker">10-Point Topic Card 07 of 12 · Category: Flows</div>
+  <h1><em>Exchange Net Flows & Balances</em></h1>
+  <p class="lede">Net BTC moving onto or off tracked centralised exchanges to gauge immediate sell-side liquidity vs self-custody.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Flows</span>
+    <span>Australia + US Regulatory Contrast</span>
+    <span>Practice Exercise Included</span>
+  </div>
+
+  <div class="tp-grid">
+    <article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">1</span><h3>What It Is in One Sentence</h3></div>
+      <p>Exchange Net Flow equals total BTC deposited into tracked exchange wallet clusters minus total BTC withdrawn (Inflows − Outflows), while Exchange Balance tracks the cumulative reserve held on exchanges.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">2</span><h3>Why It Exists</h3></div>
+      <p>Coins sitting in cold self-custody cannot be market-sold instantaneously, whereas coins deposited onto an exchange order book represent potential immediate sell-side supply (or derivatives collateral).</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">3</span><h3>How It Works Mechanically End to End</h3></div>
+      <p>Analytics firms seed-tag known exchange deposit and hot-wallet addresses via test transactions, expand those clusters via CIOH deposit sweeps and cold-vault transfers, and then sum external transactions entering vs leaving each exchange cluster while excluding internal hot-to-cold shuffles.</p>
+    </article><article class="tp-point tp-ex">
+      <div class="tp-head"><span class="tp-idx">4</span><h3>Worked Example with Realistic Historical Bitcoin Cycle Numbers</h3></div>
+      <p>During the March 2020 crash, exchanges experienced massive positive net inflows (+70,000+ BTC in days) as panicked holders rushed to sell. Following the November 2022 FTX collapse, users withdrew over 200,000 BTC in a single month (deeply negative net flows), accelerating a multi-year structural decline in tracked exchange balances from ~3.1M BTC (2020) toward ~2.2M–2.4M BTC (2024–2025).</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">5</span><h3>Costs, Fees & Friction</h3></div>
+      <p>Basic charts free on CryptoQuant and Checkonchain; real-time entity-adjusted exchange-flow APIs require paid CryptoQuant or Glassnode plans (~US$39–$799/mo). Difficult to reproduce accurately from a solo home node without maintaining an ongoing exchange-labelling database.</p>
+    </article><article class="tp-point tp-warn">
+      <div class="tp-head"><span class="tp-idx">6</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+      <p>High failure rate if read naively: (1) An exchange creating a brand-new untagged cold wallet causes a fake 50,000+ BTC 'outflow' spike; (2) Moving BTC from Coinbase Exchange to Coinbase ETF Custody looks like an exchange outflow even though coins stayed in institutional custody; (3) Users deposit BTC to post margin for leveraged LONGS, not to sell spot! Recovery: use 30-day rolling net flows and cross-check ETF custody reserves.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">7</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+      <p>Exchange clusters are the primary choke point for KYC/AML chain surveillance globally. Depositing or withdrawing directly from KYC exchanges permanently links your on-chain cluster to your verified legal identity.</p>
+    </article><article class="tp-point tp-au">
+      <div class="tp-head"><span class="tp-idx">8</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+      <p>In Australia, exchanges (Independent Reserve, CoinSpot, Swyftx, Kraken AU) are regulated by AUSTRAC as Digital Currency Exchanges (DCEs) under the AML/CTF Act and Travel Rule reforms, and are moving into ASIC's digital asset licensing framework. US contrast: US exchanges operate as FinCEN MSBs plus state MTLs/BitLicense and face SEC/CFTC oversight.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">9</span><h3>When to Use and When Not To</h3></div>
+      <p>Use sustained multi-month negative net flows (confirmed across multiple exchanges) as a background structural tailwind, and sudden multi-day inflows paired with high funding as a tactical caution flag. Do NOT buy or sell based on single-day exchange-outflow tweets.</p>
+    </article><article class="tp-point tp-lab">
+      <div class="tp-head"><span class="tp-idx">10</span><h3>Required Practice Exercise</h3></div>
+      <p>Test shifting 'Exchange Net Flow' in Tool 01 from −45,000 BTC/30d (supply squeeze) to +35,000 BTC/30d (overhang) and note its calibrated weight inside the 10-metric composite score.</p>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a href="06-lth-sth-supply-155d.html"><small>← Previous</small><strong>Card 06: LTH / STH Supply & 155-Day Cohort</strong></a>
+    <a class="next" href="08-puell-multiple-hash-ribbons.html"><small>Next →</small><strong>Card 08: Puell Multiple & Hash Ribbons</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · 10-Point Topic Cards · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

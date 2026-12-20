@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="580" rx="14" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="1098" height="578" rx="14" fill="none" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1100" height="6" rx="3" fill="url(#goldGrad)"/>
+  <text x="36" y="46" fill="#F0F2F8" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600">Lightning Node Channel Topology &amp; Routing Proof</text>
+  <text x="36" y="72" fill="#8892A4" font-family="Arial, Helvetica, sans-serif" font-size="14">Balanced liquidity across ≥3 channels enables both sending, receiving, and earning a verified routing receipt</text>
+  <text x="1064" y="44" text-anchor="end" fill="#F59E0B" font-family="'Courier New', monospace" font-size="12" font-weight="700">OPTIONS21 · BITCOIN CAPSTONE</text>
+  <line x1="36" y1="86" x2="1064" y2="86" stroke="#2A3045" stroke-width="1"/>
+  
+  <!-- Center Node -->
+  <circle cx="550" cy="295" r="78" fill="#1C2235" stroke="#F59E0B" stroke-width="3"/>
+  <text x="550" y="282" text-anchor="middle" fill="#FBBF24" font-family="'Courier New', monospace" font-size="12" font-weight="700">YOUR NODE</text>
+  <text x="550" y="306" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">LND / CLN</text>
+  <text x="550" y="328" text-anchor="middle" fill="#22D3EE" font-family="'Courier New', monospace" font-size="11">Tor + Clearnet</text>
+
+  <!-- Peer 1 (Left) -->
+  <rect x="52" y="136" width="230" height="118" rx="10" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+  <text x="167" y="164" text-anchor="middle" fill="#22D3EE" font-family="'Courier New', monospace" font-size="12" font-weight="700">CHANNEL 1 · OUTBOUND</text>
+  <text x="167" y="188" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="15" font-weight="700">Well-Connected Routing Peer</text>
+  <rect x="74" y="204" width="186" height="14" rx="7" fill="#0D0F14" stroke="#2A3045"/>
+  <rect x="74" y="204" width="130" height="14" rx="7" fill="#F59E0B"/>
+  <text x="167" y="236" text-anchor="middle" fill="#BCC5D6" font-family="'Courier New', monospace" font-size="11">Local 70% | Remote 30%</text>
+
+  <!-- Peer 2 (Bottom Left) -->
+  <rect x="52" y="336" width="230" height="118" rx="10" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+  <text x="167" y="364" text-anchor="middle" fill="#22C55E" font-family="'Courier New', monospace" font-size="12" font-weight="700">CHANNEL 2 · BALANCED</text>
+  <text x="167" y="388" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="15" font-weight="700">Liquidity Swap / Pool Peer</text>
+  <rect x="74" y="404" width="186" height="14" rx="7" fill="#0D0F14" stroke="#2A3045"/>
+  <rect x="74" y="404" width="93" height="14" rx="7" fill="#22C55E"/>
+  <text x="167" y="436" text-anchor="middle" fill="#BCC5D6" font-family="'Courier New', monospace" font-size="11">Local 50% | Remote 50%</text>
+
+  <!-- Peer 3 (Right) -->
+  <rect x="818" y="236" width="230" height="118" rx="10" fill="#161B27" stroke="#A78BFA" stroke-width="2"/>
+  <text x="933" y="264" text-anchor="middle" fill="#A78BFA" font-family="'Courier New', monospace" font-size="12" font-weight="700">CHANNEL 3 · INBOUND</text>
+  <text x="933" y="288" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="15" font-weight="700">LSP / Merchant / Peer Node</text>
+  <rect x="840" y="304" width="186" height="14" rx="7" fill="#0D0F14" stroke="#2A3045"/>
+  <rect x="840" y="304" width="56" height="14" rx="7" fill="#A78BFA"/>
+  <text x="933" y="336" text-anchor="middle" fill="#BCC5D6" font-family="'Courier New', monospace" font-size="11">Local 30% | Remote 70%</text>
+
+  <!-- Channel Lines -->
+  <line x1="282" y1="195" x2="478" y2="268" stroke="#22D3EE" stroke-width="3" marker-end="url(#arrTeal)"/>
+  <line x1="282" y1="395" x2="478" y2="322" stroke="#22C55E" stroke-width="3" marker-end="url(#arrGreen)"/>
+  <line x1="628" y1="295" x2="812" y2="295" stroke="#F59E0B" stroke-width="3" marker-end="url(#arrGold)"/>
+
+  <!-- Routing Proof Banner -->
+  <rect x="310" y="458" width="480" height="72" rx="10" fill="#161B27" stroke="#F59E0B" stroke-width="1.5"/>
+  <text x="550" y="484" text-anchor="middle" fill="#FBBF24" font-family="'Courier New', monospace" font-size="12" font-weight="700">CAPSTONE ROUTING VERIFICATION</text>
+  <text x="550" y="508" text-anchor="middle" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="13">HTLC forwarded Peer A → Your Node → Peer C · Fee earned (ppm) logged in fwdinghistory</text>
+
+  <text x="36" y="564" fill="#64748B" font-family="'Courier New', monospace" font-size="11">Options21 Bitcoin Course · Section 12 Capstone &amp; Resources · General Information Only (AFSL 247412)</text>
+</svg>

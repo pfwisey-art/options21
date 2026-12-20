@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 02: Spot-Futures Basis &amp; Reverse Basis — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Contango, backwardation, CME front-month roll yield, institutional cash-and-carry, and basis signals.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 02</span>
+  </div>
+  <div class="kicker">Level 10 · Module 02 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 02: <em>Spot-Futures Basis &amp; Reverse Basis</em></h1>
+  <p class="lede">Contango, backwardation, CME front-month roll yield, institutional cash-and-carry, and basis signals.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 02 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 02: Spot-Futures Basis &amp; Reverse Basis</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 02 Video Transcript</summary>
+      <p>Module Two: Spot-Futures Basis and Reverse Basis. On the CME, dated Bitcoin futures rarely trade at the exact spot price. Institutional desks exploit bull contango through cash-and-carry arbitrage: buying spot Bitcoin or IBIT while shorting CME futures to lock in an annualised yield that converges to zero at expiry. Watch the three-month annualised basis relative to US Treasury yields: when basis compresses below four to five percent, carry funds unwind; when the curve flips into negative backwardation, forced de-risking is usually nearing exhaustion.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Calculate annualised spot-futures basis in contango and backwardation and benchmark it against the US SOFR risk-free rate.</li>
+      <li>Construct an institutional cash-and-carry arbitrage (long spot/IBIT, short CME futures) and model real-world net yield after margin drag, fees, and variation-margin buffers.</li>
+      <li>Explain CME last-Friday roll mechanics and why long-only futures ETFs suffer structural contango drag relative to spot.</li>
+      <li>Use CME 3-month basis compression and backwardation flips as institutional regime indicators.</li>
+    </ul>
+  </div>
+
+  <h2>1. Contango, Backwardation &amp; the Basis Formula</h2>
+  <p>A dated Bitcoin futures contract obligates settlement at a fixed future date (such as the last Friday of the month on CME). The difference between the futures price <code>F</code> and the spot price <code>S</code> is the <strong>basis</strong>. To compare contracts across 30-day, 90-day, and 180-day maturities, desks express basis as an annualised percentage:</p>
+  <pre><code>Annualised Basis (%) = ((F - S) / S) × (365 / Days_to_Expiry) × 100</code></pre>
+  <p>In traditional commodities, futures curves reflect storage costs and interest rates. Bitcoin has near-zero physical storage cost, so in an equilibrium market CME futures would trade roughly at the US dollar risk-free rate (SOFR, ~4.0–5.0%). In practice, Bitcoin's futures curve is dominated by <strong>directional leverage demand</strong>. During bull expansions, leveraged funds bid futures sharply above spot, driving the curve into steep <strong>contango</strong> (+10% to +20% annualised). During panics or heavy miner/institutional hedging, futures fall below spot into <strong>backwardation</strong> (reverse basis, &lt;0%).</p>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="CME Bitcoin Futures Term Structure comparing bull contango, SOFR risk-free carry, and stress backwardation.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> CME Bitcoin Futures Term Structure comparing bull contango, SOFR risk-free carry, and stress backwardation.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Institutional Cash-and-Carry Arbitrage Mechanics</h2>
+  <p>Whenever CME 3-month annualised basis trades well above US Treasury yields (for example, +12% vs 4.5% SOFR), multi-strategy hedge funds deploy <strong>cash-and-carry arbitrage</strong>: simultaneously buying spot Bitcoin (or spot ETF shares like IBIT) and shorting an equal notional of CME futures. Because the two legs carry opposite deltas (+100 BTC and −100 BTC), the book is direction-neutral at entry. At expiry, CME futures settle mathematically to the BRRNY spot index, forcing basis to $0 and locking in the initial spread.</p>
+  <p>However, textbook calculations overstate real-world profit. CME requires ~28–35% initial margin on short Bitcoin futures, and prime brokers charge financing or haircut collateral. Worse, if Bitcoin rallies +35% mid-quarter, the short CME leg owes immediate daily cash <strong>variation margin</strong> even though the spot leg is up an identical amount. Desks therefore hold a 25–40% T-bill cash buffer. After deducting margin capital drag (~2.4%) and execution/roll friction (~0.95%), a +12.17% gross basis typically nets ~8.8% annualised — still an attractive +430 bps spread over T-bills.</p>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Institutional Cash-and-Carry Architecture and Net Yield Waterfall showing margin drag and variation-margin buffer.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Institutional Cash-and-Carry Architecture and Net Yield Waterfall showing margin drag and variation-margin buffer.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. CME Monthly Roll Yield &amp; Calendar Spreads</h2>
+  <p>CME monthly contracts expire on the last Friday of each month at 16:00 London time. Long-only futures funds (such as futures-based ETFs like BITO and systematic CTAs) cannot let contracts expire into cash; they must systematically sell the expiring front-month (M1) and buy the next month (M2) during the <code>T-4</code> to <code>T-1</code> roll window. In a +12% contango regime, paying that M2−M1 spread twelve times per year inflicts an <strong>8–11% annual roll drag</strong> against spot Bitcoin.</p>
+  <p>Cash-and-carry desks sit on the opposite side of that flow. By using CME's native Globex calendar spread book (buying back M1 / selling M2 in a single atomic spread order), short hedgers capture the roll premium paid by long-only funds, often adding +80 to +150 bps of incremental annual yield.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="CME Last-Friday Roll Window comparing structural roll drag on long-only futures funds vs carry short rollers.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> CME Last-Friday Roll Window comparing structural roll drag on long-only futures funds vs carry short rollers.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Reading Basis Compression as a Market Regime Signal</h2>
+  <p>Even if you never trade a basis spread yourself, watching the 3-month annualised CME basis is one of the cleanest institutional positioning gauges in Bitcoin:</p>
+  <ul>
+    <li><strong>&gt; +18% Annualised:</strong> Overheated leverage. Cash-and-carry capital floods in, selling futures and capping upside until a sharp liquidation flush resets the curve.</li>
+    <li><strong>+7% to +15% Annualised:</strong> Healthy institutional bull expansion — strong enough to confirm demand without choking spot momentum.</li>
+    <li><strong>+2% to +6% Annualised (Compression):</strong> Basis drops to or below SOFR. Hedge funds begin unwinding cash-and-carry trades (selling IBIT/spot and buying back CME shorts), which can create perplexing red ETF flow prints even when long-term holders are not selling.</li>
+    <li><strong>&lt; 0% (Backwardation):</strong> Institutional stress or forced de-risking. Historically coincides with major medium-term capitulation lows once spot absorption appears.</li>
+  </ul>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="3-Month Annualised CME Basis Regime Matrix and tactical desk interpretation.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> 3-Month Annualised CME Basis Regime Matrix and tactical desk interpretation.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> Spot BTC is $95,000 and the 90-day CME futures contract trades at $96,050 while US 3-month T-bills yield 4.60%. Calculate the annualised basis and explain what institutional basis desks are likely doing.</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>Annualised basis = ((96,050 - 95,000) / 95,000) × (365 / 90) × 100 = 4.48% gross. Once margin capital drag and execution fees (~1.0%–2.5%) are deducted, net carry (~2.0%–3.5%) is BELOW the 4.60% risk-free T-bill yield. Institutional cash-and-carry desks will actively UNWIND positions (selling IBIT/spot and buying back CME shorts), causing negative daily ETF flow headlines that represent carry unwinds rather than structural bearish conviction.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-01-institutional-order-book/lesson.html"><small>← Previous Module</small>Module 01: The Institutional Order Book</a>
+    <a class="next" href="../module-03-perpetual-funding-blowups/lesson.html"><small>Next Module →</small>Module 03: Perpetual Funding &amp; Delta-Neutral Blow-Ups</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

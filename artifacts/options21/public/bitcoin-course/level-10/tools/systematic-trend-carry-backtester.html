@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Systematic Trend, Vol-Targeting & Carry Simulator — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Bitcoin systematic backtester with fee, slippage, and funding drag sliders.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="market-structure-regime-desk.html">Regime Desk</a>
+    <a href="options-vol-surface-gex-lab.html">Vol &amp; GEX Lab</a>
+    <a href="systematic-trend-carry-backtester.html">Quant Sim</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs"><a href="../../index.html">Bitcoin Course</a> <span>/</span> <a href="../index.html">Level 10</a> <span>/</span> <span>Tool 03: Systematic Trend + Carry Simulator</span></div>
+  <div class="kicker">Interactive Quant Tool · Tool 3 of 3</div>
+  <h1>Systematic <em>Trend, Vol-Targeting &amp; Carry Simulator</em></h1>
+  <p class="lede">Stress-test a multi-regime 4-year Bitcoin cycle (bull expansion → bear crash → sideways chop → ETF breakout) under realistic maker/taker fees, weekend slippage, perpetual funding drag, and no-trade rebalance buffers.</p>
+
+  <div class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="targetVol">Target Annualised Volatility <span class="range-val" id="qVol">22%</span></label><input id="targetVol" type="range" min="10" max="50" step="2" value="22"></div>
+      <div class="field"><label for="carryPct">CME Basis / T-Bill Carry Sleeve <span class="range-val" id="qCarry">30%</span></label><input id="carryPct" type="range" min="0" max="60" step="5" value="30"></div>
+      <div class="field"><label for="feeBps">Execution Fee (per side) <span class="range-val" id="qFee">4 bps</span></label><input id="feeBps" type="range" min="0" max="25" step="1" value="4"></div>
+      <div class="field"><label for="slipBps">Slippage &amp; Weekend Impact <span class="range-val" id="qSlip">5 bps</span></label><input id="slipBps" type="range" min="0" max="30" step="1" value="5"></div>
+      <div class="field"><label for="fundDrag">Annual Perp Funding Drag <span class="range-val" id="qFund">4.0%</span></label><input id="fundDrag" type="range" min="0" max="25" step="1" value="4"></div>
+      <div class="field"><label for="ntBuffer">No-Trade Rebalance Buffer <span class="range-val" id="qBuf">±5%</span></label><input id="ntBuffer" type="range" min="0" max="15" step="1" value="5"></div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Net Strategy CAGR</div><div class="kpi-val" id="sNetCagr">—</div><div class="kpi-sub" id="sGrossCagr">Gross: —</div></div>
+    <div class="kpi"><div class="kpi-label">Annual Friction Drag</div><div class="kpi-val" id="sDrag">—</div><div class="kpi-sub" id="sTurn">Turnover: —</div></div>
+    <div class="kpi"><div class="kpi-label">Net Sharpe Ratio</div><div class="kpi-val" id="sSharpe">—</div><div class="kpi-sub" id="sBhSharpe">Buy &amp; Hold: —</div></div>
+    <div class="kpi"><div class="kpi-label">Max Drawdown</div><div class="kpi-val" id="sMaxDd">—</div><div class="kpi-sub" id="sBhDd">Buy &amp; Hold: —</div></div>
+  </div>
+
+  <div class="chart-box"><svg id="simSvg" viewBox="0 0 900 320" width="900" height="320" aria-label="Equity curve comparison"></svg></div>
+
+  <blockquote class="callout key">
+    <p><strong>Quant Insight:</strong> Slide <em>Execution Fee</em> to 10 bps, <em>Slippage</em> to 15 bps, <em>Perp Funding Drag</em> to 15%, and <em>No-Trade Buffer</em> to 0% to watch how a profitable gross backtest collapses in live execution — then raise the No-Trade Buffer to ±6% and cut funding drag to 0% (spot/CME routing) to see why institutional execution engineering dominates signal tweaking.</p>
+  </blockquote>
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Seek independent licensed financial, tax, and legal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+<script>
+var BTC_M = [0.14,0.19,0.11,-0.05,0.18,0.22,-0.08,0.15,0.12,-0.04,0.09,-0.11,-0.16,-0.14,0.06,-0.22,-0.19,-0.12,0.08,-0.15,-0.09,0.04,-0.13,0.03,0.09,-0.04,0.06,-0.05,0.04,-0.03,0.05,-0.04,0.07,0.11,-0.02,0.08,0.15,0.18,0.09,-0.06,0.14,0.11,-0.05,0.12,0.16,-0.04,0.10,0.08];
+var VOL_M = [0.55,0.62,0.58,0.52,0.64,0.72,0.68,0.60,0.56,0.50,0.54,0.65,0.76,0.82,0.70,0.88,0.92,0.84,0.68,0.78,0.72,0.58,0.74,0.55,0.44,0.40,0.38,0.36,0.34,0.32,0.35,0.33,0.38,0.46,0.42,0.45,0.52,0.60,0.55,0.48,0.54,0.52,0.46,0.50,0.58,0.52,0.48,0.46];
+
+function runSim() {
+  var tVol = parseFloat(document.getElementById('targetVol').value) / 100;
+  var carryW = parseFloat(document.getElementById('carryPct').value) / 100;
+  var feeBps = parseFloat(document.getElementById('feeBps').value);
+  var slipBps = parseFloat(document.getElementById('slipBps').value);
+  var fundDrag = parseFloat(document.getElementById('fundDrag').value) / 100;
+  var buf = parseFloat(document.getElementById('ntBuffer').value) / 100;
+
+  document.getElementById('qVol').textContent = Math.round(tVol*100) + '%';
+  document.getElementById('qCarry').textContent = Math.round(carryW*100) + '%';
+  document.getElementById('qFee').textContent = feeBps + ' bps';
+  document.getElementById('qSlip').textContent = slipBps + ' bps';
+  document.getElementById('qFund').textContent = (fundDrag*100).toFixed(1) + '%';
+  document.getElementById('qBuf').textContent = '±' + Math.round(buf*100) + '%';
+
+  var bh = [100], gr = [100], nt = [100], prevW = 0, totalTurn = 0, bhRets = [], ntRets = [];
+  for (var i = 0; i < BTC_M.length; i++) {
+    var r = BTC_M[i];
+    bhRets.push(r);
+    bh.push(bh[bh.length-1] * (1 + r));
+    var mom3 = i >= 2 ? (BTC_M[i-1] + BTC_M[i-2]) : 0.1;
+    var sig = mom3 > -0.02 ? 1.0 : 0.0;
+    var rawW = Math.min(1.0 - carryW * 0.5, sig * (tVol / VOL_M[i]));
+    var w = prevW, deltaW = 0;
+    if (Math.abs(rawW - prevW) >= buf || (rawW === 0 && prevW > 0)) { deltaW = Math.abs(rawW - prevW); w = rawW; }
+    prevW = w;
+    var monthTurn = deltaW * (buf === 0 ? 12 : Math.max(2, 9 - buf * 45));
+    totalTurn += monthTurn;
+    var carryRet = carryW * (0.088 / 12) + Math.max(0, 1 - w - carryW) * (0.045 / 12);
+    var grossR = w * r + carryRet;
+    var costR = monthTurn * ((feeBps + slipBps) / 10000) + w * (fundDrag / 12);
+    var netR = grossR - costR;
+    ntRets.push(netR);
+    gr.push(gr[gr.length-1] * (1 + grossR));
+    nt.push(nt[nt.length-1] * (1 + netR));
+  }
+  var cagr = function(arr){ return (Math.pow(arr[arr.length-1] / 100, 1/4) - 1) * 100; };
+  var maxDd = function(arr){ var pk = arr[0], mdd = 0; arr.forEach(function(v){ if(v>pk) pk=v; var dd=(v-pk)/pk; if(dd<mdd) mdd=dd; }); return mdd*100; };
+  var sharpe = function(rets){ var m = rets.reduce(function(a,b){return a+b;},0)/rets.length; var sd = Math.sqrt(rets.reduce(function(a,b){return a+(b-m)*(b-m);},0)/rets.length)||0.001; return (m*12-0.045)/(sd*Math.sqrt(12)); };
+
+  var gC = cagr(gr), nC = cagr(nt);
+  document.getElementById('sNetCagr').textContent = (nC>=0?'+':'') + nC.toFixed(1) + '%';
+  document.getElementById('sGrossCagr').textContent = 'Gross: ' + (gC>=0?'+':'') + gC.toFixed(1) + '%';
+  document.getElementById('sDrag').textContent = '-' + Math.max(0, gC - nC).toFixed(1) + '%/yr';
+  document.getElementById('sTurn').textContent = 'Annual Turnover: ' + (totalTurn/4).toFixed(1) + 'x';
+  document.getElementById('sSharpe').textContent = sharpe(ntRets).toFixed(2);
+  document.getElementById('sBhSharpe').textContent = 'Buy & Hold: ' + sharpe(bhRets).toFixed(2);
+  document.getElementById('sMaxDd').textContent = maxDd(nt).toFixed(1) + '%';
+  document.getElementById('sBhDd').textContent = 'Buy & Hold: ' + maxDd(bh).toFixed(1) + '%';
+
+  var allV = bh.concat(gr, nt);
+  var maxV = Math.max.apply(null, allV) * 1.08, minV = Math.min.apply(null, allV) * 0.90;
+  var toPts = function(arr){ return arr.map(function(v,i){ return (65+(i/(arr.length-1))*805).toFixed(1)+','+(275-((v-minV)/(maxV-minV))*220).toFixed(1); }).join(' '); };
+
+  document.getElementById('simSvg').innerHTML =
+    '<rect width="900" height="320" rx="8" fill="#0B0E16"/>' +
+    '<text x="40" y="28" fill="#FBBF24" font-family="monospace" font-size="12" font-weight="bold">4-YEAR CYCLE EQUITY CURVE (BASE 100): BUY &amp; HOLD vs GROSS vs NET SYSTEMATIC</text>' +
+    '<line x1="65" y1="275" x2="870" y2="275" stroke="#8892A4"/><line x1="65" y1="50" x2="65" y2="275" stroke="#8892A4"/>' +
+    '<polyline fill="none" stroke="#8892A4" stroke-width="2" stroke-dasharray="4 3" points="' + toPts(bh) + '"/>' +
+    '<polyline fill="none" stroke="#22D3EE" stroke-width="2.4" points="' + toPts(gr) + '"/>' +
+    '<polyline fill="none" stroke="#22C55E" stroke-width="3.2" points="' + toPts(nt) + '"/>' +
+    '<text x="80" y="302" fill="#8892A4" font-family="monospace" font-size="11">--- Buy &amp; Hold ($' + Math.round(bh[bh.length-1]) + ')</text>' +
+    '<text x="340" y="302" fill="#22D3EE" font-family="monospace" font-size="11">━━ Gross Systematic ($' + Math.round(gr[gr.length-1]) + ')</text>' +
+    '<text x="615" y="302" fill="#22C55E" font-family="monospace" font-size="11" font-weight="bold">━━ Net After Friction ($' + Math.round(nt[nt.length-1]) + ')</text>';
+}
+document.addEventListener('DOMContentLoaded', function() {
+  ['targetVol','carryPct','feeBps','slipBps','fundDrag','ntBuffer'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', runSim);
+  });
+  runSim();
+});
+</script>
+</body></html>

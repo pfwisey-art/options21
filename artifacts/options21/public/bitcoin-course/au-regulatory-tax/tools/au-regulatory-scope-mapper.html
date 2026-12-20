@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AU Regulatory Scope & Advice Mapper | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Australian Bitcoin regulatory scope diagnostic across AUSTRAC, ASIC, ATO, Treasury, and AFCA.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230D0F14%22/%3E%3Crect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 rx=%2212%22 fill=%22none%22 stroke=%22%23F59E0B%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%23F59E0B%22 text-anchor=%22middle%22%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">AU Overview</a>
+    <a href="../index.html#modules">7 Modules</a>
+    <a href="../index.html#tools">3 AU Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<div class="compliance-banner">
+  <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</strong> · Educational diagnostic / estimate only — <strong>not</strong> personal financial, legal, or tax advice. Verify current <strong>ATO, AUSTRAC, ASIC &amp; Treasury</strong> guidance.
+</div>
+<main>
+  <div class="crumbs"><a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span> <a href="../index.html">AU Regulatory, Tax &amp; Compliance</a> <span>/</span> <span>AU Regulatory Scope &amp; Advice Mapper</span></div>
+  <div class="kicker">Interactive Australian Compliance Diagnostic · AUSTRAC · ASIC · ATO · AFCA</div>
+  <h1>AU Regulatory Scope &amp; <em>Advice Diagnostic</em></h1>
+  <p class="lede">Select your Australian Bitcoin role and specific activities to map your exact AUSTRAC, ASIC (INFO 225 / INFO 269 / AFSL), ATO, and AFCA touchpoints—including a live Factual vs General vs Personal Advice classification.</p>
+  <div class="tool-panel">
+    <h3 style="margin-top:0">1. Select Primary Australian Role</h3>
+    <div class="field"><label for="roleSelect">Role Profile</label><select id="roleSelect"><option value="investor">Everyday Australian Spot Bitcoin Investor</option><option value="trader">Active / High-Frequency Bitcoin Trader</option><option value="smsf">SMSF Trustee Investing in Bitcoin</option><option value="merchant">Australian Merchant Accepting Bitcoin</option><option value="educator">Bitcoin Educator / Content Creator / Finfluencer</option><option value="vasp">DCE / VASP / Custodial Exchange Operator</option></select></div>
+    <h3>2. Toggle Specific Activities (Customise Your Diagnostic)</h3>
+    <div class="tool-grid" id="actGrid">
+      <label class="quiz-opt"><input type="checkbox" id="a_spot" checked><span>Buy / sell spot BTC via AU exchange</span></label>
+      <label class="quiz-opt"><input type="checkbox" id="a_self" checked><span>Hold BTC in self-custody hardware wallet</span></label>
+      <label class="quiz-opt"><input type="checkbox" id="a_etf"><span>Trade ASX/Cboe Spot BTC ETF or CFDs/Options</span></label>
+      <label class="quiz-opt"><input type="checkbox" id="a_rec"><span>Recommend specific ETFs/CFDs/brokers publicly</span></label>
+      <label class="quiz-opt"><input type="checkbox" id="a_pers"><span>Tailor recommendations to a person's individual finances</span></label>
+      <label class="quiz-opt"><input type="checkbox" id="a_cust"><span>Hold or exchange Bitcoin on behalf of third-party clients</span></label>
+    </div>
+  </div>
+  <div class="tool-panel" id="diagOutput"></div>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var roleEl = document.getElementById("roleSelect");
+  var acts = { spot: document.getElementById("a_spot"), self: document.getElementById("a_self"), etf: document.getElementById("a_etf"), rec: document.getElementById("a_rec"), pers: document.getElementById("a_pers"), cust: document.getElementById("a_cust") };
+  var out = document.getElementById("diagOutput");
+  var PRESETS = {
+    investor: { spot: true, self: true, etf: false, rec: false, pers: false, cust: false },
+    trader:   { spot: true, self: false, etf: true, rec: false, pers: false, cust: false },
+    smsf:     { spot: true, self: true, etf: true, rec: false, pers: false, cust: false },
+    merchant: { spot: true, self: true, etf: false, rec: false, pers: false, cust: false },
+    educator: { spot: false, self: true, etf: false, rec: true, pers: false, cust: false },
+    vasp:     { spot: true, self: false, etf: false, rec: false, pers: false, cust: true }
+  };
+  function render() {
+    var r = roleEl.value;
+    var f = { spot: acts.spot.checked, self: acts.self.checked, etf: acts.etf.checked, rec: acts.rec.checked, pers: acts.pers.checked, cust: acts.cust.checked };
+    var adviceBadge = "Factual Information / Personal Use Only", advicePill = "green", adviceNote = "No financial product advice is being provided to others. Standard Australian Consumer Law (no misleading conduct) still applies.";
+    if (f.pers) {
+      adviceBadge = "PERSONAL FINANCIAL ADVICE (AFSL + SOA + Best Interests Duty)"; advicePill = "red";
+      adviceNote = "Considering an individual's personal objectives, financial situation, or needs regarding a financial product triggers Personal Advice rules under s766B & s961B. Requires Personal Advice AFSL authorisation—strictly unlawful without licensing (s911A).";
+    } else if (f.rec || r === "educator") {
+      if (f.rec) {
+        adviceBadge = "GENERAL FINANCIAL ADVICE / INFO 269 TRIGGER (AFSL + GAW)"; advicePill = "gold";
+        adviceNote = "Recommending regulated financial products (Bitcoin ETFs, CFDs, options) or earning broker affiliate commissions triggers AFSL licensing, Financial Services Guide (FSG), and s949A General Advice Warning. Under ASIC INFO 269, Not Financial Advice disclaimers provide zero legal defence.";
+      } else {
+        adviceBadge = "Purely Factual Bitcoin Education (INFO 269 Safe Zone)"; advicePill = "teal";
+        adviceNote = "Explaining Bitcoin protocol mechanics, published ATO/AUSTRAC guidance, or hypothetical maths without recommending specific financial products or taking broker kickbacks stays outside AFSL advice triggers—keep all claims accurate under ACL.";
+      }
+    }
+    var austrac = (f.cust || r === "vasp") ? "<strong>DIRECT REGULATED ENTITY:</strong> Mandatory AUSTRAC enrolment, DCE / VASP registration, AML/CTF Program, KYC/CDD, Travel Rule, SMRs (24h/3bd), TTRs (A$10k cash), and 7-year record retention." : (f.spot ? "<strong>CUSTOMER TOUCHPOINT:</strong> You must complete KYC/CDD at AUSTRAC-registered Australian exchanges and may face ECDD source-of-funds checks or Travel Rule self-custody wallet ownership declarations." : "<strong>MINIMAL DIRECT TOUCHPOINT:</strong> Pure self-custody or factual education without fiat/VA exchange services is not a designated service under the AML/CTF Act.");
+    var asic = (f.cust || r === "vasp") ? "<strong>HIGH / EVOLVING SCOPE:</strong> Derivatives/pooled schemes require an AFSL today (INFO 225). Custodial spot platforms face proposed AFSL licensing, NTA capital, and segregated custody under Treasury Digital Asset Platform Framework." : ((f.etf || f.rec || f.pers) ? "<strong>ACTIVE AFSL / DDO SCOPE:</strong> ASX/Cboe Bitcoin ETFs, CFDs, futures, and options are financial products under the Corporations Act (PDS, TMD/DDO, 2:1 retail CFD leverage cap). Recommending or arranging them requires an AFSL (INFO 269)." : "<strong>OUTSIDE AFSL TODAY (INFO 225):</strong> Direct spot Bitcoin self-custody is generally not a financial product under current ASIC guidance, though misleading-conduct laws still apply.");
+    var ato = r === "smsf" ? "<strong>ATO + SIS ACT 1993 REGULATOR:</strong> Trust deed power, written investment strategy (SIS Reg 4.09), s62 sole purpose, s52B(2)(d) strict asset separation, s66 ban on personal BTC in-specie transfers, 30 June valuation (SIS Reg 8.02B), 33.33% CGT discount >12m." : (r === "trader" ? "<strong>REVENUE ACCOUNT RISK:</strong> If operating a systematic, commercial trading business, BTC is trading stock (ordinary income, NO 50% CGT discount, Division 35 loss rules). Otherwise standard CGT rules apply." : (r === "merchant" ? "<strong>ORDINARY BUSINESS INCOME + GST:</strong> Bitcoin received for goods/services is ordinary income at AUD market value on receipt; GST applies normally to the underlying taxable supply." : "<strong>CAPITAL ACCOUNT (CGT):</strong> CGT Event A1 on AUD sales, swaps, spends, or gifts; 50% discount >12m (individuals/trusts); self-transfers non-taxable; retain full AUD records for 5 years POST-disposal (s121-25)."));
+    var afca = f.etf ? "<strong>PARTIAL / FULL AFCA COVER:</strong> Australian banks, AFSL ETF issuers, and licensed Australian derivatives brokers are mandatory AFCA members (lodge IDR first)." : (f.self ? "<strong>NO AFCA FOR SELF-CUSTODY OR SPOT-ONLY DCEs:</strong> AFCA covers your Australian bank (e.g. PayID disputes), NOT self-custody errors, offshore venues, or spot-only exchanges that lack AFSL/AFCA membership." : "<strong>CHECK AFCA MEMBERSHIP:</strong> Verify membership directly on afca.org.au; under Treasury DAP reforms, licensed custodial exchanges would require mandatory AFCA membership.");
+    var cls = advicePill === "red" ? "warn" : (advicePill === "gold" ? "key" : "ex");
+    out.innerHTML = "<div style=\"display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px\"><h3 style=\"margin:0\">3. Diagnostic Output</h3><span class=\"pill " + advicePill + "\">" + adviceBadge + "</span></div>"
+      + "<blockquote class=\"callout " + cls + "\" style=\"margin-top:0\"><p><strong>Advice Classification (Corporations Act s766B &amp; INFO 269):</strong> " + adviceNote + "</p></blockquote>"
+      + "<table><thead><tr><th>Regulator / Body</th><th>Your Specific Australian Obligations &amp; Protections</th></tr></thead><tbody>"
+      + "<tr><td><strong>AUSTRAC</strong><br><span class=\"pill gold\">AML / CTF</span></td><td>" + austrac + "</td></tr>"
+      + "<tr><td><strong>ASIC &amp; Treasury</strong><br><span class=\"pill teal\">AFSL / INFO 225</span></td><td>" + asic + "</td></tr>"
+      + "<tr><td><strong>ATO</strong><br><span class=\"pill green\">Tax &amp; SMSF</span></td><td>" + ato + "</td></tr>"
+      + "<tr><td><strong>AFCA &amp; ACCC</strong><br><span class=\"pill purple\">Disputes / ACL</span></td><td>" + afca + "</td></tr>"
+      + "</tbody></table>";
+  }
+  roleEl.addEventListener("change", function() { var p = PRESETS[roleEl.value]; Object.keys(p).forEach(function(k) { acts[k].checked = p[k]; }); render(); });
+  Object.keys(acts).forEach(function(k) { acts[k].addEventListener("change", render); });
+  render();
+});
+</script>
+<section class="disclaimer" aria-label="Regulatory and General Advice Disclaimer">
+  <p><strong>General Educational Information Only — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This interactive tool is provided strictly for general educational and illustrative purposes. Outputs are educational estimates only and do <strong>not</strong> constitute personal financial, legal, superannuation, or tax advice. Consult a registered Australian tax agent, accredited SMSF specialist, or licensed financial adviser before acting.</p>
+  <p><strong>Verify Current Official Guidance:</strong> Always verify current rules directly with the <strong>ATO</strong> (<code>ato.gov.au</code>), <strong>AUSTRAC</strong> (<code>austrac.gov.au</code>), <strong>ASIC</strong> (<code>asic.gov.au</code>), and <strong>Commonwealth Treasury</strong> (<code>treasury.gov.au</code>).</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Australian Regulatory, Tax &amp; Compliance Tools</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Educational Information Only</p>
+</footer>
+</body>
+</html>

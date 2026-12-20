@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 1 · FIGURE 1.1</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Bitcoin Node Taxonomy: Storage, Validation &amp; Trust</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Archival and pruned nodes enforce 100% of consensus rules; only SPV clients outsource validation.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="162" width="280" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="162" width="280" height="6" rx="3" fill="#22C55E"/>
+  <rect x="212" y="180" width="100" height="22" rx="11" fill="#1C2235" stroke="#22C55E" stroke-width="1"/>
+  <text x="262" y="195" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="11">SOVEREIGN</text>
+  <text x="68" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Archival Full</text>
+  <text x="68" y="228" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="600">100% CONSENSUS</text>
+  <text x="68" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Downloads every block</text>
+  <text x="68" y="276" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Full chainstate UTXO set</text>
+  <text x="68" y="300" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• ~750–850 GB NVMe disk</text>
+  <text x="68" y="324" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Serves IBD to new peers</text>
+  <text x="68" y="348" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Supports txindex=1</text>
+  <text x="68" y="372" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Trust: ZERO (Sovereign)</text>
+  <rect x="66" y="380" width="244" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="74" y="396" fill="#FBBF24" font-family="monospace" font-size="12.5">prune=0, txindex=1</text>
+  <rect x="350" y="162" width="280" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="350" y="162" width="280" height="6" rx="3" fill="#22D3EE"/>
+  <rect x="514" y="180" width="100" height="22" rx="11" fill="#1C2235" stroke="#22D3EE" stroke-width="1"/>
+  <text x="564" y="195" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11">SOVEREIGN</text>
+  <text x="370" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Pruned Full</text>
+  <text x="370" y="228" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">100% CONSENSUS</text>
+  <text x="370" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Validates from Block 0</text>
+  <text x="370" y="276" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Identical UTXO set</text>
+  <text x="370" y="300" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• ~15–25 GB disk total</text>
+  <text x="370" y="324" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Deletes old raw blk*.dat</text>
+  <text x="370" y="348" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Cannot run txindex=1</text>
+  <text x="370" y="372" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Trust: ZERO (Sovereign)</text>
+  <rect x="368" y="380" width="244" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="376" y="396" fill="#FBBF24" font-family="monospace" font-size="12.5">prune=5000</text>
+  <rect x="652" y="162" width="280" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="652" y="162" width="280" height="6" rx="3" fill="#F59E0B"/>
+  <rect x="816" y="180" width="100" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+  <text x="866" y="195" text-anchor="middle" fill="#F59E0B" font-family="monospace" font-size="11">PROPOSER</text>
+  <text x="672" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Mining Node</text>
+  <text x="672" y="228" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">100% CONSENSUS + PoW</text>
+  <text x="672" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Full validating node</text>
+  <text x="672" y="276" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Builds 4 MWU templates</text>
+  <text x="672" y="300" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Connects ASICs via Stratum</text>
+  <text x="672" y="324" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Proposes ordered blocks</text>
+  <text x="672" y="348" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Cannot break node rules</text>
+  <text x="672" y="372" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Earns subsidy + tx fees</text>
+  <rect x="670" y="380" width="244" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="678" y="396" fill="#FBBF24" font-family="monospace" font-size="12.5">getblocktemplate</text>
+  <rect x="954" y="162" width="278" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="954" y="162" width="278" height="6" rx="3" fill="#EF4444"/>
+  <rect x="1116" y="180" width="100" height="22" rx="11" fill="#1C2235" stroke="#EF4444" stroke-width="1"/>
+  <text x="1166" y="195" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="11">DELEGATED</text>
+  <text x="974" y="200" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">SPV / Light</text>
+  <text x="974" y="228" fill="#EF4444" font-family="monospace" font-size="12.5" font-weight="600">HEADERS ONLY</text>
+  <text x="974" y="252" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Downloads 80B headers</text>
+  <text x="974" y="276" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• &lt;100 MB mobile storage</text>
+  <text x="974" y="300" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Uses BIP 157/158 filters</text>
+  <text x="974" y="324" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Cannot verify 21M cap</text>
+  <text x="974" y="348" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Trusts majority miners</text>
+  <text x="974" y="372" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Convenient, not sovereign</text>
+  <rect x="972" y="380" width="242" height="24" rx="5" fill="#1C2235" stroke="#2A3045"/>
+  <text x="980" y="396" fill="#FBBF24" font-family="monospace" font-size="12.5">Neutrino / Electrum</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 5: Fees | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Calculate exact transaction weight and virtual bytes across legacy, SegWit, and Taproot scripts; understand block space as a scarce auction; and apply batching and UTXO consolidation strategies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 5</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 5 of 10</div>
+  <h1>Module 5: <em>Fees</em></h1>
+  <p class="lede">Weight units (WU), virtual bytes (vB), SegWit witness discount, batching, and UTXO consolidation</p>
+  <div class="meta">
+    <span class="accent">Est. 1.3–1.6 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Compute exact Weight Units (WU = 4 × base_bytes + 1 × witness_bytes) and virtual bytes (vB = ceil(WU / 4)) for any transaction.</li>
+    <li>Explain why Bitcoin fees depend on transaction weight — never on the AUD or BTC value transferred.</li>
+    <li>Quantify the SegWit witness discount across P2PKH, P2SH-P2WPKH, P2WPKH, and P2TR inputs and outputs.</li>
+    <li>Design payment batching and low-fee UTXO consolidation strategies to avoid high-fee UTXO traps.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 5: Fees</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 5: Bitcoin Fees. The single most important rule about Bitcoin fees is that miners charge for block space, never for dollar value. Moving ten million dollars in a single clean Taproot UTXO costs the exact same fee as moving ten dollars in the same transaction shape. Since the 2017 SegWit upgrade, block capacity is measured in Weight Units, capped at four million weight units per block. Non-witness base bytes — inputs, outputs, and headers — count four weight units per byte. Witness bytes — signatures and redeem scripts — count just one weight unit per byte. That four-to-one ratio is the SegWit witness discount. Dividing total weight units by four gives virtual bytes, or vB, and your total fee is simply virtual bytes multiplied by your chosen sat-per-vB rate. Choosing native SegWit P2WPKH or Taproot P2TR slashes input size from 148 vB on legacy P2PKH down to 68 or 57.5 vB — a saving of more than fifty percent. On top of modern script types, two operational habits save thousands of dollars over a market cycle: batching multiple payouts into a single transaction, and consolidating small dollar-cost-averaged UTXOs during quiet low-fee windows so they never become unspendable dust when the mempool surges.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 5 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>Bitcoin's fee market is an open, continuous, global auction for a strictly scarce resource: <strong>4,000,000 weight units of block space every ~10 minutes</strong>. Over the long run, as block subsidies halve every four years toward zero, transaction fees transition from a minor bonus into the primary security budget paying miners to protect the ledger. Understanding fee mechanics down to the virtual byte is therefore both a practical cost-saving skill and a core piece of Bitcoin economics.</p>
+
+<h2>5.1 Weight Units (WU), Virtual Bytes (vB), and the SegWit Witness Discount</h2>
+<p>Before August 2017, Bitcoin blocks were capped at 1,000,000 raw bytes. Segregated Witness (BIP 141) replaced the byte cap with a <strong>4,000,000 Weight Unit (4 MWU)</strong> cap and split every transaction's serialized data into two regions:</p>
+<ul>
+  <li><strong>Base (Non-Witness) Data:</strong> Version, input/output counts, outpoints, <code>scriptSig</code>, <code>nSequence</code>, output values, <code>scriptPubKey</code>, and <code>nLockTime</code>. Each byte costs <strong>4 WU</strong>.</li>
+  <li><strong>Witness Data:</strong> The 2-byte SegWit marker/flag plus all witness stacks (signatures, public keys, scripts). Each byte costs <strong>1 WU</strong>.</li>
+</ul>
+<pre><code>Weight (WU)        = (4 × Base_Bytes) + (1 × Witness_Bytes)
+Virtual Size (vB)  = ceil(Weight / 4)
+Total Fee (sats)   = Virtual_Size (vB) × Fee_Rate (sat/vB)</code></pre>
+<p>Why did Bitcoin's engineers design a 4× witness discount? Because creating a new UTXO adds a permanent entry to every full node's RAM-critical UTXO set (<code>chainstate/</code>), whereas spending an existing UTXO (whose signature sits in the witness) <em>shrinks</em> the UTXO set and can be pruned after validation. Discounting witness data aligns fee incentives with full-node scalability — making spending inputs cheaper relative to creating outputs.</p>
+
+<figure>
+  <img src="images/diag-01.png" alt="Weight Units, Virtual Bytes and the 4 MWU Cap">
+  <figcaption><span><strong>Figure 5.1:</strong> Exact Weight Unit formula showing how base bytes (4 WU) and witness bytes (1 WU) map to virtual bytes inside a 4 MWU block.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>5.2 Exact Virtual Size Footprints by Script Type</h2>
+<p>Every transaction begins with ~10.5 vB of fixed overhead (version, marker/flag, counts, locktime) plus the sum of its inputs and outputs:</p>
+
+<table>
+<thead><tr><th>Script Type</th><th>Address Prefix</th><th>Input Size (vB)</th><th>Output Size (vB)</th><th>Typical 1-in / 2-out Tx</th><th>Savings vs Legacy</th></tr></thead>
+<tbody>
+<tr><td><strong>Legacy P2PKH</strong></td><td><code>1...</code></td><td>148.0 vB</td><td>34.0 vB</td><td>226 vB</td><td>Baseline</td></tr>
+<tr><td><strong>Wrapped SegWit P2SH-P2WPKH</strong></td><td><code>3...</code></td><td>91.0 vB</td><td>32.0 vB</td><td>166 vB</td><td>−26.5%</td></tr>
+<tr><td><strong>Native SegWit P2WPKH</strong></td><td><code>bc1q...</code></td><td>68.0 vB</td><td>31.0 vB</td><td>141 vB</td><td>−37.6%</td></tr>
+<tr><td><strong>Taproot P2TR (key-path)</strong></td><td><code>bc1p...</code></td><td>57.5 vB</td><td>43.0 vB</td><td>154 vB (1-in/2-out)<br>111 vB (1-in/1-out)</td><td>Cheapest inputs (−61% vs P2PKH)</td></tr>
+<tr><td><strong>2-of-3 Multisig P2WSH</strong></td><td><code>bc1q...</code> (62 chars)</td><td>~104.5 vB</td><td>43.0 vB</td><td>~201 vB</td><td>Far smaller than legacy P2SH multisig (~297 vB/in)</td></tr>
+</tbody>
+</table>
+
+<p>Notice a subtle detail: for a single-input, two-output spend, <strong>P2WPKH (141 vB)</strong> is slightly smaller than P2TR (154 vB) because a P2TR output carries a 32-byte x-only public key (43 vB) versus a 20-byte hash in P2WPKH (31 vB). However, as soon as you spend <strong>2 or more inputs</strong> — or use Taproot MuSig2/multisig — <strong>P2TR wins decisively</strong> because every Taproot key-path input is just 57.5 vB.</p>
+
+<figure>
+  <img src="images/diag-02.png" alt="Virtual Size Comparison Across Script Types">
+  <figcaption><span><strong>Figure 5.2:</strong> Input and output virtual-byte footprints across Legacy, Wrapped SegWit, Native SegWit, Taproot, and 2-of-3 P2WSH.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>5.3 Payment Batching and UTXO Consolidation</h2>
+<p>Two disciplined operational techniques separate professional Bitcoin treasuries from casual users:</p>
+<ul>
+  <li><strong>Payment Batching:</strong> Suppose an exchange or payroll desk needs to pay 10 recipients. Sending 10 separate 1-in/2-out P2WPKH transactions consumes <code>10 × 141 = 1,410 vB</code>. Sending <em>one</em> batched transaction with 1 input, 10 recipient outputs, and 1 change output consumes only <code>10.5 + 68 + (11 × 31) = 419.5 ≈ 420 vB</code> — a <strong>70.2% fee reduction</strong> while freeing 990 vB of global block space!</li>
+  <li><strong>Strategic UTXO Consolidation:</strong> Every withdrawal from an Australian exchange (e.g., Bitaroo, Amber, Kraken, Independent Reserve) creates a separate UTXO in your wallet. If you withdraw A$50 every week, after two years you hold 104 tiny UTXOs. During a bull-market fee spike (50–150 sat/vB), spending 104 inputs can easily cost 20–50% of their value. Instead, monitor mempool.space and consolidate small UTXOs into larger chunks (e.g., 0.01–0.1 BTC UTXOs) when fees sit at <strong>1–3 sat/vB</strong>.</li>
+</ul>
+
+<blockquote class="callout warn">
+  <p><strong>Privacy Caveat on Consolidation:</strong> Merging UTXOs in a single consolidation transaction links them together under the Common-Input-Ownership Heuristic (covered in Module 10). Never blindly consolidate KYC exchange UTXOs with non-KYC or private UTXOs in the same transaction — consolidate only within the same privacy label/bucket.</p>
+</blockquote>
+
+<figure>
+  <img src="images/diag-03.png" alt="Payment Batching Savings">
+  <figcaption><span><strong>Figure 5.3:</strong> Batching 10 payouts into one transaction eliminates 9 redundant headers, 9 inputs, and 9 change outputs — cutting fees by 70%.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<figure>
+  <img src="images/diag-04.png" alt="UTXO Consolidation and the High-Fee Trap">
+  <figcaption><span><strong>Figure 5.4:</strong> Consolidating small UTXOs during 2 sat/vB lulls protects your stack from high-fee spend traps during 100 sat/vB bull-market surges.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+<blockquote class="callout try">
+  <p><strong>Interactive Practice:</strong> Launch the <a href="../tools/weight-fee-calculator.html">Bitcoin Transaction Weight &amp; Fee Calculator</a> to model exact WU, vB, AUD/USD fees, batching savings, and UTXO consolidation scenarios.</p>
+</blockquote>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 5.1 — Exact Weight &amp; Fee Computation</h4>
+  <p>A native SegWit (P2WPKH) transaction has 1 input and 2 outputs. Its base (non-witness) size is 113 bytes and its witness data (including 2-byte marker/flag) is 109 bytes. Calculate its Weight Units (WU), virtual size (vB), and total fee in sats at 15 sat/vB.</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>WU = (4 × 113) + (1 × 109) = 452 + 109 = 561 WU. Virtual size vB = ceil(561 / 4) = 141 vB (exact 140.25 vB). At 15 sat/vB, total fee = 141 × 15 = 2,115 sats.</p></details>
+</div><div class="worked-check">
+  <h4>Check 5.2 — The DCA UTXO Trap</h4>
+  <p>An Australian investor buys $100 of BTC every week for 100 weeks and withdraws each purchase separately to a P2WPKH wallet (creating 100 UTXOs of ~68 vB each). If fees spike to 100 sat/vB when BTC is A$150,000, what does it cost just to spend those 100 inputs in one transaction?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Input weight alone ≈ 100 × 68 vB = 6,800 vB (+ ~42 vB overhead/output ≈ 6,842 vB). At 100 sat/vB, the fee is 684,200 sats = 0.006842 BTC ≈ A$1,026! Consolidating those UTXOs earlier at 2 sat/vB would have cost only 13,684 sats (~A$20.50) — a 98% saving.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../module-04-mempool/index.html"><small>&larr; Previous Module</small>Module 4: The Mempool</a>
+    <a class="next" href="../module-06-transaction-lifecycle/index.html"><small>Next Module &rarr;</small>Module 6: Transaction Lifecycle</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

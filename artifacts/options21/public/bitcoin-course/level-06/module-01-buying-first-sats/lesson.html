@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module 01: Buying Your First Sats — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html" class="active">Level 6</a>
+      <a href="../cards/index.html">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / Module 01</div>
+<div class="kicker">Level 6 · Module 01 · Spot Acquisition &amp; Australian On-Ramps</div>
+<h1>Buying Your <em>First Sats</em></h1>
+<p class="lede">Acquiring Bitcoin cleanly in Australia is not just about clicking "Buy" in a mobile app. Choosing an AUSTRAC-registered venue, funding via PayID/Osko, avoiding hidden instant-buy spreads, sizing Dollar-Cost Averaging (DCA) sweeps, and withdrawing clean UTXOs to self-custody can save thousands of dollars over a market cycle.</p>
+<div class="meta">
+  <span class="accent">7 Modules · Module 01</span>
+  <span>Reading Time: 16 min</span>
+  <span>Australian Focus: PayID / AUSTRAC / ATO</span>
+</div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Compare Australia's five major regulated spot on-ramps: Independent Reserve, CoinJar, BTC Markets, Swyftx, and Kraken Australia.</li>
+    <li>Quantify the hidden cost gap between instant-buy retail spreads (1.5–2.5%) and pro order-book limit orders (0.10–0.50%).</li>
+    <li>Design a disciplined Dollar-Cost Averaging (DCA) vs lump-sum plan and log ATO Capital Gains Tax cost-base records.</li>
+    <li>Batch exchange withdrawals to ≥0.01 BTC (1,000,000 sats) to protect future on-chain spendability against high-fee environments.</li>
+  </ul>
+</div>
+
+<section class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap">
+    <span><strong>Narrated Explainer:</strong> Buying Your First Sats (720p · en-AU-WilliamNeural)</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read Video Transcript</summary>
+    <p>G'day. In Module 1 we walk through how Australian investors acquire Bitcoin efficiently via local PayID and Osko rails, why instant-buy widgets carry steep hidden spreads compared to pro order books, how DCA smooths entry across volatile Bitcoin cycles, and why batching withdrawals to at least 0.01 Bitcoin prevents future UTXO fee drag.</p>
+  </details>
+</section>
+<h2>1. The Australian Spot On-Ramp Landscape</h2>
+<p>In Australia, any business exchanging fiat Australian Dollars (AUD) for Bitcoin must be registered with <strong>AUSTRAC</strong> as a Digital Currency Exchange (DCE) provider and maintain Know Your Customer (KYC) and Anti-Money Laundering (AML) controls. Bitcoin is the sole focus of this course; while many retail platforms list hundreds of altcoins, a Bitcoin investor evaluates a venue strictly on AUD funding rails, AUD/BTC order-book depth, explicit fees, withdrawal policies, and security track record.</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Australian Venue</th><th>Model</th><th>AUD Funding</th><th>Typical Pro / Instant Fee</th><th>Key Strength for BTC Buyers</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Independent Reserve</strong></td><td>Order book (Sydney)</td><td>PayID/Osko, EFT, SWIFT</td><td>0.50% base (tiers down to 0.02%)</td><td>Deep AUD/BTC book, AutoTrader DCA, SMSF-friendly tax reports</td></tr>
+    <tr><td><strong>CoinJar</strong></td><td>Broker + CoinJar Exchange</td><td>PayID/Osko, BPAY</td><td>0.00–0.10% Exchange; ~1% Instant</td><td>Long AU operating history (2013), tight Exchange maker fees</td></tr>
+    <tr><td><strong>BTC Markets</strong></td><td>Order book (Melbourne)</td><td>PayID/Osko, BPAY</td><td>0.85% base (tiers down); maker discounts</td><td>ISO 27001 certified, SMSF accounts, local AUD liquidity</td></tr>
+    <tr><td><strong>Swyftx</strong></td><td>Brokerage aggregator</td><td>PayID/Osko, bank transfer</td><td>0.60% fee + aggregated spread</td><td>Clean mobile UX &amp; recurring buys; check live spread vs order books</td></tr>
+    <tr><td><strong>Kraken Australia</strong></td><td>Global order book (AU entity)</td><td>PayID/Osko (NPP)</td><td>Kraken Pro: 0.25% maker / 0.40% taker</td><td>Deep global liquidity, strong security culture, regular PoR audits</td></tr>
+  </tbody>
+</table>
+</div>
+<blockquote class="callout au"><p><strong>Australian Banking Note:</strong> Several major Australian banks impose monthly transfer caps or 24-hour first-payment holds on PayID/Osko transfers destined for crypto exchanges as part of anti-scam controls. Always send a small test deposit (e.g., A$50) to verify settlement speed before wiring a larger allocation.</p></blockquote>
+
+<figure>
+  <img src="diagrams/diag-01.png" alt="Australian AUD On-Ramp Pipeline: Bank PayID/Osko -> AUSTRAC DCE Exchange -> Pro Limit Execution -> Sovereign Self-Custody.">
+  <figcaption>
+    <span><strong>Figure 1:</strong> Australian AUD On-Ramp Pipeline: Bank PayID/Osko -> AUSTRAC DCE Exchange -> Pro Limit Execution -> Sovereign Self-Custody.</span>
+    <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>2. Hidden Spread vs Explicit Trading Fee</h2>
+<p>The single most common rookie mistake in Bitcoin acquisition is confusing a <em>"0% fee"</em> or <em>"simple buy"</em> button with low cost. Retail instant-buy widgets quote an elevated buy price and a depressed sell price around the true market midpoint. That gap is the <strong>bid-ask spread</strong>, and on simple retail interfaces it frequently runs <strong>1.50% to 2.50%</strong>.</p>
+<p>By contrast, switching into the exact same provider's <strong>Pro / Exchange order book</strong> (for example, Kraken Pro or CoinJar Exchange) and posting a limit order typically brings total friction down to <strong>0.10%–0.50%</strong>. On A$10,000 of Bitcoin purchases, that difference is A$150 to A$220 saved — money that buys extra satoshis on day one.</p>
+
+<figure>
+  <img src="diagrams/diag-02.png" alt="Hidden Spread vs Explicit Trading Fee on a A$10,000 Purchase: Pro Limit Maker vs Retail Instant-Buy Apps.">
+  <figcaption>
+    <span><strong>Figure 2:</strong> Hidden Spread vs Explicit Trading Fee on a A$10,000 Purchase: Pro Limit Maker vs Retail Instant-Buy Apps.</span>
+    <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>3. Dollar-Cost Averaging (DCA) vs Lump Sum</h2>
+<p>Bitcoin's multi-year volatility regularly produces 30%–50% intra-cycle drawdowns even during structural bull markets. <strong>Dollar-Cost Averaging (DCA)</strong> commits a fixed AUD amount (e.g., A$500 per fortnight) on a fixed schedule regardless of price. When Bitcoin falls, your fixed AUD automatically buys more satoshis; when it rallies, you buy fewer, removing emotional timing paralysis.</p>
+<p>Statistically, in an asset with positive long-term drift, investing a <strong>lump sum</strong> early outperforms DCA roughly two-thirds of the time because capital is exposed sooner. However, lump sum carries acute behavioural regret if a 35% pullback hits the week after entry. Many experienced Australian investors use a <strong>hybrid approach</strong>: deploy a core tranche on a disciplined limit ladder, then automate weekly or monthly DCA from ongoing cash flow.</p>
+
+<figure>
+  <img src="diagrams/diag-03.png" alt="DCA vs Lump-Sum Entry Across a Volatile 12-Month BTC/AUD Cycle (Illustrative A$24,000 Allocation).">
+  <figcaption>
+    <span><strong>Figure 3:</strong> DCA vs Lump-Sum Entry Across a Volatile 12-Month BTC/AUD Cycle (Illustrative A$24,000 Allocation).</span>
+    <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<h2>4. Withdrawing to Self-Custody &amp; UTXO Sizing</h2>
+<p>Bitcoin does not use bank-style account balances; it uses <strong>Unspent Transaction Outputs (UTXOs)</strong> — discrete digital coins recorded on the blockchain. Every time you withdraw from an exchange to your hardware wallet, you create a new UTXO. When you later spend or consolidate those UTXOs, you pay an on-chain miner fee proportional to the <em>byte size (vBytes)</em> of each input, not its dollar value.</p>
+<p>If you withdraw A$50 every week, you create 52 tiny UTXOs a year. In a congested fee market (e.g., 100 sat/vB), spending a single 50,000-satoshi P2WPKH input (~68 vB) costs 6,800 sats — <strong>13.6% of the coin's entire value</strong>. The professional standard is to accumulate on your regulated exchange until your balance reaches at least <strong>0.01 BTC (1,000,000 sats)</strong> — or 0.02–0.05 BTC for larger portfolios — and then sweep in one clean withdrawal to a fresh Native SegWit (<code>bc1q</code>) or Taproot (<code>bc1p</code>) address verified on your hardware device screen.</p>
+
+<figure>
+  <img src="diagrams/diag-04.png" alt="UTXO Sizing & Self-Custody Withdrawal Threshold Matrix: Why Batching to >=0.01 BTC Prevents Future Fee Drag.">
+  <figcaption>
+    <span><strong>Figure 4:</strong> UTXO Sizing & Self-Custody Withdrawal Threshold Matrix: Why Batching to >=0.01 BTC Prevents Future Fee Drag.</span>
+    <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open SVG</a> · <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Open PNG</a></span>
+  </figcaption>
+</figure>
+<div class="worked-check">
+  <h4>Worked Check — ATO CGT Record-Keeping &amp; UTXO Plan</h4>
+  <p>Suppose you buy A$1,000 of Bitcoin on the 1st of every month for 12 months via an Australian pro order book at 0.20% fee (A$2/buy), and sweep quarterly (A$3,000 batches) to your hardware wallet for a flat 0.0001 BTC withdrawal fee. You end the year with <strong>4 clean UTXOs</strong> (each ~0.02 BTC), only A$24 in trading fees, and 12 clearly dated AUD cost-base parcels ready for ATO Capital Gains Tax (CGT) tracking (keeping in mind that holding a parcel for &gt;12 months may qualify eligible Australian individuals/trusts for the 50% CGT discount — confirm current ATO rules with a registered tax agent).</p>
+</div>
+
+<div class="resources">
+  <a href="../tools/au-dca-fee-benchmarker.html"><small>Interactive Tool</small>AU DCA &amp; Fee Benchmarker →</a>
+  <a href="../cards/01-au-regulated-spot-onramps.html"><small>Topic Card 01</small>AU Regulated Spot On-Ramps →</a>
+  <a href="../cards/02-dca-to-self-custody.html"><small>Topic Card 02</small>DCA to Self-Custody →</a>
+  <a href="slides.pptx" download><small>Slide Deck</small>Download Module 01 Slides (.pptx)</a>
+</div>
+<nav class="pager" aria-label="Module Navigation"><a href="../index.html"><small>Back to</small>Level 6 Overview</a><a class="next" href="../module-02-exchange-hygiene-por/lesson.html"><small>Next Module</small>Module 02: Exchange Hygiene & Proof of Reserves →</a></nav>
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

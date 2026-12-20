@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Topic Card 03: Proof of Reserves Audits — Bitcoin Course Level 6 | Options21</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/course.css">
+  
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="../index.html">Options<span>21</span> · Bitcoin</a>
+    <nav class="top-nav" aria-label="Level 6 Navigation">
+      <a href="../../index.html">Course Home</a>
+      <a href="../index.html">Level 6</a>
+      <a href="../cards/index.html" class="active">Topic Cards</a>
+      <a href="../tools/au-dca-fee-benchmarker.html">Tools</a>
+      <a href="../assessment/index.html">Assessment</a>
+    </nav>
+  </header>
+  <main>
+    
+<div class="crumbs"><a href="../../index.html">Course Home</a> / <a href="../index.html">Level 6</a> / <a href="index.html">Topic Cards</a> / Card 03</div>
+<div class="kicker">Level 6 · 10-Point Topic Card 03 · Spot &amp; Custody</div>
+<h1>Proof of Reserves Audits</h1>
+<p class="lede">Cryptographic Merkle-sum tree attestations of exchange cold reserves — and why off-chain liabilities remain a blind spot.</p>
+<div class="meta">
+  <span class="accent">Card 03 of 12</span>
+  <span>All 10 Mandatory Points</span>
+  <span><a href="../module-02-exchange-hygiene-por/lesson.html">Related Module Lesson →</a></span>
+</div>
+<section class="ten-point-grid" aria-label="10-Point Topic Card">
+  
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 01</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">What It Is (One Sentence)</h2>
+          </div>
+          <p>A cryptographic Proof of Reserves (PoR) audit uses signed on-chain cold-wallet proofs and a Merkle-sum tree to let exchange customers verify their account balance was included in reported reserves exceeding 100% of customer liabilities.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 02</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Why It Exists</h2>
+          </div>
+          <p>It exists to replace opaque &#x27;trust us&#x27; exchange assurances after catastrophic insolvencies like Mt. Gox and FTX, giving customers a mathematical check that on-chain Bitcoin actually exists at a snapshot block.</p>
+        </article>
+        <article class="point-box">
+          <div class="point-head">
+            <span class="point-num">Point 03</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">How It Works Mechanically End to End</h2>
+          </div>
+          <p>At a fixed block height, the exchange freezes a snapshot of all customer balances, hashes each anonymised account and balance into a Merkle-sum tree publishing the root total, signs cryptographic messages from cold UTXOs exceeding that root, and gives each user an inclusion proof to verify their own leaf.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 04</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Worked Example with Realistic Market Data</h2>
+          </div>
+          <p>If an exchange publishes a Merkle root totalling 84,200 BTC across 400,000 users and signs cold addresses holding 86,500 BTC (102.7% reserve ratio), Alice checks her leaf hash for 0.45 BTC up to the root; however, if the exchange secretly pledged 15,000 BTC off-chain to a bank creditor, the PoR alone still looks 102.7% solvent.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 05</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Costs, Fees &amp; Friction</h2>
+          </div>
+          <p>Direct cost to customers is $0, though exchanges pass independent auditor and engineering compliance costs indirectly through trading fees.</p>
+        </article>
+        <article class="point-box p-red">
+          <div class="point-head">
+            <span class="point-num">Point 06</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Attack Surface, Failure Modes &amp; Recovery</h2>
+          </div>
+          <p>Failure modes include hidden off-chain loans, short-term borrowed BTC parked solely for the snapshot block, excluded negative insider balances, and post-snapshot asset drainage; recovery from insolvency is slow and partial, so prevention via self-custody is mandatory.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 07</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Privacy, Surveillance &amp; Chain-Analysis Exposure</h2>
+          </div>
+          <p>Properly engineered Merkle-sum trees use salted hashes or zk-SNARKs so individual user balances cannot be scraped by peers, though the exchange itself retains complete internal visibility of every customer&#x27;s balance.</p>
+        </article>
+        <article class="point-box p-purple">
+          <div class="point-head">
+            <span class="point-num">Point 08</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Regulatory Status in Australia (+ US Contrast)</h2>
+          </div>
+          <p>In Australia, ASIC and Treasury have progressed digital asset custody and platform licensing reforms emphasising segregated client assets rather than relying solely on voluntary PoR; in the US, SEC/PCAOB scrutiny pushed major accounting firms away from limited &#x27;agreed-upon procedures&#x27; PoR reports.</p>
+        </article>
+        <article class="point-box p-green">
+          <div class="point-head">
+            <span class="point-num">Point 09</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">When to Use — and When Not To</h2>
+          </div>
+          <p>Use PoR as a baseline hygiene filter when choosing an exchange for active trading or temporary DCA staging; never treat PoR as a guarantee of solvency or an excuse to leave long-term savings on an exchange.</p>
+        </article>
+        <article class="point-box p-gold">
+          <div class="point-head">
+            <span class="point-num">Point 10</span>
+            <h2 class="point-title" style="border:0;margin:0;padding:0;font-style:normal;color:var(--tx)">Required Practice Exercise</h2>
+          </div>
+          <p>Locate the most recent Proof of Reserves methodology page for Kraken or another major venue, identify whether it uses a Merkle-sum tree or zk-proof, and list three off-chain liabilities that the proof cannot independently rule out.</p>
+        </article>
+</section>
+<nav class="pager" aria-label="Topic Card Navigation"><a href="02-dca-to-self-custody.html"><small>Previous Card</small>Card 02: Dollar-Cost Averaging to Self-Custody</a><a class="next" href="04-order-book-maker-taker.html"><small>Next Card</small>Card 04: Order Book & Maker/Taker Execution →</a></nav>
+
+    
+<section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412:</strong> This material is published for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (Perth, Western Australia; AFSL 247412)</strong>. It does not take into account your personal objectives, financial situation, or needs, and does not constitute personal financial product advice, tax advice, legal advice, or a recommendation to buy, sell, hold, or trade Bitcoin or any financial product.</p>
+  <p><strong>Verify Current Australian Regulatory, Tax &amp; Product Disclosures:</strong> Before acting on any concept in this course, check current guidance and disclosures from <strong>AUSTRAC</strong> (Digital Currency Exchange registration), <strong>ASIC</strong> (licensing, derivatives and retail client rules), the <strong>ATO</strong> (CGT, trading stock and SMSF rules), and the relevant issuer's current <strong>Product Disclosure Statement (PDS)</strong> and <strong>Target Market Determination (TMD)</strong>. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss.</p>
+</section>
+
+  </main>
+  <footer class="foot">
+    <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+    <p class="tagline">Level 6: Acquiring, Trading and Derivatives · General Education Only · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+  </footer>
+  
+</body>
+</html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 08 · SYSTEMATIC STRATEGIES</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">Backtest Reality Check: Fee, Slippage &amp; Funding Drag</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">How unmodelled taker fees, weekend book slippage, and perpetual funding drag erase 75% of naive gross backtest returns</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="130" width="912" height="372" rx="10" fill="#161B27" stroke="#2A3045"/>
+  <text x="70" y="158" fill="#FBBF24" font-family="monospace" font-size="12" font-weight="bold">WHY NAIVE BACKTESTS LIE: ANNUALISED FRICTION WATERFALL (HIGH-TURNOVER STRATEGY)</text>
+  <line x1="90" y1="435" x2="915" y2="435" stroke="#8892A4" stroke-width="1.2"/>
+  <!-- Bars -->
+  <rect x="115" y="195" width="110" height="240" rx="4" fill="#22C55E" fill-opacity="0.85"/>
+  <text x="170" y="185" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="13" font-weight="bold">+42.0%</text>
+  <text x="170" y="458" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">GROSS BACKTEST</text>
+
+  <rect x="275" y="195" width="110" height="72" rx="4" fill="#EF4444" fill-opacity="0.82"/>
+  <text x="330" y="185" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="13" font-weight="bold">-12.6%</text>
+  <text x="330" y="458" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">TAKER FEES</text>
+  <text x="330" y="474" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10">(5 bps × 250x)</text>
+
+  <rect x="435" y="267" width="110" height="62" rx="4" fill="#EF4444" fill-opacity="0.78"/>
+  <text x="490" y="257" text-anchor="middle" fill="#EF4444" font-family="monospace" font-size="13" font-weight="bold">-10.8%</text>
+  <text x="490" y="458" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">SLIPPAGE</text>
+  <text x="490" y="474" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10">(Wknd + Vol)</text>
+
+  <rect x="595" y="329" width="110" height="46" rx="4" fill="#F59E0B" fill-opacity="0.82"/>
+  <text x="650" y="319" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="13" font-weight="bold">-8.2%</text>
+  <text x="650" y="458" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="11">FUNDING DRAG</text>
+  <text x="650" y="474" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10">(Perp Longs)</text>
+
+  <rect x="755" y="375" width="110" height="60" rx="4" fill="#22D3EE" fill-opacity="0.85"/>
+  <text x="810" y="365" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="13" font-weight="bold">+10.4%</text>
+  <text x="810" y="458" text-anchor="middle" fill="#F0F2F8" font-family="monospace" font-size="11" font-weight="bold">REAL NET CAGR</text>
+  <text x="810" y="474" text-anchor="middle" fill="#8892A4" font-family="monospace" font-size="10">(75% Eaten!)</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

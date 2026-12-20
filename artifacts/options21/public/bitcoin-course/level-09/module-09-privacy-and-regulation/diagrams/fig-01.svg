@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <marker id="arr-gold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arr-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arr-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arr-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+    <marker id="arr-purp" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#A78BFA"/>
+    </marker>
+    <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg-grad)"/>
+  <rect width="1280" height="6" fill="#F59E0B"/>
+  <text x="56" y="46" font-family="DejaVu Sans Mono, monospace" font-size="14" fill="#22D3EE" letter-spacing="1.4">MODULE 09 · FIGURE 1</text>
+  <text x="56" y="88" font-family="DejaVu Serif, Georgia, serif" font-size="34" font-weight="bold" fill="#F0F2F8">Common-Input-Ownership Heuristic &amp; How CoinJoin Breaks It</text>
+  <text x="56" y="118" font-family="DejaVu Sans, sans-serif" font-size="17" fill="#BCC5D6">Chain-analysis firms cluster wallets by assuming all inputs to a transaction belong to one owner; CoinJoin invalidates this.</text>
+  <line x1="56" y1="136" x2="1224" y2="136" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="56" y="175" width="535" height="240" rx="12" fill="#161B27" stroke="#EF4444" stroke-width="2"/>
+<rect x="56" y="175" width="535" height="6" rx="3" fill="#EF4444"/>
+<rect x="465" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#EF4444" stroke-width="1"/>
+<text x="521" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#EF4444">LINKED</text>
+<text x="74" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Normal Transaction (Chain-Analysis Goldmine)</text>
+<text x="74" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Input 1 (0.12 BTC) + Input 2 (0.08 BTC) -&gt;</text>
+<text x="74" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  Output 1 (0.15 BTC to Merchant) + Output 2 (0.05 Change).</text>
+<text x="74" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Heuristic: Inputs 1 &amp; 2 belong to the SAME wallet!</text>
+<text x="74" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Merchant now sees Alice's entire UTXO cluster &amp; balance.</text><rect x="689" y="175" width="535" height="240" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+<rect x="689" y="175" width="535" height="6" rx="3" fill="#22C55E"/>
+<rect x="1098" y="189" width="112" height="22" rx="11" fill="#1C2235" stroke="#22C55E" stroke-width="1"/>
+<text x="1154" y="204" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#22C55E">UNLINKED</text>
+<text x="707" y="209" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Collaborative CoinJoin (WabiSabi / JoinMarket)</text>
+<text x="707" y="235" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• 50 independent users combine inputs into ONE tx.</text>
+<text x="707" y="259" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Outputs share equal denominations (e.g. 0.05 BTC each).</text>
+<text x="707" y="283" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• External observer cannot tell which input paid which</text>
+<text x="707" y="307" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">  equal output — anonymity set grows multiplicatively.</text><line x1="591" y1="295" x2="689" y2="295" stroke="#22D3EE" stroke-width="2.5" marker-end="url(#arr-teal)"/><text x="640.0" y="285.0" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold" fill="#22D3EE">Breaks</text><rect x="56" y="455" width="1168" height="180" rx="12" fill="#1C2235" stroke="#F59E0B" stroke-width="2"/>
+<rect x="56" y="455" width="1168" height="6" rx="3" fill="#F59E0B"/>
+<rect x="1098" y="469" width="112" height="22" rx="11" fill="#1C2235" stroke="#F59E0B" stroke-width="1"/>
+<text x="1154" y="484" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-size="10.5" fill="#F59E0B">TRADE-OFF</text>
+<text x="74" y="489" font-family="DejaVu Sans, sans-serif" font-size="17.5" font-weight="bold" fill="#F0F2F8">Operational Caution: Post-Mix Hygiene &amp; Exchange Risk</text>
+<text x="74" y="515" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Re-combining post-CoinJoin UTXOs later destroys the privacy gained ('toxic change' &amp; post-mix consolidation).</text>
+<text x="74" y="539" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#BCC5D6">• Many regulated exchanges flag CoinJoin-tainted deposits under automated AML scoring, potentially triggering source-of-funds freezes.</text>
+  <line x1="56" y1="674" x2="1224" y2="674" stroke="#2A3045" stroke-width="1"/>
+  <text x="56" y="698" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">OPTIONS21 BITCOIN COURSE · LEVEL 9: LAYER 2 &amp; ADVANCED PROTOCOL TOPICS</text>
+  <text x="1224" y="698" text-anchor="end" font-family="DejaVu Sans Mono, monospace" font-size="12" fill="#8892A4">GENERAL INFORMATION ONLY · AFSL 247412</text>
+</svg>

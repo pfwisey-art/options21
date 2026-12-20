@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card 02: MVRV & MVRV Z-Score | Level 7 Topic Cards · Options21</title>
+<meta name="description" content="Ratio and standard-deviation stretch of Market Cap above or below Realised Cap across Bitcoin's 4-year cycles.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="index.html">All 12 Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 02</span>
+  </div>
+  <div class="kicker">10-Point Topic Card 02 of 12 · Category: Valuation</div>
+  <h1><em>MVRV & MVRV Z-Score</em></h1>
+  <p class="lede">Ratio and standard-deviation stretch of Market Cap above or below Realised Cap across Bitcoin's 4-year cycles.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Valuation</span>
+    <span>Australia + US Regulatory Contrast</span>
+    <span>Practice Exercise Included</span>
+  </div>
+
+  <div class="tp-grid">
+    <article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">1</span><h3>What It Is in One Sentence</h3></div>
+      <p>MVRV divides Bitcoin's Market Cap by its Realised Cap (equivalently Spot Price / Realised Price) to measure average unrealised profit multiples, while MVRV Z-Score normalises (Market Cap − Realised Cap) by the all-time standard deviation of Market Cap.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">2</span><h3>Why It Exists</h3></div>
+      <p>Raw price charts cannot tell whether US$60,000 is 'cheap' or 'expensive' across different halving eras. MVRV and MVRV Z-Score create a dimensionless valuation yardstick that compares 2013, 2017, 2021, and 2024–2026 on a single common scale.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">3</span><h3>How It Works Mechanically End to End</h3></div>
+      <p>Each day at 00:00 UTC, compute Market Cap = Supply × Spot and Realised Cap = Σ(UTXO_i × P_create_i). Then MVRV = Market Cap / Realised Cap. For MVRV Z-Score, compute σ(Market Cap) over the historical daily Market Cap series and evaluate Z = (Market Cap − Realised Cap) / σ(Market Cap). Historically, Z < 0.1 marks the green value band and Z > 6.0 marks the red euphoria band.</p>
+    </article><article class="tp-point tp-ex">
+      <div class="tp-head"><span class="tp-idx">4</span><h3>Worked Example with Realistic Historical Bitcoin Cycle Numbers</h3></div>
+      <p>At the December 2018 bear bottom (Spot ≈ $3,200, Realised Price ≈ $4,600), MVRV fell to 0.70 and MVRV Z-Score hit −0.45. At the April 2021 peak (Spot ≈ $63,500, Realised Price ≈ $16,500), MVRV reached 3.85 and Z-Score peaked at 7.6. At the November 2022 bottom (Spot ≈ $16,500, Realised Price ≈ $20,200), MVRV returned to 0.82 (Z = −0.28).</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">5</span><h3>Costs, Fees & Friction</h3></div>
+      <p>Available free with 24h lag on Checkonchain, Glassnode T1, and BGeometrics API; real-time entity-adjusted Z-Score feeds require paid Glassnode/CryptoQuant plans (~US$39+/mo). Easily computed locally in Python in <1 second once Realised Cap is indexed.</p>
+    </article><article class="tp-point tp-warn">
+      <div class="tp-head"><span class="tp-idx">6</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+      <p>Failure modes: (1) Peak compression — because σ(Market Cap) grows and institutional liquidity deepens, modern cycle tops may peak at MVRV 3.0–3.8 (Z = 3.5–5.5) rather than 2013's Z = 11.5; (2) Retroactive entity re-labelling shifts historical Z-Score backtests. Recovery: pair classic all-time Z-Score with a rolling 4-year Z-Score and scale out in tranches.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">7</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+      <p>Zero personal privacy exposure for passive chart consumers; self-hosted node calculation eliminates third-party telemetry and IP logging.</p>
+    </article><article class="tp-point tp-au">
+      <div class="tp-head"><span class="tp-idx">8</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+      <p>General analytical indicator — unregulated in both Australia (ASIC) and the US (SEC/CFTC) when used for self-directed research or general education under an AFSL. Any automated fund or advisory newsletter giving personal buy/sell recommendations based on MVRV triggers AFSL (Australia) or RIA/CTA (US) licensing.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">9</span><h3>When to Use and When Not To</h3></div>
+      <p>Use MVRV < 1.0 (Z < 0.1) for high-conviction multi-year accumulation zones and MVRV > 2.8–3.5 for staged risk reduction. Do NOT wait rigidly for Z > 7.0 to take profits, and do NOT use MVRV for short-term swing entries.</p>
+    </article><article class="tp-point tp-lab">
+      <div class="tp-head"><span class="tp-idx">10</span><h3>Required Practice Exercise</h3></div>
+      <p>Load the 'Nov 2022 Capitulation' and 'Nov 2021 Euphoria' presets in Tool 01 (Cycle Dashboard) and verify how MVRV Z-Score interacts with Puell Multiple and Reserve Risk in the composite verdict.</p>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a href="01-realised-cap-and-price.html"><small>← Previous</small><strong>Card 01: Realised Cap & Realised Price</strong></a>
+    <a class="next" href="03-nupl.html"><small>Next →</small><strong>Card 03: NUPL (Net Unrealised Profit/Loss)</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · 10-Point Topic Cards · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

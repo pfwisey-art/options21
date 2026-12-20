@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Public-Key Cryptography | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="secp256k1 elliptic curves, ECDSA, Schnorr signatures (BIP 340) and MuSig2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 2</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 2 of 9</div>
+  <h1>Module 2: <em>Public-Key Cryptography</em></h1>
+  <p class="lede">secp256k1 elliptic curves, ECDSA, Schnorr signatures (BIP 340) and MuSig2</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Explain point addition and scalar multiplication on secp256k1 and the discrete-log trapdoor.</li>
+    <li>Derive compressed and uncompressed public keys from a toy educational private key.</li>
+    <li>Describe ECDSA signing and verification and why nonce reuse leaks private keys.</li>
+    <li>Compare BIP 340 Schnorr signatures with ECDSA and explain MuSig2 key aggregation.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-secp256k1-point-addition.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 2: Public-Key Cryptography</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 2: Public-Key Cryptography. In this module we explore secp256k1 Elliptic Curves, ECDSA, Schnorr (BIP 340) &amp; MuSig2. Bitcoin uses the Koblitz elliptic curve secp256k1, defined by y squared equals x cubed plus 7 over a massive 256-bit prime finite field. Adding two points on the curve and reflecting across the x-axis forms a finite abelian group where repeated point doubling computes scalar multiplication efficiently. Your private key k is simply a secret 256-bit random integer. Multiplying the curve&#x27;s generator point G by k yields your public key K in under a millisecond. Reversing that operation to recover k from K is the Elliptic Curve Discrete Logarithm Problem, requiring roughly two to the 128 operations. To achieve 128-bit security, RSA requires bulky 3,072-bit keys and signatures, whereas elliptic curve cryptography achieves the same strength with compact 256-bit keys. On a globally replicated blockchain where every byte is stored forever by full nodes, that twelve-fold space reduction is decisive. Legacy Bitcoin uses ECDSA with 71-to-73-byte DER signatures. Taproot activated BIP 340 Schnorr signatures: fixed 64-byte signatures that are mathematically linear. Linearity unlocks MuSig2, allowing an n-of-n multisig quorum to aggregate their keys and signatures into one single-sig spend on-chain. To recap the key takeaways: Private key k is a 256-bit random scalar; public key K = k · G. secp256k1 provides 128-bit security with 33-byte compressed keys. Never reuse an ECDSA or Schnorr nonce — RFC 6979 prevents key leakage. BIP 340 Schnorr + MuSig2 compress multisig into one 64-byte signature.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 2 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/address-script-decoder.html">Interactive Tool: Address &amp; Script Decoder</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>2.1 From Symmetric Secrets to Public Keys</h2>
+<p>Symmetric cryptography needs both parties to share a secret in advance. Money sent over the internet cannot rely on that: you must be able to receive funds from strangers. <strong>Public-key cryptography</strong> solves this with a key <em>pair</em>. The private key stays secret and authorises spending; the public key can be shared and is used to verify authorisation. Bitcoin uses <strong>elliptic-curve cryptography (ECC)</strong> for this, specifically the curve named <strong>secp256k1</strong>.</p>
+
+<h2>2.2 The secp256k1 Curve</h2>
+<p>secp256k1 is defined by the equation <code>y² = x³ + 7</code> over a finite field modulo the prime <code>p = 2²⁵⁶ − 2³² − 977</code>. Because arithmetic is modulo p, the "curve" is actually a finite set of points, but it behaves like the familiar continuous curve: a line through two points meets the curve at a third, and reflecting that third point across the x-axis defines <strong>point addition</strong>. Adding a point to itself is <strong>point doubling</strong>, which uses the tangent line.</p>
+<p>With a special "point at infinity" acting as zero, these points form a cyclic group of prime order <code>n = FFFFFFFF FFFFFFFF FFFFFFFF FFFFFFFE BAAEDCE6 AF48A03B BFD25E8C D0364141</code>. The standard generator point <strong>G</strong> is public and fixed:</p>
+<pre><code>Gx = 79BE667E F9DCBBAC 55A06295 CE870B07 029BFCDB 2DCE28D9 59F2815B 16F81798
+Gy = 483ADA77 26A3C465 5DA4FBFC 0E1108A8 FD17B448 A6855419 9C47D08F FB10D4B8</code></pre>
+<figure><img src="diagrams/01-secp256k1-point-addition.png" alt="Geometric point addition and doubling on the secp256k1 curve"><figcaption><span>Figure 2.1 — Point addition on secp256k1: draw a line through P and Q, find the third intersection, and reflect it to get P + Q.</span><a href="diagrams/01-secp256k1-point-addition.svg">Open SVG</a></figcaption></figure>
+
+<h2>2.3 Private Keys, Public Keys and the Trapdoor</h2>
+<p>A <strong>private key</strong> is an integer <code>k</code> chosen uniformly from 1 to n − 1 — in practice, 256 bits of high-quality randomness. The <strong>public key</strong> is the curve point <code>K = k · G</code>, computed by adding G to itself k times using the double-and-add algorithm (at most 256 doublings and 256 additions). Going forwards is fast. Going backwards — finding k given K — is the <strong>Elliptic Curve Discrete Logarithm Problem (ECDLP)</strong>, and the best known classical algorithms need roughly 2<sup>128</sup> operations.</p>
+<figure><img src="diagrams/02-scalar-multiplication-trapdoor.png" alt="Scalar multiplication as a one-way trapdoor from private key to public key"><figcaption><span>Figure 2.2 — The trapdoor: k → K = k·G is easy; K → k is computationally infeasible.</span><a href="diagrams/02-scalar-multiplication-trapdoor.svg">Open SVG</a></figcaption></figure>
+
+<h3>Worked Example 2.1 — A Toy Educational Key (k = 7)</h3>
+<div class="check-box">
+<p><strong>Toy educational example:</strong> k = 7 is far too small to be a real key and must never hold funds. It lets us follow the arithmetic. Compute 2G, then 4G = 2G + 2G, then 7G = 4G + 2G + G:</p>
+<pre><code>2G.x = C6047F94 41ED7D6D 3045406E 95C07CD8 5C778E4B 8CEF3CA7 ABAC09B9 5C709EE5
+7G.x = 5CBDF064 6E5DB4EA A398F365 F2EA7A0E 3D419B7E 0330E39C E92BDDED CAC4F9BC
+7G.y = 6AEBCA40 BA255960 A3178D6D 861A54DB A813D0B8 13FDE7B5 A5082628 087264DA  (even)</code></pre>
+<p>A public key can be written in <strong>uncompressed</strong> form (65 bytes: <code>0x04</code> ‖ x ‖ y) or <strong>compressed</strong> form (33 bytes: <code>0x02</code> if y is even, <code>0x03</code> if y is odd, followed by x). Because the curve equation gives two possible y values for each x, the prefix is enough to recover y. For k = 7 the compressed key is <code>02 5CBDF064…CAC4F9BC</code>. Module 3 turns this public key into addresses.</p>
+</div>
+
+<h2>2.4 Why Elliptic Curves Instead of RSA</h2>
+<p>Security strength is measured in bits: a 128-bit scheme needs about 2<sup>128</sup> operations to break. RSA reaches 128-bit security only with keys of around 3,072 bits, while ECC achieves it with 256-bit keys. Every byte on Bitcoin is stored and relayed by thousands of nodes forever, so compact keys and signatures were a decisive advantage. ECC keys are also fast to generate and verify.</p>
+<figure><img src="diagrams/03-ecc-vs-rsa-key-sizes.png" alt="Comparison of key sizes needed for equivalent security in ECC and RSA"><figcaption><span>Figure 2.3 — Equivalent security levels: ECC needs far smaller keys than RSA.</span><a href="diagrams/03-ecc-vs-rsa-key-sizes.svg">Open SVG</a></figcaption></figure>
+
+<h2>2.5 ECDSA: Bitcoin's Original Signature Scheme</h2>
+<p>Legacy Bitcoin uses the <strong>Elliptic Curve Digital Signature Algorithm</strong>. To sign a message hash z with private key k:</p>
+<ol>
+<li>Choose a secret per-signature <strong>nonce</strong> r (also written k in some texts), 1 ≤ r &lt; n.</li>
+<li>Compute the point R = r·G and set <code>s₁ = R.x mod n</code>. (We write the first signature component as s₁ to avoid confusion; standards call it r.)</li>
+<li>Compute <code>s₂ = r⁻¹ (z + s₁ · k) mod n</code>.</li>
+<li>The signature is the pair (s₁, s₂), encoded in DER, usually 70–72 bytes, plus a one-byte sighash flag.</li>
+</ol>
+<p>Verification uses only the public key K: compute <code>u₁ = z · s₂⁻¹</code> and <code>u₂ = s₁ · s₂⁻¹</code>, then check that the x-coordinate of <code>u₁·G + u₂·K</code> equals s₁ mod n. Bitcoin Core enforces <strong>low-s</strong> signatures (BIP 62 / BIP 146): because (s₁, s₂) and (s₁, n − s₂) are both valid, accepting only the smaller s₂ removes one source of third-party transaction malleability.</p>
+<blockquote class="callout warn"><strong>The nonce rule.</strong> The per-signature nonce must be secret, unique and unpredictable. If the same nonce is used for two different messages with the same key, anyone can solve two linear equations and recover the private key. In 2013 a flaw in Android's SecureRandom caused repeated nonces in some mobile wallets and real funds were stolen. <strong>RFC 6979</strong> removes the risk by deriving the nonce deterministically from the private key and the message hash.</blockquote>
+
+<h2>2.6 Schnorr Signatures (BIP 340) and Taproot</h2>
+<p>The Taproot upgrade, activated in November 2021, added <strong>BIP 340 Schnorr signatures</strong> for witness version 1. A Schnorr signature is <code>(R.x, s)</code>, always exactly <strong>64 bytes</strong>, where <code>s = r + e·k mod n</code> and the challenge <code>e</code> is a tagged hash of R.x, the public key and the message. Verification checks <code>s·G = R + e·K</code>. BIP 340 uses <strong>x-only public keys</strong> (32 bytes, implicitly even y), and the nonce is generated deterministically with auxiliary randomness.</p>
+<p>Schnorr signatures are <strong>linear</strong>: signatures can be added. That enables efficient key and signature aggregation, and it also allows batch verification of many signatures faster than verifying each separately.</p>
+<figure><img src="diagrams/04-ecdsa-vs-schnorr-musig2.png" alt="Comparison of ECDSA and Schnorr signatures and MuSig2 aggregation"><figcaption><span>Figure 2.4 — ECDSA versus BIP 340 Schnorr, and how MuSig2 aggregates several signers into one key and one signature.</span><a href="diagrams/04-ecdsa-vs-schnorr-musig2.svg">Open SVG</a></figcaption></figure>
+
+<h2>2.7 MuSig2: Multisig That Looks Like Single-Sig</h2>
+<p><strong>MuSig2</strong> (BIP 327) lets a group of signers combine their public keys into one <strong>aggregated public key</strong> and later produce one 64-byte signature that verifies under it. On-chain, an n-of-n MuSig2 spend is indistinguishable from an ordinary single-key Taproot spend, which improves both privacy and fees. Naive aggregation is vulnerable to <em>rogue-key attacks</em>, where one participant picks a key that cancels the others; MuSig2 prevents this by weighting each key with a coefficient derived from all participants' keys. Signing takes two rounds, and the first-round nonces can be pre-exchanged.</p>
+
+<h3>Worked Example 2.2 — Reading the BIP 340 Test Vectors</h3>
+<div class="check-box">
+<p>BIP 340 publishes official test vectors. In vector 0 the secret key is 3 (a toy educational scalar, not a real key), the public key is <code>F9308A01 9258C310 49344F85 F89D5229 B531C845 836F99B0 8601F113 BCE036F9</code>, and the message is 32 zero bytes. The auxiliary randomness is zero, so the signature is deterministic:</p>
+<pre><code>E907831F 80848D10 69A5371B 40241036 4BDF1C5F 8307B008 4C55F1CE 2DCA8215
+25F66A4A 85EA8B71 E482A74F 382D2CE5 EBEEE8FD B2172F47 7DF4900D 310536C0</code></pre>
+<p>The same document includes deliberately invalid signatures (for example, with s ≥ n or a public key that is not on the curve) so implementers can test rejection. Try deriving the k = 3 public key yourself in the assessment's keypair lab.</p>
+</div>
+
+<h2>2.8 Signatures in the Spending Flow</h2>
+<p>When you spend, your wallet builds the transaction, computes a <strong>sighash</strong> — a HASH256 commitment to the parts of the transaction being authorised — and signs that hash. The sighash flags (<code>SIGHASH_ALL</code>, <code>NONE</code>, <code>SINGLE</code> and <code>ANYONECANPAY</code>) choose which inputs and outputs are committed. SegWit v0 changed the sighash algorithm (BIP 143) so that it commits to input amounts and is cheaper to compute; Taproot (BIP 341) added a new digest that commits to all spent outputs and introduced <code>SIGHASH_DEFAULT</code>.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>Private key k is a 256-bit random scalar; public key K = k · G.</li>
+    <li>secp256k1 provides 128-bit security with 33-byte compressed keys.</li>
+    <li>Never reuse an ECDSA or Schnorr nonce — RFC 6979 prevents key leakage.</li>
+    <li>BIP 340 Schnorr + MuSig2 compress multisig into one 64-byte signature.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-01-hash-functions/lesson.html"><small>&larr; Previous Module</small>Module 1: Hash Functions</a>
+    <a class="next" href="../module-03-addresses/lesson.html"><small>Next Module &rarr;</small>Module 3: Bitcoin Addresses</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

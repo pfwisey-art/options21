@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive Merkle Tree & SPV Proof Builder | Options21 Bitcoin Course</title>
+<meta name="description" content="Build a live Bitcoin HASH256 Merkle tree, edit transactions to see hashes cascade to the root, and generate minimal SPV inclusion proofs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 2 Hub</a>
+    <a href="sha256-avalanche-explorer.html">SHA-256 Explorer</a>
+    <a href="address-script-decoder.html">Address &amp; Script</a>
+    <a href="merkle-spv-builder.html">Merkle &amp; SPV</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+  <nav class="crumbs"><a href="../index.html">Level 2</a> &rsaquo; Interactive Tools &rsaquo; Merkle Tree &amp; SPV Proof Builder</nav>
+  <div class="kicker">Interactive Tool 3 &middot; Module 5</div>
+  <h1>Interactive <em>Merkle Tree</em> &amp; SPV Proof Builder</h1>
+  <p class="lede">Add or edit transactions below to watch real <code>HASH256</code> digests bubble up to the 32-byte Merkle Root (including Bitcoin's odd-leaf duplication rule). Click any transaction to highlight its minimal SPV Merkle inclusion proof and verify it locally.</p>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+      <h3 style="margin:0">1. Block Transactions (Click a TX to generate its SPV Proof)</h3>
+      <div style="display:flex;gap:8px">
+        <button class="btn" id="addTxBtn">+ Add Transaction</button>
+        <button class="btn secondary" id="remTxBtn">&minus; Remove Last</button>
+      </div>
+    </div>
+    <div id="txList" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px"></div>
+  </div>
+
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+      <h3 style="margin:0">2. Live Merkle Tree Diagram</h3>
+      <div style="font-size:12.5px;color:var(--g2)">
+        <span style="color:var(--green);font-weight:700">&#9632; Selected TX &amp; Computed Path</span> &nbsp;|&nbsp;
+        <span style="color:var(--gold2);font-weight:700">&#9632; SPV Proof Sibling Hashes</span>
+      </div>
+    </div>
+    <div style="overflow-x:auto;margin-top:12px">
+      <svg id="merkleSvg" width="980" height="360" viewBox="0 0 980 360" style="width:100%;height:auto;background:#0A0D13;border:1px solid var(--bd);border-radius:10px"></svg>
+    </div>
+    <label class="field-label" style="margin-top:14px">Block Header Merkle Root (32 bytes)</label>
+    <div class="mono-out" id="rootOut">...</div>
+  </div>
+
+  <div class="panel">
+    <h3>3. Minimal SPV Inclusion Proof &amp; Local Verification</h3>
+    <div id="proofOut" class="mono-out" style="color:var(--tx);line-height:1.65">...</div>
+  </div>
+
+  <div class="pager">
+    <a href="address-script-decoder.html">&larr; Previous Tool: Address &amp; Script Decoder</a>
+    <a class="next" href="../assessment/index.html">Proceed to Level 2 Assessment &rarr;</a>
+  </div>
+<script>
+const enc = new TextEncoder();
+let txs = [
+  'Coinbase: 3.125 BTC -> Miner Pool',
+  'Alice -> Bob: 0.4200 BTC',
+  'Carol -> Dave: 1.1500 BTC',
+  'Eve -> Frank: 0.0850 BTC',
+  'Grace -> Heidi: 2.5000 BTC'
+];
+let selectedIdx = 1;
+
+async function hash256(u8) {
+  const h1 = new Uint8Array(await crypto.subtle.digest('SHA-256', u8));
+  return new Uint8Array(await crypto.subtle.digest('SHA-256', h1));
+}
+function toHex(u8) { return Array.from(u8, b => b.toString(16).padStart(2, '0')).join(''); }
+function concatU8(a, b) {
+  const out = new Uint8Array(a.length + b.length);
+  out.set(a, 0); out.set(b, a.length);
+  return out;
+}
+
+function renderTxInputs() {
+  const list = document.getElementById('txList');
+  list.innerHTML = '';
+  txs.forEach((txt, i) => {
+    const box = document.createElement('div');
+    box.style.background = i === selectedIdx ? 'rgba(34,197,94,0.12)' : '#1C2235';
+    box.style.border = '1px solid ' + (i === selectedIdx ? '#22C55E' : '#2A3045');
+    box.style.borderRadius = '8px';
+    box.style.padding = '8px 10px';
+    const hdr = document.createElement('div');
+    hdr.style.display = 'flex';
+    hdr.style.justifyContent = 'space-between';
+    hdr.style.alignItems = 'center';
+    hdr.style.marginBottom = '6px';
+    const lbl = document.createElement('span');
+    lbl.className = 'kicker';
+    lbl.textContent = 'TX #' + i;
+    lbl.style.color = i === selectedIdx ? '#22C55E' : '#22D3EE';
+    const btn = document.createElement('button');
+    btn.className = 'btn secondary';
+    btn.style.padding = '3px 8px';
+    btn.style.fontSize = '11px';
+    btn.textContent = i === selectedIdx ? 'Proving' : 'Prove SPV';
+    btn.addEventListener('click', () => { selectedIdx = i; renderTxInputs(); rebuildTree(); });
+    hdr.appendChild(lbl);
+    hdr.appendChild(btn);
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.value = txt;
+    inp.addEventListener('input', e => { txs[i] = e.target.value; rebuildTree(); });
+    box.appendChild(hdr);
+    box.appendChild(inp);
+    list.appendChild(box);
+  });
+}
+
+async function rebuildTree() {
+  if (selectedIdx >= txs.length) selectedIdx = txs.length - 1;
+  // Level 0 = leaves
+  const leaves = [];
+  for (const t of txs) leaves.push(await hash256(enc.encode(t)));
+  const levels = [leaves];
+  let cur = leaves;
+  while (cur.length > 1) {
+    const next = [];
+    for (let i = 0; i < cur.length; i += 2) {
+      const left = cur[i];
+      const right = (i + 1 < cur.length) ? cur[i + 1] : cur[i]; // Bitcoin odd-leaf duplication
+      next.push(await hash256(concatU8(left, right)));
+    }
+    levels.push(next);
+    cur = next;
+  }
+  const root = levels[levels.length - 1][0];
+  document.getElementById('rootOut').textContent = toHex(root);
+
+  // Compute SPV proof for selectedIdx
+  const proof = [];
+  const pathNodes = new Set();
+  const siblingNodes = new Set();
+  let idx = selectedIdx;
+  for (let lv = 0; lv < levels.length - 1; lv++) {
+    pathNodes.add(lv + ':' + idx);
+    const isRight = idx % 2 === 1;
+    const sibIdx = isRight ? idx - 1 : (idx + 1 < levels[lv].length ? idx + 1 : idx);
+    siblingNodes.add(lv + ':' + sibIdx);
+    proof.push({
+      level: lv,
+      side: isRight ? 'LEFT' : 'RIGHT',
+      hash: levels[lv][sibIdx],
+      duplicated: (!isRight && idx + 1 >= levels[lv].length)
+    });
+    idx = Math.floor(idx / 2);
+  }
+  pathNodes.add((levels.length - 1) + ':0');
+
+  // Verify proof locally
+  let acc = leaves[selectedIdx];
+  for (const step of proof) {
+    acc = step.side === 'LEFT' ? await hash256(concatU8(step.hash, acc)) : await hash256(concatU8(acc, step.hash));
+  }
+  const verified = toHex(acc) === toHex(root);
+
+  // Draw SVG
+  const svg = document.getElementById('merkleSvg');
+  const W = 980, H = 360;
+  const numLevels = levels.length;
+  const dy = H / (numLevels + 0.6);
+  let markup = '';
+  const coords = {};
+  for (let lv = 0; lv < numLevels; lv++) {
+    const arr = levels[lv];
+    const y = H - 42 - lv * dy;
+    const dx = W / (arr.length + 1);
+    arr.forEach((h, i) => {
+      coords[lv + ':' + i] = { x: dx * (i + 1), y };
+    });
+  }
+  // Draw edges
+  for (let lv = 0; lv < numLevels - 1; lv++) {
+    const arr = levels[lv];
+    for (let i = 0; i < arr.length; i++) {
+      const c1 = coords[lv + ':' + i];
+      const pIdx = Math.floor(i / 2);
+      const c2 = coords[(lv + 1) + ':' + pIdx];
+      const isPath = pathNodes.has(lv + ':' + i);
+      const isSib = siblingNodes.has(lv + ':' + i);
+      const stroke = isPath ? '#22C55E' : (isSib ? '#F59E0B' : '#2A3045');
+      markup += '<line x1="' + c1.x + '" y1="' + c1.y + '" x2="' + c2.x + '" y2="' + c2.y + '" stroke="' + stroke + '" stroke-width="' + (isPath || isSib ? 2.4 : 1.3) + '" />';
+    }
+  }
+  // Draw nodes
+  for (let lv = 0; lv < numLevels; lv++) {
+    const arr = levels[lv];
+    for (let i = 0; i < arr.length; i++) {
+      const { x, y } = coords[lv + ':' + i];
+      const key = lv + ':' + i;
+      const isPath = pathNodes.has(key);
+      const isSib = siblingNodes.has(key);
+      const ec = isPath ? '#22C55E' : (isSib ? '#F59E0B' : '#22D3EE');
+      const fc = isPath ? '#10251C' : (isSib ? '#2A2010' : '#161B27');
+      const label = lv === numLevels - 1 ? 'ROOT' : (lv === 0 ? 'TX ' + i : 'H(' + lv + ',' + i + ')');
+      const shortH = toHex(arr[i]).slice(0, 8) + '..';
+      markup += '<rect x="' + (x - 48) + '" y="' + (y - 20) + '" width="96" height="40" rx="7" fill="' + fc + '" stroke="' + ec + '" stroke-width="1.8" />';
+      markup += '<text x="' + x + '" y="' + (y - 4) + '" text-anchor="middle" fill="' + ec + '" font-family="JetBrains Mono,monospace" font-size="10" font-weight="700">' + label + '</text>';
+      markup += '<text x="' + x + '" y="' + (y + 12) + '" text-anchor="middle" fill="#F0F2F8" font-family="JetBrains Mono,monospace" font-size="10">' + shortH + '</text>';
+    }
+  }
+  svg.innerHTML = markup;
+
+  // Proof text
+  const lines = [
+    'Target Transaction: TX #' + selectedIdx + ' ("' + txs[selectedIdx] + '")',
+    'Leaf TXID = ' + toHex(leaves[selectedIdx]),
+    'Proof Size: ' + proof.length + ' hashes (' + (proof.length * 32) + ' bytes) instead of all ' + txs.length + ' transactions.',
+    '--- Sibling Proof Steps ---',
+    ...proof.map((s, k) => '  Step ' + (k + 1) + ': Concatenate on ' + s.side + ' -> ' + toHex(s.hash) + (s.duplicated ? '  [odd-leaf self-duplicate]' : '')),
+    '--- Local SPV Verification ---',
+    'Computed Root = ' + toHex(acc),
+    'Status: ' + (verified ? 'VERIFIED! Matches Block Header Merkle Root.' : 'MISMATCH')
+  ];
+  document.getElementById('proofOut').textContent = lines.join('\n');
+}
+
+document.getElementById('addTxBtn').addEventListener('click', () => {
+  if (txs.length >= 8) return;
+  txs.push('Peer ' + txs.length + ' -> Merchant: ' + (Math.random() * 1.5 + 0.05).toFixed(4) + ' BTC');
+  renderTxInputs(); rebuildTree();
+});
+document.getElementById('remTxBtn').addEventListener('click', () => {
+  if (txs.length <= 2) return;
+  txs.pop();
+  renderTxInputs(); rebuildTree();
+});
+
+renderTxInputs();
+rebuildTree();
+</script>
+<div class="disclaimer"><p><strong>General information only.</strong> Published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth) for educational purposes. This interactive tool runs entirely in your browser for cryptographic study and does not generate production keys for live funds.</p></div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Bitcoin Course: Beginner to Advanced &middot; Level 2</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information only</div>
+</footer>
+</body>
+</html>

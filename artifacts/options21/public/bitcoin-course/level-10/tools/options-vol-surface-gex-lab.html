@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTC Options Vol Surface & Dealer GEX Lab — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive Bitcoin options term structure, 25-delta smile, and dealer Gamma/Vanna visualiser.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="market-structure-regime-desk.html">Regime Desk</a>
+    <a href="options-vol-surface-gex-lab.html">Vol &amp; GEX Lab</a>
+    <a href="systematic-trend-carry-backtester.html">Quant Sim</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs"><a href="../../index.html">Bitcoin Course</a> <span>/</span> <a href="../index.html">Level 10</a> <span>/</span> <span>Tool 02: Options Vol Surface &amp; GEX Lab</span></div>
+  <div class="kicker">Interactive Derivatives Tool · Tool 2 of 3</div>
+  <h1>BTC Options <em>Vol Surface &amp; Dealer GEX Lab</em></h1>
+  <p class="lede">Simulate Bitcoin's 25-delta volatility smile, ATM term structure (contango vs event inversion), and strike-by-strike dealer Gamma and Vanna positioning around your spot price.</p>
+
+  <div class="tool-panel">
+    <div class="tool-grid">
+      <div class="field"><label for="spotPx">BTC Spot Price <span class="range-val" id="oSpot">$95,000</span></label><input id="spotPx" type="range" min="60" max="150" step="1" value="95"></div>
+      <div class="field"><label for="iv7">7-Day ATM IV <span class="range-val" id="oIv7">54%</span></label><input id="iv7" type="range" min="25" max="105" step="1" value="54"></div>
+      <div class="field"><label for="iv30">30-Day DVOL (ATM) <span class="range-val" id="oIv30">58%</span></label><input id="iv30" type="range" min="25" max="100" step="1" value="58"></div>
+      <div class="field"><label for="iv90">90-Day ATM IV <span class="range-val" id="oIv90">62%</span></label><input id="iv90" type="range" min="30" max="95" step="1" value="62"></div>
+      <div class="field"><label for="rr25">25Δ Risk Reversal (Skew) <span class="range-val" id="oRr">+4.0%</span></label><input id="rr25" type="range" min="-15" max="15" step="0.5" value="4.0"></div>
+      <div class="field"><label for="fly25">25Δ Butterfly (Wings) <span class="range-val" id="oFly">+3.5%</span></label><input id="fly25" type="range" min="0.5" max="9.0" step="0.5" value="3.5"></div>
+      <div class="field"><label for="dealerTilt">Customer Flow Bias</label>
+        <select id="dealerTilt">
+          <option value="overwrite" selected>Call Overwriting (+GEX Call Wall)</option>
+          <option value="call_buy">Aggressive Call Buying (−GEX Squeeze)</option>
+          <option value="put_buy">Panic Put Hedging (Downside −GEX)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><div class="kpi-label">Term Structure</div><div class="kpi-val" id="kTerm">—</div><div class="kpi-sub" id="kTermSub">—</div></div>
+    <div class="kpi"><div class="kpi-label">25Δ Call / Put IV</div><div class="kpi-val" id="kSmile">—</div><div class="kpi-sub" id="kSkewReg">—</div></div>
+    <div class="kpi"><div class="kpi-label">Net Dealer GEX</div><div class="kpi-val" id="kGex">—</div><div class="kpi-sub" id="kGexSub">—</div></div>
+    <div class="kpi"><div class="kpi-label">Vanna Bias (IV ↓)</div><div class="kpi-val" id="kVanna">—</div><div class="kpi-sub" id="kVannaSub">—</div></div>
+  </div>
+
+  <h3>1. 30-Day Volatility Smile &amp; Term Structure</h3>
+  <div class="chart-box"><svg id="volSvg" viewBox="0 0 900 280" width="900" height="280" aria-label="Volatility smile and term structure"></svg></div>
+
+  <h3>2. Strike-by-Strike Dealer Gamma Exposure (GEX) Profile</h3>
+  <div class="chart-box"><svg id="gexSvg" viewBox="0 0 900 260" width="900" height="260" aria-label="Dealer GEX profile by strike"></svg></div>
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Seek independent licensed financial, tax, and legal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+<script>
+function updateVolLab() {
+  var spot = parseFloat(document.getElementById('spotPx').value);
+  var iv7 = parseFloat(document.getElementById('iv7').value);
+  var iv30 = parseFloat(document.getElementById('iv30').value);
+  var iv90 = parseFloat(document.getElementById('iv90').value);
+  var rr = parseFloat(document.getElementById('rr25').value);
+  var fly = parseFloat(document.getElementById('fly25').value);
+  var tilt = document.getElementById('dealerTilt').value;
+
+  document.getElementById('oSpot').textContent = '$' + spot + ',000';
+  document.getElementById('oIv7').textContent = iv7 + '%';
+  document.getElementById('oIv30').textContent = iv30 + '%';
+  document.getElementById('oIv90').textContent = iv90 + '%';
+  document.getElementById('oRr').textContent = (rr >= 0 ? '+' : '') + rr.toFixed(1) + '%';
+  document.getElementById('oFly').textContent = '+' + fly.toFixed(1) + '%';
+
+  var iv25c = iv30 + fly + rr / 2;
+  var iv25p = iv30 + fly - rr / 2;
+  var iv10c = iv30 + fly * 2.1 + rr * 0.85;
+  var iv10p = iv30 + fly * 2.1 - rr * 0.85;
+  var slope = iv90 - iv7;
+
+  document.getElementById('kTerm').textContent = slope < -2 ? 'INVERTED' : (slope > 2 ? 'CONTANGO' : 'FLAT');
+  document.getElementById('kTermSub').textContent = '90D − 7D = ' + (slope >= 0 ? '+' : '') + slope.toFixed(0) + ' vol pts';
+  document.getElementById('kSmile').textContent = iv25c.toFixed(1) + '% / ' + iv25p.toFixed(1) + '%';
+  document.getElementById('kSkewReg').textContent = rr > 2 ? 'Call-Bid Bull Skew' : (rr < -2 ? 'Put-Bid Fear Skew' : 'Balanced Smile');
+
+  var yMap = function(v){ return 235 - Math.max(0, Math.min(100, v - 20)) * 2.1; };
+  var smilePts = [[60,yMap(iv10p)],[150,yMap(iv25p)],[240,yMap(iv30)],[330,yMap(iv25c)],[420,yMap(iv10c)]].map(function(p){ return p[0]+','+p[1].toFixed(1); }).join(' ');
+  var iv14 = iv7 * 0.6 + iv30 * 0.4;
+  var iv180 = iv90 + (slope > 0 ? 2 : -1);
+  var termPts = [[520,yMap(iv7)],[600,yMap(iv14)],[685,yMap(iv30)],[775,yMap(iv90)],[860,yMap(iv180)]].map(function(p){ return p[0]+','+p[1].toFixed(1); }).join(' ');
+  var termCol = slope < -2 ? '#EF4444' : '#22D3EE';
+
+  document.getElementById('volSvg').innerHTML =
+    '<rect width="900" height="280" rx="8" fill="#0B0E16"/>' +
+    '<text x="40" y="28" fill="#FBBF24" font-family="monospace" font-size="12" font-weight="bold">30D VOLATILITY SMILE BY DELTA</text>' +
+    '<text x="500" y="28" fill="' + termCol + '" font-family="monospace" font-size="12" font-weight="bold">ATM TERM STRUCTURE (' + (slope < -2 ? 'BACKWARDATION' : 'CONTANGO') + ')</text>' +
+    '<line x1="465" y1="20" x2="465" y2="265" stroke="#2A3045"/>' +
+    '<line x1="50" y1="235" x2="435" y2="235" stroke="#8892A4"/><line x1="505" y1="235" x2="875" y2="235" stroke="#8892A4"/>' +
+    '<polyline fill="none" stroke="#F59E0B" stroke-width="3.2" points="' + smilePts + '"/>' +
+    '<polyline fill="none" stroke="' + termCol + '" stroke-width="3.2" points="' + termPts + '"/>' +
+    '<text x="60" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">10ΔP</text>' +
+    '<text x="150" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">25ΔP</text>' +
+    '<text x="240" y="255" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="10.5">ATM</text>' +
+    '<text x="330" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">25ΔC</text>' +
+    '<text x="420" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">10ΔC</text>' +
+    '<text x="520" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">7D (' + iv7 + '%)</text>' +
+    '<text x="600" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">14D</text>' +
+    '<text x="685" y="255" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="10.5">30D (' + iv30 + '%)</text>' +
+    '<text x="775" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">90D (' + iv90 + '%)</text>' +
+    '<text x="860" y="255" text-anchor="middle" fill="#BCC5D6" font-family="monospace" font-size="10.5">180D</text>';
+
+  var offsets = [-15, -10, -5, -2, 0, 2, 5, 10, 15];
+  var vals = tilt === 'overwrite' ? [-18,-26,-12,8,22,30,44,24,10] : (tilt === 'call_buy' ? [-12,-16,-8,-14,-22,-32,-40,-28,-14] : [-38,-46,-34,-20,-10,8,16,12,6]);
+  var netGex = vals.reduce(function(a,b){ return a+b; }, 0);
+  document.getElementById('kGex').textContent = (netGex >= 0 ? '+$' : '-$') + Math.abs(netGex) + 'M';
+  document.getElementById('kGexSub').textContent = netGex >= 0 ? 'Pinning / Vol Dampener' : 'Trend / Squeeze Amplifier';
+  document.getElementById('kVanna').textContent = tilt === 'put_buy' ? 'STRONG BUY' : (tilt === 'call_buy' ? 'SELL DRAG' : 'MILD BUY');
+  document.getElementById('kVannaSub').textContent = tilt === 'put_buy' ? 'Vol crush forces dealer buyback' : 'If DVOL drops 8 pts';
+
+  var bars = '';
+  offsets.forEach(function(off, i) {
+    var x = 75 + i * 88, v = vals[i], h = Math.abs(v) * 1.75, y = v >= 0 ? 140 - h : 140;
+    var col = v >= 0 ? '#22C55E' : '#EF4444';
+    bars += '<rect x="' + x + '" y="' + y.toFixed(1) + '" width="52" height="' + h.toFixed(1) + '" rx="4" fill="' + col + '" fill-opacity="0.85"/>';
+    bars += '<text x="' + (x+26) + '" y="242" text-anchor="middle" fill="' + (off===0 ? '#22D3EE' : '#BCC5D6') + '" font-family="monospace" font-size="11">$' + (spot+off) + 'k</text>';
+    bars += '<text x="' + (x+26) + '" y="' + (v>=0 ? (y-5).toFixed(1) : (y+h+13).toFixed(1)) + '" text-anchor="middle" fill="' + col + '" font-family="monospace" font-size="10.5">' + (v>=0?'+':'') + v + 'M</text>';
+  });
+  document.getElementById('gexSvg').innerHTML =
+    '<rect width="900" height="260" rx="8" fill="#0B0E16"/>' +
+    '<text x="40" y="26" fill="#22D3EE" font-family="monospace" font-size="12" font-weight="bold">ESTIMATED DEALER GAMMA EXPOSURE BY STRIKE ($M PER 1% SPOT MOVE) · SPOT = $' + spot + 'k</text>' +
+    '<line x1="55" y1="140" x2="865" y2="140" stroke="#8892A4" stroke-width="1.3"/>' +
+    '<line x1="453" y1="42" x2="453" y2="225" stroke="#22D3EE" stroke-dasharray="4 4"/>' + bars;
+}
+document.addEventListener('DOMContentLoaded', function() {
+  ['spotPx','iv7','iv30','iv90','rr25','fly25','dealerTilt'].forEach(function(id) {
+    document.getElementById(id).addEventListener('input', updateVolLab);
+    document.getElementById(id).addEventListener('change', updateVolLab);
+  });
+  updateVolLab();
+});
+</script>
+</body></html>

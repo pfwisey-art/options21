@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Level 4 Topic Cards (12) | Options21 Bitcoin Course</title>
+<meta name="description" content="12 complete 10-point Bitcoin custody Topic Cards for Level 4.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="">Level 4</a><a href="../cards/index.html" class="active">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Topic Cards</nav>
+<div class="kicker">Level 4 · The 10-Point Topic Card Standard</div>
+<h1>Custody <em>Topic Cards</em></h1>
+<p class="lede">Every major wallet architecture, backup medium, signing workflow, and self-hosted stack in Level 4 is distilled onto the same 10-point standard — so you can compare trade-offs, costs, attack surfaces, privacy, and Australian compliance apples-to-apples.</p>
+<div class="meta">
+  <span class="gold">12 Complete Topic Cards</span>
+  <span class="teal">10 Standardised Points Each</span>
+  <span>Australian &amp; US Regulatory Context</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px" id="cat-filters"><button class="btn" data-cat="ALL">All (12)</button><button class="btn secondary" data-cat="Monitoring &amp; Auditing">Monitoring &amp; Auditing</button><button class="btn secondary" data-cat="Multisignature Custody">Multisignature Custody</button><button class="btn secondary" data-cat="Operational Security">Operational Security</button><button class="btn secondary" data-cat="Physical Storage Media">Physical Storage Media</button><button class="btn secondary" data-cat="Seeds &amp; Key Protection">Seeds &amp; Key Protection</button><button class="btn secondary" data-cat="Signing &amp; Transport">Signing &amp; Transport</button><button class="btn secondary" data-cat="Sovereign Infrastructure">Sovereign Infrastructure</button><button class="btn secondary" data-cat="Wallets &amp; Architecture">Wallets &amp; Architecture</button></div>
+<div class="cards" id="card-deck">
+<article class="card" data-cat="Wallets &amp; Architecture">
+  <div>
+    <div class="kicker">TC-01 · Wallets &amp; Architecture</div>
+    <h3><a href="01-single-sig-hot-wallet.html">Single-Sig Hot Wallet</a></h3>
+    <p>A software wallet running on an internet-connected phone or computer that holds a single private-key seed in local storage and signs Bitcoin transactions directly.</p>
+  </div>
+  <div class="card-foot">
+    <span>Spending / Everyday (&lt; AUD $2,000)</span>
+    <a href="01-single-sig-hot-wallet.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Wallets &amp; Architecture">
+  <div>
+    <div class="kicker">TC-02 · Wallets &amp; Architecture</div>
+    <h3><a href="02-single-sig-hardware-wallet.html">Single-Sig Hardware Wallet</a></h3>
+    <p>A dedicated, single-purpose physical signing device that generates and stores your master private key inside an isolated secure element so the key never touches an internet-connected computer.</p>
+  </div>
+  <div class="card-foot">
+    <span>Personal Savings (AUD $2,000 – $50,000)</span>
+    <a href="02-single-sig-hardware-wallet.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Seeds &amp; Key Protection">
+  <div>
+    <div class="kicker">TC-03 · Seeds &amp; Key Protection</div>
+    <h3><a href="03-bip39-passphrase.html">BIP 39 Passphrase (25th Word)</a></h3>
+    <p>An optional user-supplied string appended to the PBKDF2 salt (<code>'mnemonic' + passphrase</code>) during BIP 39 seed stretching, producing a completely separate master key and wallet from the same 12 or 24 words.</p>
+  </div>
+  <div class="card-foot">
+    <span>Advanced Single-Sig &amp; Plausible Deniability</span>
+    <a href="03-bip39-passphrase.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Seeds &amp; Key Protection">
+  <div>
+    <div class="kicker">TC-04 · Seeds &amp; Key Protection</div>
+    <h3><a href="04-slip39-shamir-backup.html">SLIP 39 Shamir Backup</a></h3>
+    <p>A SatoshiLabs standard that splits a single master secret into <code>N</code> cryptographic shares (using Shamir's Secret Sharing over GF(256)) such that any threshold <code>M</code> shares reconstruct the secret while fewer than <code>M</code> reveal zero bits of information.</p>
+  </div>
+  <div class="card-foot">
+    <span>Split-Backup Single-Sig Recovery</span>
+    <a href="04-slip39-shamir-backup.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Signing &amp; Transport">
+  <div>
+    <div class="kicker">TC-05 · Signing &amp; Transport</div>
+    <h3><a href="05-air-gapped-psbt.html">Air-Gapped PSBT Signing (BIP 174)</a></h3>
+    <p>A workflow that physically disconnects the signing hardware from every network and USB cable by passing Partially Signed Bitcoin Transactions (BIP 174) back and forth via microSD card or animated QR codes.</p>
+  </div>
+  <div class="card-foot">
+    <span>Intermediate to Institutional Cold Storage</span>
+    <a href="05-air-gapped-psbt.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Multisignature Custody">
+  <div>
+    <div class="kicker">TC-06 · Multisignature Custody</div>
+    <h3><a href="06-2-of-3-sovereign-multisig.html">2-of-3 Sovereign Multisig</a></h3>
+    <p>A native Bitcoin script (<code>wsh(sortedmulti(2,K1,K2,K3))</code>) requiring any 2 of 3 independent private keys — ideally from three different hardware vendors in three separate geographic locations — to spend funds.</p>
+  </div>
+  <div class="card-foot">
+    <span>Household &amp; SMSF Gold Standard (AUD $50k – $2M+)</span>
+    <a href="06-2-of-3-sovereign-multisig.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Multisignature Custody">
+  <div>
+    <div class="kicker">TC-07 · Multisignature Custody</div>
+    <h3><a href="07-3-of-5-institutional-multisig.html">3-of-5 Institutional Multisig</a></h3>
+    <p>A high-redundancy Bitcoin quorum (<code>wsh(sortedmulti(3,K1..K5))</code>) requiring 3 of 5 independent signers across multiple vendors, officers, and jurisdictions to authorise any movement of funds.</p>
+  </div>
+  <div class="card-foot">
+    <span>Corporate Treasury / Large Trust / Multi-Family (AUD $2M+)</span>
+    <a href="07-3-of-5-institutional-multisig.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Multisignature Custody">
+  <div>
+    <div class="kicker">TC-08 · Multisignature Custody</div>
+    <h3><a href="08-collaborative-custody.html">Collaborative Custody (Unchained / Nunchuk / Casa / Theya)</a></h3>
+    <p>A 2-of-3 (or 3-of-5) multisig arrangement where you hold the majority of keys (e.g., 2 of 3) and a specialised Bitcoin company holds a single backup/co-signing key — never able to move funds alone.</p>
+  </div>
+  <div class="card-foot">
+    <span>Assisted Sovereign 2-of-3 Custody &amp; Inheritance</span>
+    <a href="08-collaborative-custody.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Physical Storage Media">
+  <div>
+    <div class="kicker">TC-09 · Physical Storage Media</div>
+    <h3><a href="09-steel-seed-backup.html">Steel Seed Backup</a></h3>
+    <p>Engraving, stamping, or punching the first four letters of each BIP 39 seed word (or its 4-digit BIP 39 index number) into marine-grade 304/316 stainless steel or titanium to survive fire, flood, and corrosion.</p>
+  </div>
+  <div class="card-foot">
+    <span>Mandatory for All Cold Storage</span>
+    <a href="09-steel-seed-backup.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Monitoring &amp; Auditing">
+  <div>
+    <div class="kicker">TC-10 · Monitoring &amp; Auditing</div>
+    <h3><a href="10-watch-only-wallet-descriptors.html">Watch-Only Wallet &amp; xpub / Output Descriptor Verification</a></h3>
+    <p>A wallet containing only extended public keys (<code>xpub</code>/<code>zpub</code>) or a full BIP 380 output descriptor — allowing unlimited address generation, balance monitoring, and PSBT drafting with zero ability to spend.</p>
+  </div>
+  <div class="card-foot">
+    <span>Essential for All Cold Storage &amp; SMSFs</span>
+    <a href="10-watch-only-wallet-descriptors.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Operational Security">
+  <div>
+    <div class="kicker">TC-11 · Operational Security</div>
+    <h3><a href="11-duress-decoy-wallet.html">Duress / Decoy Wallet Opsec</a></h3>
+    <p>A plausible, pre-funded secondary wallet (via an empty BIP 39 passphrase or hardware duress PIN) designed to be surrendered under physical coercion ('the $5 wrench attack') while keeping primary cold-storage funds hidden or geographically unspendable.</p>
+  </div>
+  <div class="card-foot">
+    <span>Physical Coercion Defence</span>
+    <a href="11-duress-decoy-wallet.html">Open Card →</a>
+  </div>
+</article><article class="card" data-cat="Sovereign Infrastructure">
+  <div>
+    <div class="kicker">TC-12 · Sovereign Infrastructure</div>
+    <h3><a href="12-self-hosted-node-electrum-stack.html">Self-Hosted Node + Electrum / Fulcrum Stack</a></h3>
+    <p>Running your own validating Bitcoin Core full node alongside a local Electrum server (Fulcrum or Electrs) on dedicated hardware (Umbrel, Start9, myNode, or RaspiBlitz) so every wallet query and broadcast stays strictly inside your own network.</p>
+  </div>
+  <div class="card-foot">
+    <span>Complete Verification &amp; Query Privacy</span>
+    <a href="12-self-hosted-node-electrum-stack.html">Open Card →</a>
+  </div>
+</article>
+</div>
+<div class="pager">
+  <a href="../index.html"><small>Back</small>Level 4 Overview</a>
+  <a class="next" href="../tools/index.html"><small>Practice</small>Interactive Custody Tools →</a>
+</div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+<script>
+(function(){
+  const btns = document.querySelectorAll('#cat-filters button');
+  const cards = document.querySelectorAll('#card-deck .card');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const cat = btn.dataset.cat;
+      btns.forEach(b => { b.className = b === btn ? 'btn' : 'btn secondary'; });
+      cards.forEach(c => {
+        c.style.display = (cat === 'ALL' || c.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

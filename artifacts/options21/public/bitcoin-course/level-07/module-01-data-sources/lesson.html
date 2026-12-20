@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 01: On-Chain Data Sources | Options21 Bitcoin Course</title>
+<meta name="description" content="Glassnode, CryptoQuant, Checkonchain, BGeometrics, Coin Metrics, Mempool.space & Direct Bitcoin Core RPC">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7: On-Chain Analysis</a> <span>/</span>
+    <span>Module 01: On-Chain Data Sources</span>
+  </div>
+  <div class="kicker">Level 7 · Module 01 of 07 · On-Chain Analysis</div>
+  <h1>Module 01: <em>On-Chain Data Sources</em></h1>
+  <p class="lede">Glassnode, CryptoQuant, Checkonchain, BGeometrics, Coin Metrics, Mempool.space & Direct Bitcoin Core RPC</p>
+
+  <div class="meta">
+    <span class="accent">25 min read</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>7-Slide Deck (PPTX)</span>
+    <span>Narrated Explainer Video</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 01 Narrated Explainer · en-AU-WilliamNeural</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Welcome to Module 1 of Level 7: On-Chain Data Sources. Every Bitcoin on-chain metric begins at the same deterministic foundation: the validated blocks and UTXO set inside Bitcoin Core. From there, indexers like Electrs or Fulcrum organise transaction histories, price feeds attach historical dollar values, and analytics platforms apply entity clustering to separate economic transfers from internal wallet shuffles. In this module, we compare seven key sources: Glassnode, CryptoQuant, Checkonchain, BGeometrics, Coin Metrics, Mempool.space, and direct Bitcoin Core RPC. You will learn why two providers can report slightly different values for Realised Cap or Exchange Balance, how retroactive cluster re-labelling introduces look-ahead bias, and how to build a reproducible, sovereign analyst workflow for under four hundred Australian dollars.</p>
+    </details>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Trace the four-stage pipeline from raw Bitcoin Core blocks to entity-adjusted macro indicators.</li><li>Compare free vs paid tiers across Glassnode, CryptoQuant, Checkonchain, BGeometrics, Coin Metrics, Mempool.space, and direct Bitcoin Core RPC.</li><li>Diagnose why two respected providers report different values for Realised Cap, SOPR, or Exchange Balances.</li><li>Design a reproducible, low-cost Australian analyst stack under A$400 with strict provenance logging.</li></ul>
+  </section>
+
+  
+<h2>1. From Raw Blocks to Macro Indicators</h2>
+<p>Every Bitcoin on-chain indicator begins with the exact same public, deterministic dataset: the chain of Proof-of-Work blocks validated by Bitcoin Core since 3 January 2009. At the consensus layer, there is zero ambiguity. Every full node in Perth, Zurich, or Tokyo agrees to the exact satoshi on the circulating supply, the block height at which every Unspent Transaction Output (UTXO) was created, the fee paid in every transaction, and the mining difficulty target of every 2,016-block epoch.</p>
+<p>Yet open Glassnode, CryptoQuant, and Coin Metrics side by side on the same Tuesday morning and you will immediately notice small — and occasionally large — differences in metrics like <em>Realised Cap</em>, <em>Exchange Net Flow</em>, or <em>Active Entities</em>. Understanding <strong>where</strong> determinism ends and proprietary interpretation begins is the first hallmark of a competent on-chain analyst.</p>
+<figure>
+  <img src="diagrams/diag-01.png" alt="The Bitcoin On-Chain Data Pipeline — from deterministic consensus blocks to entity-adjusted indicators.">
+  <figcaption>
+    <span><strong>Figure 01.1:</strong> The Bitcoin On-Chain Data Pipeline — from deterministic consensus blocks to entity-adjusted indicators.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-01.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-01.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>As the pipeline above illustrates, raw consensus data passes through three transformative layers before it ever reaches a chart on your screen:</p>
+<ol>
+  <li><strong>Chain Indexing (Electrs / Fulcrum / Custom Rust or Go Parsers):</strong> Bitcoin Core optimises for consensus validation, not analytical SQL queries. Indexers unpack raw block files into queryable address histories, spent-output lookup tables, and UTXO creation-height maps.</li>
+  <li><strong>Price &amp; Entity Attribution:</strong> Bitcoin itself has no native USD or AUD price oracle. Every analytics platform must join each block's UTC timestamp against a chosen spot price series (hourly VWAP, minute-level composite, or daily UTC close). Simultaneously, commercial providers overlay heuristic wallet clusters tagging major exchanges, miners, ETF custodians, and government seizures.</li>
+  <li><strong>Metric Aggregation:</strong> Finally, the engine computes higher-order ratios such as MVRV Z-Score, STH-SOPR, Reserve Risk, and URPD, smoothing noisy daily series with 7-day or 30-day moving averages where appropriate.</li>
+</ol>
+
+<blockquote class="callout key">
+  <p><strong>Core Principle:</strong> Never treat an on-chain chart as an infallible fact of physics. Treat consensus primitives (supply, block height, raw CDD, difficulty) as hard facts, and treat entity-adjusted or price-joined derivatives (Exchange Balance, Entity-Adjusted SOPR) as <em>statistical estimates</em> whose methodology you must know.</p>
+</blockquote>
+
+<h2>2. Comparing the Seven Major Bitcoin Data Sources</h2>
+<p>Because Bitcoin is an open network, no single vendor holds a monopoly on its data. An Australian retail analyst or boutique research desk has seven primary sources to choose from, spanning completely free sovereign tooling to enterprise institutional subscriptions:</p>
+<figure>
+  <img src="diagrams/diag-02.png" alt="Provider Comparison Matrix — free vs paid tiers, API coverage, and reproducibility across seven major Bitcoin data sources.">
+  <figcaption>
+    <span><strong>Figure 01.2:</strong> Provider Comparison Matrix — free vs paid tiers, API coverage, and reproducibility across seven major Bitcoin data sources.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-02.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-02.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<ul>
+  <li><strong>Glassnode:</strong> Widely regarded as the industry benchmark for entity-adjusted UTXO analytics, 155-day STH/LTH cohort splits, and URPD. Its free Tier 1 plan provides delayed (24h) access to foundational charts, while Advanced (~US$39/mo) and Professional (~US$799+/mo) unlock entity-adjusted APIs, cohort breakdowns, and higher-frequency resolution.</li>
+  <li><strong>CryptoQuant:</strong> Particularly strong on exchange reserve tracking, miner pool outflows, and pairing on-chain data with centralised derivatives metrics (perpetual funding, open interest, liquidation heatmaps). Free tier offers delayed web charts; paid plans scale from ~US$39/mo to institutional API licences.</li>
+  <li><strong>Checkonchain:</strong> Built by former Glassnode lead analyst James Check (an Australian!), Checkonchain is strictly Bitcoin-only, offers an extraordinarily generous suite of free macro cycle charts (MVRV, STH Cost Basis, Cointime Economics, Sell-Side Risk Ratio), and avoids altcoin clutter.</li>
+  <li><strong>BGeometrics:</strong> A clean, developer-friendly Bitcoin on-chain API offering free rate-limited JSON endpoints for MVRV Z-Score, NUPL, SOPR, Puell Multiple, RHODL, and Realised Price — ideal for Python learners building automated weekly briefs without an enterprise budget.</li>
+  <li><strong>Coin Metrics:</strong> Institutional-grade data provider known for transparent, published methodologies (Free Float Supply, Realised Cap, CM Reference Rates) and downloadable Community CSV files that make historical academic reproduction straightforward.</li>
+  <li><strong>Mempool.space:</strong> 100% open-source, self-hostable block explorer and mempool visualiser with a zero-key public REST API (<code>https://mempool.space/api/v1/...</code>) for real-time fee bands, mining pool share, difficulty adjustments, and hashrate history.</li>
+  <li><strong>Direct Bitcoin Core RPC:</strong> The sovereign gold standard. Running your own node gives you zero rate limits, zero licensing restrictions, and direct access to <code>gettxoutsetinfo</code>, <code>dumptxoutset</code>, and block-level JSON-RPC.</li>
+</ul>
+
+<h2>3. Data Licensing, Reproducibility &amp; Schema Drift</h2>
+<p>If you publish research, run a systematic checklist, or audit a historical strategy, two operational traps will catch unprepared analysts: <strong>data licensing</strong> and <strong>schema drift</strong>.</p>
+<p>Commercial platforms typically prohibit redistributing raw CSV/API exports or republishing scraped charts without a commercial licence (often US$1,000–$3,000+/month). By contrast, metrics computed directly from your own Bitcoin Core node, Mempool.space (AGPL/open), or Coin Metrics Community data (with attribution) are far cleaner for reproducible personal and educational workflows.</p>
+<figure>
+  <img src="diagrams/diag-03.png" alt="Consensus Layer vs Interpretive Layer — diagnosing why two analytics platforms disagree on the same metric.">
+  <figcaption>
+    <span><strong>Figure 01.3:</strong> Consensus Layer vs Interpretive Layer — diagnosing why two analytics platforms disagree on the same metric.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-03.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-03.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<p>Even more insidious is <strong>retroactive cluster re-labelling</strong>. Suppose an analytics vendor discovers today that a previously unlabelled 140,000 BTC cluster actually belonged to a major exchange's cold storage since 2021. When they update their database, historical "Exchange Balance" charts from 2021–2025 shift overnight. If you backtest a trading rule on the revised series, you suffer from <em>look-ahead bias</em> — acting on labels that no human analyst possessed in 2022.</p>
+
+<div class="worked-check">
+  <h4>Worked Verification Example: Auditing a 5% Realised Price Discrepancy</h4>
+  <p>Suppose Provider A reports Bitcoin's Realised Price at <strong>US$38,400</strong> while Provider B reports <strong>US$36,500</strong> on the exact same UTC day (a 5.2% gap). Before assuming one is "broken", run a three-point audit:</p>
+  <ol>
+    <li><strong>Check Entity Adjustment:</strong> Provider A may compute <em>raw</em> Realised Cap (where an exchange shuffling 50,000 BTC internally at $90,000 re-prices those coins upward), whereas Provider B computes <em>entity-adjusted</em> Realised Cap (ignoring internal self-spends).</li>
+    <li><strong>Check Circulating Supply Denominator:</strong> Does the provider divide by total mined supply (~19.8M BTC) or exclude provably unspendable outputs (Genesis coinbase, OP_RETURN burns, duplicate BIP-30 coinbases)?</li>
+    <li><strong>Check Price Timestamping:</strong> Does the provider stamp each UTXO using the hourly VWAP at the block's median time past, or the daily 00:00 UTC close? On a ±8% volatile day, hourly vs daily stamping moves Realised Cap measurably.</li>
+  </ol>
+  <details class="check-ans">
+    <summary>Takeaway for Your Research Log</summary>
+    <p>Never mix Realised Price from Provider A with MVRV Z-Score from Provider B inside the same composite model. Lock one consistent methodology per metric and log <code>(provider, metric_slug, entity_adjusted_bool, pull_utc)</code> alongside every weekly snapshot.</p>
+  </details>
+</div>
+
+<h2>4. Assembling an Australian Sovereign Analyst Stack</h2>
+<p>You do not need an A$1,200/month enterprise data terminal to read Bitcoin's 4-year cycles accurately. For under A$400 in one-time hardware (a 2 TB NVMe SSD and a refurbished 16 GB mini-PC running Ubuntu or StartOS/Umbrel), you can pair local Bitcoin Core validation with free public APIs:</p>
+<figure>
+  <img src="diagrams/diag-04.png" alt="The Sovereign Low-Cost Analyst Stack — combining a local full node with free open APIs under A$400.">
+  <figcaption>
+    <span><strong>Figure 01.4:</strong> The Sovereign Low-Cost Analyst Stack — combining a local full node with free open APIs under A$400.</span>
+    <span class="fig-links">
+      <a href="diagrams/diag-04.svg" target="_blank" rel="noopener">Open Vector SVG</a>
+      <a href="diagrams/diag-04.png" target="_blank" rel="noopener">Full PNG</a>
+    </span>
+  </figcaption>
+</figure>
+<pre><code># Example: Pulling deterministic chain health directly from Mempool.space (zero API key)
+curl -s https://mempool.space/api/v1/difficulty-adjustment | jq .
+curl -s https://mempool.space/api/v1/fees/recommended | jq .
+
+# Example: Querying your own local Bitcoin Core node for exact supply &amp; UTXO count
+bitcoin-cli gettxoutsetinfo
+</code></pre>
+
+<blockquote class="callout au">
+  <p><strong>Australian Context (Perth / AWST):</strong> Almost all global Bitcoin on-chain providers close their daily candles at <strong>00:00 UTC</strong>, which corresponds to <strong>08:00 AWST (Perth)</strong> year-round (and 10:00 AEST / 11:00 AEDT in Sydney/Melbourne). Scheduling your weekly on-chain dashboard script to run at 08:15 AWST ensures you always pull freshly finalised daily candles rather than partial intraday estimates.</p>
+</blockquote>
+
+<div class="worked-check">
+  <h4>Self-Check Question</h4>
+  <p>Which of the following metrics is 100% deterministic across every Bitcoin Core full node with zero entity-clustering subjectivity?</p>
+  <p>A) Exchange Net Flow &nbsp;|&nbsp; B) Entity-Adjusted SOPR &nbsp;|&nbsp; C) Raw Coin Days Destroyed (CDD) &nbsp;|&nbsp; D) Miner OTC Reserve Balance</p>
+  <details class="check-ans">
+    <summary>Reveal Answer &amp; Explanation</summary>
+    <p><strong>C) Raw Coin Days Destroyed (CDD).</strong> Raw CDD depends exclusively on consensus block heights, timestamps, and satoshi values of spent UTXOs. Exchange Net Flow, Entity-Adjusted SOPR, and Miner OTC balances all depend on heuristic address clustering and external labels.</p>
+  </details>
+</div>
+
+
+  <h2>Module 01 Resources &amp; Downloads</h2>
+  <div class="resources">
+    <a href="slides.pptx" download><small>PowerPoint Deck · 7 Slides + Notes</small><strong>Download Module 01 slides.pptx</strong></a>
+    <a href="../index.html#metrics"><small>Master Reference</small><strong>21-Metric On-Chain Reference Table</strong></a>
+    <a href="../cards/index.html"><small>10-Point Deep Dives</small><strong>Explore All 12 Topic Cards</strong></a>
+    <a href="../tools/onchain-cycle-dashboard.html"><small>Interactive Lab</small><strong>Launch 10-Metric Cycle Dashboard</strong></a>
+  </div>
+
+  <nav class="pager" aria-label="Module Navigation">
+    <a href="../index.html"><small>← Previous</small><strong>Level 7 Home</strong></a>
+    <a class="next" href="../module-02-self-run-analytics/lesson.html"><small>Next →</small><strong>Module 02: Self-Run Analytics</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · Self-Contained Educational Module · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 03: Perpetual Funding &amp; Delta-Neutral Blow-Ups — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="8-hour funding mechanics, ADL waterfalls, collateral traps, and why delta-neutral books fail.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 03</span>
+  </div>
+  <div class="kicker">Level 10 · Module 03 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 03: <em>Perpetual Funding &amp; Delta-Neutral Blow-Ups</em></h1>
+  <p class="lede">8-hour funding mechanics, ADL waterfalls, collateral traps, and why delta-neutral books fail.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 03 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 03: Perpetual Funding &amp; Delta-Neutral Blow-Ups</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 03 Video Transcript</summary>
+      <p>Module Three: Perpetual Funding Rates and Delta-Neutral Blow-Ups. Perpetual swaps replace expiry dates with eight-hour funding payments. Many traders assume buying spot and shorting perpetuals is risk-free income. It is not: split collateral across venues can cause a weekend short-leg liquidation followed by an unhedged reversal, and during violent crashes, exchange Auto-Deleveraging can forcibly close winning short hedges.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Explain the 8-hour perpetual swap funding mechanism and convert raw 8-hour rates into annualised carry.</li>
+      <li>Diagnose the five-stage anatomy of a 'delta-neutral' spot-long / perp-short blow-up caused by cross-venue collateral fragmentation.</li>
+      <li>Trace the offshore exchange liquidation waterfall from maintenance margin breach through the Insurance Fund to Auto-Deleveraging (ADL).</li>
+      <li>Trade and interpret divergences between spiky offshore perpetual funding and smoother CME institutional basis.</li>
+    </ul>
+  </div>
+
+  <h2>1. Perpetual Funding Mechanics &amp; Carry Conversion</h2>
+  <p>Invented for crypto markets and now responsible for the majority of global 24/7 Bitcoin derivatives turnover, the <strong>perpetual swap</strong> has no expiry date. Without an expiry settlement to force convergence, exchanges tether the perpetual price to a multi-venue spot index through periodic <strong>funding payments</strong> exchanged directly between longs and shorts every 8 hours (00:00, 08:00, and 16:00 UTC; 08:00, 16:00, and 00:00 AWST in Perth).</p>
+  <p>When the perpetual trades above the spot index, funding is positive and longs pay shorts. Most offshore exchanges bake in a baseline neutral interest rate of <code>+0.01% per 8 hours</code> (which annualises to <code>0.01% × 3 × 365 = +10.95% APR</code>). During retail leverage frenzies, funding routinely spikes to +0.05% to +0.10% per 8 hours (+55% to +110% APR). Crucially, unlike dated CME futures where you lock in your yield until expiry, perpetual funding floats every 8 hours — meaning a +35% APR carry trade can flip negative within a single afternoon sell-off.</p>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Perpetual Swap Funding Anchor Mechanism and 8-hour to Annualised APR conversion formula.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Perpetual Swap Funding Anchor Mechanism and 8-hour to Annualised APR conversion formula.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Anatomy of a Delta-Neutral Carry Blow-Up</h2>
+  <p>Every bull cycle attracts new funds promising "risk-free 25% USD yield" by buying spot Bitcoin and shorting offshore perpetuals. Every cycle, several of those funds blow up. The failure mode is almost never a directional bet — it is <strong>cross-venue collateral fragmentation</strong>.</p>
+  <p>Consider a desk holding 100 BTC spot at Custodian A and shorting 100 BTC of USDT-margined perpetuals at 4x leverage on Offshore Venue B. On Saturday evening, Bitcoin gaps up +22% in four hours while the perp premium blows out +1.8%. The fund's net equity is technically flat, but its +$2.0M gain sits locked in spot custody while its -$2.2M unrealised loss sits on Venue B's margin engine. Bank wires are closed, custody approvals take hours, and Bitcoin's mempool is congested. Venue B's liquidation engine forcibly buys back the 100 BTC short at the top of the wick. On Monday morning, Bitcoin mean-reverts -14% — and the fund now holds 100 BTC of completely unhedged spot, locking in a catastrophic double loss.</p>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Five-Stage Anatomy of a Delta-Neutral Carry Blow-Up and the four structural defences.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Five-Stage Anatomy of a Delta-Neutral Carry Blow-Up and the four structural defences.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <blockquote class="callout key">
+    <p><strong>Institutional Survival Rule:</strong> If you run perp carry, use unified portfolio margin on a single audited venue or <strong>1x coin-margined (inverse) shorts</strong> where the Bitcoin collateral itself appreciates one-for-one with the short liability — making upside liquidation mathematically impossible.</p>
+  </blockquote>
+
+  <h2>3. Auto-Deleveraging (ADL) &amp; the Insurance Fund Waterfall</h2>
+  <p>Even a perfectly hedged short trader faces a hidden offshore structural hazard during violent crashes: <strong>Auto-Deleveraging (ADL)</strong>. When leveraged longs are liquidated faster than the order book can absorb them, fills execute below bankruptcy (zero-equity) price. The exchange's Insurance Fund absorbs that deficit first. If a multi-billion-dollar crash depletes the Insurance Fund, the exchange socialises the remaining deficit by forcibly closing the most profitable, highest-leverage opposing short positions at the bankrupt trader's price.</p>
+  <p>Exchanges display an ADL priority indicator (typically 5 bars/lights) ranked by <code>PnL% × Effective Leverage</code>. If your short hedge lights up 4/5 or 5/5 during a sell-off, you are next in line to have your hedge involuntarily ripped off right in the middle of a crash.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="Offshore Exchange Liquidation Waterfall from Maintenance Margin Breach through Insurance Fund to ADL Priority Queue.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> Offshore Exchange Liquidation Waterfall from Maintenance Margin Breach through Insurance Fund to ADL Priority Queue.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Trading Perp Funding vs CME Basis Divergences</h2>
+  <p>Because offshore perpetuals are dominated by retail and high-leverage prop traders while CME reflects institutional capital, the spread between <strong>Annualised Offshore Perp Funding</strong> and <strong>CME 3-Month Basis</strong> is a potent sentiment gauge. When perp funding surges to +55% APR while CME basis stays muted at +11%, retail leverage is dangerously overextended without institutional sponsorship — a prime setup for a long-liquidation flush. Conversely, when perp funding plunges to -15% APR while CME basis holds positive at +4%, offshore panic has overshot institutional reality, often signalling an imminent short squeeze.</p>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="Annualised Offshore Perpetual Funding vs CME 3-Month Basis across a full leverage cycle.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> Annualised Offshore Perpetual Funding vs CME 3-Month Basis across a full leverage cycle.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> During a sudden -18% crash, your delta-neutral desk is short 50 BTC on an offshore perpetual at 6x leverage (+108% ROE) hedging 50 BTC spot held in cold storage. Your exchange ADL indicator flashes 5/5 bars. What is the exact risk and immediate desk action?</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>Your winning short hedge is at the top of the Auto-Deleveraging queue. If the Insurance Fund strains, the exchange will forcibly close your short at bankruptcy price, leaving your 50 BTC cold-storage spot unhedged in a falling market. Immediate action: add margin to cut effective leverage (dropping your ADL rank) or rotate part of the short hedge onto CME futures (which has clearinghouse mutualised default waterfalls and no retail ADL queue).</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-02-spot-futures-basis/lesson.html"><small>← Previous Module</small>Module 02: Spot-Futures Basis &amp; Reverse Basis</a>
+    <a class="next" href="../module-04-bitcoin-options-surface/lesson.html"><small>Next Module →</small>Module 04: The Bitcoin Options Surface</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2 Assessment | Options21 Bitcoin Course</title>
+<meta name="description" content="Level 2 assessment: three worked labs and a 30-question quiz on Bitcoin cryptography and the blockchain.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Assessment</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Assessment</div>
+  <h1>Level 2 <em>Assessment</em></h1>
+  <p class="lede">Three worked labs and a 30-question quiz covering hash functions, public keys, addresses, transactions, Merkle trees, blocks, difficulty, coin custody and cryptographic assumptions.</p>
+
+  <h2 id="labs">Worked Assessment Labs</h2>
+  <div class="cards">
+    <a class="card" href="lab-01-sha256-by-hand.html"><h3>Lab 1: SHA-256 by Hand</h3><p>Padding, message schedule and the first compression rounds for the NIST test vector "abc", with a downloadable Python walkthrough.</p></a>
+    <a class="card" href="lab-02-keypair-address-derivation.html"><h3>Lab 2: Keypair &amp; Address Derivation</h3><p>Toy educational scalar k = 7 to public key, HASH160, P2PKH, P2SH-P2WPKH, P2WPKH and P2TR addresses, with a downloadable Python script.</p></a>
+    <a class="card" href="lab-03-block-header-decode.html"><h3>Lab 3: Block Header Decode</h3><p>Little-endian parsing of the Genesis block and mainnet block 170 headers, nBits target decoding and double-SHA256 verification.</p></a>
+  </div>
+  <p>Lab scripts: <a href="scripts/lab1_sha256_by_hand.py" download>lab1_sha256_by_hand.py</a> · <a href="scripts/lab2_keypair_address_derivation.py" download>lab2_keypair_address_derivation.py</a> · <a href="scripts/lab3_block_header_decode.py" download>lab3_block_header_decode.py</a></p>
+
+  <h2 id="quiz">30-Question Quiz</h2>
+  <p>Choose one answer for each question. Feedback and an explanation appear as soon as you answer. Your score updates live. Aim for 24 out of 30 (80%) before moving on to Level 3.</p>
+  <div class="panel" id="scoreboard" aria-live="polite">
+    <strong>Score: <span id="score">0</span> / 30</strong> &nbsp;·&nbsp; Answered: <span id="answered">0</span> / 30
+    <div id="result" style="margin-top:8px"></div>
+    <p style="margin-bottom:0"><button class="btn secondary" id="retake" type="button">Retake quiz</button></p>
+  </div>
+  <form id="quiz"></form>
+  <div class="panel" style="text-align:center"><button class="btn" id="finish" type="button">Show final result</button></div>
+
+  <div class="pager">
+    <a href="../module-09-cryptographic-assumptions-and-failure-modes/lesson.html"><small>&larr; Previous</small>Module 9: Cryptographic Assumptions and Failure Modes</a>
+    <a class="next" href="../index.html"><small>Back &rarr;</small>Level 2 Overview</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+<script>
+(function(){
+  var QUESTIONS = [{"m": 1, "q": "What is the output size of SHA-256?", "o": ["256 bits (32 bytes)", "128 bits (16 bytes)", "160 bits (20 bytes)", "512 bits (64 bytes)"], "a": 0, "e": "SHA-256 always outputs 256 bits, written as 64 hex characters, regardless of input length."}, {"m": 1, "q": "What does HASH160 compute?", "o": ["RIPEMD-160(SHA-256(m))", "RIPEMD-160(RIPEMD-160(m))", "SHA-256(SHA-256(m))", "SHA-256(RIPEMD-160(m))"], "a": 0, "e": "HASH160 applies SHA-256 first, then RIPEMD-160, producing a 20-byte hash used in P2PKH, P2SH and P2WPKH."}, {"m": 1, "q": "Why does Bitcoin use double SHA-256 (HASH256) rather than a single SHA-256 in many places?", "o": ["To compress data to 20 bytes", "To make hashing faster", "To double the output length to 512 bits", "To defend against length-extension attacks"], "a": 3, "e": "In Merkle–Damgård hashes the digest is the internal state; hashing it again hides that state and blocks length extension."}, {"m": 1, "q": "Roughly how many output bits change when one input bit is flipped, due to the avalanche effect?", "o": ["About a quarter", "All 256", "Exactly one", "About half (around 128 of 256)"], "a": 3, "e": "A strong hash makes each output bit change with probability about 1/2 for any input change."}, {"m": 2, "q": "On secp256k1, how is a public key K derived from a private key k?", "o": ["K = k + G, point addition", "K = k·G, scalar multiplication of the generator point G", "K = SHA-256(k)", "K = G^k mod p using RSA"], "a": 1, "e": "The public key is the private scalar times the fixed generator point G."}, {"m": 2, "q": "What happens if the same ECDSA nonce is used to sign two different messages with the same private key?", "o": ["The private key can be recovered", "The signatures become twice as long", "Nothing; signatures remain secure", "The public key changes"], "a": 0, "e": "Two signatures with the same nonce give two linear equations that reveal the private key."}, {"m": 2, "q": "How long is a BIP 340 Schnorr signature?", "o": ["128 bytes", "71–73 bytes", "64 bytes", "33 bytes"], "a": 2, "e": "A BIP 340 signature is R.x (32 bytes) followed by s (32 bytes), always 64 bytes."}, {"m": 2, "q": "What does MuSig2 achieve?", "o": ["It encrypts transactions for privacy", "It aggregates several signers' keys and signatures into one key and one signature", "It compresses block headers to 32 bytes", "It replaces proof of work"], "a": 1, "e": "MuSig2 lets an n-of-n group produce a single aggregated Schnorr signature that looks like a single-sig spend."}, {"m": 3, "q": "Which prefix identifies a mainnet P2SH address in Base58Check?", "o": ["bc1q", "1", "bc1p", "3"], "a": 3, "e": "Mainnet P2SH addresses use version byte 0x05 and start with 3; P2PKH uses 0x00 and starts with 1."}, {"m": 3, "q": "Which encoding is used for Taproot (witness version 1) addresses?", "o": ["Bech32m", "Base64", "Bech32", "Base58Check"], "a": 0, "e": "BIP 350 specifies Bech32m for witness versions 1 to 16; witness version 0 uses Bech32."}, {"m": 3, "q": "What does a P2WPKH scriptPubKey look like?", "o": ["OP_1 followed by a 32-byte push", "OP_0 followed by a 20-byte push", "OP_HASH160 followed by a 20-byte push and OP_EQUAL", "OP_DUP OP_HASH160 … OP_CHECKSIG"], "a": 1, "e": "Native SegWit v0 key-hash outputs are witness version 0 (OP_0) plus a 20-byte program."}, {"m": 4, "q": "How is the fee of a Bitcoin transaction determined?", "o": ["It is written in a dedicated fee field", "Sum of input values minus sum of output values", "It is always 1% of the outputs", "It is set by the locktime"], "a": 1, "e": "The fee is implicit: whatever value comes in but does not go out is collected by the miner."}, {"m": 4, "q": "Which bytes mark a SegWit-serialised transaction after the version?", "o": ["0x6a 0x24", "0x00 0x01 (marker and flag)", "0xff 0xff", "0x01 0x00"], "a": 1, "e": "The marker 0x00 and flag 0x01 signal that witness data is present."}, {"m": 4, "q": "How is transaction weight calculated?", "o": ["4 × non-witness bytes + 1 × witness bytes", "4 × all bytes", "Non-witness bytes + 4 × witness bytes", "1 × all bytes"], "a": 0, "e": "Witness bytes are discounted, weighing 1 WU each, while other bytes weigh 4 WU each."}, {"m": 4, "q": "In a P2PKH spend, what does OP_EQUALVERIFY check?", "o": ["That HASH160 of the supplied public key equals the hash in the scriptPubKey", "That the locktime has passed", "That the fee is positive", "That the signature is 64 bytes"], "a": 0, "e": "OP_HASH160 hashes the public key, and OP_EQUALVERIFY checks it matches the committed hash, failing the script otherwise."}, {"m": 5, "q": "What is a parent node in a Bitcoin Merkle tree?", "o": ["The XOR of the two children", "HASH256 of the left child concatenated with the right child", "SHA-256 of the left child only", "RIPEMD-160 of both children"], "a": 1, "e": "Each internal node is the double SHA-256 of its two 32-byte children concatenated."}, {"m": 5, "q": "What happens at a Merkle tree level with an odd number of nodes?", "o": ["A zero hash is added", "The last node is dropped", "The tree stops early", "The last node is duplicated and hashed with itself"], "a": 3, "e": "Bitcoin duplicates the unpaired node so every parent has two children."}, {"m": 5, "q": "How does the size of a Merkle inclusion proof grow with the number of transactions N?", "o": ["Logarithmically, about log2(N) hashes", "Quadratically with N", "Linearly with N", "It is constant at one hash"], "a": 0, "e": "Each level halves the number of nodes, so the path length grows with log2(N)."}, {"m": 5, "q": "What does an SPV proof demonstrate?", "o": ["That the fee was paid to a specific miner", "That every transaction in the block obeys all consensus rules", "That a transaction is included in a block with proof of work", "That the sender owns the private key"], "a": 2, "e": "SPV verifies inclusion and proof of work via headers and Merkle branches, but not full validity of all transactions."}, {"m": 6, "q": "How large is a Bitcoin block header?", "o": ["128 bytes", "32 bytes", "64 bytes", "80 bytes"], "a": 3, "e": "Version 4 + previous hash 32 + Merkle root 32 + timestamp 4 + nBits 4 + nonce 4 = 80 bytes."}, {"m": 6, "q": "Why do displayed block hashes start with many zeros?", "o": ["The display reverses the byte order of the internal hash", "Zeros are added as padding by explorers", "The Merkle root is appended", "The nonce is prepended"], "a": 0, "e": "Proof of work makes the hash numerically small, so its high-order bytes are zero; reversed for display, those appear first."}, {"m": 6, "q": "Which chain do nodes follow when branches compete?", "o": ["The chain with the newest timestamp", "The chain broadcast by the largest mining pool", "The valid chain with the most cumulative proof of work", "The chain with the most blocks regardless of difficulty"], "a": 2, "e": "Consensus selects the valid chain with the greatest accumulated work, which is not always the one with most blocks."}, {"m": 7, "q": "In compact nBits, how is the target computed?", "o": ["mantissa + exponent", "mantissa × 256^(exponent − 3)", "exponent × 256^mantissa", "2^exponent × mantissa only if mantissa is odd"], "a": 1, "e": "The first byte is the exponent, the next three the mantissa, and the target equals mantissa × 256^(exponent − 3)."}, {"m": 7, "q": "How often does mainnet Bitcoin retarget difficulty?", "o": ["Every 144 blocks", "Every 210,000 blocks", "Every block", "Every 2,016 blocks"], "a": 3, "e": "Difficulty is adjusted every 2,016 blocks, about two weeks at ten minutes per block."}, {"m": 7, "q": "What are the limits on a single difficulty adjustment?", "o": ["Only increases are allowed", "No limits apply", "The target can change by at most a factor of 4 up or down to 1/4", "At most 10% either way"], "a": 2, "e": "The measured timespan is clamped to between one quarter and four times the two-week target."}, {"m": 7, "q": "Why do miners change the extraNonce in the coinbase transaction?", "o": ["To increase the block reward", "To sign the block", "To change the Merkle root and get more header variations once the 32-bit nonce is exhausted", "To change the difficulty"], "a": 2, "e": "The 32-bit nonce is small for modern hardware; changing extraNonce alters the coinbase TXID and thus the Merkle root."}, {"m": 8, "q": "What does the common-input-ownership heuristic assume?", "o": ["That every address belongs to an exchange", "That change always goes to the largest output", "That all inputs in one transaction are controlled by the same entity", "That miners own all inputs"], "a": 2, "e": "Normally one party signs all inputs, so analysts assume common ownership, though CoinJoin is a deliberate exception."}, {"m": 8, "q": "Why consolidate small UTXOs when fee rates are low?", "o": ["To increase the total number of UTXOs", "To avoid paying any fee ever", "To change the block reward", "To combine them cheaply before fees rise, since each input adds cost when spent later"], "a": 3, "e": "Each input adds virtual bytes; consolidating at low sat/vB reduces the cost of spending many small outputs later."}, {"m": 9, "q": "Which quantum algorithm threatens secp256k1 signatures by solving discrete logarithms?", "o": ["The birthday attack", "Shor's algorithm", "Length extension", "Grover's algorithm"], "a": 1, "e": "Shor's algorithm solves discrete logarithms and factoring efficiently on a sufficiently large quantum computer."}, {"m": 9, "q": "Which output type exposes its public key on-chain even before it is spent?", "o": ["Fresh, never-spent P2PKH", "P2WSH before spending", "P2TR (Taproot)", "Fresh, never-spent P2WPKH"], "a": 2, "e": "Taproot outputs contain the tweaked x-only public key; hashed outputs reveal the key only when spent."}];
+  var LETTERS = ['A','B','C','D'];
+  var form = document.getElementById('quiz');
+  function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+  function render(){
+    var html = '';
+    QUESTIONS.forEach(function(q, i){
+      html += '<div class="quiz-q" id="q' + i + '"><p><strong>' + (i+1) + '.</strong> <span class="badge teal">Module ' + q.m + '</span> ' + esc(q.q) + '</p><div class="quiz-opts">';
+      q.o.forEach(function(opt, j){
+        html += '<label class="quiz-opt"><input type="radio" name="q' + i + '" value="' + j + '"><span><strong>' + LETTERS[j] + '.</strong> ' + esc(opt) + '</span></label>';
+      });
+      html += '</div><div class="quiz-exp" id="exp' + i + '"></div></div>';
+    });
+    form.innerHTML = html;
+    update();
+  }
+  function update(){
+    var answered = 0, score = 0;
+    QUESTIONS.forEach(function(q, i){
+      var sel = form.querySelector('input[name="q' + i + '"]:checked');
+      if (sel){ answered++; if (parseInt(sel.value, 10) === q.a) score++; }
+    });
+    document.getElementById('score').textContent = score;
+    document.getElementById('answered').textContent = answered;
+    return {answered: answered, score: score};
+  }
+  form.addEventListener('change', function(ev){
+    var inp = ev.target;
+    if (!inp || inp.type !== 'radio') return;
+    var i = parseInt(inp.name.slice(1), 10);
+    var q = QUESTIONS[i];
+    var chosen = parseInt(inp.value, 10);
+    var box = document.getElementById('q' + i);
+    var ok = chosen === q.a;
+    box.classList.toggle('correct', ok);
+    box.classList.toggle('wrong', !ok);
+    var exp = document.getElementById('exp' + i);
+    exp.style.display = 'block';
+    exp.innerHTML = (ok ? '<strong>Correct.</strong> ' : '<strong>Not quite.</strong> The correct answer is ' + LETTERS[q.a] + '. ') + esc(q.e);
+    form.querySelectorAll('input[name="q' + i + '"]').forEach(function(r){ r.disabled = true; });
+    update();
+  });
+  function finish(){
+    var s = update();
+    var pct = Math.round(s.score / 30 * 100);
+    var msg = s.score >= 24 ? 'Well done — you have reached the 80% benchmark.' : 'Review the modules for any missed questions, then retake the quiz.';
+    document.getElementById('result').innerHTML = '<strong>Final result: ' + s.score + ' / 30 (' + pct + '%).</strong> ' + (s.answered < 30 ? (30 - s.answered) + ' question(s) unanswered. ' : '') + msg;
+  }
+  document.getElementById('finish').addEventListener('click', finish);
+  document.getElementById('retake').addEventListener('click', function(){
+    render();
+    document.getElementById('result').textContent = '';
+    document.getElementById('quiz').scrollIntoView({behavior: 'smooth'});
+  });
+  render();
+})();
+</script>
+</body>
+</html>

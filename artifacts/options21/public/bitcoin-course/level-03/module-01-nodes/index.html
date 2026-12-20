@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 1: Nodes | Level 3 | Options21 Bitcoin Course</title>
+<meta name="description" content="Compare full, pruned, archival, mining, and SPV nodes; trace every consensus rule a full node enforces; and understand why running your own node eliminates trusted third parties.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="../tools/weight-fee-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 3: The Bitcoin Network &amp; Protocol</a> <span>/</span>
+    <span>Module 1</span>
+  </div>
+  <div class="kicker">Level 3 · Foundation Stage · Module 1 of 10</div>
+  <h1>Module 1: <em>Nodes</em></h1>
+  <p class="lede">Full, pruned, archival, mining, and SPV — why independent validation is the bedrock of Bitcoin</p>
+  <div class="meta">
+    <span class="accent">Est. 1.2–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Distinguish full, archival, pruned, mining, and SPV (light) nodes by storage, validation depth, and trust assumptions.</li>
+    <li>Enumerate the consensus rules a full node checks on every block header, transaction, UTXO spend, and coinbase subsidy.</li>
+    <li>Explain why miners do not set Bitcoin&#x27;s rules — validating full nodes reject invalid blocks regardless of hashpower.</li>
+    <li>Articulate the sovereignty and privacy leaks created when a wallet queries a third-party server instead of your own node.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="images/diag-01.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 1: Nodes</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Module 1 of Level 3: Bitcoin Nodes. A common misconception is that miners control Bitcoin&#x27;s rules. In reality, miners order transactions and commit proof of work, while validating full nodes enforce every rule of the protocol. An archival full node downloads and verifies every block since the January 2009 genesis block and keeps the full history on disk, roughly seven hundred to eight hundred gigabytes today. A pruned full node performs the exact same complete validation from block zero, builds the exact same UTXO set, and then discards old raw block files to run in as little as ten gigabytes. Its security model is identical to an archival node. By contrast, an SPV or light client downloads only eighty-byte block headers and trusts remote servers or miners that the underlying transactions are valid. When your full node receives a block, it checks the proof-of-work target, timestamp bounds, Merkle root, every transaction signature, every input against the live UTXO set to prevent double spends, and the exact coinbase subsidy under the halving schedule. If even one satoshi is minted out of turn, your node rejects the block and bans the misbehaving peer. Running your own node also protects your privacy: instead of handing your wallet&#x27;s addresses and IP address to a third-party server, you verify balances locally. In Bitcoin, the maxim is simple: don&#x27;t trust, verify.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Slides</small>Module 1 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/weight-fee-calculator.html"><small>Interactive Tool</small>Weight &amp; Fee Calculator</a>
+    <a href="../tools/mempool-rbf-cpfp-simulator.html"><small>Interactive Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a href="../tools/block-explorer-trainer.html"><small>Interactive Tool</small>Block Explorer Anatomy Trainer</a>
+  </div>
+
+  
+<p>In Level 1 and Level 2 we examined why Bitcoin exists and the cryptographic primitives — SHA-256, secp256k1 signatures, and Merkle trees — that make it mathematically verifiable. Level 3 moves from theory into the live distributed system: the network of independent computers running Bitcoin software around the world. Every single guarantee Bitcoin offers — its fixed 21 million supply cap, resistance to double-spending, censorship resistance, and permissionless settlement — is enforced not by a company, foundation, or mining cartel, but by <strong>validating full nodes</strong>.</p>
+
+<h2>1.1 What Is a Bitcoin Node?</h2>
+<p>A Bitcoin node is any computer running software that implements the Bitcoin peer-to-peer protocol and communicates with other nodes to relay transactions and blocks. However, not all nodes do the same amount of verification. Treating every wallet or client as "a node" obscures crucial differences in security and trust.</p>
+
+<table>
+<thead><tr><th>Node Type</th><th>Downloads</th><th>Validates Consensus Rules?</th><th>Typical Disk (2026)</th><th>Serves Historical Blocks?</th><th>Trust Assumption</th></tr></thead>
+<tbody>
+<tr><td><strong>Archival Full Node</strong></td><td>All blocks from Genesis</td><td>Yes — 100% independently</td><td>~750–850 GB (+txindex ~80 GB)</td><td>Yes</td><td>None (trustless)</td></tr>
+<tr><td><strong>Pruned Full Node</strong></td><td>All blocks from Genesis (discards old raw files)</td><td>Yes — 100% independently</td><td>~15–25 GB (UTXO set + recent blocks)</td><td>No (recent only)</td><td>None (trustless)</td></tr>
+<tr><td><strong>Mining Node</strong></td><td>Full node + block template / Stratum</td><td>Yes — builds candidate blocks</td><td>~20–850 GB</td><td>Optional</td><td>None (trustless)</td></tr>
+<tr><td><strong>SPV / Light Client</strong></td><td>80-byte headers + Merkle proofs / compact filters</td><td>Headers &amp; PoW only (not full UTXO rules)</td><td>&lt;100 MB</td><td>No</td><td>Trusts majority miners &amp; server honesty</td></tr>
+</tbody>
+</table>
+
+<p>Notice the most important row in that table: a <strong>pruned full node</strong> is still a full validating node. During Initial Block Download (IBD), it downloads and checks every block from block 0 to the chain tip, building the exact same active <strong>UTXO set</strong> (stored in the <code>chainstate/</code> directory, roughly 11–13 GB in 2026). Once old blocks are verified and safely buried, Bitcoin Core deletes their raw <code>blk*.dat</code> files down to your configured megabyte target (minimum <code>prune=550</code> MB for block files). You lose the ability to serve historical blocks to new peers and you cannot run <code>txindex=1</code>, yet your security against invalid blocks and counterfeit coins is indistinguishable from a 2 TB archival node.</p>
+
+<figure>
+  <img src="images/diag-01.png" alt="Bitcoin Node Taxonomy: Storage, Validation and Trust">
+  <figcaption><span><strong>Figure 1.1:</strong> Node taxonomy comparing archival, pruned, mining, and SPV nodes across validation depth and storage requirements.</span><span class="fig-links"><a href="images/diag-01.svg">SVG</a><a href="images/diag-01.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>1.2 What a Full Node Actually Validates</h2>
+<p>When a peer announces a new block, your full node does not take the peer's word for anything. Bitcoin Core runs a strict, deterministic validation pipeline (primarily inside <code>validation.cpp</code>). Every rule must pass; a single failure invalidates the entire block:</p>
+<ol>
+  <li><strong>Block Header &amp; Proof-of-Work:</strong> The double-SHA-256 hash of the 80-byte block header must be strictly below the current difficulty target encoded in the <code>nBits</code> field. The target itself must match Bitcoin's 2,016-block difficulty adjustment formula.</li>
+  <li><strong>Timestamp Bounds:</strong> The block timestamp must be strictly greater than the Median Time Past (MTP) of the previous 11 blocks and no more than 2 hours ahead of the node's network-adjusted time.</li>
+  <li><strong>Block Weight Limit:</strong> Total block weight must not exceed <strong>4,000,000 weight units (4 MWU)</strong> — the SegWit consensus cap introduced in 2017.</li>
+  <li><strong>Merkle Root &amp; Witness Commitment:</strong> Recomputing the Merkle tree over all transaction IDs (<code>txid</code>) must exactly equal the header's 32-byte Merkle root. If any SegWit transactions are present, the coinbase output's <code>OP_RETURN</code> witness commitment must match the Merkle root of all witness transaction IDs (<code>wtxid</code>).</li>
+  <li><strong>Coinbase &amp; Supply Cap Enforcement:</strong> Exactly one coinbase transaction must appear first in the block. Its total output value must not exceed <code>block_subsidy(height) + sum(tx_fees)</code>. At height 0 the subsidy was 50 BTC; it halves every 210,000 blocks (25, 12.5, 6.25, 3.125 BTC from April 2024 onward). This single check is what enforces the 21 million cap.</li>
+  <li><strong>UTXO Existence &amp; Double-Spend Prevention:</strong> Every non-coinbase transaction input must reference an unspent output currently present in the node's UTXO set (or created earlier in the same block), and no UTXO may be spent twice in the same block or across the chain.</li>
+  <li><strong>Script &amp; Signature Execution:</strong> Every input's <code>scriptSig</code> and/or SegWit <code>witness</code> stack must satisfy the referenced output's <code>scriptPubKey</code> under Bitcoin's consensus script interpreter (including ECDSA or Schnorr signature checks, <code>OP_CHECKLOCKTIMEVERIFY</code>, and <code>OP_CHECKSEQUENCEVERIFY</code>).</li>
+  <li><strong>Value Conservation &amp; Locktimes:</strong> No output may have a negative value or exceed 21,000,000 BTC; total outputs must not exceed total inputs (the difference is the miner's fee); and all absolute (<code>nLockTime</code>) and relative (<code>nSequence</code>) timelocks must be satisfied.</li>
+</ol>
+
+<figure>
+  <img src="images/diag-02.png" alt="The Full-Node Consensus Validation Pipeline">
+  <figcaption><span><strong>Figure 1.2:</strong> Full-node consensus validation pipeline — every incoming block must clear eight deterministic verification stages.</span><span class="fig-links"><a href="images/diag-02.svg">SVG</a><a href="images/diag-02.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>1.3 Miners vs Economic Full Nodes</h2>
+<p>Newcomers frequently assume that because mining pools invest billions of dollars in ASIC hardware, miners can vote to change Bitcoin's rules — for example, inflating the 21 million limit to keep block subsidies high. That assumption misunderstands Bitcoin's separation of powers.</p>
+<p>Miners are <strong>transaction orderers and timestampers</strong>. They expend electricity to propose blocks that resolve double-spend races. Validating full nodes operated by exchanges, merchants, custodians, payment processors, and individual holders — often called <strong>economic nodes</strong> — are the <strong>auditors</strong>. If a miner produces a block that violates any consensus rule, economic nodes silently drop it and refuse to credit deposits from that block. The miner burns electricity for coins nobody accepts as Bitcoin. This dynamic was proven decisively during the 2017 SegWit2x episode, when a large majority of signalled hashrate backed a hard-fork increase to the base block size, yet economic nodes refused to upgrade and the proposal collapsed before activation.</p>
+
+<blockquote class="callout key">
+  <p><strong>Core Principle — Don't Trust, Verify:</strong> Your full node is your personal monetary assay office. Just as a gold bullion dealer tests bars with an ultrasound and XRF spectrometer rather than trusting a stamp, a Bitcoin holder verifies every coin received against the entire history of the ledger.</p>
+</blockquote>
+
+<figure>
+  <img src="images/diag-03.png" alt="How Economic Nodes Constrain Miners">
+  <figcaption><span><strong>Figure 1.3:</strong> Separation of powers in Bitcoin — miners propose ordered blocks with Proof-of-Work; economic nodes enforce consensus rules.</span><span class="fig-links"><a href="images/diag-03.svg">SVG</a><a href="images/diag-03.png">PNG</a></span></figcaption>
+</figure>
+
+<h2>1.4 SPV Clients, Neutrino (BIP 157/158), and Their Trade-offs</h2>
+<p>In Section 8 of the Bitcoin whitepaper, Satoshi Nakamoto described <strong>Simplified Payment Verification (SPV)</strong>: a client downloads only the 80-byte block headers (less than 80 MB for nearly 1,000,000 blocks) and asks full nodes for a Merkle inclusion proof showing that a specific transaction sits inside a block with strong Proof-of-Work.</p>
+<p>SPV proves that a transaction was included in a block, <em>not</em> that the transaction or block is valid under Bitcoin's rules. An SPV client cannot detect if a block inflated the coin supply or spent a non-existent UTXO unless it receives a fraud proof — and general fraud proofs for all consensus rules remain impractical in Bitcoin. Early SPV wallets also used <strong>BIP 37 Bloom filters</strong>, which leaked the user's addresses to peers and exposed full nodes to CPU denial-of-service attacks; Bitcoin Core disabled BIP 37 by default in v0.19.</p>
+<p>Modern light clients instead use <strong>BIP 157/158 Compact Block Filters (Neutrino)</strong>. Full nodes build deterministic Golomb-coded filters of every output script in a block, and the light client downloads those compact filters locally to check whether a block touches its wallet before fetching the full block. Compact filters dramatically improve privacy over BIP 37, making them suitable for mobile wallets, yet they still do not replace a full node for high-value self-custody or business settlement.</p>
+
+<h2>1.5 Why Running Your Own Node Matters: Sovereignty &amp; Privacy</h2>
+<p>Even if you never mine a block, connecting your hardware wallet (via Sparrow Wallet, Specter, or Electrum Personal Server) to your own full node delivers three concrete benefits:</p>
+<ul>
+  <li><strong>Zero-Trust Verification:</strong> When someone pays you 0.5 BTC, your own node confirms the coins exist in the canonical UTXO set, follow the 21 million cap, and have not been double-spent. You are immune to a compromised wallet server showing you a fake balance.</li>
+  <li><strong>Network-Level Privacy:</strong> When you open a default light wallet or paste your address into a public block explorer, the remote server logs your IP address alongside every address in your wallet — instantly clustering your entire balance. Querying your own local node leaks zero address information to third parties.</li>
+  <li><strong>Independent Broadcast &amp; Upgrade Sovereignty:</strong> Your node broadcasts your signed transactions directly into the P2P gossip network (optionally over Tor) without passing through an exchange or wallet vendor's servers, and you choose which consensus software version you run.</li>
+</ul>
+
+<figure>
+  <img src="images/diag-04.png" alt="Wallet Privacy: Public Server vs Sovereign Full Node">
+  <figcaption><span><strong>Figure 1.4:</strong> Comparing wallet privacy — a default public server learns your IP and entire address set; a sovereign node keeps wallet queries inside your local network.</span><span class="fig-links"><a href="images/diag-04.svg">SVG</a><a href="images/diag-04.png">PNG</a></span></figcaption>
+</figure>
+
+<blockquote class="callout au">
+  <p><strong>Australian Context:</strong> For Australian SMSF trustees, family offices, and high-value holders, running a dedicated local Bitcoin Core node (e.g., on a low-power mini-PC in Perth or Sydney) also provides independent, auditable year-end balance verification via <code>bitcoin-cli</code> without exposing fund addresses to offshore third-party APIs.</p>
+</blockquote>
+
+<h2>1.6 Summary &amp; Practical Takeaways</h2>
+<p>A Bitcoin node is not merely a passive relay; it is the mechanism by which Bitcoin remains decentralized. Whether archival or pruned, a full node verifies every consensus rule from the genesis block to the latest tip, constrains miners to honest behaviour, and shields your wallet's addresses from third-party surveillance. In Module 2, we move from concepts to the terminal and configure Bitcoin Core end to end.</p>
+
+
+  <h2>Worked Verification Checks</h2>
+  <div class="worked-check">
+  <h4>Check 1.1 — Pruned vs Archival Security</h4>
+  <p>A student says, &#x27;I only have a 256 GB SSD, so if I run Bitcoin Core with prune=5000 I am running a weaker SPV node that trusts miners.&#x27; Is this correct?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>No. A pruned full node downloads and validates every single block and transaction from the genesis block onward, checking all signatures, scripts, UTXO spends, and the 21 million supply schedule. It maintains the complete active UTXO set (chainstate) locally. Pruning merely deletes older raw block files after validation so it cannot serve historical blocks to other nodes doing Initial Block Download. Its validation security is identical to an archival node.</p></details>
+</div><div class="worked-check">
+  <h4>Check 1.2 — Invalid Subsidy Rejection</h4>
+  <p>Suppose a cartel controlling 80% of global hashrate mines a block at height 840,001 that pays itself 6.25 BTC in coinbase subsidy instead of the post-fourth-halving 3.125 BTC. What happens on your full node?</p>
+  <details class="check-ans"><summary>Reveal worked verification &amp; answer</summary><p>Your full node evaluates the block subsidy rule (50 BTC halved every 210,000 blocks: at height 840,000 the subsidy dropped from 6.25 to 3.125 BTC). Because coinbase outputs exceed 3.125 BTC plus collected transaction fees, your node immediately rejects the block as consensus-invalid, refuses to relay it, and ignores any chain built on top of it — even though it carries 80% of global hashrate.</p></details>
+</div>
+
+  <div class="pager">
+    <a href="../index.html"><small>&larr; Level Overview</small>Level 3: The Bitcoin Network &amp; Protocol</a>
+    <a class="next" href="../module-02-running-bitcoin-core/index.html"><small>Next Module &rarr;</small>Module 2: Running Bitcoin Core</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Examples use illustrative or historical network figures and ignore brokerage, spread, and tax consequences unless stated. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

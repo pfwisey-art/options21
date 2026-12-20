@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2: Cryptography and the Blockchain | Options21 Bitcoin Course</title>
+<meta name="description" content="Level 2 of the Options21 Bitcoin Course: hashes, signatures, addresses, transactions, Merkle trees, blocks, difficulty and cryptographic assumptions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/course.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 2</a>
+    <a href="tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <span>Level 2: Cryptography and the Blockchain</span>
+  </div>
+  <div class="kicker">Bitcoin Course: Beginner to Advanced · Level 2 of 10 · Self-Paced</div>
+  <h1>Level 2: <em>Cryptography and the Blockchain</em></h1>
+  <p class="lede">Understand the cryptographic machinery underneath Bitcoin: hashes, digital signatures, addresses, transactions, Merkle proofs, blocks, difficulty and the assumptions that keep it secure.</p>
+  <div class="meta">
+    <span>Est. 10–13 hours</span><span>9 Modules</span><span>36 Diagrams</span><span>9 Narrated Videos + AI Intro</span><span>3 Interactive Tools</span><span>30-Question Quiz + 3 Labs</span>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata">
+      <source src="assets/presenter-intro.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Level 2 Welcome &amp; Overview (15s)</span>
+      <span class="badge">AI-generated presenter</span>
+    </div>
+  </div>
+
+  <div class="objectives">
+    <h3>A Graduate of Level 2 Can...</h3>
+    <ul>
+      <li>Explain how SHA-256, HASH256 and HASH160 secure Bitcoin data, and why the avalanche effect matters for mining.</li>
+      <li>Describe secp256k1 keys, ECDSA and Schnorr signatures, and derive addresses in every common format from public educational examples.</li>
+      <li>Decode transactions and block headers byte by byte, compute weight and vsize, and verify Merkle proofs.</li>
+      <li>Explain difficulty adjustment, confirmations, reorganisations, UTXO custody and privacy, and assess quantum and implementation risks.</li>
+    </ul>
+  </div>
+
+  <h2 id="modules">Curriculum Modules (9 Modules)</h2>
+  <div class="cards">
+    <a class="card" href="module-01-hash-functions/lesson.html"><div class="kicker">Module 01</div><h3>Hash Functions</h3><p>SHA-256, RIPEMD-160, HASH256 and HASH160, the avalanche effect, and preimage versus collision resistance.</p></a>
+    <a class="card" href="module-02-public-key-cryptography/lesson.html"><div class="kicker">Module 02</div><h3>Public-Key Cryptography</h3><p>secp256k1, the discrete-log trapdoor, ECDSA, BIP 340 Schnorr signatures and MuSig2.</p></a>
+    <a class="card" href="module-03-addresses/lesson.html"><div class="kicker">Module 03</div><h3>Bitcoin Addresses</h3><p>P2PK, P2PKH, P2SH, P2WPKH, P2WSH and P2TR, and Base58Check versus Bech32 and Bech32m.</p></a>
+    <a class="card" href="module-04-transactions-at-the-byte-level/lesson.html"><div class="kicker">Module 04</div><h3>Transactions at the Byte Level</h3><p>The UTXO model, SegWit wire format, Script stack execution, weight units and vBytes.</p></a>
+    <a class="card" href="module-05-merkle-trees/lesson.html"><div class="kicker">Module 05</div><h3>Merkle Trees and SPV Proofs</h3><p>Commitment trees, odd-leaf duplication, logarithmic inclusion proofs and Simplified Payment Verification.</p></a>
+    <a class="card" href="module-06-blocks-and-the-blockchain/lesson.html"><div class="kicker">Module 06</div><h3>Blocks and the Blockchain</h3><p>The 80-byte header, hash chaining, confirmations and most-work chain reorganisations.</p></a>
+    <a class="card" href="module-07-difficulty-target-and-nonce/lesson.html"><div class="kicker">Module 07</div><h3>Difficulty, Target and Nonce</h3><p>Compact nBits, the mining search space and the 2,016-block retarget.</p></a>
+    <a class="card" href="module-08-chain-of-custody-for-coins/lesson.html"><div class="kicker">Module 08</div><h3>Chain of Custody for Coins</h3><p>UTXO lineage, change outputs, coin control and consolidation economics.</p></a>
+    <a class="card" href="module-09-cryptographic-assumptions-and-failure-modes/lesson.html"><div class="kicker">Module 09</div><h3>Cryptographic Assumptions and Failure Modes</h3><p>Shor versus Grover, public-key exposure and the post-quantum migration roadmap.</p></a>
+  </div>
+
+  <h2 id="tools">Interactive Tools</h2>
+  <div class="cards">
+    <a class="card" href="tools/sha256-avalanche-explorer.html"><h3>SHA-256 &amp; Avalanche Explorer</h3><p>Hash any text, watch bits flip when the input changes, and try a proof-of-work search. Supports Modules 1 and 7.</p></a>
+    <a class="card" href="tools/merkle-spv-builder.html"><h3>Merkle Tree &amp; SPV Builder</h3><p>Build a Merkle tree from sample transactions and generate and verify inclusion proofs. Supports Module 5.</p></a>
+    <a class="card" href="tools/address-script-decoder.html"><h3>Address &amp; Script Decoder</h3><p>Decode Base58Check, Bech32 and Bech32m addresses and inspect their scripts. Supports Modules 3, 4 and 8.</p></a>
+  </div>
+
+  <h2 id="assessment">Assessment</h2>
+  <div class="cards">
+    <a class="card" href="assessment/index.html"><h3>Level 2 Quiz &amp; Labs</h3><p>A 30-question quiz with instant explanations, plus three worked labs: SHA-256 by hand, keypair and address derivation, and block header decoding.</p></a>
+    <a class="card" href="assessment/lab-01-sha256-by-hand.html"><h3>Lab 1: SHA-256 by Hand</h3><p>Padding, message schedule and compression rounds.</p></a>
+    <a class="card" href="assessment/lab-02-keypair-address-derivation.html"><h3>Lab 2: Keypair &amp; Address Derivation</h3><p>Toy educational key to every address format.</p></a>
+    <a class="card" href="assessment/lab-03-block-header-decode.html"><h3>Lab 3: Block Header Decode</h3><p>Genesis and block 170 headers decoded and verified.</p></a>
+  </div>
+
+  <div class="pager">
+    <a href="../index.html"><small>&larr; Course Home</small>Bitcoin Course: Beginner to Advanced</a>
+    <a class="next" href="module-01-hash-functions/lesson.html"><small>Start &rarr;</small>Module 1: Hash Functions</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

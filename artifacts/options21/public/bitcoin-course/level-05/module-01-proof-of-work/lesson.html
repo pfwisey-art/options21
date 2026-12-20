@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 01: Proof of Work | Level 5 Bitcoin Course</title>
+<meta name="description" content="How Bitcoin anchors digital transaction history to irreversible real-world energy expenditure, solving distributed timestamping without a central coordinator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 01</span>
+  </div>
+  <div class="kicker">Level 5 · Module 01 · Consensus Foundations</div>
+  <h1>Module 01: <em>Proof of Work</em></h1>
+  <p class="lede">How Bitcoin anchors digital transaction history to irreversible real-world energy expenditure, solving distributed timestamping without a central coordinator.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 01 of 10</span>
+    <span>Reading time: ~14 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Trace the exact 80-byte Bitcoin block header through double SHA-256 hashing and target comparison.</li><li>Explain thermodynamic anchoring and why Nick Szabo's concept of 'unforgeable costliness' underpins sound digital money.</li><li>Apply Nakamoto consensus fork-resolution rules using cumulative chainwork rather than simple block height.</li><li>Contrast Bitcoin's external Proof of Work security against internal token-based Proof of Stake systems.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 01 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module one: Proof of Work. Bitcoin replaces trusted intermediaries with unforgeable thermodynamic cost. Miners take an eighty-byte block header, run double SHA-256, and search for a digest below the network target. Because hashing is completely unpredictable, finding a valid block proves real electricity and specialised silicon were spent. When two valid blocks appear at once, Nakamoto consensus resolves the fork automatically: every full node follows the chain with the highest cumulative work, not merely the most blocks. Unlike proof of stake, where security is circular and depends on internal tokens, Bitcoin's proof of work anchors ledger history to external physical energy so any node can verify the chain objectively from the Genesis block.</p>
+    </details>
+  </section>
+
+  
+<h2>1. The Problem Proof of Work Solves</h2>
+<p>Before Bitcoin, every electronic cash system failed on the same choke point: <strong>who decides the order of transactions without a central server?</strong> Digital files are trivially copied. If Alice sends the same digital token to both Bob and Carol simultaneously, a distributed network of anonymous computers needs an objective, uncheatable way to agree on which transaction happened first.</p>
+<p>Traditional voting fails in an open internet because of the <strong>Sybil attack</strong>: a single adversary can spin up ten million virtual IP addresses for pennies and outvote honest participants. Satoshi Nakamoto solved this by replacing "one IP address, one vote" with <strong>"one unit of verified computational work, one vote"</strong> — building on Adam Back's Hashcash (1997) and Hal Finney's Reusable Proof of Work (2004).</p>
+
+<h2>2. Inside the 80-Byte Block Header &amp; SHA-256d</h2>
+<p>Contrary to popular myth, Bitcoin miners do not solve "complex mathematical equations." They run a brute-force cryptographic lottery over an <strong>80-byte block header</strong> containing exactly six fields:</p>
+<table>
+  <thead><tr><th>Field</th><th>Size</th><th>Role in Mining</th></tr></thead>
+  <tbody>
+    <tr><td><code>nVersion</code></td><td>4 bytes</td><td>Protocol version &amp; soft-fork signalling bits (also used for AsicBoost version rolling).</td></tr>
+    <tr><td><code>hashPrevBlock</code></td><td>32 bytes</td><td>Double SHA-256 hash of the previous valid block header — chains history together.</td></tr>
+    <tr><td><code>hashMerkleRoot</code></td><td>32 bytes</td><td>Cryptographic summary of every transaction included in the candidate block, including the coinbase payout.</td></tr>
+    <tr><td><code>nTime</code></td><td>4 bytes</td><td>Unix epoch timestamp (seconds). Can be rolled slightly within consensus bounds.</td></tr>
+    <tr><td><code>nBits</code></td><td>4 bytes</td><td>Compact encoding of the current 256-bit difficulty target.</td></tr>
+    <tr><td><code>nNonce</code></td><td>4 bytes</td><td>32-bit counter (0 to 4,294,967,295) iterated billions of times per second.</td></tr>
+  </tbody>
+</table>
+<p>The miner feeds these 80 bytes into <code>SHA256(SHA256(header))</code> — written <strong>SHA-256d</strong>. Because SHA-256 exhibits the cryptographic <em>avalanche effect</em>, flipping even a single bit in the nonce scrambles the 256-bit output unpredictably. A modern 300 TH/s ASIC exhausts the entire 32-bit nonce space (4.29 billion hashes) in just <strong>14 microseconds</strong>, so it immediately rolls the timestamp, version bits (BIP 320), or the <code>extraNonce</code> inside the coinbase transaction (which changes the Merkle root) and keeps hashing.</p>
+<figure>
+  <img src="diagrams/fig1-sha256d-header-mining.png" alt="The 80-byte block header hashing loop through SHA-256d and target comparison.">
+  <figcaption>
+    <span><strong>Figure 1.1:</strong> The 80-byte block header hashing loop through SHA-256d and target comparison.</span>
+    <span class="fig-links"><a href="diagrams/fig1-sha256d-header-mining.svg" target="_blank">SVG</a><a href="diagrams/fig1-sha256d-header-mining.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout key">
+  <p><strong>Asymmetry Is the Magic:</strong> Producing a valid block header below today's target requires roughly 10<sup>23</sup> SHA-256d attempts — burning megawatt-hours of electricity across thousands of specialised chips. Yet <em>verifying</em> that same block takes a Raspberry Pi or smartphone less than <strong>one millisecond</strong>. Hard to produce, trivial to verify.</p>
+</blockquote>
+
+<h2>3. Thermodynamic Anchoring &amp; Unforgeable Costliness</h2>
+<p>Computer scientist Nick Szabo coined the phrase <strong>unforgeable costliness</strong> to explain why gold became global money: you cannot counterfeit gold without expending real geological and industrial energy to extract it. Bitcoin imports that physical property into cyberspace.</p>
+<p>Every valid block is a cryptographic receipt proving that irreversible physical energy was converted into heat outside the Bitcoin network. No government decree, developer committee, or insider coalition can mint valid chainwork without paying the exact same thermodynamic bill. Because each header commits to <code>hashPrevBlock</code>, altering a transaction buried 6 blocks deep forces an attacker to re-do the work of all 6 blocks <em>plus</em> outpace the entire honest global fleet simultaneously.</p>
+<figure>
+  <img src="diagrams/fig2-thermodynamic-anchoring.png" alt="Thermodynamic anchoring from real-world electricity to objective ledger truth.">
+  <figcaption>
+    <span><strong>Figure 1.2:</strong> Thermodynamic anchoring from real-world electricity to objective ledger truth.</span>
+    <span class="fig-links"><a href="diagrams/fig2-thermodynamic-anchoring.svg" target="_blank">SVG</a><a href="diagrams/fig2-thermodynamic-anchoring.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Nakamoto Consensus &amp; Most-Cumulative-Work</h2>
+<p>Occasionally — roughly once or twice a month — two miners across the globe discover valid blocks at the same height within milliseconds of each other. Some nodes hear Block <code>N+1a</code> first; others hear Block <code>N+1b</code>. Bitcoin resolves this tie without any leader or committee.</p>
+<p>Every full node tracks the <strong>cumulative chainwork</strong> of every valid header chain, computed as the sum of <code>2^256 / (target + 1)</code> across all blocks in the chain. Notice the crucial distinction: Bitcoin follows the <strong>most-work valid chain</strong>, not simply the chain with the most blocks. A chain of 10,000 low-difficulty blocks has vastly less work than a single modern mainnet block and is immediately ignored. As soon as any miner finds <code>N+2a</code> on top of <code>N+1a</code>, that branch becomes strictly heavier, all honest nodes converge on it, and <code>N+1b</code> becomes a <em>stale</em> (orphaned) block whose non-duplicate transactions return cleanly to the mempool.</p>
+<figure>
+  <img src="diagrams/fig3-nakamoto-consensus-fork.png" alt="Nakamoto consensus resolving a temporary chain split by cumulative proof of work.">
+  <figcaption>
+    <span><strong>Figure 1.3:</strong> Nakamoto consensus resolving a temporary chain split by cumulative proof of work.</span>
+    <span class="fig-links"><a href="diagrams/fig3-nakamoto-consensus-fork.svg" target="_blank">SVG</a><a href="diagrams/fig3-nakamoto-consensus-fork.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>5. Work vs Stake: Why Bitcoin Rejects Proof of Stake</h2>
+<p>Altcoin networks frequently promote Proof of Stake (PoS) as an "energy-efficient upgrade" to Proof of Work. Understanding the structural difference clarifies why Bitcoin deliberately retains PoW:</p>
+<ul>
+  <li><strong>External vs Internal Security:</strong> PoW anchors consensus to physical electricity and hardware manufacturing outside the ledger. PoS locks internal protocol tokens to secure the very ledger that defines those tokens — creating a circular security model.</li>
+  <li><strong>Objective Bootstrap vs Weak Subjectivity:</strong> A Bitcoin node that has been offline for five years can sync from the 2009 Genesis block using pure math and immediately identify the authentic chain by cumulative work. In PoS, historical keys with zero remaining stake can sign an alternate history at zero energy cost ("long-range attack"), forcing new nodes to trust a recent social checkpoint.</li>
+  <li><strong>Open Competition vs Cantillon Compounding:</strong> In PoW, miners must continually sell Bitcoin to pay real-world electricity bills, distributing new coins competitively into the market. In PoS, the largest holders receive staking yield with minimal ongoing external cost, permanently compounding control.</li>
+</ul>
+<figure>
+  <img src="diagrams/fig4-pow-vs-pos-comparison.png" alt="Structural comparison between Bitcoin Proof of Work and Proof of Stake altcoins.">
+  <figcaption>
+    <span><strong>Figure 1.4:</strong> Structural comparison between Bitcoin Proof of Work and Proof of Stake altcoins.</span>
+    <span class="fig-links"><a href="diagrams/fig4-pow-vs-pos-comparison.svg" target="_blank">SVG</a><a href="diagrams/fig4-pow-vs-pos-comparison.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout au">
+  <p><strong>Australian Perspective:</strong> Because Bitcoin Proof of Work verification is completely permissionless and lightweight, any Australian user running Bitcoin Core on a modest home connection in Perth, Sydney, or regional WA independently verifies the exact same cumulative chainwork as Wall Street ETF custodians — with zero reliance on any foreign server.</p>
+</blockquote>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>Suppose two competing valid Bitcoin chains exist: Chain A has 900,000 blocks with cumulative work of 2<sup>95</sup> hashes, while Chain B has 900,050 blocks (mined at much lower difficulty) with cumulative work of 2<sup>80</sup> hashes. Which chain does a Bitcoin Core full node select, and why?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p>Bitcoin Core selects <strong>Chain A</strong>. Nakamoto consensus selects the valid chain with the <strong>highest cumulative proof of work</strong> (2<sup>95</sup> &gt;&gt; 2<sup>80</sup>), never merely the highest block count. This prevents an attacker from secretly mining a long chain of low-difficulty blocks to override mainnet.</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 01 Slides (PPTX)</a>
+    <a href="../cards/01-proof-of-work.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/attack-cost-difficulty-simulator.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../index.html"><small>Level 5 Hub</small>&larr; Level 5 Overview</a>
+    <a class="next" href="../module-02-difficulty-adjustment/lesson.html"><small>Next Module</small>Module 02: Difficulty Adjustment &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

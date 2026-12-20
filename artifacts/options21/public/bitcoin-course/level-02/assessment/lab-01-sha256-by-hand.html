@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1: SHA-256 by Hand | Level 2 Assessment | Options21 Bitcoin Course</title>
+<meta name="description" content="Level 2 worked assessment lab">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <a href="index.html">Assessment</a> <span>/</span>
+    <span>Lab 1</span>
+  </div>
+  <div class="kicker">Level 2 · Assessment Lab 1 of 3</div>
+  <h1>Lab 1: <em>SHA-256 by Hand</em></h1>
+  <p class="lede">Padding, the message schedule and the first compression rounds for the NIST test vector "abc".</p>
+  <div class="resources"><a href="scripts/lab1_sha256_by_hand.py" download>Download lab1_sha256_by_hand.py</a><a href="index.html">Back to Assessment</a><a href="../module-01-hash-functions/lesson.html">Review Module 1</a></div>
+  <p>Run <code>python3 lab1_sha256_by_hand.py</code> (standard library only). Add a message in quotes to try another input, or <code>--all-rounds</code> to print all 64 rounds. The script recomputes the digest and compares it with <code>hashlib</code>.</p>
+
+  <h2>Step 1 — Padding</h2>
+  <p>The message <code>abc</code> is 3 bytes = 24 bits. SHA-256 works on 512-bit (64-byte) blocks. To pad:</p>
+  <ol>
+    <li>Write the message bytes: <code>61 62 63</code>.</li>
+    <li>Append one <code>1</code> bit followed by zeros, i.e. the byte <code>80</code>.</li>
+    <li>Append zero bytes until the length is 56 mod 64. Here 4 bytes are used so far, so add 52 zero bytes.</li>
+    <li>Append the 64-bit big-endian bit length: 24 = <code>0x18</code>, so <code>00 00 00 00 00 00 00 18</code>.</li>
+  </ol>
+<pre><code>61626380 00000000 00000000 00000000
+00000000 00000000 00000000 00000000
+00000000 00000000 00000000 00000000
+00000000 00000000 00000000 00000018      (64 bytes, one block)</code></pre>
+  <p>Check your understanding: a 55-byte message still fits in one block (55 + 1 + 0 + 8 = 64), but a 56-byte message needs a second block because 56 + 1 + 8 = 65 exceeds 64.</p>
+
+  <h2>Step 2 — Message Schedule</h2>
+  <p>Split the block into sixteen 32-bit big-endian words:</p>
+<pre><code>W[0]  = 61626380      W[1] … W[14] = 00000000      W[15] = 00000018</code></pre>
+  <p>Expand to 64 words with <code>W[t] = W[t−16] + σ0(W[t−15]) + W[t−7] + σ1(W[t−2])</code>, where
+  <code>σ0(x) = ROTR(x,7) ⊕ ROTR(x,18) ⊕ SHR(x,3)</code> and <code>σ1(x) = ROTR(x,17) ⊕ ROTR(x,19) ⊕ SHR(x,10)</code>.</p>
+<pre><code>W[16] = W[0] + σ0(W[1]) + W[9] + σ1(W[14]) = 61626380 + 0 + 0 + 0 = 61626380
+W[17] = W[1] + σ0(W[2]) + W[10] + σ1(W[15]) = 0 + 0 + 0 + σ1(00000018)
+        σ1(0x18): ROTR(0x18,17) = 000c0000, ROTR(0x18,19) = 00030000, 0x18 >> 10 = 0
+        = 000c0000 ⊕ 00030000 = 000f0000
+W[18] = 7da86405      W[19] = 600003c6</code></pre>
+
+  <h2>Step 3 — First Compression Rounds</h2>
+  <p>Initial working variables (fractional parts of the square roots of the first eight primes):</p>
+<pre><code>a=6a09e667  b=bb67ae85  c=3c6ef372  d=a54ff53a
+e=510e527f  f=9b05688c  g=1f83d9ab  h=5be0cd19</code></pre>
+  <p>For each round t:</p>
+<pre><code>Σ1(e) = ROTR(e,6) ⊕ ROTR(e,11) ⊕ ROTR(e,25)      Ch(e,f,g)  = (e ∧ f) ⊕ (¬e ∧ g)
+Σ0(a) = ROTR(a,2) ⊕ ROTR(a,13) ⊕ ROTR(a,22)      Maj(a,b,c) = (a ∧ b) ⊕ (a ∧ c) ⊕ (b ∧ c)
+T1 = h + Σ1(e) + Ch(e,f,g) + K[t] + W[t]         T2 = Σ0(a) + Maj(a,b,c)
+new a = T1 + T2;  new e = d + T1;  the other registers shift down one place</code></pre>
+  <h3>Round 0 (K[0] = 428a2f98, W[0] = 61626380)</h3>
+<pre><code>Σ1(e) = 3587272b     Ch(e,f,g)  = 1f85c98c
+Σ0(a) = ce20b47e     Maj(a,b,c) = 3a6fe667
+T1 = 54da50e8        T2 = 08909ae5
+After round 0:
+a=5d6aebcd  b=6a09e667  c=bb67ae85  d=3c6ef372
+e=fa2a4622  f=510e527f  g=9b05688c  h=1f83d9ab</code></pre>
+  <h3>Round 1 (K[1] = 71374491, W[1] = 00000000)</h3>
+<pre><code>Σ1(e) = 5a94fd2d     Ch(e,f,g)  = 510f6aae
+Σ0(a) = a29f64d1     Maj(a,b,c) = 7b6beec5
+T1 = 3c5f8617        T2 = 1e0b5396
+After round 1:
+a=5a6ad9ad  b=5d6aebcd  c=6a09e667  d=bb67ae85
+e=78ce7989  f=fa2a4622  g=510e527f  h=9b05688c</code></pre>
+  <p>All additions are modulo 2³². Continue for rounds 2 to 63 (the script prints rounds 0–3 by default and all 64 with <code>--all-rounds</code>).</p>
+
+  <h2>Step 4 — Final Digest</h2>
+  <p>After round 63, add each working variable to the initial hash value (modulo 2³²) and concatenate the eight words:</p>
+<pre><code>SHA-256("abc") = ba7816bf 8f01cfea 414140de 5dae2223 b00361a3 96177a9c b410ff61 f20015ad</code></pre>
+  <p>Bitcoin's HASH256 applies SHA-256 again to these 32 bytes: <code>4f8b42c22dd3729b519ba6f68d2da7cc5b2d606d05daed5ad5128cc03e6c6358</code>.</p>
+
+  <h2>Exercises</h2>
+  <div class="check-box"><h3>Exercise 1</h3><p>Pad the empty message. How many zero bytes follow <code>0x80</code>, and what is the length field?</p>
+  <details class="check"><summary>Reveal answer</summary><p>The empty message is 0 bytes. Append <code>0x80</code> (1 byte), then 55 zero bytes to reach 56, then the 8-byte length <code>0000000000000000</code>. SHA-256("") = <code>e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</code>.</p></details></div>
+  <div class="check-box"><h3>Exercise 2</h3><p>Verify round 0's new <code>a</code> by adding T1 and T2 modulo 2³².</p>
+  <details class="check"><summary>Reveal answer</summary><p>0x54da50e8 + 0x08909ae5 = 0x5d6aebcd, which matches the printed state.</p></details></div>
+  <div class="check-box"><h3>Exercise 3</h3><p>Run the script on <code>Options21 Bitcoin</code> and on <code>Options21 bitcoin</code>. Count differing bits.</p>
+  <details class="check"><summary>Reveal answer</summary><p>The digests are <code>d7b4ef22…ae8d3a9e</code> and <code>8e05abdc…5cafa15c</code>; 132 of the 256 bits differ, illustrating the avalanche effect.</p></details></div>
+
+  <div class="pager"><a href="index.html"><small>&larr; Assessment</small>Level 2 Assessment</a><a class="next" href="lab-02-keypair-address-derivation.html"><small>Next Lab &rarr;</small>Lab 2: Keypair &amp; Address Derivation</a></div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

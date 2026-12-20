@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 04: Taproot, Schnorr, MAST & Taproot Assets | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="Technical mastery of BIP340 Schnorr signatures, MuSig2, BIP341 Taproot key-path vs MAST script-path spends, and Taproot Assets.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html">Tools (3)</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9: Layer 2 &amp; Advanced Protocol</a> <span>/</span>
+    <span>Module 04</span>
+  </nav>
+  
+<div class="kicker">Level 9 · Module 04 of 10 · Core Protocol Upgrades</div>
+<h1><em>Taproot</em>, Schnorr, MAST &amp; Taproot Assets</h1>
+<p class="lede">Activated at block 709,632 in November 2021, Taproot (BIP340, BIP341, BIP342) was Bitcoin's most significant protocol upgrade since SegWit. By pairing linear Schnorr signatures with Merkleized Abstract Syntax Trees (MAST), Taproot makes complex multisig wallets, Lightning channels, and inheritance vaults look indistinguishable from simple single-signature spends.</p>
+<div class="meta"><span class="accent">Est. 85–100 min</span><span>4 Protocol Diagrams</span><span>BIP340 · BIP341 · BIP342</span><span>MuSig2 &amp; Taproot Assets</span></div>
+
+<div class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul>
+    <li>Explain why BIP340 Schnorr signature linearity enables MuSig2 key aggregation and batch verification.</li>
+    <li>Distinguish Taproot key-path spends (~57.5 vB) from MAST script-path spends and calculate vByte fee savings against P2SH and P2WSH.</li>
+    <li>Describe BIP342 Tapscript upgrades (x-only 32-byte pubkeys, <code>OP_CHECKSIGADD</code>, leaf versioning).</li>
+    <li>Evaluate the Taproot Assets protocol for routing stablecoins and issued assets over BTC Lightning, including issuer-trust caveats.</li>
+  </ul>
+</div>
+
+<div class="video">
+  <video controls preload="metadata" src="video.mp4"></video>
+  <div class="vcap"><span>Narrated Explainer · Module 04: Taproot, Schnorr, MAST & Taproot Assets</span><span class="ai-badge">Voice: en-AU-WilliamNeural</span></div>
+  <details class="transcript"><summary>Read video transcript</summary><p>Welcome to Module Four: Taproot, Schnorr, MAST, and Taproot Assets. Activated in 2021, Taproot brought BIP340 Schnorr signatures to Bitcoin. Because Schnorr signatures are linear, MuSig2 collapses multi-party keys into a single sixty-four-byte signature, shrinking fees and hiding multisig policies. Pay-to-Taproot commits to both a cooperative key path and a Merkleized Abstract Syntax Tree of fallback scripts, so only an executed dispute branch is ever revealed on-chain. Building on this foundation, Taproot Assets embeds client-side validated assets into Taproot outputs that can route across existing Bitcoin Lightning liquidity—though issuer-backed assets still carry issuer trust.</p></details>
+</div>
+
+<h2>1. BIP340 Schnorr Signatures &amp; MuSig2 Key Aggregation</h2>
+<p>For Bitcoin's first 12 years, transactions relied exclusively on ECDSA (Elliptic Curve Digital Signature Algorithm). ECDSA is battle-tested but mathematically non-linear: if three partners hold a 3-of-3 multisig vault, all three public keys and all three signatures (71–72 bytes each) must be published on-chain inside the witness, advertising the multisig structure to every chain observer and inflating transaction fees.</p>
+<p><strong>BIP340 Schnorr signatures</strong> are mathematically linear and compact (fixed 64 bytes, with 32-byte x-only public keys). Using the two-round <strong>MuSig2</strong> protocol (BIP327), N participants can aggregate their public keys into a single composite public key <code>P_agg</code> and combine their partial signatures into a single 64-byte Schnorr signature. On the blockchain, a 3-of-3 corporate treasury or a 2-of-2 Lightning funding channel looks 100% identical to a single-signature spend—delivering massive fee savings and privacy simultaneously.</p>
+
+<figure>
+  <img src="diagrams/fig-01.svg" alt="BIP340 Schnorr & MuSig2: Collapsing N-of-N multisig keys and signatures into a single 64-byte key-path spend.">
+  <figcaption><span><strong>Figure 1.</strong> BIP340 Schnorr & MuSig2: Collapsing N-of-N multisig keys and signatures into a single 64-byte key-path spend.</span><span class="fig-links"><a href="diagrams/fig-01.svg" target="_blank">SVG</a><a href="diagrams/fig-01.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>2. BIP341 Taproot: Key-Path vs MAST Script-Path Spends</h2>
+<p><strong>Pay-to-Taproot (P2TR, <code>bc1p...</code> addresses)</strong> combines Schnorr key aggregation with <strong>MAST (Merkleized Abstract Syntax Trees)</strong>. Every Taproot output commits to a single tweaked public key:</p>
+<pre><code>Q = P + H_taptweak(P || MerkleRoot) · G</code></pre>
+<p>Here <code>P</code> is the internal key (often a MuSig2 aggregate key of all cooperating participants), and <code>MerkleRoot</code> is the root hash of a Merkle tree of fallback spending scripts (Tapscripts). This creates two spending modes:</p>
+<ul>
+  <li><strong>Key-Path Spend (Cooperative):</strong> When all parties agree (the 99% common case—such as a cooperative Lightning close or normal vault spend), they sign with the tweaked private key corresponding to <code>Q</code>. The witness holds only one 64-byte signature (~57.5 vBytes per input). Nobody on Earth can tell whether a fallback script tree even existed.</li>
+  <li><strong>Script-Path Spend (Fallback / Dispute):</strong> If one party disappears or cheats, the remaining party reveals the internal key <code>P</code>, the single Tapscript leaf being executed (e.g. a 1-year inheritance timelock or an HTLC claim), and a compact Merkle inclusion proof up to <code>MerkleRoot</code>. Every unexecuted branch stays permanently private and never consumes blockspace.</li>
+</ul>
+
+<figure>
+  <img src="diagrams/fig-02.svg" alt="BIP341 Taproot: Cooperative key-path spends hide the entire MAST tree; script-path spends reveal only the executed leaf.">
+  <figcaption><span><strong>Figure 2.</strong> BIP341 Taproot: Cooperative key-path spends hide the entire MAST tree; script-path spends reveal only the executed leaf.</span><span class="fig-links"><a href="diagrams/fig-02.svg" target="_blank">SVG</a><a href="diagrams/fig-02.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>3. Quantifying Weight &amp; Fee Savings</h2>
+<p>Taproot's efficiency shines brightest for multi-party vaults and Layer 2 anchors. Notice below how a 2-of-3 or 3-of-3 cooperative spend drops from 297 vB (Legacy P2SH) and 105 vB (SegWit P2WSH) down to 57.5 vB via Taproot Key-Path. (Use the interactive <a href="../tools/taproot-mast-fee-estimator.html">Taproot MAST Fee Estimator</a> in the Tools section to model your own UTXO sets!)</p>
+
+<figure>
+  <img src="diagrams/fig-03.svg" alt="Input vByte Comparison: Legacy P2SH vs SegWit P2WSH vs Taproot MAST Script-Path and Key-Path.">
+  <figcaption><span><strong>Figure 3.</strong> Input vByte Comparison: Legacy P2SH vs SegWit P2WSH vs Taproot MAST Script-Path and Key-Path.</span><span class="fig-links"><a href="diagrams/fig-03.svg" target="_blank">SVG</a><a href="diagrams/fig-03.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<h2>4. Taproot Assets: Stablecoins &amp; Issued Assets Over Lightning</h2>
+<p><strong>Taproot Assets</strong> (developed by Lightning Labs) leverages Taproot's Merkle commitments to issue and transfer non-BTC assets—such as USD or AUD fiat-backed stablecoins—using <strong>client-side validation</strong>. Rather than bloating Bitcoin's blockchain with token balances, asset ownership is recorded inside a Sparse Merkle Sum Tree (MS-SMT) hashed into a single Taproot UTXO tweak. Proofs travel peer-to-peer between sender and receiver rather than through every Bitcoin full node.</p>
+<p>Even more cleverly, Taproot Assets integrates with Lightning at the <em>network edge</em>: Alice can hold a USD stablecoin channel with an Edge LSP, who quotes a live FX rate and routes pure native BTC across the global Lightning backbone to a merchant in Sydney who settles in BTC or AUD. Core routing nodes never have to hold alt-assets—they simply route more BTC volume and earn higher routing fees.</p>
+
+<blockquote class="callout warn">
+  <p><strong>Critical Distinction — Issuer Trust Remains:</strong> While Taproot Assets inherits Bitcoin's settlement finality for state transitions and avoids L1 chain bloat, any fiat-backed stablecoin (USD, AUD, gold token) still depends on the solvency, banking rails, and regulatory compliance of its issuer. Only native BTC is trustless bearer money.</p>
+</blockquote>
+
+<figure>
+  <img src="diagrams/fig-04.svg" alt="Taproot Assets Over Lightning: Client-side validated assets at the edges routed over the native BTC Lightning core.">
+  <figcaption><span><strong>Figure 4.</strong> Taproot Assets Over Lightning: Client-side validated assets at the edges routed over the native BTC Lightning core.</span><span class="fig-links"><a href="diagrams/fig-04.svg" target="_blank">SVG</a><a href="diagrams/fig-04.png" target="_blank">PNG</a></span></figcaption>
+</figure>
+
+<div class="worked-check">
+  <h4>Self-Check Exercise: Taproot Privacy &amp; Fee Audit</h4>
+  <p>A Perth family office sets up a Taproot inheritance vault: 2-of-2 MuSig2 (parents) on the key path, plus 4 MAST script-path leaves for timelocked executor/beneficiary recovery. When the parents spend normally via the key path, how many of the 4 inheritance scripts are visible on the Bitcoin blockchain?</p>
+  <details class="check-ans"><summary>Reveal worked solution</summary>
+    <p><strong>Zero (0).</strong> A Taproot key-path spend publishes only one 64-byte Schnorr signature. External observers cannot distinguish the family's 5-branch inheritance vault from a single-key hot wallet—maximising both physical security and fee efficiency.</p>
+  </details>
+</div>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small>Module Slides (.pptx with speaker notes)</a>
+    <a href="../cards/index.html"><small>Quick Reference</small>10-Point Protocol Topic Cards</a>
+    <a href="../tools/lightning-channel-liquidity-sim.html"><small>Interactive Lab</small>Level 9 Protocol Simulators</a>
+    <a href="../assessment/index.html"><small>Check Mastery</small>30-Question Exam &amp; Routing Lab</a>
+  </div>
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-03-lightning-for-merchants/lesson.html"><small>Previous</small>Module 03: Lightning for Merchants</a>
+    <a class="next" href="../module-05-ordinals-inscriptions-runes/lesson.html"><small>Next</small>Module 05: Ordinals, Inscriptions, Runes & BRC-20</a>
+  </nav>
+  
+<div class="disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is published by Options21 for general educational purposes only and does not take into account your personal objectives, financial situation, or needs. It is not personal financial product advice, legal advice, or tax advice. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>. Before making any financial or tax decision involving Bitcoin or Layer 2 infrastructure, consider its appropriateness and consult a licensed adviser or registered Australian tax agent.</p>
+</div>
+
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9: Layer 2 and Advanced Protocol Topics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

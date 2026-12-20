@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card 03: NUPL (Net Unrealised Profit/Loss) | Level 7 Topic Cards · Options21</title>
+<meta name="description" content="Proportion of Bitcoin's market cap sitting in unrealised profit vs loss across five behavioural regimes.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 7 Home</a>
+    <a href="index.html">All 12 Cards</a>
+    <a href="../tools/onchain-cycle-dashboard.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 7</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 03</span>
+  </div>
+  <div class="kicker">10-Point Topic Card 03 of 12 · Category: Valuation</div>
+  <h1><em>NUPL (Net Unrealised Profit/Loss)</em></h1>
+  <p class="lede">Proportion of Bitcoin's market cap sitting in unrealised profit vs loss across five behavioural regimes.</p>
+  <div class="meta">
+    <span class="accent">10-Point Standard</span>
+    <span>Category: Valuation</span>
+    <span>Australia + US Regulatory Contrast</span>
+    <span>Practice Exercise Included</span>
+  </div>
+
+  <div class="tp-grid">
+    <article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">1</span><h3>What It Is in One Sentence</h3></div>
+      <p>Net Unrealised Profit/Loss (NUPL) measures the fraction of Bitcoin's total Market Capitalisation currently sitting in unrealised paper profit or loss via (Market Cap − Realised Cap) / Market Cap.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">2</span><h3>Why It Exists</h3></div>
+      <p>While MVRV can theoretically rise to infinity, NUPL is mathematically bounded above by +1.0, making it intuitive to segment market psychology into five clear colour-coded sentiment zones: Capitulation, Hope/Fear, Optimism/Anxiety, Belief/Denial, and Euphoria/Greed.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">3</span><h3>How It Works Mechanically End to End</h3></div>
+      <p>Using daily Market Cap and Realised Cap, calculate NUPL = (Market Cap − Realised Cap) / Market Cap, which simplifies algebraically to 1 − (1 / MVRV). Readings below 0.00 indicate net aggregate unrealised loss (Capitulation); 0.00–0.25 Hope/Fear; 0.25–0.50 Optimism; 0.50–0.75 Belief; and > 0.75 Euphoria.</p>
+    </article><article class="tp-point tp-ex">
+      <div class="tp-head"><span class="tp-idx">4</span><h3>Worked Example with Realistic Historical Bitcoin Cycle Numbers</h3></div>
+      <p>During the March 2020 COVID crash (Spot ~$5,000, Realised Price ~$5,600), NUPL briefly dipped to −0.12 (Capitulation). In February 2021 (Spot ~$57,000, Realised Price ~$14,300), NUPL crossed +0.75 (Euphoria). In November 2022 (Spot ~$16,500, Realised Price ~$20,200), NUPL sank to −0.22 before recovering above 0.50 during the 2024 rally.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">5</span><h3>Costs, Fees & Friction</h3></div>
+      <p>Zero marginal cost on Checkonchain, Glassnode free tier, BGeometrics, and self-run Python scripts. Entity-adjusted STH-NUPL and LTH-NUPL breakdowns typically require a paid Glassnode Advanced/Pro tier.</p>
+    </article><article class="tp-point tp-warn">
+      <div class="tp-head"><span class="tp-idx">6</span><h3>Attack Surface, Failure Modes & Recovery</h3></div>
+      <p>Major analytical trap: double-counting! Because NUPL = 1 − (1/MVRV), treating 'MVRV = 3.0' and 'NUPL = 0.67' as two independent confirmations is mathematically redundant. Also affected by off-chain ETF turnover and lost coins. Recovery: use either MVRV or NUPL as your valuation pillar, never both as independent votes.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">7</span><h3>Privacy, Surveillance & Chain-Analysis Exposure</h3></div>
+      <p>Aggregate public-chain metric with no personal surveillance footprint when read locally or via privacy-preserving connections.</p>
+    </article><article class="tp-point tp-au">
+      <div class="tp-head"><span class="tp-idx">8</span><h3>Regulatory Status in Australia (+ US Contrast)</h3></div>
+      <p>Unregulated educational/research metric in Australia and the US; financial product advice rules (ASIC Corporations Act s766B / AFSL 247412 in Australia; SEC Investment Advisers Act in the US) apply only if translated into personalised advice.</p>
+    </article><article class="tp-point ">
+      <div class="tp-head"><span class="tp-idx">9</span><h3>When to Use and When Not To</h3></div>
+      <p>Use NUPL to communicate macro market psychology cleanly in weekly investment committee or SMSF research briefs, and use STH-NUPL < 0 to spot local bull-market dip exhaustion. Do NOT double-count NUPL alongside MVRV in a weighted scoring model.</p>
+    </article><article class="tp-point tp-lab">
+      <div class="tp-head"><span class="tp-idx">10</span><h3>Required Practice Exercise</h3></div>
+      <p>Verify algebraically that MVRV = 0.80 yields NUPL = −0.25 and MVRV = 4.00 yields NUPL = +0.75, then confirm both points inside Tool 01.</p>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a href="02-mvrv-and-z-score.html"><small>← Previous</small><strong>Card 02: MVRV & MVRV Z-Score</strong></a>
+    <a class="next" href="04-sopr-sth-lth.html"><small>Next →</small><strong>Card 04: SOPR, aSOPR, STH-SOPR & LTH-SOPR</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information Disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This educational material is published by Paul Wise / Options21 (Ivanhoe International Pty Ltd, Perth, Western Australia, AFSL 247412). It provides general information and educational frameworks about Bitcoin on-chain analysis only and does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, or hold any asset. It does not take into account your objectives, financial situation, or needs. Bitcoin is volatile and carries significant risk of capital loss; always seek independent licensed financial and Australian tax advice before making investment decisions.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span> · Bitcoin Course</div>
+  <p class="tagline">Level 7: On-Chain Analysis · 10-Point Topic Cards · Ivanhoe International Pty Ltd (AFSL 247412, Perth WA)</p>
+</footer>
+</body>
+</html>

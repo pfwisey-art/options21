@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer 2 Trust Spectrum Comparator | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="Compare Bitcoin Base Layer, Lightning, Liquid, Fedimint, Cashu, Ark, WBTC, and tBTC across trustlessness, unilateral exit, privacy, finality, and fees.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="lightning-channel-liquidity-sim.html" class="">LN Sim</a>
+    <a href="l2-trust-spectrum-comparator.html" class="active">L2 Trust</a>
+    <a href="taproot-mast-fee-estimator.html" class="">Taproot Fees</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9</a> <span>/</span>
+    <span>Interactive Tools</span>
+  </nav>
+  
+  <div class="kicker">Interactive Tool 02 · Architecture &amp; Risk Evaluation</div>
+  <h1>Layer 2 <em>Trust Spectrum</em> Comparator</h1>
+  <p class="lede">Compare all 8 major Bitcoin settlement &amp; scaling environments side by side, and weight what matters most for your use case (savings, retail commerce, privacy, or trading).</p>
+
+  <div class="tool-panel">
+    <h3 style="margin-top:0">Filter by Use-Case Preset</h3>
+    <div class="filter-bar" id="presetBar">
+      <button class="filter-btn active" data-preset="balanced">Balanced Score</button>
+      <button class="filter-btn" data-preset="savings">Long-Term Cold Savings</button>
+      <button class="filter-btn" data-preset="retail">Daily Retail Payments</button>
+      <button class="filter-btn" data-preset="privacy">Maximum Payment Privacy</button>
+    </div>
+    <div id="compTableWrap"></div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const LAYERS = [
+      { name:"Bitcoin Base Layer (L1)", trust:10, exit:"Native L1 (100%)", privacy:4, finality:"60 min (6 confs)", fee:"Variable (5–200+ sat/vB)", custody:"Self-custody keys", fit:"Cold savings, large settlement" },
+      { name:"Lightning Network (Self-Custodial)", trust:9, exit:"Yes (Force-Close L1)", privacy:8, finality:"1–3 seconds", fee:"1–50 sats (10–500 ppm)", custody:"2-of-2 channel + L1 anchor", fit:"Retail commerce, remittances" },
+      { name:"Ark Protocol (VTXOs)", trust:8, exit:"Yes (Unilateral VTXO Tree)", privacy:7, finality:"Seconds / ~1m round", fee:"Low (shared L1 round)", custody:"Non-custodial w/ 4-wk refresh", fit:"Zero-inbound mobile onboarding" },
+      { name:"Liquid Network (L-BTC)", trust:5, exit:"No (11-of-15 Federation)", privacy:8, finality:"2 minutes (2 blocks)", fee:"~0.1 sat/vB (<300 sats)", custody:"11-of-15 HSM functionaries", fit:"Exchange arbitrage, confidential tx" },
+      { name:"Fedimint (Chaumian eCash)", trust:6, exit:"No (M-of-N Guardians)", privacy:10, finality:"<1 second", fee:"0 internal / LN swap fee", custody:"M-of-N community guardians", fit:"Private community & pocket cash" },
+      { name:"Cashu (Chaumian eCash)", trust:2, exit:"No (Single Mint Operator)", privacy:10, finality:"<1 second", fee:"0 internal / LN swap fee", custody:"100% single-operator mint", fit:"Tiny pocket cash & zaps only" },
+      { name:"tBTC v2 (Threshold Bridge)", trust:5, exit:"Bridge Burn (51-of-100)", privacy:3, finality:"Dest. chain + L1 sweep", fee:"Bridge + ETH gas", custody:"Rotating staked signers", fit:"DeFi exposure w/ lower custodian risk" },
+      { name:"WBTC (Custodial ERC-20)", trust:2, exit:"No (KYC Merchant Burn)", privacy:2, finality:"Dest. chain (~12s ETH)", fee:"Custodian + ETH gas", custody:"Corporate vault (BitGo/BiT Global)", fit:"Institutional DeFi IOU (high risk)" }
+    ];
+
+    const WEIGHTS = {
+      balanced: { trust:0.35, privacy:0.25, speed:0.20, fee:0.20 },
+      savings:  { trust:0.70, privacy:0.15, speed:0.05, fee:0.10 },
+      retail:   { trust:0.25, privacy:0.15, speed:0.35, fee:0.25 },
+      privacy:  { trust:0.25, privacy:0.55, speed:0.10, fee:0.10 }
+    };
+    const SPEED_SCORE = [2, 10, 8, 7, 10, 10, 5, 6];
+    const FEE_SCORE   = [4, 9, 8, 8, 10, 10, 4, 3];
+
+    function render(preset) {
+      const w = WEIGHTS[preset];
+      const rows = LAYERS.map((L, i) => {
+        const sc = (L.trust*w.trust + L.privacy*w.privacy + SPEED_SCORE[i]*w.speed + FEE_SCORE[i]*w.fee).toFixed(1);
+        return { ...L, score: Number(sc) };
+      }).sort((a,b) => b.score - a.score);
+
+      let html = "<table><thead><tr><th>Protocol / Layer</th><th>Fit Score</th><th>Trustlessness</th><th>Unilateral L1 Exit</th><th>Privacy</th><th>Finality</th><th>Typical Fees</th><th>Primary Fit</th></tr></thead><tbody>";
+      rows.forEach(r => {
+        const col = r.score >= 7.5 ? "var(--green)" : (r.score >= 5.5 ? "var(--gold2)" : "var(--red)");
+        html += "<tr><td><strong>" + r.name + "</strong></td>"
+          + "<td style='font-family:JetBrains Mono,monospace;font-weight:600;color:" + col + "'>" + r.score.toFixed(1) + "/10</td>"
+          + "<td>" + r.trust + "/10</td>"
+          + "<td>" + r.exit + "</td>"
+          + "<td>" + r.privacy + "/10</td>"
+          + "<td>" + r.finality + "</td>"
+          + "<td>" + r.fee + "</td>"
+          + "<td>" + r.fit + "</td></tr>";
+      });
+      html += "</tbody></table>";
+      document.getElementById("compTableWrap").innerHTML = html;
+    }
+
+    document.querySelectorAll("#presetBar .filter-btn").forEach(btn => {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll("#presetBar .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        render(btn.getAttribute("data-preset"));
+      });
+    });
+    render("balanced");
+  });
+  </script>
+  
+  <div class="resources">
+    <a href="lightning-channel-liquidity-sim.html"><small>Tool 01</small>Lightning Channel Liquidity &amp; Fee Simulator</a>
+    <a href="l2-trust-spectrum-comparator.html"><small>Tool 02</small>Layer 2 Trust Spectrum Comparator</a>
+    <a href="taproot-mast-fee-estimator.html"><small>Tool 03</small>Taproot MAST Weight &amp; Fee Estimator</a>
+  </div>
+  <div class="disclaimer">
+    <p><strong>General Information Disclaimer:</strong> Interactive calculators use simplified protocol weight and fee models for general educational purposes only. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9 Interactive Protocol Tools</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

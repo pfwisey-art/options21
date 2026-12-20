@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 10: The Security Budget Debate | Level 5 Bitcoin Course</title>
+<meta name="description" content="Bitcoin's most important multi-decade economic question: how transaction fees replace the declining block subsidy, the risks of MEV and out-of-band fees, and why Bitcoin rejects tail emission.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 5 Home</a>
+    <a href="../cards/index.html">10-Point Cards</a>
+    <a href="../tools/mining-pnl-hashprice-calculator.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 5: Mining, Consensus &amp; Economics</a> <span>/</span>
+    <span>Module 10</span>
+  </div>
+  <div class="kicker">Level 5 · Module 10 · Long-Term Sustainability</div>
+  <h1>Module 10: <em>The Security Budget Debate</em></h1>
+  <p class="lede">Bitcoin's most important multi-decade economic question: how transaction fees replace the declining block subsidy, the risks of MEV and out-of-band fees, and why Bitcoin rejects tail emission.</p>
+  <div class="meta">
+    <span class="accent">Level 5 · Module 10 of 10</span>
+    <span>Reading time: ~15 min</span>
+    <span>4 Bespoke Diagrams</span>
+    <span>Narrated Explainer + Slides</span>
+  </div>
+
+  <section class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul><li>Define Bitcoin's security budget in both BTC terms and real purchasing-power (USD/energy) terms.</li><li>Identify the sustainable Layer-1 blockspace demand drivers capable of funding long-term fee markets.</li><li>Analyse out-of-band fee accelerators and fee-sniping MEV, along with Bitcoin Core's existing defenses.</li><li>Explain why tail-emission proposals are rejected by Bitcoin's economic nodes and why the 21M cap is non-negotiable.</li></ul>
+  </section>
+
+  <section class="video">
+    <video controls preload="metadata" playsinline>
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Module 10 Narrated Explainer (720p H.264 · en-AU-WilliamNeural)</span>
+      <a href="slides.pptx" download>Download Slides (PPTX)</a>
+    </div>
+    <details class="transcript">
+      <summary>Read Video Narration Transcript</summary>
+      <p>Module ten: The Security Budget Debate. Every four years, Bitcoin's block subsidy cuts in half — raising Bitcoin's most important long-term economic question: can transaction fees alone fund sufficient proof-of-work security? Remember that miners pay power bills in real purchasing power, not just Bitcoin units. Half a Bitcoin per block in fees at a much higher real Bitcoin price can still fund billions in annual security. Long-term Layer-1 fee demand comes from Lightning and Layer-2 settlement, institutional transfers, and self-custody sweeps. We must also watch out-of-band fee accelerators and fee-sniping MEV. Finally, while some propose perpetual tail emission, Bitcoin's economic nodes reject it: breaking the twenty-one million cap would destroy Bitcoin's monetary credibility and shrink the security budget it tried to save.</p>
+    </details>
+  </section>
+
+  
+<h2>1. What Is the Security Budget?</h2>
+<p>Bitcoin's <strong>security budget</strong> is the total revenue paid to miners per year — equal to <code>52,560 &times; (Block_Subsidy + Avg_Fees) &times; BTC_Price</code>. That revenue determines how much electricity and SHA-256 silicon the market will profitably deploy to defend the blockchain against attacks.</p>
+<p>In Era 5 (2024–2028), transaction fees typically represent 2%–15% of miner revenue (spiking higher during congestion events like the April 2024 halving/Runes launch). By Era 7 (2032, 0.78125 BTC subsidy) and Era 9 (2040, 0.1953 BTC subsidy), the block subsidy becomes small. Unless real BTC purchasing power appreciates dramatically <em>and/or</em> on-chain fee revenue grows, the security budget could shrink relative to the value secured on the ledger.</p>
+<figure>
+  <img src="diagrams/fig1-subsidy-vs-fee-crossover.png" alt="Declining block subsidy vs illustrative fee-market replacement from 2024 to 2044.">
+  <figcaption>
+    <span><strong>Figure 10.1:</strong> Declining block subsidy vs illustrative fee-market replacement from 2024 to 2044.</span>
+    <span class="fig-links"><a href="diagrams/fig1-subsidy-vs-fee-crossover.svg" target="_blank">SVG</a><a href="diagrams/fig1-subsidy-vs-fee-crossover.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Sustainable Layer-1 Fee-Market Drivers</h2>
+<p>Skeptics assume retail users will never pay $50 for a coffee on Layer 1 — and they are right. Bitcoin does not need coffee payments on Layer 1. Instead, Bitcoin's base layer is evolving into a <strong>high-value global final settlement layer</strong> (analogous to Fedwire or gold bullion vaults), where four fee-inelastic demand sources bid for scarce 4 million weight-unit blocks:</p>
+<ul>
+  <li><strong>Layer-2 Anchoring:</strong> Millions of everyday Lightning Network, Ark, and federated/rollup payments amortise into high-value L1 channel opens, splices, and force-closes.</li>
+  <li><strong>Institutional &amp; Sovereign Settlement:</strong> ETFs, central banks, and corporate treasuries moving $10M–$1B happily pay $100–$1,000 for irreversible 60-minute global finality.</li>
+  <li><strong>Self-Custody &amp; Multisig Operations:</strong> UTXO consolidation, hardware key rotations, and inheritance timelock updates.</li>
+  <li><strong>Cryptographic Timestamping &amp; State Commitments:</strong> Protocols anchoring Merkle roots into Bitcoin's immutable proof-of-work ledger.</li>
+</ul>
+<p>Notice the math: if each block holds ~2,500 high-value batched settlement transactions paying an average of just <code>0.0004 BTC</code> each, that equals <strong>1.0 BTC in fees per block</strong> (~52,560 BTC/year). At a future real purchasing power of $500,000/BTC, 1.0 BTC/block funds a <strong>$26.3 billion annual security budget</strong> with zero subsidy required.</p>
+<figure>
+  <img src="diagrams/fig2-fee-market-drivers.png" alt="Four fee-inelastic Layer-1 blockspace demand drivers for a global settlement network.">
+  <figcaption>
+    <span><strong>Figure 10.2:</strong> Four fee-inelastic Layer-1 blockspace demand drivers for a global settlement network.</span>
+    <span class="fig-links"><a href="diagrams/fig2-fee-market-drivers.svg" target="_blank">SVG</a><a href="diagrams/fig2-fee-market-drivers.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>3. Out-of-Band Fees &amp; Fee-Sniping MEV</h2>
+<p>A fee-dominated era introduces two subtle incentive hazards that Bitcoin protocol developers actively monitor:</p>
+<ul>
+  <li><strong>Out-of-Band Fee Accelerators:</strong> Services where a user pays a large mining pool via credit card or Lightning to include a low-fee transaction privately. If large pools capture private fee flow that small pools never see, large pools earn higher revenue per terahash and accelerate pool centralisation. Open mempool tools (RBF, CPFP, Package Relay) and Stratum v2 keep fee bidding transparent.</li>
+  <li><strong>Fee-Sniping (Bitcoin MEV):</strong> If Block N contains an unusually huge fee (say 15 BTC) while the remaining mempool is nearly empty, a rational miner might be tempted to re-mine Block N (stealing part of its fees and leaving some for Block N+1) rather than extending it. Bitcoin Core already mitigates this by setting <code>nLockTime = current block height</code> on outgoing wallet transactions (preventing them from being mined in earlier blocks), and a persistent mempool backlog makes honest extension strictly more profitable.</li>
+</ul>
+<figure>
+  <img src="diagrams/fig3-mev-and-out-of-band-fees.png" alt="Out-of-band fee accelerators and fee-sniping MEV risks vs Core's defenses.">
+  <figcaption>
+    <span><strong>Figure 10.3:</strong> Out-of-band fee accelerators and fee-sniping MEV risks vs Core's defenses.</span>
+    <span class="fig-links"><a href="diagrams/fig3-mev-and-out-of-band-fees.svg" target="_blank">SVG</a><a href="diagrams/fig3-mev-and-out-of-band-fees.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>4. Tail-Emission Proposals &amp; Why Bitcoin Rejects Them</h2>
+<p>Every few years, academics or altcoin advocates (citing Monero's perpetual 0.6 XMR/block tail emission) propose adding a permanent 0.5%–1% annual inflation rate to Bitcoin to "guarantee" the security budget forever. Bitcoin's economic majority decisively rejects tail emission for one devastating economic reason:</p>
+<p><strong>Security is funded in real purchasing power, not nominal BTC units.</strong> Bitcoin's entire monetary premium rests on the unbreakable credibility of the 21 million cap. If the social contract can be altered once to add "just 1% inflation," it can be altered again to 2% or 5%. Breaking the 21M cap would trigger a catastrophic collapse in Bitcoin's store-of-value valuation — shrinking the real USD security budget far more than a 1% tail emission could ever add.</p>
+<figure>
+  <img src="diagrams/fig4-tail-emission-vs-21m.png" alt="Why Bitcoin rejects perpetual tail emission and preserves the 21 million social contract.">
+  <figcaption>
+    <span><strong>Figure 10.4:</strong> Why Bitcoin rejects perpetual tail emission and preserves the 21 million social contract.</span>
+    <span class="fig-links"><a href="diagrams/fig4-tail-emission-vs-21m.svg" target="_blank">SVG</a><a href="diagrams/fig4-tail-emission-vs-21m.png" target="_blank">PNG</a></span>
+  </figcaption>
+</figure>
+
+<blockquote class="callout key">
+  <p><strong>Honest Conclusion:</strong> The security budget transition is not "already solved" — it is a live, multi-decade economic evolution that deserves rigorous monitoring, healthy Layer-2 scaling, and zero complacency. Yet the solution lies in growing real Layer-1 settlement utility while keeping the 21 million cap sacrosanct.</p>
+</blockquote>
+
+
+  <section class="worked-check">
+    <h4>Quick Mastery Check</h4>
+    <p>Suppose in 2040 the block subsidy is 0.1953 BTC, average fees are 0.8047 BTC/block (total 1.0 BTC/block), and BTC trades at $400,000 in today's purchasing power. What is Bitcoin's annualised USD security budget?</p>
+    <details class="check-ans">
+      <summary>Reveal Worked Answer</summary>
+      <p><code>52,560 blocks/year &times; 1.0 BTC/block &times; $400,000 = $21.024 billion per year</code> — larger than Bitcoin's entire 2024–2025 security budget even though the block subsidy has shrunk by 94%.</p>
+    </details>
+  </section>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Slide Deck</small>Download Module 10 Slides (PPTX)</a>
+    <a href="../cards/10-security-budget-fee-market.html"><small>10-Point Topic Card</small>Open Companion Topic Card</a>
+    <a href="../tools/halving-issuance-explorer.html"><small>Interactive Tool</small>Launch Level 5 Simulator</a>
+    <a href="../assessment/index.html"><small>Assessment</small>Test Your Knowledge (30-Q Quiz)</a>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-09-issuance-curve-stock-to-flow/lesson.html"><small>Previous Module</small>&larr; Module 09: Issuance Curve & Stock-to-Flow</a>
+    <a class="next" href="../assessment/index.html"><small>Final Step</small>Level 5 Assessment &rarr;</a>
+  </nav>
+
+  <aside class="disclaimer" role="note" aria-label="General information disclaimer">
+  <p><strong>General Information Disclaimer:</strong> This material is provided for general educational and informational purposes only and does not take into account your personal objectives, financial situation, or needs. It does not constitute personal financial product advice, tax advice, or a recommendation to buy, sell, hold, or mine Bitcoin or any securities. Prepared for Options21 under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA)</strong>. Always verify technical parameters independently and consult a qualified adviser before making financial or tax decisions.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 5: Mining, Consensus and Economics</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth, WA) · General Information Only</p>
+</footer>
+</body>
+</html>

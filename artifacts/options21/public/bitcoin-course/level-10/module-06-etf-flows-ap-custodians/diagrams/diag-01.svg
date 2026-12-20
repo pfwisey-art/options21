@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 560" width="1000" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="560" fill="url(#bgGrad)" rx="12"/>
+  <rect x="14" y="14" width="972" height="532" fill="none" stroke="#2A3045" stroke-width="1.2" rx="10"/>
+  <rect x="34" y="28" width="4" height="52" fill="#F59E0B" rx="2"/>
+  <text x="50" y="45" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold" letter-spacing="1.4">MODULE 06 · ETF FLOWS & APs</text>
+  <text x="50" y="73" fill="#F0F2F8" font-family="Georgia,serif" font-size="25" font-weight="bold">Spot Bitcoin ETF Creation: Cash vs In-Kind Architecture</text>
+  <text x="50" y="96" fill="#BCC5D6" font-family="sans-serif" font-size="13.5">Comparing the cash-creation pipeline against direct in-kind BTC delivery by Authorised Participants</text>
+  <line x1="34" y1="110" x2="966" y2="110" stroke="#2A3045" stroke-width="1"/>
+  
+  <rect x="44" y="132" width="912" height="172" rx="10" fill="#161B27" stroke="#F59E0B" stroke-width="1.6"/>
+  <text x="66" y="160" fill="#FBBF24" font-family="monospace" font-size="12.5" font-weight="bold">CASH CREATION MODEL (US SPOT ETF LAUNCH MODEL)</text>
+  <rect x="66" y="180" width="180" height="98" rx="8" fill="#1C2235" stroke="#22D3EE"/>
+  <text x="156" y="206" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold">1. AP / MARKET MAKER</text>
+  <text x="156" y="230" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">Sells ETF shares at</text>
+  <text x="156" y="248" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">premium; wires USD</text>
+  <line x1="248" y1="229" x2="284" y2="229" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrGold)"/>
+
+  <rect x="288" y="180" width="190" height="98" rx="8" fill="#1C2235" stroke="#F59E0B"/>
+  <text x="383" y="206" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11.5" font-weight="bold">2. ETF ISSUER TRUST</text>
+  <text x="383" y="230" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">Receives USD; issues</text>
+  <text x="383" y="248" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">creation basket shares</text>
+  <line x1="480" y1="229" x2="516" y2="229" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrGold)"/>
+
+  <rect x="520" y="180" width="190" height="98" rx="8" fill="#1C2235" stroke="#A78BFA"/>
+  <text x="615" y="206" text-anchor="middle" fill="#A78BFA" font-family="monospace" font-size="11.5" font-weight="bold">3. LP / EXECUTION AGENT</text>
+  <text x="615" y="230" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">Buys spot BTC around</text>
+  <text x="615" y="248" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">BRRNY / 16:00 ET fix</text>
+  <line x1="712" y1="229" x2="748" y2="229" stroke="#22C55E" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="752" y="180" width="182" height="98" rx="8" fill="#1C2235" stroke="#22C55E"/>
+  <text x="843" y="206" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="11.5" font-weight="bold">4. COLD CUSTODIAN</text>
+  <text x="843" y="230" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">Coinbase Prime /</text>
+  <text x="843" y="248" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">Fidelity seg. vault</text>
+
+  <rect x="44" y="324" width="912" height="174" rx="10" fill="#161B27" stroke="#22C55E" stroke-width="1.6"/>
+  <text x="66" y="352" fill="#22C55E" font-family="monospace" font-size="12.5" font-weight="bold">IN-KIND CREATION MODEL (TIGHTER SPREADS &amp; TAX EFFICIENCY)</text>
+  <rect x="66" y="372" width="250" height="102" rx="8" fill="#1C2235" stroke="#22C55E"/>
+  <text x="191" y="398" text-anchor="middle" fill="#22C55E" font-family="monospace" font-size="11.5" font-weight="bold">1. AP DELIVERS BTC DIRECTLY</text>
+  <text x="191" y="422" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">AP sources BTC 24/7 at optimal</text>
+  <text x="191" y="440" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">price &amp; delivers directly to vault</text>
+  <line x1="318" y1="423" x2="362" y2="423" stroke="#22C55E" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <rect x="366" y="372" width="250" height="102" rx="8" fill="#1C2235" stroke="#22D3EE"/>
+  <text x="491" y="398" text-anchor="middle" fill="#22D3EE" font-family="monospace" font-size="11.5" font-weight="bold">2. TRUST ISSUES ETF SHARES</text>
+  <text x="491" y="422" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">Zero cash-conversion spread;</text>
+  <text x="491" y="440" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">no forced 16:00 ET market sweep</text>
+  <line x1="618" y1="423" x2="662" y2="423" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrTeal)"/>
+
+  <rect x="666" y="372" width="268" height="102" rx="8" fill="#1C2235" stroke="#F59E0B"/>
+  <text x="800" y="398" text-anchor="middle" fill="#FBBF24" font-family="monospace" font-size="11.5" font-weight="bold">3. MARKET STRUCTURE IMPACT</text>
+  <text x="800" y="422" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">Tighter bid/ask, lower tracking</text>
+  <text x="800" y="440" text-anchor="middle" fill="#F0F2F8" font-family="sans-serif" font-size="12">error, smoother intraday hedging</text>
+
+  <text x="36" y="534" fill="#8892A4" font-family="monospace" font-size="10.5">Options21 Bitcoin Course · Level 10 · General Information Only (AFSL 247412)</text>
+</svg>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 9: Cryptographic Assumptions and Failure Modes | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="Shor versus Grover, the public-key exposure matrix and the post-quantum migration roadmap">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 9</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 9 of 9</div>
+  <h1>Module 9: <em>Cryptographic Assumptions and Failure Modes</em></h1>
+  <p class="lede">Shor versus Grover, the public-key exposure matrix and the post-quantum migration roadmap</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>List the cryptographic and economic assumptions Bitcoin relies on.</li>
+    <li>Contrast the impact of Shor's and Grover's algorithms on signatures and hashes.</li>
+    <li>Classify output types by public-key exposure.</li>
+    <li>Outline post-quantum signature options and a phased migration roadmap.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-quantum-shor-vs-grover.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 9: Cryptographic Assumptions and Failure Modes</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 9: Cryptographic Assumptions &amp; Failure Modes. In this module we explore Quantum Threats (Shor &amp; Grover), Key Exposure &amp; Protocol Upgrade Paths. A future cryptographically relevant quantum computer affects Bitcoin&#x27;s two cryptographic pillars very differently. Shor&#x27;s algorithm would break secp256k1 elliptic curve signatures in polynomial time, whereas Grover&#x27;s algorithm only halves hash security — leaving SHA-256 at a still-formidable 128 bits. Not all Bitcoin outputs share the same quantum risk. Unspent, never-reused P2PKH and SegWit bc1q addresses hide their public key behind HASH160 until spent. By contrast, early P2PK outputs, reused addresses, and Taproot bc1p outputs expose the public key directly on-chain. Bitcoin was engineered for cryptographic agility. SegWit witness versions 2 through 16 allow the network to introduce NIST-standardized post-quantum signatures such as ML-DSA or SLH-DSA via a soft fork, though the much larger signature sizes will require careful block-weight design. History shows cryptographic hashes like MD5 and SHA-1 weaken gradually over a decade or more, starting with collision attacks long before pre-image breaks. Bitcoin&#x27;s layered design ensures collision weaknesses do not immediately compromise Proof-of-Work, giving engineers years to transition cleanly. To recap the key takeaways: Shor&#x27;s algorithm threatens ECC signatures; Grover&#x27;s leaves SHA-256 at 128-bit security. Never reuse addresses — hashed outputs shield public keys until spend. SegWit witness versions v2–v16 enable soft-fork post-quantum upgrades. Cryptographic primitives historically degrade gradually, allowing orderly migration.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 9 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Interactive Tool: SHA-256 &amp; Avalanche Explorer</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>9.1 What Bitcoin's Security Assumes</h2>
+<p>Bitcoin's cryptography rests on assumptions, not proofs. The main ones are:</p>
+<ul>
+<li><strong>SHA-256 and RIPEMD-160 behave like random functions</strong>: finding preimages or collisions is infeasible.</li>
+<li><strong>The elliptic-curve discrete logarithm problem on secp256k1 is hard</strong>: nobody can recover a private key from a public key.</li>
+<li><strong>Signature schemes are unforgeable</strong>: nobody can produce a valid ECDSA or Schnorr signature without the private key.</li>
+<li><strong>Keys are generated with good randomness</strong> and kept secret.</li>
+<li><strong>Honest miners control most hashpower</strong>, so rewriting confirmed history is impractical.</li>
+</ul>
+<p>If an assumption fails, the impact depends on which one and how badly. This module maps the failure modes and the options for an orderly response.</p>
+
+<h2>9.2 Quantum Computing: Shor versus Grover</h2>
+<p>A large, fault-tolerant quantum computer would affect Bitcoin's primitives differently:</p>
+<table>
+<thead><tr><th>Algorithm</th><th>Targets</th><th>Effect</th><th>Consequence for Bitcoin</th></tr></thead>
+<tbody>
+<tr><td><strong>Shor's algorithm</strong></td><td>Discrete logarithms and factoring</td><td>Solves ECDLP in polynomial time</td><td>Could recover private keys from <em>exposed</em> public keys, breaking ECDSA and Schnorr</td></tr>
+<tr><td><strong>Grover's algorithm</strong></td><td>Unstructured search, including preimages</td><td>Quadratic speed-up</td><td>Reduces SHA-256 preimage security from 256 to about 128 bits, still considered strong; mining speed-up is limited and offset by slower quantum operations</td></tr>
+</tbody>
+</table>
+<figure><img src="diagrams/01-quantum-shor-vs-grover.png" alt="Comparison of the impact of Shor's and Grover's algorithms on Bitcoin cryptography"><figcaption><span>Figure 9.1 — Shor's algorithm threatens elliptic-curve signatures; Grover's only halves hash security.</span><a href="diagrams/01-quantum-shor-vs-grover.svg">Open SVG</a></figcaption></figure>
+<p>No quantum computer today can break secp256k1. Estimates of when a <em>cryptographically relevant</em> quantum computer might exist vary widely, from optimistic forecasts within a decade or two to much later, and some researchers doubt practical machines will arrive at all on those timescales. The prudent approach is to prepare well before any such machine exists, because migration of a global system takes years.</p>
+
+<h2>9.3 Public-Key Exposure Matrix</h2>
+<p>Shor's algorithm needs the public key. Bitcoin often stores only a <em>hash</em> of the public key, which hides it until the owner spends. Exposure therefore depends on the output type and on address reuse:</p>
+<table>
+<thead><tr><th>Output type</th><th>Is the public key on-chain before spending?</th><th>Notes</th></tr></thead>
+<tbody>
+<tr><td>P2PK</td><td>Yes — the full public key is in the output</td><td>Used by early coinbase outputs, including many coins believed to belong to early miners</td></tr>
+<tr><td>P2PKH, unused</td><td>No — only HASH160 of the key</td><td>Protected by the hash until spent</td></tr>
+<tr><td>P2PKH, address reused after a spend</td><td>Yes — the key was revealed when first spent</td><td>Remaining or later funds at the same address are exposed</td></tr>
+<tr><td>P2WPKH</td><td>No — only the key hash, until spent</td><td>Same reuse caveat</td></tr>
+<tr><td>P2SH / P2WSH multisig</td><td>No — only a script hash, until spent</td><td>Public keys in the script are revealed on spending</td></tr>
+<tr><td>P2TR (Taproot)</td><td>Yes — the tweaked x-only output key is in the output</td><td>Taproot trades hash protection for efficiency and privacy; this is a known quantum consideration</td></tr>
+<tr><td>Any spend in the mempool</td><td>Revealed while waiting for confirmation</td><td>A future attacker could try to derive the key and replace the transaction before confirmation</td></tr>
+</tbody>
+</table>
+<figure><img src="diagrams/02-pubkey-exposure-matrix.png" alt="Matrix of public-key exposure across Bitcoin output types"><figcaption><span>Figure 9.2 — Public-key exposure by output type and address reuse.</span><a href="diagrams/02-pubkey-exposure-matrix.svg">Open SVG</a></figcaption></figure>
+<p>Published research estimates that several million BTC sit in outputs with exposed public keys, largely in early P2PK outputs and reused addresses. Figures vary by methodology and date, so treat any single number as indicative. The practical lesson today is simple: <strong>do not reuse addresses</strong>.</p>
+
+<h2>9.4 Hash Failure Modes</h2>
+<p>Hash functions have historically weakened gradually rather than failing overnight. MD5 and SHA-1 were both eventually broken for collisions years after weaknesses were first published, which gave systems time to migrate. For Bitcoin, relevant failure modes include:</p>
+<ul>
+<li><strong>Collision attacks</strong> on Merkle trees or scripts, which would let an attacker substitute committed data.</li>
+<li><strong>Preimage attacks</strong> on HASH160, which would reveal what a key hash commits to — but recovering the key itself would still need the discrete logarithm.</li>
+<li><strong>Implementation bugs</strong>, such as the 64-byte transaction ambiguity and duplicate Merkle branches (CVE-2012-2459) discussed in Module 5, which were protocol-level issues rather than breaks of SHA-256 itself.</li>
+<li><strong>Length extension</strong>, mitigated by double hashing (HASH256).</li>
+</ul>
+<figure><img src="diagrams/04-hash-failure-modes.png" alt="Hash function failure modes and historical degradation of MD5 and SHA-1"><figcaption><span>Figure 9.4 — Hash failure modes, and how historical hash weaknesses emerged gradually.</span><a href="diagrams/04-hash-failure-modes.svg">Open SVG</a></figcaption></figure>
+
+<h2>9.5 Classical Failure Modes: Randomness and Implementation</h2>
+<p>In practice, most real losses have come from implementation and operational failures rather than broken mathematics:</p>
+<ul>
+<li><strong>Weak randomness</strong> in key generation, which can make private keys guessable.</li>
+<li><strong>Nonce reuse or bias</strong> in ECDSA, which leaks private keys (Module 2).</li>
+<li><strong>Side channels</strong> in signing software or hardware.</li>
+<li><strong>Poor backups, malware and phishing</strong>, which steal keys regardless of cryptographic strength.</li>
+</ul>
+<p>Using well-reviewed wallets, hardware signers, deterministic nonces (RFC 6979) and careful backups addresses these risks far more directly than worrying about SHA-256.</p>
+
+<h2>9.6 Post-Quantum Options</h2>
+<p>In 2024 NIST finalised its first post-quantum standards, including <strong>ML-KEM</strong> (FIPS 203, key encapsulation), <strong>ML-DSA</strong> (FIPS 204, lattice-based signatures, formerly Dilithium) and <strong>SLH-DSA</strong> (FIPS 205, hash-based signatures, formerly SPHINCS+). <strong>FN-DSA</strong> (Falcon) has also been selected for standardisation. These schemes are believed to resist quantum attacks, but they have much larger keys and signatures than secp256k1:</p>
+<table>
+<thead><tr><th>Scheme</th><th>Public key</th><th>Signature</th></tr></thead>
+<tbody>
+<tr><td>BIP 340 Schnorr (secp256k1)</td><td>32 bytes</td><td>64 bytes</td></tr>
+<tr><td>ML-DSA-44 (illustrative parameter set)</td><td>1,312 bytes</td><td>2,420 bytes</td></tr>
+<tr><td>SLH-DSA-128s</td><td>32 bytes</td><td>7,856 bytes</td></tr>
+</tbody>
+</table>
+<p>Larger signatures mean fewer transactions per block and higher fees, so Bitcoin developers weigh security against scalability. Hash-based signatures rely only on hash security, which is attractive, but are larger or have limits on the number of signatures per key, depending on the design.</p>
+
+<h2>9.7 A Migration Roadmap</h2>
+<p>Any migration would need broad consensus and long lead times. A commonly discussed sequence is:</p>
+<ol>
+<li><strong>Research and proposals:</strong> evaluate post-quantum schemes, sizes and security proofs, and publish BIPs for discussion. Proposals such as BIP 360 (a quantum-resistant output type) have been discussed as drafts.</li>
+<li><strong>New output type:</strong> add a quantum-resistant witness version through a soft fork, using one of the currently unused witness versions (v2 to v16), so users can move funds voluntarily.</li>
+<li><strong>Voluntary migration:</strong> encourage users to move coins from exposed or legacy outputs to quantum-resistant outputs while it is still safe to do so.</li>
+<li><strong>Contingency planning:</strong> decide, well in advance, how to handle coins that are never moved, including lost coins and coins with exposed keys, if a quantum threat becomes real.</li>
+</ol>
+<figure><img src="diagrams/03-post-quantum-migration-roadmap.png" alt="Phased roadmap for migrating Bitcoin to post-quantum cryptography"><figcaption><span>Figure 9.3 — A phased post-quantum migration: research, new output types, voluntary migration and contingency planning.</span><a href="diagrams/03-post-quantum-migration-roadmap.svg">Open SVG</a></figcaption></figure>
+<blockquote class="callout key"><strong>Hash-and-reveal commitments as a bridge.</strong> Techniques such as committing to data by hash and revealing it later, and Lamport-style one-time signatures, show that hash-based security can protect some uses. Taproot's script-path spending, where the internal key can be avoided, has also been discussed as a way to reduce exposure.</blockquote>
+
+<h2>9.8 What You Can Do Now</h2>
+<ul>
+<li>Use modern wallets that generate fresh receiving addresses and avoid address reuse.</li>
+<li>Prefer well-reviewed software and hardware; keep backups secure and offline.</li>
+<li>Follow protocol discussions (Bitcoin Optech, BIP repository) rather than headlines.</li>
+<li>Remember that quantum risk is a long-term protocol issue, whereas key management mistakes are an immediate personal risk.</li>
+</ul>
+<h3>Worked Check — Classifying Exposure</h3>
+<div class="check-box">
+<p>Which is more exposed to a future Shor-capable attacker: (a) coins received at a fresh P2WPKH address that has never spent, or (b) coins at a Taproot address? <strong>Answer:</strong> (b). The Taproot output contains the tweaked public key, while the fresh P2WPKH output contains only a hash of the public key. Once (a) is spent, however, its key is revealed, so any later funds sent to the same address become exposed.</p>
+</div>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>Shor's algorithm threatens ECC signatures; Grover's leaves SHA-256 at 128-bit security.</li>
+    <li>Never reuse addresses — hashed outputs shield public keys until spend.</li>
+    <li>SegWit witness versions v2–v16 enable soft-fork post-quantum upgrades.</li>
+    <li>Cryptographic primitives historically degrade gradually, allowing orderly migration.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-08-chain-of-custody-for-coins/lesson.html"><small>&larr; Previous Module</small>Module 8: Chain of Custody for Coins</a>
+    <a class="next" href="../assessment/index.html"><small>Next &rarr;</small>Level 2 Assessment</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 02: Seed Phrases, Passphrases &amp; Shamir Backup | Options21 Bitcoin Course</title>
+<meta name="description" content="Your 12 or 24 words are the root of all cryptographic authority. Master BIP 39 entropy, checksum validation, the power and peril of BIP 39 passphrases, and how SLIP 39 compares to native multisig.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="active">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Module 02</nav>
+<div class="kicker">Level 4 · Module 02 of 10 · Est. 1.5 hrs</div>
+<h1>Seed Phrases, <em>Passphrases</em> &amp; Shamir Backup</h1>
+<p class="lede">Your 12 or 24 words are the root of all cryptographic authority. Master BIP 39 entropy, checksum validation, the power and peril of BIP 39 passphrases, and how SLIP 39 compares to native multisig.</p>
+<div class="meta">
+  <span class="gold">Est. Study Time: 1.5 hrs</span>
+  <span class="teal">4 Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable PPTX Slides</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul><li>Explain how 128 or 256 bits of raw entropy are checksummed and mapped onto the 2,048-word BIP 39 wordlist.</li><li>Evaluate 12-word vs 24-word mnemonics objectively against secp256k1's 128-bit security level and human transcription error.</li><li>Implement a BIP 39 passphrase safely — including master-fingerprint verification — while avoiding the silent typo loss trap.</li><li>Contrast SLIP 39 Shamir Secret Sharing against both naive seed splitting (dangerous!) and true 2-of-3 multisig.</li></ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" src="media/captions.vtt" srclang="en-AU" label="English (Australia)">
+  </video>
+  <div class="vcap">
+    <span>Module 02 Narrated Visual Explainer · Voice: en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Welcome to Module Two: Seed Phrases, Passphrases, and Shamir Backup. Every BIP 39 seed phrase begins with pure cryptographic randomness — 128 bits for 12 words, or 256 bits for 24 words — generated offline by a hardware True Random Number Generator or 99 fair dice rolls. Never invent your own words: human-chosen brainwallets are swept by automated bots in seconds. BIP 39 appends a SHA-256 checksum to that entropy and slices it into 11-bit numbers, each indexing one of 2,048 carefully curated English words whose first four letters are globally unique. Both 12 and 24 words exceed the 128-bit security of Bitcoin&#x27;s secp256k1 curve, so 12 words is often ideal for multisig keys while 24 words suits standalone cold storage. Adding a BIP 39 passphrase — often called the 25th word — appends your string to the PBKDF2 salt, creating an invisible vault wallet alongside a decoy wallet. But beware the typo trap: any wrong character silently opens an empty wallet, so always record your 8-character master fingerprint. Finally, never cut a 24-word seed in half; use SLIP 39 Shamir shares or, better yet, 2-of-3 multisig.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><small>Presentation</small>Module 02 Slide Deck (PPTX + Notes)</a>
+  <a href="../cards/03-bip39-passphrase.html"><small>Topic Card</small>TC-03: BIP 39 Passphrase (25th Word)</a><a href="../cards/04-slip39-shamir-backup.html"><small>Topic Card</small>TC-04: SLIP 39 Shamir Backup</a>
+  <a href="../tools/failure-mode-simulator.html"><small>Interactive Tool</small>Seed & Multisig Failure-Mode Simulator</a>
+</div>
+
+<h2>1. BIP 39 Entropy, Wordlist Design &amp; The Checksum Word</h2>
+<p>A BIP 39 mnemonic is simply a human-friendly encoding of a large random binary number. Why words instead of 64 hexadecimal characters? Because humans misread <code>0</code> vs <code>O</code> and <code>1</code> vs <code>l</code>, whereas English words from the carefully engineered 2,048-word BIP 39 list eliminate homophones, avoid similar-looking pairs, and guarantee that <strong>every word is uniquely identifiable by its first four letters</strong> (for instance, <code>aban</code> can only mean <code>abandon</code>).</p>
+<p>Mechanically, generation follows four deterministic steps:</p>
+<ol>
+  <li><strong>Generate Entropy (ENT):</strong> Collect 128 bits (for 12 words) or 256 bits (for 24 words) from an offline hardware TRNG — or manually via 50 dice rolls (128-bit) / 99 dice rolls (256-bit) on a Coldcard or SeedSigner so you don't even have to trust the manufacturer's RNG chip.</li>
+  <li><strong>Compute Checksum (CS):</strong> Hash the entropy with <code>SHA-256</code> and take the first <code>ENT / 32</code> bits (4 bits for 128-bit entropy; 8 bits for 256-bit entropy).</li>
+  <li><strong>Slice into 11-Bit Chunks:</strong> Append the checksum to the entropy (yielding 132 or 264 bits) and divide into 12 or 24 chunks of 11 bits each (2<sup>11</sup> = 2,048).</li>
+  <li><strong>Map to Words:</strong> Look up each 11-bit integer (0–2047) in the BIP 39 wordlist. Because the final word embeds the SHA-256 checksum, any single mistyped word during recovery has a 93.75% (12-word) or 99.6% (24-word) chance of being flagged immediately as an invalid checksum.</li>
+</ol>
+<blockquote class="callout warn"><strong>Never Pick Your Own Words:</strong> Humans are terrible random number generators. Attackers run continuous GPU sweeps over dictionaries, song lyrics, Bible verses, and common English phrases. Every valid seed must be machine- or dice-generated offline.</blockquote><figure>
+  <img src="images/m02-d01-bip39-entropy-pipeline.png" alt="Figure 2.1 — BIP 39 pipeline from hardware TRNG/dice entropy through SHA-256 checksum to 12 or 24 mnemonic words.">
+  <figcaption>
+    <span>Figure 2.1 — BIP 39 pipeline from hardware TRNG/dice entropy through SHA-256 checksum to 12 or 24 mnemonic words.</span>
+    <span><a href="images/m02-d01-bip39-entropy-pipeline.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m02-d01-bip39-entropy-pipeline.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>2. 12 Words vs 24 Words: Separating Myth from Cryptography</h2>
+<p>A perennial debate in Bitcoin custody is whether 24 words is strictly superior to 12 words. The cryptographic reality is nuanced: Bitcoin's elliptic curve (<code>secp256k1</code>) provides <strong>128 bits of classical security</strong> (roughly 2<sup>128</sup> operations to break via Pollard's rho algorithm). A 12-word BIP 39 seed already provides 128 bits of entropy (3.4 × 10<sup>38</sup> combinations) — matching the underlying elliptic curve identically.</p>
+<p>Even if every silicon wafer on Earth ran SHA-256 at physical thermodynamic limits, brute-forcing a properly generated 12-word seed is physically impossible. Why, then, do many hardware wallets default to 24 words? Two practical reasons: first, an 8-bit checksum (255-in-256 typo detection vs 15-in-16); second, extra margin if an attacker ever glimpsed half of your seed backup. Conversely, 12 words halves metal-stamping labour, cuts manual entry errors during emergency recovery in half, and is the preferred standard for individual cosigner keys inside a 2-of-3 multisig quorum.</p><figure>
+  <img src="images/m02-d02-12-vs-24-words.png" alt="Figure 2.2 — Comparing 12-word (128-bit) and 24-word (256-bit) seed phrases on security margin and operational ergonomics.">
+  <figcaption>
+    <span>Figure 2.2 — Comparing 12-word (128-bit) and 24-word (256-bit) seed phrases on security margin and operational ergonomics.</span>
+    <span><a href="images/m02-d02-12-vs-24-words.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m02-d02-12-vs-24-words.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>3. BIP 39 Passphrases ('The 25th Word'): Power &amp; Loss Risk</h2>
+<p>When BIP 39 stretches your mnemonic into a 512-bit binary seed, it executes 2,048 iterations of <code>PBKDF2-HMAC-SHA512</code> using the mnemonic as the password and the string <code>"mnemonic" + passphrase</code> as the salt. By default, the passphrase is empty (<code>""</code>). Supplying any custom passphrase — whether a 5-word Diceware phrase like <code>quokka-fremantle-velvet-73-quartz</code> or a random alphanumeric string — transforms the 512-bit output completely.</p>
+<p>This gives you two powerful capabilities:</p>
+<ul>
+  <li><strong>Two-Factor Physical Backup:</strong> If a burglar photographs your 24-word steel plate at home, they can only access the empty-passphrase wallet. Without the passphrase (stored in a separate location), your primary vault remains cryptographically unreachable.</li>
+  <li><strong>Plausible Deniability (Decoy Wallet):</strong> You can hold a modest, believable everyday balance on the empty-passphrase wallet while keeping long-term savings on the passphrase wallet.</li>
+</ul>
+<blockquote class="callout warn"><strong>The Silent Typo Trap:</strong> BIP 39 has NO checksum for passphrases! Every possible string — including a capitalised letter or accidental trailing space — produces a valid, completely empty wallet without throwing an error. <strong>Mandatory Mitigation:</strong> Always write down the 8-character <strong>Master Key Fingerprint</strong> (e.g., <code>5436d724</code>) of your passphrase wallet and verify it on your hardware screen before receiving or spending.</blockquote>
+<p>In real-world custody post-mortems, more Bitcoin has been lost to <em>forgotten or undocumented passphrases</em> (including after illness or death) than to brute-force theft. Never rely solely on human memory: store the passphrase physically separated from the seed, and document how your Australian executor or spouse retrieves it in your estate letter.</p><figure>
+  <img src="images/m02-d03-passphrase-wallet-tree.png" alt="Figure 2.3 — How a BIP 39 passphrase alters the PBKDF2 salt to produce an isolated vault and decoy wallet.">
+  <figcaption>
+    <span>Figure 2.3 — How a BIP 39 passphrase alters the PBKDF2 salt to produce an isolated vault and decoy wallet.</span>
+    <span><a href="images/m02-d03-passphrase-wallet-tree.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m02-d03-passphrase-wallet-tree.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>4. SLIP 39 Shamir Backup vs Naive Splitting vs Multisig</h2>
+<p>Beginners frequently invent a dangerous "clever" scheme: writing words 1–12 on Paper A and words 13–24 on Paper B. <strong>Never do this.</strong> Naive splitting destroys both availability (if either paper burns, 100% of your Bitcoin is permanently lost) and security (if an attacker finds half, brute-forcing the remaining 64 bits becomes vastly closer to feasibility, and with 3-way 8-word splits, stealing 2 of 3 leaves only 8 words — trivial for modern GPUs).</p>
+<p><strong>SLIP 39 (Shamir's Secret Sharing for Bitcoin)</strong>, developed by SatoshiLabs (Trezor), fixes the mathematics properly. Using polynomial interpolation over finite field GF(256), SLIP 39 splits a master secret into <code>N</code> shares (e.g., 3 shares of 20 words each from a distinct 1,024-word Reed-Solomon-checksummed wordlist) such that any threshold <code>M</code> shares (e.g., 2-of-3) reconstruct the exact master secret while <code>M-1</code> shares leak <strong>zero mathematical information</strong>.</p>
+<p>However, compare SLIP 39 carefully against <strong>2-of-3 Multisig</strong>: SLIP 39 still reconstructs the entire master private key inside <em>one single hardware device</em> at setup and recovery time (a single vendor point of trust), and has narrower cross-vendor wallet support. Multisig keeps keys permanently isolated on three different vendors' devices — making multisig the superior standard for high-value Australian family wealth and SMSFs.</p><figure>
+  <img src="images/m02-d04-slip39-shamir.png" alt="Figure 2.4 — Why naive seed splitting fails catastrophically vs SLIP 39 Shamir shares vs 2-of-3 multisig.">
+  <figcaption>
+    <span>Figure 2.4 — Why naive seed splitting fails catastrophically vs SLIP 39 Shamir shares vs 2-of-3 multisig.</span>
+    <span><a href="images/m02-d04-slip39-shamir.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m02-d04-slip39-shamir.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+<section class="panel green">
+  <h3>Module 02 Practice Checklist</h3>
+  <ul><li>Open the <strong>Seed &amp; Multisig Failure-Mode Simulator</strong> and test what happens when you lose a passphrase vs lose 1 key in a 2-of-3 multisig.</li><li>Read <strong>TC-03 (BIP 39 Passphrase)</strong> and <strong>TC-04 (SLIP 39 Shamir Backup)</strong> end to end.</li><li>On Signet in Sparrow, load a test 12-word mnemonic twice — once empty, once with a passphrase — and compare the two 8-character master fingerprints.</li></ul>
+</section>
+
+<div class="pager"><a href="../module-01-how-a-wallet-works/index.html"><small>Previous Module</small>Module 01: How a Wallet Actually Works</a><a class="next" href="../module-03-wallet-categories/index.html"><small>Next Module</small>Module 03: Wallet Categories & Air-Gapped Signing</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

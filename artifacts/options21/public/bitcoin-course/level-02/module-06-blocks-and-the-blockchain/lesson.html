@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 6: Blocks and the Blockchain | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="The 80-byte header, the hash chain, confirmations and most-work chain reorganisations">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 6</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 6 of 9</div>
+  <h1>Module 6: <em>Blocks and the Blockchain</em></h1>
+  <p class="lede">The 80-byte header, the hash chain, confirmations and most-work chain reorganisations</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Name the six fields of the 80-byte block header and decode a real header.</li>
+    <li>Explain how hash chaining makes historical changes evident and expensive.</li>
+    <li>Relate confirmations to reversal risk using the whitepaper's attacker model.</li>
+    <li>Explain forks, reorganisations and the most-cumulative-work rule.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-80-byte-block-header.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 6: Blocks and the Blockchain</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 6: Blocks and the Blockchain. In this module we explore The 80-Byte Block Header, Hash Chaining &amp; Nakamoto Consensus. Every Bitcoin block header is exactly 80 bytes: 4-byte version, 32-byte previous block hash, 32-byte Merkle root, 4-byte Unix timestamp, 4-byte compact difficulty nBits, and 4-byte nonce. All fields are serialized in little-endian byte order before double SHA-256 hashing. Because each block header embeds the hash of its parent, modifying a single satoshi in an earlier block changes its Merkle root, invalidates its block hash, and breaks every subsequent block in the chain. Rewriting history requires redoing all subsequent Proof-of-Work faster than the honest network. In Section 11 of the whitepaper, Satoshi proved that an attacker with less than 50 percent hashrate faces an exponentially vanishing probability of catching up. Against a 10 percent attacker, six confirmations reduce double-spend probability to just 0.024 percent. When two miners solve a block at the same height, nodes temporarily split until the next block extends one branch. Nodes strictly follow the valid chain with the greatest cumulative Proof-of-Work, returning transactions from the stale block safely to the mempool. To recap the key takeaways: Block header = 4 + 32 + 32 + 4 + 4 + 4 = 80 bytes in little-endian. Explorers display block hashes in reversed (big-endian) hex. Nakamoto consensus selects the valid chain with most cumulative work. Settlement finality strengthens exponentially with each confirmation.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 6 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/merkle-spv-builder.html">Interactive Tool: Merkle Tree &amp; SPV Builder</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>6.1 Blocks: Batches of Transactions Plus a Header</h2>
+<p>A <strong>block</strong> is a batch of transactions together with an 80-byte <strong>block header</strong>. The header commits to the transactions through the Merkle root and links the block to its predecessor through the previous block hash. Blocks are produced roughly every ten minutes on average by miners, and full nodes check every block against the consensus rules before accepting it.</p>
+
+<h2>6.2 The 80-Byte Block Header</h2>
+<table>
+<thead><tr><th>Field</th><th>Size</th><th>Offset</th><th>Purpose</th></tr></thead>
+<tbody>
+<tr><td>version</td><td>4 bytes</td><td>0</td><td>Block version; also used for version-bit signalling of soft forks and for version rolling (BIP 320)</td></tr>
+<tr><td>previous block hash</td><td>32 bytes</td><td>4</td><td>HASH256 of the previous block's header</td></tr>
+<tr><td>Merkle root</td><td>32 bytes</td><td>36</td><td>Commitment to all transactions in the block</td></tr>
+<tr><td>timestamp</td><td>4 bytes</td><td>68</td><td>Unix time claimed by the miner</td></tr>
+<tr><td>nBits</td><td>4 bytes</td><td>72</td><td>Compact encoding of the proof-of-work target</td></tr>
+<tr><td>nonce</td><td>4 bytes</td><td>76</td><td>Value miners vary to search for a valid hash</td></tr>
+</tbody>
+</table>
+<p>4 + 32 + 32 + 4 + 4 + 4 = <strong>80 bytes</strong>. Multi-byte fields are serialised little-endian. The block hash is <code>HASH256(header)</code>, and explorers show it in reversed byte order, which is why displayed hashes begin with many zeros.</p>
+<figure><img src="diagrams/01-80-byte-block-header.png" alt="Layout of the six fields in the 80-byte Bitcoin block header"><figcaption><span>Figure 6.1 — The six fields of the 80-byte block header.</span><a href="diagrams/01-80-byte-block-header.svg">Open SVG</a></figcaption></figure>
+
+<h3>Worked Example 6.1 — Decoding the Genesis Header</h3>
+<div class="check-box">
+<pre><code>01000000                                                          version 1
+0000000000000000000000000000000000000000000000000000000000000000  previous hash (none)
+3ba3edfd7a7b12b27ac72c3e67768f617fc81bc3888a51323a9fb8aa4b1e5e4a  Merkle root
+29ab5f49                                                          timestamp
+ffff001d                                                          nBits
+1dac2b7c                                                          nonce</code></pre>
+<ul>
+<li><strong>Timestamp</strong> <code>29ab5f49</code> reversed is <code>0x495fab29</code> = 1,231,006,505, which is 3 January 2009, 18:15:05 UTC.</li>
+<li><strong>nBits</strong> <code>ffff001d</code> reversed is <code>0x1d00ffff</code>, the easiest difficulty (difficulty 1).</li>
+<li><strong>Nonce</strong> <code>1dac2b7c</code> reversed is <code>0x7c2bac1d</code> = 2,083,236,893.</li>
+<li><strong>Merkle root</strong> reversed is the genesis coinbase TXID <code>4a5e1e4b…fdeda33b</code>.</li>
+<li><strong>Block hash</strong>: HASH256 of the 80 bytes gives <code>6fe28c0a…00000000</code> internally; reversed for display it is <code>000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f</code>.</li>
+</ul>
+<p>The assessment lab <a href="../assessment/lab-03-block-header-decode.html">Block Header Decode</a> repeats this for the genesis block and mainnet block 170 with a Python script.</p>
+</div>
+
+<h2>6.3 The Hash Chain</h2>
+<p>Each header includes the hash of the previous header. Because the hash covers the entire previous header, and that header includes the previous Merkle root and previous hash, changing any transaction in any earlier block changes that block's Merkle root, its hash, and therefore every later block's previous-hash field. To rewrite history, an attacker would have to redo the proof of work for the altered block and all blocks after it, and catch up with the honest chain. This is why the whitepaper describes the chain as making history computationally impractical to change.</p>
+<figure><img src="diagrams/02-blockchain-hash-chain.png" alt="Chain of block headers linked by previous block hashes"><figcaption><span>Figure 6.2 — Hash chaining: each header commits to the one before it.</span><a href="diagrams/02-blockchain-hash-chain.svg">Open SVG</a></figcaption></figure>
+
+<h2>6.4 Block Validation Basics</h2>
+<p>When a node receives a block it checks, among other rules, that:</p>
+<ul>
+<li>the header hash is below the target encoded in nBits, and nBits equals the value required by the retargeting rules;</li>
+<li>the previous block hash refers to a known valid block;</li>
+<li>the timestamp is greater than the median of the previous 11 blocks and not more than two hours ahead of network-adjusted time;</li>
+<li>the Merkle root matches the transactions, and the witness commitment is correct for SegWit blocks;</li>
+<li>the first transaction is a coinbase, all other transactions are valid, there are no double spends, and the coinbase does not claim more than the subsidy plus fees;</li>
+<li>the block weight is at most 4,000,000 WU, and the signature-operation limits are respected.</li>
+</ul>
+
+<h2>6.5 Confirmations and Settlement</h2>
+<p>A transaction has <strong>one confirmation</strong> when it is included in a block, and gains one more for each block added on top. Each additional confirmation means more proof of work would need to be redone to reverse it. In the whitepaper, Satoshi modelled an attacker with a fraction q of the hashrate trying to catch up with z confirmations, using a gambler's-ruin style calculation. The probability of success falls roughly exponentially with z when q &lt; 0.5.</p>
+<figure><img src="diagrams/03-confirmation-security-curve.png" alt="Curve showing reversal probability falling as confirmations increase"><figcaption><span>Figure 6.3 — Reversal risk falls steeply with each additional confirmation for an attacker below 50% of hashrate.</span><a href="diagrams/03-confirmation-security-curve.svg">Open SVG</a></figcaption></figure>
+<div class="check-box">
+<h3>Worked Example 6.2 — Catch-Up Probability</h3>
+<p>The whitepaper's formula for the probability that an attacker with share q catches up from z blocks behind, with p = 1 − q, is:</p>
+<pre><code>P = 1 − Σ_{k=0}^{z} (λ^k · e^(−λ) / k!) · (1 − (q/p)^(z−k)),   where λ = z · q / p</code></pre>
+<p>For an attacker with <strong>10% of hashrate</strong>, this gives approximately: z = 1 → 0.205; z = 2 → 0.051; z = 3 → 0.013; z = 5 → 0.0009; z = 6 → 0.00024; z = 10 → about 0.000001. With <strong>30%</strong> of hashrate, six confirmations still leave about 0.13. The common "six confirmations" convention is therefore a risk trade-off that assumes no attacker controls a large share of hashrate, not a guarantee. Exchanges set their own confirmation requirements based on amount and risk.</p>
+</div>
+<blockquote class="callout au"><strong>Australian context.</strong> Australian exchanges commonly credit Bitcoin deposits only after a set number of confirmations. For large transfers between your own wallets, waiting for several confirmations before treating a payment as final is prudent.</blockquote>
+
+<h2>6.6 Forks, Reorganisations and the Most-Work Chain</h2>
+<p>Sometimes two miners find valid blocks at nearly the same time, producing two competing tips. Nodes keep both and follow the one they saw first, and the tie is broken when the next block arrives. Occasionally a longer competing branch appears later. Nodes then switch if the new branch has more <strong>cumulative work</strong>. This switch is a <strong>chain reorganisation (reorg)</strong>. Transactions in the abandoned blocks return to the mempool if they are still valid, unless they conflict with transactions in the new branch.</p>
+<figure><img src="diagrams/04-chain-reorg-most-work.png" alt="Chain reorganisation where a branch with more cumulative work replaces the previous tip"><figcaption><span>Figure 6.4 — A reorg: nodes adopt the valid branch with the most cumulative proof of work.</span><a href="diagrams/04-chain-reorg-most-work.svg">Open SVG</a></figcaption></figure>
+<blockquote class="callout key"><strong>Most work, not most blocks.</strong> The rule is the valid chain with the greatest accumulated proof of work, not simply the chain with the most blocks. Because difficulty can change, one block at higher difficulty can represent more work than several at lower difficulty. Nodes also ignore invalid blocks no matter how much work sits on top of them.</blockquote>
+<p>Natural reorgs of one block happen occasionally; deep reorgs are rare. A <em>51% attack</em> is an attempt by an attacker with majority hashrate to build a secret heavier branch and replace recent blocks to reverse their own payments. It cannot steal coins from other people's keys or change consensus rules, because nodes reject invalid blocks.</p>
+
+<h2>6.7 Block Height, Depth and the Genesis Block</h2>
+<p>The <strong>height</strong> of a block is the number of blocks before it; the genesis block is height 0. A block's depth is how far it is from the tip. Height is not in the header; since BIP 34, the coinbase scriptSig must begin with the block height, which makes otherwise identical coinbase transactions unique.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>Block header = 4 + 32 + 32 + 4 + 4 + 4 = 80 bytes in little-endian.</li>
+    <li>Explorers display block hashes in reversed (big-endian) hex.</li>
+    <li>Nakamoto consensus selects the valid chain with most cumulative work.</li>
+    <li>Settlement finality strengthens exponentially with each confirmation.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-05-merkle-trees/lesson.html"><small>&larr; Previous Module</small>Module 5: Merkle Trees and SPV Proofs</a>
+    <a class="next" href="../module-07-difficulty-target-and-nonce/lesson.html"><small>Next Module &rarr;</small>Module 7: Difficulty, Target and Nonce</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

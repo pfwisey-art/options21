@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 580" width="1100" height="580">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06B6D4"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#16A34A"/>
+      <stop offset="100%" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C3AED"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L10,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+  <rect width="1100" height="580" rx="14" fill="url(#bgGrad)"/>
+  <rect x="1" y="1" width="1098" height="578" rx="14" fill="none" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1100" height="6" rx="3" fill="url(#goldGrad)"/>
+  <text x="36" y="46" fill="#F0F2F8" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="600">2-of-3 Multi-Vendor Multisig &amp; Signet Recovery Protocol</text>
+  <text x="36" y="72" fill="#8892A4" font-family="Arial, Helvetica, sans-serif" font-size="14">Why output descriptors are mandatory alongside seed plates — and how the zero-funds recovery drill proves sovereignty</text>
+  <text x="1064" y="44" text-anchor="end" fill="#F59E0B" font-family="'Courier New', monospace" font-size="12" font-weight="700">OPTIONS21 · BITCOIN CAPSTONE</text>
+  <line x1="36" y1="86" x2="1064" y2="86" stroke="#2A3045" stroke-width="1"/>
+  
+  <!-- 3 Signers -->
+  <rect x="44" y="112" width="280" height="106" rx="10" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+  <text x="64" y="138" fill="#FBBF24" font-family="'Courier New', monospace" font-size="12" font-weight="700">KEY A · VENDOR 1 (AIR-GAPPED)</text>
+  <text x="64" y="164" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">Coldcard Q / Mk4 (SD PSBT)</text>
+  <text x="64" y="186" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Site 1: Home Fireproof Safe</text>
+  <text x="64" y="205" fill="#8892A4" font-family="'Courier New', monospace" font-size="11">Steel Seed A + Full Output Descriptor</text>
+
+  <rect x="44" y="236" width="280" height="106" rx="10" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+  <text x="64" y="262" fill="#22D3EE" font-family="'Courier New', monospace" font-size="12" font-weight="700">KEY B · VENDOR 2 (STATELESS QR)</text>
+  <text x="64" y="288" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">SeedSigner / Krux (QR Camera)</text>
+  <text x="64" y="310" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Site 2: Bank Vault / Custody Box</text>
+  <text x="64" y="329" fill="#8892A4" font-family="'Courier New', monospace" font-size="11">Steel Seed B + Full Output Descriptor</text>
+
+  <rect x="44" y="360" width="280" height="106" rx="10" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+  <text x="64" y="386" fill="#22C55E" font-family="'Courier New', monospace" font-size="12" font-weight="700">KEY C · VENDOR 3 (OPEN-SOURCE)</text>
+  <text x="64" y="412" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="16" font-weight="700">Blockstream Jade / BitBox02</text>
+  <text x="64" y="434" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Site 3: Trusted Family / Lawyer Vault</text>
+  <text x="64" y="453" fill="#8892A4" font-family="'Courier New', monospace" font-size="11">Steel Seed C + Full Output Descriptor</text>
+
+  <!-- Lines to Coordinator -->
+  <line x1="324" y1="165" x2="404" y2="265" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrGold)"/>
+  <line x1="324" y1="289" x2="404" y2="289" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrTeal)"/>
+  <line x1="324" y1="413" x2="404" y2="313" stroke="#22C55E" stroke-width="2" marker-end="url(#arrGreen)"/>
+
+  <!-- Watch-Only Coordinator -->
+  <rect x="410" y="160" width="270" height="258" rx="12" fill="#1C2235" stroke="#A78BFA" stroke-width="2"/>
+  <text x="545" y="190" text-anchor="middle" fill="#A78BFA" font-family="'Courier New', monospace" font-size="12" font-weight="700">WATCH-ONLY COORDINATOR</text>
+  <text x="545" y="218" text-anchor="middle" fill="#F0F2F8" font-family="Arial, sans-serif" font-size="19" font-weight="700">Sparrow Wallet</text>
+  <text x="545" y="242" text-anchor="middle" fill="#8892A4" font-family="Arial, sans-serif" font-size="12.5">Connected to Own Electrs Node</text>
+  <rect x="430" y="258" width="230" height="72" rx="8" fill="#0D0F14" stroke="#2A3045"/>
+  <text x="442" y="280" fill="#FBBF24" font-family="'Courier New', monospace" font-size="11">wsh(sortedmulti(2,</text>
+  <text x="442" y="298" fill="#22D3EE" font-family="'Courier New', monospace" font-size="11"> [fpA/48h/0h/0h/2h]xpubA,</text>
+  <text x="442" y="316" fill="#22C55E" font-family="'Courier New', monospace" font-size="11"> [fpB/...]xpubB, [fpC/...]xpubC))</text>
+  <text x="545" y="356" text-anchor="middle" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Holds ZERO private keys</text>
+  <text x="545" y="378" text-anchor="middle" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Builds &amp; broadcasts PSBTs</text>
+  <text x="545" y="400" text-anchor="middle" fill="#22C55E" font-family="'Courier New', monospace" font-size="11">Any 2 of 3 Signers = Spend</text>
+
+  <!-- Arrow to Recovery Drill -->
+  <line x1="680" y1="289" x2="730" y2="289" stroke="#F59E0B" stroke-width="2.5" marker-end="url(#arrGold)"/>
+
+  <!-- Recovery Drill Box -->
+  <rect x="736" y="112" width="324" height="354" rx="12" fill="#161B27" stroke="#EF4444" stroke-width="2"/>
+  <rect x="736" y="112" width="324" height="38" rx="12" fill="#EF4444" fill-opacity="0.18"/>
+  <text x="898" y="136" text-anchor="middle" fill="#FCA5A5" font-family="'Courier New', monospace" font-size="12" font-weight="700">MANDATORY SIGNET FAILURE DRILL</text>
+  <text x="756" y="176" fill="#FBBF24" font-family="'Courier New', monospace" font-size="12" font-weight="700">STEP 1 · SIMULATE LOSS</text>
+  <text x="756" y="196" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Delete Sparrow wallet file &amp; wipe Key A</text>
+  <text x="756" y="230" fill="#22D3EE" font-family="'Courier New', monospace" font-size="12" font-weight="700">STEP 2 · REBUILD FROM BACKUP</text>
+  <text x="756" y="250" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Import output descriptor on fresh PC</text>
+  <text x="756" y="268" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Verify first receive address matches</text>
+  <text x="756" y="302" fill="#22C55E" font-family="'Courier New', monospace" font-size="12" font-weight="700">STEP 3 · SIGN WITH KEY B + KEY C</text>
+  <text x="756" y="322" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Construct sweep PSBT on Signet</text>
+  <text x="756" y="340" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Verify change &amp; fee on both screens</text>
+  <text x="756" y="374" fill="#A78BFA" font-family="'Courier New', monospace" font-size="12" font-weight="700">STEP 4 · CONFIRM ON-CHAIN</text>
+  <text x="756" y="394" fill="#BCC5D6" font-family="Arial, sans-serif" font-size="12.5">Broadcast via own node &amp; log TXID</text>
+  <rect x="756" y="414" width="284" height="36" rx="6" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E"/>
+  <text x="898" y="437" text-anchor="middle" fill="#22C55E" font-family="'Courier New', monospace" font-size="12" font-weight="700">PASS: ZERO MAINNET FUNDS AT RISK</text>
+
+  <text x="36" y="564" fill="#64748B" font-family="'Courier New', monospace" font-size="11">Options21 Bitcoin Course · Section 12 Capstone &amp; Resources · General Information Only (AFSL 247412)</text>
+</svg>

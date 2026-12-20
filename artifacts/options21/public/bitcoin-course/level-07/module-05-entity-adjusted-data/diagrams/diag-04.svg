@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#131826"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="rgba(34,197,94,0.08)"/>
+      <stop offset="100%" stop-color="rgba(34,197,94,0.45)"/>
+    </linearGradient>
+    <linearGradient id="redGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="rgba(239,68,68,0.45)"/>
+      <stop offset="100%" stop-color="rgba(239,68,68,0.06)"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bgGrad)"/>
+  <rect x="24" y="24" width="1232" height="672" rx="16" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <!-- Top Header -->
+  <rect x="24" y="24" width="1232" height="86" rx="16" fill="#1C2235"/>
+  <rect x="24" y="94" width="1232" height="16" fill="#1C2235"/>
+  <line x1="24" y1="110" x2="1256" y2="110" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="42" width="6" height="50" rx="3" fill="#F59E0B"/>
+  <text x="68" y="68" fill="#F0F2F8" font-family="DejaVu Serif, Georgia, serif" font-size="27" font-weight="bold">When Clustering Heuristics Break — Privacy Tech &amp; False Merges</text>
+  <text x="68" y="94" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="14.5">Understanding failure modes in entity-adjusted data so you do not misread collaborative transactions</text>
+  <text x="1228" y="68" text-anchor="end" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12" font-weight="bold">OPTIONS21 · LEVEL 7</text>
+  <text x="1228" y="90" text-anchor="end" fill="#22D3EE" font-family="DejaVu Sans Mono, monospace" font-size="11">ON-CHAIN ANALYSIS</text>
+  <!-- Body -->
+  <rect x="54" y="140" width="1172" height="46" rx="8" fill="#1C2235" stroke="#2A3045" stroke-width="1.2"/>
+  <text x="66" y="169" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold">Technique / Pattern</text>
+  <text x="326" y="169" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold">How It Breaks CIOH / Change</text>
+  <text x="616" y="169" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold">Analytics Distortion</text>
+  <text x="926" y="169" fill="#FBBF24" font-family="DejaVu Sans Mono, monospace" font-size="12.5" font-weight="bold">Mitigation</text>
+  <rect x="54" y="192" width="1172" height="64" rx="6" fill="#131824" stroke="#2A3045" stroke-width="0.8"/>
+  <text x="66" y="216" fill="#22D3EE" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold">CoinJoin (WabiSabi / JoinMarket)</text>
+  <text x="326" y="216" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">10–100 unrelated users sign</text>
+  <text x="326" y="234" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">in one equal-output tx</text>
+  <text x="616" y="216" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Naive CIOH merges all users</text>
+  <text x="616" y="234" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">into one giant 'whale' entity</text>
+  <text x="926" y="216" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Detect equal outputs;</text>
+  <text x="926" y="234" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">exclude tx from CIOH</text>
+  <rect x="54" y="260" width="1172" height="64" rx="6" fill="#181E2E" stroke="#2A3045" stroke-width="0.8"/>
+  <text x="66" y="284" fill="#22D3EE" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold">PayJoin (BIP-78)</text>
+  <text x="326" y="284" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Sender + receiver both add</text>
+  <text x="326" y="302" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">inputs to a 2-output payment</text>
+  <text x="616" y="284" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Merges merchant &amp; buyer</text>
+  <text x="616" y="302" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">clusters silently</text>
+  <text x="926" y="284" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Hard to detect; induces</text>
+  <text x="926" y="302" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">low-level cluster drift</text>
+  <rect x="54" y="328" width="1172" height="64" rx="6" fill="#131824" stroke="#2A3045" stroke-width="0.8"/>
+  <text x="66" y="352" fill="#22D3EE" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold">Exchange Batch Withdrawals</text>
+  <text x="326" y="352" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">1 hot-wallet input pays</text>
+  <text x="326" y="370" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">50–200 unrelated users</text>
+  <text x="616" y="352" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Outputs look like one spend;</text>
+  <text x="616" y="370" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">change must be isolated</text>
+  <text x="926" y="352" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Separate batch payouts</text>
+  <text x="926" y="370" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">from consolidation sweeps</text>
+  <rect x="54" y="396" width="1172" height="64" rx="6" fill="#181E2E" stroke="#2A3045" stroke-width="0.8"/>
+  <text x="66" y="420" fill="#22D3EE" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="bold">Custodian Wallet Migration</text>
+  <text x="326" y="420" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Moving 200k BTC from P2SH</text>
+  <text x="326" y="438" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">to P2WSH / Taproot vaults</text>
+  <text x="616" y="420" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Spikes raw CDD, SOPR &amp;</text>
+  <text x="616" y="438" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Realised Cap artificially</text>
+  <text x="926" y="420" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">Entity-adjust &amp; verify</text>
+  <text x="926" y="438" fill="#BCC5D6" font-family="DejaVu Sans, Arial, sans-serif" font-size="13" font-weight="normal">custodian announcements</text>
+  <!-- Footer -->
+  <line x1="48" y1="654" x2="1232" y2="654" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="678" fill="#8892A4" font-family="DejaVu Sans Mono, monospace" font-size="11.5">Options21 Bitcoin Course · Level 7: On-Chain Analysis</text>
+  <text x="1232" y="678" text-anchor="end" fill="#8892A4" font-family="DejaVu Sans Mono, monospace" font-size="11.5">General Information Only · AFSL 247412</text>
+</svg>

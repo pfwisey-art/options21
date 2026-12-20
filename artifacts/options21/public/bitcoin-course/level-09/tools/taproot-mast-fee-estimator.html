@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taproot MAST Weight & Fee Estimator | Level 9 · Options21 Bitcoin Course</title>
+<meta name="description" content="Interactive vByte weight and satoshi/AUD fee savings estimator comparing Legacy P2SH, SegWit P2WSH, Taproot Key-Path, and Taproot MAST Script-Path spends.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230D0F14'/%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='6' fill='none' stroke='%23F59E0B' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 9 Home</a>
+    <a href="../cards/index.html">Topic Cards (10)</a>
+    <a href="lightning-channel-liquidity-sim.html" class="">LN Sim</a>
+    <a href="l2-trust-spectrum-comparator.html" class="">L2 Trust</a>
+    <a href="taproot-mast-fee-estimator.html" class="active">Taproot Fees</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <nav class="crumbs" aria-label="Breadcrumb">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 9</a> <span>/</span>
+    <span>Interactive Tools</span>
+  </nav>
+  
+  <div class="kicker">Interactive Tool 03 · Script Weight &amp; Fee Engineering</div>
+  <h1>Taproot &amp; <em>MAST Fee</em> Estimator</h1>
+  <p class="lede">Compare exact virtual-byte (vB) transaction sizes, satoshi fees, and AUD savings across Legacy P2SH, SegWit P2WSH, Taproot Key-Path (MuSig2), and Taproot MAST Script-Path spends.</p>
+
+  <div class="tool-panel">
+    <h3 style="margin-top:0">Transaction Parameters</h3>
+    <div class="tool-grid">
+      <div class="field"><label for="tInputs">Number of Inputs</label><input id="tInputs" type="number" value="4" min="1" max="50"></div>
+      <div class="field"><label for="tOutputs">Number of Outputs</label><input id="tOutputs" type="number" value="2" min="1" max="20"></div>
+      <div class="field"><label for="tPolicy">Multisig Policy</label>
+        <select id="tPolicy">
+          <option value="2-of-2">2-of-2 (Lightning / Joint)</option>
+          <option value="2-of-3" selected>2-of-3 (Sovereign Vault)</option>
+          <option value="3-of-5">3-of-5 (Institutional / SMSF)</option>
+        </select>
+      </div>
+      <div class="field"><label for="tDepth">MAST Tree Depth (Script-Path)</label><input id="tDepth" type="number" value="2" min="0" max="6"></div>
+      <div class="field"><label for="tRate">Fee Rate (sat/vB)</label><input id="tRate" type="number" value="40" min="1" max="2000"></div>
+      <div class="field"><label for="tAud">BTC / AUD Price (A$)</label><input id="tAud" type="number" value="150000" min="10000" step="5000"></div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi"><div class="kpi-label">Taproot Key-Path (P2TR)</div><div class="kpi-val" id="kTrKey">—</div><div class="kpi-sub" id="kTrKeySub">—</div></div>
+      <div class="kpi"><div class="kpi-label">Taproot MAST Script-Path</div><div class="kpi-val" id="kTrScr">—</div><div class="kpi-sub" id="kTrScrSub">—</div></div>
+      <div class="kpi"><div class="kpi-label">SegWit Multisig (P2WSH)</div><div class="kpi-val" id="kWsh">—</div><div class="kpi-sub" id="kWshSub">—</div></div>
+      <div class="kpi"><div class="kpi-label">Savings vs Legacy P2SH</div><div class="kpi-val" style="color:var(--green)" id="kSave">—</div><div class="kpi-sub" id="kSaveSub">—</div></div>
+    </div>
+    <div id="feeTableWrap"></div>
+  </div>
+
+  <script>
+  document.addEventListener("DOMContentLoaded", function() {
+    const $ = id => document.getElementById(id);
+    const fmt = n => Math.round(n).toLocaleString("en-AU");
+
+    // Standard per-input vByte approximations by script type & policy
+    const IN_VB = {
+      "2-of-2": { p2sh: 256, p2wsh: 96,  trKey: 57.5, trBaseScr: 98 },
+      "2-of-3": { p2sh: 297, p2wsh: 105, trKey: 57.5, trBaseScr: 107 },
+      "3-of-5": { p2sh: 446, p2wsh: 141, trKey: 57.5, trBaseScr: 142 }
+    };
+
+    function calc() {
+      const nIn = Math.max(1, Number($("tInputs").value) || 4);
+      const nOut = Math.max(1, Number($("tOutputs").value) || 2);
+      const pol = $("tPolicy").value;
+      const depth = Math.max(0, Math.min(6, Number($("tDepth").value) || 0));
+      const rate = Math.max(1, Number($("tRate").value) || 40);
+      const aud = Math.max(1000, Number($("tAud").value) || 150000);
+
+      const m = IN_VB[pol];
+      // Each extra MAST Merkle proof level adds 32 witness bytes = 8 vBytes per input
+      const trScrIn = m.trBaseScr + depth * 8;
+
+      const models = [
+        { name:"Taproot Key-Path (MuSig2 P2TR)", vb: 10.5 + nIn * m.trKey + nOut * 43, priv:"Maximum (looks like single-sig)" },
+        { name:"Taproot Script-Path (MAST depth " + depth + ")", vb: 10.5 + nIn * trScrIn + nOut * 43, priv:"High (unused branches stay hidden)" },
+        { name:"Native SegWit Multisig (P2WSH)", vb: 10.5 + nIn * m.p2wsh + nOut * 31, priv:"Low (reveals full M-of-N script)" },
+        { name:"Legacy Multisig (P2SH)", vb: 10 + nIn * m.p2sh + nOut * 34, priv:"Low (reveals full M-of-N script)" }
+      ];
+
+      const [trK, trS, wsh, p2sh] = models;
+      const toAud = sats => "A$" + ((sats / 1e8) * aud).toFixed(2);
+
+      $("kTrKey").textContent = fmt(trK.vb * rate) + " sats";
+      $("kTrKeySub").textContent = trK.vb.toFixed(1) + " vB · " + toAud(trK.vb * rate);
+
+      $("kTrScr").textContent = fmt(trS.vb * rate) + " sats";
+      $("kTrScrSub").textContent = trS.vb.toFixed(1) + " vB · " + toAud(trS.vb * rate);
+
+      $("kWsh").textContent = fmt(wsh.vb * rate) + " sats";
+      $("kWshSub").textContent = wsh.vb.toFixed(1) + " vB · " + toAud(wsh.vb * rate);
+
+      const savedSats = (p2sh.vb - trK.vb) * rate;
+      const savedPct = (((p2sh.vb - trK.vb) / p2sh.vb) * 100).toFixed(1);
+      $("kSave").textContent = savedPct + "% smaller";
+      $("kSaveSub").textContent = "Saves " + fmt(savedSats) + " sats (" + toAud(savedSats) + ")";
+
+      let html = "<table><thead><tr><th>Spend Type</th><th>Total Size (vB)</th><th>Fee (sats)</th><th>Fee (AUD)</th><th>On-Chain Privacy</th></tr></thead><tbody>";
+      models.forEach(row => {
+        const fee = row.vb * rate;
+        html += "<tr><td><strong>" + row.name + "</strong></td><td style='font-family:JetBrains Mono,monospace'>" + row.vb.toFixed(1) + " vB</td><td style='font-family:JetBrains Mono,monospace'>" + fmt(fee) + "</td><td>" + toAud(fee) + "</td><td>" + row.priv + "</td></tr>";
+      });
+      html += "</tbody></table>";
+      $("feeTableWrap").innerHTML = html;
+    }
+
+    ["tInputs","tOutputs","tPolicy","tDepth","tRate","tAud"].forEach(id => $(id).addEventListener("input", calc));
+    $("tPolicy").addEventListener("change", calc);
+    calc();
+  });
+  </script>
+  
+  <div class="resources">
+    <a href="lightning-channel-liquidity-sim.html"><small>Tool 01</small>Lightning Channel Liquidity &amp; Fee Simulator</a>
+    <a href="l2-trust-spectrum-comparator.html"><small>Tool 02</small>Layer 2 Trust Spectrum Comparator</a>
+    <a href="taproot-mast-fee-estimator.html"><small>Tool 03</small>Taproot MAST Weight &amp; Fee Estimator</a>
+  </div>
+  <div class="disclaimer">
+    <p><strong>General Information Disclaimer:</strong> Interactive calculators use simplified protocol weight and fee models for general educational purposes only. Issued under <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth, Western Australia)</strong>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="logo" style="justify-content:center">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 9 Interactive Protocol Tools</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Information Only</p>
+</footer>
+</body>
+</html>

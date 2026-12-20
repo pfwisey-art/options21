@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<title>Module 09: Common Attacks, Malware &amp; Failure Modes | Options21 Bitcoin Course</title>
+<meta name="description" content="Bitcoin&#x27;s cryptography has never been broken — human workflows are broken every day. Study the exact mechanics of phishing, supply-chain tampering, clipboard hijackers, address poisoning, SIM swaps, and RNG bugs so you never fall for them.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span> <span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px">BITCOIN COURSE · L4</span></a>
+  <nav class="nav-links" aria-label="Level 4 navigation"><a href="../index.html" class="active">Level 4</a><a href="../cards/index.html" class="">Topic Cards (12)</a><a href="../tools/index.html" class="">Tools (3)</a><a href="../assessment/index.html" class="">Assessment</a></nav>
+</header>
+<main>
+<nav class="crumbs" aria-label="Breadcrumb"><a href="../../index.html">Bitcoin Course</a> / <a href="../index.html">Level 4</a> / Module 09</nav>
+<div class="kicker">Level 4 · Module 09 of 10 · Est. 1.5 hrs</div>
+<h1>Common Attacks, <em>Malware</em> &amp; Failure Modes</h1>
+<p class="lede">Bitcoin's cryptography has never been broken — human workflows are broken every day. Study the exact mechanics of phishing, supply-chain tampering, clipboard hijackers, address poisoning, SIM swaps, and RNG bugs so you never fall for them.</p>
+<div class="meta">
+  <span class="gold">Est. Study Time: 1.5 hrs</span>
+  <span class="teal">4 Diagrams (SVG + PNG)</span>
+  <span>Narrated Explainer Video (en-AU)</span>
+  <span>Downloadable PPTX Slides</span>
+</div>
+
+<section class="objectives">
+  <h3>Learning Objectives</h3>
+  <ul><li>Recognise and neutralise modern Bitcoin phishing campaigns (fake firmware updates, malicious search ads, leaked-KYC impersonation calls).</li><li>Defend against clipboard hijackers and vanity address-poisoning attacks by inspecting middle characters on your hardware screen.</li><li>Eliminate SIM-swap exchange takeovers and supply-chain hardware tampering before coins ever reach cold storage.</li><li>Prevent catastrophic self-inflicted failures: cloud seed uploads, weak RNGs, and unverified firmware.</li></ul>
+</section>
+
+<section class="video" aria-label="Module explainer video">
+  <video controls preload="metadata" poster="media/poster.png">
+    <source src="media/explainer.mp4" type="video/mp4">
+    <track kind="captions" src="media/captions.vtt" srclang="en-AU" label="English (Australia)">
+  </video>
+  <div class="vcap">
+    <span>Module 09 Narrated Visual Explainer · Voice: en-AU-WilliamNeural</span>
+    <a href="slides.pptx" download>Download Slide Deck (.pptx)</a>
+  </div>
+  <details class="transcript">
+    <summary>Read full narration transcript</summary>
+    <p>Welcome to Module Nine: Common Attacks, Malware, and Failure Modes. SHA-256 and secp256k1 have never been cracked — yet billions of dollars of Bitcoin have been lost to predictable, preventable attacks on human habits. Number one is phishing: fake emails, SMS texts, or paid Google Ads claiming your Ledger, Trezor, or Sparrow wallet requires an urgent security update and asking you to &#x27;verify&#x27; your 24 words. Remember the iron law: no legitimate wallet, company, or support agent will EVER ask for your seed phrase on a computer or website. Number two is clipboard hijacking and address poisoning, where malware or dust transactions inject a vanity address whose first six and last six characters match yours — always check the middle characters on your hardware wallet&#x27;s physical screen! Number three is supply-chain tampering (buying pre-seeded hardware from third-party marketplaces) and Australian telco SIM swaps draining SMS-protected exchanges. Finally, never photograph a seed phrase or upload it to iCloud, Google Drive, or a password manager: cloud sync turns cold storage into an instant hot target.</p>
+  </details>
+</section>
+
+<div class="resources">
+  <a href="slides.pptx" download><small>Presentation</small>Module 09 Slide Deck (PPTX + Notes)</a>
+  <a href="../cards/02-single-sig-hardware-wallet.html"><small>Topic Card</small>TC-02: Single-Sig Hardware Wallet</a><a href="../cards/11-duress-decoy-wallet.html"><small>Topic Card</small>TC-11: Duress / Decoy Wallet Opsec</a>
+  <a href="../tools/failure-mode-simulator.html"><small>Interactive Tool</small>Seed & Multisig Failure-Mode Simulator</a>
+</div>
+
+<h2>1. Phishing &amp; Social Engineering: The #1 Killer of Self-Custody</h2>
+<p>Phishing accounts for more stolen self-custodied Bitcoin than every technical exploit combined. Attackers leverage leaked e-commerce and exchange databases to send hyper-convincing emails, letters, and phone calls pretending to be Ledger, Trezor, Coldcard, or Australian exchange support staff ("Unauthorised withdrawal detected — re-synchronise your hardware wallet immediately by entering your 24-word recovery phrase").</p>
+<blockquote class="callout warn"><strong>THE IRON LAW OF SEED PHRASES:</strong> Your 12 or 24 seed words must <strong>NEVER</strong> be typed into a keyboard, pasted into a browser, photographed by a phone camera, spoken aloud near a smart speaker, or saved in iCloud / Google Drive / OneDrive / Dropbox / Notes / 1Password. Seed words live strictly on <strong>metal</strong> and inside an <strong>offline hardware signer</strong>.</blockquote>
+<p>Likewise, never click sponsored Google Search Ads when downloading Sparrow Wallet, Trezor Suite, or Bitcoin Core — attackers routinely buy top search ads leading to lookalike domains (e.g., <code>sparr0w-wallet.com</code>) serving trojanised installers. Always bookmark official URLs and verify PGP signatures.</p><figure>
+  <img src="images/m09-d01-attack-taxonomy.png" alt="Figure 9.1 — Complete taxonomy of real-world Bitcoin custody attacks and operational failure modes.">
+  <figcaption>
+    <span>Figure 9.1 — Complete taxonomy of real-world Bitcoin custody attacks and operational failure modes.</span>
+    <span><a href="images/m09-d01-attack-taxonomy.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m09-d01-attack-taxonomy.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>2. Clipboard Hijackers &amp; Vanity Address Poisoning</h2>
+<p>Two clever malware and social tricks exploit human laziness when copying Bitcoin addresses:</p>
+<ul>
+  <li><strong>Clipboard Hijacker Malware:</strong> Silently monitors your OS clipboard for regex patterns matching <code>bc1q...</code>, <code>bc1p...</code>, <code>1...</code>, or <code>3...</code>. The millisecond you press <code>Ctrl+C</code>, it swaps your address for an attacker-controlled address — often pre-generated from a vanity pool matching your first 4–6 characters!</li>
+  <li><strong>Address Poisoning:</strong> Requires zero malware on your machine. The attacker watches the blockchain, sees you send funds to an address, and immediately sends a tiny 546-satoshi dust transaction to/from a newly mined vanity address that matches the <strong>exact first 6 and last 6 characters</strong> of your legitimate counterparty. Next month, if you lazily copy an address out of your recent transaction history instead of generating a fresh verified address, you accidentally pay the attacker.</li>
+</ul>
+<p><strong>Ironclad Defence:</strong> (1) Never copy addresses from past transaction history — generate a fresh address every time; (2) verify the <strong>entire address — explicitly including the middle characters</strong> — on your hardware wallet's physical screen before pressing confirm.</p><figure>
+  <img src="images/m09-d02-clipboard-address-poisoning.png" alt="Figure 9.2 — How clipboard hijackers and vanity address poisoning match the first 6 and last 6 characters of your address.">
+  <figcaption>
+    <span>Figure 9.2 — How clipboard hijackers and vanity address poisoning match the first 6 and last 6 characters of your address.</span>
+    <span><a href="images/m09-d02-clipboard-address-poisoning.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m09-d02-clipboard-address-poisoning.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>3. Supply-Chain Attacks &amp; Australian SIM-Swap Takeovers</h2>
+<p><strong>Supply-Chain Tampering:</strong> Buying a discounted hardware wallet on eBay, Gumtree, or an unauthorised marketplace risks receiving a device with a pre-printed scratch-off "recovery card" already filled in by the scammer (the moment you deposit coins, they sweep the wallet), or modified bootloader firmware. Always buy directly from the manufacturer or an officially listed Australian distributor, verify tamper-evident seals, flash fresh PGP-verified firmware, and generate your own seed fresh on the device (ideally mixed with dice entropy).</p>
+<p><strong>SIM-Swap Attacks:</strong> Attackers social-engineer Australian telco support (Telstra, Optus, Vodafone, MVNOs) to port your mobile number onto their SIM card, intercepting SMS 2FA codes to hijack your email and drain any Bitcoin left sitting on an exchange. Eliminate this permanently: strip SMS 2FA off every financial and email account, enforce FIDO2 hardware keys (YubiKey), and withdraw accumulated exchange balances regularly to self-custody.</p><figure>
+  <img src="images/m09-d03-supply-chain-sim-swap.png" alt="Figure 9.3 — Supply-chain hardware tampering and Australian telco SIM-swap kill chains.">
+  <figcaption>
+    <span>Figure 9.3 — Supply-chain hardware tampering and Australian telco SIM-swap kill chains.</span>
+    <span><a href="images/m09-d03-supply-chain-sim-swap.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m09-d03-supply-chain-sim-swap.png" download>Download PNG</a></span>
+  </figcaption>
+</figure><h2>4. Technical &amp; Self-Inflicted Failures: Firmware Bugs, RNG Failure &amp; Cloud Backups</h2>
+<p>Even without an external attacker, subtle technical failures can destroy funds:</p>
+<ul>
+  <li><strong>Weak Random Number Generation (RNG):</strong> Historical exploits (such as the 2023 Libbitcoin Explorer "Milk Sad" 32-bit Mersenne Twister bug) showed that weak entropy allows attackers to enumerate every possible wallet. Defence: use vetted hardware TRNGs supplemented with physical dice rolls, and distribute across 3 different hardware vendors in a 2-of-3 multisig.</li>
+  <li><strong>Firmware &amp; Change-Address Bugs:</strong> Outdated firmware can miscalculate fees or fail to validate multisig change paths. Register your full multisig descriptor on every signing device so each device verifies change outputs natively.</li>
+  <li><strong>Cloud Backups of Seeds:</strong> Taking a quick iPhone photo of your seed "just for five minutes" silently uploads it to iCloud Photos, device backups, and synced Macs — where malware or account breaches harvest it months later.</li>
+</ul><figure>
+  <img src="images/m09-d04-root-causes-of-loss.png" alt="Figure 9.4 — Empirical risk weighting: phishing and human operational failure dwarf cryptographic breaks.">
+  <figcaption>
+    <span>Figure 9.4 — Empirical risk weighting: phishing and human operational failure dwarf cryptographic breaks.</span>
+    <span><a href="images/m09-d04-root-causes-of-loss.svg" target="_blank" rel="noopener">Open crisp SVG</a> · <a href="images/m09-d04-root-causes-of-loss.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+<section class="panel green">
+  <h3>Module 09 Practice Checklist</h3>
+  <ul><li>Open the <strong>Seed &amp; Multisig Failure-Mode Simulator</strong> and simulate a compromised hardware vendor + single-location theft across 1-of-1 vs 2-of-3.</li><li>Inspect your own phone photos, Notes app, email drafts, and cloud drives right now to verify zero seed words or screenshots exist anywhere digitally.</li><li>Practise verifying the first 6, middle 8, and last 6 characters of a Signet address on screen before approving a spend.</li></ul>
+</section>
+
+<div class="pager"><a href="../module-08-recovery-and-testing/index.html"><small>Previous Module</small>Module 08: Recovery Drills, Three Sweeps & Annual Audits</a><a class="next" href="../module-10-running-your-own-stack/index.html"><small>Next Module</small>Module 10: Running Your Own Sovereign Node Stack</a></div>
+<aside class="disclaimer" aria-label="General information disclaimer">
+<p><strong>General information only — AFSL 247412.</strong> This material is published by <strong>Options21</strong> (Ivanhoe International Pty Ltd, Perth, Western Australia — AFSL 247412) for educational purposes only. It constitutes general information and general education only and does not take into account your personal objectives, financial situation, tax position, estate circumstances, or needs. Bitcoin is a volatile, high-risk digital asset and self-custody carries irreversible operational risks, including permanent loss of funds if private keys, passphrases, or wallet descriptors are lost or compromised. Nothing in this course constitutes personal financial advice, legal advice, or tax advice. Before implementing any custody, SMSF, trust, or estate structure, consult a licensed Australian financial adviser, registered tax agent, and qualified estate solicitor. Examples use Signet/testnet transactions or illustrative figures unless explicitly noted.</p>
+</aside>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 4: Wallets, Keys &amp; Self-Custody</p>
+  <p class="lic">Ivanhoe International Pty Ltd · Perth, Western Australia · AFSL 247412 · General Information Only</p>
+</footer>
+
+</body>
+</html>

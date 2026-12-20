@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assessment &amp; Worked Australian Projects | AU Regulatory, Tax &amp; Compliance</title>
+<meta name="description" content="30-question balanced Australian Bitcoin regulatory and tax exam plus two complete worked Australian compliance projects.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 64%22%3E%3Crect width=%2264%22 height=%2264%22 rx=%2214%22 fill=%22%230D0F14%22/%3E%3Crect x=%223%22 y=%223%22 width=%2258%22 height=%2258%22 rx=%2212%22 fill=%22none%22 stroke=%22%23F59E0B%22 stroke-width=%223%22/%3E%3Ctext x=%2232%22 y=%2244%22 font-family=%22Georgia,serif%22 font-size=%2234%22 font-weight=%22bold%22 fill=%22%23F59E0B%22 text-anchor=%22middle%22%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">AU Overview</a>
+    <a href="../index.html#modules">7 Modules</a>
+    <a href="../index.html#tools">3 AU Tools</a>
+    <a href="#quiz">30-Q Exam</a>
+    <a href="#project1">Project 1</a>
+    <a href="#project2">Project 2</a>
+  </nav>
+</header>
+<div class="compliance-banner">
+  <strong>AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</strong> · General educational assessment only — <strong>not</strong> personal financial, legal, or tax advice. Verify current <strong>ATO, AUSTRAC, ASIC &amp; Treasury</strong> guidance.
+</div>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">AU Regulatory, Tax &amp; Compliance</a> <span>/</span>
+    <span>Assessment &amp; Worked Projects</span>
+  </div>
+  <div class="kicker">Module Assessment · 30-Question Exam + 2 Australian Applied Projects</div>
+  <h1>Australian Compliance <em>Assessment</em></h1>
+  <p class="lede">Verify your command of AUSTRAC, ASIC, ATO, SMSF, Scamwatch/AFCA, and audit record-keeping rules with a 30-question multiple-choice exam (balanced A/B/C/D answer distribution, 80% pass benchmark), followed by two worked Australian compliance projects.</p>
+
+  <h2 id="quiz">Part 1: 30-Question Australian Regulatory &amp; Tax Exam</h2>
+  <div class="tool-panel" id="quizScorePanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+      <div>
+        <div class="kicker" style="margin-bottom:4px">Live Exam Scoreboard</div>
+        <div id="scoreHeadline" style="font-size:20px;font-weight:600;color:#fff">Answered: 0 / 30 · Correct: 0 / 30 (0%)</div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center">
+        <span id="passBadge" class="pill gold">Pass Target: 24 / 30 (80%)</span>
+        <button class="btn secondary" id="retakeBtn" type="button">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+  <div id="quizContainer"></div>
+
+  <h2 id="project1">Part 2 — Worked Project 1: Full-Year Australian CGT Computation</h2>
+  <p><strong>Scenario:</strong> Maya is an Australian-resident individual investor (marginal tax rate 39% incl. Medicare levy, no prior capital losses). During FY 2024–25 and FY 2025–26 she executes monthly AUD Dollar-Cost Averaging (DCA) into spot Bitcoin via an AUSTRAC-registered exchange, executes one mid-year portfolio rebalance on <strong>15 January 2026</strong>, and runs a modest covered-call overlay on her ASX-listed Spot Bitcoin ETF units.</p>
+
+  <h3>1A. Worked AUD Transaction Ledger (FY 2024–25 &amp; FY 2025–26)</h3>
+  <table>
+    <thead>
+      <tr><th>Lot / Event</th><th>Date</th><th>Action</th><th>Qty</th><th>Unit Price (AUD)</th><th>Fee (AUD)</th><th>Total Cost / Proceeds (AUD)</th><th>Held &gt;12m on 15 Jan 2026?</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><code>DCA-01..06</code></td><td>Jul–Dec 2024 (6× monthly)</td><td>Spot BTC Buy (A$2,000/mo)</td><td>0.1200 BTC</td><td>A$100,000 avg</td><td>A$120</td><td>A$12,120 cost base</td><td><span class="pill green">YES (&gt;12m)</span></td></tr>
+      <tr><td><code>DCA-07..12</code></td><td>Jan–Jun 2025 (6× monthly)</td><td>Spot BTC Buy (A$2,000/mo)</td><td>0.0900 BTC</td><td>A$133,333 avg</td><td>A$120</td><td>A$12,120 cost base</td><td><span class="pill gold">NO (&le;12m)</span></td></tr>
+      <tr><td><code>DCA-13..18</code></td><td>Jul–Dec 2025 (6× monthly)</td><td>Spot BTC Buy (A$2,000/mo)</td><td>0.0800 BTC</td><td>A$150,000 avg</td><td>A$120</td><td>A$12,120 cost base</td><td><span class="pill gold">NO (&le;12m)</span></td></tr>
+      <tr><td><code>REBAL-01</code></td><td>15 Jan 2026</td><td><strong>Spot BTC Disposal</strong></td><td><strong>0.2000 BTC</strong></td><td>A$150,000</td><td>A$150</td><td>A$30,000 gross / A$29,850 net</td><td>Disposal Event (CGT A1)</td></tr>
+      <tr><td><code>OPT-01</code></td><td>10 Feb 2026</td><td>Write 2× Covered Calls on ASX BTC ETF (expired worthless 20 Mar 2026)</td><td>2 contracts</td><td>A$725/contract</td><td>A$30</td><td><strong>A$1,420 net premium</strong></td><td>CGT Event D2 (<strong>No 50% discount</strong>)</td></tr>
+    </tbody>
+  </table>
+
+  <h3>1B. Parcel-Method Comparison for the 0.20 BTC Rebalance + Covered-Call Overlay</h3>
+  <table>
+    <thead>
+      <tr><th>Component (ITAA 1997 s102-5)</th><th>FIFO (Oldest First)</th><th>LIFO (Newest First)</th><th>Specific Identification (Optimal Mix)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Parcels Allocated to 0.20 BTC Sale</td><td>0.12 BTC (DCA-01..06) + 0.08 BTC (DCA-07..12)</td><td>0.08 BTC (DCA-13..18) + 0.09 BTC (DCA-07..12) + 0.03 BTC (DCA-01..06)</td><td>0.12 BTC (DCA-01..06 &gt;12m) + 0.08 BTC (DCA-13..18 highest cost)</td></tr>
+      <tr><td>Net Disposal Proceeds (after A$150 fee)</td><td>A$29,850.00</td><td>A$29,850.00</td><td>A$29,850.00</td></tr>
+      <tr><td>Allocated Cost Base (incl. buy fees)</td><td>A$22,893.33</td><td>A$27,270.00</td><td>A$24,240.00</td></tr>
+      <tr><td>Gross Capital Gain — Spot BTC</td><td>A$6,956.67</td><td>A$2,580.00</td><td>A$5,610.00</td></tr>
+      <tr><td>Portion Eligible for 50% CGT Discount (&gt;12m)</td><td>A$5,790.00</td><td>A$1,447.50</td><td>A$5,790.00 (less A$180 short-term loss = A$5,610.00)</td></tr>
+      <tr><td><strong>Net Taxable Gain — Spot BTC (after 50% disc.)</strong></td><td><strong>A$4,061.67</strong></td><td><strong>A$1,856.25</strong></td><td><strong>A$2,805.00</strong></td></tr>
+      <tr><td>Plus Covered-Call ETF Option Premium (CGT Event D2 — 0% discount)</td><td>+A$1,420.00</td><td>+A$1,420.00</td><td>+A$1,420.00</td></tr>
+      <tr><td><strong>Total FY 2025–26 Net Taxable Capital Gain</strong></td><td><strong>A$5,481.67</strong></td><td><strong>A$3,276.25</strong></td><td><strong>A$4,225.00</strong></td></tr>
+    </tbody>
+  </table>
+  <p><strong>Key Australian Tax Insight on Covered Calls (CGT Event D2):</strong> Granting a call option over ASX-listed Bitcoin ETF units triggers <strong>CGT Event D2</strong> at the time the option is granted. Option premiums received from writing calls that expire worthless are <strong>not eligible</strong> for the 50% 12-month CGT discount (s115-25(3)). If the call is instead exercised and the underlying ETF units are called away, the option grant merges into the disposal proceeds of the ETF units under s134-1 (where the 50% discount may apply if the ETF units themselves were held &gt;12 months).</p>
+  <p><button class="btn teal" id="downloadProjectCsv" type="button">Download Worked Project 1 CSV Ledger Template</button></p>
+
+  <h3>1C. Project 1 Grading Rubric (100 Points)</h3>
+  <table>
+    <thead><tr><th>Criterion</th><th>Weight</th><th>Pass Standard</th></tr></thead>
+    <tbody>
+      <tr><td>Complete AUD Cost-Base Ledger (incl. buy/sell fees)</td><td>25%</td><td>Every DCA parcel and disposal fee captured in AUD with exact dates and exchange rates.</td></tr>
+      <tr><td>Correct s102-5 Order &amp; 12-Month Eligibility Check</td><td>25%</td><td>Losses applied before discount; strict &gt;12-month test excluding acquisition/disposal days.</td></tr>
+      <tr><td>Accurate FIFO vs LIFO vs SpecID Comparison</td><td>25%</td><td>Side-by-side totals reconcile cleanly with zero double-counted BTC lots.</td></tr>
+      <tr><td>Correct CGT Event D2 Covered-Call Treatment</td><td>25%</td><td>Identifies 0% discount on expired written call premium and notes s134-1 merge if exercised.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 id="project2">Part 3 — Worked Project 2: AUSTRAC &amp; ASIC Compliance Notes for an Australian General-Advice Bitcoin Education Business</h2>
+  <p><strong>Scenario:</strong> You are preparing internal compliance notes for an Australian-based online Bitcoin education business offering paid video courses, weekly market-structure commentary, and educational worksheets to Australian retail learners.</p>
+
+  <h3>2A. Model Reference Compliance Notes</h3>
+  <div class="tool-panel">
+    <h4 style="margin-top:0">1. ASIC INFO 269 &amp; Unlicensed Advice Boundary (s911A)</h4>
+    <ul>
+      <li><strong>Strict Content Scope:</strong> All unlicensed educational content must remain strictly <em>factual</em> (how Bitcoin protocol, UTXOs, hardware wallets, and published ATO/AUSTRAC/ASIC guidance operate). Never tell subscribers which specific ASX Bitcoin ETF, CFD broker, or derivative contract to buy or sell unless operating under an AFSL authorisation.</li>
+      <li><strong>Zero Broker Affiliate Arranging:</strong> Do not accept paid referral links, CPA kickbacks, or commission shares to funnel Australian subscribers to regulated or offshore Bitcoin derivatives brokers (high risk of unlawful "dealing by arranging" under s766C &amp; INFO 269).</li>
+      <li><strong>Disclaimers Are Necessary—Not Sufficient:</strong> Carry clear educational disclaimers on every page, video, and email, while recognising that under INFO 269 a "Not Financial Advice" banner never cures substantive unlicensed recommendations.</li>
+    </ul>
+    <h4>2. AFSL General-Advice Operating Boundary (Where Authorised Under an AFSL)</h4>
+    <ul>
+      <li><strong>Mandatory s949A General Advice Warning:</strong> Whenever general commentary touches regulated financial products (such as ASX/Cboe Bitcoin ETFs or listed options) under an AFSL (e.g. AFSL 247412), deliver a prominent General Advice Warning confirming the information does not consider the recipient's personal objectives, financial situation, or needs.</li>
+      <li><strong>Financial Services Guide (FSG) &amp; DDO Respect:</strong> Maintain an up-to-date FSG disclosing licensee identity, AFSL number, fee structure, and AFCA dispute rights, and ensure commentary never encourages retail learners to bypass broker TMD/DDO suitability checks or sign improper wholesale certificates.</li>
+      <li><strong>Hard Stop Against Personal Advice (s961B):</strong> Train staff and community moderators to decline one-on-one portfolio tailoring ("Should I put 40% of my SMSF into Bitcoin?") and refer learners to a licensed personal financial adviser or registered tax agent.</li>
+    </ul>
+    <h4>3. AUSTRAC Non-DCE / Non-VASP Boundary</h4>
+    <ul>
+      <li><strong>Why Pure Education Is Outside AUSTRAC:</strong> Charging AUD subscription fees for courses/newsletters without exchanging AUD↔BTC, without transferring virtual assets on behalf of clients, and without holding client private keys or omnibus balances is <strong>not</strong> a designated service under the AML/CTF Act 2006.</li>
+      <li><strong>Hard Red Lines That Trigger AUSTRAC Registration:</strong> Never offer "concierge buying", OTC brokerage, pooled student trading accounts, or custodial wallet management—crossing any of those lines triggers mandatory AUSTRAC enrolment, DCE/VASP registration, KYC/CDD, Travel Rule, and SMR duties.</li>
+    </ul>
+  </div>
+
+  <h3>2B. Project 2 Grading Rubric (100 Points)</h3>
+  <table>
+    <thead><tr><th>Criterion</th><th>Weight</th><th>Pass Standard</th></tr></thead>
+    <tbody>
+      <tr><td>ASIC INFO 269 &amp; Affiliate Arranging Controls</td><td>30%</td><td>Clearly prohibits unlicensed product recommendations and broker affiliate kickbacks; notes NFA is no legal defence.</td></tr>
+      <tr><td>AFSL General-Advice &amp; Personal-Advice Guardrails</td><td>30%</td><td>Specifies s949A GAW, FSG requirements, and hard stop against personal portfolio/SMSF advice (s961B).</td></tr>
+      <tr><td>AUSTRAC Non-DCE / Non-VASP Boundary</td><td>25%</td><td>Accurately separates pure education from designated exchange/custody/transfer services under AML/CTF reforms.</td></tr>
+      <tr><td>Governance, ACL Accuracy &amp; Review Cadence</td><td>15%</td><td>Includes factual accuracy sign-off (ACL), staff training, and quarterly review against ATO/AUSTRAC/ASIC updates.</td></tr>
+    </tbody>
+  </table>
+
+  <nav class="pager" aria-label="Assessment navigation">
+    <a href="../module-07-record-keeping-audit/lesson.html"><small>← Previous</small><strong>Module 07: Record-Keeping &amp; Audit Evidence</strong></a>
+    <a class="next" href="../index.html"><small>Return →</small><strong>AU Regulatory, Tax &amp; Compliance Overview</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="Regulatory and General Advice Disclaimer">
+    <p><strong>General Educational Information Only — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> This assessment and its worked projects are published strictly for general educational purposes and do <strong>not</strong> constitute personal financial, legal, or tax advice. Consult a licensed Australian financial adviser, registered tax agent, or specialist solicitor before acting.</p>
+    <p><strong>Verify Current Official Guidance:</strong> Always verify current rules directly with the <strong>ATO</strong> (<code>ato.gov.au</code>), <strong>AUSTRAC</strong> (<code>austrac.gov.au</code>), <strong>ASIC</strong> (<code>asic.gov.au</code>), and <strong>Commonwealth Treasury</strong> (<code>treasury.gov.au</code>).</p>
+  </section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Australian Regulatory, Tax &amp; Compliance Assessment</p>
+  <p class="tagline">AFSL 247412 (Ivanhoe International Pty Ltd, Perth) · General Educational Information Only</p>
+</footer>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var QUESTIONS = [{"q":"Under Australia's functional regulatory framework, which federal agency is primarily responsible for Digital Currency Exchange (DCE) registration and AML/CTF supervision?","opts":["AUSTRAC","APRA","ACCC","AFCA"],"ans":0,"exp":"AUSTRAC administers the AML/CTF Act 2006 and maintains the Digital Currency Exchange (DCE) Register."},{"q":"Under current ASIC Information Sheet 225 (INFO 225) guidance, how is native spot Bitcoin held in self-custody generally classified?","opts":["A managed investment scheme requiring an AFSL","Generally NOT a financial product under the Corporations Act","A foreign currency regulated by the RBA","An APRA-insured bank deposit"],"ans":1,"exp":"Native spot Bitcoin has no issuer or pooled investment scheme, so it is generally not a financial product today—unlike Bitcoin ETFs, CFDs, or options."},{"q":"What is the core focus of Commonwealth Treasury's proposed Digital Asset Platform (DAP) Framework?","opts":["Banning non-custodial hardware wallets in Australia","Taxing unrealised Bitcoin gains monthly","Bringing custodial digital asset platforms into the Corporations Act AFSL regime","Replacing the ATO as SMSF regulator"],"ans":2,"exp":"Treasury's DAP framework targets custodial platforms holding client assets via AFSL, NTA, segregated custody, and AFCA—while keeping self-custody out of scope."},{"q":"Which pair of bodies oversees misleading consumer advertising under the Australian Consumer Law and prudential bank stability respectively?","opts":["ATO and AFCA","AUSTRAC and Treasury","ASIC and Approved SMSF Auditors","ACCC and APRA"],"ans":3,"exp":"The ACCC enforces the Australian Consumer Law (and runs Scamwatch/NASC), while APRA prudentially supervises Australian banks, insurers, and APRA super funds."},{"q":"What is the statutory deadline for an Australian DCE or bank to lodge a Suspicious Matter Report (SMR) with AUSTRAC for a non-terrorism matter?","opts":["3 business days","10 business days","30 calendar days","By 31 March the following year"],"ans":0,"exp":"SMRs must be lodged within 24 hours for terrorism financing suspicions and within 3 business days for all other suspicious matters."},{"q":"Under section 123 of the AML/CTF Act 2006, what is the 'tipping-off' prohibition?","opts":["A cap on exchange withdrawal fees","A criminal offence prohibiting staff from disclosing that an SMR has been formed or lodged","A rule banning Bitcoin tipping on social media","A requirement to notify customers before freezing an account"],"ans":1,"exp":"Section 123 makes it a criminal offence for a reporting entity or its staff to disclose the existence of an SMR or SMR-related inquiry to the customer."},{"q":"What physical cash threshold triggers a Threshold Transaction Report (TTR) to AUSTRAC within 10 business days?","opts":["A$1,000 or more","A$5,000 or more","A$10,000 or more","A$50,000 or more"],"ans":2,"exp":"Physical cash transfers of A$10,000 or more (or FX equivalent) trigger a TTR within 10 business days; structuring deposits to evade this threshold is a separate criminal offence."},{"q":"How is FATF Travel Rule originator and beneficiary identity data transmitted between regulated Virtual Asset Service Providers (VASPs)?","opts":["Written permanently into the Bitcoin blockchain's OP_RETURN field","Published publicly on austrac.gov.au","Printed and mailed via Australia Post","Exchanged off-chain via encrypted VASP-to-VASP messaging protocols"],"ans":3,"exp":"Travel Rule PII never goes onto the Bitcoin blockchain—it travels off-chain via encrypted messaging protocols (e.g. TRP, TRUST, OpenVASP)."},{"q":"Under section 766B of the Corporations Act 2001, what distinguishes Personal Financial Product Advice from General Financial Product Advice?","opts":["Whether the provider considered (or would reasonably be expected to consider) one or more of the client's personal objectives, financial situation, or needs","Whether the advice is delivered via video instead of email","Whether the fee charged exceeds A$500","Whether Bitcoin is mentioned alongside shares"],"ans":0,"exp":"Personal advice takes into account (or appears to take into account) a person's individual objectives, financial situation, or needs—triggering Best Interests Duty and an SOA."},{"q":"What is the maximum leverage allowed for retail clients trading crypto-asset CFDs under ASIC's CFD Product Intervention Order?","opts":["10:1","2:1","5:1","20:1"],"ans":1,"exp":"ASIC's CFD Product Intervention Order caps retail crypto-asset CFD leverage at 2:1 (50% initial margin) alongside margin close-out and negative balance protection."},{"q":"Under section 761G of the Corporations Act, what are the standard accountant-certified wealth/income thresholds for a 'sophisticated / wholesale' client?","opts":["Net assets of A$500,000 OR gross income of A$100,000/yr","Net assets of A$1,000,000 OR gross income of A$150,000/yr","Net assets of A$2.5 million OR gross income of A$250,000/yr for each of the last 2 years","Holding at least 1.0 BTC in self-custody"],"ans":2,"exp":"The s761G accountant's certificate test requires net assets ≥ A$2.5M or gross income ≥ A$250,000 per year for the last two financial years (or a A$500k+ single investment)."},{"q":"Under Design and Distribution Obligations (DDO), within how many business days must a distributor report a 'significant dealing' outside a Target Market Determination (TMD) to the issuer/ASIC?","opts":["24 hours","3 business days","30 calendar days","10 business days"],"ans":3,"exp":"Part 7.8A requires reporting significant dealings inconsistent with a product's TMD within 10 business days, and ASIC can issue Stop Orders for non-compliance."},{"q":"Under ASIC Information Sheet 269 (INFO 269), does adding 'Not Financial Advice — DYOR' protect an unlicensed creator who recommends specific Bitcoin ETFs or takes broker affiliate fees?","opts":["No — disclaimers provide zero legal defence if the substance constitutes unlicensed financial services under s911A","Yes — provided the disclaimer appears in bold at the start of the video","Yes — as long as the creator has fewer than 10,000 followers","Yes — if the creator does not charge a subscription fee"],"ans":0,"exp":"ASIC assesses the overall impression and substance. 'NFA / DYOR' does not excuse unlicensed financial product advice or dealing by arranging via broker affiliate links."},{"q":"How does the ATO classify Bitcoin held by an everyday Australian long-term investor?","opts":["Foreign currency exempt from CGT","A Capital Gains Tax (CGT) asset under ITAA 1997 Part 3-1","A tax-free collectable under A$100,000","A GST-taxable financial supply"],"ans":1,"exp":"The ATO treats spot Bitcoin as property—a CGT asset—not foreign fiat currency."},{"q":"Which of the following actions is NOT a CGT disposal event for an Australian Bitcoin investor?","opts":["Selling Bitcoin for AUD on an exchange","Spending investment Bitcoin to buy a laptop","Transferring Bitcoin from your own exchange account to your own hardware wallet","Gifting Bitcoin to an adult sibling"],"ans":2,"exp":"Moving Bitcoin between wallets you wholly own does not change beneficial ownership and is not a CGT event (though you must retain transfer records to preserve cost base)."},{"q":"An individual investor realises a A$30,000 gross capital gain on BTC held for 16 months and has a A$10,000 carried-forward capital loss. What is their net taxable capital gain under ITAA 1997 s102-5?","opts":["A$5,000","A$15,000","A$20,000","A$10,000"],"ans":3,"exp":"Under s102-5, apply losses FIRST: A$30,000 − A$10,000 = A$20,000. Then apply the 50% individual 12-month discount: A$20,000 × 50% = A$10,000."},{"q":"What is the 12-month CGT discount rate for a complying Australian SMSF (in accumulation phase) and for an Australian company respectively?","opts":["33.33% for an SMSF; 0% for a company","50% for an SMSF; 25% for a company","15% for an SMSF; 10% for a company","0% for both entities"],"ans":0,"exp":"Complying SMSFs receive a 33.33% CGT discount on assets held >12 months (effective 10% tax in accumulation phase), while companies receive 0% CGT discount."},{"q":"Why do most Australian Bitcoin investors fail to qualify for the A$10,000 personal-use asset CGT exemption (s118-10)?","opts":["Because Bitcoin is priced above A$10,000 per whole coin","Because Bitcoin acquired and held as an investment or for price appreciation is not acquired mainly for personal consumption","Because the exemption only applies to gold bullion","Because the exemption was repealed in 2018"],"ans":1,"exp":"The personal-use asset rule looks at intention at acquisition and holding pattern. Holding BTC as an investment disqualifies it even if you later spend a small amount."},{"q":"For an Australian investor holding Bitcoin during a contentious chain split (hard fork), what is the ATO cost base of the newly received split coin?","opts":["50% of the original Bitcoin cost base","Its AUD market price 24 hours after the fork","A$0 (with CGT applying when the split coin is later disposed of)","A$10,000 flat threshold"],"ans":2,"exp":"Investors do not pay ordinary income tax on receipt of a chain-split coin; the new coin takes a A$0 cost base while the original BTC retains its original cost base."},{"q":"Under SIS Act 1993 section 62, what does the Sole Purpose Test require for an SMSF holding Bitcoin?","opts":["The fund may only hold one asset class (100% Bitcoin)","Members may spend up to 5% of SMSF Bitcoin on personal living costs","The fund must trade Bitcoin at least once per month","The fund must be maintained solely to provide retirement benefits to members (or death benefits to dependants)"],"ans":3,"exp":"Section 62 strictly forbids any present-day personal use or benefit from SMSF assets; breaches risk non-complying status (45% tax penalty)."},{"q":"Which SIS Act section strictly prohibits an SMSF from acquiring spot Bitcoin directly ('in-specie') from a fund member or related party?","opts":["Section 66 (Prohibition on acquiring assets from related parties)","Section 102-5 (CGT calculation)","Section 911A (AFSL licensing)","Section 123 (Tipping-off)"],"ans":0,"exp":"SIS Act s66 prohibits acquiring assets from members/related parties unless an exemption applies; spot Bitcoin is neither a listed security nor business real property."},{"q":"How must SMSF Bitcoin custody satisfy strict separation of assets under SIS Act s52B(2)(d)?","opts":["By keeping a spreadsheet tracking which portion of a personal hardware wallet belongs to the SMSF","By using a dedicated exchange account in the SMSF trustee's exact legal name, SMSF bank funding, and an exclusive SMSF hardware wallet","By storing the seed phrase with a related-party family trust","By paying exchange deposits from a member's personal credit card and reimbursing later"],"ans":1,"exp":"Section 52B(2)(d) requires strict legal and operational separation—zero commingling with personal exchange accounts, bank accounts, or hardware wallet seeds."},{"q":"Under SIS Regulation 8.02B, how must an SMSF value its Bitcoin holdings at 30 June each financial year?","opts":["At original historical purchase cost forever","At the lowest price seen during the financial year","At objective AUD market value as at 30 June using a reputable, consistent exchange source","At zero until sold"],"ans":2,"exp":"SIS Reg 8.02B mandates objective market valuation at 30 June each year, supported by dated evidence from a reputable AUD exchange."},{"q":"What is the safest way for an SMSF trustee to prove self-custody Bitcoin balances and key control to an Approved SMSF Auditor?","opts":["Emailing the 24-word recovery seed phrase to the auditor","Mailing the unlocked hardware wallet and PIN to the accounting firm","Taking a photo of the seed backup next to a newspaper","Providing a watch-only xpub/descriptor plus a fresh BIP-137/BIP-322 signed message using an auditor nonce"],"ans":3,"exp":"Watch-only xpubs prove on-chain existence and a nonce-signed message proves cryptographic control—with zero exposure of private keys."},{"q":"Which of the following disputes falls WITHIN the jurisdiction of the Australian Financial Complaints Authority (AFCA) after IDR?","opts":["A dispute with an Australian bank over an unauthorised PayID transfer or an AFSL-licensed Bitcoin ETF broker","A lost 24-word hardware wallet seed phrase","An insolvent offshore unregulated crypto exchange","A peer-to-peer Bitcoin transfer sent directly from your own wallet to a scammer"],"ans":0,"exp":"AFCA covers AFCA member firms—including Australian banks and AFSL holders—but cannot hear self-custody errors or disputes against non-member spot/offshore venues."},{"q":"Why do several major Australian banks impose 24-hour holds or monthly caps on PayID/OSKO transfers to Bitcoin exchanges?","opts":["Because owning Bitcoin is illegal in Australia","To disrupt real-time investment scam drains under the ABA Scam-Safe Accord and Scams Prevention Framework","Because the ATO bans AUD transfers over A$1,000","Because PayID cannot send money to businesses"],"ans":1,"exp":"Australian banks introduced friction controls under the Scam-Safe Accord and Scams Prevention Framework to curb fast-moving scam losses via NPP/OSKO."},{"q":"If an Australian investor falls victim to a Bitcoin scam and is later contacted on social media by a 'blockchain recovery hacker' offering to retrieve the coins for an upfront fee, what is this?","opts":["An official AUSTRAC recovery program","An AFCA-approved mediation service","A secondary 'recovery room' scam that must be rejected and reported","A standard ASIC enforcement refund process"],"ans":2,"exp":"Confirmed Bitcoin transactions are irreversible; anyone cold-contacting victims for upfront 'recovery' fees is running a secondary recovery-room scam."},{"q":"Under ITAA 1997 s121-25, if you buy Bitcoin in 2021 and sell it in 2031, until at least what year must you retain your original 2021 purchase records?","opts":["2026 (5 years after purchase)","2031 (the year of sale)","2033 (2 years after sale)","2036–2037 (5 years AFTER the 2031 CGT event / tax return assessment)"],"ans":3,"exp":"Section 121-25 requires keeping CGT records for 5 years AFTER the CGT event (or 5 years after a carried-forward capital loss is fully used)."},{"q":"Why should an Australian Bitcoin holder NEVER write their 24-word hardware wallet seed phrase directly inside their formal Will?","opts":["Because a Will becomes a public court document upon grant of probate, exposing the seed words","Because Australian probate courts automatically forfeit any Bitcoin mentioned in a Will","Because the ATO taxes seed phrases written on paper at 45%","Because seed phrases expire after 12 months"],"ans":0,"exp":"Once probate is granted, a Will becomes a public record. Keep key recovery instructions in a secure, non-public Letter of Wishes paired with multisig/split backups."},{"q":"Under ITAA 1997 Division 128 (s128-15), what generally happens to the CGT cost base when personal Bitcoin passes from a deceased estate to an Australian-resident beneficiary?","opts":["The cost base is automatically wiped to A$0","The beneficiary generally inherits the deceased's original AUD cost base and acquisition date (CGT rollover)","Immediate 47% estate tax is levied on death","The beneficiary must sell the Bitcoin within 30 days"],"ans":1,"exp":"Division 128 generally rolls over the deceased's original cost base and acquisition date to an Australian-resident beneficiary—making an Executor Cost-Base Archive essential."}];
+  var letters = ["A", "B", "C", "D"];
+  var container = document.getElementById("quizContainer");
+  var headline = document.getElementById("scoreHeadline");
+  var badge = document.getElementById("passBadge");
+  var answers = {};
+
+  function updateScore() {
+    var answered = Object.keys(answers).length;
+    var correct = 0;
+    for (var k in answers) { if (answers[k]) correct++; }
+    var pct = Math.round((correct / QUESTIONS.length) * 100);
+    headline.textContent = "Answered: " + answered + " / " + QUESTIONS.length + " · Correct: " + correct + " / " + QUESTIONS.length + " (" + pct + "%)";
+    if (answered === QUESTIONS.length) {
+      if (correct >= 24) {
+        badge.className = "pill green";
+        badge.textContent = "PASSED (" + correct + "/30 · " + pct + "%)";
+      } else {
+        badge.className = "pill red";
+        badge.textContent = "REVIEW & RETAKE (" + correct + "/30 · " + pct + "%)";
+      }
+    } else {
+      badge.className = "pill gold";
+      badge.textContent = "Pass Target: 24 / 30 (80%)";
+    }
+  }
+
+  function renderQuiz() {
+    answers = {};
+    container.innerHTML = "";
+    QUESTIONS.forEach(function(item, qi) {
+      var card = document.createElement("div");
+      card.className = "quiz-card";
+      var qDiv = document.createElement("div");
+      qDiv.className = "quiz-q";
+      qDiv.textContent = "Q" + (qi + 1) + ". " + item.q;
+      card.appendChild(qDiv);
+
+      var optsDiv = document.createElement("div");
+      optsDiv.className = "quiz-opts";
+      var expDiv = document.createElement("div");
+      expDiv.className = "quiz-exp";
+
+      item.opts.forEach(function(optText, oi) {
+        var lbl = document.createElement("label");
+        lbl.className = "quiz-opt";
+        var inp = document.createElement("input");
+        inp.type = "radio";
+        inp.name = "q_" + qi;
+        inp.value = String(oi);
+        var sp = document.createElement("span");
+        sp.textContent = letters[oi] + ". " + optText;
+        lbl.appendChild(inp);
+        lbl.appendChild(sp);
+
+        inp.addEventListener("change", function() {
+          var isRight = oi === item.ans;
+          answers[qi] = isRight;
+          var allLbls = optsDiv.querySelectorAll("label.quiz-opt");
+          for (var j = 0; j < allLbls.length; j++) {
+            allLbls[j].classList.remove("correct", "wrong");
+            if (j === item.ans) allLbls[j].classList.add("correct");
+            else if (j === oi && !isRight) allLbls[j].classList.add("wrong");
+          }
+          expDiv.innerHTML = "<strong>" + (isRight ? "Correct!" : "Incorrect (Correct answer: " + letters[item.ans] + ").") + "</strong> " + item.exp;
+          expDiv.classList.add("show");
+          updateScore();
+        });
+        optsDiv.appendChild(lbl);
+      });
+
+      card.appendChild(optsDiv);
+      card.appendChild(expDiv);
+      container.appendChild(card);
+    });
+    updateScore();
+  }
+
+  document.getElementById("retakeBtn").addEventListener("click", renderQuiz);
+
+  document.getElementById("downloadProjectCsv").addEventListener("click", function() {
+    var csv = [
+      "Lot_ID,Date,Action,Asset,Qty,Unit_Price_AUD,Fee_AUD,Total_AUD,Held_Over_12m_on_2026_01_15,Tax_Treatment",
+      "DCA-01..06,2024-07 to 2024-12,Buy,BTC,0.1200,100000.00,120.00,12120.00,Yes,CGT Cost Base (50% Discount Eligible)",
+      "DCA-07..12,2025-01 to 2025-06,Buy,BTC,0.0900,133333.33,120.00,12120.00,No,CGT Cost Base (Short-Term)",
+      "DCA-13..18,2025-07 to 2025-12,Buy,BTC,0.0800,150000.00,120.00,12120.00,No,CGT Cost Base (Short-Term)",
+      "REBAL-01,2026-01-15,Sell,BTC,0.2000,150000.00,150.00,29850.00,Disposal,CGT Event A1 (Compare FIFO/LIFO/SpecID)",
+      "OPT-01,2026-02-10,Write Covered Call (Expired 2026-03-20),ASX BTC ETF Options,2,725.00,30.00,1420.00,N/A,CGT Event D2 (0% Discount)"
+    ].join("\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "options21-au-project1-cgt-ledger-template.csv";
+    a.click();
+  });
+
+  renderQuiz();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 02: Fractional Kelly Sizing | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="10-Point Topic Card for Fractional Kelly Sizing in Level 8: Bitcoin in Investment Portfolios.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 02</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Card 02 of 10 · Sizing & Allocation</div>
+  <h1><em>Fractional Kelly Sizing</em></h1>
+  <div class="meta">
+    <span class="accent">10/10 Standard Points</span>
+    <span>Paired with <a href="../module-02-sizing-frameworks/lesson.html">Module 02</a></span>
+    <span>Australian &amp; US Lens</span>
+  </div>
+
+  <div class="point-grid">
+    <div class="point-item p-gold">
+      <div class="point-head">1. What It Is (One Sentence)</div>
+      <p>Fractional Kelly sizing allocates a conservative fraction (typically 0.15x to 0.25x) of the mathematically growth-optimal Kelly weight to capture most of Bitcoin's long-run compounding power while protecting against estimation error and extreme drawdowns.</p>
+    </div>
+    <div class="point-item p-teal">
+      <div class="point-head">2. Why It Exists</div>
+      <p>Full Kelly (f* = (μ − r_f)/σ²) assumes exact knowledge of future returns and produces 60%–80% portfolio drawdowns that real investors cannot survive; Fractional Kelly provides a mathematical speed limit grounded in compound growth theory.</p>
+    </div>
+    <div class="point-item p-gold">
+      <div class="point-head">3. How It Works Mechanically End to End</div>
+      <p>1) Estimate conservative future excess arithmetic return (μ − r_f, e.g., 14%–18% p.a.) and annualised volatility (σ, e.g., 60%). 2) Compute Full Kelly f* = (μ − r_f)/σ². 3) Multiply by a safety fraction k ∈ [0.15, 0.25] to account for fat tails and parameter uncertainty. 4) Cross-check the resulting weight against your maximum tolerable AUD dollar loss in a -75% crash.</p>
+    </div>
+    <div class="point-item p-green">
+      <div class="point-head">4. Worked Example (Realistic AUD / USD Numbers)</div>
+      <p>Assuming μ − r_f = 15% and σ = 60% (σ² = 0.36): Full Kelly f* = 0.15 / 0.36 = 41.7% (unsurvivable). Quarter-Kelly (0.25x) = 10.4%, and 0.15x Kelly = 6.25%. On a A$800,000 portfolio, 0.15x Kelly allocates A$50,000—capping a -75% BTC crash at a survivable A$37,500 (-4.7% total portfolio hit).</p>
+    </div>
+    <div class="point-item p-teal">
+      <div class="point-head">5. Costs, Fees, and Friction</div>
+      <p>Minimal ongoing direct cost when paired with ±25% threshold rebalancing bands; standard wrapper MER (0% self-custody, 0.25%–0.59% ETF) and occasional rebalancing spread/CGT.</p>
+    </div>
+    <div class="point-item p-red">
+      <div class="point-head">6. Attack Surface, Failure Modes, and Recovery</div>
+      <p>Primary failure mode: 'Garbage In, Garbage Out'—plugging backward-looking 100%+ historical BTC returns into Kelly yields absurdly over-leveraged weights that blow up during mean reversion. Recovery: always stress-test μ using conservative forward returns (10%–18%) and never exceed 0.25x Kelly.</p>
+    </div>
+    <div class="point-item p-purple">
+      <div class="point-head">7. Privacy, Surveillance, and Chain-Analysis Exposure</div>
+      <p>No extra chain-analysis exposure beyond your chosen wrapper; low rebalancing frequency keeps exchange/on-chain transaction metadata minimal.</p>
+    </div>
+    <div class="point-item p-purple">
+      <div class="point-head">8. Regulatory Status in Australia (+ US Contrast)</div>
+      <p>Purely an internal portfolio-sizing methodology with no special regulatory restriction in Australia (ASIC/ATO) or the US (SEC); for Australian SMSFs, document the final capped target weight range clearly inside the written Investment Strategy.</p>
+    </div>
+    <div class="point-item p-green">
+      <div class="point-head">9. When to Use and When Not To</div>
+      <p>Use when you want a disciplined, mathematically anchored ceiling on Bitcoin sizing for a long-horizon growth portfolio. Do not use if you rely on historical bubble returns as inputs or if you are in near-term retirement drawdown where liquidity buckets take priority.</p>
+    </div>
+    <div class="point-item p-gold">
+      <div class="point-head">10. Required Practice Exercise</div>
+      <p>Use the Sizing & Kelly Calculator to compare 0.15x, 0.25x, 0.50x, and 1.00x Kelly on a A$500,000 portfolio using μ = 14%, r_f = 4%, σ = 65%, and verify which fraction passes your personal -75% AUD sleep-at-night test.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a class="prev" href="card-01-volatility-targeted-sizing.html"><small>Previous</small><strong>Card 01: Volatility-Targeted Sizing</strong></a>
+    <a class="next" href="card-03-threshold-band-rebalancing.html"><small>Next</small><strong>Card 03: Threshold Band Rebalancing (±20%/±25%)</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All 10-Point Topic Cards are general educational information only and do not constitute personal financial, tax, legal, or superannuation advice. Verify current ATO, ASIC, and approved SMSF auditor guidance and seek licensed personal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: 10-Point Topic Cards</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

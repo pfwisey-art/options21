@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 5 · FIGURE 5.2</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Virtual Size (vB) per Input Across Script Types</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Modern native SegWit (P2WPKH) and Taproot (P2TR) cut per-input weight by 54% to 61% versus legacy.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <text x="294" y="203" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Legacy P2PKH (1...)</text>
+  <rect x="310" y="175" width="540" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="310" y="175" width="540" height="56" rx="8" fill="#EF4444" fill-opacity="0.85"/>
+  <text x="862" y="195" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">148 vB/in</text>
+  <text x="862" y="213" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Output: 34 vB · Baseline (no witness discount)</text>
+  <text x="294" y="283" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">2-of-3 P2WSH Multisig</text>
+  <rect x="310" y="255" width="540" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="310" y="255" width="381" height="56" rx="8" fill="#A78BFA" fill-opacity="0.85"/>
+  <text x="703" y="275" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">104.5 vB/in</text>
+  <text x="703" y="293" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Output: 43 vB · Native SegWit multisig</text>
+  <text x="294" y="363" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Wrapped P2SH-P2WPKH (3...)</text>
+  <rect x="310" y="335" width="540" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="310" y="335" width="332" height="56" rx="8" fill="#F59E0B" fill-opacity="0.85"/>
+  <text x="654" y="355" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">91 vB/in</text>
+  <text x="654" y="373" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Output: 32 vB · Transitional SegWit bridge</text>
+  <text x="294" y="443" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Native SegWit P2WPKH (bc1q)</text>
+  <rect x="310" y="415" width="540" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="310" y="415" width="248" height="56" rx="8" fill="#22D3EE" fill-opacity="0.85"/>
+  <text x="570" y="435" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">68 vB/in</text>
+  <text x="570" y="453" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Output: 31 vB · −54% input weight vs P2PKH</text>
+  <text x="294" y="523" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">Taproot P2TR Key-Path (bc1p)</text>
+  <rect x="310" y="495" width="540" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="310" y="495" width="209" height="56" rx="8" fill="#22C55E" fill-opacity="0.85"/>
+  <text x="531" y="515" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">57.5 vB/in</text>
+  <text x="531" y="533" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Output: 43 vB · −61% input weight; cheapest multi-input!</text>
+  <rect x="48" y="600" width="1184" height="52" rx="10" fill="#1C2235" stroke="#F59E0B"/><text x="640" y="631" text-anchor="middle" fill="#FBBF24" font-family="system-ui,sans-serif" font-size="14.5">Note: Fees depend ONLY on virtual bytes — moving A$10M in one P2TR input costs the exact same as moving A$10.</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

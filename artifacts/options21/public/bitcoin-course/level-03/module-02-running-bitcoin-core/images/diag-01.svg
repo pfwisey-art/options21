@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 2 · FIGURE 2.1</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Bitcoin Core Node Hardware &amp; Data Directory Layout</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">A compact N100 mini-PC or Raspberry Pi 5 with a 2 TB NVMe SSD runs a complete sovereign stack.</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="560" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="48" y="160" width="560" height="6" rx="3" fill="#F59E0B"/>
+  <text x="68" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">Recommended Node Hardware (2026)</text>
+  <text x="68" y="226" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">COMPUTE &amp; MEMORY</text>
+  <text x="68" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Intel N100 Mini-PC or Raspberry Pi 5 (ARM64)</text>
+  <text x="68" y="274" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 8–16 GB RAM (enables dbcache=4096–6000)</text>
+  <text x="68" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Silent, ~10–15W continuous power (~A$35/yr)</text>
+  <text x="68" y="322" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">STORAGE (CRITICAL)</text>
+  <text x="68" y="346" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• 2 TB NVMe SSD (fast random IOPS for chainstate)</text>
+  <text x="68" y="370" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Avoid microSD cards &amp; slow SMR hard drives</text>
+  <text x="68" y="394" fill="#F59E0B" font-family="monospace" font-size="12.5" font-weight="600">NETWORK</text>
+  <text x="68" y="418" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Wired Ethernet + unlimited NBN plan</text>
+  <text x="68" y="442" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• Set maxuploadtarget=5000 (MiB/day) if needed</text>
+  <rect x="640" y="160" width="592" height="480" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5"/>
+  <rect x="640" y="160" width="592" height="6" rx="3" fill="#22D3EE"/>
+  <text x="660" y="198" fill="#F0F2F8" font-family="Georgia,serif" font-size="21" font-weight="600">~/.bitcoin/ On-Disk Directory Breakdown</text>
+  <text x="660" y="226" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">CORE DATA FILES</text>
+  <text x="660" y="250" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• blocks/blk*.dat  -&gt;  ~750–850 GB (prunable!)</text>
+  <text x="660" y="274" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• chainstate/      -&gt;  ~12 GB (active UTXO LevelDB)</text>
+  <text x="660" y="298" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• indexes/txindex/ -&gt;  ~80 GB (optional, archival)</text>
+  <text x="660" y="322" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• indexes/blockfilter/ -&gt; ~15 GB (BIP 157/158)</text>
+  <text x="660" y="346" fill="#22D3EE" font-family="monospace" font-size="12.5" font-weight="600">CONFIG &amp; STATE</text>
+  <text x="660" y="370" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• bitcoin.conf     -&gt;  Node settings &amp; RPC auth</text>
+  <text x="660" y="394" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• peers.dat        -&gt;  Learned P2P peer buckets</text>
+  <text x="660" y="418" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• mempool.dat      -&gt;  Saved mempool on shutdown</text>
+  <text x="660" y="442" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="14">• .cookie          -&gt;  Ephemeral RPC auth token</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>

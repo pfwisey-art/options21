@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Topic Card 04: Cash-Secured Put Accumulation (IBIT / Deribit) | Level 8 — Options21 Bitcoin Course</title>
+<meta name="description" content="10-Point Topic Card for Cash-Secured Put Accumulation (IBIT / Deribit) in Level 8: Bitcoin in Investment Portfolios.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='bold' fill='%23FBBF24'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">All Levels</a>
+    <a href="../index.html">Level 8 Home</a>
+    <a href="index.html">All 10 Cards</a>
+    <a href="../tools/btc-portfolio-backtester.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Options21 Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 8: Portfolios</a> <span>/</span>
+    <a href="index.html">10-Point Topic Cards</a> <span>/</span>
+    <span>Card 04</span>
+  </div>
+  <div class="kicker">10-Point Topic Card · Card 04 of 10 · Derivatives & Hedging</div>
+  <h1><em>Cash-Secured Put Accumulation (IBIT / Deribit)</em></h1>
+  <div class="meta">
+    <span class="accent">10/10 Standard Points</span>
+    <span>Paired with <a href="../module-04-accumulation-strategies/lesson.html">Module 04</a></span>
+    <span>Australian &amp; US Lens</span>
+  </div>
+
+  <div class="point-grid">
+    <div class="point-item p-gold">
+      <div class="point-head">1. What It Is (One Sentence)</div>
+      <p>Cash-secured put accumulation involves holding 100% cash collateral to sell out-of-the-money Bitcoin or IBIT put options, earning option premium while waiting to acquire Bitcoin at a lower strike price.</p>
+    </div>
+    <div class="point-item p-teal">
+      <div class="point-head">2. Why It Exists</div>
+      <p>It allows patient allocators with USD liquidity to monetise Bitcoin's elevated implied volatility during market fear rather than chasing green candles at spot.</p>
+    </div>
+    <div class="point-item p-gold">
+      <div class="point-head">3. How It Works Mechanically End to End</div>
+      <p>1) Hold 100% of strike notional in USD cash/T-bills (zero margin leverage). 2) When 30-day IV is elevated (&gt;60%), sell 30–45 DTE 25–30 delta puts (typically 10%–15% below spot) on IBIT (US options) or Deribit (USDC/USD-settled BTC options). 3) Collect premium immediately. 4) At expiry: if above strike, keep premium and repeat; if below strike, take assignment at strike minus premium.</p>
+    </div>
+    <div class="point-item p-green">
+      <div class="point-head">4. Worked Example (Realistic AUD / USD Numbers)</div>
+      <p>Spot BTC = US$95,000 (or IBIT = US$54). Investor sets aside US$85,000 cash and sells one 45-day US$85,000 put for US$4,200 premium (4.9% yield on cash in 45 days). If BTC expires at US$92,000, investor pockets US$4,200 (~40% annualised). If BTC drops to US$78,000, investor is assigned at US$85,000 for an effective cost basis of US$80,800.</p>
+    </div>
+    <div class="point-item p-teal">
+      <div class="point-head">5. Costs, Fees, and Friction</div>
+      <p>Option commissions (US$0.65–US$1.50/contract on IBIT; 0.03% of underlying on Deribit), bid-ask spread (0.2%–0.8%), USD FX conversion spread (0.05%–0.40%), and income/CGT tax on option premiums.</p>
+    </div>
+    <div class="point-item p-red">
+      <div class="point-head">6. Attack Surface, Failure Modes, and Recovery</div>
+      <p>Failure modes: (a) Upside miss risk—BTC rips +45% while you only keep 4.9% premium; (b) Catching a falling knife—assigned at US$85k before a crash to US$55k; (c) Exchange counterparty risk if using offshore venues like Deribit. Recovery: never use margin, cap CSPs to a dedicated accumulation tranche, and prefer regulated US clearing (OCC/IBIT) over unregulated venues.</p>
+    </div>
+    <div class="point-item p-purple">
+      <div class="point-head">7. Privacy, Surveillance, and Chain-Analysis Exposure</div>
+      <p>Regulated IBIT brokerage accounts carry full KYC and CRS/FATCA tax reporting to the ATO; Deribit also enforces strict KYC. Zero on-chain UTXO exposure if cash-settled or held in IBIT.</p>
+    </div>
+    <div class="point-item p-purple">
+      <div class="point-head">8. Regulatory Status in Australia (+ US Contrast)</div>
+      <p>In Australia, IBIT options are accessible via international brokers (e.g., Interactive Brokers) for eligible investors; SMSFs must confirm their Trust Deed and Investment Strategy permit derivatives and maintain a Derivatives Risk Statement (DRS) where required. In the US, IBIT options are OCC-cleared and SEC/CFTC overseen; Deribit is restricted for US persons and faces strict retail derivative restrictions in Australia (ASIC).</p>
+    </div>
+    <div class="point-item p-green">
+      <div class="point-head">9. When to Use and When Not To</div>
+      <p>Use when you have idle USD cash, want to buy Bitcoin 10%–15% lower, and IV is elevated (&gt;65%). Do not use during low-IV consolidation before a breakout, or if you lack the emotional discipline to hold through post-assignment drawdowns.</p>
+    </div>
+    <div class="point-item p-gold">
+      <div class="point-head">10. Required Practice Exercise</div>
+      <p>Calculate the effective acquisition price, % return on cash if unassigned, and unrealised USD loss at US$65,000 expiry for a 30-day US$80,000 BTC put sold for US$3,100 premium.</p>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="Topic Card Navigation">
+    <a class="prev" href="card-03-threshold-band-rebalancing.html"><small>Previous</small><strong>Card 03: Threshold Band Rebalancing (±20%/±25%)</strong></a>
+    <a class="next" href="card-05-zero-cost-collar-hedge.html"><small>Next</small><strong>Card 05: Zero-Cost Collar Hedge</strong></a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General Information and SMSF/Tax Disclaimer">
+  <p><strong>General Information Disclaimer — AFSL 247412 (Ivanhoe International Pty Ltd, Perth):</strong> All 10-Point Topic Cards are general educational information only and do not constitute personal financial, tax, legal, or superannuation advice. Verify current ATO, ASIC, and approved SMSF auditor guidance and seek licensed personal advice before acting.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 8: 10-Point Topic Cards</p>
+  <p class="lic">General Information Only · AFSL 247412 (Ivanhoe International Pty Ltd, Perth)</p>
+</footer>
+</body>
+</html>

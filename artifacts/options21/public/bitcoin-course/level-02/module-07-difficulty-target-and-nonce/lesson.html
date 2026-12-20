@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 7: Difficulty, Target and Nonce | Level 2 | Options21 Bitcoin Course</title>
+<meta name="description" content="Compact nBits encoding, extra nonce space and the 2,016-block retarget">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230D0F14%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%2711%27 fill=%27%23F59E0B%27/%3E%3Ctext x=%2716%27 y=%2722%27 font-size=%2716%27 text-anchor=%27middle%27 fill=%27%230D0F14%27 font-family=%27sans-serif%27%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 2: Cryptography and the Blockchain</a> <span>/</span>
+    <span>Module 7</span>
+  </div>
+  <div class="kicker">Level 2 · Cryptography and the Blockchain · Module 7 of 9</div>
+  <h1>Module 7: <em>Difficulty, Target and Nonce</em></h1>
+  <p class="lede">Compact nBits encoding, extra nonce space and the 2,016-block retarget</p>
+  <div class="meta">
+    <span>Est. 1–1.5 hrs</span>
+    <span>4 Bespoke Diagrams (SVG + PNG)</span>
+    <span>Narrated Explainer Video</span>
+    <span>Slide Deck (PPTX + Notes)</span>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+    <li>Decode compact nBits into a 256-bit target and compute difficulty.</li>
+    <li>Explain how miners extend the search space beyond the 32-bit nonce.</li>
+    <li>Apply the 2,016-block retarget formula and its 0.25× to 4× clamp.</li>
+    <li>Describe block intervals as a memoryless Poisson process.</li>
+    </ul>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" poster="diagrams/01-nbits-target-decoding.png">
+      <source src="video.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="vcap">
+      <span>Narrated Explainer Video · Module 7: Difficulty, Target and Nonce</span>
+      <span>Voice: en-AU-WilliamNeural · 720p H.264</span>
+    </div>
+    <details class="transcript">
+      <summary>Read full narration transcript</summary>
+      <p>Welcome to Level 2, Module 7: Difficulty, Target, and Nonce. In this module we explore Compact nBits Encoding, ExtraNonce Rolling &amp; 2,016-Block Retargeting. Block headers store the 256-bit mining target in a compact 4-byte floating-point format called nBits. The first byte is the exponent and the remaining three bytes are the mantissa. A valid block hash must interpret as an unsigned integer strictly below this target. Miners increment the 32-bit nonce, which provides roughly 4.29 billion guesses. Modern ASICs hash over 200 terahashes per second, exhausting the nonce space in under 20 microseconds, so miners also roll BIP 320 version bits and the coinbase ExtraNonce to refresh the Merkle root. Every 2,016 blocks — targeting exactly two weeks at ten minutes per block — every full node independently recalculates the target by comparing actual elapsed time to 1,209,600 seconds. Adjustments are clamped between one-quarter and four times per epoch to prevent sudden shocks. Because each hash attempt is an independent Bernoulli trial, block discovery follows a memoryless Poisson process. While the mean interval is 10 minutes, the median is just 6.93 minutes, and 63.2 percent of blocks arrive faster than 10 minutes. To recap the key takeaways: Target = Mantissa × 256^(Exponent - 3); Difficulty = Target_max / Target. Modern ASICs combine nNonce, BIP 320 version rolling, and coinbase ExtraNonce. Retarget every 2,016 blocks (~14 days), clamped to [0.25×, 4.0×]. Block arrivals are memoryless — waiting 20 minutes does not make the next block &#x27;due&#x27;.</p>
+    </details>
+  </div>
+
+  <div class="resources">
+    <a href="slides.pptx" download>Module 7 Slide Deck (.pptx with speaker notes)</a>
+    <a href="../tools/sha256-avalanche-explorer.html">Interactive Tool: SHA-256 &amp; Avalanche Explorer (PoW mode)</a>
+    <a href="../assessment/index.html">Level 2 Assessment &amp; Labs</a>
+  </div>
+
+<h2>7.1 Proof of Work as a Hash Puzzle</h2>
+<p>To add a block, a miner must find a header whose HASH256, interpreted as a 256-bit number, is <strong>below a target</strong>. Because hash outputs are unpredictable (Module 1), the only known method is trial and error: change something in the header, hash it, and check. Each attempt is an independent trial with a tiny success probability, like a lottery ticket. The work is expensive to do but trivial to verify: a node hashes the 80-byte header once and compares.</p>
+<figure><img src="diagrams/02-pow-mining-loop.png" alt="Mining loop varying nonce and extra nonce until the hash is below target"><figcaption><span>Figure 7.2 — The mining loop: modify the header, hash, compare with the target, repeat.</span><a href="diagrams/02-pow-mining-loop.svg">Open SVG</a></figcaption></figure>
+
+<h2>7.2 The Target and Compact nBits</h2>
+<p>The target is a 256-bit number, but the header stores it in a 4-byte floating-point-like format called <strong>nBits</strong>. The first byte is the exponent and the next three bytes are the mantissa (coefficient):</p>
+<pre><code>target = mantissa × 256^(exponent − 3)</code></pre>
+<p>In the header, nBits is stored little-endian, so the bytes <code>ffff001d</code> represent the value <code>0x1d00ffff</code>.</p>
+<figure><img src="diagrams/01-nbits-target-decoding.png" alt="Decoding the compact nBits field into a full 256-bit target"><figcaption><span>Figure 7.1 — nBits: one exponent byte and three mantissa bytes expand into the 256-bit target.</span><a href="diagrams/01-nbits-target-decoding.svg">Open SVG</a></figcaption></figure>
+<h3>Worked Example 7.1 — Decoding Difficulty-1 nBits</h3>
+<div class="check-box">
+<pre><code>nBits      = 0x1d00ffff
+exponent   = 0x1d = 29
+mantissa   = 0x00ffff = 65,535
+target     = 0xffff × 256^(29 − 3) = 0xffff × 256^26
+           = 0x00000000FFFF0000000000000000000000000000000000000000000000000000</code></pre>
+<p>For a later (illustrative) value, <code>0x17034d04</code>: exponent 0x17 = 23, mantissa 0x034d04, so target = <code>0x34d04 × 256^20</code> = <code>0x000000000000000000034d040000000000000000000000000000000000000000</code>. The more leading zero bytes in the target, the harder the puzzle.</p>
+</div>
+
+<h2>7.3 Difficulty</h2>
+<p><strong>Difficulty</strong> expresses how much harder the current target is than the easiest target (difficulty 1):</p>
+<pre><code>difficulty = target_max / target_current,   where target_max is the difficulty-1 target above</code></pre>
+<p>A difficulty of 1 means, on average, about 2<sup>32</sup> hashes per block, because the difficulty-1 target allows roughly one in 2<sup>32</sup> hashes to succeed. In general, the expected number of hashes per block is <code>difficulty × 2^32</code>. Difficulty is a derived display value; consensus uses the target.</p>
+
+<h2>7.4 The Nonce and the Expanded Search Space</h2>
+<p>The header <strong>nonce</strong> is only 32 bits, about 4.3 billion values. Modern mining hardware can exhaust that in a fraction of a second, so miners need more ways to vary the hashed data:</p>
+<ul>
+<li><strong>ExtraNonce:</strong> a value placed in the coinbase transaction's scriptSig. Changing it changes the coinbase TXID, which changes the Merkle root in the header.</li>
+<li><strong>Version rolling (BIP 320):</strong> miners may vary designated bits of the version field as extra nonce space.</li>
+<li><strong>Timestamp:</strong> can be adjusted within consensus limits.</li>
+<li><strong>Transaction selection:</strong> changing which transactions are included changes the Merkle root.</li>
+</ul>
+<p>Mining pools also use the coinbase to split search ranges among participants. Stratum protocols let pools hand out work so each device searches a different part of the space.</p>
+
+<h2>7.5 Difficulty Retargeting Every 2,016 Blocks</h2>
+<p>Bitcoin aims for an average of one block every 10 minutes. As hashrate rises or falls, the same target would produce faster or slower blocks, so the network adjusts the target every <strong>2,016 blocks</strong> (about two weeks at 10 minutes per block). The adjustment compares the actual time taken for the last 2,016-block period with the expected <strong>1,209,600 seconds</strong> (14 days):</p>
+<pre><code>new_target = old_target × actual_timespan / 1,209,600</code></pre>
+<p>The actual timespan is clamped to between one quarter and four times the expected timespan, so difficulty can fall to at most a quarter or rise to at most four times in a single adjustment. Blocks at heights that are multiples of 2,016 start a new difficulty period. The timespan is measured between the last block of the previous period and the last block of the current period, which spans 2,015 intervals.</p>
+<figure><img src="diagrams/03-difficulty-retargeting-clamp.png" alt="Difficulty retarget adjustment with quarter and four-times clamp"><figcaption><span>Figure 7.3 — Retargeting every 2,016 blocks, with adjustments clamped to between 0.25× and 4×.</span><a href="diagrams/03-difficulty-retargeting-clamp.svg">Open SVG</a></figcaption></figure>
+<h3>Worked Example 7.2 — A Retarget Calculation</h3>
+<div class="check-box">
+<p>Suppose a 2,016-block period took 10 days (864,000 seconds) instead of 14. Blocks were arriving faster than intended, so the target must shrink and difficulty rise:</p>
+<pre><code>ratio      = 864,000 / 1,209,600 = 0.7143
+new_target = old_target × 0.7143
+difficulty multiplier = 1 / 0.7143 ≈ 1.40   (about a 40% increase)</code></pre>
+<p>If the period had taken 70 days, the raw ratio would be 5, but the clamp limits it to 4, so the target could at most quadruple. If it took 2 days, the raw ratio of about 0.143 is clamped to 0.25.</p>
+</div>
+<blockquote class="callout key"><strong>No emergency adjustment.</strong> Mainnet Bitcoin does not retarget between periods, even if hashrate suddenly drops. Some test networks have special rules (for example, testnet allows a difficulty-1 block after a long gap), but mainnet waits for the next 2,016-block boundary.</blockquote>
+
+<h2>7.6 Block Intervals Are Random</h2>
+<p>Mining is a memoryless Poisson process. The time until the next block follows an exponential distribution with a mean of 10 minutes, but individual gaps vary widely: about 63% of blocks arrive within 10 minutes, about 5% take more than 30 minutes, and very short gaps of seconds also occur. A long wait does not make the next block "due".</p>
+<figure><img src="diagrams/04-poisson-block-intervals.png" alt="Exponential distribution of block intervals around a ten-minute average"><figcaption><span>Figure 7.4 — Block intervals follow an exponential distribution with a 10-minute mean.</span><a href="diagrams/04-poisson-block-intervals.svg">Open SVG</a></figcaption></figure>
+<div class="check-box">
+<h3>Worked Example 7.3 — Probability of Waiting</h3>
+<p>The probability of no block for t minutes is <code>e^(−t/10)</code>. So the chance of waiting more than 10 minutes is about 36.8%, more than 20 minutes about 13.5%, more than 30 minutes about 5.0%, and more than 60 minutes about 0.25%.</p>
+</div>
+
+<h2>7.7 Hashrate Estimation and Timestamps</h2>
+<p>The network hashrate can be estimated from difficulty and observed block times: <code>hashrate ≈ difficulty × 2^32 / average block time in seconds</code>. Because timestamps are set by miners, consensus only requires that a timestamp exceed the median time of the previous 11 blocks and be no more than two hours ahead of network-adjusted time. This tolerance matters for timelocks and for retargeting, which uses timestamps at the ends of each period.</p>
+
+<h2>7.8 Why Proof of Work Matters</h2>
+<p>Proof of work gives block production a real-world cost and makes the chain's history expensive to rewrite. It also provides an objective way to choose between competing valid chains: the one with the most accumulated work. It does not decide which rules are valid; nodes enforce the rules, and miners who produce invalid blocks have their blocks rejected and their work wasted.</p>
+
+
+  <h2>Key Takeaways</h2>
+  <div class="objectives">
+  <ul>
+    <li>Target = Mantissa × 256^(Exponent - 3); Difficulty = Target_max / Target.</li>
+    <li>Modern ASICs combine nNonce, BIP 320 version rolling, and coinbase ExtraNonce.</li>
+    <li>Retarget every 2,016 blocks (~14 days), clamped to [0.25×, 4.0×].</li>
+    <li>Block arrivals are memoryless — waiting 20 minutes does not make the next block 'due'.</li>
+    <li>Review the worked examples above, then try the related interactive tool before moving on.</li>
+  </ul>
+  </div>
+
+  <div class="pager">
+    <a href="../module-06-blocks-and-the-blockchain/lesson.html"><small>&larr; Previous Module</small>Module 6: Blocks and the Blockchain</a>
+    <a class="next" href="../module-08-chain-of-custody-for-coins/lesson.html"><small>Next Module &rarr;</small>Module 8: Chain of Custody for Coins</a>
+  </div>
+
+  <div class="disclaimer">
+  <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth, Western Australia) for financial markets education. It is general information and general advice only and does not take into account your objectives, financial situation, or needs. Bitcoin is a volatile digital asset and self-custody carries technical and operational risks; you can lose the entire value of your holdings if private keys are lost or compromised. Cryptographic examples use standard public educational vectors or toy values that must never hold funds. Consider whether this information is appropriate for you, and seek licensed personal financial or tax advice before acting on it.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+  <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; Perth, Western Australia &middot; General information and general advice only</div>
+</footer>
+</body>
+</html>

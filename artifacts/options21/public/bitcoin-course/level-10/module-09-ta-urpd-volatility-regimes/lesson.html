@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 09: Integrating TA, On-Chain URPD &amp; Volatility Regimes — Level 10 | Options21 Bitcoin Course</title>
+<meta name="description" content="URPD cost-basis shelves, compression breakouts, realised vs implied vol, and multi-timeframe alignment.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='bold' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,300..700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../index.html">Level 10</a>
+    <a href="../cards/index.html">Topic Cards</a>
+    <a href="../tools/market-structure-regime-desk.html">Desk Tools</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs">
+    <a href="../../index.html">Bitcoin Course</a> <span>/</span>
+    <a href="../index.html">Level 10</a> <span>/</span>
+    <span>Module 09</span>
+  </div>
+  <div class="kicker">Level 10 · Module 09 of 10 · Professional Trading &amp; Market Structure</div>
+  <h1>Module 09: <em>Integrating TA, On-Chain URPD &amp; Volatility Regimes</em></h1>
+  <p class="lede">URPD cost-basis shelves, compression breakouts, realised vs implied vol, and multi-timeframe alignment.</p>
+
+  <div class="resources">
+    <a href="slides.pptx" download><small>Download Deck</small><strong>Module 09 Slides (.pptx)</strong></a>
+    <a href="../cards/index.html"><small>Reference</small><strong>10-Point Topic Cards</strong></a>
+    <a href="../tools/market-structure-regime-desk.html"><small>Interactive</small><strong>Market Structure Desk</strong></a>
+    <a href="../assessment/index.html"><small>Verification</small><strong>Level 10 Exam</strong></a>
+  </div>
+
+  <div class="video">
+    <video controls preload="metadata" playsinline src="video.mp4"></video>
+    <div class="vcap">
+      <span>Narrated Explainer — Module 09: Integrating TA, On-Chain URPD &amp; Volatility Regimes</span>
+      <span class="ai-badge">Australian Narration · en-AU</span>
+    </div>
+    <details class="transcript">
+      <summary>Read Module 09 Video Transcript</summary>
+      <p>Module Nine: Integrating Technical Analysis with On-Chain URPD and Volatility Regimes. Horizontal support and resistance levels are far stronger when confirmed by Bitcoin's UTXO Realised Price Distribution, which reveals where coins actually transacted on-chain. Layer volatility regimes on top to separate coiled compression breakouts from post-climax mean-reversion regimes, and align weekly, daily, and intraday timeframes before deploying full risk.</p>
+    </details>
+  </div>
+
+  <div class="objectives">
+    <h3>Learning Objectives</h3>
+    <ul>
+      <li>Combine horizontal technical market structure with on-chain UTXO Realised Price Distribution (URPD) to distinguish true institutional cost-basis walls from empty air pockets.</li>
+      <li>Diagnose volatility compression vs expansion cycles by tracking 30-day Realised Volatility alongside DVOL.</li>
+      <li>Operate the Three-Layer Multi-Timeframe Confluence Stack (Weekly Bias → Daily Vol/GEX Regime → 1H–4H Tape Execution).</li>
+      <li>Match specific execution structures (breakout longs, range fades, carry, or patience) to each volatility and URPD regime.</li>
+    </ul>
+  </div>
+
+  <h2>1. Upgrading Chart Levels with On-Chain URPD Cost-Basis Clusters</h2>
+  <p>Traditional technical analysis relies on visible price highs, lows, and volume profiles from a single exchange. Bitcoin gives professional traders a unique structural advantage unavailable in equities or FX: an auditable, global UTXO ledger. The <strong>UTXO Realised Price Distribution (URPD)</strong> histograms every existing Bitcoin by the price at which its UTXO last moved on-chain.</p>
+  <p>When a technical support zone at $84,000–$87,000 coincides with a massive <strong>7.1% URPD supply cluster</strong>, you know hundreds of thousands of real coins share that exact cost basis — creating strong psychological and balance-sheet defence on retests. Conversely, if Bitcoin rallied vertically through $88,000–$95,000 leaving only <strong>0.7% of supply</strong> in that band, that zone is an <strong>on-chain air pocket</strong>: if price re-enters it, there are few natural breakeven buyers, so price tends to slice rapidly straight down to the next dense URPD shelf.</p>
+    <figure>
+    <img src="diagrams/diag-01.png" alt="Daily Technical Price Structure aligned with On-Chain UTXO Realised Price Distribution (URPD) showing supply walls and air pockets.">
+    <figcaption>
+      <span><strong>Figure 1:</strong> Daily Technical Price Structure aligned with On-Chain UTXO Realised Price Distribution (URPD) showing supply walls and air pockets.</span>
+      <span class="fig-links"><a href="diagrams/diag-01.svg" target="_blank">SVG</a><a href="diagrams/diag-01.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>2. Realised vs Implied Volatility Compression Breakouts</h2>
+  <p>Volatility is strongly mean-reverting even when price trends. Tracking <strong>30-day Realised Volatility (RV)</strong> alongside <strong>30-day Implied Volatility (DVOL)</strong> divides Bitcoin's calendar into four recurring phases:</p>
+  <ol>
+    <li><strong>Cooling:</strong> Post-trend realised volatility declines while range tightens.</li>
+    <li><strong>Coiling / Compression (30D RV &lt; 28–30%):</strong> Bottom-decile realised volatility. Options are cheap, breakout expectancy is highest, and shorting strangles here is lethal.</li>
+    <li><strong>Expansion:</strong> Directional breakout triggers a vertical jump in RV and DVOL; trend-following and long-gamma structures capture asymmetric upside.</li>
+    <li><strong>Climax &amp; Mean-Reversion:</strong> RV spikes above 70–85% on exhaustion volume; desks trim directional size and harvest elevated Variance Risk Premium once order flow stabilises.</li>
+  </ol>
+    <figure>
+    <img src="diagrams/diag-02.png" alt="Volatility Compression to Expansion Cycle comparing 30-day Realised Volatility against DVOL.">
+    <figcaption>
+      <span><strong>Figure 2:</strong> Volatility Compression to Expansion Cycle comparing 30-day Realised Volatility against DVOL.</span>
+      <span class="fig-links"><a href="diagrams/diag-02.svg" target="_blank">SVG</a><a href="diagrams/diag-02.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>3. The Three-Layer Multi-Timeframe Confluence Stack</h2>
+  <p>Overtrading happens when traders react to 15-minute candles without checking higher-timeframe context. Professional desks enforce a strict top-down permission hierarchy:</p>
+  <ul>
+    <li><strong>Layer 1 — Weekly Macro &amp; On-Chain Bias:</strong> Global M2, 20-day ETF flow trend, Short-Term Holder (STH) Realised Price, and major URPD shelves set <em>directional permission</em>.</li>
+    <li><strong>Layer 2 — Daily Structure &amp; Volatility/GEX Regime:</strong> Daily market structure, 30D RV vs DVOL, CME basis, and dealer Gamma Flip / Call Wall determine <em>strategy type</em> (breakout vs fade vs carry).</li>
+    <li><strong>Layer 3 — 1H–4H Execution &amp; Tape Timing:</strong> Spot vs perp CVD, liquidation sweep absorption, and session VWAP pinpoint <em>exact entry and invalidation</em>.</li>
+  </ul>
+  <p>Only when all three layers align does the desk commit a full <strong>1.0R</strong> risk unit. When Layer 2 conflicts (e.g., bullish weekly bias running directly into a +GEX Call Wall), size drops to <strong>0.25R</strong> or zero.</p>
+    <figure>
+    <img src="diagrams/diag-03.png" alt="Three-Layer Multi-Timeframe Confluence Stack aligning Weekly Bias, Daily Regime, and Intraday Execution.">
+    <figcaption>
+      <span><strong>Figure 3:</strong> Three-Layer Multi-Timeframe Confluence Stack aligning Weekly Bias, Daily Regime, and Intraday Execution.</span>
+      <span class="fig-links"><a href="diagrams/diag-03.svg" target="_blank">SVG</a><a href="diagrams/diag-03.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+
+  <h2>4. Regime-to-Strategy Matching Matrix</h2>
+  <p>Every trading tool has a home regime and a graveyard regime. Buying 1-hour breakouts inside a +GEX range pinned between two URPD walls bleeds death-by-a-thousand-cuts; selling tight iron butterflies inside a bottom-decile volatility squeeze invites ruin. Use the matching matrix below before every weekly plan.</p>
+    <figure>
+    <img src="diagrams/diag-04.png" alt="Regime-to-Strategy Matching Matrix pairing URPD + Volatility signatures with high-edge playbooks.">
+    <figcaption>
+      <span><strong>Figure 4:</strong> Regime-to-Strategy Matching Matrix pairing URPD + Volatility signatures with high-edge playbooks.</span>
+      <span class="fig-links"><a href="diagrams/diag-04.svg" target="_blank">SVG</a><a href="diagrams/diag-04.png" target="_blank">PNG</a></span>
+    </figcaption>
+  </figure>
+  
+
+  <div class="worked-check">
+    <h4>Desk Knowledge Check</h4>
+    <p><strong>Scenario:</strong> Bitcoin has consolidated tightly for 3 weeks between $93,000 and $96,000. 30-day Realised Vol has fallen to 25% (bottom decile), a dense 6.5% URPD base sits right underneath at $92,500–$94,000, and an empty 0.8% URPD air pocket stretches from $96,500 to $103,000. Which strategy has the highest edge, and which strategy is most dangerous?</p>
+    <details class="check-ans">
+      <summary>Reveal Institutional Desk Answer</summary>
+      <p>Highest edge: Coiled breakout long (spot/CME or defined-risk long call spreads) on a NY-session spot-CVD break above $96,000, targeting rapid transit through the $96.5k–$103k URPD air pocket, with invalidation below the $92.5k URPD floor. Most dangerous: Selling naked short strangles or tight iron condors into bottom-decile 25% realised volatility right next to an air pocket.</p>
+    </details>
+  </div>
+
+  <nav class="pager" aria-label="Module navigation">
+    <a href="../module-08-systematic-strategies/lesson.html"><small>← Previous Module</small>Module 08: Systematic Bitcoin Strategies</a>
+    <a class="next" href="../module-10-reading-the-tape/lesson.html"><small>Next Module →</small>Module 10: Reading the Tape Across Venues</a>
+  </nav>
+
+  <section class="disclaimer" aria-label="General information disclaimer">
+  <p><strong>General Information Only — AFSL 247412:</strong> This material is provided for general educational and informational purposes only by <strong>Ivanhoe International Pty Ltd (AFSL 247412, Perth, Western Australia)</strong> via Options21. It does not take into account your personal objectives, financial situation, or needs. Bitcoin and Bitcoin derivatives (including futures, perpetual swaps, options, and ETFs) carry substantial risk of capital loss, leverage liquidation, and counterparty risk. Before acting on any information, consider its appropriateness and seek independent licensed financial, tax, and legal advice.</p>
+</section>
+</main>
+<footer class="foot">
+  <div class="logo">Options<span>21</span></div>
+  <p class="tagline">Bitcoin Course: Beginner to Advanced · Level 10: Professional Trading &amp; Market Structure</p>
+  <p class="tagline">General Information Only · Ivanhoe International Pty Ltd · AFSL 247412 · Perth, WA</p>
+</footer>
+</body>
+</html>

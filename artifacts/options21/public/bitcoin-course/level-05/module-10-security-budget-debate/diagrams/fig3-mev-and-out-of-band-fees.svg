@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.35"/><stop offset="100%" stop-color="#F59E0B" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="tealArea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.35"/><stop offset="100%" stop-color="#22D3EE" stop-opacity="0.02"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,1 L9,5 L0,9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="675" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1200" height="5" fill="url(#goldGrad)"/>
+  <text x="48" y="40" font-family="DejaVu Sans Mono, monospace" font-size="13" fill="#22D3EE" letter-spacing="1.5">OPTIONS21 BITCOIN COURSE · LEVEL 5</text>
+  <text x="48" y="76" font-family="DejaVu Sans, sans-serif" font-size="30" font-weight="700" fill="#F0F2F8">Fee Sniping, MEV &amp; Out-of-Band Fee Risks</text>
+  <text x="48" y="104" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#BCC5D6">Incentive edge cases in a fee-dominated era and the protocol defenses already built into Core</text>
+  <line x1="48" y1="120" x2="1152" y2="120" stroke="#2A3045" stroke-width="1.5"/>
+  
+  <rect x="52" y="160" width="530" height="430" rx="14" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+  <text x="80" y="200" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#FBBF24">OUT-OF-BAND ACCELERATORS</text>
+  <text x="80" y="246" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#F0F2F8">Users pay a large pool via credit card / Lightning to</text>
+  <text x="80" y="270" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#F0F2F8">mine a low-fee tx privately, bypassing the public mempool.</text>
+  <rect x="80" y="305" width="474" height="110" rx="10" fill="#2A2010" stroke="#F59E0B"/>
+  <text x="100" y="336" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#FBBF24">CENTRALISATION HAZARD:</text>
+  <text x="100" y="364" font-family="DejaVu Sans, sans-serif" font-size="13.5" fill="#F0F2F8">Small pools never see private fee flow -&gt; large pools earn</text>
+  <text x="100" y="388" font-family="DejaVu Sans, sans-serif" font-size="13.5" fill="#F0F2F8">higher revenue/TH -&gt; hashpower concentrates further.</text>
+  <text x="80" y="468" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#22C55E">MITIGATION: RBF, CPFP, Package Relay &amp; Stratum v2</text>
+  <text x="80" y="494" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#BCC5D6">keep fee bidding transparent inside the public mempool.</text>
+
+  <rect x="618" y="160" width="530" height="430" rx="14" fill="#2B1418" stroke="#EF4444" stroke-width="2"/>
+  <text x="646" y="200" font-family="DejaVu Sans Mono, monospace" font-size="16" font-weight="700" fill="#EF4444">FEE-SNIPING &amp; BITCOIN MEV</text>
+  <text x="646" y="246" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#F0F2F8">When block fees vastly exceed block subsidy, a miner</text>
+  <text x="646" y="270" font-family="DejaVu Sans, sans-serif" font-size="14.5" fill="#F0F2F8">may try to reorg a huge-fee block to steal its fees.</text>
+  <rect x="646" y="305" width="474" height="110" rx="10" fill="#1C2235" stroke="#EF4444"/>
+  <text x="666" y="336" font-family="DejaVu Sans Mono, monospace" font-size="13.5" fill="#EF4444">EXAMPLE (FEE SNIPING):</text>
+  <text x="666" y="364" font-family="DejaVu Sans, sans-serif" font-size="13.5" fill="#F0F2F8">Block N has 15 BTC in fees; mempool is now empty.</text>
+  <text x="666" y="388" font-family="DejaVu Sans, sans-serif" font-size="13.5" fill="#F0F2F8">Miner tries to re-mine N + N+1 rather than extending N.</text>
+  <text x="646" y="468" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#22D3EE">DEFENSE: Bitcoin Core sets nLockTime = current height</text>
+  <text x="646" y="494" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#BCC5D6">plus continuous mempool backlog makes extending dominant.</text>
+
+  <text x="48" y="657" font-family="DejaVu Sans Mono, monospace" font-size="11.5" fill="#8892A4">Options21 Bitcoin Course · Level 5: Mining, Consensus &amp; Economics · General information only (AFSL 247412)</text>
+</svg>

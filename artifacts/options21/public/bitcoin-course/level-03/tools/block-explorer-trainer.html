@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0F14'/%3E%3Crect x='2' y='2' width='60' height='60' rx='12' fill='none' stroke='%23F59E0B' stroke-width='3'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='34' font-weight='700' fill='%23F59E0B'%3E%E2%82%BF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+<title>Block Explorer Field Anatomy Trainer | Level 3 | Options21</title>
+<style>
+.exp-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;margin:18px 0}
+.exp-code{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.8;overflow-x:auto}
+.fld{display:inline-block;padding:1px 6px;border-radius:5px;cursor:pointer;border:1px solid transparent;transition:all .15s}
+.fld:hover{border-color:var(--teal);background:rgba(34,211,238,.12)}
+.fld.active{border-color:var(--gold);background:rgba(245,158,11,.2);color:#fff}
+.inspector{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:12px;padding:18px;position:sticky;top:82px;height:fit-content}
+.challenge-bar{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:14px 0;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:820px){.exp-layout{grid-template-columns:1fr}.inspector{position:static}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a>
+    <a href="weight-fee-calculator.html">Fee Calc</a>
+    <a href="mempool-rbf-cpfp-simulator.html">Mempool Sim</a>
+    <a href="block-explorer-trainer.html">Explorer Trainer</a>
+    <a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main>
+  <div class="crumbs"><a href="../index.html">Level 3</a> <span>/</span> <span>Interactive Tool 03</span></div>
+  <div class="kicker">Interactive Protocol Tool · Module 9: Block Explorers</div>
+  <h1>Block Explorer <em>Field Anatomy Trainer</em></h1>
+  <p class="lede">Click any highlighted field in this annotated native SegWit/Taproot transaction and 80-byte block header to inspect its byte-level protocol role — or switch to Challenge Mode to test yourself.</p>
+
+  <div class="challenge-bar">
+    <div id="challengePrompt"><strong>Explore Mode:</strong> Click any highlighted field below to inspect it.</div>
+    <div style="display:flex;gap:8px">
+      <button class="btn" id="btnChallenge">Start 8-Question Challenge</button>
+      <button class="btn secondary" id="btnExplore">Explore Mode</button>
+    </div>
+  </div>
+
+  <div class="exp-layout">
+    <div class="exp-code" id="expCode">
+      <div style="color:var(--gold2);margin-bottom:6px">// SEGWIT / TAPROOT TRANSACTION (mempool.space Details)</div>
+      <div>"txid": <span class="fld active" data-f="txid">"8f4c...9a12"</span>,</div>
+      <div>"wtxid": <span class="fld" data-f="wtxid">"c31e...4b77"</span>,</div>
+      <div>"version": <span class="fld" data-f="version">2</span>,  "marker_flag": <span class="fld" data-f="marker">"0001"</span>,</div>
+      <div>"locktime": <span class="fld" data-f="locktime">885000</span>,</div>
+      <div>"weight": <span class="fld" data-f="weight">561 WU (141 vB)</span>,  "fee_rate": <span class="fld" data-f="feerate">18.4 sat/vB (2,594 sats)</span>,</div>
+      <div>"vin": [{</div>
+      <div style="padding-left:18px">"prevout": <span class="fld" data-f="prevout">"4a2b...11f0 : 0"</span>,</div>
+      <div style="padding-left:18px">"scriptSig": <span class="fld" data-f="scriptsig">"" (empty — Native SegWit)</span>,</div>
+      <div style="padding-left:18px">"nSequence": <span class="fld" data-f="nsequence">"0xfffffffd"</span>,</div>
+      <div style="padding-left:18px">"witness": <span class="fld" data-f="witness">["3044...01", "02a9...f4"]</span></div>
+      <div>}],</div>
+      <div>"vout": [</div>
+      <div style="padding-left:18px">{ "n": 0, "value": <span class="fld" data-f="vout0">5000000 sats (0.05 BTC)</span>, "scriptPubKey": <span class="fld" data-f="spk0">"OP_1 &lt;32B&gt; (bc1p...)"</span> },</div>
+      <div style="padding-left:18px">{ "n": 1, "value": <span class="fld" data-f="vout1">14997406 sats</span>, "scriptPubKey": <span class="fld" data-f="spk1">"OP_0 &lt;20B&gt; (bc1q...)"</span> }</div>
+      <div>]</div>
+      <hr style="border:0;border-top:1px solid var(--bd);margin:14px 0">
+      <div style="color:var(--teal);margin-bottom:6px">// MINED BLOCK HEADER (80 BYTES · HEIGHT #885,001)</div>
+      <div>"nVersion": <span class="fld" data-f="bver">"0x20000000"</span>,  "hashPrevBlock": <span class="fld" data-f="bprev">"00000000000000000001e4..."</span>,</div>
+      <div>"hashMerkleRoot": <span class="fld" data-f="bmerkle">"9d7a2f...88c1"</span>,</div>
+      <div>"nTime": <span class="fld" data-f="btime">1766131200</span>,  "nBits": <span class="fld" data-f="bbits">"0x17034a1c"</span>,  "nonce": <span class="fld" data-f="bnonce">2841905122</span></div>
+    </div>
+
+    <div class="inspector" id="inspector"></div>
+  </div>
+
+  <div class="pager">
+    <a href="mempool-rbf-cpfp-simulator.html"><small>&larr; Previous Tool</small>Mempool, RBF &amp; CPFP Simulator</a>
+    <a class="next" href="../assessment/index.html"><small>Final Step &rarr;</small>Level 3 Assessment &amp; Practical Lab</a>
+  </div>
+<div class="disclaimer"><p><strong>General information only.</strong> Published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412, Perth WA) for education. Illustrative calculations only; always verify live mempool conditions on your own node before broadcasting mainnet transactions.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div><div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div><div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+<script>
+(function(){
+  const FIELDS = {
+    txid:      { title:"txid (Transaction ID)", tag:"32 Bytes · Non-Witness Hash", body:"Double-SHA-256 of the transaction EXCLUDING the SegWit marker, flag, and witness stack. Because signatures are excluded, third parties cannot mutate the txid (fixing transaction malleability). Child transactions reference this exact txid." },
+    wtxid:     { title:"wtxid (Witness Transaction ID)", tag:"32 Bytes · Full Hash", body:"Double-SHA-256 of the COMPLETE serialized transaction including witness data. Differs from txid on every SegWit/Taproot transaction and is committed in the block's coinbase witness Merkle root (BIP 141)." },
+    version:   { title:"Transaction Version", tag:"4 Bytes · Little-Endian", body:"Version 2 enables BIP 68 relative timelocks via nSequence. Version 3 (TRUC, BIP 431) restricts unconfirmed topology for safer Lightning fee bumping." },
+    marker:    { title:"SegWit Marker & Flag (0x00 0x01)", tag:"2 Witness Bytes · 2 WU", body:"Signals that this serialized transaction contains witness data. Counted at 1 WU/byte and excluded from txid computation." },
+    locktime:  { title:"nLockTime (Anti-Fee-Sniping)", tag:"4 Bytes · Height or Unix Time", body:"Values < 500,000,000 represent block heights; >= 500,000,000 represent Unix timestamps. Setting locktime = current chain height (885000) prevents miners from profitably re-mining the tx in an earlier block." },
+    weight:    { title:"Weight (WU) & Virtual Size (vB)", tag:"BIP 141 Accounting", body:"Weight = 4 × base_bytes + 1 × witness_bytes. Virtual size vB = ceil(WU / 4). Miners pack blocks up to 4,000,000 WU (1,000,000 vB)." },
+    feerate:   { title:"Fee & Effective Fee Rate (sat/vB)", tag:"Implicit: sum(vin) - sum(vout)", body:"Bitcoin transactions never store an explicit fee field. The miner claims sum(inputs) minus sum(outputs). Fee rate = fee_sats / vsize_vB." },
+    prevout:   { title:"Input Outpoint (prevout)", tag:"36 Bytes (32B txid + 4B index)", body:"Points to the exact unspent UTXO being consumed: prior transaction's txid plus its 0-based output index (vout). Full nodes verify this UTXO exists in chainstate/." },
+    scriptsig: { title:"scriptSig (Empty on Native SegWit)", tag:"Base Field · 0 Bytes Here", body:"Held signatures in legacy P2PKH/P2SH transactions. On native SegWit (P2WPKH/P2WSH) and Taproot (P2TR), scriptSig is completely empty because unlocking data lives in the witness." },
+    nsequence: { title:"nSequence (0xfffffffd = Opt-In RBF)", tag:"4 Bytes per Input", body:"0xfffffffd (< 0xfffffffe) explicitly signals BIP 125 opt-in Replace-By-Fee while keeping nLockTime active. Values < 0x80000000 enforce BIP 68 relative timelocks (CSV)." },
+    witness:   { title:"Witness Stack", tag:"Discounted at 1 WU / Byte", body:"Holds the ECDSA signature + compressed public key (P2WPKH), 64-byte Schnorr signature (P2TR key-path), or Tapscript/multisig witness script." },
+    vout0:     { title:"Output 0 Value (Round Payment)", tag:"8 Bytes · Integer Satoshis", body:"5,000,000 sats = 0.05000000 BTC. Notice the clean round number — a classic chain-analysis tell suggesting Output 0 is the recipient payment." },
+    spk0:      { title:"Output 0 scriptPubKey (P2TR bc1p)", tag:"43 vB · Taproot v1", body:"OP_1 followed by a 32-byte x-only public key, encoded as a 62-character Bech32m address (bc1p...)." },
+    vout1:     { title:"Output 1 Value (Likely Change)", tag:"8 Bytes · Leftover - Fee", body:"14,997,406 sats — an odd leftover amount matching the input's bc1q script type, strongly indicating this is the sender's change output." },
+    spk1:      { title:"Output 1 scriptPubKey (P2WPKH bc1q)", tag:"31 vB · Native SegWit v0", body:"OP_0 followed by a 20-byte HASH160 pubkey hash, encoded as a 42-character Bech32 address (bc1q...)." },
+    bver:      { title:"Block Header nVersion", tag:"4 Bytes · BIP 9 / ASICBoost", body:"Carries BIP 9 / BIP 8 soft-fork signalling bits and provides extra entropy space for overt ASICBoost version rolling." },
+    bprev:     { title:"hashPrevBlock", tag:"32 Bytes · Chain Link", body:"Double-SHA-256 hash of the previous block's 80-byte header — chaining every block back to the 2009 Genesis Block. Note the leading zeros proving PoW." },
+    bmerkle:   { title:"hashMerkleRoot", tag:"32 Bytes · Tx Commitment", body:"Root of the binary SHA-256 Merkle tree over all txids in the block. Altering a single bit of any transaction changes the Merkle root and invalidates the PoW." },
+    btime:     { title:"Block Header nTime", tag:"4 Bytes · Unix Timestamp", body:"Miner-reported timestamp. Consensus requires it to be strictly greater than the Median Time Past (MTP) of the previous 11 blocks and <= network time + 2 hours." },
+    bbits:     { title:"Block Header nBits (Compact Target)", tag:"4 Bytes · Difficulty Target", body:"Compact floating-point encoding of the current 256-bit Proof-of-Work target, recalculated every 2,016 blocks to maintain ~10-minute average intervals." },
+    bnonce:    { title:"Block Header Nonce", tag:"4 Bytes · PoW Search Counter", body:"32-bit counter (0 to 4.29 billion) incremented by ASIC miners while searching for a header hash strictly below the nBits target." }
+  };
+
+  const CHALLENGES = [
+    { q:"1/8: Click the field that explicitly signals BIP 125 opt-in Replace-By-Fee (RBF).", ans:"nsequence" },
+    { q:"2/8: Click the 32-byte identifier that EXCLUDES witness data to prevent txid malleability.", ans:"txid" },
+    { q:"3/8: Click the field set to the current block height (885000) to discourage miner fee-sniping.", ans:"locktime" },
+    { q:"4/8: Click the SegWit field that receives the 4x weight discount (1 WU/byte).", ans:"witness" },
+    { q:"5/8: Click the Taproot (P2TR) locking script paying a Bech32m bc1p address.", ans:"spk0" },
+    { q:"6/8: Click the 80-byte block header field that commits to every txid in the block.", ans:"bmerkle" },
+    { q:"7/8: Click the block header field that encodes the current Proof-of-Work difficulty target.", ans:"bbits" },
+    { q:"8/8: Click the output value most likely to be the sender's change output.", ans:"vout1" }
+  ];
+
+  let mode = "explore", cIdx = 0, score = 0;
+
+  function showField(k){
+    document.querySelectorAll(".fld").forEach(el => el.classList.toggle("active", el.dataset.f === k));
+    const f = FIELDS[k];
+    document.getElementById("inspector").innerHTML =
+      '<div class="kicker">' + f.tag + '</div>' +
+      '<h3 style="margin:.2em 0 .4em;color:var(--gold2)">' + f.title + '</h3>' +
+      '<p style="color:var(--g2);margin:0">' + f.body + '</p>';
+  }
+
+  document.getElementById("expCode").addEventListener("click", e => {
+    const el = e.target.closest(".fld");
+    if(!el) return;
+    const k = el.dataset.f;
+    showField(k);
+    if(mode === "challenge" && cIdx < CHALLENGES.length){
+      const cur = CHALLENGES[cIdx];
+      if(k === cur.ans){
+        score++;
+        cIdx++;
+        if(cIdx < CHALLENGES.length){
+          document.getElementById("challengePrompt").innerHTML = '<strong style="color:var(--green)">Correct!</strong> Next — ' + CHALLENGES[cIdx].q;
+        } else {
+          document.getElementById("challengePrompt").innerHTML = '<strong style="color:var(--gold2)">Challenge Complete! Score: ' + score + ' / ' + CHALLENGES.length + '</strong> — Great explorer fluency!';
+          mode = "explore";
+        }
+      } else {
+        document.getElementById("challengePrompt").innerHTML = '<strong style="color:var(--red)">Not quite</strong> (you clicked ' + FIELDS[k].title + '). Try again — ' + cur.q;
+      }
+    }
+  });
+
+  document.getElementById("btnChallenge").addEventListener("click", () => {
+    mode = "challenge"; cIdx = 0; score = 0;
+    document.getElementById("challengePrompt").innerHTML = '<strong>Challenge Mode:</strong> ' + CHALLENGES[0].q;
+  });
+  document.getElementById("btnExplore").addEventListener("click", () => {
+    mode = "explore";
+    document.getElementById("challengePrompt").innerHTML = '<strong>Explore Mode:</strong> Click any highlighted field below to inspect it.';
+  });
+
+  showField("txid");
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+  <defs>
+    <linearGradient id="topGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+    <marker id="arrGold" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1280" height="720" fill="#0D0F14"/>
+  <rect x="0" y="0" width="1280" height="4" fill="url(#topGlow)"/>
+  <text x="48" y="46" fill="#22D3EE" font-family="monospace" font-size="13" letter-spacing="1.5">MODULE 6 · FIGURE 6.2</text>
+  <text x="1232" y="46" text-anchor="end" fill="#8892A4" font-family="monospace" font-size="13">OPTIONS21 · BITCOIN COURSE</text>
+  <text x="48" y="88" fill="#F0F2F8" font-family="Georgia,serif" font-size="33" font-weight="400">Probabilistic Finality: Double-Spend Risk vs Confirmations</text>
+  <text x="48" y="116" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="15.5">Attacker catch-up probability drops exponentially with each confirmation (Nakamoto whitepaper, q = 10%).</text>
+  <line x1="48" y1="132" x2="1232" y2="132" stroke="#2A3045" stroke-width="1.5"/>
+  <text x="234" y="203" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">0 Confs (Mempool)</text>
+  <rect x="250" y="175" width="600" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="250" y="175" width="600" height="56" rx="8" fill="#EF4444" fill-opacity="0.85"/>
+  <text x="862" y="195" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">100.0 %</text>
+  <text x="862" y="213" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Trivial via RBF or conflicting broadcast</text>
+  <text x="234" y="283" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">1 Conf (~10 min)</text>
+  <rect x="250" y="255" width="600" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="250" y="255" width="122" height="56" rx="8" fill="#EF4444" fill-opacity="0.85"/>
+  <text x="384" y="275" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">20.46 %</text>
+  <text x="384" y="293" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Suitable only for small retail / low value</text>
+  <text x="234" y="363" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">2 Confs (~20 min)</text>
+  <rect x="250" y="335" width="600" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="250" y="335" width="30" height="56" rx="8" fill="#F59E0B" fill-opacity="0.85"/>
+  <text x="292" y="355" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">5.09 %</text>
+  <text x="292" y="373" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Rapid drop in minority-attacker odds</text>
+  <text x="234" y="443" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">3 Confs (~30 min)</text>
+  <rect x="250" y="415" width="600" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="250" y="415" width="16" height="56" rx="8" fill="#F59E0B" fill-opacity="0.85"/>
+  <text x="278" y="435" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">1.32 %</text>
+  <text x="278" y="453" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">Common exchange deposit threshold</text>
+  <text x="234" y="523" text-anchor="end" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="15" font-weight="600">6 Confs (~60 min)</text>
+  <rect x="250" y="495" width="600" height="56" rx="8" fill="#161B27" stroke="#2A3045"/>
+  <rect x="250" y="495" width="16" height="56" rx="8" fill="#22C55E" fill-opacity="0.85"/>
+  <text x="278" y="515" fill="#F0F2F8" font-family="monospace" font-size="15" font-weight="700">0.024 %</text>
+  <text x="278" y="533" fill="#BCC5D6" font-family="system-ui,sans-serif" font-size="12.5">&lt; 1 in 4,000 vs 10% attacker — gold standard</text>
+  <rect x="48" y="600" width="1184" height="52" rx="10" fill="#1C2235" stroke="#22C55E"/><text x="640" y="631" text-anchor="middle" fill="#F0F2F8" font-family="system-ui,sans-serif" font-size="14.5">Every confirmation adds real thermodynamic Proof-of-Work; reversing 6+ blocks requires massive sustained energy.</text>
+  <line x1="48" y1="678" x2="1232" y2="678" stroke="#2A3045" stroke-width="1"/>
+  <text x="48" y="702" fill="#8892A4" font-family="monospace" font-size="12">LEVEL 3: THE BITCOIN NETWORK &amp; PROTOCOL · IVANHOE INTERNATIONAL PTY LTD (AFSL 247412)</text>
+  <text x="1232" y="702" text-anchor="end" fill="#F59E0B" font-family="monospace" font-size="12">OPTIONS21.COM.AU</text>
+</svg>
