@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>US Options Course | Options21</title>
 <meta name="description" content="Options21 course on US listed options for Australian traders">
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -51,22 +52,155 @@ blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:v
 .foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
 @media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
 </style>
-<style>.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}.stat{background:var(--p1);border:1px solid var(--bd);border-top:3px solid var(--gold);border-radius:10px;padding:14px 12px;text-align:center}.stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold2);line-height:1.1}.stat span{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--g1)}a.card{display:block;color:var(--tx);transition:border-color .15s}a.card:hover{text-decoration:none;border-color:var(--gold)}a.card h3{color:var(--gold2)}</style>
+<style>.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}.stat{background:var(--p1);border:1px solid var(--bd);border-top:3px solid var(--gold);border-radius:10px;padding:14px 12px;text-align:center}.stat b{display:block;font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:600;color:var(--gold2);line-height:1.1}.stat span{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--g1)}a.card{display:block;color:var(--tx);transition:border-color .15s}a.card:hover{text-decoration:none;border-color:var(--gold)}a.card h3{color:var(--gold2)}
+#course-content[hidden],#course-gate[hidden]{display:none!important}
+.gate-shell{max-width:680px;margin:24px auto 12px}
+.gate-card{margin-top:26px;background:var(--p1);border:1px solid var(--bd);border-top:3px solid var(--gold);border-radius:14px;padding:28px 28px 24px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.gate-badge{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;color:var(--gold2);margin-bottom:10px}
+.gate-badge svg{width:15px;height:15px;flex-shrink:0}
+.gate-card h2{border-top:0;padding-top:0;margin:0 0 8px;font-size:32px;font-style:normal;color:var(--tx)}
+.gate-copy{margin:0 0 20px;color:var(--g2);font-size:15.5px;line-height:1.6}
+.gate-form{display:flex;gap:10px;align-items:stretch}
+.gate-input-wrap{position:relative;flex:1;display:flex;align-items:center}
+.gate-input{width:100%;background:var(--p2);border:1px solid var(--bd);border-radius:8px;padding:12px 68px 12px 14px;color:var(--tx);font:16px 'DM Sans',system-ui,sans-serif;transition:border-color .15s}
+.gate-input:focus{outline:none;border-color:var(--gold)}
+.gate-toggle{position:absolute;right:8px;background:transparent;border:0;color:var(--g1);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:6px 8px;cursor:pointer;border-radius:5px}
+.gate-toggle:hover{color:var(--tx)}
+.gate-submit{background:var(--gold);color:#0D0F14;border:0;border-radius:8px;padding:12px 22px;font:600 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap;transition:background .15s}
+.gate-submit:hover{background:var(--gold2)}
+.gate-submit:disabled{opacity:.65;cursor:wait}
+.gate-error{min-height:22px;margin-top:10px;font-size:14px;color:var(--red)}
+.gate-meta{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--bd);font-size:14px;color:var(--g1)}
+.gate-meta a{color:var(--teal)}
+.gate-highlights{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:22px 0 0}
+.gate-hl{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px}
+.gate-hl b{display:block;font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--gold2);line-height:1.1}
+.gate-hl span{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:10.5px;color:var(--g1)}
+.gate-noscript{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--p2);border:1px solid var(--red);color:var(--tx);font-size:14px}
+@media(max-width:640px){.gate-card{padding:22px 18px}.gate-form{flex-direction:column}.gate-submit{width:100%}.gate-highlights{grid-template-columns:1fr}}
+</style>
+<script src="course-gate.js"></script>
 </head>
 <body>
-<header class="top"><a class="logo" href="index.html">Options<span>21</span></a>
+<header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
 <span class="tag">Options Course &middot; US Listed Options</span></header>
 <main>
 
+<section id="course-gate" class="gate-shell" aria-labelledby="course-gate-heading">
+  <div class="kicker">Options21 &middot; US Listed Options Course</div>
+  <h1>US listed options, <em>from first call to professional volatility trading</em></h1>
+  <p class="lede">A ten-level structured course for Australian traders using US-listed stock, ETF and index options — including written lessons, diagrams, narrated videos, interactive tools and assessments.</p>
+  <div class="gate-highlights">
+    <div class="gate-hl"><b>10 levels</b><span>+ US module &amp; capstone</span></div>
+    <div class="gate-hl"><b>98 modules</b><span>140&ndash;170 learning hours</span></div>
+    <div class="gate-hl"><b>34 tools</b><span>Videos, slides &amp; exams</span></div>
+  </div>
+  <div class="gate-card">
+    <div class="gate-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+      <span>Password-protected access</span>
+    </div>
+    <h2 id="course-gate-heading">Enter course password</h2>
+    <p class="gate-copy">This course is restricted to Options21 students and members. Enter the course password below to unlock all levels, lessons, videos and tools for this browser session.</p>
+    <form class="gate-form" id="course-gate-form" novalidate>
+      <input type="text" name="username" value="options21-course" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
+      <div class="gate-input-wrap">
+        <input class="gate-input" id="course-gate-password" type="password" autocomplete="current-password" placeholder="Course password" aria-label="Course password" required>
+        <button class="gate-toggle" id="course-gate-toggle" type="button" aria-label="Show password">Show</button>
+      </div>
+      <button class="gate-submit" id="course-gate-submit" type="submit">Unlock course</button>
+    </form>
+    <div class="gate-error" id="course-gate-error" role="alert" aria-live="polite"></div>
+    <noscript><div class="gate-noscript">JavaScript must be enabled in your browser to unlock the US Options Course.</div></noscript>
+    <div class="gate-meta">
+      <a href="../index.html">&larr; Back to Options21</a>
+      <span>Need access? <a href="../contact.html">Contact Options21</a></span>
+    </div>
+  </div>
+</section>
+
+<div id="course-content" hidden>
 <div class="kicker">Options21 &middot; Options course</div><h1>US listed options, <em>from first call to professional volatility trading</em></h1><p class="lede">A structured course in ten levels, plus a US regulatory, tax and practical module and a capstone: roughly 140 to 170 learning hours. Built for Australian traders using the world's deepest options market: US-listed stock, ETF and index options cleared by OCC and traded on Cboe and other US exchanges. Every level includes written lessons, colourful diagrams, narrated explainer videos, slides with speaker notes and an assessment.</p>
 <h2>Course at a glance</h2><div class="stats"><div class="stat"><b>98</b><span>modules</span></div><div class="stat"><b>514</b><span>diagrams</span></div><div class="stat"><b>99</b><span>narrated videos</span></div><div class="stat"><b>12</b><span>AI presenter intros</span></div><div class="stat"><b>821</b><span>slides</span></div><div class="stat"><b>80</b><span>strategy cards</span></div><div class="stat"><b>34</b><span>interactive tools</span></div><div class="stat"><b>360</b><span>quiz and exam questions</span></div><div class="stat"><b>65</b><span>worked exercises</span></div><div class="stat"><b>150,000+</b><span>words</span></div></div>
 <h2>Levels</h2><div class="cards"><a class="card" href="level-01/index.html"><div class="kicker">Level 1 &middot; Foundation &middot; 10-12 hours</div><h3>Foundations</h3><p>Read a US option contract and an option chain, decode OCC symbols, draw expiry payoffs, and explain exercise and assignment.</p></a><a class="card" href="level-02/index.html"><div class="kicker">Level 2 &middot; Foundation &middot; 14-16 hours</div><h3>Pricing and volatility</h3><p>Explain every pricing input, apply put-call parity, price options on a binomial tree and with Black-Scholes, and read a volatility surface and the VIX.</p></a><a class="card" href="level-03/index.html"><div class="kicker">Level 3 &middot; Intermediate &middot; 18-22 hours</div><h3>The Greeks</h3><p>Compute and interpret first, second and third order Greeks for a single option and a whole book, and decompose P&amp;L into Greek contributions.</p></a><a class="card" href="level-04/index.html"><div class="kicker">Level 4 &middot; Intermediate &middot; 12-14 hours</div><h3>Single-leg and stock-plus-option strategies</h3><p>Run long and short calls and puts, covered calls, cash-secured puts, protective puts and collars end to end, taught on a common 10-point strategy card.</p></a><a class="card" href="level-05/index.html"><div class="kicker">Level 5 &middot; Intermediate &middot; 12-14 hours</div><h3>Vertical and directional spreads</h3><p>Build, price and manage debit, credit, ratio and backspreads, and place them as US complex orders.</p></a><a class="card" href="level-06/index.html"><div class="kicker">Level 6 &middot; Advanced &middot; 16-18 hours</div><h3>Volatility and time strategies</h3><p>Trade straddles, strangles, butterflies, condors, calendars and diagonals against an implied-volatility view.</p></a><a class="card" href="level-07/index.html"><div class="kicker">Level 7 &middot; Advanced &middot; 18-22 hours</div><h3>Advanced and specialist structures</h3><p>Use arbitrage structures, skew and term structure trades, and index, ETF, futures, VIX, long-dated and FLEX options.</p></a><a class="card" href="level-08/index.html"><div class="kicker">Level 8 &middot; Advanced &middot; 16-20 hours</div><h3>Options in investment portfolios</h3><p>Design overwriting, put-writing, hedging, stock replacement and exposure-management programs for a whole portfolio, benchmarked to Cboe strategy indices.</p></a><a class="card" href="level-09/index.html"><div class="kicker">Level 9 &middot; Advanced &middot; 14-18 hours</div><h3>Trade management, margin and risk</h3><p>Write a trading plan; size, adjust, roll and margin positions under Reg T, FINRA Rule 4210 and portfolio margin; stress-test a book.</p></a><a class="card" href="level-10/index.html"><div class="kicker">Level 10 &middot; Professional &middot; 14-18 hours</div><h3>Professional volatility trading and market structure</h3><p>Gamma scalp, read dealer positioning and flow, model and arbitrage a volatility surface, and backtest strategies.</p></a><a class="card" href="module-us/index.html"><div class="kicker">US module &middot; All stages &middot; 6-8 hours</div><h3>US regulatory, tax and practical module</h3><p>Apply US product specifications, options approval levels, Reg T, intraday and portfolio margin and FINRA rules, plus the practicalities and high-level tax points for Australian residents.</p></a><a class="card" href="capstone/index.html"><div class="kicker">Capstone &middot; Professional &middot; 10-15 hours</div><h3>Capstone and final assessment</h3><p>Present a full portfolio overlay plan with a 10-year backtest, a 12-week paper trading record and an oral defence, and sit the 40-question final exam.</p></a></div>
 <h2>How to use the course</h2><p>Start with Level 1 and work through the levels in order. Study the US regulatory, tax and practical module alongside Levels 1 to 9, and finish with the capstone and final assessment. Each level opens with a short AI-generated presenter introduction, and each module has a narrated video and downloadable slides.</p>
 <h2>Interactive tools</h2><p>Each level has its own interactive tools, linked from its level page. These Level 1 tools are also available from the course home:</p><div class="resources"><a href="tools/occ-symbol-decoder.html">&#9881; OCC symbol decoder</a><a href="tools/payoff-builder.html">&#9881; Payoff diagram builder</a><a href="tools/option-chain-explorer.html">&#9881; Option chain explorer</a></div>
 <h2>Before you start</h2><p>Options are complex and risky. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document"><em>Characteristics and Risks of Standardized Options</em></a> alongside Level 1. Recommended core text: Lawrence G. McMillan, <em>Options as a Strategic Investment</em>.</p><div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.</p></div>
+</div>
 </main>
 <footer class="foot"><div class="logo">Options<span>21</span></div>
 <div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
 <div class="lic">Ivanhoe International Pty Ltd &middot; AFSL 247412 &middot; General information and general advice only</div></footer>
+<script>
+(function () {
+  var gateApi = window.Options21CourseGate;
+  var gateEl = document.getElementById('course-gate');
+  var contentEl = document.getElementById('course-content');
+  var formEl = document.getElementById('course-gate-form');
+  var inputEl = document.getElementById('course-gate-password');
+  var toggleEl = document.getElementById('course-gate-toggle');
+  var submitEl = document.getElementById('course-gate-submit');
+  var errorEl = document.getElementById('course-gate-error');
+
+  function getNextTarget() {
+    if (!gateApi) return null;
+    var params = new URLSearchParams(window.location.search);
+    return gateApi.resolveSafeNext(params.get('next'));
+  }
+
+  function showCourse() {
+    var nextHref = getNextTarget();
+    if (nextHref) {
+      window.location.replace(nextHref);
+      return;
+    }
+    gateEl.hidden = true;
+    contentEl.hidden = false;
+    if (gateApi) gateApi.attachLockButton();
+  }
+
+  if (gateApi && gateApi.isUnlocked()) {
+    showCourse();
+  }
+
+  toggleEl.addEventListener('click', function () {
+    var showing = inputEl.type === 'text';
+    inputEl.type = showing ? 'password' : 'text';
+    toggleEl.textContent = showing ? 'Show' : 'Hide';
+    toggleEl.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    inputEl.focus();
+  });
+
+  formEl.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    errorEl.textContent = '';
+    var value = inputEl.value;
+    if (!value) {
+      errorEl.textContent = 'Please enter the course password.';
+      inputEl.focus();
+      return;
+    }
+    if (!gateApi || !window.crypto || !window.crypto.subtle) {
+      errorEl.textContent = 'Secure password verification requires HTTPS in your browser.';
+      return;
+    }
+    submitEl.disabled = true;
+    try {
+      var ok = await gateApi.verifyPassword(value);
+      if (ok) {
+        inputEl.value = '';
+        showCourse();
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } else {
+        errorEl.textContent = 'That password did not match. Please try again.';
+        inputEl.select();
+        inputEl.focus();
+      }
+    } finally {
+      submitEl.disabled = false;
+    }
+  });
+})();
+</script>
 </body>
 </html>

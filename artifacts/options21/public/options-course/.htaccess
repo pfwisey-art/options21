@@ -5,6 +5,9 @@ AddType image/svg+xml .svg
 AddType audio/mpeg .mp3
 AddType application/vnd.openxmlformats-officedocument.presentationml.presentation .pptx
 AddCharset utf-8 .html .md .vtt
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+</IfModule>
 # Build sources and shared build library are not for publication.
 # The pattern matches the folder name anywhere in the URL path, so it works
 # whether the course is served at / or under /options-course/ (or any other subfolder).
