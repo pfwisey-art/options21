@@ -229,7 +229,7 @@ Why can a portfolio's beta-weighted delta still mislead in a -20% market crash?
 
 ### Question 26 (Module 10)
 
-Under FINRA rules, what is the minimum equity required to trade in a US Regulation T margin account, and what is the minimum firms must set for portfolio margin?
+Under FINRA rules and interpretations, what is the minimum equity required to trade in a US Regulation T margin account, and what is the minimum firms must set for portfolio margin?
 
 - **A.** $500 and $25,000
 - **B.** $10,000 and $50,000
@@ -299,7 +299,7 @@ An overlay policy should be evaluated over:
 23. **C** — Distributions include option premiums (and sometimes return of capital); when rallies are capped, total return and NAV can lag the index. *(Module 8)*
 24. **C** — Beta-weighting converts diverse holdings into one SPY-equivalent delta, making portfolio-level exposure and hedging easier to monitor. *(Module 9)*
 25. **D** — Both option curvature (gamma) and correlation spikes mean a linear delta estimate understates or misstates large-move P&L. *(Module 9)*
-26. **D** — FINRA Rule 4210 requires $2,000 minimum equity for margin accounts and a firm minimum of at least $100,000 for portfolio margin. *(Module 10)*
+26. **D** — FINRA Rule 4210(b)(4) requires $2,000 minimum equity for margin accounts. For portfolio margin, FINRA Interpretation 4210(b)(4)/034 says a firm's policies may not set a minimum below $100,000 where the firm has full real-time intra-day monitoring capability (higher floors apply otherwise). *(Module 10)*
 27. **C** — FINRA replaced the former PDT rule and $25,000 threshold with intraday margin rules effective 4 June 2026. *(Module 10)*
 28. **A** — (1.10 x 0.65 / 0.70) - 1 = +2.14%. A stronger Australian dollar reduces A$ returns on unhedged US assets. *(Module 10)*
 29. **A** — Strategies with positive skew (like tail hedges that spike in crises) have high total volatility from upside gains, which Sharpe penalises but Sortino does not. *(Module 11)*

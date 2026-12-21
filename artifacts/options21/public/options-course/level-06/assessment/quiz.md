@@ -177,12 +177,12 @@ Choose the best answer. Answers and explanations follow. Pass mark: 24/30 (80%).
 - (c) 20% of the underlying
 - (d) The full notional value
 
-**26. Which rule sets the pattern day trader requirements for options traded in a margin account?** *(Module 7)*
+**26. What replaced FINRA's pattern day trader requirements for margin accounts from 4 June 2026?** *(Module 7)*
 
 - (a) Only the exchange sets limits
-- (b) FINRA Rule 4210 pattern day trader rules apply to margin accounts
-- (c) There are no rules
-- (d) Only cash accounts can day trade
+- (b) FINRA Rule 4210 intraday margin standards, which replaced the pattern day trader rules, including the US$25,000 minimum, in their entirety
+- (c) There are no margin rules for frequent trading
+- (d) Only cash accounts can trade frequently
 
 **27. IV rank of 85 means:** *(Module 8)*
 
@@ -239,7 +239,7 @@ Choose the best answer. Answers and explanations follow. Pass mark: 24/30 (80%).
 23. **(a)** If the credit is at least the call-spread width, there is no upside risk; risk remains on the downside like a short put.
 24. **(d)** Put strike minus total credit: 100 − 5.67 = 94.33.
 25. **(b)** Defined-risk spreads are margined at their maximum loss.
-26. **(b)** FINRA 4210 sets pattern day trader requirements, including minimum equity, for margin accounts.
+26. **(b)** FINRA replaced the pattern day trader requirements, including the day-trade count and the US$25,000 minimum equity, in their entirety with intraday margin standards effective 4 June 2026 (firms may phase in until 20 October 2027).
 27. **(d)** IV rank = (current − low) ÷ (high − low) × 100.
 28. **(a)** Rich volatility favours defined-risk premium selling.
 29. **(a)** Cheap volatility favours buying options or time spreads in the direction of the view.
@@ -247,4 +247,4 @@ Choose the best answer. Answers and explanations follow. Pass mark: 24/30 (80%).
 
 ---
 
-**General information only.** This material is published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Consider whether it is appropriate for you, and seek personal advice if needed, before acting on it. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's *Characteristics and Risks of Standardized Options* (the Options Disclosure Document), available at <https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance.
+**General information only.** This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's *Characteristics and Risks of Standardized Options* (the Options Disclosure Document), available at <https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance. Financial Services Guide and website disclosure information: [Financial Services Guide / Website disclosure information](https://options21.com.au/about.html#legal).
