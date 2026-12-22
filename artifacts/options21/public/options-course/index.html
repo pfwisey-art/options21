@@ -103,6 +103,7 @@ body.course-unlocked .access-badge.member{opacity:.45;border-style:dashed}
 .access-bar-btn:hover{background:rgba(245,158,11,.12)}
 .access-bar-btn.lock{color:#BCC5D6;border-color:#2A3045;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
 .access-bar-btn.lock:hover{border-color:#F59E0B;color:#FBBF24;background:transparent}
+.unlocked-pill[hidden]{display:none!important}
 .unlocked-pill{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:600;color:#0D0F14;background:#22C55E;border-radius:999px;padding:5px 10px}
 #course-gate.gate-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,15,20,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
 #course-gate.gate-modal[hidden]{display:none!important}
@@ -113,6 +114,23 @@ body.course-unlocked .access-badge.member{opacity:.45;border-style:dashed}
 .gate-cancel:hover{border-color:#F59E0B;color:#FBBF24}
 body.gate-modal-open{overflow:hidden}
 @media(max-width:640px){.gate-cancel{width:100%}}
+/* Stripe checkout CTAs on the course portal */
+.access-bar-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;flex:0 1 auto;min-width:0;max-width:100%}
+.access-cta{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;min-width:0;max-width:100%}
+.access-cta[hidden],.access-bar[data-access-state="unlocked"] .access-cta,.access-bar.unlocked .access-cta{display:none!important}
+.access-enrol-btn{display:inline-flex;align-items:center;justify-content:center;background:#F59E0B;color:#0D0F14!important;border:1px solid #F59E0B;border-radius:8px;padding:8px 16px;font:700 14px 'DM Sans',system-ui,sans-serif;text-decoration:none!important;white-space:nowrap;line-height:1.3}
+.access-enrol-btn:hover,.access-enrol-btn:focus-visible{background:#FBBF24;border-color:#FBBF24}
+.access-bundle-link{color:#FBBF24!important;font:600 13px 'DM Sans',system-ui,sans-serif;text-decoration:underline!important;text-decoration-color:rgba(245,158,11,.45)!important;text-underline-offset:3px;white-space:nowrap}
+.access-bundle-link:hover{color:#F59E0B!important}
+.access-bar-btn:focus-visible,.access-enrol-btn:focus-visible,.access-bundle-link:focus-visible,.gate-enrol-btn:focus-visible,.gate-bundle-link:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.gate-enrol{margin-top:18px;padding-top:16px;border-top:1px solid #2A3045;display:flex;flex-direction:column;gap:10px;text-align:center}
+.gate-enrol-title{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;color:#FBBF24}
+.gate-enrol-btn{display:flex;align-items:center;justify-content:center;background:#F59E0B;color:#0D0F14!important;border-radius:8px;padding:11px 18px;font:700 15px 'DM Sans',system-ui,sans-serif;text-decoration:none!important}
+.gate-enrol-btn:hover{background:#FBBF24}
+.gate-bundle-link{color:#FBBF24!important;font:600 14px 'DM Sans',system-ui,sans-serif;text-decoration:underline!important;text-decoration-color:rgba(245,158,11,.45)!important;text-underline-offset:3px}
+.gate-bundle-link:hover{color:#F59E0B!important}
+.gate-bundle-note{display:block;font-weight:400;font-size:12.5px;color:#BCC5D6;text-decoration:none;margin-top:2px}
+@media(max-width:640px){.access-bar-actions{width:100%}.access-cta{width:100%}.access-bar-actions .access-bar-btn{flex:1 1 auto}.access-enrol-btn{flex:1 1 auto}}
 </style>
 </head>
 <body>
@@ -125,10 +143,16 @@ body.gate-modal-open{overflow:hidden}
 <div id="course-content">
 <div class="access-bar" id="course-access-bar" data-access-state="locked">
   <div class="access-bar-text" id="course-access-locked-text"><strong>Free preview:</strong> Level 1 and its tools are open to everyone. Levels 2&ndash;10, the US module and the capstone are for enrolled members.</div>
+  <div class="access-bar-actions">
   <button class="access-bar-btn" id="course-unlock-open" type="button" aria-haspopup="dialog" aria-controls="course-gate">Already enrolled? Enter password</button>
+    <div class="access-cta" id="course-access-cta">
+      <a class="access-enrol-btn" id="course-access-enrol" href="https://buy.stripe.com/00weVddMweuUdTJb3I7Zu07" target="_blank" rel="noopener noreferrer" aria-label="Enrol — A$697 (US Options Course, opens Stripe checkout in a new tab)">Enrol &mdash; A$697</a>
+      <a class="access-bundle-link" id="course-access-bundle" href="https://buy.stripe.com/cNibJ14bW9aA02T0p47Zu09" target="_blank" rel="noopener noreferrer" aria-label="Dual-Course Bundle — A$997 (opens Stripe checkout in a new tab)">Dual-Course Bundle &mdash; A$997</a>
+    </div>
   <span class="unlocked-pill" id="course-unlocked-pill" hidden>&#10003; Unlocked</span>
   <div class="access-bar-text" id="course-access-unlocked-text" hidden>You have full member access to this course for this browser session.</div>
   <button class="access-bar-btn lock course-lock-btn" id="course-access-lock" type="button" hidden>Lock</button>
+  </div>
 </div>
 
 <div class="kicker">Options21 &middot; Options course</div><h1>US listed options, <em>from first call to professional volatility trading</em></h1><p class="lede">A structured course in ten levels, plus a US regulatory, tax and practical module and a capstone: roughly 140 to 170 learning hours. Built for Australian traders using the world's deepest options market: US-listed stock, ETF and index options cleared by OCC and traded on Cboe and other US exchanges. Every level includes written lessons, colourful diagrams, narrated explainer videos, slides with speaker notes and an assessment.</p>
@@ -162,6 +186,11 @@ body.gate-modal-open{overflow:hidden}
     </form>
     <div class="gate-error" id="course-gate-error" role="alert" aria-live="polite"></div>
     <noscript><div class="gate-noscript">JavaScript must be enabled in your browser to unlock the US Options Course.</div></noscript>
+    <div class="gate-enrol" id="course-gate-enrol">
+      <div class="gate-enrol-title">Not enrolled yet?</div>
+      <a class="gate-enrol-btn" id="course-gate-enrol-btn" href="https://buy.stripe.com/00weVddMweuUdTJb3I7Zu07" target="_blank" rel="noopener noreferrer">Enrol &mdash; A$697</a>
+      <a class="gate-bundle-link" id="course-gate-bundle" href="https://buy.stripe.com/cNibJ14bW9aA02T0p47Zu09" target="_blank" rel="noopener noreferrer">Dual-Course Bundle &mdash; A$997<span class="gate-bundle-note">both courses + 30-day Traders Group trial</span></a>
+    </div>
     <div class="gate-meta">
       <a href="../index.html">&larr; Back to Options21</a>
       <span>Need access? <a href="../contact.html">Contact Options21</a></span>
@@ -187,6 +216,7 @@ body.gate-modal-open{overflow:hidden}
   var unlockedPillEl = document.getElementById('course-unlocked-pill');
   var unlockedTextEl = document.getElementById('course-access-unlocked-text');
   var barLockEl = document.getElementById('course-access-lock');
+  var enrolCtaEl = document.getElementById('course-access-cta');
   var lastFocus = null;
 
   var COPY_MEMBER = 'This section requires Member Access. Enter your US Options Course password to unlock Levels 2&ndash;10, the US regulatory, tax and practical module and the capstone for this browser session.';
@@ -219,6 +249,7 @@ body.gate-modal-open{overflow:hidden}
     barEl.classList.toggle('unlocked', unlocked);
     lockedTextEl.hidden = unlocked;
     openBtn.hidden = unlocked;
+    if (enrolCtaEl) enrolCtaEl.hidden = unlocked;
     unlockedPillEl.hidden = !unlocked;
     unlockedTextEl.hidden = !unlocked;
     barLockEl.hidden = !unlocked;
