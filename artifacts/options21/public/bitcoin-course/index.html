@@ -90,6 +90,40 @@ ol.how li{margin:.35em 0}
 .gate-noscript{margin-top:14px;padding:12px 14px;border-radius:8px;background:var(--p2);border:1px solid var(--red);color:var(--tx);font-size:14px}
 </style>
 <script src="course-gate.js"></script>
+
+<style id="course-access-styles">
+/* Level 2-10 preview gating: landing is public; member sections open the password modal. */
+.access-badge{display:inline-flex;align-items:center;gap:5px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em;font-size:10.5px;line-height:1;border-radius:999px;padding:4px 9px;white-space:nowrap;vertical-align:middle}
+.access-badge.free{color:#0D0F14;background:#22C55E;border:1px solid #22C55E;font-weight:600}
+.access-badge.member{color:#FBBF24;background:rgba(245,158,11,.10);border:1px solid rgba(245,158,11,.55)}
+.access-badge.member svg{width:11px;height:11px;flex-shrink:0}
+.card > .access-badge{margin:0 0 8px}
+.kicker .access-badge{margin-left:8px}
+.toolgroup h4 .access-badge{margin-left:8px}
+h2 .access-badge{margin-left:10px;font-size:11px}
+.btn .access-badge{margin-left:8px}
+.tools a .access-badge.member{margin-left:8px;padding:3px 7px}
+body.course-unlocked .access-badge.member{opacity:.45;border-style:dashed}
+.access-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 18px;margin:4px 0 22px;padding:12px 16px;background:#161B27;border:1px solid #2A3045;border-left:4px solid #22D3EE;border-radius:10px}
+.access-bar.unlocked{border-left-color:#22C55E}
+.access-bar[hidden]{display:none!important}
+.access-bar-text{color:#BCC5D6;font-size:14.5px;line-height:1.5;flex:1 1 320px}
+.access-bar-text strong{color:#F0F2F8}
+.access-bar-btn{background:transparent;color:#FBBF24;border:1px solid #F59E0B;border-radius:8px;padding:8px 14px;font:600 14px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.access-bar-btn:hover{background:rgba(245,158,11,.12)}
+.access-bar-btn.lock{color:#BCC5D6;border-color:#2A3045;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.access-bar-btn.lock:hover{border-color:#F59E0B;color:#FBBF24;background:transparent}
+.unlocked-pill{display:inline-flex;align-items:center;gap:6px;font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em;font-size:11px;font-weight:600;color:#0D0F14;background:#22C55E;border-radius:999px;padding:5px 10px}
+#course-gate.gate-modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(13,15,20,.82);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);overflow-y:auto}
+#course-gate.gate-modal[hidden]{display:none!important}
+#course-gate.gate-modal .gate-card{position:relative;margin:0;width:100%;max-width:560px;background:#161B27}
+.gate-close{position:absolute;top:10px;right:12px;background:transparent;border:0;color:#8892A4;font-size:26px;line-height:1;padding:4px 8px;cursor:pointer;border-radius:6px}
+.gate-close:hover{color:#F0F2F8}
+.gate-cancel{background:transparent;color:#BCC5D6;border:1px solid #2A3045;border-radius:8px;padding:12px 16px;font:600 15px 'DM Sans',system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.gate-cancel:hover{border-color:#F59E0B;color:#FBBF24}
+body.gate-modal-open{overflow:hidden}
+@media(max-width:640px){.gate-cancel{width:100%}}
+</style>
 </head>
 <body>
 <header class="top"><a class="logo" href="index.html">Options<span>21</span></a>
@@ -97,48 +131,25 @@ ol.how li{margin:.35em 0}
 <span class="tag">Bitcoin Course &middot; Beginner to Advanced</span></header>
 <main>
 
-<section id="course-gate" class="gate-shell" aria-labelledby="course-gate-heading">
-  <div class="kicker">Options21 &middot; Bitcoin Course &middot; Beginner to Advanced</div>
-  <h1>Bitcoin, <em>from first principles to professional practice</em></h1>
-  <p class="lede">A structured, Bitcoin-only course in ten levels, plus an Australian regulatory, tax and compliance module and a capstone: roughly 130 to 160 learning hours, with written lessons, diagrams, narrated videos, slides, interactive tools and assessments.</p>
-  <div class="gate-highlights">
-    <div class="gate-hl"><b>10 levels</b><span>+ Australian module &amp; capstone</span></div>
-    <div class="gate-hl"><b>103 modules</b><span>130&ndash;160 learning hours</span></div>
-    <div class="gate-hl"><b>34 tools</b><span>Videos, slides &amp; exams</span></div>
-  </div>
-  <div class="gate-card">
-    <div class="gate-badge">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-      <span>Password-protected access</span>
-    </div>
-    <h2 id="course-gate-heading">Enter course password</h2>
-    <p class="gate-copy">This course is restricted to Options21 students and members. Enter the course password below to unlock all levels, lessons, videos and tools for this browser session.</p>
-    <form class="gate-form" id="course-gate-form" novalidate>
-      <input type="text" name="username" value="options21-course" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
-      <div class="gate-input-wrap">
-        <input class="gate-input" id="course-gate-password" type="password" autocomplete="current-password" placeholder="Course password" aria-label="Course password" required>
-        <button class="gate-toggle" id="course-gate-toggle" type="button" aria-label="Show password">Show</button>
-      </div>
-      <button class="gate-submit" id="course-gate-submit" type="submit">Unlock course</button>
-    </form>
-    <div class="gate-error" id="course-gate-error" role="alert" aria-live="polite"></div>
-    <noscript><div class="gate-noscript">JavaScript must be enabled in your browser to unlock the Bitcoin Course: Beginner to Advanced.</div></noscript>
-    <div class="gate-meta">
-      <a href="../index.html">&larr; Back to Options21</a>
-      <span>Need access? <a href="../contact.html">Contact Options21</a></span>
-    </div>
-  </div>
-</section>
 
 
-<div id="course-content" hidden>
+
+<div id="course-content">
+<div class="access-bar" id="course-access-bar" data-access-state="locked">
+  <div class="access-bar-text" id="course-access-locked-text"><strong>Free preview:</strong> Level 1 and its tools are open to everyone. Levels 2&ndash;10, the Australian module and the capstone are for enrolled members.</div>
+  <button class="access-bar-btn" id="course-unlock-open" type="button" aria-haspopup="dialog" aria-controls="course-gate">Already enrolled? Enter password</button>
+  <span class="unlocked-pill" id="course-unlocked-pill" hidden>&#10003; Unlocked</span>
+  <div class="access-bar-text" id="course-access-unlocked-text" hidden>You have full member access to this course for this browser session.</div>
+  <button class="access-bar-btn lock course-lock-btn" id="course-access-lock" type="button" hidden>Lock</button>
+</div>
+
 <div class="crumbs"><a href="../">Options21</a> &rsaquo; <a href="../courses.html">Courses</a> &rsaquo; Bitcoin Course</div>
 
 <section class="hero">
 <div class="kicker">Options21 &middot; Bitcoin course &middot; Beginner to advanced</div>
 <h1>Bitcoin, <em>from first principles to professional practice</em></h1>
 <p class="lede">A structured, Bitcoin-only course in ten levels, plus an Australian regulatory, tax and compliance module and a capstone: roughly 130 to 160 learning hours. It runs from the history of money and Satoshi Nakamoto's whitepaper, through cryptography, the network, self-custody, mining, markets, on-chain analysis and portfolio construction, to Layer 2, institutional market structure and Australian law. Every section includes written lessons, diagrams, narrated explainer videos, slides and an assessment, and each opens with a short AI presenter introduction.</p>
-<div class="cta"><a class="btn primary" href="level-01/index.html">Start with Level 1: Foundations</a><a class="btn" href="#curriculum">See the curriculum</a><a class="btn" href="#tools">Interactive tools</a><a class="btn" href="capstone/index.html">Capstone</a></div>
+<div class="cta"><a class="btn primary" href="level-01/index.html">Start with Level 1: Foundations <span class="access-badge free" data-access-badge="free">Free Preview</span></a><a class="btn" href="#curriculum">See the curriculum</a><a class="btn" href="#tools">Interactive tools</a><a class="btn" href="capstone/index.html">Capstone <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></a></div>
 </section>
 
 <h2 id="glance">Course at a glance</h2>
@@ -159,26 +170,26 @@ ol.how li{margin:.35em 0}
 <h2 id="curriculum">Curriculum</h2>
 <p>Work through the levels in order. Each level page links to its modules, videos, slides, tools and assessment. Study the Australian module alongside the later levels, and finish with the capstone.</p>
 
-<section class="stage"><div class="stage-head"><h3>Stage 1 &middot; Foundation</h3><span class="mono">Levels 1&ndash;4 &middot; 45&ndash;55 hours</span></div><div class="cards"><div class="card"><a href="level-01/index.html" style="color:inherit"><div class="kicker">Level 1</div><h4>Foundations</h4><p>The history of money, the problems Bitcoin solves, the whitepaper line by line, key terminology, the 21-million supply and the split from the rest of crypto.</p><div class="facts">10 modules &middot; 42 diagrams &middot; 2 tools &middot; 30-question assessment</div></a><div class="links"><a href="level-01/index.html">Open section &rarr;</a> &middot; <a href="level-01/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-02/index.html" style="color:inherit"><div class="kicker">Level 2</div><h4>Cryptography and the Blockchain</h4><p>Hashes, digital signatures, addresses, transactions at the byte level, Merkle proofs, blocks, difficulty and the assumptions that keep Bitcoin secure.</p><div class="facts">9 modules &middot; 36 diagrams &middot; 3 tools &middot; 30-question assessment</div></a><div class="links"><a href="level-02/index.html">Open section &rarr;</a> &middot; <a href="level-02/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-03/index.html" style="color:inherit"><div class="kicker">Level 3</div><h4>The Bitcoin Network and Protocol</h4><p>Nodes and Bitcoin Core, the peer-to-peer network, the mempool, fees, the transaction lifecycle, script types, protocol upgrades, block explorers and on-chain privacy.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 30-question assessment</div></a><div class="links"><a href="level-03/index.html">Open section &rarr;</a> &middot; <a href="level-03/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-04/index.html" style="color:inherit"><div class="kicker">Level 4</div><h4>Wallets, Keys and Self-Custody</h4><p>How wallets work, seed phrases, wallet types, multisignature, storage media, operational security, Australian inheritance planning, recovery and running your own stack.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 12 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-04/index.html">Open section &rarr;</a> &middot; <a href="level-04/cards/index.html">Topic Cards hub</a> &middot; <a href="level-04/tools/index.html">Tools directory</a> &middot; <a href="level-04/assessment/index.html">Assessment</a></div></div></div></section>
-<section class="stage"><div class="stage-head"><h3>Stage 2 &middot; Core &amp; Markets</h3><span class="mono">Levels 5&ndash;8 &middot; 45&ndash;55 hours</span></div><div class="cards"><div class="card"><a href="level-05/index.html" style="color:inherit"><div class="kicker">Level 5</div><h4>Mining, Consensus and Economics</h4><p>Proof of Work, difficulty adjustment, halvings, ASIC hardware, hashprice and miner economics, pools, energy, 51% attack game theory, issuance and the security budget.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-05/index.html">Open section &rarr;</a> &middot; <a href="level-05/cards/index.html">Topic Cards hub</a> &middot; <a href="level-05/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-06/index.html" style="color:inherit"><div class="kicker">Level 6</div><h4>Acquiring, Trading and Derivatives</h4><p>Australian on-ramps, exchange hygiene and Proof of Reserves, trading basics, futures and perpetuals, Bitcoin options, spot Bitcoin ETFs and fee benchmarking.</p><div class="facts">7 modules &middot; 28 diagrams &middot; 3 tools &middot; 12 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-06/index.html">Open section &rarr;</a> &middot; <a href="level-06/cards/index.html">Topic Cards hub</a> &middot; <a href="level-06/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-07/index.html" style="color:inherit"><div class="kicker">Level 7</div><h4>On-Chain Analysis</h4><p>Data sources, self-run analytics, four-year cycles, holder cohorts, entity-adjusted data, on-chain and derivatives confluence, and the limits of on-chain metrics.</p><div class="facts">7 modules &middot; 28 diagrams &middot; 3 tools &middot; 12 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-07/index.html">Open section &rarr;</a> &middot; <a href="level-07/cards/index.html">Topic Cards hub</a> &middot; <a href="level-07/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-08/index.html" style="color:inherit"><div class="kicker">Level 8</div><h4>Bitcoin in Investment Portfolios</h4><p>The asset-class case, position sizing, rebalancing, accumulation, hedging, vehicles and wrappers, SMSFs, case studies, behaviour and measuring results in AUD.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-08/index.html">Open section &rarr;</a> &middot; <a href="level-08/cards/index.html">Topic Cards hub</a> &middot; <a href="level-08/assessment/index.html">Assessment</a></div></div></div></section>
-<section class="stage"><div class="stage-head"><h3>Stage 3 &middot; Advanced</h3><span class="mono">Levels 9&ndash;10</span></div><div class="cards"><div class="card"><a href="level-09/index.html" style="color:inherit"><div class="kicker">Level 9</div><h4>Layer 2 and Advanced Protocol Topics</h4><p>Why layers exist, Lightning for users and merchants, Taproot and Schnorr, ordinals and runes, sidechains and federations, covenants, DLCs, wrapped Bitcoin, privacy and the research frontier.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-09/index.html">Open section &rarr;</a> &middot; <a href="level-09/cards/index.html">Topic Cards hub</a> &middot; <a href="level-09/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-10/index.html" style="color:inherit"><div class="kicker">Level 10</div><h4>Professional Trading and Market Structure</h4><p>Institutional order books, spot-futures basis, perpetual funding, the options surface, dealer gamma, ETF flows, macro drivers, systematic strategies, volatility regimes and reading the tape.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-10/index.html">Open section &rarr;</a> &middot; <a href="level-10/cards/index.html">Topic Cards hub</a> &middot; <a href="level-10/assessment/index.html">Assessment</a></div></div></div></section>
-<section class="stage"><div class="stage-head"><h3>Stage 3 &middot; Australian Law</h3><span class="mono">Australian Regulatory, Tax &amp; Compliance Module &middot; Levels 9&ndash;10 and this module together: 25&ndash;30 hours</span></div><div class="cards"><div class="card"><a href="au-regulatory-tax/index.html" style="color:inherit"><div class="kicker">Section 11</div><h4>Australian Regulatory, Tax and Compliance Module</h4><p>The Australian regulatory map, AUSTRAC AML/CTF duties, ASIC INFO 225 and INFO 269, ATO Bitcoin taxation, SMSFs, scams and AFCA, and record-keeping for audit.</p><div class="facts">7 modules &middot; 28 diagrams &middot; 3 tools &middot; 30-question assessment</div></a><div class="links"><a href="au-regulatory-tax/index.html">Open section &rarr;</a> &middot; <a href="au-regulatory-tax/assessment/index.html">Assessment</a></div></div></div></section>
-<section class="stage"><div class="stage-head"><h3>Stage 4 &middot; Capstone &amp; Mastery</h3><span class="mono">Section 12 &middot; 15&ndash;20 hours, plus the 90-day project run</span></div><div class="cards"><div class="card"><a href="capstone/index.html" style="color:inherit"><div class="kicker">Section 12</div><h4>Capstone, Practice Tools, 20-Book Reading List and Sources</h4><p>Three graded capstone parts (90-Day Sovereign Stack, Investment and Tax Pack, Oral Defence), the final mastery exam, the practice tools directory, the 20-book reading list, ongoing learning and sources.</p><div class="facts">3 capstone parts &middot; 12 diagrams &middot; 2 tools &middot; 30-question assessment</div></a><div class="links"><a href="capstone/index.html">Open section &rarr;</a> &middot; <a href="capstone/assessment/index.html">Assessment</a> &middot; <a href="capstone/practice-tools.html">Practice tools</a> &middot; <a href="capstone/reading-list.html">20-book reading list</a> &middot; <a href="capstone/sources.html">Sources</a> &middot; <a href="capstone/ongoing-learning.html">Ongoing learning</a></div></div></div></section>
+<section class="stage"><div class="stage-head"><h3>Stage 1 &middot; Foundation</h3><span class="mono">Levels 1&ndash;4 &middot; 45&ndash;55 hours</span></div><div class="cards"><div class="card"><a href="level-01/index.html" style="color:inherit"><span class="access-badge free" data-access-badge="free">Free Preview</span><div class="kicker">Level 1</div><h4>Foundations</h4><p>The history of money, the problems Bitcoin solves, the whitepaper line by line, key terminology, the 21-million supply and the split from the rest of crypto.</p><div class="facts">10 modules &middot; 42 diagrams &middot; 2 tools &middot; 30-question assessment</div></a><div class="links"><a href="level-01/index.html">Open section &rarr;</a> &middot; <a href="level-01/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-02/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 2</div><h4>Cryptography and the Blockchain</h4><p>Hashes, digital signatures, addresses, transactions at the byte level, Merkle proofs, blocks, difficulty and the assumptions that keep Bitcoin secure.</p><div class="facts">9 modules &middot; 36 diagrams &middot; 3 tools &middot; 30-question assessment</div></a><div class="links"><a href="level-02/index.html">Open section &rarr;</a> &middot; <a href="level-02/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-03/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 3</div><h4>The Bitcoin Network and Protocol</h4><p>Nodes and Bitcoin Core, the peer-to-peer network, the mempool, fees, the transaction lifecycle, script types, protocol upgrades, block explorers and on-chain privacy.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 30-question assessment</div></a><div class="links"><a href="level-03/index.html">Open section &rarr;</a> &middot; <a href="level-03/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-04/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 4</div><h4>Wallets, Keys and Self-Custody</h4><p>How wallets work, seed phrases, wallet types, multisignature, storage media, operational security, Australian inheritance planning, recovery and running your own stack.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 12 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-04/index.html">Open section &rarr;</a> &middot; <a href="level-04/cards/index.html">Topic Cards hub</a> &middot; <a href="level-04/tools/index.html">Tools directory</a> &middot; <a href="level-04/assessment/index.html">Assessment</a></div></div></div></section>
+<section class="stage"><div class="stage-head"><h3>Stage 2 &middot; Core &amp; Markets</h3><span class="mono">Levels 5&ndash;8 &middot; 45&ndash;55 hours</span></div><div class="cards"><div class="card"><a href="level-05/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 5</div><h4>Mining, Consensus and Economics</h4><p>Proof of Work, difficulty adjustment, halvings, ASIC hardware, hashprice and miner economics, pools, energy, 51% attack game theory, issuance and the security budget.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-05/index.html">Open section &rarr;</a> &middot; <a href="level-05/cards/index.html">Topic Cards hub</a> &middot; <a href="level-05/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-06/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 6</div><h4>Acquiring, Trading and Derivatives</h4><p>Australian on-ramps, exchange hygiene and Proof of Reserves, trading basics, futures and perpetuals, Bitcoin options, spot Bitcoin ETFs and fee benchmarking.</p><div class="facts">7 modules &middot; 28 diagrams &middot; 3 tools &middot; 12 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-06/index.html">Open section &rarr;</a> &middot; <a href="level-06/cards/index.html">Topic Cards hub</a> &middot; <a href="level-06/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-07/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 7</div><h4>On-Chain Analysis</h4><p>Data sources, self-run analytics, four-year cycles, holder cohorts, entity-adjusted data, on-chain and derivatives confluence, and the limits of on-chain metrics.</p><div class="facts">7 modules &middot; 28 diagrams &middot; 3 tools &middot; 12 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-07/index.html">Open section &rarr;</a> &middot; <a href="level-07/cards/index.html">Topic Cards hub</a> &middot; <a href="level-07/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-08/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 8</div><h4>Bitcoin in Investment Portfolios</h4><p>The asset-class case, position sizing, rebalancing, accumulation, hedging, vehicles and wrappers, SMSFs, case studies, behaviour and measuring results in AUD.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-08/index.html">Open section &rarr;</a> &middot; <a href="level-08/cards/index.html">Topic Cards hub</a> &middot; <a href="level-08/assessment/index.html">Assessment</a></div></div></div></section>
+<section class="stage"><div class="stage-head"><h3>Stage 3 &middot; Advanced</h3><span class="mono">Levels 9&ndash;10</span></div><div class="cards"><div class="card"><a href="level-09/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 9</div><h4>Layer 2 and Advanced Protocol Topics</h4><p>Why layers exist, Lightning for users and merchants, Taproot and Schnorr, ordinals and runes, sidechains and federations, covenants, DLCs, wrapped Bitcoin, privacy and the research frontier.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-09/index.html">Open section &rarr;</a> &middot; <a href="level-09/cards/index.html">Topic Cards hub</a> &middot; <a href="level-09/assessment/index.html">Assessment</a></div></div><div class="card"><a href="level-10/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Level 10</div><h4>Professional Trading and Market Structure</h4><p>Institutional order books, spot-futures basis, perpetual funding, the options surface, dealer gamma, ETF flows, macro drivers, systematic strategies, volatility regimes and reading the tape.</p><div class="facts">10 modules &middot; 40 diagrams &middot; 3 tools &middot; 10 Topic Cards &middot; 30-question assessment</div></a><div class="links"><a href="level-10/index.html">Open section &rarr;</a> &middot; <a href="level-10/cards/index.html">Topic Cards hub</a> &middot; <a href="level-10/assessment/index.html">Assessment</a></div></div></div></section>
+<section class="stage"><div class="stage-head"><h3>Stage 3 &middot; Australian Law</h3><span class="mono">Australian Regulatory, Tax &amp; Compliance Module &middot; Levels 9&ndash;10 and this module together: 25&ndash;30 hours</span></div><div class="cards"><div class="card"><a href="au-regulatory-tax/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Section 11</div><h4>Australian Regulatory, Tax and Compliance Module</h4><p>The Australian regulatory map, AUSTRAC AML/CTF duties, ASIC INFO 225 and INFO 269, ATO Bitcoin taxation, SMSFs, scams and AFCA, and record-keeping for audit.</p><div class="facts">7 modules &middot; 28 diagrams &middot; 3 tools &middot; 30-question assessment</div></a><div class="links"><a href="au-regulatory-tax/index.html">Open section &rarr;</a> &middot; <a href="au-regulatory-tax/assessment/index.html">Assessment</a></div></div></div></section>
+<section class="stage"><div class="stage-head"><h3>Stage 4 &middot; Capstone &amp; Mastery</h3><span class="mono">Section 12 &middot; 15&ndash;20 hours, plus the 90-day project run</span></div><div class="cards"><div class="card"><a href="capstone/index.html" style="color:inherit"><span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span><div class="kicker">Section 12</div><h4>Capstone, Practice Tools, 20-Book Reading List and Sources</h4><p>Three graded capstone parts (90-Day Sovereign Stack, Investment and Tax Pack, Oral Defence), the final mastery exam, the practice tools directory, the 20-book reading list, ongoing learning and sources.</p><div class="facts">3 capstone parts &middot; 12 diagrams &middot; 2 tools &middot; 30-question assessment</div></a><div class="links"><a href="capstone/index.html">Open section &rarr;</a> &middot; <a href="capstone/assessment/index.html">Assessment</a> &middot; <a href="capstone/practice-tools.html">Practice tools</a> &middot; <a href="capstone/reading-list.html">20-book reading list</a> &middot; <a href="capstone/sources.html">Sources</a> &middot; <a href="capstone/ongoing-learning.html">Ongoing learning</a></div></div></div></section>
 
 <h2 id="tools">Interactive tools &amp; simulators: quick launch</h2>
 <p>All 34 interactive HTML tools in the course, grouped by section. Each runs in the browser with no installation. See also the capstone's <a href="capstone/practice-tools.html">Practice Tools &amp; Test Environments Directory</a>.</p>
-<div class="toolgroup"><h4>Level 1: Foundations</h4><div class="tools"><a href="level-01/tools/sound-money-scorecard.html"><small>Level 1</small>Sound Money Scorecard &amp; Comparison Explorer</a><a href="level-01/tools/supply-halving-converter.html"><small>Level 1</small>Bitcoin Supply, Halving &amp; Satoshi Converter</a></div></div>
-<div class="toolgroup"><h4>Level 2: Cryptography and the Blockchain</h4><div class="tools"><a href="level-02/tools/address-script-decoder.html"><small>Level 2</small>Bitcoin Address &amp; Script Decoder</a><a href="level-02/tools/merkle-spv-builder.html"><small>Level 2</small>Interactive Merkle Tree &amp; SPV Proof Builder</a><a href="level-02/tools/sha256-avalanche-explorer.html"><small>Level 2</small>Live SHA-256, Avalanche Explorer &amp; PoW Miner</a></div></div>
-<div class="toolgroup"><h4>Level 3: The Bitcoin Network and Protocol</h4><div class="tools"><a href="level-03/tools/block-explorer-trainer.html"><small>Level 3</small>Block Explorer Field Anatomy Trainer</a><a href="level-03/tools/mempool-rbf-cpfp-simulator.html"><small>Level 3</small>Interactive Mempool, RBF &amp; CPFP Simulator</a><a href="level-03/tools/weight-fee-calculator.html"><small>Level 3</small>Bitcoin Transaction Weight &amp; Fee Calculator</a></div></div>
-<div class="toolgroup"><h4>Level 4: Wallets, Keys and Self-Custody &middot; <a href="level-04/tools/index.html">tools directory</a></h4><div class="tools"><a href="level-04/tools/custody-architecture-planner.html"><small>Level 4</small>Sovereign Custody Architecture Planner</a><a href="level-04/tools/failure-mode-simulator.html"><small>Level 4</small>Seed &amp; Multisig Failure-Mode Simulator</a><a href="level-04/tools/hd-derivation-explorer.html"><small>Level 4</small>HD Derivation Path &amp; Descriptor Explorer</a></div></div>
-<div class="toolgroup"><h4>Level 5: Mining, Consensus and Economics</h4><div class="tools"><a href="level-05/tools/attack-cost-difficulty-simulator.html"><small>Level 5</small>51% Attack Cost &amp; Difficulty Retarget Simulator</a><a href="level-05/tools/halving-issuance-explorer.html"><small>Level 5</small>Halving, 21M Issuance &amp; Security Budget Explorer</a><a href="level-05/tools/mining-pnl-hashprice-calculator.html"><small>Level 5</small>Mining P&amp;L &amp; Break-Even Hashprice Calculator</a></div></div>
-<div class="toolgroup"><h4>Level 6: Acquiring, Trading and Derivatives</h4><div class="tools"><a href="level-06/tools/au-dca-fee-benchmarker.html"><small>Level 6</small>AU DCA &amp; Fee Benchmarker</a><a href="level-06/tools/btc-options-risk-reversal-lab.html"><small>Level 6</small>BTC Options &amp; 25-Delta Risk Reversal Lab</a><a href="level-06/tools/cash-and-carry-basis-calculator.html"><small>Level 6</small>Cash-and-Carry Basis Calculator</a></div></div>
-<div class="toolgroup"><h4>Level 7: On-Chain Analysis</h4><div class="tools"><a href="level-07/tools/onchain-cycle-dashboard.html"><small>Level 7</small>10-Metric On-Chain Cycle Dashboard</a><a href="level-07/tools/sopr-cdd-calculator.html"><small>Level 7</small>SOPR, CDD &amp; Dormancy Calculator</a><a href="level-07/tools/urpd-cost-basis-explorer.html"><small>Level 7</small>URPD Cost-Basis Explorer</a></div></div>
-<div class="toolgroup"><h4>Level 8: Bitcoin in Investment Portfolios</h4><div class="tools"><a href="level-08/tools/btc-portfolio-backtester.html"><small>Level 8</small>2017–2026 Bitcoin Portfolio Backtester &amp; Rebalancing Simulator</a><a href="level-08/tools/position-sizing-kelly-calculator.html"><small>Level 8</small>Volatility-Targeted &amp; Fractional Kelly Sizing Calculator</a><a href="level-08/tools/smsf-ips-generator.html"><small>Level 8</small>Australian SMSF &amp; Personal Bitcoin IPS Builder</a></div></div>
-<div class="toolgroup"><h4>Level 9: Layer 2 and Advanced Protocol Topics</h4><div class="tools"><a href="level-09/tools/l2-trust-spectrum-comparator.html"><small>Level 9</small>Layer 2 Trust Spectrum Comparator</a><a href="level-09/tools/lightning-channel-liquidity-sim.html"><small>Level 9</small>Lightning Channel Liquidity &amp; Fee Simulator</a><a href="level-09/tools/taproot-mast-fee-estimator.html"><small>Level 9</small>Taproot MAST Weight &amp; Fee Estimator</a></div></div>
-<div class="toolgroup"><h4>Level 10: Professional Trading and Market Structure</h4><div class="tools"><a href="level-10/tools/market-structure-regime-desk.html"><small>Level 10</small>Cross-Venue Market Structure &amp; Tape Desk</a><a href="level-10/tools/options-vol-surface-gex-lab.html"><small>Level 10</small>BTC Options Vol Surface &amp; Dealer GEX Lab</a><a href="level-10/tools/systematic-trend-carry-backtester.html"><small>Level 10</small>Systematic Trend, Vol-Targeting &amp; Carry Simulator</a></div></div>
-<div class="toolgroup"><h4>Section 11: Australian Regulatory, Tax and Compliance Module</h4><div class="tools"><a href="au-regulatory-tax/tools/au-cgt-parcel-calculator.html"><small>Section 11</small>AU Bitcoin CGT Parcel Calculator</a><a href="au-regulatory-tax/tools/au-regulatory-scope-mapper.html"><small>Section 11</small>AU Regulatory Scope &amp; Advice Mapper</a><a href="au-regulatory-tax/tools/smsf-bitcoin-compliance-checklist.html"><small>Section 11</small>SMSF Bitcoin Compliance Checklist</a></div></div>
-<div class="toolgroup"><h4>Section 12: Capstone, Practice Tools, 20-Book Reading List and Sources</h4><div class="tools"><a href="capstone/tools/capstone-90-day-tracker.html"><small>Section 12</small>Interactive 90-Day Capstone Readiness Tracker</a><a href="capstone/tools/oral-defence-simulator.html"><small>Section 12</small>30-Minute Oral Defence Timed Practice Simulator</a></div></div>
+<div class="toolgroup"><h4>Level 1: Foundations <span class="access-badge free" data-access-badge="free">Free Preview</span></h4><div class="tools"><a href="level-01/tools/sound-money-scorecard.html"><small>Level 1</small>Sound Money Scorecard &amp; Comparison Explorer</a><a href="level-01/tools/supply-halving-converter.html"><small>Level 1</small>Bitcoin Supply, Halving &amp; Satoshi Converter</a></div></div>
+<div class="toolgroup"><h4>Level 2: Cryptography and the Blockchain <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-02/tools/address-script-decoder.html"><small>Level 2</small>Bitcoin Address &amp; Script Decoder</a><a href="level-02/tools/merkle-spv-builder.html"><small>Level 2</small>Interactive Merkle Tree &amp; SPV Proof Builder</a><a href="level-02/tools/sha256-avalanche-explorer.html"><small>Level 2</small>Live SHA-256, Avalanche Explorer &amp; PoW Miner</a></div></div>
+<div class="toolgroup"><h4>Level 3: The Bitcoin Network and Protocol <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-03/tools/block-explorer-trainer.html"><small>Level 3</small>Block Explorer Field Anatomy Trainer</a><a href="level-03/tools/mempool-rbf-cpfp-simulator.html"><small>Level 3</small>Interactive Mempool, RBF &amp; CPFP Simulator</a><a href="level-03/tools/weight-fee-calculator.html"><small>Level 3</small>Bitcoin Transaction Weight &amp; Fee Calculator</a></div></div>
+<div class="toolgroup"><h4>Level 4: Wallets, Keys and Self-Custody &middot; <a href="level-04/tools/index.html">tools directory</a> <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-04/tools/custody-architecture-planner.html"><small>Level 4</small>Sovereign Custody Architecture Planner</a><a href="level-04/tools/failure-mode-simulator.html"><small>Level 4</small>Seed &amp; Multisig Failure-Mode Simulator</a><a href="level-04/tools/hd-derivation-explorer.html"><small>Level 4</small>HD Derivation Path &amp; Descriptor Explorer</a></div></div>
+<div class="toolgroup"><h4>Level 5: Mining, Consensus and Economics <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-05/tools/attack-cost-difficulty-simulator.html"><small>Level 5</small>51% Attack Cost &amp; Difficulty Retarget Simulator</a><a href="level-05/tools/halving-issuance-explorer.html"><small>Level 5</small>Halving, 21M Issuance &amp; Security Budget Explorer</a><a href="level-05/tools/mining-pnl-hashprice-calculator.html"><small>Level 5</small>Mining P&amp;L &amp; Break-Even Hashprice Calculator</a></div></div>
+<div class="toolgroup"><h4>Level 6: Acquiring, Trading and Derivatives <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-06/tools/au-dca-fee-benchmarker.html"><small>Level 6</small>AU DCA &amp; Fee Benchmarker</a><a href="level-06/tools/btc-options-risk-reversal-lab.html"><small>Level 6</small>BTC Options &amp; 25-Delta Risk Reversal Lab</a><a href="level-06/tools/cash-and-carry-basis-calculator.html"><small>Level 6</small>Cash-and-Carry Basis Calculator</a></div></div>
+<div class="toolgroup"><h4>Level 7: On-Chain Analysis <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-07/tools/onchain-cycle-dashboard.html"><small>Level 7</small>10-Metric On-Chain Cycle Dashboard</a><a href="level-07/tools/sopr-cdd-calculator.html"><small>Level 7</small>SOPR, CDD &amp; Dormancy Calculator</a><a href="level-07/tools/urpd-cost-basis-explorer.html"><small>Level 7</small>URPD Cost-Basis Explorer</a></div></div>
+<div class="toolgroup"><h4>Level 8: Bitcoin in Investment Portfolios <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-08/tools/btc-portfolio-backtester.html"><small>Level 8</small>2017–2026 Bitcoin Portfolio Backtester &amp; Rebalancing Simulator</a><a href="level-08/tools/position-sizing-kelly-calculator.html"><small>Level 8</small>Volatility-Targeted &amp; Fractional Kelly Sizing Calculator</a><a href="level-08/tools/smsf-ips-generator.html"><small>Level 8</small>Australian SMSF &amp; Personal Bitcoin IPS Builder</a></div></div>
+<div class="toolgroup"><h4>Level 9: Layer 2 and Advanced Protocol Topics <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-09/tools/l2-trust-spectrum-comparator.html"><small>Level 9</small>Layer 2 Trust Spectrum Comparator</a><a href="level-09/tools/lightning-channel-liquidity-sim.html"><small>Level 9</small>Lightning Channel Liquidity &amp; Fee Simulator</a><a href="level-09/tools/taproot-mast-fee-estimator.html"><small>Level 9</small>Taproot MAST Weight &amp; Fee Estimator</a></div></div>
+<div class="toolgroup"><h4>Level 10: Professional Trading and Market Structure <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="level-10/tools/market-structure-regime-desk.html"><small>Level 10</small>Cross-Venue Market Structure &amp; Tape Desk</a><a href="level-10/tools/options-vol-surface-gex-lab.html"><small>Level 10</small>BTC Options Vol Surface &amp; Dealer GEX Lab</a><a href="level-10/tools/systematic-trend-carry-backtester.html"><small>Level 10</small>Systematic Trend, Vol-Targeting &amp; Carry Simulator</a></div></div>
+<div class="toolgroup"><h4>Section 11: Australian Regulatory, Tax and Compliance Module <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="au-regulatory-tax/tools/au-cgt-parcel-calculator.html"><small>Section 11</small>AU Bitcoin CGT Parcel Calculator</a><a href="au-regulatory-tax/tools/au-regulatory-scope-mapper.html"><small>Section 11</small>AU Regulatory Scope &amp; Advice Mapper</a><a href="au-regulatory-tax/tools/smsf-bitcoin-compliance-checklist.html"><small>Section 11</small>SMSF Bitcoin Compliance Checklist</a></div></div>
+<div class="toolgroup"><h4>Section 12: Capstone, Practice Tools, 20-Book Reading List and Sources <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg><span>Member Access</span></span></h4><div class="tools"><a href="capstone/tools/capstone-90-day-tracker.html"><small>Section 12</small>Interactive 90-Day Capstone Readiness Tracker</a><a href="capstone/tools/oral-defence-simulator.html"><small>Section 12</small>30-Minute Oral Defence Timed Practice Simulator</a></div></div>
 
 <h2 id="assessments">Assessments</h2>
 <p>Each of the 12 sections ends with a 30-question quiz or exam (360 questions in total), plus practical labs and worked projects.</p>
@@ -204,37 +215,157 @@ ol.how li{margin:.35em 0}
   <p class="tagline">Ivanhoe International Pty Ltd trading as Options21 · ABN 69 076 144 557 · AFSL 247412 · Perth, Western Australia</p>
   <p class="lic">General educational information and general advice only · <a href="https://options21.com.au/about.html#legal" style="color:#F59E0B;text-decoration:underline" target="_blank" rel="noopener noreferrer">FSG &amp; Legal Disclosure (about.html#legal)</a></p>
 </footer>
+<div id="course-gate" class="gate-modal" role="dialog" aria-modal="true" aria-labelledby="course-gate-heading" hidden>
+  <div class="gate-card">
+    <button class="gate-close" id="course-gate-close" type="button" aria-label="Close password prompt">&times;</button>
+    <div class="gate-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>
+      <span id="course-gate-badge-text">Member Access</span>
+    </div>
+    <h2 id="course-gate-heading">Enter course password</h2>
+    <p class="gate-copy" id="course-gate-copy">Enter your Bitcoin Course password to unlock Levels 2&ndash;10, the Australian regulatory, tax and compliance module and the capstone for this browser session.</p>
+    <form class="gate-form" id="course-gate-form" novalidate>
+      <input type="text" name="username" value="options21-course" autocomplete="username" hidden aria-hidden="true" tabindex="-1">
+      <div class="gate-input-wrap">
+        <input class="gate-input" id="course-gate-password" type="password" autocomplete="current-password" placeholder="Course password" aria-label="Course password" required>
+        <button class="gate-toggle" id="course-gate-toggle" type="button" aria-label="Show password">Show</button>
+      </div>
+      <button class="gate-submit" id="course-gate-submit" type="submit">Unlock</button>
+      <button class="gate-cancel" id="course-gate-cancel" type="button">Cancel</button>
+    </form>
+    <div class="gate-error" id="course-gate-error" role="alert" aria-live="polite"></div>
+    <noscript><div class="gate-noscript">JavaScript must be enabled in your browser to unlock the Bitcoin Course.</div></noscript>
+    <div class="gate-meta">
+      <a href="../index.html">&larr; Back to Options21</a>
+      <span>Need access? <a href="../contact.html">Contact Options21</a></span>
+    </div>
+  </div>
+</div>
 <script>
 (function () {
   var gateApi = window.Options21CourseGate;
-  var gateEl = document.getElementById('course-gate');
-  var contentEl = document.getElementById('course-content');
+  var modalEl = document.getElementById('course-gate');
   var formEl = document.getElementById('course-gate-form');
   var inputEl = document.getElementById('course-gate-password');
   var toggleEl = document.getElementById('course-gate-toggle');
   var submitEl = document.getElementById('course-gate-submit');
   var errorEl = document.getElementById('course-gate-error');
+  var closeEl = document.getElementById('course-gate-close');
+  var cancelEl = document.getElementById('course-gate-cancel');
+  var copyEl = document.getElementById('course-gate-copy');
+  var badgeTextEl = document.getElementById('course-gate-badge-text');
+  var openBtn = document.getElementById('course-unlock-open');
+  var barEl = document.getElementById('course-access-bar');
+  var lockedTextEl = document.getElementById('course-access-locked-text');
+  var unlockedPillEl = document.getElementById('course-unlocked-pill');
+  var unlockedTextEl = document.getElementById('course-access-unlocked-text');
+  var barLockEl = document.getElementById('course-access-lock');
+  var lastFocus = null;
+
+  var COPY_MEMBER = 'This section requires Member Access. Enter your Bitcoin Course password to unlock Levels 2&ndash;10, the Australian regulatory, tax and compliance module and the capstone for this browser session.';
+  var COPY_ENROLLED = 'Already enrolled? Enter your Bitcoin Course password to unlock Levels 2&ndash;10, the Australian regulatory, tax and compliance module and the capstone for this browser session.';
+
+  function rawNext() {
+    return new URLSearchParams(window.location.search).get('next');
+  }
 
   function getNextTarget() {
     if (!gateApi) return null;
-    var params = new URLSearchParams(window.location.search);
-    return gateApi.resolveSafeNext(params.get('next'));
+    return gateApi.resolveSafeNext(rawNext());
   }
 
-  function showCourse() {
+  function isUnlocked() {
+    return Boolean(gateApi && gateApi.isUnlocked());
+  }
+
+  function stripNextFromUrl() {
+    if (rawNext() === null || !window.history || !window.history.replaceState) return;
+    var url = new URL(window.location.href);
+    url.searchParams.delete('next');
+    window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+  }
+
+  function renderAccessState() {
+    var unlocked = isUnlocked();
+    document.body.classList.toggle('course-unlocked', unlocked);
+    barEl.setAttribute('data-access-state', unlocked ? 'unlocked' : 'locked');
+    barEl.classList.toggle('unlocked', unlocked);
+    lockedTextEl.hidden = unlocked;
+    openBtn.hidden = unlocked;
+    unlockedPillEl.hidden = !unlocked;
+    unlockedTextEl.hidden = !unlocked;
+    barLockEl.hidden = !unlocked;
+  }
+
+  function openModal(reason) {
+    lastFocus = document.activeElement;
+    var memberRedirect = reason === 'member';
+    copyEl.textContent = memberRedirect ? COPY_MEMBER : COPY_ENROLLED;
+    badgeTextEl.textContent = memberRedirect ? 'Member Access required' : 'Enrolled members';
+    errorEl.textContent = '';
+    modalEl.hidden = false;
+    document.body.classList.add('gate-modal-open');
+    window.setTimeout(function () { inputEl.focus(); }, 0);
+  }
+
+  function closeModal() {
+    modalEl.hidden = true;
+    document.body.classList.remove('gate-modal-open');
+    inputEl.value = '';
+    errorEl.textContent = '';
+    stripNextFromUrl();
+    if (lastFocus && typeof lastFocus.focus === 'function' && lastFocus !== document.body) {
+      lastFocus.focus();
+    } else {
+      openBtn.focus();
+    }
+  }
+
+  function afterUnlock() {
     var nextHref = getNextTarget();
     if (nextHref) {
       window.location.replace(nextHref);
       return;
     }
-    gateEl.hidden = true;
-    contentEl.hidden = false;
-    if (gateApi) gateApi.attachLockButton();
+    modalEl.hidden = true;
+    document.body.classList.remove('gate-modal-open');
+    stripNextFromUrl();
+    renderAccessState();
   }
 
-  if (gateApi && gateApi.isUnlocked()) {
-    showCourse();
+  // The landing page is public. Only a redirect from a locked member page
+  // (?next=<safe relative path>) opens the password prompt automatically.
+  if (isUnlocked()) {
+    var pending = getNextTarget();
+    if (pending) {
+      window.location.replace(pending);
+      return;
+    }
+    if (rawNext() !== null) stripNextFromUrl();
+  } else if (rawNext() !== null) {
+    if (getNextTarget()) {
+      openModal('member');
+    } else {
+      stripNextFromUrl();
+    }
   }
+  renderAccessState();
+
+  openBtn.addEventListener('click', function () {
+    openModal('enrolled');
+  });
+  closeEl.addEventListener('click', closeModal);
+  cancelEl.addEventListener('click', closeModal);
+  modalEl.addEventListener('click', function (event) {
+    if (event.target === modalEl) closeModal();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && !modalEl.hidden) closeModal();
+  });
+  barLockEl.addEventListener('click', function () {
+    if (gateApi) gateApi.lockCourse();
+    window.location.replace(gateApi ? gateApi.courseRootHref : window.location.pathname);
+  });
 
   toggleEl.addEventListener('click', function () {
     var showing = inputEl.type === 'text';
@@ -262,8 +393,7 @@ ol.how li{margin:.35em 0}
       var ok = await gateApi.verifyPassword(value);
       if (ok) {
         inputEl.value = '';
-        showCourse();
-        window.scrollTo({ top: 0, behavior: 'instant' });
+        afterUnlock();
       } else {
         errorEl.textContent = 'That password did not match. Please try again.';
         inputEl.select();

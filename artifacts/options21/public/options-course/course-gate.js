@@ -117,7 +117,7 @@
         nextParam = "?next=" + encodeURIComponent(rel);
       }
     }
-    window.location.replace(courseRootUrl.href + nextParam);
+    window.location.replace(new URL("index.html", courseRootUrl).href + nextParam);
     return;
   }
 
