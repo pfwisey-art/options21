@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pair Trade Beta-Neutral Sizing & Z-Score Planner | Options21 CFD Course</title>
+<meta name="description" content="Compute dollar-neutral or volatility-matched pair-trade leg quantities, dual-leg ASIC margin, net swap drag and spread cost hurdles.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 6 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 6</a><a href="../strategy-cards/index.html">13 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/beta-hedge-ratio-calculator.html">Beta Hedge Calc</a><a href="../tools/pair-trade-spread-sizer.html" class="active">Pair Trade Sizer</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 6</a> &rsaquo; Pair Trade Spread Sizer</div>
+    <span class="kicker">Level 6 Interactive Tool &middot; Member Access</span>
+    <h1>Pair Trade <em>Sizing &amp; Z-Score Planner</em></h1>
+    <p class="lede">Size both legs of a cointegrated share or index pair using volatility-matched (inverse-ATR) weighting, compute combined ASIC margin, and verify that expected half-life mean reversion clears dual-leg commissions and financing drag.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Pair Legs &amp; Spread Parameters</h3>
+        <div class="field"><label>Gross Pair Notional Budget (A$ — both legs combined)</label><input id="pt-bud" type="number" step="2000" value="30000"></div>
+        <div class="field"><label>Leg A (Long) Price (A$) &amp; Daily ATR (%)</label>
+          <div style="display:flex;gap:8px"><input id="pt-pa" type="number" step="0.5" value="37.0" style="flex:1"><input id="pt-aa" type="number" step="0.1" value="1.4" style="flex:1"></div>
+        </div>
+        <div class="field"><label>Leg B (Short) Price (A$) &amp; Daily ATR (%)</label>
+          <div style="display:flex;gap:8px"><input id="pt-pb" type="number" step="0.5" value="143.0" style="flex:1"><input id="pt-ab" type="number" step="0.1" value="1.3" style="flex:1"></div>
+        </div>
+        <div class="field"><label>Expected Hold (Calendar Days — ~1× Half-Life)</label><input id="pt-days" type="number" step="1" value="12"></div>
+        <div class="field"><label>Expected Relative Spread Convergence (%)</label><input id="pt-conv" type="number" step="0.5" value="4.5"></div>
+        <div class="field"><label>ASIC Leverage Cap (5 for Shares, 20 for Indices)</label><input id="pt-cap" type="number" step="1" value="5"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Volatility-Matched Pair Output</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Leg A (Long) Qty</div><div class="k-val" id="pt-qa">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Leg B (Short) Qty</div><div class="k-val" id="pt-qb">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Combined ASIC Margin</div><div class="k-val" id="pt-im">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Expected Gross Alpha</div><div class="k-val" id="pt-gr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Dual-Leg Total Cost</div><div class="k-val" id="pt-cs">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Net Pair P&amp;L</div><div class="k-val" id="pt-nt">&mdash;</div></div>
+        </div>
+        <div class="callout info" id="pt-note" style="margin-top:16px"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      function g(id){ return Number(document.getElementById(id).value) || 0; }
+      function calc(){
+        var bud=Math.max(2000,g("pt-bud")), pa=Math.max(0.1,g("pt-pa")), aa=Math.max(0.1,g("pt-aa")),
+            pb=Math.max(0.1,g("pt-pb")), ab=Math.max(0.1,g("pt-ab")), days=Math.max(1,g("pt-days")),
+            conv=Math.max(0.1,g("pt-conv")), cap=Math.max(1,g("pt-cap"));
+        // Inverse-ATR weighting
+        var invA = 1 / aa, invB = 1 / ab;
+        var notA = bud * (invA / (invA + invB));
+        var notB = bud * (invB / (invA + invB));
+        var qA = Math.round(notA / pa);
+        var qB = Math.round(notB / pb);
+        var im = bud / cap;
+        var halfNot = bud / 2;
+        var gross = halfNot * (conv / 100);
+        // Share CFD: 0.10% each way per leg (min A$10/ticket) if cap==5, else 0 comm
+        var comm = cap <= 5 ? (Math.max(10, notA*0.001)*2 + Math.max(10, notB*0.001)*2) : 0;
+        var spr = bud * 0.0005;
+        var swap = halfNot * 0.05 * (days / 365); // ~5.0% net dual-leg drag
+        var totalCost = comm + spr + swap;
+        var net = gross - totalCost;
+        var costPct = (totalCost / gross) * 100;
+
+        document.getElementById("pt-qa").textContent = qA + " sh (A$" + Math.round(notA).toLocaleString() + ")";
+        document.getElementById("pt-qb").textContent = qB + " sh (A$" + Math.round(notB).toLocaleString() + ")";
+        document.getElementById("pt-im").textContent = "A$" + Math.round(im).toLocaleString();
+        document.getElementById("pt-gr").textContent = "+A$" + Math.round(gross).toLocaleString();
+        document.getElementById("pt-cs").textContent = "A$" + totalCost.toFixed(0);
+        document.getElementById("pt-nt").textContent = (net >= 0 ? "+A$" : "-A$") + Math.abs(Math.round(net)).toLocaleString();
+        var el = document.getElementById("pt-note");
+        el.className = costPct < 20 ? "callout info" : "callout warn";
+        el.innerHTML = "<strong>Friction Breakdown (" + costPct.toFixed(1) + "% of Gross):</strong> Comm A$" + comm.toFixed(0) + " + Spreads A$" + spr.toFixed(0) + " + " + days + "-day Net Swap A$" + swap.toFixed(1) + ". Enter both legs simultaneously at &plusmn;2.0&sigma; and stop the spread at &plusmn;3.5&sigma;.";
+      }
+      ["pt-bud","pt-pa","pt-aa","pt-pb","pt-ab","pt-days","pt-conv","pt-cap"].forEach(function(id){ document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+    </script>
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

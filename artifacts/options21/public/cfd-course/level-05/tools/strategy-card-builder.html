@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10-Point CFD Strategy Card & Cost-Hurdle Calculator | Options21 CFD Course</title>
+<meta name="description" content="Compute risk-linked CFD contract sizing, full spread/commission/swap friction and the 15% cost-hurdle verdict for all 10 Level 5 setups.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 5 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 5</a><a href="../strategy-cards/index.html">10 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/strategy-card-builder.html" class="active">Strategy Builder</a><a href="../tools/r-multiple-expectancy-sim.html">Expectancy Sim</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 5</a> &rsaquo; Strategy Card &amp; Cost-Hurdle Calculator</div>
+    <span class="kicker">Level 5 Interactive Tool &middot; Member Access</span>
+    <h1>10-Point Strategy Card &amp; <em>Cost-Hurdle Calculator</em></h1>
+    <p class="lede">Select a Level 5 Strategy Card preset or enter your own ticket numbers to compute exact position size, ASIC initial margin, total round-trip cost, and whether the trade clears the mandatory 15% cost hurdle.</p>
+    <div class="preset-row">
+      <button type="button" class="preset-btn active" data-p="xjoOrb">SC-10: ASX 200 ORB</button>
+      <button type="button" class="preset-btn" data-p="xjoPull">SC-01: ASX 200 Pullback (7d)</button>
+      <button type="button" class="preset-btn" data-p="audFade">SC-03: AUD/USD False-Break</button>
+      <button type="button" class="preset-btn" data-p="shareFail">Small-Cap Share Scalp (Fail)</button>
+    </div>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Trade &amp; Cost Inputs</h3>
+        <div class="field"><label>Account Equity (A$)</label><input id="sc-eq" type="number" step="1000" value="50000"></div>
+        <div class="field"><label>Hard Risk per Trade (%)</label><input id="sc-rp" type="number" step="0.1" value="1.0"></div>
+        <div class="field"><label>Entry Price (pts / rate / A$)</label><input id="sc-ent" type="number" step="0.01" value="8242"></div>
+        <div class="field"><label>Stop Distance (pts / pips / A$)</label><input id="sc-stp" type="number" step="0.1" value="27"></div>
+        <div class="field"><label>Target Distance (pts / pips / A$)</label><input id="sc-tgt" type="number" step="0.1" value="50"></div>
+        <div class="field"><label>AUD Value per 1.0 Point Move (per 1 unit)</label><input id="sc-tv" type="number" step="0.1" value="1"></div>
+        <div class="field"><label>Spread (in same price units)</label><input id="sc-spr" type="number" step="0.05" value="1.0"></div>
+        <div class="field"><label>Round-Trip Commission (% of Notional)</label><input id="sc-com" type="number" step="0.02" value="0"></div>
+        <div class="field"><label>Expected Hold (Calendar Days) &amp; Swap (% p.a.)</label>
+          <div style="display:flex;gap:8px"><input id="sc-days" type="number" step="1" value="0" style="flex:1"><input id="sc-swp" type="number" step="0.1" value="6.85" style="flex:1"></div>
+        </div>
+        <div class="field"><label>ASIC Leverage Cap (e.g. 20, 30, 5)</label><input id="sc-cap" type="number" step="1" value="20"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Sizing, Margin &amp; Cost-Hurdle Output</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Position Size</div><div class="k-val" id="o-sz">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Min ASIC Margin</div><div class="k-val" id="o-im">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Gross Target (A$)</div><div class="k-val" id="o-gr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Total Friction (A$)</div><div class="k-val" id="o-fr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Cost % of Target</div><div class="k-val" id="o-cp">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Net Target R</div><div class="k-val" id="o-nr">&mdash;</div></div>
+        </div>
+        <div class="callout info" id="o-verdict" style="margin-top:16px"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var presets = {
+        xjoOrb:   { eq:50000, rp:1.0, ent:8242, stp:27, tgt:50, tv:1, spr:1.0, com:0, days:0, swp:6.85, cap:20 },
+        xjoPull:  { eq:50000, rp:1.0, ent:8180, stp:60, tgt:150, tv:1, spr:1.0, com:0, days:7, swp:6.85, cap:20 },
+        audFade:  { eq:50000, rp:1.0, ent:0.6552, stp:0.0025, tgt:0.0050, tv:152900, spr:0.00008, com:0, days:1, swp:2.2, cap:30 },
+        shareFail:{ eq:50000, rp:1.0, ent:5.00, stp:0.08, tgt:0.07, tv:1, spr:0.02, com:0.20, days:2, swp:6.85, cap:5 }
+      };
+      function g(id){ return Number(document.getElementById(id).value) || 0; }
+      function calc(){
+        var eq=g("sc-eq"), rp=g("sc-rp"), ent=g("sc-ent"), stp=Math.max(1e-6,g("sc-stp")), tgt=Math.max(1e-6,g("sc-tgt")),
+            tv=Math.max(1e-6,g("sc-tv")), spr=g("sc-spr"), com=g("sc-com"), days=g("sc-days"), swp=g("sc-swp"), cap=Math.max(1,g("sc-cap"));
+        var riskAud = eq * (rp / 100);
+        var size = riskAud / (stp * tv);
+        var notional = size * ent * tv;
+        var im = notional / cap;
+        var grossTgt = size * tgt * tv;
+        var sprCost = size * spr * tv;
+        var comCost = notional * (com / 100);
+        var swpCost = notional * (swp / 100) * (days / 365);
+        var totalCost = sprCost + comCost + swpCost;
+        var costPct = (totalCost / grossTgt) * 100;
+        var netR = (grossTgt - totalCost) / riskAud;
+
+        document.getElementById("o-sz").textContent = size >= 10 ? Math.floor(size) + " units" : size.toFixed(2) + " units";
+        document.getElementById("o-im").textContent = "A$" + Math.round(im).toLocaleString();
+        document.getElementById("o-gr").textContent = "A$" + grossTgt.toFixed(0);
+        document.getElementById("o-fr").textContent = "A$" + totalCost.toFixed(2);
+        document.getElementById("o-cp").textContent = costPct.toFixed(1) + "%";
+        document.getElementById("o-nr").textContent = "+" + netR.toFixed(2) + "R";
+        var vEl = document.getElementById("o-verdict");
+        if (costPct < 15) {
+          vEl.className = "callout info";
+          vEl.innerHTML = "<strong>PASS COST HURDLE (" + costPct.toFixed(1) + "% &lt; 15%):</strong> Spread A$" + sprCost.toFixed(2) + " + Comm A$" + comCost.toFixed(2) + " + Swap A$" + swpCost.toFixed(2) + ". Setup economics are clean.";
+        } else {
+          vEl.className = "callout warn";
+          vEl.innerHTML = "<strong>FAIL COST HURDLE (" + costPct.toFixed(1) + "% &ge; 15%):</strong> Friction eats too much of Target 1. Skip this trade, widen the timeframe, or pick a tighter-spread instrument.";
+        }
+      }
+      ["sc-eq","sc-rp","sc-ent","sc-stp","sc-tgt","sc-tv","sc-spr","sc-com","sc-days","sc-swp","sc-cap"].forEach(function(id){
+        document.getElementById(id).addEventListener("input", calc);
+      });
+      document.querySelectorAll(".preset-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          document.querySelectorAll(".preset-btn").forEach(function(b){ b.classList.remove("active"); });
+          btn.classList.add("active");
+          var p = presets[btn.dataset.p];
+          Object.keys(p).forEach(function(k){ document.getElementById("sc-" + k).value = String(p[k]); });
+          calc();
+        });
+      });
+      calc();
+    })();
+    </script>
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

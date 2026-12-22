@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4.4 Indicators, Underlying Volume & Market Profile | Options21 CFD Course</title>
+<meta name="description" content="Avoid indicator redundancy across Trend, Momentum, Volatility and Volume families; read real underlying futures volume and Market Profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 4 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 4</a><a href="topic-cards.html">Topic Cards</a><a href="tools/mtf-confluence-scorecard.html">MTF Scorecard</a><a href="tools/event-calendar-impact-planner.html">Event Planner</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 4</a> &rsaquo; Lesson 4.4</div>
+      <span class="kicker">Level 4 &middot; Lesson 4.4 &middot; 80 min</span>
+      <h1>Indicators, Underlying Volume & Market Profile</h1>
+      <p class="lede">Avoid indicator redundancy across Trend, Momentum, Volatility and Volume families; read real underlying futures volume and Market Profile.</p>
+      <section class="audio-box" aria-label="Lesson 4.4 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 4.4 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-04.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Four groups technical indicators into four non-redundant families and explains why CFD broker volume is proprietary, showing you how to read true underlying futures or exchange volume, VWAP bands, and Market Profile value areas.</p>
+  </details>
+</section>
+      
+      <h2>1. Four Indicator Families (Pick One Per Family, Never Five)</h2>
+      <p>Stacking RSI, Stochastic, CCI and Williams %R on the same chart is <em>multicollinearity</em>&mdash;four oscillators repeating the same momentum math. Choose at most one tool per functional family:</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Family</th><th>Core Tools</th><th>Operational Question Answered</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Trend</strong></td><td>SMA, EMA, DEMA, HMA, MACD, ADX, Ichimoku Cloud</td><td>Is the market trending (ADX &gt; 25) and in which direction?</td></tr>
+            <tr><td><strong>Momentum</strong></td><td>RSI (14), Stochastic, CCI, Williams %R</td><td>Is velocity accelerating, diverging, or stretched in a range?</td></tr>
+            <tr><td><strong>Volatility</strong></td><td>ATR (14), Bollinger Bands, Keltner, Donchian Channels</td><td>How wide must my stop be, and is volatility compressing or expanding?</td></tr>
+            <tr><td><strong>Volume / Flow</strong></td><td>OBV, VWAP, Chaikin Money Flow, Cumulative Delta</td><td>Is real institutional participation confirming the price move?</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h2>2. The CFD Volume Trap &amp; How Pros Solve It</h2>
+      <div class="callout warn">
+        <strong>Critical CFD Microstructure Rule:</strong> Volume displayed on an OTC CFD chart is almost always <strong>broker-proprietary tick volume</strong> (the count of price updates on that broker's feed), not total market volume. For genuine participation reads, pull volume from the <strong>underlying exchange or futures contract</strong>: ASX SPI 200 futures (AP) for ASX 200 CFDs, CME E-mini S&amp;P 500 (ES) for US500, CME 6A futures for AUD/USD, COMEX GC for Gold, and ASX cash tape for Australian share CFDs.
+      </div>
+      <h2>3. VWAP Bands &amp; Market Profile Basics</h2>
+      <ul>
+        <li><strong>Session VWAP &amp; &plusmn;1&sigma;/&plusmn;2&sigma; Bands:</strong> Volume-Weighted Average Price tracks institutional fair value for the day. Institutions defend VWAP pullbacks in trends and fade &plusmn;2&sigma; extensions in balanced days.</li>
+        <li><strong>Market Profile (TPO, Value Area, POC):</strong> Time-Price Opportunity (TPO) distributions identify the <strong>Point of Control (POC)</strong>&mdash;the price with the heaviest activity&mdash;and the <strong>Value Area (VA)</strong> containing ~70% of volume/time. Moves outside VAH/VAL signal initiative trend activity; failed breaks back inside VA often traverse to the opposite VA edge.</li>
+      </ul>
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-03-classical-and-candlestick-patterns.html">&larr; 4.3: Classical Chart Patterns & Candlesticks</a>
+        <a class="btn primary" href="lesson-05-fibonacci-elliott-wyckoff-mtf.html">Next: 4.5 Fibonacci, Elliott, Wyckoff & Multi-Timeframe Alignment &rarr;</a>
+      </nav>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

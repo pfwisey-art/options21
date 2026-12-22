@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.4: Systematic Trend, Mean-Reversion, Breakout &amp; Risk Parity | Options21 CFD Course</title>
+<meta name="description" content="Specify rules-based trend, mean-reversion and breakout systems, and size a multi-asset CFD book with volatility targeting and risk parity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 7</a><a href="strategy-cards/index.html">8 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/friction-stress-tester.html">Friction Stress Test</a><a href="tools/vol-targeting-sizer.html">Vol-Target Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 7</a> &rsaquo; Lesson 7.4</div>
+      <span class="kicker">Level 7 &middot; Lesson 7.4 &middot; 80 min</span>
+      <h1>Systematic Trend, Mean-Reversion, Breakout &amp; Risk Parity</h1>
+      <p class="lede">Specify rules-based trend, mean-reversion and breakout systems, and size a multi-asset CFD book with volatility targeting and risk parity.</p>
+      <section class="audio-box" aria-label="Lesson 7.4 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 7.4 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-04.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Four builds systematic, rules-based strategies. Trend following uses twelve-month momentum, twenty, fifty and two-hundred day moving-average crosses, or Donchian channels. Mean reversion uses RSI, Bollinger Bands or pairs, and breakout systems use opening ranges or N-day breakouts. Volatility targeting scales each position so it contributes a chosen level of risk, and risk parity balances risk across asset-class CFDs rather than dollars.</p>
+  </details>
+</section>
+      
+      <h2>1. Three Families of Rules-Based Systems</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Family</th><th>Common rules</th><th>Typical weakness</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Trend following</strong></td><td>12-month momentum, 20/50/200-day MA crosses, Donchian channel breakouts</td><td>Whipsaws in sideways markets; long flat periods</td></tr>
+          <tr><td><strong>Mean reversion</strong></td><td>RSI extremes, Bollinger Band touches, cointegrated pairs</td><td>Large losses when a range breaks into a trend</td></tr>
+          <tr><td><strong>Breakout systems</strong></td><td>Opening range breakout, N-day high/low breakout</td><td>False breakouts; slippage on fast moves</td></tr>
+        </tbody>
+      </table></div>
+      <p>A rules-based system must define the universe, signal, entry, exit, stop, sizing and cost assumptions precisely enough that two people running it get the same trades.</p>
+      <h2>2. Volatility Targeting</h2>
+      <p><strong>Volatility targeting</strong> scales each position so that its expected volatility matches a target. A market with twice the volatility receives half the exposure.</p>
+      <div class="formula-box">Position exposure = Capital &times; (Target volatility &divide; Instrument volatility) &times; Portfolio weight</div>
+      <h2>3. Risk Parity Across Asset-Class CFDs</h2>
+      <p>A <strong>risk-parity</strong> portfolio allocates so each asset class (equity index, bond, commodity, FX CFDs) contributes roughly equal risk, usually by weighting inversely to volatility. Because CFDs are margined, the book can hold diversified exposure with modest cash&mdash;but leverage must stay within the plan&rsquo;s effective-leverage limit, and each leg carries its own financing.</p>
+      <div class="worked-example callout info"><strong>Illustrative inverse-volatility weights:</strong> annual volatilities of 15% (index), 8% (bond), 20% (gold) and 10% (FX) give inverse-vol scores 6.67, 12.50, 5.00 and 10.00, which normalise to about <strong>19.5%, 36.6%, 14.6% and 29.3%</strong>.</div>
+      <div class="cta"><a class="btn" href="strategy-cards/sc-28-systematic-donchian-ma-trend.html">Open SC-28: Systematic Donchian/MA Trend &rarr;</a> <a class="btn" href="strategy-cards/sc-29-vol-targeted-risk-parity.html">Open SC-29: Volatility-Targeted Risk Parity &rarr;</a> <a class="btn primary" href="tools/vol-targeting-sizer.html">Open the Vol-Target Sizer &rarr;</a></div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-03-event-driven-strategies.html">&larr; 7.3: Event-Driven Strategies &amp; Options Implied Range</a>
+        <a class="btn primary" href="lesson-05-algorithmic-trading-backtesting.html">Next: 7.5 Algorithmic CFDs (MT5/cTrader/REST) &amp; Walk-Forward Testing &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Execution Quality & Asymmetric Slippage Analyser | Options21 CFD Course</title>
+<meta name="description" content="Execution Quality &amp; Asymmetric Slippage Analyser — Level 10 interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 10 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 10</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/broker-20pt-audit-scorecard.html">Broker Audit Scorecard</a><a href="../tools/execution-slippage-analyser.html" class="active">Slippage Analyser</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+<div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 10</a> &rsaquo; Slippage Analyser</div>
+    <span class="kicker">Level 10 Interactive Tool &middot; Member Access</span>
+    <h1>Execution Quality &amp; <em>Asymmetric Slippage Analyser</em></h1>
+    <p class="lede">Paste paired fills (one per line: <span class="mono">side, requested, filled</span>) to measure mean slippage, the balance of price improvements vs adverse fills, rejections and an asymmetry verdict.</p>
+    <div class="preset-row">
+      <button type="button" class="preset-btn active" data-p="fair">Symmetric sample</button>
+      <button type="button" class="preset-btn" data-p="asym">Asymmetric sample</button>
+    </div>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Fill Log &amp; Rejections</h3>
+        <div class="field"><label>Paired fills (side = buy or sell)</label><textarea id="sl-log" rows="12" style="width:100%;font-family:var(--mono);font-size:12.5px"></textarea></div>
+        <div class="field"><label>Orders rejected or requoted</label><input id="sl-rej" type="number" min="0" step="1" value="1"></div>
+        <div class="field"><label>Point value for cost estimate (A$ per point per contract)</label><input id="sl-pv" type="number" step="0.1" value="1"></div>
+        <div class="field"><label>Contracts per order</label><input id="sl-con" type="number" step="1" value="10"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Execution Quality Results</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Fills Analysed</div><div class="k-val" id="sl-n">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Mean Slippage (pts)</div><div class="k-val" id="sl-mean">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Improved / At Price / Adverse</div><div class="k-val" id="sl-split">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Avg Improvement / Avg Adverse</div><div class="k-val" id="sl-avg">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Rejection Rate</div><div class="k-val" id="sl-rejr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Est. Slippage Cost / Order</div><div class="k-val" id="sl-cost">&mdash;</div></div>
+        </div>
+        <canvas id="sl-canvas" width="520" height="200" style="width:100%;background:#0B0E16;border:1px solid var(--border,#2A3045);border-radius:10px"></canvas>
+        <div class="callout info" id="sl-note"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var S = {
+        fair: ["buy, 8200.0, 8199.6","sell, 8210.0, 8210.5","buy, 8195.5, 8195.5","sell, 8205.0, 8204.6","buy, 8190.0, 8190.4","buy, 8188.0, 8187.5","sell, 8199.0, 8199.0","buy, 8201.0, 8200.7","sell, 8203.5, 8203.9","buy, 8197.0, 8197.3","sell, 8208.0, 8207.7","buy, 8192.5, 8192.5"],
+        asym: ["buy, 8200.0, 8200.8","sell, 8210.0, 8209.3","buy, 8195.5, 8195.5","sell, 8205.0, 8204.1","buy, 8190.0, 8191.0","buy, 8188.0, 8188.6","sell, 8199.0, 8199.0","buy, 8201.0, 8201.9","sell, 8203.5, 8202.8","buy, 8197.0, 8197.5","sell, 8208.0, 8207.4","buy, 8192.5, 8193.1"]
+      };
+      var ta = document.getElementById("sl-log");
+      ta.value = S.fair.join("\n");
+      function parse(){
+        var out = [];
+        ta.value.split(/\n/).forEach(function(line){
+          var p = line.split(",").map(function(x){ return x.trim(); });
+          if (p.length < 3) return;
+          var side = p[0].toLowerCase(), req = Number(p[1]), fil = Number(p[2]);
+          if (!isFinite(req) || !isFinite(fil)) return;
+          var slip = side === "sell" ? req - fil : fil - req;
+          out.push(slip);
+        });
+        return out;
+      }
+      function draw(v){
+        var cv = document.getElementById("sl-canvas"), ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        if (!v.length) return;
+        var mx = Math.max.apply(null, v.map(Math.abs)) || 1;
+        var mid = cv.height / 2, bw = (cv.width - 20) / v.length;
+        ctx.strokeStyle = "#6C768C"; ctx.beginPath(); ctx.moveTo(10, mid); ctx.lineTo(cv.width - 10, mid); ctx.stroke();
+        v.forEach(function(s, i){
+          var h = Math.abs(s) / mx * (mid - 15);
+          ctx.fillStyle = s > 1e-9 ? "#EF4444" : s < -1e-9 ? "#22C55E" : "#22D3EE";
+          ctx.fillRect(10 + i * bw + 2, s > 0 ? mid - h : mid, Math.max(2, bw - 4), Math.max(2, h));
+        });
+        ctx.fillStyle = "#9CA6BA"; ctx.font = "11px monospace"; ctx.fillText("adverse (above) · improvement (below)", 12, 14);
+      }
+      function calc(){
+        var v = parse(), n = v.length;
+        var rej = Math.max(0, Number(document.getElementById("sl-rej").value) || 0);
+        var pv = Number(document.getElementById("sl-pv").value) || 0, con = Number(document.getElementById("sl-con").value) || 0;
+        var mean = n ? v.reduce(function(a, b){ return a + b; }, 0) / n : 0;
+        var imp = v.filter(function(s){ return s < -1e-9; }), adv = v.filter(function(s){ return s > 1e-9; }), at = n - imp.length - adv.length;
+        var ai = imp.length ? -imp.reduce(function(a, b){ return a + b; }, 0) / imp.length : 0;
+        var aa = adv.length ? adv.reduce(function(a, b){ return a + b; }, 0) / adv.length : 0;
+        document.getElementById("sl-n").textContent = n;
+        var m = document.getElementById("sl-mean"); m.textContent = (mean >= 0 ? "+" : "−") + Math.abs(mean).toFixed(3); m.className = "k-val " + (mean > 0.05 ? "neg" : "pos");
+        document.getElementById("sl-split").textContent = imp.length + " / " + at + " / " + adv.length;
+        document.getElementById("sl-avg").textContent = ai.toFixed(3) + " / " + aa.toFixed(3);
+        document.getElementById("sl-rejr").textContent = (n + rej) ? (rej / (n + rej) * 100).toFixed(1) + "%" : "—";
+        document.getElementById("sl-cost").textContent = "A$" + (mean * pv * con).toFixed(2);
+        draw(v);
+        var note = document.getElementById("sl-note");
+        var ratio = adv.length ? imp.length / adv.length : (imp.length ? 99 : 1);
+        if (n < 30) var warnN = " Sample under 30 fills: treat the verdict as provisional and keep logging."; else var warnN = "";
+        if (mean > 0.05 && ratio < 0.5) { note.className = "callout warn"; note.innerHTML = "<strong>Asymmetric pattern:</strong> adverse fills dominate and mean slippage is adverse. Raise it with the broker, check the execution policy, and factor the cost into your system." + warnN; }
+        else if (mean > 0.05) { note.className = "callout warn"; note.innerHTML = "<strong>Adverse mean slippage:</strong> costs are higher than quoted; review order types and news-time execution." + warnN; }
+        else { note.className = "callout info"; note.innerHTML = "<strong>Roughly symmetric:</strong> improvements and adverse fills balance and mean slippage is near zero." + warnN; }
+      }
+      document.querySelectorAll(".preset-btn[data-p]").forEach(function(b){ b.addEventListener("click", function(){ document.querySelectorAll(".preset-btn[data-p]").forEach(function(x){ x.classList.remove("active"); }); b.classList.add("active"); ta.value = S[b.dataset.p].join("\n"); document.getElementById("sl-rej").value = b.dataset.p === "asym" ? 4 : 1; calc(); }); });
+      ["sl-log", "sl-rej", "sl-pv", "sl-con"].forEach(function(id){ document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

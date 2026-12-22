@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2.3: Margin Mechanics & ASIC 50% Close-Out Protection | Options21 CFD Course</title>
+<meta name="description" content="Initial vs variation vs maintenance margin, equity-to-margin ratio arithmetic, and ASIC's 50% forced liquidation waterfall.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 2 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 2</a><a href="topic-cards.html">Topic Cards</a><a href="tools/cfd-ticket-cost-calculator.html">Ticket & Cost Calc</a><a href="tools/margin-closeout-simulator.html">Margin Close-Out Sim</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 2</a> &rsaquo; Lesson 03</div>
+    <span class="kicker">Level 2 &middot; Lesson 03 of 8 &middot; 80 min &middot; Member Access</span>
+    <h1>Margin Mechanics & ASIC 50% Close-Out Protection</h1>
+    <p class="lede">Initial vs variation vs maintenance margin, equity-to-margin ratio arithmetic, and ASIC's 50% forced liquidation waterfall.</p>
+    <section class="audio-box" aria-label="Lesson 03 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 03 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-03.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Understand initial margin, variation margin, equity-to-margin ratio, ASIC's mandatory 50% margin close-out liquidation sequence, and retail negative balance protection.</p>
+  </details>
+</section>
+    
+      <h2>1. The Four Margin Equations Every Trader Must Know</h2>
+      <div class="formula-box">
+        Initial Margin = Notional Value &divide; Leverage (capped by ASIC PIO 2020/986)<br>
+        Account Equity = Cash Balance + Unrealised P&amp;L (Variation Margin) &minus; Accrued Financing<br>
+        Free Margin = Account Equity &minus; Total Initial Margin Used<br>
+        Margin Level (%) = (Account Equity &divide; Total Initial Margin Used) &times; 100
+      </div>
+
+      <figure class="diagram">
+  <img src="diagrams/l2-margin-closeout-waterfall.png" alt="Figure 2.2: Margin waterfall on 1,000 CBA CFDs (A$24,000 initial margin) from 100% entry down to ASIC 50% close-out and Negative Balance Protection.">
+  <figcaption>
+    <span>Figure 2.2: Margin waterfall on 1,000 CBA CFDs (A$24,000 initial margin) from 100% entry down to ASIC 50% close-out and Negative Balance Protection.</span>
+    <span><a href="diagrams/l2-margin-closeout-waterfall.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l2-margin-closeout-waterfall.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+      <h2>2. ASIC&rsquo;s 50% Margin Close-Out Rule</h2>
+      <p>Under <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em>, every ASIC-regulated retail CFD issuer must implement a standardised <strong>margin close-out (MCO) protection at 50% of total initial margin</strong>.</p>
+      <ul>
+        <li><strong>Margin Call Warning (~80%&ndash;100%):</strong> Most brokers issue an automated email/app warning when Margin Level drops below 100% or 80%. Do not rely on warnings&mdash;during fast markets, price can gap straight past 80% to 50%.</li>
+        <li><strong>Forced Liquidation Sequence (&le;50%):</strong> Once Account Equity falls to or below 50% of Total Initial Margin Required, the broker&rsquo;s automated risk engine closes one or more open positions (typically starting with the largest unrealised loss, or all positions simultaneously depending on the PDS) until Margin Level rises back above 50%.</li>
+        <li><strong>Negative Balance Protection:</strong> If an extreme weekend or earnings gap pushes your equity below A$0 before the liquidation executes, retail negative balance protection requires the issuer to absorb the deficit and reset your account to A$0.</li>
+      </ul>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-02-contract-size-tick-value.html">&larr; Lesson 02: Contract Size & Tick Value Across Asset Classes</a>
+      <a class="btn primary" href="lesson-04-overnight-financing.html">Lesson 04: Overnight Financing (Swap / Carry) & Triple-Swap Days &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.1 Correlation, Cointegration & Z-Score Mean Reversion | Options21 CFD Course</title>
+<meta name="description" content="Distinguish rolling correlation from cointegration, test spread stationarity (ADF), and size entries around half-life and ±2σ z-scores.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 6 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 6</a><a href="strategy-cards/index.html">13 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/beta-hedge-ratio-calculator.html">Beta Hedge Calc</a><a href="tools/pair-trade-spread-sizer.html">Pair Trade Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 6</a> &rsaquo; Lesson 6.1</div>
+      <span class="kicker">Level 6 &middot; Lesson 6.1 &middot; 75 min</span>
+      <h1>Correlation, Cointegration & Z-Score Mean Reversion</h1>
+      <p class="lede">Distinguish rolling correlation from cointegration, test spread stationarity (ADF), and size entries around half-life and ±2σ z-scores.</p>
+      <section class="audio-box" aria-label="Lesson 6.1 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 6.1 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-01.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson One separates rolling correlation from true cointegration, explains Augmented Dickey-Fuller spread stationarity tests, and shows how half-life and z-score bands govern disciplined pair-trade entries, exits, and hard stops.</p>
+  </details>
+</section>
+      
+      <h2>1. Rolling Correlation vs True Cointegration</h2>
+      <p>Two stocks can show 0.90 rolling correlation while steadily drifting apart forever (making a pair trade bleed out). <strong>Cointegration</strong> is stricter: two price series are cointegrated when a linear combination of them—their spread—is <strong>stationary</strong>, meaning it reliably reverts to a long-run equilibrium mean.</p>
+      <figure class="diagram">
+  <img src="diagrams/l6-cointegration-zscore.png" alt="Figure 6.1: Cointegration & Z-Score Spread Mean Reversion — ±2.0σ Entry, 0.0σ Exit and ±3.5σ Structural Break Stop.">
+  <figcaption>
+    <span>Figure 6.1: Cointegration & Z-Score Spread Mean Reversion — ±2.0σ Entry, 0.0σ Exit and ±3.5σ Structural Break Stop.</span>
+    <span><a href="diagrams/l6-cointegration-zscore.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l6-cointegration-zscore.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <h2>2. ADF Stationarity, Half-Life &amp; Z-Score Rules</h2>
+      <ul>
+        <li><strong>Augmented Dickey-Fuller (ADF) Test:</strong> Require <code>p &lt; 0.05</code> on the log price ratio over a 120&ndash;250 trading-day lookback before approving a pair.</li>
+        <li><strong>Half-Life of Mean Reversion:</strong> Measures how many trading days it takes a spread to close half its distance back to the mean. For CFD pairs—where dual overnight financing costs ~5% p.a.—target a half-life of <strong>5 to 15 trading days</strong>. Half-lives &gt;30 days get eaten alive by swap drag.</li>
+        <li><strong>Z-Score Discipline:</strong> Enter at <strong>&plusmn;2.0&sigma;</strong>, exit both legs simultaneously at <strong>0.0&sigma;</strong>, and hard-stop the entire spread at <strong>&plusmn;3.5&sigma;</strong> (or 2&times; half-life time stop) when cointegration breaks.</li>
+      </ul>
+      <nav class="lesson-nav">
+        <a class="btn" href="index.html">&larr; Level 6 Hub</a>
+        <a class="btn primary" href="lesson-02-equity-sector-country-pairs.html">Next: 6.2 Share, Sector, Country & Risk-On/Risk-Off Pairs &rarr;</a>
+      </nav>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

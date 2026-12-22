@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD Ticket, Financing & Slippage Calculator | Options21 CFD Course</title>
+<meta name="description" content="End-to-end Australian CFD ticket, margin, overnight swap and slippage calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 2 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/cfd-ticket-cost-calculator.html" class="active">Ticket & Cost Calc</a><a href="../tools/margin-closeout-simulator.html">Margin Close-Out Sim</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 2</a> &rsaquo; Ticket &amp; Cost Calculator</div>
+  <span class="kicker">Level 2 Interactive Tool &middot; Member Access</span>
+  <h1>End-to-End CFD Ticket, <em>Financing &amp; Slippage Calculator</em></h1>
+  <p class="lede">Decompose any CFD trade into notional, initial margin, spread, commission, overnight financing, slippage, direct-share comparison, and 10-trade cost drag. Preloaded with the Level 2 <strong>1,000 CBA @ A$120 &rarr; A$122.50 (10 days)</strong> worked example.</p>
+
+  <div class="preset-row">
+    <button type="button" class="preset-btn active" data-p="cba">CBA 1,000 sh (0% slip)</button>
+    <button type="button" class="preset-btn" data-p="cba_slip">CBA 1,000 sh (-0.5% slip)</button>
+    <button type="button" class="preset-btn" data-p="xjo">ASX 200 Cash (5 pts @ $10)</button>
+    <button type="button" class="preset-btn" data-p="aud">AUD/USD (1.0 lot · 7d)</button>
+  </div>
+
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">Ticket Parameters</h3>
+      <div class="field"><label>Direction</label><select id="c-dir"><option value="1">Long (Buy)</option><option value="-1">Short (Sell)</option></select></div>
+      <div class="field"><label>Units / Multiplier</label><input id="c-units" type="number" step="1" value="1000"></div>
+      <div class="field"><label>Entry Price (AUD equiv.)</label><input id="c-entry" type="number" step="0.01" value="120.00"></div>
+      <div class="field"><label>Exit Price (AUD equiv.)</label><input id="c-exit" type="number" step="0.01" value="122.50"></div>
+      <div class="field"><label>ASIC Leverage (e.g. 5, 20, 30)</label><input id="c-lev" type="number" step="1" value="5"></div>
+      <div class="field"><label>Holding Period (Calendar Days)</label><input id="c-days" type="number" step="1" value="10"></div>
+      <div class="field"><label>Spread per Unit (A$)</label><input id="c-spread" type="number" step="0.005" value="0.02"></div>
+      <div class="field"><label>Commission % per Side</label><input id="c-comm" type="number" step="0.01" value="0.10"></div>
+      <div class="field"><label>Overnight Financing Rate (% p.a.)</label><input id="c-fin" type="number" step="0.05" value="6.85"></div>
+      <div class="field"><label>Adverse Slippage per Side (%)</label><input id="c-slip" type="number" step="0.05" value="0.00"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Full P&amp;L Decomposition</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-label">Notional Value</div><div class="k-val" id="o-not">A$120,000</div></div>
+        <div class="kpi"><div class="k-label">Initial Margin</div><div class="k-val" id="o-im">A$24,000</div></div>
+        <div class="kpi"><div class="k-label">Total Friction</div><div class="k-val neg" id="o-fric">-A$487.71</div></div>
+        <div class="kpi"><div class="k-label">Net CFD P&amp;L</div><div class="k-val pos" id="o-net">+A$2,012.29</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cost / P&amp;L Line Item</th><th class="num">Amount (A$)</th><th class="num">% of Gross Move</th></tr></thead>
+          <tbody id="decomp-body"></tbody>
+        </table>
+      </div>
+      <div id="be-note" class="callout info" style="margin-bottom:0"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var presets = {
+      cba:      [1, 1000, 120.00, 122.50, 5, 10, 0.02, 0.10, 6.85, 0.00],
+      cba_slip: [1, 1000, 120.00, 122.50, 5, 10, 0.02, 0.10, 6.85, 0.50],
+      xjo:      [1, 10,   8200.0, 8290.0, 20, 7, 1.20, 0.00, 6.85, 0.05],
+      aud:      [1, 100000, 0.6540, 0.6640, 30, 7, 0.0001, 0.00, 2.80, 0.02]
+    };
+    function fmt(n){ return (n<0?"-A$":"A$") + Math.abs(n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function run(){
+      var dir = +document.getElementById("c-dir").value;
+      var u = +document.getElementById("c-units").value || 0;
+      var en = +document.getElementById("c-entry").value || 0;
+      var ex = +document.getElementById("c-exit").value || 0;
+      var lev = Math.max(1, +document.getElementById("c-lev").value || 1);
+      var days = Math.max(0, +document.getElementById("c-days").value || 0);
+      var sp = +document.getElementById("c-spread").value || 0;
+      var cm = (+document.getElementById("c-comm").value || 0) / 100;
+      var fin = (+document.getElementById("c-fin").value || 0) / 100;
+      var sl = (+document.getElementById("c-slip").value || 0) / 100;
+
+      var notEn = u * en;
+      var notEx = u * ex;
+      var im = notEn / lev;
+      var gross = dir * (ex - en) * u;
+      var spreadCost = sp * u;
+      var commCost = (notEn * cm) + (notEx * cm);
+      var swapCost = notEn * fin * (days / 365);
+      var slipCost = (notEn * sl) + (notEx * sl);
+      var totalFric = spreadCost + commCost + swapCost + slipCost;
+      var net = gross - totalFric;
+      var roe = im ? (net / im) * 100 : 0;
+
+      document.getElementById("o-not").textContent = fmt(notEn);
+      document.getElementById("o-im").textContent = fmt(im);
+      document.getElementById("o-fric").textContent = fmt(-totalFric);
+      var nEl = document.getElementById("o-net");
+      nEl.textContent = (net>=0?"+":"") + fmt(net);
+      nEl.className = "k-val " + (net>=0?"pos":"neg");
+
+      var gAbs = Math.abs(gross) || 1;
+      var rows = [
+        ["Gross Price Move", fmt(gross), "100.0%"],
+        ["Spread Cost", fmt(-spreadCost), ((spreadCost/gAbs)*100).toFixed(1) + "%"],
+        ["Commission (Entry + Exit)", fmt(-commCost), ((commCost/gAbs)*100).toFixed(1) + "%"],
+        ["Overnight Financing (" + days + " nights)", fmt(-swapCost), ((swapCost/gAbs)*100).toFixed(1) + "%"],
+        ["Adverse Slippage (Entry + Exit)", fmt(-slipCost), ((slipCost/gAbs)*100).toFixed(1) + "%"],
+        ["<strong>Net CFD P&amp;L</strong>", "<strong>" + fmt(net) + "</strong>", "<strong>ROE: " + roe.toFixed(2) + "%</strong>"],
+        ["10-Trade Cumulative Cost-Only Drag", fmt(-totalFric * 10), "Pure friction over 10 trades"]
+      ];
+      document.getElementById("decomp-body").innerHTML = rows.map(function(r){
+        return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td class='num'>" + r[2] + "</td></tr>";
+      }).join("");
+
+      // 1:1 gross R:R break-even win rate
+      var R = Math.max(Math.abs(gross), 100);
+      var netWin = R - totalFric;
+      var netLoss = R + totalFric;
+      var beWr = netWin > 0 ? (netLoss / (netWin + netLoss)) * 100 : 100;
+      document.getElementById("be-note").innerHTML =
+        "<strong>Break-Even Win Rate Impact (1:1 Gross R:R):</strong> With " + fmt(totalFric) + " of friction per round-trip on a " + fmt(R) + " gross target/stop, your required win rate to break even rises from <strong>50.0%</strong> to <strong>" + beWr.toFixed(1) + "%</strong>.";
+    }
+    ["c-dir","c-units","c-entry","c-exit","c-lev","c-days","c-spread","c-comm","c-fin","c-slip"].forEach(function(id){
+      document.getElementById(id).addEventListener("input", run);
+    });
+    document.querySelectorAll("[data-p]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        document.querySelectorAll("[data-p]").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+        var p = presets[btn.getAttribute("data-p")];
+        var ids = ["c-dir","c-units","c-entry","c-exit","c-lev","c-days","c-spread","c-comm","c-fin","c-slip"];
+        ids.forEach(function(id, i){ document.getElementById(id).value = p[i]; });
+        run();
+      });
+    });
+    run();
+  })();
+  </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC-29: Volatility-Targeted Risk Parity | Options21 CFD Course</title>
+<meta name="description" content="Allocate a multi-asset CFD book so each asset class contributes similar risk, then scale the whole book to a portfolio volatility target.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 7</a><a href="../strategy-cards/index.html" class="active">8 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/friction-stress-tester.html">Friction Stress Test</a><a href="../tools/vol-targeting-sizer.html">Vol-Target Sizer</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 7</a> &rsaquo; <a href="index.html">Strategy Cards</a> &rsaquo; SC-29</div>
+    <div class="sc-header">
+      <span class="kicker">Options21 10-Point Strategy Card Standard &middot; Level 7 &middot; SC-29</span>
+      <h1 style="margin-bottom:8px">Volatility-Targeted Risk Parity</h1>
+      <p class="lede" style="margin-bottom:0">Allocate a multi-asset CFD book so each asset class contributes similar risk, then scale the whole book to a portfolio volatility target.</p>
+      <div class="sc-meta-row">
+        <span class="sc-pill gold">Systematic &amp; Quant</span>
+        <span class="sc-pill teal">Hold: Rebalanced monthly / quarterly</span>
+        <span class="sc-pill">Reference: Index, bond, gold and FX CFDs</span>
+        <span class="sc-pill">ASIC Cap: 20:1 indices &amp; gold / 10:1 other commodities / 5:1 bond CFDs (s 7(2)(e)) / 30:1 majors</span>
+      </div>
+    </div>
+
+    <div class="sc-grid">
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">01</span><span class="sc-label">Market Context &amp; Setup</span></div><p>Strategic, long-horizon allocation across asset-class CFDs (equity index, bond, gold, FX) seeking diversified risk rather than directional bets.</p></section><section class="sc-card"><div class="sc-card-head"><span class="sc-num">02</span><span class="sc-label">Entry Trigger</span></div><p>Scheduled rebalance (monthly or quarterly) or when realised volatility moves outside a tolerance band.</p></section><section class="sc-card"><div class="sc-card-head"><span class="sc-num">03</span><span class="sc-label">Stop Placement &amp; Hard Risk</span></div><p>Portfolio-level stop or de-risking rule (e.g. cut exposure 50% at −8% from peak); per-leg disaster stops for gap protection.</p></section><section class="sc-card"><div class="sc-card-head"><span class="sc-num">04</span><span class="sc-label">Target Placement</span></div><p>No profit target; the objective is stable risk-adjusted return.</p></section><section class="sc-card"><div class="sc-card-head"><span class="sc-num">05</span><span class="sc-label">Position Sizing</span></div><p>Inverse-volatility weights w_i ∝ 1/σ_i, normalised; then scale total exposure by Target portfolio vol ÷ Estimated portfolio vol.</p></section><section class="sc-card"><div class="sc-card-head"><span class="sc-num">06</span><span class="sc-label">Full Cost Model</span></div><p>Spread and commission at each rebalance, financing on every leg for the full holding period, dividend adjustments on index CFDs.</p></section><section class="sc-card"><div class="sc-card-head"><span class="sc-num">07</span><span class="sc-label">Expected Holding Period &amp; Funding</span></div><p>Months to years; financing drag is the key long-run cost and must be compared with unleveraged alternatives.</p></section><section class="sc-card"><div class="sc-card-head"><span class="sc-num">08</span><span class="sc-label">Scaling Rules</span></div><p>Rebalance back to target weights; reduce gross exposure when correlations spike in a crisis.</p></section><section class="sc-card full"><div class="sc-card-head"><span class="sc-num">09</span><span class="sc-label">Failure Modes &amp; Structural Hazards</span></div><p>Correlations rising to 1 in crises, volatility estimates lagging regime changes, margin requirement changes, and cumulative financing.</p></section>
+    </div>
+
+    <section class="sc-worked">
+      <div class="sc-card-head"><span class="sc-num">10</span><span class="sc-label" style="color:var(--green)">Worked Example &middot; Australian Broker CFD Execution</span></div>
+      <p><strong>Australian Broker Desk Example (illustrative prices and rates; verify current broker costs):</strong></p>
+      <ul><li><strong>Account:</strong> A$200,000 | <strong>Portfolio vol target:</strong> 8%.</li><li><strong>Vols:</strong> index 15%, bond 8%, gold 20%, FX 10% → inverse-vol weights ≈ 19.5%, 36.6%, 14.6%, 29.3%.</li><li><strong>Exposure:</strong> assume diversified portfolio vol ≈ 7% → scale 8/7 ≈ 1.14 → total exposure ≈ A$228,600.</li><li><strong>Legs:</strong> index ≈ A$44,600, bond ≈ A$83,600, gold ≈ A$33,400, FX ≈ A$66,900.</li><li><strong>Costs:</strong> annual financing on A$228,600 at a blended ~5% ≈ A$11,400, plus rebalancing spreads—report net of all costs.</li></ul>
+    </section>
+
+    <nav class="sc-nav">
+      <a class="btn" href="sc-28-systematic-donchian-ma-trend.html">&larr; SC-28 Systematic Donchian/MA Trend</a>
+      <a class="btn" href="index.html">Compare All Cards</a>
+      <a class="btn primary" href="sc-30-multi-pair-stat-arb-basket.html">Next: SC-30 Multi-Pair Stat Arb Basket &rarr;</a>
+    </nav>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

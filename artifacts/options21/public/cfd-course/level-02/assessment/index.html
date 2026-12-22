@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 2 Assessment | Options21 CFD Course</title>
+<meta name="description" content="Level 2 25-question mechanics quiz, exercises, templates and grading rubric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 2 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/cfd-ticket-cost-calculator.html">Ticket & Cost Calc</a><a href="../tools/margin-closeout-simulator.html">Margin Close-Out Sim</a><a href="../assessment/index.html" class="active">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 2</a> &rsaquo; Assessment</div>
+  <span class="kicker">Level 2 Assessment &middot; Member Access</span>
+  <h1>Level 2 <em>Mastery Assessment</em></h1>
+  <p class="lede">Pass the 25-question mechanics quiz (&ge;80% target), build your own spreadsheet CFD trade calculator, and model a 10-trade cost-only drag series.</p>
+
+  <h2>Part 1: 25-Question Interactive Quiz</h2>
+  <div id="l2-quiz-root"></div>
+
+  <h2>Part 2: Practical Exercises &amp; Downloadable Templates</h2>
+  <div class="cards cols-2">
+    <article class="card">
+      <span class="kicker">Exercise 2.1 &middot; Spreadsheet Model</span>
+      <h3>End-to-End CFD Trade Calculator</h3>
+      <p>Build a spreadsheet (Excel/Sheets) computing notional, initial margin, spread, commission (with minimum ticket logic), overnight financing across holding periods (1d, 10d, 30d, 90d), slippage and net P&amp;L.</p>
+      <div class="card-foot"><a href="../downloads/cfd-cost-decomposition-template.csv" download>Download CSV Template &darr;</a></div>
+    </article>
+    <article class="card">
+      <span class="kicker">Exercise 2.2 &middot; Cost-Drag Study</span>
+      <h3>10-Trade Series &amp; Slippage Sensitivity</h3>
+      <p>Model 10 consecutive trades showing pure cost-only drag and calculate how adding &minus;0.5% slippage shifts your break-even win rate.</p>
+      <div class="card-foot"><a href="../downloads/ten-trade-cost-drag-worksheet.md" download>Download Worksheet (.md) &darr;</a></div>
+    </article>
+  </div>
+
+  <h2>Part 3: Level 2 Grading Rubric (100 Points)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th class="num">Weight</th><th>Pass Standard (80%+)</th><th>Distinction Standard (95%+)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>25-Question Quiz</strong></td><td class="num">50 pts</td><td>&ge;20/25 correct; accurate margin, swap and pip-value calculations.</td><td>&ge;24/25 correct with zero errors on ASIC 50% close-out or CBA decomposition.</td></tr>
+        <tr><td><strong>Exercise 2.1 (Calculator)</strong></td><td class="num">25 pts</td><td>All formulas dynamic; accurately reproduces the 1,000 CBA worked example to the cent.</td><td>Includes multi-currency AUD conversion and holding-period breakeven chart.</td></tr>
+        <tr><td><strong>Exercise 2.2 (10-Trade Series)</strong></td><td class="num">25 pts</td><td>Correctly separates gross edge, standard friction and slippage drag with break-even win rate.</td><td>Compares Cash Index CFD vs Share CFD vs Direct Shares over 10-day and 60-day horizons.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <a class="btn" href="../index.html">&larr; Back to Level 2 Hub</a>
+    <a class="btn primary" href="../../level-03/index.html">Advance to Level 3: Markets &amp; Underlyings &rarr;</a>
+  </div>
+  <script>
+    window.addEventListener("DOMContentLoaded", function(){
+      window.initOptions21Quiz("l2-quiz-root", [{"q":"Why does every CFD trade begin in an immediate unrealised loss?","options":["Because overnight swap is charged on entry","Because you open on one side of the bid-offer spread and must close on the opposite side","Because ASIC charges a 0.5% entry tax","Because margin is deducted as a fee"],"answer":1,"rationale":"Longs buy at the Offer and close at the lower Bid; shorts sell at the Bid and close at the higher Offer."},{"q":"When do variable FX CFD spreads typically widen most dramatically?","options":["During the London–New York overlap on quiet days","Around high-impact data releases (RBA, CPI, NFP) and 5:00 pm NY daily rollover","Only on ASX public holidays","Never — ASIC mandates fixed spreads"],"answer":1,"rationale":"Liquidity providers pull quotes around major economic releases and 5pm NY rollover, causing spreads to widen 5x–10x."},{"q":"If AUD/USD trades at 0.6500, what is the AUD value of 1 pip on 1 standard lot (100,000 AUD)?","options":["A$10.00","A$15.38","A$6.50","A$100.00"],"answer":1,"rationale":"1 pip on 100,000 AUD/USD = US$10. Converting to AUD: US$10 ÷ 0.6500 = A$15.38."},{"q":"On an ASX 200 CFD valued at A$25 per index point, what is the gross P&L of a 14-point favourable move on 2 contracts?","options":["A$350","A$700","A$28","A$1,400"],"answer":1,"rationale":"14 points × A$25/pt × 2 contracts = A$700."},{"q":"What is the formula for Account Margin Level (%)?","options":["(Cash Balance ÷ Notional) × 100","(Account Equity ÷ Total Initial Margin Required) × 100","(Free Margin ÷ Used Margin) × 100","(Unrealised P&L ÷ Cash) × 100"],"answer":1,"rationale":"Margin Level % = (Account Equity ÷ Total Initial Margin Required) × 100."},{"q":"At what Margin Level % does ASIC PIO 2020/986 mandate automatic retail margin close-out?","options":["100%","80%","50%","25%"],"answer":2,"rationale":"ASIC's Product Intervention Order mandates standardised close-out protection at 50% of total required initial margin."},{"q":"Which benchmark rate typically anchors overnight financing for AUD-denominated Share and Index CFDs?","options":["SOFR","SONIA","RBA Cash Rate / AONIA","ESTR"],"answer":2,"rationale":"AUD cash CFDs reference the RBA Cash Rate / AONIA on a 365-day year basis."},{"q":"What is the daily overnight financing cost on A$120,000 notional long CBA CFDs at 6.85% p.a. (365-day basis)?","options":["A$22.52 per night","A$68.50 per night","A$8.22 per night","A$225.21 per night"],"answer":0,"rationale":"A$120,000 × 0.0685 ÷ 365 = A$22.52 per night (A$225.21 over 10 nights)."},{"q":"Can a SHORT CFD holder still end up paying overnight financing?","options":["No — shorts always receive positive interest","Yes — if the broker's financing markup exceeds the underlying currency's reference rate","Only on weekends","Only on crypto CFDs"],"answer":1,"rationale":"Short swap = Reference Rate − Broker Markup. When Reference Rate < Markup, the result is negative and shorts pay."},{"q":"On which night does the 3-day (triple) overnight swap normally apply on spot FX CFDs?","options":["Monday","Wednesday","Friday","Sunday"],"answer":1,"rationale":"Because spot FX settles T+2, rolling past 5pm NY Wednesday crosses the weekend and incurs 3 days of swap."},{"q":"Why is placing a A$1,500 ASX Share CFD trade at a broker with a A$10 minimum commission per side inefficient?","options":["ASIC bans trades under A$2,000","A$20 round-trip commission equals 1.33% instant friction before spread or swap","Overnight financing triples","You cannot place stops"],"answer":1,"rationale":"Minimum ticket fees create massive percentage drag on undersized share CFD positions."},{"q":"What hidden fee commonly applies when trading US Share CFDs (e.g. AAPL) from an AUD-denominated CFD account?","options":["UK stamp duty","A currency conversion markup (typically 0.3%–0.5%) on realised USD P&L, swaps and commissions","CHESS settlement fee","ATO withholding surcharge"],"answer":1,"rationale":"Converting non-base currency P&L back to AUD typically incurs a broker FX conversion fee unless held in a USD sub-account."},{"q":"When an ASX stock goes ex-dividend, what happens to a SHORT Share CFD position?","options":["Nothing — dividends only affect longs","The short holder is debited 100% of the gross cash dividend adjustment","The short holder receives franking credits","The position is automatically closed"],"answer":1,"rationale":"Short holders owe the gross dividend adjustment on the ex-dividend date."},{"q":"What happens to your open Share CFD when the underlying company executes a 2-for-1 stock split?","options":["You lose 50% of your account","Your CFD unit count doubles and entry price halves so notional value and P&L remain unchanged","The broker cancels the trade at zero P&L","You receive physical shares"],"answer":1,"rationale":"Corporate action splits adjust quantity and price proportionally to keep economic exposure neutral."},{"q":"Why is a standard stop-loss order NOT a guarantee of your exit price?","options":["Because once triggered, it becomes a market order filled at the next available price — vulnerable to gaps","Because brokers ignore stops under A$10,000","Because ASIC prohibits stops on share CFDs","Because standard stops only work intraday"],"answer":0,"rationale":"If a stock gaps down from A$120 to A$109.50 past a A$116 stop, a regular stop fills at A$109.50."},{"q":"What is the main risk of using a Stop-Limit order instead of a standard Stop order for risk protection?","options":["Higher commission","If price gaps past your limit price, the order remains UNFILLED leaving you exposed to unlimited further loss","It automatically converts to a GSLO","It doubles your margin requirement"],"answer":1,"rationale":"A stop-limit protects fill price at the expense of execution certainty — dangerous for protective stops."},{"q":"What does an OCO (One-Cancels-Other) order do?","options":["Cancels your account after one loss","Links two working orders (e.g. stop-loss and take-profit) so filling one automatically cancels the other","Opens two opposite positions simultaneously","Eliminates overnight financing"],"answer":1,"rationale":"OCO prevents an orphaned take-profit or stop order from accidentally opening a new position after exit."},{"q":"When is paying a Guaranteed Stop-Loss Order (GSLO) premium most economically justified?","options":["On every 5-minute EUR/USD scalp","When holding across high-gap events such as company earnings, central bank surprises or weekends","When trading direct cash shares","Never"],"answer":1,"rationale":"GSLOs eliminate overnight/event gap risk where slippage could otherwise exceed 2x–5x planned risk."},{"q":"In the Level 2 CBA worked example (1,000 CFDs @ A$120 → A$122.50, 10 days, RBA+2.5%), roughly what share of gross profit was consumed by standard spread, commission and financing?","options":["2.4%","9.5%","19.5%","50.0%"],"answer":2,"rationale":"Standard friction totalled A$487.71 out of A$2,500 gross profit = 19.5% cost drag."},{"q":"In the same CBA example, what happened to net profit when −0.5% slippage on entry and exit was added?","options":["It barely changed","Net profit fell from +A$2,012.29 to +A$799.79 (68% of gross consumed by total friction)","It turned into a A$10,000 loss","Swap was refunded"],"answer":1,"rationale":"Entry + exit slippage added A$1,212.50 in friction, slashing net profit by over 60%."},{"q":"On a 1:1 gross reward-to-risk strategy, how does transaction friction affect the required break-even win rate?","options":["It stays at 50%","It decreases below 50%","It rises substantially above 50% (e.g. to 60%–84% under heavy friction/slippage)","Friction has no effect on win rate"],"answer":2,"rationale":"Friction reduces net winners and enlarges net losers, forcing a much higher win rate just to break even."},{"q":"What is 'partial fill' risk on a DMA Share CFD?","options":["Your broker only credits half your profits","A large order exceeds top-of-book ASX liquidity, filling part at your price and leaving the remainder working or filled deeper in the book","You only pay half the spread","Only half your margin is locked"],"answer":1,"rationale":"In thinner small/mid-cap ASX stocks, large orders can exhaust Level 1 depth and suffer partial fills or slippage."},{"q":"On a broker's daily CFD statement, what is the difference between Realised P&L and Unrealised P&L?","options":["Realised P&L is from closed trades; Unrealised P&L is live mark-to-market P&L on open positions","They are identical","Unrealised P&L is excluded from Margin Level %","Realised P&L excludes commissions"],"answer":0,"rationale":"Both affect Account Equity, but only closed trades lock in Realised P&L."},{"q":"If your account has A$24,000 cash and A$24,000 initial margin used on 1,000 CBA CFDs @ A$120, at what CBA price does ASIC 50% close-out trigger (ignoring costs)?","options":["A$114.00","A$108.00","A$96.00","A$60.00"],"answer":1,"rationale":"50% of A$24,000 = A$12,000 equity remaining, meaning a A$12,000 loss = A$12/share drop → A$108.00."},{"q":"Why should you reconcile your broker's daily CFD statement against your own trading log?","options":["To verify fills, exact swap charges, dividend adjustments, FX conversion rates and spot billing or execution errors early","Because ASIC fines traders who don't use Excel","To claim franking credits","To increase leverage to 50:1"],"answer":0,"rationale":"Regular statement reconciliation catches unexpected swap hikes, dividend discrepancies, and slippage drift."}]);
+    });
+  </script>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

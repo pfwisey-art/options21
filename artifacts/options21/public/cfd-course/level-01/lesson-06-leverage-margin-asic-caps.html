@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1.6: Leverage, Margin & ASIC Retail Caps | Options21 CFD Course</title>
+<meta name="description" content="Notional versus capital, symmetric magnification of losses and gains, and ASIC's five retail leverage tiers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 1</a><a href="topic-cards.html">Topic Cards</a><a href="tools/cfd-vs-share-comparator.html">CFD vs Shares</a><a href="tools/asic-leverage-risk-explorer.html">ASIC Caps</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 1: Foundations</a> &rsaquo; Lesson 06</div>
+    <span class="kicker">Level 1 &middot; Lesson 06 of 8 &middot; 70 min &middot; Free Preview</span>
+    <h1>Leverage, Margin & ASIC Retail Caps</h1>
+    <p class="lede">Notional versus capital, symmetric magnification of losses and gains, and ASIC's five retail leverage tiers.</p>
+    <section class="audio-box" aria-label="Lesson 06 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 06 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Leverage lets a small initial margin control a large notional exposure, magnifying both gains and losses equally. Learn all five ASIC retail leverage caps and why minimum margin invites rapid 50% close-out.</p>
+  </details>
+</section>
+    
+      <h2>1. Notional Exposure vs Posted Capital</h2>
+      <p><strong>Notional value</strong> is the full market value of the underlying position you control (e.g., 1,000 CBA CFDs &times; A$120 = A$120,000 notional). <strong>Initial margin</strong> is the deposit your broker sets aside to open that position (at 5:1 leverage, 20% = A$24,000).</p>
+      <p>Because your P&amp;L is calculated on the <em>full notional value</em>, not on your margin deposit, a 1% move in the underlying asset creates an amplified percentage swing on your posted capital:</p>
+      <ul>
+        <li>At <strong>5:1 leverage</strong> (20% margin): a 1% move = <strong>&plusmn;5%</strong> change in posted margin.</li>
+        <li>At <strong>20:1 leverage</strong> (5% margin): a 1% move = <strong>&plusmn;20%</strong> change in posted margin.</li>
+        <li>At <strong>30:1 leverage</strong> (3.33% margin): a 1% move = <strong>&plusmn;30%</strong> change in posted margin.</li>
+      </ul>
+
+      <figure class="diagram">
+  <img src="diagrams/l1-leverage-magnification.png" alt="Figure 1.4: ASIC Retail Leverage Caps (Instrument 2020/986) and how fast minimum margin hits the 50% close-out line.">
+  <figcaption>
+    <span>Figure 1.4: ASIC Retail Leverage Caps (Instrument 2020/986) and how fast minimum margin hits the 50% close-out line.</span>
+    <span><a href="diagrams/l1-leverage-magnification.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l1-leverage-magnification.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+      <h2>2. ASIC Retail Leverage Caps (Instrument 2020/986)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Asset Class</th><th class="num">Max Retail Leverage</th><th class="num">Min Initial Margin</th><th class="num">1% Move Equity Impact</th><th class="num">Move to 50% Close-Out*</th></tr></thead>
+          <tbody>
+            <tr><td>Major Currency Pairs (e.g. AUD/USD, EUR/USD)</td><td class="num">30:1</td><td class="num">3.33%</td><td class="num">&plusmn;30.0%</td><td class="num neg">&minus;1.67%</td></tr>
+            <tr><td>Minor FX, Gold &amp; Major Stock Indices (ASX 200, S&amp;P 500)</td><td class="num">20:1</td><td class="num">5.00%</td><td class="num">&plusmn;20.0%</td><td class="num neg">&minus;2.50%</td></tr>
+            <tr><td>Commodities (ex-Gold) &amp; Minor Stock Indices</td><td class="num">10:1</td><td class="num">10.00%</td><td class="num">&plusmn;10.0%</td><td class="num neg">&minus;5.00%</td></tr>
+            <tr><td>Share CFDs &amp; Other Assets</td><td class="num">5:1</td><td class="num">20.00%</td><td class="num">&plusmn;5.0%</td><td class="num neg">&minus;10.00%</td></tr>
+            <tr><td>Crypto-Asset CFDs</td><td class="num">2:1</td><td class="num">50.00%</td><td class="num">&plusmn;2.0%</td><td class="num neg">&minus;25.00%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--dim)">*Assumes account is funded with only the exact minimum initial margin and ignores spread/financing. In practice, spread and swap shorten the distance to close-out even further.</p>
+
+      <div class="callout warn">
+        <strong>Critical Principle:</strong> Leverage amplifies the cost of being wrong just as violently as the reward of being right&mdash;and because losses are asymmetric (a &minus;50% drawdown requires a +100% return just to break even), operating near maximum permitted leverage is statistically fatal. Professional traders typically run 1:1 to 3:1 effective portfolio leverage regardless of the 30:1 cap.
+      </div>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-05-long-short-and-closing.html">&larr; Lesson 05: Long and Short Positions in Plain English</a>
+      <a class="btn primary" href="lesson-07-key-terminology.html">Lesson 07: Key CFD Terminology Reference &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

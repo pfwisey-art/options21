@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.1: Scalping: Spread, Latency, VWAP &amp; Broker Policies | Options21 CFD Course</title>
+<meta name="description" content="Understand why spread, commission and latency decide whether scalping is viable, how VWAP, order flow and DOM reading are used, and what the broker PDS says about scalping.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 7</a><a href="strategy-cards/index.html">8 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/friction-stress-tester.html">Friction Stress Test</a><a href="tools/vol-targeting-sizer.html">Vol-Target Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 7</a> &rsaquo; Lesson 7.1</div>
+      <span class="kicker">Level 7 &middot; Lesson 7.1 &middot; 75 min</span>
+      <h1>Scalping: Spread, Latency, VWAP &amp; Broker Policies</h1>
+      <p class="lede">Understand why spread, commission and latency decide whether scalping is viable, how VWAP, order flow and DOM reading are used, and what the broker PDS says about scalping.</p>
+      <section class="audio-box" aria-label="Lesson 7.1 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 7.1 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-01.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson One examines scalping: holding periods of seconds to a few minutes and tens to hundreds of trades a day. Because each trade targets only a few points or pips, the spread, commission and latency are the gatekeepers. Use tight-spread FX majors, major index CFDs and large liquid share CFDs, read VWAP, order flow and depth of market for context, and check the broker's product disclosure statement, because some market makers restrict or prohibit scalping.</p>
+  </details>
+</section>
+      
+      <h2>1. What Scalping Demands</h2>
+      <p>Scalping holds positions for <strong>seconds to a few minutes</strong> and can involve <strong>tens to hundreds of trades per day</strong>. Because each trade targets only a few points or pips, the cost of getting in and out is a large fraction of the expected move. That makes the <strong>spread, commission and latency the gatekeepers</strong>: a system with a genuine gross edge can still lose money once every round trip pays the spread and suffers slippage.</p>
+      <figure class="diagram">
+  <img src="diagrams/l7-scalp-vs-swing-vs-position.png" alt="Figure 7.1: Holding Horizon — Scalp vs Swing vs Position, and the dominant cost of each.">
+  <figcaption>
+    <span>Figure 7.1: Holding Horizon — Scalp vs Swing vs Position, and the dominant cost of each.</span>
+    <span><a href="diagrams/l7-scalp-vs-swing-vs-position.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-scalp-vs-swing-vs-position.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <h2>2. Instrument Fit and Microstructure Reading</h2>
+      <ul>
+        <li><strong>Instrument fit:</strong> tight-spread FX majors (EUR/USD, AUD/USD), major index CFDs (ASX 200, S&amp;P 500, Nasdaq 100) and large, liquid share CFDs. Wide-spread or thin markets make scalping structurally unprofitable.</li>
+        <li><strong>VWAP:</strong> session VWAP acts as an intraday fair-value reference; scalpers look for pullbacks to VWAP in a trending session or fades of extensions away from it in a balanced session.</li>
+        <li><strong>Order flow and DOM:</strong> depth-of-market and time-and-sales show resting liquidity and aggressive buying or selling. On OTC CFDs the broker&rsquo;s book is not the whole market, so treat DOM as context, not a signal by itself.</li>
+        <li><strong>Cost hurdle:</strong> compute the round-trip cost in points and require the average winning scalp to be several times larger. Use the <a href="tools/friction-stress-tester.html">Friction Stress Tester</a> to see how the edge changes when spreads double.</li>
+      </ul>
+      <div class="formula-box">Break-even win rate &asymp; (Loss + Cost) &divide; (Win + Loss) &nbsp;&middot;&nbsp; Example: 4-pt target, 4-pt stop, 1-pt cost &rarr; (4 + 1) &divide; 8 = 62.5%</div>
+      <h2>3. Broker Policy on Scalping</h2>
+      <p>Some market-maker brokers <strong>restrict or ban scalping</strong>, impose minimum holding times, or widen spreads for very short holds. Others permit it but apply different execution rules. Always <strong>read the PDS and the platform terms</strong> before designing a scalping system, and forward-test on a demo account with the same broker.</p>
+      <div class="callout warn"><strong>Retail reality:</strong> latency-sensitive scalping competes with professional participants who have faster data and execution. Structured scalping around liquid sessions is feasible; true high-frequency trading is not (see Lesson 7.6).</div>
+      <div class="cta"><a class="btn" href="strategy-cards/sc-24-structured-vwap-scalp.html">Open SC-24: Structured VWAP Scalp &rarr;</a></div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="index.html">&larr; Level 7 Hub</a>
+        <a class="btn primary" href="lesson-02-swing-and-position-systems.html">Next: 7.2 Swing &amp; Position Trading Systems (Carry vs Futures) &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

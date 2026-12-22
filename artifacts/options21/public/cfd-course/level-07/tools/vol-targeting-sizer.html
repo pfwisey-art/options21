@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volatility-Targeted Multi-Asset CFD Position Sizer | Options21 CFD Course</title>
+<meta name="description" content="Volatility-Targeted Multi-Asset CFD Position Sizer — Level 7 interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 7</a><a href="../strategy-cards/index.html">8 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/friction-stress-tester.html">Friction Stress Test</a><a href="../tools/vol-targeting-sizer.html" class="active">Vol-Target Sizer</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 7</a> &rsaquo; Vol-Target Sizer</div>
+    <span class="kicker">Level 7 Interactive Tool &middot; Member Access</span>
+    <h1>Volatility-Targeted Multi-Asset <em>CFD Position Sizer</em></h1>
+    <p class="lede">Allocate a CFD book across four asset classes with <strong>inverse-volatility (risk-parity) weights</strong>, scale the book to a <strong>portfolio volatility target</strong>, and convert each exposure into CFD contracts with ASIC retail margin.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Capital, Targets &amp; Asset Volatilities</h3>
+        <div class="field"><label>Account capital (A$)</label><input id="vt-cap" type="number" step="10000" value="200000"></div>
+        <div class="field"><label>Portfolio volatility target (% p.a.)</label><input id="vt-target" type="number" step="0.5" value="8"></div>
+        <div class="field"><label>Diversification factor (estimated portfolio vol &divide; weighted-average vol)</label><input id="vt-div" type="number" step="0.05" value="0.65"></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Asset CFD</th><th>Annual vol %</th><th>Price</th><th>Contract size</th><th>AUD per quote unit</th><th>ASIC leverage</th></tr></thead>
+          <tbody>
+            <tr><td>S&amp;P 500 index</td><td><input id="vt-v0" type="number" step="0.5" value="15" style="width:70px"></td><td><input id="vt-p0" type="number" value="5900" style="width:80px"></td><td><input id="vt-c0" type="number" value="1" style="width:60px"></td><td><input id="vt-f0" type="number" step="0.01" value="1.54" style="width:60px"></td><td>20:1</td></tr>
+            <tr><td>US 10-yr bond</td><td><input id="vt-v1" type="number" step="0.5" value="8" style="width:70px"></td><td><input id="vt-p1" type="number" value="110" style="width:80px"></td><td><input id="vt-c1" type="number" value="100" style="width:60px"></td><td><input id="vt-f1" type="number" step="0.01" value="1.54" style="width:60px"></td><td>5:1</td></tr>
+            <tr><td>Gold (1 oz)</td><td><input id="vt-v2" type="number" step="0.5" value="20" style="width:70px"></td><td><input id="vt-p2" type="number" value="2650" style="width:80px"></td><td><input id="vt-c2" type="number" value="1" style="width:60px"></td><td><input id="vt-f2" type="number" step="0.01" value="1.54" style="width:60px"></td><td>20:1</td></tr>
+            <tr><td>AUD/USD (units)</td><td><input id="vt-v3" type="number" step="0.5" value="10" style="width:70px"></td><td><input id="vt-p3" type="number" step="0.0001" value="0.65" style="width:80px"></td><td><input id="vt-c3" type="number" value="1000" style="width:60px"></td><td><input id="vt-f3" type="number" step="0.01" value="1.54" style="width:60px"></td><td>30:1</td></tr>
+          </tbody>
+        </table></div>
+        <p style="color:var(--muted);font-size:13px">Contract size = units per CFD contract (e.g. 100 face-value units per bond CFD; 1,000 AUD per mini FX contract). AUD per quote unit converts USD prices to AUD (1 &divide; AUD/USD).</p>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Risk-Parity Allocation &amp; Sizing</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Weighted-Avg Asset Vol</div><div class="k-val" id="vt-wav">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Est. Portfolio Vol (unscaled)</div><div class="k-val" id="vt-pv">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Vol-Target Scale</div><div class="k-val" id="vt-scale">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Total Exposure</div><div class="k-val" id="vt-tot">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Effective Leverage</div><div class="k-val" id="vt-lev">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Total ASIC Margin</div><div class="k-val" id="vt-mar">&mdash;</div></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Asset CFD</th><th>Risk-parity weight</th><th>Exposure (A$)</th><th>Contracts</th><th>ASIC margin (A$)</th></tr></thead>
+          <tbody id="vt-rows"></tbody>
+        </table></div>
+        <div class="callout info" id="vt-note"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var names = ["S&P 500 index", "US 10-yr bond", "Gold", "AUD/USD"];
+      var levs = [20, 5, 20, 30];
+      function g(id){ return Number(document.getElementById(id).value) || 0; }
+      function aud(x){ return "A$" + Math.round(x).toLocaleString("en-AU"); }
+      function calc(){
+        var cap = g("vt-cap"), tgt = g("vt-target"), dv = Math.max(0.05, g("vt-div"));
+        var v = [], inv = [], sum = 0;
+        for (var i = 0; i < 4; i++) { v[i] = Math.max(0.1, g("vt-v" + i)); inv[i] = 1 / v[i]; sum += inv[i]; }
+        var w = inv.map(function(x){ return x / sum; });
+        var wav = 0; for (i = 0; i < 4; i++) wav += w[i] * v[i];
+        var pv = wav * dv;
+        var scale = tgt / pv;
+        var total = 0, margin = 0, rows = "";
+        for (i = 0; i < 4; i++) {
+          var expo = cap * w[i] * scale;
+          var unit = Math.max(1e-9, g("vt-p" + i) * g("vt-c" + i) * g("vt-f" + i));
+          var contracts = Math.floor(expo / unit);
+          var realExpo = contracts * unit;
+          total += realExpo; margin += realExpo / levs[i];
+          rows += "<tr><td>" + names[i] + "</td><td>" + (w[i] * 100).toFixed(1) + "%</td><td>" + aud(realExpo) + "</td><td>" + contracts.toLocaleString("en-AU") + "</td><td>" + aud(realExpo / levs[i]) + "</td></tr>";
+        }
+        document.getElementById("vt-rows").innerHTML = rows;
+        document.getElementById("vt-wav").textContent = wav.toFixed(2) + "%";
+        document.getElementById("vt-pv").textContent = pv.toFixed(2) + "%";
+        document.getElementById("vt-scale").textContent = scale.toFixed(2) + "×";
+        document.getElementById("vt-tot").textContent = aud(total);
+        var lev = cap > 0 ? total / cap : 0;
+        var levEl = document.getElementById("vt-lev");
+        levEl.textContent = lev.toFixed(2) + "×";
+        levEl.className = "k-val " + (lev > 5 ? "neg" : "pos");
+        document.getElementById("vt-mar").textContent = aud(margin);
+        document.getElementById("vt-note").innerHTML = "<strong>Effective leverage " + lev.toFixed(2) + "×:</strong> " + (lev > 5 ? "above the 2–5× range suggested for a sensible retail book—lower the volatility target." : "within the 2–5× range suggested for a sensible retail book.") + " Each leg also carries overnight financing; rebalance when realised volatility moves outside your tolerance band.";
+      }
+      document.querySelectorAll("input").forEach(function(el){ el.addEventListener("input", calc); });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

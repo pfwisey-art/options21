@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corporate Action & Dividend Adjustment Calculator | Options21 CFD Course</title>
+<meta name="description" content="Calculate ASX Share CFD dividend adjustments, franking credit loss, and split/consolidation adjustments.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 3 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/multi-asset-spec-explorer.html">Spec Explorer</a><a href="../tools/corporate-action-dividend-calc.html" class="active">Corp Actions Calc</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 3</a> &rsaquo; Corporate Action &amp; Dividend Calculator</div>
+  <span class="kicker">Level 3 Interactive Tool &middot; Member Access</span>
+  <h1>Corporate Action <em>&amp; Dividend Adjustment Calculator</em></h1>
+  <p class="lede">Compute exact long vs short <strong>ASX cash dividend adjustments</strong> (and forfeited franking credit value), plus <strong>stock split / consolidation</strong> position adjustments on open Share CFDs.</p>
+
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">1. Dividend Adjustment Inputs</h3>
+      <div class="field"><label>Position Direction</label><select id="ca-dir"><option value="1">Long Share CFD</option><option value="-1">Short Share CFD</option></select></div>
+      <div class="field"><label>Share CFD Quantity</label><input id="ca-qty" type="number" step="100" value="1000"></div>
+      <div class="field"><label>Cash Dividend per Share (A$)</label><input id="ca-div" type="number" step="0.05" value="2.25"></div>
+      <div class="field"><label>Franking Percentage (%)</label><input id="ca-frank" type="number" step="10" min="0" max="100" value="100"></div>
+      <div class="field"><label>Broker Pass-Through % (Longs: 100% AU / 85% US)</label><input id="ca-pass" type="number" step="5" min="50" max="100" value="100"></div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Dividend Adjustment Output</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-label">CFD Cash Adjustment</div><div class="k-val" id="ca-out">+A$2,250.00</div></div>
+        <div class="kpi"><div class="k-label">Franking Credit Value</div><div class="k-val neg" id="ca-fr">A$964.29 (Lost)</div></div>
+        <div class="kpi"><div class="k-label">Direct Shareholder Gross</div><div class="k-val pos" id="ca-dir-val">A$3,214.29</div></div>
+      </div>
+      <div id="ca-note" class="callout info"></div>
+
+      <h3 style="margin-top:22px">2. Stock Split / Consolidation Simulator</h3>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
+        <div class="field"><label>Old Entry (A$)</label><input id="sp-oldp" type="number" step="1" value="120"></div>
+        <div class="field"><label>Old Units</label><input id="sp-oldu" type="number" step="10" value="500"></div>
+        <div class="field"><label>Split Ratio (e.g. 2 = 2:1, 0.2 = 1:5)</label><input id="sp-rat" type="number" step="0.1" value="2"></div>
+      </div>
+      <div class="formula-box" id="sp-res" style="margin:8px 0 0">New Position: 1,000 CFDs @ A$60.00 (Notional unchanged: A$60,000.00)</div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function fmt(n){ return (n<0?"-A$":"A$") + Math.abs(n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function upd(){
+      var dir = +document.getElementById("ca-dir").value;
+      var q = +document.getElementById("ca-qty").value || 0;
+      var d = +document.getElementById("ca-div").value || 0;
+      var fr = Math.max(0, Math.min(100, +document.getElementById("ca-frank").value || 0)) / 100;
+      var pass = Math.max(0, Math.min(100, +document.getElementById("ca-pass").value || 100)) / 100;
+
+      var grossCash = q * d;
+      var cfdAdj = dir === 1 ? grossCash * pass : -grossCash;
+      var frankingVal = grossCash * fr * (0.30 / 0.70);
+      var outEl = document.getElementById("ca-out");
+      outEl.textContent = (cfdAdj>=0?"+":"") + fmt(cfdAdj);
+      outEl.className = "k-val " + (cfdAdj>=0?"pos":"neg");
+      document.getElementById("ca-fr").textContent = dir === 1 ? fmt(frankingVal) + " (Forfeited)" : "N/A (Short)";
+      document.getElementById("ca-dir-val").textContent = fmt(grossCash + frankingVal);
+      document.getElementById("ca-note").innerHTML = dir === 1
+        ? "<strong>Long Share CFD:</strong> Credited " + fmt(cfdAdj) + " cash adjustment on ex-div date, offsetting the expected share price drop. However, unlike CHESS ownership, " + fmt(frankingVal) + " of Australian franking credits are not passed through."
+        : "<strong>Short Share CFD:</strong> Debited 100% of the gross cash dividend (" + fmt(cfdAdj) + ") on ex-div date, offsetting the expected ex-dividend share price drop.";
+
+      var op = +document.getElementById("sp-oldp").value || 0;
+      var ou = +document.getElementById("sp-oldu").value || 0;
+      var rat = Math.max(0.01, +document.getElementById("sp-rat").value || 1);
+      var nu = ou * rat;
+      var np = op / rat;
+      document.getElementById("sp-res").textContent =
+        "New Position: " + nu.toLocaleString("en-AU",{maximumFractionDigits:2}) + " CFDs @ A$" + np.toFixed(2) + " (Notional unchanged: " + fmt(op*ou) + ")";
+    }
+    ["ca-dir","ca-qty","ca-div","ca-frank","ca-pass","sp-oldp","sp-oldu","sp-rat"].forEach(function(id){
+      document.getElementById(id).addEventListener("input", upd);
+    });
+    upd();
+  })();
+  </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

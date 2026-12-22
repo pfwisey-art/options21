@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brutal Cost & 2x Spread/Slippage Sharpe Stress Tester | Options21 CFD Course</title>
+<meta name="description" content="Brutal Cost &amp;amp; 2x Spread/Slippage Sharpe Stress Tester — Level 7 interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 7</a><a href="../strategy-cards/index.html">8 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/friction-stress-tester.html" class="active">Friction Stress Test</a><a href="../tools/vol-targeting-sizer.html">Vol-Target Sizer</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 7</a> &rsaquo; Friction Stress Tester</div>
+    <span class="kicker">Level 7 Interactive Tool &middot; Member Access</span>
+    <h1>Brutal Cost &amp; <em>2&times; Spread/Slippage Sharpe Stress Tester</em></h1>
+    <p class="lede">Re-run any CFD system gross, net of historical costs, and under the brutal stress test&mdash;<strong>2&times; historical spread</strong>, <strong>0.5 tick slippage on stops</strong> and <strong>realistic financing</strong>&mdash;to see how much Sharpe survives.</p>
+    <div class="preset-row">
+      <button type="button" class="preset-btn active" data-p="swing">Swing Trend (daily)</button>
+      <button type="button" class="preset-btn" data-p="mr">Mean Reversion (4H)</button>
+      <button type="button" class="preset-btn" data-p="scalp">Structured Scalp (1m)</button>
+    </div>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">System &amp; Cost Inputs</h3>
+        <div class="field"><label>Gross annual return (% of notional traded, before costs)</label><input id="fs-gross" type="number" step="0.5" value="12"></div>
+        <div class="field"><label>Annual volatility of returns (%)</label><input id="fs-vol" type="number" step="0.5" value="10"></div>
+        <div class="field"><label>Round trips per year</label><input id="fs-trades" type="number" step="5" value="60"></div>
+        <div class="field"><label>Historical round-trip spread cost (% of notional)</label><input id="fs-spread" type="number" step="0.005" value="0.02"></div>
+        <div class="field"><label>Commission per round trip (% of notional)</label><input id="fs-comm" type="number" step="0.005" value="0"></div>
+        <div class="field"><label>Stop-exit slippage per round trip (% of notional, historical)</label><input id="fs-slip" type="number" step="0.005" value="0.01"></div>
+        <div class="field"><label>Extra 0.5-tick stop slippage for stress test (% of notional)</label><input id="fs-half" type="number" step="0.005" value="0.005"></div>
+        <div class="field"><label>Annual financing drag (% of notional)</label><input id="fs-fin" type="number" step="0.1" value="1.2"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Gross, Net &amp; Stressed Results</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Gross Sharpe</div><div class="k-val" id="fs-gs">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Net Annual Return</div><div class="k-val" id="fs-nr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Net Sharpe</div><div class="k-val" id="fs-ns">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Stressed Annual Return</div><div class="k-val" id="fs-sr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Stressed Sharpe</div><div class="k-val" id="fs-ss">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Sharpe Retained (stress)</div><div class="k-val" id="fs-ret">&mdash;</div></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Scenario</th><th>Annual cost drag</th><th>Net return</th><th>Sharpe</th></tr></thead>
+          <tbody id="fs-rows"></tbody>
+        </table></div>
+        <div class="callout info" id="fs-verdict"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var presets = {
+        swing: {gross:12, vol:10, trades:60, spread:0.02, comm:0, slip:0.01, half:0.005, fin:1.2},
+        mr: {gross:14, vol:11, trades:180, spread:0.03, comm:0.01, slip:0.01, half:0.005, fin:0.6},
+        scalp: {gross:20, vol:12, trades:1500, spread:0.012, comm:0.004, slip:0.003, half:0.002, fin:0}
+      };
+      var ids = ["gross","vol","trades","spread","comm","slip","half","fin"];
+      function g(k){ return Number(document.getElementById("fs-" + k).value) || 0; }
+      function pct(x){ return (x >= 0 ? "" : "−") + Math.abs(x).toFixed(2) + "%"; }
+      function calc(){
+        var gross=g("gross"), vol=Math.max(0.01,g("vol")), n=g("trades"), sp=g("spread"), cm=g("comm"), sl=g("slip"), hf=g("half"), fin=g("fin");
+        var histCost = n * (sp + cm + sl) + fin;
+        var stressCost = n * (2 * sp + cm + sl + hf) + fin;
+        var gs = gross / vol, nr = gross - histCost, sr = gross - stressCost, ns = nr / vol, ss = sr / vol;
+        document.getElementById("fs-gs").textContent = gs.toFixed(2);
+        document.getElementById("fs-nr").textContent = pct(nr);
+        document.getElementById("fs-ns").textContent = ns.toFixed(2);
+        document.getElementById("fs-sr").textContent = pct(sr);
+        document.getElementById("fs-ss").textContent = ss.toFixed(2);
+        document.getElementById("fs-ret").textContent = gs > 0 ? Math.round(ss / gs * 100) + "%" : "n/a";
+        document.getElementById("fs-rows").innerHTML =
+          "<tr><td>Gross (no costs)</td><td>0.00%</td><td>" + pct(gross) + "</td><td>" + gs.toFixed(2) + "</td></tr>" +
+          "<tr><td>Net of historical costs</td><td>" + pct(histCost) + "</td><td>" + pct(nr) + "</td><td>" + ns.toFixed(2) + "</td></tr>" +
+          "<tr><td>2× friction stress</td><td>" + pct(stressCost) + "</td><td>" + pct(sr) + "</td><td>" + ss.toFixed(2) + "</td></tr>";
+        var v = document.getElementById("fs-verdict");
+        if (ss >= 0.5) { v.className = "callout good"; v.innerHTML = "<strong>SURVIVES:</strong> stressed Sharpe " + ss.toFixed(2) + " stays at or above 0.50. Proceed to demo forward-testing."; }
+        else if (ss > 0) { v.className = "callout info"; v.innerHTML = "<strong>MARGINAL:</strong> stressed Sharpe " + ss.toFixed(2) + " is positive but below 0.50. Reduce turnover, improve execution or tighten costs before trusting it."; }
+        else { v.className = "callout warn"; v.innerHTML = "<strong>FAILS:</strong> stressed Sharpe " + ss.toFixed(2) + " is zero or negative. The edge does not survive realistic retail frictions."; }
+      }
+      ids.forEach(function(k){ document.getElementById("fs-" + k).addEventListener("input", calc); });
+      document.querySelectorAll(".preset-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          document.querySelectorAll(".preset-btn").forEach(function(b){ b.classList.remove("active"); });
+          btn.classList.add("active");
+          var p = presets[btn.dataset.p];
+          ids.forEach(function(k){ document.getElementById("fs-" + k).value = String(p[k]); });
+          calc();
+        });
+      });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

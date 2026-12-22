@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC-20: Commodity Producer Hedge (Short WTI vs Energy Stock) | Options21 CFD Course</title>
+<meta name="description" content="Short a WTI or Brent Crude Oil CFD against an Australian energy producer share holding (e.g. Woodside Energy WDS.AX) to isolate operational/dividend alpha from raw oil-price swings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 6 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 6</a><a href="../strategy-cards/index.html" class="active">13 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/beta-hedge-ratio-calculator.html">Beta Hedge Calc</a><a href="../tools/pair-trade-spread-sizer.html">Pair Trade Sizer</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 6</a> &rsaquo; <a href="index.html">Strategy Cards</a> &rsaquo; SC-20</div>
+    <div class="sc-header">
+      <span class="kicker">Options21 10-Point Strategy Card Standard &middot; Level 6 &middot; SC-20</span>
+      <h1 style="margin-bottom:8px">Commodity Producer Hedge (Short WTI vs Energy Stock)</h1>
+      <p class="lede" style="margin-bottom:0">Short a WTI or Brent Crude Oil CFD against an Australian energy producer share holding (e.g. Woodside Energy WDS.AX) to isolate operational/dividend alpha from raw oil-price swings.</p>
+      <div class="sc-meta-row">
+        <span class="sc-pill gold">Hedging & Alpha Isolation</span>
+        <span class="sc-pill teal">Hold: 2 to 6 weeks</span>
+        <span class="sc-pill">Reference: WTI Crude Oil CFD & WDS.AX / STO.AX</span>
+        <span class="sc-pill">ASIC Cap: 10:1 / 5:1</span>
+      </div>
+    </div>
+
+    <div class="sc-grid">
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">01</span><span class="sc-label">Market Context &amp; Setup</span></div><p>Investor holds ASX energy producer shares for dividend/valuation upside but fears an OPEC+ supply hike or global demand dip crashing crude oil.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">02</span><span class="sc-label">Entry Trigger</span></div><p>WTI fails at Weekly resistance or OPEC+ headline signals production increases while producer shares remain held in the portfolio.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">03</span><span class="sc-label">Stop Placement &amp; Hard Risk</span></div><p>Lift the WTI short if crude breaks decisively above Weekly supply (avoid uncapped oil squeeze losses).</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">04</span><span class="sc-label">Target Placement</span></div><p>Hold through the oil-price correction window and close WTI short once crude stabilises at major demand.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">05</span><span class="sc-label">Position Sizing</span></div><p>Empirical beta-to-oil hedge ratio (typically 0.6–0.8 of equity notional): against A$50,000 WDS.AX, short ~A$35,000 WTI notional (≈ 300 barrels @ US$76 / 0.654 AUD). ASIC 10:1 margin ≈ A$3,500.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">06</span><span class="sc-label">Full Cost Model</span></div><p>WTI CFD spread (~US$0.03–US$0.05/bbl), A$0 commission, plus monthly futures rollover / curve carry (backwardation hurts short WTI; contango helps short WTI!).</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">07</span><span class="sc-label">Expected Holding Period &amp; Funding</span></div><p>2–6 week hold. In contango, a short WTI CFD earns positive roll yield; in steep backwardation, short WTI pays negative roll carry—check the NYMEX forward curve before sizing.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">08</span><span class="sc-label">Scaling Rules</span></div><p>Rebalance monthly at WTI futures rollover or scale down to 50% hedge if oil drops 10%+.</p></section>
+      <section class="sc-card full"><div class="sc-card-head"><span class="sc-num">09</span><span class="sc-label">Failure Modes &amp; Structural Hazards</span></div><p>Basis risk (Woodside has LNG/gas exposure and operational/ESG risk, not 100% WTI correlation), geopolitical Middle East spike gapping oil +8% overnight, and backwardation roll bleed.</p></section>
+    </div>
+
+    <section class="sc-worked">
+      <div class="sc-card-head"><span class="sc-num">10</span><span class="sc-label" style="color:var(--green)">Worked Example &middot; Australian Broker CFD Execution</span></div>
+      <p><strong>Australian Broker Desk Example (Short 300 bbl WTI CFD vs A$50k WDS.AX · 10:1 Cap · AUD/USD 0.654):</strong></p>
+      <ul>
+        <li><strong>Hedge:</strong> Short 300 bbl WTI @ US$76.00 (Notional US$22,800 = A$34,862; 10:1 margin A$3,486).</li>
+        <li><strong>Outcome (21 days):</strong> WTI falls 10% to US$68.40 (+US$2,280 = <strong>+A$3,486 gross</strong>), offsetting ~−A$3,600 dip on WDS.AX.</li>
+        <li><strong>Costs:</strong> Spread A$18 + 21d net carry/roll A$45 = <strong>A$63</strong>. <strong>Net Hedge Gain = +A$3,423.</strong></li>
+      </ul>
+    </section>
+
+    <nav class="sc-nav">
+      <a class="btn" href="sc-19-concentrated-position-hedge.html">&larr; SC-19: Concentrated-Position Hedge</a>
+      <a class="btn" href="index.html">Compare All Cards</a>
+      <a class="btn primary" href="sc-21-calendar-spread-wti.html">Next: SC-21 Calendar / Inter-Month Spread (Front vs Back WTI) &rarr;</a>
+    </nav>
+  
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

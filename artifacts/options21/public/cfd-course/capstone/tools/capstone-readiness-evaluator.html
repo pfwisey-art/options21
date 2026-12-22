@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone 60-Trade Journal & Rubric Self-Evaluator | Options21 CFD Course</title>
+<meta name="description" content="Capstone 60-Trade Journal &amp; Rubric Self-Evaluator — Capstone interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Capstone navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Capstone</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/capstone-readiness-evaluator.html" class="active">Readiness Evaluator</a><a href="../tools/oral-defence-question-bank.html">Oral Defence Simulator</a><a href="../reading-list.html">Reading List</a><a href="../sources.html">Sources</a><a href="../assessment/index.html">Final Exam</a>
+  </nav>
+</header>
+<main class="wide">
+<div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Capstone</a> &rsaquo; Readiness Evaluator</div>
+    <span class="kicker">Capstone Interactive Tool &middot; Member Access</span>
+    <h1>Capstone 60-Trade Journal &amp; <em>Rubric Self-Evaluator</em></h1>
+    <p class="lede">Paste your demo journal to check Part 1 requirements (12 weeks, 60+ trades, 3+ asset classes, 5+ Level 5 setups), compute R statistics, cost drag and P&amp;L attribution by setup, then self-score against the capstone rubric.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Journal &amp; Costs</h3>
+        <div class="field"><label>Journal CSV: Trade, Week, Instrument, Asset class, Setup, Direction, R-multiple, Plan followed</label><textarea id="cr-log" rows="14" style="width:100%;font-family:var(--mono);font-size:11.5px"></textarea></div>
+        <div class="field"><label>Risk per trade (A$ per 1 R)</label><input id="cr-risk" type="number" step="10" value="250"></div>
+        <div class="field"><label>Total costs: spread + commission + financing + slippage (A$)</label><input id="cr-cost" type="number" step="10" value="1450"></div>
+        <div class="field"><label>Weeks of demo trading completed</label><input id="cr-weeks" type="number" step="1" value="12"></div>
+        <h3>Rubric Self-Score (0&ndash;4 each)</h3>
+        <div class="field"><label>Part 2: overlay policy &amp; 12-month simulation</label><input id="cr-p2" type="number" min="0" max="4" step="1" value="3"></div>
+        <div class="field"><label>Part 3: oral defence preparation</label><input id="cr-p3" type="number" min="0" max="4" step="1" value="3"></div>
+        <div class="field"><label>Compliance awareness (Australian module)</label><input id="cr-cp" type="number" min="0" max="4" step="1" value="3"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Readiness Results</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Trades</div><div class="k-val" id="cr-n">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Asset Classes / Setups</div><div class="k-val" id="cr-br">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Win Rate</div><div class="k-val" id="cr-wr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Expectancy (R)</div><div class="k-val" id="cr-ex">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Total R / Gross A$</div><div class="k-val" id="cr-tot">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Net A$ After Costs</div><div class="k-val" id="cr-net">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Max Drawdown (R)</div><div class="k-val" id="cr-dd">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Plan Adherence</div><div class="k-val" id="cr-adh">&mdash;</div></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Requirement / criterion</th><th>Result</th><th>Status</th></tr></thead>
+          <tbody id="cr-req"></tbody>
+        </table></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Setup</th><th>Trades</th><th>Win rate</th><th>Total R</th><th>Avg R</th></tr></thead>
+          <tbody id="cr-setup"></tbody>
+        </table></div>
+        <div class="callout info" id="cr-note"></div>
+      </div>
+    </div>
+    <div class="cta"><a class="btn" href="../downloads/capstone-60-trade-journal.csv" download>Download Journal Template (.csv)</a> <a class="btn" href="../downloads/capstone-pnl-attribution-template.csv" download>P&amp;L Attribution Template (.csv)</a></div>
+    <script>
+    (function(){
+      var SAMPLE = "Trade,Week,Instrument,Asset class,Setup,Direction,R-multiple,Plan followed (Y/N)\n1,1,ASX 200,Index,SC-01 Trend pullback,Short,1.8,Y\n2,1,BHP,Share,SC-02 Breakout,Long,-1.0,Y\n3,1,AUD/USD,FX,SC-03 Range fade,Long,2.2,Y\n4,1,Gold,Commodity,SC-04 Event drift,Short,-1.0,Y\n5,1,US 500,Index,SC-05 Reversal,Long,0.6,Y\n6,2,CBA,Share,SC-01 Trend pullback,Long,1.4,Y\n7,2,ASX 200,Index,SC-02 Breakout,Short,-1.0,Y\n8,2,BHP,Share,SC-03 Range fade,Long,2.6,N\n9,2,AUD/USD,FX,SC-04 Event drift,Long,-0.5,Y\n10,2,Gold,Commodity,SC-05 Reversal,Short,1.1,Y\n11,3,US 500,Index,SC-01 Trend pullback,Long,1.8,Y\n12,3,CBA,Share,SC-02 Breakout,Long,-1.0,Y\n13,3,ASX 200,Index,SC-03 Range fade,Short,2.2,Y\n14,3,BHP,Share,SC-04 Event drift,Long,-1.0,Y\n15,3,AUD/USD,FX,SC-05 Reversal,Long,0.6,Y\n16,4,Gold,Commodity,SC-01 Trend pullback,Short,1.4,Y\n17,4,US 500,Index,SC-02 Breakout,Long,-1.0,Y\n18,4,CBA,Share,SC-03 Range fade,Long,2.6,Y\n19,4,ASX 200,Index,SC-04 Event drift,Short,-0.5,Y\n20,4,BHP,Share,SC-05 Reversal,Long,1.1,N\n21,5,AUD/USD,FX,SC-01 Trend pullback,Long,1.8,Y\n22,5,Gold,Commodity,SC-02 Breakout,Short,-1.0,Y\n23,5,US 500,Index,SC-03 Range fade,Long,2.2,Y\n24,5,CBA,Share,SC-04 Event drift,Long,-1.0,Y\n25,5,ASX 200,Index,SC-05 Reversal,Short,0.6,Y\n26,6,BHP,Share,SC-01 Trend pullback,Long,1.4,Y\n27,6,AUD/USD,FX,SC-02 Breakout,Long,-1.0,Y\n28,6,Gold,Commodity,SC-03 Range fade,Short,2.6,Y\n29,6,US 500,Index,SC-04 Event drift,Long,-0.5,Y\n30,6,CBA,Share,SC-05 Reversal,Long,1.1,Y\n31,7,ASX 200,Index,SC-01 Trend pullback,Short,1.8,Y\n32,7,BHP,Share,SC-02 Breakout,Long,-1.0,Y\n33,7,AUD/USD,FX,SC-03 Range fade,Long,2.2,Y\n34,7,Gold,Commodity,SC-04 Event drift,Short,-1.0,N\n35,7,US 500,Index,SC-05 Reversal,Long,0.6,Y\n36,8,CBA,Share,SC-01 Trend pullback,Long,1.4,Y\n37,8,ASX 200,Index,SC-02 Breakout,Short,-1.0,Y\n38,8,BHP,Share,SC-03 Range fade,Long,2.6,Y\n39,8,AUD/USD,FX,SC-04 Event drift,Long,-0.5,Y\n40,8,Gold,Commodity,SC-05 Reversal,Short,1.1,Y\n41,9,US 500,Index,SC-01 Trend pullback,Long,1.8,Y\n42,9,CBA,Share,SC-02 Breakout,Long,-1.0,Y\n43,9,ASX 200,Index,SC-03 Range fade,Short,2.2,Y\n44,9,BHP,Share,SC-04 Event drift,Long,-1.0,Y\n45,9,AUD/USD,FX,SC-05 Reversal,Long,0.6,Y\n46,10,Gold,Commodity,SC-01 Trend pullback,Short,1.4,Y\n47,10,US 500,Index,SC-02 Breakout,Long,-1.0,Y\n48,10,CBA,Share,SC-03 Range fade,Long,2.6,Y\n49,10,ASX 200,Index,SC-04 Event drift,Short,-0.5,N\n50,10,BHP,Share,SC-05 Reversal,Long,1.1,Y\n51,11,AUD/USD,FX,SC-01 Trend pullback,Long,1.8,Y\n52,11,Gold,Commodity,SC-02 Breakout,Short,-1.0,Y\n53,11,US 500,Index,SC-03 Range fade,Long,2.2,Y\n54,11,CBA,Share,SC-04 Event drift,Long,-1.0,Y\n55,11,ASX 200,Index,SC-05 Reversal,Short,0.6,Y\n56,12,BHP,Share,SC-01 Trend pullback,Long,1.4,N\n57,12,AUD/USD,FX,SC-02 Breakout,Long,-1.0,Y\n58,12,Gold,Commodity,SC-03 Range fade,Short,2.6,Y\n59,12,US 500,Index,SC-04 Event drift,Long,-0.5,Y\n60,12,CBA,Share,SC-05 Reversal,Long,1.1,Y\n61,13,ASX 200,Index,SC-01 Trend pullback,Short,1.8,Y\n62,13,BHP,Share,SC-02 Breakout,Long,-1.0,Y";
+      var ta = document.getElementById("cr-log"); ta.value = SAMPLE;
+      function num(id){ return Number(document.getElementById(id).value) || 0; }
+      function aud(x){ return (x < 0 ? "−A$" : "A$") + Math.abs(Math.round(x)).toLocaleString("en-AU"); }
+      function calc(){
+        var rows = [];
+        ta.value.split(/\n/).slice(1).forEach(function(l){
+          var p = l.split(","); if (p.length < 8) return;
+          var r = Number(p[6]); if (!isFinite(r)) return;
+          rows.push({ wk: Number(p[1]), inst: p[2].trim(), cls: p[3].trim(), setup: p[4].trim(), dir: p[5].trim(), r: r, ok: p[7].trim().toUpperCase() === "Y" });
+        });
+        var n = rows.length, risk = num("cr-risk"), cost = Math.abs(num("cr-cost")), weeks = num("cr-weeks");
+        var classes = {}, setups = {};
+        rows.forEach(function(x){ classes[x.cls] = 1; if (!setups[x.setup]) setups[x.setup] = []; setups[x.setup].push(x); });
+        var wins = rows.filter(function(x){ return x.r > 0; }).length;
+        var totR = rows.reduce(function(a, x){ return a + x.r; }, 0);
+        var adh = n ? rows.filter(function(x){ return x.ok; }).length / n * 100 : 0;
+        var eq = 0, peak = 0, dd = 0;
+        rows.forEach(function(x){ eq += x.r; peak = Math.max(peak, eq); dd = Math.max(dd, peak - eq); });
+        var gross = totR * risk, net = gross - cost;
+        document.getElementById("cr-n").textContent = n;
+        document.getElementById("cr-br").textContent = Object.keys(classes).length + " / " + Object.keys(setups).length;
+        document.getElementById("cr-wr").textContent = (n ? wins / n * 100 : 0).toFixed(1) + "%";
+        document.getElementById("cr-ex").textContent = (n ? totR / n : 0).toFixed(2) + " R";
+        document.getElementById("cr-tot").textContent = totR.toFixed(1) + " R / " + aud(gross);
+        var ne = document.getElementById("cr-net"); ne.textContent = aud(net); ne.className = "k-val " + (net < 0 ? "neg" : "pos");
+        document.getElementById("cr-dd").textContent = dd.toFixed(1) + " R";
+        document.getElementById("cr-adh").textContent = adh.toFixed(1) + "%";
+        var reqs = [
+          ["12 weeks completed", weeks + " weeks", weeks >= 12],
+          ["Minimum 60 trades", n + " trades", n >= 60],
+          ["At least 3 asset classes", Object.keys(classes).length + " classes", Object.keys(classes).length >= 3],
+          ["At least 5 Level 5 setups", Object.keys(setups).length + " setups", Object.keys(setups).length >= 5],
+          ["Plan adherence ≥ 90%", adh.toFixed(1) + "%", adh >= 90],
+          ["Part 2 overlay project (self-score ≥ 3/4)", num("cr-p2") + "/4", num("cr-p2") >= 3],
+          ["Part 3 oral defence (self-score ≥ 3/4)", num("cr-p3") + "/4", num("cr-p3") >= 3],
+          ["Compliance awareness (self-score ≥ 3/4)", num("cr-cp") + "/4", num("cr-cp") >= 3]
+        ];
+        document.getElementById("cr-req").innerHTML = reqs.map(function(q){ return "<tr><td>" + q[0] + "</td><td>" + q[1] + "</td><td style='color:" + (q[2] ? "var(--green)" : "var(--gold-bright)") + ";font-weight:600'>" + (q[2] ? "✓ Met" : "△ Not yet") + "</td></tr>"; }).join("");
+        document.getElementById("cr-setup").innerHTML = Object.keys(setups).sort().map(function(k){ var a = setups[k], w = a.filter(function(x){ return x.r > 0; }).length, t = a.reduce(function(s, x){ return s + x.r; }, 0); return "<tr><td>" + k + "</td><td>" + a.length + "</td><td>" + (w / a.length * 100).toFixed(0) + "%</td><td>" + t.toFixed(1) + "</td><td>" + (t / a.length).toFixed(2) + "</td></tr>"; }).join("");
+        var met = reqs.filter(function(q){ return q[2]; }).length;
+        var note = document.getElementById("cr-note");
+        note.className = met === reqs.length ? "callout info" : "callout warn";
+        note.innerHTML = "<strong>" + met + " of " + reqs.length + " readiness checks met.</strong> Cost drag: " + aud(cost) + " (" + (gross !== 0 ? (cost / Math.abs(gross) * 100).toFixed(1) : "0") + "% of gross P&amp;L). Self-evaluation only — assessors grade the submitted journal, attribution, policy and defence against the rubric.";
+      }
+      ["cr-log", "cr-risk", "cr-cost", "cr-weeks", "cr-p2", "cr-p3", "cr-cp"].forEach(function(id){ document.getElementById(id).addEventListener("input", calc); });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

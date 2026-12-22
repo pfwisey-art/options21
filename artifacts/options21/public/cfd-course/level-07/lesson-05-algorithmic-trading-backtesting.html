@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.5: Algorithmic CFDs (MT5/cTrader/REST) &amp; Walk-Forward Testing | Options21 CFD Course</title>
+<meta name="description" content="Automate CFD strategies through MT4/MT5, cTrader or broker APIs, and validate them with walk-forward and out-of-sample testing that models CFD-specific frictions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 7</a><a href="strategy-cards/index.html">8 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/friction-stress-tester.html">Friction Stress Test</a><a href="tools/vol-targeting-sizer.html">Vol-Target Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 7</a> &rsaquo; Lesson 7.5</div>
+      <span class="kicker">Level 7 &middot; Lesson 7.5 &middot; 85 min</span>
+      <h1>Algorithmic CFDs (MT5/cTrader/REST) &amp; Walk-Forward Testing</h1>
+      <p class="lede">Automate CFD strategies through MT4/MT5, cTrader or broker APIs, and validate them with walk-forward and out-of-sample testing that models CFD-specific frictions.</p>
+      <section class="audio-box" aria-label="Lesson 7.5 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 7.5 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-05.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Five covers algorithmic trading with CFDs through MetaTrader four and five expert advisors, cTrader automation, and broker REST or FIX connections where offered. CFD backtests have specific pitfalls: variable spreads, slippage, swap changes, broker rejections and weekend gaps. Use walk-forward testing, out-of-sample validation and parameter sensitivity checks. The live-versus-backtest gap is the most common failure mode, so always forward-test on demo before committing capital.</p>
+  </details>
+</section>
+      
+      <h2>1. Automation Routes for CFD Traders</h2>
+      <ul>
+        <li><strong>MT4/MT5 Expert Advisors:</strong> strategies written in MQL and run inside the terminal or on a VPS.</li>
+        <li><strong>cTrader automation:</strong> cBots and indicators written in C#.</li>
+        <li><strong>Broker REST and FIX APIs:</strong> offered by some brokers for custom execution, data and risk systems.</li>
+      </ul>
+      <p>Automation removes hesitation but also removes judgement: a bug, a data outage or an unexpected broker response can repeat the same mistake on every trade. Build hard limits (maximum daily loss, maximum orders per hour, kill switch) into the code.</p>
+      <h2>2. Backtesting Pitfalls Specific to CFDs</h2>
+      <ul>
+        <li><strong>Variable spreads:</strong> spreads widen at rollover, at session opens and around news.</li>
+        <li><strong>Slippage:</strong> stops and market orders fill away from the trigger, especially on gaps.</li>
+        <li><strong>Swap changes:</strong> financing rates change with benchmark rates and broker markups.</li>
+        <li><strong>Broker rejections:</strong> orders can be rejected or requoted; backtests assume every order fills.</li>
+        <li><strong>Weekend gap handling:</strong> Friday close to Monday open can jump past stops.</li>
+      </ul>
+      <h2>3. Walk-Forward, Out-of-Sample and Sensitivity</h2>
+      <figure class="diagram">
+  <img src="diagrams/l7-walk-forward-validation.png" alt="Figure 7.2: Walk-Forward Validation — rolling in-sample optimisation and out-of-sample testing.">
+  <figcaption>
+    <span>Figure 7.2: Walk-Forward Validation — rolling in-sample optimisation and out-of-sample testing.</span>
+    <span><a href="diagrams/l7-walk-forward-validation.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-walk-forward-validation.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <p><strong>Walk-forward testing</strong> optimises parameters on an in-sample window, then applies them unchanged to the following unseen window, rolling forward through history. <strong>Out-of-sample validation</strong> reserves a final block of data that is never used for design. <strong>Parameter sensitivity</strong> checks that nearby parameter values also work; a single sharp peak is a warning of curve-fitting.</p>
+      <h2>4. The Live-vs-Backtest Gap</h2>
+      <figure class="diagram">
+  <img src="diagrams/l7-live-vs-backtest-gap.png" alt="Figure 7.3: The Live-vs-Backtest Gap and where it comes from.">
+  <figcaption>
+    <span>Figure 7.3: The Live-vs-Backtest Gap and where it comes from.</span>
+    <span><a href="diagrams/l7-live-vs-backtest-gap.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-live-vs-backtest-gap.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <p>The <strong>live-vs-backtest gap</strong> is the most common failure mode. Close it by modelling every friction in the backtest, using the <a href="downloads/backtest-audit-checklist.md" download>Backtest Audit Checklist</a>, and forward-testing on demo for a meaningful sample before going live at small size.</p>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-04-systematic-rules-based-models.html">&larr; 7.4: Systematic Trend, Mean-Reversion, Breakout &amp; Risk Parity</a>
+        <a class="btn primary" href="lesson-06-stat-arb-carry-hft-reality.html">Next: 7.6 Stat Arb, Carry Baskets, HFT Reality &amp; The 2x Friction Stress Test &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

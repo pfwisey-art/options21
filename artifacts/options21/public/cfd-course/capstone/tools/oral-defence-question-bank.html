@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>30-Minute Oral Defence Randomised Question Simulator | Options21 CFD Course</title>
+<meta name="description" content="30-Minute Oral Defence Randomised Question Simulator — Capstone interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Capstone navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Capstone</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/capstone-readiness-evaluator.html">Readiness Evaluator</a><a href="../tools/oral-defence-question-bank.html" class="active">Oral Defence Simulator</a><a href="../reading-list.html">Reading List</a><a href="../sources.html">Sources</a><a href="../assessment/index.html">Final Exam</a>
+  </nav>
+</header>
+<main class="wide">
+<div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Capstone</a> &rsaquo; Oral Defence Simulator</div>
+    <span class="kicker">Capstone Interactive Tool &middot; Member Access</span>
+    <h1>30-Minute Oral Defence <em>Randomised Question Simulator</em></h1>
+    <p class="lede">Draw one random question each from <strong>technical, risk and compliance</strong> content, then select the three trades you will defend: one profitable, one losing and one that violated your plan. A 30-minute timer keeps practice realistic.</p>
+    <div class="cta" style="margin-bottom:16px"><button type="button" class="btn primary" id="od-draw">Draw New Defence Set</button> <button type="button" class="btn" id="od-timer">Start 30:00 Timer</button> <button type="button" class="btn" id="od-reset">Reset Timer</button> <span class="mono" id="od-clock" style="font-size:22px;color:var(--gold-bright);margin-left:8px">30:00</span></div>
+    <div class="cards" id="od-cards"></div>
+    <div class="panel">
+      <h3 style="margin-top:0">Trade Defences</h3>
+      <div class="tool-grid">
+        <div>
+          <div class="field"><label>Profitable trade to defend</label><input id="od-t1" type="text" placeholder="e.g. Trade 14 · ASX 200 SC-01 trend pullback · +1.8 R"></div>
+          <div class="field"><label>Losing trade to defend</label><input id="od-t2" type="text" placeholder="e.g. Trade 22 · US 500 short · −1.0 R, stopped per plan"></div>
+          <div class="field"><label>Plan-violation trade to defend</label><input id="od-t3" type="text" placeholder="e.g. Trade 33 · moved stop, −1.6 R"></div>
+        </div>
+        <div>
+          <p style="color:var(--muted)">For each trade, cover: setup and context, entry trigger, stop and risk, costs, outcome in R, whether the plan was followed, and what you learned. For the violation, explain the cause and your corrective action.</p>
+          <div class="callout info"><strong>Suggested timing:</strong> questions 12 min · profitable trade 5 min · losing trade 5 min · plan violation 5 min · close 3 min.</div>
+        </div>
+      </div>
+    </div>
+    <details class="transcript"><summary>Show the full question bank</summary>
+      <div id="od-bank"></div>
+    </details>
+    <div class="cta"><a class="btn" href="../downloads/capstone-oral-defence-prep.md" download>Download Oral Defence Prep (.md)</a></div>
+    <script>
+    (function(){
+      var BANK = {"Technical": ["Explain the difference between a cash index CFD and a futures-based index CFD, including expiry and pricing.", "How would you distinguish a trend pullback setup from a range fade, and what invalidates each?", "Describe how overnight financing affects a multi-week swing trade held long vs short.", "How do you use ATR to place a volatility stop and size a position?", "What does retail sentiment showing 80% of clients long suggest, and how would you use it?", "Explain the role of the ASX opening and closing auctions for share CFD pricing.", "How would you confirm a breakout and avoid false breaks around news?", "What is beta-weighting and how do you use it to size an index hedge?"], "Risk": ["Walk through how you set risk per trade and portfolio heat limits in your trading plan.", "Explain the ASIC 50% margin close-out rule with a numeric example.", "What is effective leverage and what range do you consider sensible for a retail book?", "Describe your drawdown circuit breakers and the rebuild process after one is hit.", "Why is the gain needed to recover from a drawdown asymmetric? Illustrate with a 50% drawdown.", "When is a guaranteed stop worth its premium?", "How do gap risk and slippage affect the realised loss compared with the planned stop?", "Explain fractional Kelly and why retail traders should stay well below full Kelly."], "Compliance": ["List the four retail protections in ASIC's CFD product intervention order (Instrument 2020/986).", "State the ASIC retail leverage caps by underlying asset class.", "What are the seven RG 227 disclosure benchmarks?", "Explain the difference between general advice and personal advice under RG 244.", "What does INFO 269 say about discussing financial products online?", "How does ATO TR 2005/15 generally treat CFD gains and losses for a typical retail trader?", "What SMSF requirements apply when using derivatives such as CFDs?", "What records would you preserve if you had a margin close-out dispute, and what is the AFCA path?"]};
+      var cats = ["Technical", "Risk", "Compliance"];
+      var cols = { Technical: "var(--teal, #22D3EE)", Risk: "var(--gold-bright, #FBBF24)", Compliance: "var(--green, #22C55E)" };
+      function draw(){
+        document.getElementById("od-cards").innerHTML = cats.map(function(c){
+          var q = BANK[c][Math.floor(Math.random() * BANK[c].length)];
+          return '<article class="card"><span class="kicker" style="color:' + cols[c] + '">' + c + ' Question</span><h4>' + q + '</h4><p>Answer with definitions, a numeric or worked example, and how it applies to your own record.</p></article>';
+        }).join("");
+      }
+      document.getElementById("od-bank").innerHTML = cats.map(function(c){ return "<h4>" + c + "</h4><ol>" + BANK[c].map(function(q){ return "<li>" + q + "</li>"; }).join("") + "</ol>"; }).join("");
+      document.getElementById("od-draw").addEventListener("click", draw);
+      var left = 1800, h = null;
+      function show(){ var m = Math.floor(left / 60), s = left % 60; document.getElementById("od-clock").textContent = (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s; }
+      document.getElementById("od-timer").addEventListener("click", function(){ if (h) return; h = setInterval(function(){ if (left > 0) { left--; show(); } if (left === 0) { clearInterval(h); h = null; document.getElementById("od-clock").textContent = "Time"; } }, 1000); });
+      document.getElementById("od-reset").addEventListener("click", function(){ if (h) { clearInterval(h); h = null; } left = 1800; show(); });
+      draw(); show();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

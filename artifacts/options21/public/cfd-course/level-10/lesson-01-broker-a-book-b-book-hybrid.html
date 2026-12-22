@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.1: Broker Business Models: A-Book, B-Book & Hybrid Routing | Options21 CFD Course</title>
+<meta name="description" content="Compare the market-maker (principal), DMA (agency) and hybrid broker models, understand A-book vs B-book routing and who gets routed where, and see how good brokers manage the conflict of interest.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 10 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 10</a><a href="topic-cards.html">Topic Cards</a><a href="tools/broker-20pt-audit-scorecard.html">Broker Audit Scorecard</a><a href="tools/execution-slippage-analyser.html">Slippage Analyser</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 10</a> &rsaquo; 10.1</div>
+      <span class="kicker">Level 10 &middot; 10.1 &middot; 75 min</span>
+      <h1>Broker Business Models: A-Book, B-Book &amp; Hybrid Routing</h1>
+      <p class="lede">Compare the market-maker (principal), DMA (agency) and hybrid broker models, understand A-book vs B-book routing and who gets routed where, and see how good brokers manage the conflict of interest.</p>
+      <section class="audio-box" aria-label="10.1 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">10.1 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-01.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson One covers the CFD broker business model. In the market maker, or principal, model, the broker is the counterparty to every client trade, so client losses can become broker gains. In the D M A, or agency, model, the broker routes an equivalent order into the underlying market or to liquidity providers and mirrors the client position, earning from spread mark-ups, commissions and financing. In the hybrid model, the broker internalises retail flow and hedges the net exposure above its risk limits. A-book and B-book routing describe who is hedged and who is internalised, and routing can depend on client profile, trade size and instrument liquidity. Good brokers manage the conflict of interest with clear execution policies, fair pricing, symmetric slippage and disclosure.</p>
+  </details>
+</section>
+      
+      <h2>1. Three Broker Business Models</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Model</th><th>Who is the counterparty?</th><th>How the broker earns</th><th>Main risk to the client</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Market maker (principal) / B-book</strong></td><td>The broker itself is counterparty to every trade</td><td>Spread, financing, and net client losses</td><td>Structural conflict of interest: client losses are broker gains</td></tr>
+          <tr><td><strong>DMA (agency) / A-book</strong></td><td>The broker routes an equivalent order into the underlying market or to liquidity providers and mirrors the client position</td><td>Spread mark-up, commission, financing margin</td><td>Execution depends on liquidity providers; hedge costs can widen pricing</td></tr>
+          <tr><td><strong>Hybrid</strong></td><td>Internalises retail flow, hedges the net</td><td>Mix of the two</td><td>Routing decisions are opaque unless disclosed</td></tr>
+        </tbody>
+      </table></div>
+      <p>Most retail CFD brokers operate some form of <strong>hybrid</strong> model. The label matters less than the broker&rsquo;s behaviour: pricing, slippage symmetry, rejections and disclosure.</p>
+      <figure class="diagram">
+  <img src="diagrams/l10-a-book-b-book-flow.png" alt="CFD Broker Models: A-Book, B-Book & Hybrid Routing">
+  <figcaption>
+    <span>CFD Broker Models: A-Book, B-Book & Hybrid Routing</span>
+    <span><a href="diagrams/l10-a-book-b-book-flow.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l10-a-book-b-book-flow.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <h2>2. A-Book vs B-Book Routing</h2>
+      <ul>
+        <li><strong>B-book (internalised):</strong> the trade stays on the broker&rsquo;s book. Small, short-lived retail trades are often internalised because aggregate retail flow tends to offset.</li>
+        <li><strong>A-book (hedged):</strong> the broker offsets the exposure externally. Large trades, correlated client positions or clients whose flow is consistently profitable are more likely to be hedged.</li>
+        <li><strong>Why it matters:</strong> routing changes the broker&rsquo;s incentive on any single trade, but it should not change the price or fairness the client receives. Execution policies should describe how orders are executed and any conflicts.</li>
+      </ul>
+      <div class="callout info"><strong>Disclosure:</strong> Read the PDS, FSG and execution policy for statements about hedging, conflicts of interest and how prices are formed. A broker that is vague about execution deserves closer scrutiny.</div>
+      <h2>3. The Conflict of Interest and How Good Brokers Manage It</h2>
+      <ul>
+        <li>Publish an <strong>order execution policy</strong> covering venues, pricing sources, slippage and rejections.</li>
+        <li>Apply <strong>symmetric slippage</strong>: price improvements are passed on as often as adverse moves.</li>
+        <li>Separate dealing and risk functions from marketing incentives; avoid paying staff on client losses.</li>
+        <li>Apply the ASIC retail protections consistently: leverage caps, 50% margin close-out, negative balance protection and no inducements.</li>
+        <li>Keep <strong>client money</strong> in accordance with the Australian client money rules and reconcile it.</li>
+      </ul>
+      <div class="worked-example callout info"><strong>Worked example (illustrative):</strong> A client buys 1,000 BHP share CFDs at A$45.10. On a B-book, the broker holds the opposite exposure; if BHP falls to A$44.10 the client loses A$1,000 and the broker gains it (before costs). On an A-book, the broker hedges by buying 1,000 BHP shares or an equivalent hedge, and earns the spread/commission regardless of direction.</div>
+      <div class="cta"><a class="btn primary" href="tools/broker-20pt-audit-scorecard.html">Open the 20-Point Broker Audit Scorecard &rarr;</a></div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="index.html">&larr; Level 10 Hub</a>
+        <a class="btn primary" href="lesson-02-choosing-and-auditing-a-broker.html">Next: 10.2 Choosing a Broker: ASIC Client Money, PDS/TMD &amp; Financials &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

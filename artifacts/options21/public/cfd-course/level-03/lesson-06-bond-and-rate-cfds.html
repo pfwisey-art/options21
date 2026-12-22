@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3.6: Bond & Rate CFDs: Price-Yield & Duration | Options21 CFD Course</title>
+<meta name="description" content="Inverse price-yield mechanics, modified duration sensitivity, and expressing central bank rate views via sovereign bond CFDs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 3 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 3</a><a href="topic-cards.html">Topic Cards</a><a href="tools/multi-asset-spec-explorer.html">Spec Explorer</a><a href="tools/corporate-action-dividend-calc.html">Corp Actions Calc</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 3</a> &rsaquo; Lesson 06</div>
+    <span class="kicker">Level 3 &middot; Lesson 06 of 8 &middot; 65 min &middot; Member Access</span>
+    <h1>Bond & Rate CFDs: Price-Yield & Duration</h1>
+    <p class="lede">Inverse price-yield mechanics, modified duration sensitivity, and expressing central bank rate views via sovereign bond CFDs.</p>
+    <section class="audio-box" aria-label="Lesson 06 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 06 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Learn how US 10-year Treasury, German Bund and UK Gilt CFDs track underlying sovereign bond futures, why price moves inversely to yield, and how modified duration quantifies rate-shock risk.</p>
+  </details>
+</section>
+    
+      <h2>1. The Inverse Price&ndash;Yield Rule</h2>
+      <p>Sovereign <strong>Bond CFDs</strong>&mdash;such as the <strong>US 10-Year Treasury Note (ZN)</strong>, <strong>German 10-Year Bund (FGBL)</strong>, and <strong>UK Long Gilt</strong>&mdash;track underlying exchange-traded bond futures under ASIC&rsquo;s <strong>5:1 retail leverage cap</strong> (20% minimum initial margin). Bond CFDs are not listed in section 7(2)(a)&ndash;(d) of Instrument 2020/986, so the 5:1 cap for other underlyings in section 7(2)(e) applies. Because a bond&rsquo;s coupon is fixed, its market price moves <strong>inversely to market interest yields</strong>:</p>
+      <ul>
+        <li><strong>Going LONG a Bond CFD</strong> profits when yields <em>fall</em> (dovish central bank surprises, recession fears, flight-to-safety risk-off).</li>
+        <li><strong>Going SHORT a Bond CFD</strong> profits when yields <em>rise</em> (hot inflation / CPI prints, hawkish rate hikes, fiscal supply concerns).</li>
+      </ul>
+
+      <figure class="diagram">
+  <img src="diagrams/l3-bond-price-yield-duration.png" alt="Figure 3.4: Inverse Bond Price-Yield curve and Modified Duration sensitivity on a US 10Y Treasury CFD.">
+  <figcaption>
+    <span>Figure 3.4: Inverse Bond Price-Yield curve and Modified Duration sensitivity on a US 10Y Treasury CFD.</span>
+    <span><a href="diagrams/l3-bond-price-yield-duration.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l3-bond-price-yield-duration.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+      <h2>2. Modified Duration &amp; Curve Trades</h2>
+      <div class="formula-box">Approximate Bond CFD Price Change (%) &approx; &minus;Modified Duration &times; Yield Change (%)</div>
+      <p>A US 10Y Treasury future with a modified duration of ~7.5 years rises approximately <strong>+3.75%</strong> if 10-year yields fall by 50 basis points (&minus;0.50%). At 5:1 leverage, that 50 bps shift equals a <strong>&plusmn;18.75% swing on initial margin</strong>. Macro traders also combine bond CFDs of different maturities (e.g. long 2Y / short 10Y) to trade <em>yield-curve steepening or flattening</em>.</p>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-05-share-and-etf-cfds.html">&larr; Lesson 05: Share & ETF CFDs: Global Equities, Borrow & Events</a>
+      <a class="btn primary" href="lesson-07-crypto-cfds-australia.html">Lesson 07: Crypto CFDs & The Australian Regulatory Reality &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

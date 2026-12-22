@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Australian CFD Tax Year Revenue P&L & Financing Estimator (TR 2005/15) | Options21 CFD Course</title>
+<meta name="description" content="Australian CFD Tax Year Revenue P&amp;L &amp; Financing Estimator (TR 2005/15) — Australian Module interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Australian Module navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">AU Module</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/au-cfd-tax-year-calculator.html" class="active">Tax Year Estimator</a><a href="../tools/au-compliance-scope-checker.html">Compliance Scope Checker</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+<div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">AU Module</a> &rsaquo; Tax Year Estimator</div>
+    <span class="kicker">AU Module Interactive Tool &middot; Member Access</span>
+    <h1>Australian CFD Tax Year <em>Revenue P&amp;L &amp; Financing Estimator</em> (TR 2005/15)</h1>
+    <p class="lede">Paste a CFD ledger for one income year and estimate the <strong>net revenue-account result</strong>: realised gains and losses on trades closed by 30 June, dividend adjustments, financing and commissions. Positions still open at 30 June are listed separately and excluded. <strong>General information only &mdash; not tax advice.</strong></p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Ledger &amp; Income Year</h3>
+        <div class="field"><label>Income year ending 30 June</label><input id="tx-year" type="number" step="1" value="2027"></div>
+        <div class="field"><label>Ledger CSV: #, Class, Instrument, Direction, Open date, Close date, Gross P&amp;L, Dividend adj., Financing, Commission</label><textarea id="tx-ledger" rows="16" style="width:100%;font-family:var(--mono);font-size:11.5px"></textarea></div>
+        <div class="field"><label>Other deductible CFD costs (A$, e.g. data, platform)</label><input id="tx-other" type="number" step="10" value="300"></div>
+        <div class="field"><label>FX conversion gains (+) / losses (&minus;) on foreign-currency CFDs (A$)</label><input id="tx-fx" type="number" step="10" value="-85"></div>
+        <button type="button" class="btn" id="tx-reset">Reload model trader (10 share, 10 FX, 5 index)</button>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Estimated Revenue-Account Result</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Realised Gross P&amp;L</div><div class="k-val" id="tx-gross">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Dividend Adjustments</div><div class="k-val" id="tx-div">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Financing (net)</div><div class="k-val" id="tx-fin">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Commissions + Other Costs</div><div class="k-val" id="tx-cost">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">FX Conversion</div><div class="k-val" id="tx-fxo">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Net Revenue Result</div><div class="k-val" id="tx-net">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Closed in Year / Open at 30 June</div><div class="k-val" id="tx-count">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Trades by Class</div><div class="k-val" id="tx-class">&mdash;</div></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Class</th><th>Closed trades</th><th>Gross P&amp;L</th><th>Dividends</th><th>Financing</th><th>Commission</th><th>Net</th></tr></thead>
+          <tbody id="tx-rows"></tbody>
+        </table></div>
+        <div class="callout info" id="tx-note"></div>
+      </div>
+    </div>
+    <div class="cta"><a class="btn" href="../downloads/au-cfd-tax-ledger-template.csv" download>Download Tax Ledger Template (.csv)</a></div>
+    <script>
+    (function(){
+      var SAMPLE = "#,Class,Instrument,Direction,Open date,Close date,Gross price P&L A$,Dividend adjustment A$,Financing A$,Commission A$\n1,Share,BHP,Long,2026-07-03,2026-07-17,1240,180,-62,-20\n2,Share,CBA,Short,2026-07-08,2026-07-22,-860,-95,-48,-20\n3,Share,CSL,Long,2026-07-15,2026-08-05,1510,0,-110,-20\n4,Share,WES,Long,2026-08-01,2026-08-12,420,0,-38,-20\n5,Share,NAB,Short,2026-08-10,2026-09-02,980,0,-84,-20\n6,Share,FMG,Long,2026-09-01,2026-09-04,-530,0,-12,-20\n7,Share,TLS,Long,2026-09-15,2026-10-06,310,140,-44,-20\n8,Share,RIO,Short,2026-10-01,2026-10-20,-720,0,-70,-20\n9,Share,WOW,Long,2026-11-02,2026-11-19,640,0,-55,-20\n10,Share,MQG,Long,2026-12-01,2027-01-14,900,0,-160,-20\n11,FX,AUD/USD,Long,2026-07-06,2026-07-09,380,0,6,0\n12,FX,EUR/USD,Short,2026-07-20,2026-07-28,-450,0,-14,0\n13,FX,AUD/USD,Short,2026-08-03,2026-08-07,520,0,-9,0\n14,FX,GBP/USD,Long,2026-08-17,2026-08-21,260,0,-11,0\n15,FX,USD/JPY,Long,2026-09-07,2026-09-18,-610,0,22,0\n16,FX,AUD/JPY,Long,2026-09-21,2026-10-02,740,0,18,0\n17,FX,EUR/USD,Long,2026-10-12,2026-10-16,-330,0,-8,0\n18,FX,AUD/USD,Long,2026-11-09,2026-11-13,410,0,5,0\n19,FX,NZD/USD,Short,2026-12-01,2026-12-10,290,0,-6,0\n20,FX,GBP/USD,Short,2026-12-14,2027-01-08,-380,0,-19,0\n21,Index,ASX 200,Long,2026-07-13,2026-07-31,1120,0,-96,0\n22,Index,US 500,Short,2026-08-24,2026-08-28,-640,0,-22,0\n23,Index,ASX 200,Short,2026-09-28,2026-10-09,870,0,-70,0\n24,Index,Germany 40,Long,2026-11-16,2026-11-27,560,0,-58,0\n25,Index,ASX 200,Long,2026-12-07,2027-01-15,-490,0,-140,0";
+      var ta = document.getElementById("tx-ledger");
+      ta.value = SAMPLE;
+      function aud(x){ return (x < 0 ? "−A$" : "A$") + Math.abs(Math.round(x)).toLocaleString("en-AU"); }
+      function calc(){
+        var yr = Number(document.getElementById("tx-year").value) || 2027;
+        var end = new Date(Date.UTC(yr, 5, 30)), start = new Date(Date.UTC(yr - 1, 6, 1));
+        var lines = ta.value.split(/\n/).slice(1);
+        var by = {}, closed = 0, open = 0, outside = 0, g = 0, d = 0, f = 0, c = 0;
+        lines.forEach(function(l){
+          var p = l.split(","); if (p.length < 10) return;
+          var cls = p[1].trim(), cd = new Date(p[5].trim() + "T00:00:00Z");
+          var gross = Number(p[6]) || 0, dv = Number(p[7]) || 0, fin = Number(p[8]) || 0, com = Number(p[9]) || 0;
+          if (isNaN(cd.getTime())) return;
+          if (cd > end) { open++; return; }
+          if (cd < start) { outside++; return; }
+          closed++;
+          if (!by[cls]) by[cls] = { n: 0, g: 0, d: 0, f: 0, c: 0 };
+          by[cls].n++; by[cls].g += gross; by[cls].d += dv; by[cls].f += fin; by[cls].c += com;
+          g += gross; d += dv; f += fin; c += com;
+        });
+        var other = Number(document.getElementById("tx-other").value) || 0, fx = Number(document.getElementById("tx-fx").value) || 0;
+        var net = g + d + f + c - Math.abs(other) + fx;
+        document.getElementById("tx-gross").textContent = aud(g);
+        document.getElementById("tx-div").textContent = aud(d);
+        document.getElementById("tx-fin").textContent = aud(f);
+        document.getElementById("tx-cost").textContent = aud(c - Math.abs(other));
+        document.getElementById("tx-fxo").textContent = aud(fx);
+        var ne = document.getElementById("tx-net"); ne.textContent = aud(net); ne.className = "k-val " + (net < 0 ? "neg" : "pos");
+        document.getElementById("tx-count").textContent = closed + " / " + open;
+        document.getElementById("tx-class").textContent = Object.keys(by).map(function(k){ return k + " " + by[k].n; }).join(" · ");
+        document.getElementById("tx-rows").innerHTML = Object.keys(by).map(function(k){ var r = by[k]; return "<tr><td><strong>" + k + "</strong></td><td>" + r.n + "</td><td>" + aud(r.g) + "</td><td>" + aud(r.d) + "</td><td>" + aud(r.f) + "</td><td>" + aud(r.c) + "</td><td>" + aud(r.g + r.d + r.f + r.c) + "</td></tr>"; }).join("");
+        var msg = net >= 0 ? "<strong>Estimated net revenue-account gain of " + aud(net) + ".</strong> For a typical retail CFD trader under TR 2005/15 this would generally be assessable ordinary income." : "<strong>Estimated net revenue-account loss of " + aud(net) + ".</strong> For a typical retail CFD trader under TR 2005/15 this would generally be deductible.";
+        msg += " " + open + " position(s) closed after 30 June " + yr + " (open at year end) are excluded" + (outside ? "; " + outside + " trade(s) closed before this income year are excluded" : "") + ". Timing, hedging and business-trading cases can differ. General information only — confirm with the current ATO guidance or a registered tax agent.";
+        document.getElementById("tx-note").innerHTML = msg;
+      }
+      ["tx-year", "tx-ledger", "tx-other", "tx-fx"].forEach(function(id){ document.getElementById(id).addEventListener("input", calc); });
+      document.getElementById("tx-reset").addEventListener("click", function(){ ta.value = SAMPLE; calc(); });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

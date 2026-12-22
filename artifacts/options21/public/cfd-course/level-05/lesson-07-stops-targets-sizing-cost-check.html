@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5.7 Stops, Targets, Sizing & The Cost-Aware Check | Options21 CFD Course</title>
+<meta name="description" content="Master structural/ATR/time stops, risk-linked sizing, and the <15% cost-hurdle check before every order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 5 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 5</a><a href="strategy-cards/index.html">10 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/strategy-card-builder.html">Strategy Builder</a><a href="tools/r-multiple-expectancy-sim.html">Expectancy Sim</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 5</a> &rsaquo; Lesson 5.7</div>
+      <span class="kicker">Level 5 &middot; Lesson 5.7 &middot; 75 min</span>
+      <h1>Stops, Targets, Sizing & The Cost-Aware Check</h1>
+      <p class="lede">Master structural/ATR/time stops, risk-linked sizing, and the <15% cost-hurdle check before every order.</p>
+      <section class="audio-box" aria-label="Lesson 5.7 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 5.7 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-07.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Seven unifies structural, volatility, and time stops, R-multiple target placement, risk-based position sizing, and the mandatory Options21 cost-aware check that filters out negative-expectancy intraday trades.</p>
+  </details>
+</section>
+      
+      <h2>1. Stop Placement, Targets &amp; Risk-Based Sizing</h2>
+      <figure class="diagram">
+  <img src="diagrams/l5-stop-target-r-multiple.png" alt="Figure 5.2: Structural/ATR Stop Placement, R-Multiple Target Geometry and Risk-Linked Position Sizing.">
+  <figcaption>
+    <span>Figure 5.2: Structural/ATR Stop Placement, R-Multiple Target Geometry and Risk-Linked Position Sizing.</span>
+    <span><a href="diagrams/l5-stop-target-r-multiple.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l5-stop-target-r-multiple.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <p>Position size is an <em>output</em> of your stop distance, never an arbitrary lot size: <code>Contracts = (Account Equity &times; Risk %) &divide; (Stop Distance &times; AUD Tick Value)</code>. Pair every entry with one of three stop disciplines: <strong>Structural</strong> (beyond swing), <strong>Volatility</strong> (1.5&times;&ndash;2.0&times; ATR), or <strong>Time</strong> (close if thesis fails to move within X bars).</p>
+      <h2>2. The Mandatory Cost-Aware Check (&lt;15% Hurdle)</h2>
+      <figure class="diagram">
+  <img src="diagrams/l5-cost-hurdle-intraday.png" alt="Figure 5.3: The Cost-Aware Check — Comparing Total Round-Trip Friction Against Expected Target Move.">
+  <figcaption>
+    <span>Figure 5.3: The Cost-Aware Check — Comparing Total Round-Trip Friction Against Expected Target Move.</span>
+    <span><a href="diagrams/l5-cost-hurdle-intraday.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l5-cost-hurdle-intraday.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <p>Before placing any CFD ticket, sum <code>Spread + Round-Trip Commission + Expected Overnight Financing</code>. If total friction exceeds <strong>15% of your Target 1 gross move</strong>, skip the trade or move to a higher timeframe/tighter instrument.</p>
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-06-session-open-and-orb.html">&larr; 5.6: Session Open & Opening Range Breakout (ORB)</a>
+        <a class="btn primary" href="lesson-08-session-awareness-and-journal.html">Next: 5.8 Session Overlap & The Setup Journal &rarr;</a>
+      </nav>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beta-Weighted Portfolio Hedge & Financing Calculator | Options21 CFD Course</title>
+<meta name="description" content="Compute exact XJO Index CFD short contracts, 20:1 ASIC margin, monthly financing credit/drag, and break-even comparison vs an ASX put option.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 6 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 6</a><a href="../strategy-cards/index.html">13 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/beta-hedge-ratio-calculator.html" class="active">Beta Hedge Calc</a><a href="../tools/pair-trade-spread-sizer.html">Pair Trade Sizer</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 6</a> &rsaquo; Beta Hedge Ratio Calculator</div>
+    <span class="kicker">Level 6 Interactive Tool &middot; Member Access</span>
+    <h1>Beta-Weighted Portfolio Hedge &amp; <em>Financing Calculator</em></h1>
+    <p class="lede">Size an ASX 200 (XJO) short CFD hedge against your Australian share portfolio, inspect monthly financing carry and cash buffer needs, and compare directly against buying a protective ASX put option.</p>
+    <div class="preset-row">
+      <button type="button" class="preset-btn active" data-p="a250">Assessment Brief: A$250k (β 1.15 · 100%)</button>
+      <button type="button" class="preset-btn" data-p="a500">Large Book: A$500k (β 1.05 · 100%)</button>
+      <button type="button" class="preset-btn" data-p="half">Partial 50% Hedge: A$250k (β 1.15)</button>
+    </div>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Portfolio &amp; XJO Hedge Inputs</h3>
+        <div class="field"><label>AU Share Portfolio Value (A$)</label><input id="bh-pv" type="number" step="10000" value="250000"></div>
+        <div class="field"><label>Portfolio Weighted Beta vs XJO</label><input id="bh-beta" type="number" step="0.05" value="1.15"></div>
+        <div class="field"><label>Target Hedge Coverage (% — 100% = full, 50% = partial)</label><input id="bh-cov" type="number" step="5" min="10" max="100" value="100"></div>
+        <div class="field"><label>Current XJO Index Level</label><input id="bh-idx" type="number" step="50" value="8200"></div>
+        <div class="field"><label>XJO CFD Multiplier (A$ per point)</label><input id="bh-mult" type="number" step="1" value="1"></div>
+        <div class="field"><label>Short Financing Rate (% p.a., e.g. +1.85% credit or −1.0% debit)</label><input id="bh-fin" type="number" step="0.1" value="1.85"></div>
+        <div class="field"><label>30-Day ATM Put Option Premium (% of Portfolio, for comparison)</label><input id="bh-put" type="number" step="0.1" value="2.0"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Hedge Sizing, Margin &amp; Put Comparison</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Short XJO CFDs</div><div class="k-val" id="bh-c">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Hedge Notional</div><div class="k-val" id="bh-not">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Min Margin (20:1)</div><div class="k-val" id="bh-im">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Recommended Cash Buffer</div><div class="k-val" id="bh-buf">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">30-Day CFD Financing</div><div class="k-val" id="bh-mo">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">30-Day Put Premium</div><div class="k-val" id="bh-pc">&mdash;</div></div>
+        </div>
+        <div class="callout info" id="bh-note" style="margin-top:16px"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var presets = {
+        a250: { pv:250000, beta:1.15, cov:100, idx:8200, mult:1, fin:1.85, put:2.0 },
+        a500: { pv:500000, beta:1.05, cov:100, idx:8200, mult:1, fin:1.85, put:2.0 },
+        half: { pv:250000, beta:1.15, cov:50,  idx:8200, mult:1, fin:1.85, put:2.0 }
+      };
+      function g(id){ return Number(document.getElementById(id).value) || 0; }
+      function calc(){
+        var pv=g("bh-pv"), beta=g("bh-beta"), cov=g("bh-cov")/100, idx=Math.max(1,g("bh-idx")), mult=Math.max(1,g("bh-mult")), fin=g("bh-fin"), put=g("bh-put");
+        var exactC = (pv * beta * cov) / (idx * mult);
+        var c = Math.round(exactC);
+        var not = c * idx * mult;
+        var im = not / 20;
+        var buf = im + (not * 0.10); // initial margin + 10% rally variation margin buffer
+        var moFin = not * (fin / 100) * (30 / 365);
+        var spr = c * mult * 1.0;
+        var netMo = moFin - spr;
+        var putCost = pv * cov * (put / 100);
+
+        document.getElementById("bh-c").textContent = "Short " + c + " CFDs";
+        document.getElementById("bh-not").textContent = "A$" + Math.round(not).toLocaleString();
+        document.getElementById("bh-im").textContent = "A$" + Math.round(im).toLocaleString();
+        document.getElementById("bh-buf").textContent = "A$" + Math.round(buf).toLocaleString();
+        document.getElementById("bh-mo").textContent = (netMo >= 0 ? "+A$" : "-A$") + Math.abs(Math.round(netMo)).toLocaleString() + "/mo";
+        document.getElementById("bh-pc").textContent = "-A$" + Math.round(putCost).toLocaleString() + "/mo";
+        document.getElementById("bh-note").innerHTML =
+          "<strong>Break-Even vs Put Option:</strong> Shorting " + c + " XJO CFDs saves <strong>A$" + Math.round(putCost + netMo).toLocaleString() + "</strong> upfront over 30 days compared with a " + put.toFixed(1) + "% ATM put (before ex-div adjustments), but caps upside if XJO rallies. Keep at least <strong>A$" + Math.round(buf).toLocaleString() + "</strong> cash in the CFD account to absorb a +10% rally.";
+      }
+      ["bh-pv","bh-beta","bh-cov","bh-idx","bh-mult","bh-fin","bh-put"].forEach(function(id){ document.getElementById(id).addEventListener("input", calc); });
+      document.querySelectorAll(".preset-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          document.querySelectorAll(".preset-btn").forEach(function(b){ b.classList.remove("active"); });
+          btn.classList.add("active");
+          var p = presets[btn.dataset.p];
+          Object.keys(p).forEach(function(k){ document.getElementById("bh-" + k).value = String(p[k]); });
+          calc();
+        });
+      });
+      calc();
+    })();
+    </script>
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

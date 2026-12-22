@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SMSF Derivative Risk Statement (DRS) Readiness Checklist | Options21 CFD Course</title>
+<meta name="description" content="SMSF Derivative Risk Statement (DRS) Readiness Checklist — Level 8 interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 8 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 8</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/portfolio-overlay-attribution.html">Overlay Attribution</a><a href="../tools/smsf-drs-readiness-check.html" class="active">SMSF DRS Check</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 8</a> &rsaquo; SMSF DRS Readiness Checklist</div>
+    <span class="kicker">Level 8 Interactive Tool &middot; Member Access</span>
+    <h1>SMSF Derivative Risk Statement <em>(DRS) Readiness Checklist</em></h1>
+    <p class="lede">A self-assessment for SMSF trustees considering CFDs. Tick each item that is in place to see readiness across governance, SIS constraints, risk controls and records. <strong>General information only</strong>&mdash;confirm current ATO and SIS guidance with the fund&rsquo;s auditor or adviser.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Trustee Readiness Items</h3>
+        <div id="drs-list"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Readiness Result</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Items in Place</div><div class="k-val" id="drs-count">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Readiness Score</div><div class="k-val" id="drs-score">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Critical Gates Passed</div><div class="k-val" id="drs-crit">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Status</div><div class="k-val" id="drs-status">&mdash;</div></div>
+        </div>
+        <div style="height:16px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:10px 0 16px"><div id="drs-bar" style="height:100%;width:0;background:var(--gold);transition:width .2s"></div></div>
+        <div class="callout info" id="drs-note"></div>
+        <h3>Outstanding items</h3>
+        <ul id="drs-missing" style="color:var(--muted)"></ul>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var items = [
+        ["Governance", "Trust deed permits the use of derivatives / CFDs", true],
+        ["Governance", "Investment strategy documents derivative use and considers risk, diversification, liquidity, liabilities and insurance (reg 4.09)", true],
+        ["Governance", "Use is consistent with the sole purpose test—retirement benefits (s62)", true],
+        ["Governance", "Trustee minutes record the decision to use CFDs and the reasons", false],
+        ["SIS constraints", "Broker client agreement reviewed: no charge or security over fund assets (reg 13.14)", true],
+        ["SIS constraints", "CFD margin funded from fund cash; no borrowing or LRBA used to fund margin", true],
+        ["SIS constraints", "Account held in the name of the SMSF trustees, with fund money kept separate", false],
+        ["SIS constraints", "Client classification (retail or wholesale) and which protections apply are understood", false],
+        ["Risk controls", "Written derivative risk statement (DRS) covering purpose, controls and monitoring", true],
+        ["Risk controls", "Maximum notional exposure and effective leverage limits documented", false],
+        ["Risk controls", "Stop-loss policy documented (including when guaranteed stops are used)", false],
+        ["Risk controls", "Minimum cash margin buffer set to meet variation margin and avoid close-out", false],
+        ["Risk controls", "Authorised traders and approval process named", false],
+        ["Records", "Trade confirmations, margin statements and financing records retained", false],
+        ["Records", "Review schedule set (e.g. annual DRS and strategy review, or after major losses)", false],
+        ["Records", "SMSF auditor / licensed adviser consulted on current requirements", false]
+      ];
+      var list = document.getElementById("drs-list");
+      var lastCat = "";
+      items.forEach(function(it, i){
+        if (it[0] !== lastCat) { var h = document.createElement("h4"); h.textContent = it[0]; h.style.color = "var(--gold-bright, #FBBF24)"; list.appendChild(h); lastCat = it[0]; }
+        var lab = document.createElement("label");
+        lab.style.cssText = "display:flex;gap:10px;align-items:flex-start;margin:6px 0;cursor:pointer";
+        lab.innerHTML = '<input type="checkbox" id="drs-i' + i + '" style="margin-top:4px"> <span>' + it[1] + (it[2] ? ' <strong style="color:var(--teal,#22D3EE)">(critical gate)</strong>' : '') + '</span>';
+        list.appendChild(lab);
+      });
+      function calc(){
+        var done = 0, crit = 0, critTotal = 0, missing = [];
+        items.forEach(function(it, i){
+          var on = document.getElementById("drs-i" + i).checked;
+          if (it[2]) { critTotal++; if (on) crit++; }
+          if (on) done++; else missing.push(it[1]);
+        });
+        var score = Math.round(done / items.length * 100);
+        document.getElementById("drs-count").textContent = done + " / " + items.length;
+        document.getElementById("drs-score").textContent = score + "%";
+        document.getElementById("drs-crit").textContent = crit + " / " + critTotal;
+        var status, cls, msg;
+        if (crit < critTotal) { status = "Not ready"; cls = "callout warn"; msg = "<strong>Critical gates outstanding.</strong> Do not proceed until every critical gate (deed, strategy, sole purpose, charges, margin funding, DRS) is confirmed."; }
+        else if (score < 85) { status = "Partly ready"; cls = "callout info"; msg = "<strong>Critical gates passed.</strong> Complete the remaining controls and records, and have the DRS reviewed before trading."; }
+        else { status = "Ready for review"; cls = "callout good"; msg = "<strong>Documentation largely in place.</strong> Have the SMSF auditor or licensed adviser confirm current requirements before implementation."; }
+        document.getElementById("drs-status").textContent = status;
+        var note = document.getElementById("drs-note"); note.className = cls; note.innerHTML = msg;
+        var bar = document.getElementById("drs-bar"); bar.style.width = score + "%";
+        bar.style.background = crit < critTotal ? "var(--red, #EF4444)" : score < 85 ? "var(--gold, #F59E0B)" : "var(--green, #22C55E)";
+        document.getElementById("drs-missing").innerHTML = missing.length ? missing.map(function(m){ return "<li>" + m + "</li>"; }).join("") : "<li>None — all items ticked.</li>";
+      }
+      list.addEventListener("change", calc);
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

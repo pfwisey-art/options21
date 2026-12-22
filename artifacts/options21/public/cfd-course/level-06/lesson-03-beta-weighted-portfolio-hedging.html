@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.3 Beta-Weighted Portfolio Downside Hedging (XJO vs Puts) | Options21 CFD Course</title>
+<meta name="description" content="Compute exact beta-weighted XJO hedge ratios (SC-16 & SC-18) and decide objectively between a short CFD and a protective put.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 6 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 6</a><a href="strategy-cards/index.html">13 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/beta-hedge-ratio-calculator.html">Beta Hedge Calc</a><a href="tools/pair-trade-spread-sizer.html">Pair Trade Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 6</a> &rsaquo; Lesson 6.3</div>
+      <span class="kicker">Level 6 &middot; Lesson 6.3 &middot; 85 min</span>
+      <h1>Beta-Weighted Portfolio Downside Hedging (XJO vs Puts)</h1>
+      <p class="lede">Compute exact beta-weighted XJO hedge ratios (SC-16 & SC-18) and decide objectively between a short CFD and a protective put.</p>
+      <section class="audio-box" aria-label="Lesson 6.3 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 6.3 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-03.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Three teaches beta-weighted portfolio hedging with an ASX 200 Index CFD, including the exact hedge ratio formula, monthly financing economics, and a clear comparison of when a short CFD beats a protective put option versus when a put option wins.</p>
+  </details>
+</section>
+      
+      <h2>1. The Beta-Weighted Hedge Ratio Formula</h2>
+      <p>To neutralise systematic market risk on an existing Australian share book without selling physical CHESS shares (and without triggering CGT or losing franking credits), size an ASX 200 (XJO) CFD short via:</p>
+      <p><code>Hedge Ratio (Contracts) = (Portfolio Value &times; Portfolio Beta) &divide; (Index Level &times; Index CFD Multiplier)</code></p>
+      <figure class="diagram">
+  <img src="diagrams/l6-beta-hedge-ratio-flow.png" alt="Figure 6.2: Beta-Weighted Portfolio Hedge Workflow — Sizing an XJO CFD Short for a A$250k Australian Share Book.">
+  <figcaption>
+    <span>Figure 6.2: Beta-Weighted Portfolio Hedge Workflow — Sizing an XJO CFD Short for a A$250k Australian Share Book.</span>
+    <span><a href="diagrams/l6-beta-hedge-ratio-flow.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l6-beta-hedge-ratio-flow.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <h2>2. Short Index CFD vs Protective Put Option</h2>
+      <figure class="diagram">
+  <img src="diagrams/l6-cfd-short-vs-put-payoff.png" alt="Figure 6.3: Linear Short Index CFD Hedge vs Asymmetric Protective Put Option Payoff Diagram.">
+  <figcaption>
+    <span>Figure 6.3: Linear Short Index CFD Hedge vs Asymmetric Protective Put Option Payoff Diagram.</span>
+    <span><a href="diagrams/l6-cfd-short-vs-put-payoff.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l6-cfd-short-vs-put-payoff.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <ul>
+        <li><strong>When a Short CFD Wins:</strong> Clear directional/macro view, high option implied volatility making puts expensive, need for exact dollar sizing (no fixed strikes/expiries), zero theta decay, and investor accepts capped upside.</li>
+        <li><strong>When a Put Option Wins:</strong> Event-driven crash protection, defined maximum loss (premium only), zero variation-margin cash calls if the market rallies sharply, and investor wants to preserve asymmetric upside.</li>
+      </ul>
+      <div class="cta">
+        <a class="btn" href="strategy-cards/sc-18-portfolio-downside-hedge.html">Open SC-18: Portfolio Downside Hedge &rarr;</a>
+        <a class="btn" href="strategy-cards/sc-16-hedged-earnings-play.html">Open SC-16: Hedged Earnings Play &rarr;</a>
+      </div>
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-02-equity-sector-country-pairs.html">&larr; 6.2: Share, Sector, Country & Risk-On/Risk-Off Pairs</a>
+        <a class="btn primary" href="lesson-04-fx-and-concentrated-hedges.html">Next: 6.4 FX Portfolio Hedging & Concentrated-Position Hedges &rarr;</a>
+      </nav>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

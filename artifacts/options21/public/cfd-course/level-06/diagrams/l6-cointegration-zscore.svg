@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="560" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1040" height="6" fill="url(#goldGrad)"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="27" fill="#F0F2F8" font-weight="600">Cointegration & Z-Score Spread Mean Reversion</text>
+  <text x="40" y="74" font-family="Arial, sans-serif" font-size="14" fill="#9CA6BA">Enter pair trades at ±2.0σ z-score extremes, exit at the mean (0σ), and hard-stop on structural break (±3.5σ)</text>
+  <text x="1000" y="531" text-anchor="end" font-family="monospace" font-size="9.5" fill="#6C768C">OPTIONS21 CFD COURSE &#183; IVANHOE INTERNATIONAL PTY LTD &#183; ABN 69 076 144 557 &#183; AFSL 247412</text><text x="520" y="547" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#6C768C">GENERAL INFORMATION AND GENERAL ADVICE ONLY &#8212; DOES NOT TAKE INTO ACCOUNT YOUR OBJECTIVES, FINANCIAL SITUATION OR NEEDS; CONSIDER APPROPRIATENESS BEFORE ACTING &#183; OPTIONS21.COM.AU/ABOUT.HTML#LEGAL</text>
+
+      <rect x="40" y="102" width="960" height="408" rx="12" fill="#161B27" stroke="#2A3045"/>
+      <!-- Z-score horizontal bands -->
+      <line x1="90" y1="150" x2="960" y2="150" stroke="#EF4444" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="95" y="142" font-family="monospace" font-size="12" fill="#EF4444">+3.5σ HARD STOP (Cointegration Break)</text>
+
+      <line x1="90" y1="205" x2="960" y2="205" stroke="#F59E0B" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="95" y="197" font-family="monospace" font-size="12" fill="#FBBF24">+2.0σ SHORT SPREAD ENTRY (Short A / Long B)</text>
+
+      <line x1="90" y1="305" x2="960" y2="305" stroke="#22D3EE" stroke-width="2.5"/>
+      <text x="95" y="297" font-family="monospace" font-size="12" fill="#22D3EE">0.0σ MEAN — TARGET EXIT</text>
+
+      <line x1="90" y1="405" x2="960" y2="405" stroke="#22C55E" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="95" y="397" font-family="monospace" font-size="12" fill="#22C55E">-2.0σ LONG SPREAD ENTRY (Long A / Short B)</text>
+
+      <line x1="90" y1="460" x2="960" y2="460" stroke="#EF4444" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="95" y="452" font-family="monospace" font-size="12" fill="#EF4444">-3.5σ HARD STOP (Regime Shift)</text>
+
+      <!-- Spread z-score wave -->
+      <polyline points="90,305 160,260 230,200 295,245 360,305 430,360 505,412 585,355 655,305 735,235 805,198 880,265 945,305"
+        fill="none" stroke="#F0F2F8" stroke-width="3.5" stroke-linejoin="round"/>
+      <circle cx="230" cy="200" r="7" fill="#F59E0B"/>
+      <circle cx="360" cy="305" r="7" fill="#22D3EE"/>
+      <circle cx="505" cy="412" r="7" fill="#22C55E"/>
+      <circle cx="655" cy="305" r="7" fill="#22D3EE"/>
+      <circle cx="805" cy="198" r="7" fill="#F59E0B"/>
+
+      <rect x="615" y="468" width="355" height="32" rx="6" fill="#1C2235" stroke="#2A3045"/>
+      <text x="792" y="489" text-anchor="middle" font-family="monospace" font-size="12" fill="#F0F2F8">ADF p &lt; 0.05 · Half-life 5–15 trading days</text>
+      </svg>

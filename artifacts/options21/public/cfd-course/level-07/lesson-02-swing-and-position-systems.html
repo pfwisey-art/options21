@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.2: Swing &amp; Position Trading Systems (Carry vs Futures) | Options21 CFD Course</title>
+<meta name="description" content="Build multi-day swing systems with 1–5 R targets and macro position trades, pricing overnight financing, weekend rolls and the point where futures become a better vehicle than a CFD.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 7</a><a href="strategy-cards/index.html">8 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/friction-stress-tester.html">Friction Stress Test</a><a href="tools/vol-targeting-sizer.html">Vol-Target Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 7</a> &rsaquo; Lesson 7.2</div>
+      <span class="kicker">Level 7 &middot; Lesson 7.2 &middot; 75 min</span>
+      <h1>Swing &amp; Position Trading Systems (Carry vs Futures)</h1>
+      <p class="lede">Build multi-day swing systems with 1–5 R targets and macro position trades, pricing overnight financing, weekend rolls and the point where futures become a better vehicle than a CFD.</p>
+      <section class="audio-box" aria-label="Lesson 7.2 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 7.2 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-02.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Two covers swing and position trading. Swing systems hold for several days and target one to five R using higher-timeframe structure, so overnight financing and weekend rolls become real costs. Position trades last weeks to months and are driven by a macro thesis; over long periods the carry drag can make a futures contract a better vehicle than a CFD. Always compare cumulative CFD financing with the futures roll cost before choosing.</p>
+  </details>
+</section>
+      
+      <h2>1. Swing Trading Systems</h2>
+      <p>Swing systems hold for <strong>multiple days</strong> and aim for <strong>1&ndash;5 R targets</strong>, working with <strong>higher-timeframe structure</strong> (daily trend, weekly levels) and timing entries on the 4-hour chart. Because positions stay open overnight, <strong>overnight financing is a real cost</strong>, and positions rolled <strong>through weekends</strong> are charged for the weekend days and exposed to Monday gaps.</p>
+      <ul>
+        <li><strong>Catalyst calendars:</strong> map earnings, central-bank meetings (RBA, FOMC) and major data releases (CPI, employment) across the planned hold. Decide in advance whether to hold through, reduce size, or exit before the event.</li>
+        <li><strong>Financing estimate:</strong> Long swap &asymp; Notional &times; (benchmark rate + broker markup) &times; days &divide; 365. A short position may receive or pay depending on the rate and markup.</li>
+        <li><strong>Weekend roll:</strong> most brokers apply a triple financing charge on one weekday to cover the weekend; check the broker&rsquo;s schedule.</li>
+      </ul>
+      <h2>2. Position Trading</h2>
+      <p>Position trading holds for <strong>weeks to months</strong>, is <strong>macro-driven</strong>, and is funded by <strong>thesis-level conviction</strong>. Stops are wide (weekly structure or a multiple of weekly ATR), so position size must be smaller to keep the dollar risk constant.</p>
+      <div class="formula-box">Carry drag over N days = Notional &times; annual financing rate &times; N &divide; 365</div>
+      <h2>3. When Futures Become a Better Vehicle</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Factor</th><th>CFD</th><th>Exchange-traded futures</th></tr></thead>
+        <tbody>
+          <tr><td>Holding cost</td><td>Daily financing on full notional (benchmark + markup)</td><td>Roll cost embedded in the curve; commission per roll</td></tr>
+          <tr><td>Size flexibility</td><td>Small, fractional sizes possible</td><td>Standard contract sizes (can be large)</td></tr>
+          <tr><td>Counterparty</td><td>OTC contract with the broker</td><td>Central clearing house</td></tr>
+          <tr><td>Best fit</td><td>Days to a few weeks, precise sizing</td><td>Multi-month macro holds where carry drag compounds</td></tr>
+        </tbody>
+      </table></div>
+      <div class="worked-example callout info"><strong>Illustrative comparison:</strong> A$100,000 notional held long for 120 days at 6.85% p.a. CFD financing costs A$100,000 &times; 6.85% &times; 120/365 &asymp; <strong>A$2,252</strong>. If the equivalent futures roll cost over the same period is lower, futures may be the cheaper vehicle&mdash;compare using the broker&rsquo;s actual rates.</div>
+      <div class="cta"><a class="btn" href="strategy-cards/sc-25-multi-day-swing-system.html">Open SC-25: Multi-Day Swing System &rarr;</a> <a class="btn" href="strategy-cards/sc-26-macro-position-trend.html">Open SC-26: Macro Position Trend &rarr;</a></div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-01-scalping-microstructure.html">&larr; 7.1: Scalping: Spread, Latency, VWAP &amp; Broker Policies</a>
+        <a class="btn primary" href="lesson-03-event-driven-strategies.html">Next: 7.3 Event-Driven Strategies &amp; Options Implied Range &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

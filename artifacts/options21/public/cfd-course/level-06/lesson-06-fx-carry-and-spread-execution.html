@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>6.6 Yield-Differential FX Carry & Multi-Leg Execution | Options21 CFD Course</title>
+<meta name="description" content="Execute simultaneous multi-leg spreads cleanly and evaluate positive-carry FX structures (SC-23) without falling into carry-unwind traps.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 6 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 6</a><a href="strategy-cards/index.html">13 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/beta-hedge-ratio-calculator.html">Beta Hedge Calc</a><a href="tools/pair-trade-spread-sizer.html">Pair Trade Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 6</a> &rsaquo; Lesson 6.6</div>
+      <span class="kicker">Level 6 &middot; Lesson 6.6 &middot; 70 min</span>
+      <h1>Yield-Differential FX Carry & Multi-Leg Execution</h1>
+      <p class="lede">Execute simultaneous multi-leg spreads cleanly and evaluate positive-carry FX structures (SC-23) without falling into carry-unwind traps.</p>
+      <section class="audio-box" aria-label="Lesson 6.6 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 6.6 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Six covers positive-carry FX trades such as Long AUD/JPY—teaching when carry is supported by calm macro regimes versus when it becomes a violent unwind trap—and establishes professional multi-leg execution rules.</p>
+  </details>
+</section>
+      
+      <h2>1. Yield-Differential FX Carry (SC-23): Edge vs Trap</h2>
+      <p>Going Long AUD/JPY when the RBA cash rate sits far above the BoJ policy rate earns positive daily tom-next swap (including 3&times; Wednesday credit). However, carry trades climb the stairs and take the elevator down: a sudden VIX spike (&gt;25) or BoJ policy shock can erase six months of swap in two sessions. Run carry only with <strong>conservative effective leverage (1:1&ndash;3:1)</strong>, VIX &lt; 18, and a hard macro/ATR stop.</p>
+      <p><a class="btn" href="strategy-cards/sc-23-fx-carry-aud-jpy.html">Open SC-23: Yield-Differential FX Carry &rarr;</a></p>
+      <h2>2. Professional Multi-Leg Execution Rules</h2>
+      <ul>
+        <li><strong>Simultaneous vs Legged Entries:</strong> Always execute both legs of a pair or spread <em>simultaneously</em> during overlapping peak liquidity. &ldquo;Legging in&rdquo; turns a market-neutral spread into an unhedged directional gamble.</li>
+        <li><strong>Half-Size on Each Leg:</strong> Split risk across the combined spread rather than running full directional risk on both sides.</li>
+        <li><strong>Stops on the Spread, Not Individual Legs:</strong> Stopping out only the losing leg leaves you naked on the winning leg if the market immediately reverses.</li>
+        <li><strong>Rebalancing After Large Moves:</strong> If one leg drifts &gt;15% away from the other, rebalance notional to restore dollar/beta neutrality—or close and reset cleanly.</li>
+      </ul>
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-05-commodity-calendar-intermarket.html">&larr; 6.5: Commodity Producer, Calendar & Inter-Market Spreads</a>
+        <a class="btn primary" href="strategy-cards/index.html">Browse All 13 Strategy Cards &rarr;</a>
+      </nav>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margin Close-Out & Liquidation Simulator | Options21 CFD Course</title>
+<meta name="description" content="Simulate ASIC 50% margin close-out, equity-to-margin ratios, and negative balance protection.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 2 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 2</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/cfd-ticket-cost-calculator.html">Ticket & Cost Calc</a><a href="../tools/margin-closeout-simulator.html" class="active">Margin Close-Out Sim</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 2</a> &rsaquo; Margin Close-Out Simulator</div>
+  <span class="kicker">Level 2 Interactive Tool &middot; Member Access</span>
+  <h1>Margin Close-Out <em>&amp; Liquidation Simulator</em></h1>
+  <p class="lede">Simulate a live Australian CFD account under an adverse market shock to see exactly when <strong>Margin Level %</strong> crosses 100%, 80% warning, and <strong>ASIC&rsquo;s 50% automatic forced close-out</strong>&mdash;plus how Negative Balance Protection caps extreme gaps.</p>
+
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">Account &amp; Open Position</h3>
+      <div class="field"><label>Account Cash Balance (A$) <strong id="m-vcash">30,000</strong></label><input id="m-cash" type="number" step="1000" value="30000"></div>
+      <div class="field"><label>Instrument Notional (A$) <strong id="m-vnot">120,000</strong></label><input id="m-not" type="number" step="5000" value="120000"></div>
+      <div class="field"><label>ASIC Leverage Tier</label><select id="m-lev"><option value="5">5:1 Share CFD (20% Margin)</option><option value="10">10:1 Oil / Commodities (10% Margin)</option><option value="20">20:1 ASX 200 / Gold (5% Margin)</option><option value="30">30:1 Major FX (3.33% Margin)</option><option value="2">2:1 Crypto CFD (50% Margin)</option></select></div>
+      <div class="field"><label>Market Shock (%) <strong id="m-vshock">-10.0%</strong></label><input id="m-shock" type="range" min="-35" max="15" step="0.5" value="-10"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Live Margin Waterfall</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-label">Used Initial Margin</div><div class="k-val" id="m-im">A$24,000</div></div>
+        <div class="kpi"><div class="k-label">Live Equity</div><div class="k-val" id="m-eq">A$18,000</div></div>
+        <div class="kpi"><div class="k-label">Free Margin</div><div class="k-val" id="m-free">-A$6,000</div></div>
+        <div class="kpi"><div class="k-label">Margin Level %</div><div class="k-val" id="m-lvl">75.0%</div></div>
+      </div>
+      <div style="background:#0D0F14;border:1px solid var(--border);border-radius:10px;padding:14px;margin-bottom:16px">
+        <div style="display:flex;justify-content:space-between;font-family:var(--mono);font-size:11.5px;color:var(--muted);margin-bottom:6px">
+          <span>0% (NBP Floor)</span><span>50% ASIC Close-Out</span><span>100% Margin Req</span><span>200%+</span>
+        </div>
+        <div style="height:18px;background:var(--surface-2);border-radius:999px;overflow:hidden;position:relative">
+          <div id="m-bar" style="height:100%;width:50%;background:var(--green);transition:width .15s"></div>
+        </div>
+      </div>
+      <div id="m-status" class="callout info" style="margin-bottom:0"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function fmt(n){ return (n<0?"-A$":"A$") + Math.abs(n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function upd(){
+      var cash = +document.getElementById("m-cash").value || 0;
+      var not = +document.getElementById("m-not").value || 0;
+      var lev = +document.getElementById("m-lev").value || 5;
+      var shock = +document.getElementById("m-shock").value || 0;
+
+      document.getElementById("m-vcash").textContent = cash.toLocaleString("en-AU");
+      document.getElementById("m-vnot").textContent = not.toLocaleString("en-AU");
+      document.getElementById("m-vshock").textContent = (shock>=0?"+":"") + shock.toFixed(1) + "%";
+
+      var im = not / lev;
+      var pnl = not * (shock / 100);
+      var rawEq = cash + pnl;
+      var eq = Math.max(0, rawEq);
+      var free = eq - im;
+      var lvl = im > 0 ? (rawEq / im) * 100 : 999;
+      var mcoPct = not > 0 ? -((cash - 0.5 * im) / not) * 100 : 0;
+
+      document.getElementById("m-im").textContent = fmt(im);
+      document.getElementById("m-eq").textContent = fmt(eq);
+      document.getElementById("m-free").textContent = fmt(free);
+      var lvlEl = document.getElementById("m-lvl");
+      lvlEl.textContent = lvl.toFixed(1) + "%";
+      lvlEl.className = "k-val " + (lvl <= 50 ? "neg" : lvl < 100 ? "" : "pos");
+
+      var bar = document.getElementById("m-bar");
+      bar.style.width = Math.max(0, Math.min(100, lvl / 2)) + "%";
+      bar.style.background = lvl <= 50 ? "var(--red)" : lvl < 100 ? "var(--gold)" : "var(--green)";
+
+      var st = document.getElementById("m-status");
+      if (cash < im) {
+        st.className = "callout warn";
+        st.innerHTML = "<strong>Insufficient Initial Margin:</strong> Account cash (" + fmt(cash) + ") is below required initial margin (" + fmt(im) + "). Position cannot be opened.";
+      } else if (rawEq <= 0) {
+        st.className = "callout warn";
+        st.innerHTML = "<strong>Gap Below Zero — Negative Balance Protection Triggered:</strong> Raw equity hit " + fmt(rawEq) + ". Under ASIC PIO 2020/986, your retail loss is capped at A$0.00 (you lose your deposited " + fmt(cash) + ", not more).";
+      } else if (lvl <= 50) {
+        st.className = "callout warn";
+        st.innerHTML = "<strong>ASIC 50% Forced Close-Out Active:</strong> Margin Level (" + lvl.toFixed(1) + "%) breached 50% (exact trigger: " + mcoPct.toFixed(2) + "% adverse move). The broker&rsquo;s risk engine automatically liquidates the position at market.";
+      } else if (lvl < 100) {
+        st.className = "callout info";
+        st.innerHTML = "<strong>Margin Call Zone (&lt;100%):</strong> Free margin is negative. No new trades permitted. Forced close-out triggers at <strong>" + mcoPct.toFixed(2) + "%</strong> adverse move.";
+      } else {
+        st.className = "callout good";
+        st.innerHTML = "<strong>Healthy Margin Cushion:</strong> Margin Level is " + lvl.toFixed(1) + "%. Forced 50% close-out would not trigger until a <strong>" + mcoPct.toFixed(2) + "%</strong> adverse move.";
+      }
+    }
+    ["m-cash","m-not","m-lev","m-shock"].forEach(function(id){ document.getElementById(id).addEventListener("input", upd); });
+    upd();
+  })();
+  </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

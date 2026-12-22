@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.6: Broker-Realistic Backtesting & Quarterly Broker Audit | Options21 CFD Course</title>
+<meta name="description" content="Backtest with variable spreads, time-of-day costs, slippage models, swap changes and rejections, understand the gap between pristine backtests and live results, and run the professional quarterly broker checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 10 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 10</a><a href="topic-cards.html">Topic Cards</a><a href="tools/broker-20pt-audit-scorecard.html">Broker Audit Scorecard</a><a href="tools/execution-slippage-analyser.html">Slippage Analyser</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 10</a> &rsaquo; 10.6</div>
+      <span class="kicker">Level 10 &middot; 10.6 &middot; 65 min</span>
+      <h1>Broker-Realistic Backtesting &amp; Quarterly Broker Audit</h1>
+      <p class="lede">Backtest with variable spreads, time-of-day costs, slippage models, swap changes and rejections, understand the gap between pristine backtests and live results, and run the professional quarterly broker checklist.</p>
+      <section class="audio-box" aria-label="10.6 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">10.6 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Six covers broker realistic backtesting and monitoring a broker. Backtests should include variable spreads, time of day cost variation, slippage models, swap rate changes and broker rejections. There is often a gap between pristine data backtests and live account results, so forward test on demo and then small live size. The professional checklist for choosing and monitoring a broker includes a quarterly re-read of the Product Disclosure Statement and Target Market Determination, a spread and swap audit, an execution quality log, and a scan of complaints and the AFCA record.</p>
+  </details>
+</section>
+      
+      <h2>1. Backtesting with Broker-Realistic Frictions</h2>
+      <ul>
+        <li><strong>Variable spreads:</strong> use historical or time-varying spreads rather than a single minimum.</li>
+        <li><strong>Time-of-day cost variation:</strong> spreads widen at rollover (around 5 pm New York) and around news.</li>
+        <li><strong>Slippage models:</strong> add adverse slippage on stop exits and market orders, larger on gaps.</li>
+        <li><strong>Swap rate changes:</strong> financing rates change with reference rates and broker margins.</li>
+        <li><strong>Broker rejections:</strong> model missed fills for strategies that trade around news.</li>
+      </ul>
+      <h2>2. The Gap Between Backtests and Live Results</h2>
+      <p>Pristine data backtests assume ideal fills. Live accounts absorb spread variation, slippage, financing changes, rejections and gaps. Compare backtest, demo and live results, and investigate any large gap before increasing size. Revisit the Level 7 friction stress test (2&times; spread and stop slippage).</p>
+      <h2>3. Professional Checklist for Choosing and Monitoring a Broker</h2>
+      <figure class="diagram">
+  <img src="diagrams/l10-broker-20pt-scorecard.png" alt="The 20-Point Broker Audit Scorecard">
+  <figcaption>
+    <span>The 20-Point Broker Audit Scorecard</span>
+    <span><a href="diagrams/l10-broker-20pt-scorecard.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l10-broker-20pt-scorecard.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <ul>
+        <li><strong>Quarterly:</strong> re-read the PDS and TMD; note any changes to margin, close-out, costs or execution policy.</li>
+        <li><strong>Spread and swap audit:</strong> compare current spreads and swap margins with your benchmarks.</li>
+        <li><strong>Execution-quality log:</strong> update slippage, rejection and requote statistics.</li>
+        <li><strong>Complaints and AFCA record scan:</strong> check for regulatory actions and recurring complaint patterns.</li>
+      </ul>
+      <div class="worked-example callout info"><strong>Level 10 assessment:</strong> audit two CFD brokers (one ASIC-regulated, one offshore) against a 20-point checklist covering regulatory, financial, execution, cost and dispute history, and present a recommendation with evidence.</div>
+      <div class="cta"><a class="btn primary" href="assessment/index.html">Go to the Level 10 Assessment &rarr;</a></div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-05-liquidity-regtech-institutional-users.html">&larr; 10.5: Liquidity Holes, ASIC REP 702, TRS &amp; Lessons from Archegos</a>
+        <a class="btn primary" href="assessment/index.html">Next: Level 10 Assessment &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

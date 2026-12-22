@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CFD vs Direct Share & Leverage Comparator | Options21 CFD Course</title>
+<meta name="description" content="Interactive comparator for Direct ASX Shares, 5:1 Share CFDs, and Margin Loans.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/cfd-vs-share-comparator.html" class="active">CFD vs Shares</a><a href="../tools/asic-leverage-risk-explorer.html">ASIC Caps</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 1</a> &rsaquo; CFD vs Share Comparator</div>
+  <span class="kicker">Level 1 Interactive Tool &middot; Free Preview</span>
+  <h1>CFD vs Direct Share <em>&amp; Leverage Comparator</em></h1>
+  <p class="lede">Compare identical Australian equity exposure across <strong>Direct Cash Shares</strong> (1:1), a <strong>5:1 ASX Share CFD</strong> (ASIC retail cap), and a <strong>Margin Loan</strong> (50% LVR) over any price move and holding period.</p>
+
+  <div class="preset-row">
+    <button type="button" class="preset-btn active" data-preset="cba">CBA (A$120 · 1,000 sh)</button>
+    <button type="button" class="preset-btn" data-preset="bhp">BHP (A$44 · 1,000 sh)</button>
+    <button type="button" class="preset-btn" data-preset="csl">CSL (A$290 · 200 sh)</button>
+  </div>
+
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">Position Inputs</h3>
+      <div class="field"><label>Entry Share Price (A$) <strong id="v-price">120.00</strong></label><input id="in-price" type="number" step="0.5" value="120"></div>
+      <div class="field"><label>Quantity (Shares / CFDs) <strong id="v-qty">1,000</strong></label><input id="in-qty" type="number" step="50" value="1000"></div>
+      <div class="field"><label>Price Change (%) <strong id="v-move">+5.0%</strong></label><input id="in-move" type="range" min="-25" max="25" step="0.5" value="5"></div>
+      <div class="field"><label>Holding Period (Days) <strong id="v-days">30</strong></label><input id="in-days" type="range" min="1" max="180" step="1" value="30"></div>
+      <div class="field"><label>CFD Financing Rate (% p.a.) <strong id="v-fin">6.85%</strong></label><input id="in-fin" type="number" step="0.05" value="6.85"></div>
+      <div class="field"><label>Cash Dividend Paid During Hold (A$/sh) <strong id="v-div">2.15</strong></label><input id="in-div" type="number" step="0.05" value="2.15"></div>
+      <div class="field"><label>Franking % (Direct / Margin Loan)</label><select id="in-frank"><option value="1">100% Fully Franked (30% corp tax)</option><option value="0.5">50% Franked</option><option value="0">0% Unfranked</option></select></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Side-by-Side Comparison</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-label">Notional Exposure</div><div class="k-val" id="o-notional">A$120,000</div></div>
+        <div class="kpi"><div class="k-label">Exit Price</div><div class="k-val" id="o-exit">A$126.00</div></div>
+        <div class="kpi"><div class="k-label">Gross Price P&amp;L</div><div class="k-val" id="o-gross">+A$6,000</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th class="num">Direct Shares (1:1)</th><th class="num">Share CFD (5:1)</th><th class="num">Margin Loan (2:1)</th></tr></thead>
+          <tbody id="comp-body"></tbody>
+        </table>
+      </div>
+      <div id="comp-note" class="callout info" style="margin-bottom:0"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var presets = { cba: [120, 1000, 5, 30, 6.85, 2.15], bhp: [44, 1000, 5, 30, 6.85, 1.10], csl: [290, 200, 5, 30, 6.85, 1.85] };
+    var ids = ["in-price","in-qty","in-move","in-days","in-fin","in-div","in-frank"];
+    function fmt(n){ var s = n < 0 ? "-A$" : "A$"; return s + Math.abs(n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function calc(){
+      var p = +document.getElementById("in-price").value || 0;
+      var q = +document.getElementById("in-qty").value || 0;
+      var m = +document.getElementById("in-move").value || 0;
+      var d = +document.getElementById("in-days").value || 1;
+      var fin = (+document.getElementById("in-fin").value || 0) / 100;
+      var div = +document.getElementById("in-div").value || 0;
+      var fr = +document.getElementById("in-frank").value || 0;
+
+      document.getElementById("v-price").textContent = p.toFixed(2);
+      document.getElementById("v-qty").textContent = q.toLocaleString("en-AU");
+      document.getElementById("v-move").textContent = (m >= 0 ? "+" : "") + m.toFixed(1) + "%";
+      document.getElementById("v-days").textContent = d;
+      document.getElementById("v-fin").textContent = (fin*100).toFixed(2) + "%";
+      document.getElementById("v-div").textContent = div.toFixed(2);
+
+      var notional = p * q;
+      var exitP = p * (1 + m/100);
+      var gross = (exitP - p) * q;
+      var cashDiv = div * q;
+      var frankingVal = cashDiv * fr * (0.3 / 0.7);
+
+      // Direct shares: 100% cash, $19.95 x 2 brokerage
+      var shCap = notional;
+      var shCost = 39.90;
+      var shNet = gross + cashDiv + frankingVal - shCost;
+      var shRoe = shCap ? (shNet / shCap) * 100 : 0;
+
+      // Share CFD (5:1): 20% margin, 0.1% comm x 2, overnight financing on notional, cash div (no franking)
+      var cfdCap = notional * 0.20;
+      var cfdComm = (notional * 0.001) + (exitP * q * 0.001);
+      var cfdSwap = notional * fin * (d / 365);
+      var cfdNet = gross + cashDiv - cfdComm - cfdSwap;
+      var cfdRoe = cfdCap ? (cfdNet / cfdCap) * 100 : 0;
+      var cfdMcoHit = m <= -10;
+
+      // Margin Loan (50% LVR = 2:1): 50% equity, 8.75% loan rate on 50% borrowed, keeps franking
+      var mlCap = notional * 0.50;
+      var mlInt = (notional * 0.50) * 0.0875 * (d / 365);
+      var mlNet = gross + cashDiv + frankingVal - 39.90 - mlInt;
+      var mlRoe = mlCap ? (mlNet / mlCap) * 100 : 0;
+
+      document.getElementById("o-notional").textContent = fmt(notional);
+      document.getElementById("o-exit").textContent = "A$" + exitP.toFixed(2);
+      var gEl = document.getElementById("o-gross");
+      gEl.textContent = (gross >= 0 ? "+" : "") + fmt(gross);
+      gEl.className = "k-val " + (gross >= 0 ? "pos" : "neg");
+
+      var rows = [
+        ["Capital Required", fmt(shCap), fmt(cfdCap), fmt(mlCap)],
+        ["Brokerage / Commission", fmt(-shCost), fmt(-cfdComm), fmt(-39.90)],
+        ["Financing / Interest (" + d + "d)", "A$0.00", fmt(-cfdSwap), fmt(-mlInt)],
+        ["Cash Dividend / Adj.", fmt(cashDiv), fmt(cashDiv), fmt(cashDiv)],
+        ["Franking Credit Value", fmt(frankingVal), "A$0.00 (Forfeited)", fmt(frankingVal)],
+        ["<strong>Net Economic Return</strong>", "<strong>" + fmt(shNet) + "</strong>", "<strong>" + fmt(cfdNet) + "</strong>", "<strong>" + fmt(mlNet) + "</strong>"],
+        ["<strong>Return on Capital (ROE)</strong>", "<strong>" + shRoe.toFixed(2) + "%</strong>", "<strong class='" + (cfdRoe>=0?"pos":"neg") + "'>" + cfdRoe.toFixed(2) + "%</strong>", "<strong>" + mlRoe.toFixed(2) + "%</strong>"],
+        ["50% Margin Close-Out?", "None (Cash)", cfdMcoHit ? "<span class='neg'>TRIGGERED (&le; -10%)</span>" : "Triggers at -10.0%", "Margin call ~ -29%"]
+      ];
+      document.getElementById("comp-body").innerHTML = rows.map(function(r){
+        return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td class='num'>" + r[2] + "</td><td class='num'>" + r[3] + "</td></tr>";
+      }).join("");
+
+      document.getElementById("comp-note").innerHTML =
+        cfdMcoHit
+          ? "<strong style='color:var(--red)'>Margin Close-Out Warning:</strong> A " + m.toFixed(1) + "% fall breaches the -10% threshold on a minimally funded 5:1 Share CFD, triggering ASIC 50% forced liquidation."
+          : "<strong>Takeaway:</strong> Over " + d + " days, the Share CFD uses 80% less capital than direct shares, magnifying ROE by ~5x, but incurs " + fmt(cfdSwap) + " in swap drag and forfeits " + fmt(frankingVal) + " in Australian franking credits.";
+    }
+    ids.forEach(function(id){ document.getElementById(id).addEventListener("input", calc); });
+    document.querySelectorAll("[data-preset]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        document.querySelectorAll("[data-preset]").forEach(function(b){ b.classList.remove("active"); });
+        btn.classList.add("active");
+        var p = presets[btn.getAttribute("data-preset")];
+        document.getElementById("in-price").value = p[0];
+        document.getElementById("in-qty").value = p[1];
+        document.getElementById("in-move").value = p[2];
+        document.getElementById("in-days").value = p[3];
+        document.getElementById("in-fin").value = p[4];
+        document.getElementById("in-div").value = p[5];
+        calc();
+      });
+    });
+    calc();
+  })();
+  </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="560" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1040" height="6" fill="url(#goldGrad)"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="27" fill="#F0F2F8" font-weight="600">Portfolio Hedging: Short Index CFD vs Protective Put Option</text>
+  <text x="40" y="74" font-family="Arial, sans-serif" font-size="14" fill="#9CA6BA">CFDs deliver linear, low-upfront protection with capped upside; puts preserve upside at the cost of premium &amp; theta</text>
+  <text x="1000" y="531" text-anchor="end" font-family="monospace" font-size="9.5" fill="#6C768C">OPTIONS21 CFD COURSE &#183; IVANHOE INTERNATIONAL PTY LTD &#183; ABN 69 076 144 557 &#183; AFSL 247412</text><text x="520" y="547" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#6C768C">GENERAL INFORMATION AND GENERAL ADVICE ONLY &#8212; DOES NOT TAKE INTO ACCOUNT YOUR OBJECTIVES, FINANCIAL SITUATION OR NEEDS; CONSIDER APPROPRIATENESS BEFORE ACTING &#183; OPTIONS21.COM.AU/ABOUT.HTML#LEGAL</text>
+
+      <rect x="40" y="102" width="600" height="408" rx="12" fill="#161B27" stroke="#2A3045"/>
+      <!-- Axes -->
+      <line x1="90" y1="305" x2="605" y2="305" stroke="#6C768C" stroke-width="1.5"/>
+      <line x1="345" y1="130" x2="345" y2="480" stroke="#6C768C" stroke-width="1.5"/>
+      <text x="580" y="295" font-family="monospace" font-size="11" fill="#9CA6BA">XJO +%</text>
+      <text x="95" y="295" font-family="monospace" font-size="11" fill="#9CA6BA">XJO −%</text>
+      <text x="354" y="146" font-family="monospace" font-size="11" fill="#9CA6BA">Net Portfolio P&amp;L</text>
+
+      <!-- Unhedged portfolio (dashed grey) -->
+      <line x1="120" y1="455" x2="570" y2="155" stroke="#6C768C" stroke-width="2" stroke-dasharray="6,5"/>
+      <text x="505" y="150" font-family="monospace" font-size="11.5" fill="#9CA6BA">Unhedged</text>
+
+      <!-- Put-hedged portfolio (teal hockey stick) -->
+      <polyline points="120,340 345,340 570,190" fill="none" stroke="#22D3EE" stroke-width="3.5"/>
+      <text x="470" y="220" font-family="monospace" font-size="12" fill="#22D3EE" font-weight="700">Put-Hedged (Upside Kept)</text>
+
+      <!-- CFD-hedged portfolio (gold flat line) -->
+      <line x1="120" y1="305" x2="570" y2="305" stroke="#F59E0B" stroke-width="4"/>
+      <text x="125" y="290" font-family="monospace" font-size="12" fill="#FBBF24" font-weight="700">100% CFD-Hedged (Flat / Neutral)</text>
+
+      <!-- Right Comparison Box -->
+      <rect x="665" y="102" width="335" height="408" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="2"/>
+      <text x="688" y="138" font-family="monospace" font-size="13.5" fill="#F59E0B" font-weight="700">WHEN SHORT CFD WINS</text>
+      <text x="688" y="166" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Zero upfront option premium / theta</text>
+      <text x="688" y="190" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Exact dollar sizing (no fixed strikes)</text>
+      <text x="688" y="214" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• High IV makes puts expensive</text>
+      <text x="688" y="238" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Trader accepts capped upside</text>
+
+      <line x1="688" y1="268" x2="975" y2="268" stroke="#2A3045"/>
+
+      <text x="688" y="302" font-family="monospace" font-size="13.5" fill="#22D3EE" font-weight="700">WHEN PUT OPTION WINS</text>
+      <text x="688" y="330" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Event-driven crash protection</text>
+      <text x="688" y="354" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Defined max cost (premium only)</text>
+      <text x="688" y="378" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• No variation margin calls on rally</text>
+      <text x="688" y="402" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Preserves full asymmetric upside</text>
+
+      <rect x="685" y="430" width="295" height="60" rx="8" fill="#1C2235" stroke="#22C55E"/>
+      <text x="700" y="454" font-family="monospace" font-size="12" fill="#22C55E" font-weight="700">PRO TIP: PARTIAL HEDGE</text>
+      <text x="700" y="476" font-family="Arial, sans-serif" font-size="12.5" fill="#F0F2F8">A 50% CFD hedge halves beta while keeping 50% upside.</text>
+      </svg>

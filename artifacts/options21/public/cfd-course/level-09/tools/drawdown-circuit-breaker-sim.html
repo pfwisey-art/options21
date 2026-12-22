@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drawdown Recovery & Monte Carlo Risk-of-Ruin Simulator | Options21 CFD Course</title>
+<meta name="description" content="Drawdown Recovery &amp;amp; Monte Carlo Risk-of-Ruin Simulator — Level 9 interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 9 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 9</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/risk-position-sizer-heat.html">Risk & Heat Sizer</a><a href="../tools/drawdown-circuit-breaker-sim.html" class="active">Drawdown Simulator</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 9</a> &rsaquo; Drawdown Simulator</div>
+    <span class="kicker">Level 9 Interactive Tool &middot; Member Access</span>
+    <h1>Drawdown Recovery &amp; <em>Monte Carlo Risk-of-Ruin Simulator</em></h1>
+    <p class="lede">See the gain needed to recover from a drawdown, then run a seeded <strong>Monte Carlo</strong> of your win rate, payoff and risk per trade to estimate the chance of hitting a drawdown circuit breaker.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Recovery &amp; Simulation Inputs</h3>
+        <div class="field"><label>Current drawdown from peak (%)</label><input id="dd-dd" type="number" step="1" min="0" max="95" value="20"></div>
+        <div class="field"><label>Win rate (%)</label><input id="dd-wr" type="number" step="1" value="45"></div>
+        <div class="field"><label>Average win (R)</label><input id="dd-w" type="number" step="0.1" value="1.8"></div>
+        <div class="field"><label>Average loss (R)</label><input id="dd-l" type="number" step="0.1" value="1.0"></div>
+        <div class="field"><label>Risk per trade (% of equity, compounded)</label><input id="dd-r" type="number" step="0.25" value="1"></div>
+        <div class="field"><label>Trades per simulation path</label><input id="dd-n" type="number" step="10" value="200"></div>
+        <div class="field"><label>Drawdown circuit-breaker threshold (%)</label><input id="dd-th" type="number" step="1" value="15"></div>
+        <div class="field"><label>Simulation paths</label><input id="dd-p" type="number" step="100" value="2000"></div>
+        <button type="button" class="btn primary" id="dd-run">Run Monte Carlo</button>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Results</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Gain Needed to Recover</div><div class="k-val" id="dd-rec">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Expectancy per Trade</div><div class="k-val" id="dd-exp">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Paths Hitting Breaker</div><div class="k-val" id="dd-hit">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Median Max Drawdown</div><div class="k-val" id="dd-med">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">95th pct Max Drawdown</div><div class="k-val" id="dd-p95">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Median Ending Equity</div><div class="k-val" id="dd-end">&mdash;</div></div>
+        </div>
+        <canvas id="dd-canvas" width="520" height="220" style="width:100%;background:#0B0E16;border:1px solid var(--border,#2A3045);border-radius:10px"></canvas>
+        <div class="callout info" id="dd-note"></div>
+      </div>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Drawdown</th><th>Gain needed to recover</th></tr></thead>
+      <tbody id="dd-table"></tbody>
+    </table></div>
+    <script>
+    (function(){
+      function g(k){ return Number(document.getElementById("dd-" + k).value) || 0; }
+      function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+      function recovery(d){ return d >= 1 ? Infinity : 1 / (1 - d) - 1; }
+      function draw(curves){
+        var cv = document.getElementById("dd-canvas"), ctx = cv.getContext("2d");
+        ctx.clearRect(0, 0, cv.width, cv.height);
+        var all = [].concat.apply([], curves), mn = Math.min.apply(null, all), mx = Math.max.apply(null, all);
+        if (mx - mn < 1e-9) mx = mn + 1;
+        var cols = ["#22D3EE", "#F59E0B", "#22C55E", "#A78BFA", "#EF4444", "#FBBF24"];
+        curves.forEach(function(c, ci){
+          ctx.beginPath();
+          c.forEach(function(v, i){ var x = i / (c.length - 1) * (cv.width - 20) + 10; var y = cv.height - 10 - (v - mn) / (mx - mn) * (cv.height - 20); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y); });
+          ctx.strokeStyle = cols[ci % cols.length]; ctx.lineWidth = 1.5; ctx.stroke();
+        });
+      }
+      function calc(){
+        var d = Math.min(95, Math.max(0, g("dd"))) / 100;
+        document.getElementById("dd-rec").textContent = "+" + (recovery(d) * 100).toFixed(1) + "%";
+        var p = g("wr") / 100, w = g("w"), l = g("l"), r = g("r") / 100;
+        var ex = p * w - (1 - p) * l;
+        document.getElementById("dd-exp").textContent = (ex >= 0 ? "+" : "−") + Math.abs(ex).toFixed(2) + " R";
+        var n = Math.max(1, Math.min(2000, Math.round(g("n")))), paths = Math.max(10, Math.min(20000, Math.round(g("p")))), th = g("th") / 100;
+        var rnd = mulberry32(20261222);
+        var hit = 0, maxdds = [], ends = [], curves = [];
+        for (var s = 0; s < paths; s++) {
+          var eq = 1, peak = 1, mdd = 0, curve = [1];
+          for (var t = 0; t < n; t++) {
+            eq *= 1 + r * (rnd() < p ? w : -l);
+            if (eq > peak) peak = eq;
+            var dd = 1 - eq / peak; if (dd > mdd) mdd = dd;
+            if (s < 6 && (t % Math.max(1, Math.floor(n / 200)) === 0 || t === n - 1)) curve.push(eq);
+          }
+          if (mdd >= th) hit++;
+          maxdds.push(mdd); ends.push(eq);
+          if (s < 6) curves.push(curve);
+        }
+        maxdds.sort(function(a, b){ return a - b; }); ends.sort(function(a, b){ return a - b; });
+        var med = maxdds[Math.floor(paths / 2)], p95 = maxdds[Math.floor(paths * 0.95)];
+        var pctHit = hit / paths * 100;
+        document.getElementById("dd-hit").textContent = pctHit.toFixed(1) + "%";
+        document.getElementById("dd-med").textContent = (med * 100).toFixed(1) + "%";
+        document.getElementById("dd-p95").textContent = (p95 * 100).toFixed(1) + "%";
+        document.getElementById("dd-end").textContent = ((ends[Math.floor(paths / 2)] - 1) * 100 >= 0 ? "+" : "−") + Math.abs((ends[Math.floor(paths / 2)] - 1) * 100).toFixed(1) + "%";
+        var note = document.getElementById("dd-note");
+        note.className = pctHit > 50 ? "callout warn" : "callout info";
+        note.innerHTML = "<strong>" + pctHit.toFixed(1) + "%</strong> of " + paths.toLocaleString("en-AU") + " simulated " + n + "-trade paths hit a " + (th * 100).toFixed(0) + "% drawdown at " + (r * 100).toFixed(2) + "% risk per trade. " + (pctHit > 50 ? "Consider lower risk per trade so the circuit breaker is not triggered by normal variance." : "Normal variance stays within the breaker in most paths.") + " Seeded simulation for repeatable teaching results; assumes independent trades.";
+        draw(curves);
+        document.getElementById("dd-table").innerHTML = [5, 10, 15, 20, 30, 40, 50, 75].map(function(x){ return "<tr><td>−" + x + "%</td><td>+" + (recovery(x / 100) * 100).toFixed(1) + "%</td></tr>"; }).join("");
+      }
+      ["dd","wr","w","l","r","n","th","p"].forEach(function(k){ document.getElementById("dd-" + k).addEventListener("input", calc); });
+      document.getElementById("dd-run").addEventListener("click", calc);
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

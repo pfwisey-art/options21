@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 3 Assessment | Options21 CFD Course</title>
+<meta name="description" content="Level 3 25-question multi-asset quiz, 10-instrument watchlist project, templates and rubric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 3 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/multi-asset-spec-explorer.html">Spec Explorer</a><a href="../tools/corporate-action-dividend-calc.html">Corp Actions Calc</a><a href="../assessment/index.html" class="active">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 3</a> &rsaquo; Assessment</div>
+  <span class="kicker">Level 3 Assessment &middot; Member Access</span>
+  <h1>Level 3 <em>Mastery Assessment</em></h1>
+  <p class="lede">Pass the 25-question multi-asset quiz (&ge;80% target), then build a complete 10-instrument watchlist across at least four asset classes with full contract specs and peak AWST/AEST hours.</p>
+
+  <h2>Part 1: 25-Question Interactive Quiz</h2>
+  <div id="l3-quiz-root"></div>
+
+  <h2>Part 2: Practical Exercise &amp; Downloadable Templates</h2>
+  <div class="cards cols-2">
+    <article class="card">
+      <span class="kicker">Exercise 3.1 &middot; Multi-Asset Watchlist</span>
+      <h3>10-Instrument Watchlist Across &ge;4 Asset Classes</h3>
+      <p>Audit 10 live instruments on an ASIC-regulated demo platform across at least four asset classes (e.g. FX, Indices, Commodities, Shares/Bonds). Document contract size, AUD tick/pip value, typical spread, spread-to-ATR %, long &amp; short overnight financing, and peak liquidity hours.</p>
+      <div class="card-foot"><a href="../downloads/multi-asset-watchlist-template.csv" download>Download CSV Template &darr;</a></div>
+    </article>
+    <article class="card">
+      <span class="kicker">Exercise 3.2 &middot; Selection Filter</span>
+      <h3>Underlying Selection Scorecard</h3>
+      <p>Score each of your 10 watchlist instruments out of 25 on spread-to-ATR efficiency, AWST/AEST session fit, financing economics, event clarity and diversification, then shortlist your top 3 primary instruments.</p>
+      <div class="card-foot"><a href="../downloads/underlying-selection-scorecard.md" download>Download Scorecard (.md) &darr;</a></div>
+    </article>
+  </div>
+
+  <h2>Part 3: Level 3 Grading Rubric (100 Points)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th class="num">Weight</th><th>Pass Standard (80%+)</th><th>Distinction Standard (95%+)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>25-Question Quiz</strong></td><td class="num">50 pts</td><td>&ge;20/25 correct across FX, Indices, Commodities, Shares, Bonds &amp; Crypto.</td><td>&ge;24/25 correct with zero errors on ASIC caps, contango/backwardation or bond duration.</td></tr>
+        <tr><td><strong>10-Instrument Watchlist CSV</strong></td><td class="num">35 pts</td><td>&ge;4 asset classes, accurate AUD tick/pip values, live spreads, long/short swaps &amp; peak hours.</td><td>Includes verified Spread-to-ATR % and notes on Cash vs Futures choice and dividend/rollover dates.</td></tr>
+        <tr><td><strong>Top-3 Shortlist Rationale</strong></td><td class="num">15 pts</td><td>Clear justification tied to AWST/AEST availability and non-redundant correlation.</td><td>Demonstrates quantitative friction advantage of the chosen 3 markets over rejected candidates.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <a class="btn" href="../index.html">&larr; Back to Level 3 Hub</a>
+    <a class="btn primary" href="../../index.html">Return to CFD Course Home &rarr;</a>
+  </div>
+  <script>
+    window.addEventListener("DOMContentLoaded", function(){
+      window.initOptions21Quiz("l3-quiz-root", [{"q":"What is the ASIC retail leverage cap for Major FX pairs (e.g. AUD/USD, EUR/USD)?","options":["50:1","30:1","20:1","10:1"],"answer":1,"rationale":"Major FX pairs are capped at 30:1 (3.33% initial margin)."},{"q":"What is the ASIC retail leverage cap for Gold (XAU/USD) and Major Stock Indices (ASX 200, S&P 500)?","options":["30:1","20:1","10:1","5:1"],"answer":1,"rationale":"Minor FX, Gold, and Major Stock Indices sit at the 20:1 tier."},{"q":"What is the ASIC retail leverage cap for Sovereign Bond CFDs (e.g. US 10Y Treasury, Bund)?","options":["20:1","10:1","5:1","2:1"],"answer":2,"rationale":"Bond CFDs are not listed in section 7(2)(a)-(d) of Instrument 2020/986, so the 5:1 cap (20% initial margin) for other underlyings in section 7(2)(e) applies. WTI/Brent crude oil CFDs are capped at 10:1."},{"q":"On EUR/AUD (1.0 standard lot = 100,000 EUR), what is the exact AUD value of 1 pip?","options":["A$15.29","A$10.00","A$6.50","A$100.00"],"answer":1,"rationale":"Because AUD is the quote currency, 0.0001 × 100,000 = A$10.00 exact."},{"q":"Why does holding long AUD/USD and long AUD/JPY simultaneously create hidden concentration?","options":["Because both pairs share AUD as the risk-on commodity base currency via triangular cross linkage (AUD/JPY = AUD/USD × USD/JPY)","Because both are capped at 5:1","Because neither charges swap","Because JPY is pegged to AUD"],"answer":0,"rationale":"Both positions express an AUD risk-on view and often sell off together in risk-off shocks."},{"q":"Which macro factor most strongly drives medium-term FX trends alongside interest-rate differentials for AUD, NZD and CAD?","options":["Commodity prices and terms of trade","UK stamp duty","ASX franking credits","Bitcoin halving"],"answer":0,"rationale":"AUD, NZD and CAD are commodity-linked currencies sensitive to iron ore, energy, dairy and global risk sentiment."},{"q":"What is the primary trade-off between a Cash Index CFD and a Futures-Based Index CFD?","options":["Cash has tighter spreads + daily overnight financing; Futures has wider spreads + zero overnight financing + quarterly rollover","Cash has quarterly expiry; Futures never expires","Futures pays franking credits","Cash is centrally cleared on ASX 24"],"answer":0,"rationale":"Cash suits intraday/short swings; Futures often wins on multi-week holds or hedges because daily swap is eliminated."},{"q":"Why do Cash DAX 40 Index CFDs NOT receive separate dividend adjustments?","options":["German companies never pay dividends","The DAX 40 is a total-return (performance) index that already assumes dividends are reinvested","ASIC banned DAX dividends","DAX is priced in USD"],"answer":1,"rationale":"Unlike price indices (ASX 200, S&P 500), the DAX 40 index formula already includes reinvested dividends."},{"q":"Which two sectors dominate the S&P/ASX 200 index weight?","options":["Technology and Healthcare","Financials (major banks) and Materials (iron ore / resource miners)","Utilities and Real Estate","Consumer Staples and Defence"],"answer":1,"rationale":"Banks and resource miners represent roughly half of the ASX 200, driving high dividend yields and China/commodity sensitivity."},{"q":"What is 'Contango' in a commodity futures curve (e.g. WTI Crude Oil)?","options":["Back-month futures trade ABOVE the front-month contract, creating negative roll yield for long holders","Front-month trades above back-month","Zero spread between bid and offer","A guaranteed stop fee"],"answer":0,"rationale":"Contango reflects storage and financing costs; rolling long positions from cheaper front months into pricier back months creates negative carry."},{"q":"When an undated WTI Crude Oil CFD rolls from a $72.00 front-month future to a $73.20 next-month future, do long holders earn a free $1.20 profit?","options":["Yes — free rollover gain","No — the broker simultaneously posts a −$1.20 rollover cash adjustment so the instant of rollover is net-zero","Only on Fridays","Only if leverage is 10:1"],"answer":1,"rationale":"Rollover adjustments offset the mechanical price jump between contract months so neither longs nor shorts receive a windfall."},{"q":"What is 'Backwardation' on a commodity curve?","options":["Spot scarcity pushes front-month futures ABOVE back-month futures, generating positive roll yield for longs","Prices falling every day","A broker platform crash","Negative interest rates"],"answer":0,"rationale":"Tight physical supply creates backwardation, rewarding long holders on contract rolls."},{"q":"What two macro variables most consistently drive Gold (XAU/USD) CFDs?","options":["US real yields (TIPS) and the US Dollar (DXY)","ASX bank earnings and RBA franking","OPEC+ quotas and wheat harvests","Bitcoin hashrate"],"answer":0,"rationale":"Falling US real yields and a weaker USD lower the opportunity cost of holding non-yielding gold."},{"q":"What extra cost can suddenly appear on a SHORT Share CFD in a heavily shorted stock?","options":["Franking credit tax","A hard-to-borrow daily fee (and potential recall / close-only restriction)","UK stamp duty","ASX CHESS transfer fee"],"answer":1,"rationale":"Brokers pass through underlying stock-lending borrow costs on scarce shortable equities."},{"q":"How are ETF CFDs (e.g. VAS, IVV, QQQ) treated under ASIC retail rules?","options":["Like Major FX (30:1)","Like Share CFDs (5:1 cap, share commission schedule, basket dividend adjustments)","Like Crypto CFDs (2:1)","Zero margin required"],"answer":1,"rationale":"ETF CFDs follow equity/share CFD margin caps (5:1) and dividend/commission mechanics."},{"q":"If you believe US 10-Year Treasury yields are about to FALL sharply, which Bond CFD position profits?","options":["Short US 10Y Bond CFD","Long US 10Y Bond CFD (bond prices move inversely to yields)","Neither — bond CFDs do not move with yields","Long USD/JPY only"],"answer":1,"rationale":"Bond prices rise when yields fall; going long a bond CFD is a dovish / falling-yield bet."},{"q":"A US 10Y Bond CFD has a modified duration of 7.5. If 10Y yields jump +0.50% (+50 bps) on hot CPI, approximately how much does the bond CFD price fall?","options":["−0.50%","−3.75%","−7.50%","−15.0%"],"answer":1,"rationale":"ΔPrice % ≈ −Duration × ΔYield % = −7.5 × (+0.50%) = −3.75%."},{"q":"At ASIC's 5:1 Bond CFD leverage cap, how much does that −3.75% bond price move impact minimum initial margin?","options":["−3.75%","−7.5%","−18.75%","−37.5%"],"answer":2,"rationale":"5× leverage magnifies a 3.75% price drop into an 18.75% drop on posted initial margin."},{"q":"What is the ASIC retail leverage cap for Crypto-Asset CFDs?","options":["10:1","5:1","2:1","1:1"],"answer":2,"rationale":"Crypto-asset CFDs are capped at 2:1 (50% initial margin) under ASIC PIO 2020/986."},{"q":"Why are retail Crypto CFDs not uniformly offered across ASIC-regulated Australian brokers?","options":["ASIC banned Bitcoin ownership","2:1 caps, 24x7 weekend gap risk, steep funding spreads and strict DDO/TMD compliance requirements deter many issuers","Crypto cannot be priced in AUD","Only SMSFs can trade crypto CFDs"],"answer":1,"rationale":"Strict DDO/TMD obligations and extreme 24x7 gap/volatility risks mean many ASIC issuers decline to offer retail crypto CFDs."},{"q":"What happens if an Australian retail trader opens an offshore 50:1 Crypto CFD account outside ASIC jurisdiction?","options":["ASIC still protects them","They forfeit Australian segregated client money, 50% close-out, negative balance protection and AFCA dispute access","They receive franking credits","Their spreads become zero"],"answer":1,"rationale":"Offshore unregulated venues sit outside ASIC and AFCA legal protections."},{"q":"Why is the Spread-to-ATR ratio a critical watchlist filter?","options":["It measures how much of an instrument's typical daily range is immediately consumed by spread friction","It calculates franking credits","It predicts central bank hikes","It replaces stop-loss orders"],"answer":0,"rationale":"If spread consumes 15%–25% of daily ATR, short-term setups face an almost insurmountable friction hurdle."},{"q":"Which trading sessions align naturally with awake daytime and evening desk hours in Perth (AWST / UTC+8)?","options":["Asian/ASX session (7am–2pm AWST) and London Open / early NY overlap (3pm–10pm AWST)","Only 3am–5am AWST","Only Sunday afternoons","ASX does not trade during AWST daytime"],"answer":0,"rationale":"Perth's UTC+8 timezone cleanly covers both ASX/Asia daytime sessions and the London Open / early NY overlap."},{"q":"Why is the saying 'trading seven markets badly beats trading one market well' false?","options":["Because deep mastery of 1–3 liquid markets' ATR, rollover, spread and catalyst behaviour consistently outperforms diluted attention across many noisy instruments","Because ASIC limits accounts to one instrument","Because brokers charge extra for a second chart","Because indices never trend"],"answer":0,"rationale":"Focused specialisation builds execution precision and prevents hidden correlated over-betting."},{"q":"What is the main risk of holding an ASX dual-listed stock CFD (e.g. BHP) overnight without checking US ADR sessions?","options":["Overnight moves in US-listed ADRs and commodity futures frequently cause large ASX opening gaps past regular stops","ASX cancels overnight orders","Dividends double","Margin drops to 2:1"],"answer":0,"rationale":"BHP and RIO price discovery continues in London and New York overnight, creating opening gap risk on the ASX."}]);
+    });
+  </script>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

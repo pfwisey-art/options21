@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 8.4: Commodity &amp; Bond Duration Overlays | Options21 CFD Course</title>
+<meta name="description" content="Use gold, oil and bond CFDs to adjust commodity and interest-rate exposure without trading the physical holdings.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 8 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 8</a><a href="topic-cards.html">Topic Cards</a><a href="tools/portfolio-overlay-attribution.html">Overlay Attribution</a><a href="tools/smsf-drs-readiness-check.html">SMSF DRS Check</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 8</a> &rsaquo; Lesson 8.4</div>
+      <span class="kicker">Level 8 &middot; Lesson 8.4 &middot; 70 min</span>
+      <h1>Commodity &amp; Bond Duration Overlays</h1>
+      <p class="lede">Use gold, oil and bond CFDs to adjust commodity and interest-rate exposure without trading the physical holdings.</p>
+      <section class="audio-box" aria-label="Lesson 8.4 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 8.4 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-04.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Four covers commodity and interest-rate exposure. A short gold CFD can offset part of a gold-miner equity position, and a short oil CFD can hedge an energy producer. Bond CFDs can adjust portfolio duration without touching the physical bond allocation. Size these overlays with the sensitivity of the holding to the commodity or to interest rates, and include financing and roll costs.</p>
+  </details>
+</section>
+      
+      <h2>1. Commodity Exposure Overlays</h2>
+      <ul>
+        <li><strong>Short gold CFD against a gold-miner equity position:</strong> miners are leveraged to the gold price, so estimate the miner&rsquo;s sensitivity (beta to gold) before sizing.</li>
+        <li><strong>Short oil CFD against an energy producer:</strong> reduces crude-price risk while keeping company-specific and dividend exposure.</li>
+      </ul>
+      <div class="formula-box">Commodity hedge notional = Holding value &times; Sensitivity to commodity &times; Hedge coverage %</div>
+      <div class="worked-example callout info"><strong>Illustrative:</strong> A$80,000 in gold miners with beta 1.6 to gold. A 50% hedge needs short gold exposure of A$80,000 &times; 1.6 &times; 0.50 = <strong>A$64,000</strong>. At gold US$2,650 and AUD/USD 0.65, gold is about A$4,077/oz, so &asymp; 15.7 oz &rarr; about <strong>16 gold CFDs</strong> (1 oz each).</div>
+      <h2>2. Bond CFDs and Portfolio Duration</h2>
+      <p><strong>Bond CFDs adjust portfolio duration without touching the physical bond allocation.</strong> Shorting bond futures CFDs lowers duration (less sensitivity to rising yields); buying them raises duration.</p>
+      <div class="formula-box">Duration change &asymp; &minus;Modified duration &times; Yield change &nbsp;&middot;&nbsp; Bond CFD contracts = Target DV01 change &divide; DV01 per contract</div>
+      <p>Bond prices fall when yields rise. Watch contract specifications: bond CFDs may reference futures with quarterly expiries and roll adjustments, or cash bonds with daily financing.</p>
+      <h2>3. Overlay Discipline</h2>
+      <ul>
+        <li>Define the objective (hedge vs tactical view) and the time horizon.</li>
+        <li>Hold margin cash for adverse moves on the overlay.</li>
+        <li>Measure results with attribution: underlying, overlay, currency and costs (Lesson 8.6).</li>
+      </ul>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-03-fx-and-concentrated-portfolio-hedges.html">&larr; 8.3: FX Overlay Hedging &amp; Concentrated Stock Mandates</a>
+        <a class="btn primary" href="lesson-05-cfds-in-smsf-context.html">Next: 8.5 CFDs in an SMSF: SIS Act, DRS &amp; Sole Purpose Test &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

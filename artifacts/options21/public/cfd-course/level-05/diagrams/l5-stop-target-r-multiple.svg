@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="560" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1040" height="6" fill="url(#goldGrad)"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="27" fill="#F0F2F8" font-weight="600">Stop Placement, Position Sizing & R-Multiple Geometry</text>
+  <text x="40" y="74" font-family="Arial, sans-serif" font-size="14" fill="#9CA6BA">Risk 1R at invalidation; size contracts from stop distance so every trade carries identical dollar risk</text>
+  <text x="1000" y="531" text-anchor="end" font-family="monospace" font-size="9.5" fill="#6C768C">OPTIONS21 CFD COURSE &#183; IVANHOE INTERNATIONAL PTY LTD &#183; ABN 69 076 144 557 &#183; AFSL 247412</text><text x="520" y="547" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#6C768C">GENERAL INFORMATION AND GENERAL ADVICE ONLY &#8212; DOES NOT TAKE INTO ACCOUNT YOUR OBJECTIVES, FINANCIAL SITUATION OR NEEDS; CONSIDER APPROPRIATENESS BEFORE ACTING &#183; OPTIONS21.COM.AU/ABOUT.HTML#LEGAL</text>
+
+      <rect x="40" y="102" width="600" height="408" rx="12" fill="#161B27" stroke="#2A3045"/>
+      <!-- Target 2R / 3R bands -->
+      <rect x="70" y="130" width="540" height="72" fill="#22C55E" fill-opacity="0.14"/>
+      <line x1="70" y1="130" x2="610" y2="130" stroke="#22C55E" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="82" y="152" font-family="monospace" font-size="13" fill="#22C55E" font-weight="700">TARGET 2 (+3.0R) · Trail Remainder</text>
+
+      <rect x="70" y="202" width="540" height="90" fill="#22C55E" fill-opacity="0.08"/>
+      <line x1="70" y1="202" x2="610" y2="202" stroke="#22D3EE" stroke-width="2" stroke-dasharray="6,4"/>
+      <text x="82" y="224" font-family="monospace" font-size="13" fill="#22D3EE" font-weight="700">TARGET 1 (+2.0R) · Scale 50% Out</text>
+
+      <!-- Entry Line -->
+      <line x1="70" y1="340" x2="610" y2="340" stroke="#F59E0B" stroke-width="2.5"/>
+      <text x="82" y="330" font-family="monospace" font-size="13" fill="#FBBF24" font-weight="700">ENTRY TRIGGER (0R) · Reversal Close</text>
+
+      <!-- Risk 1R band -->
+      <rect x="70" y="340" width="540" height="95" fill="#EF4444" fill-opacity="0.16"/>
+      <line x1="70" y1="435" x2="610" y2="435" stroke="#EF4444" stroke-width="2.5"/>
+      <text x="82" y="458" font-family="monospace" font-size="13" fill="#EF4444" font-weight="700">HARD STOP (-1.0R) · Beyond Swing Low + 0.25 ATR</text>
+
+      <!-- Price path -->
+      <polyline points="90,375 160,310 230,395 300,340 375,270 430,295 510,202 580,138"
+        fill="none" stroke="#F0F2F8" stroke-width="3.5"/>
+      <circle cx="300" cy="340" r="7" fill="#F59E0B"/>
+
+      <!-- Right Formula Panel -->
+      <rect x="665" y="102" width="335" height="408" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+      <text x="688" y="138" font-family="monospace" font-size="14" fill="#F59E0B" font-weight="700">POSITION SIZING FORMULA</text>
+      <rect x="685" y="154" width="295" height="72" rx="8" fill="#1C2235" stroke="#2A3045"/>
+      <text x="832" y="182" text-anchor="middle" font-family="monospace" font-size="13" fill="#22D3EE" font-weight="700">Contracts = (Capital × Risk%)</text>
+      <text x="832" y="208" text-anchor="middle" font-family="monospace" font-size="13" fill="#F0F2F8">÷ (Stop Distance × Tick Value)</text>
+
+      <text x="688" y="260" font-family="monospace" font-size="13" fill="#F0F2F8" font-weight="700">WORKED EXAMPLE (ASX 200)</text>
+      <text x="688" y="286" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">Account Equity: <tspan fill="#F0F2F8">A$50,000</tspan></text>
+      <text x="688" y="308" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">Hard Risk (1.0%): <tspan fill="#F59E0B" font-weight="700">A$500 (= 1R)</tspan></text>
+      <text x="688" y="330" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">Stop Distance: <tspan fill="#F0F2F8">50 index points</tspan></text>
+      <text x="688" y="352" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">CFD Multiplier: <tspan fill="#F0F2F8">A$1 / point</tspan></text>
+      <text x="688" y="378" font-family="monospace" font-size="14" fill="#22C55E" font-weight="700">Size = 500 ÷ 50 = 10 CFDs</text>
+
+      <rect x="685" y="400" width="295" height="90" rx="8" fill="#1C2235" stroke="#22D3EE"/>
+      <text x="700" y="424" font-family="monospace" font-size="12" fill="#22D3EE" font-weight="700">THREE STOP DISCIPLINES</text>
+      <text x="700" y="446" font-family="Arial, sans-serif" font-size="12.5" fill="#F0F2F8">• Structural: beyond swing high/low</text>
+      <text x="700" y="464" font-family="Arial, sans-serif" font-size="12.5" fill="#F0F2F8">• Volatility: 1.5×–2.0× 14-period ATR</text>
+      <text x="700" y="482" font-family="Arial, sans-serif" font-size="12.5" fill="#F0F2F8">• Time: exit if thesis stalls by close</text>
+      </svg>

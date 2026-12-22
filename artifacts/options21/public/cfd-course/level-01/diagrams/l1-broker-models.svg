@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="560" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1040" height="6" fill="url(#goldGrad)"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="28" fill="#F0F2F8" font-weight="600">CFD Broker Execution Models: Market Maker vs DMA vs Hybrid</text>
+  <text x="40" y="74" font-family="Arial, sans-serif" font-size="14" fill="#9CA6BA">How client orders are priced, routed and hedged — and where conflicts of interest arise</text>
+  <text x="1000" y="531" text-anchor="end" font-family="monospace" font-size="9.5" fill="#6C768C">OPTIONS21 CFD COURSE &#183; IVANHOE INTERNATIONAL PTY LTD &#183; ABN 69 076 144 557 &#183; AFSL 247412</text><text x="520" y="547" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#6C768C">GENERAL INFORMATION AND GENERAL ADVICE ONLY &#8212; DOES NOT TAKE INTO ACCOUNT YOUR OBJECTIVES, FINANCIAL SITUATION OR NEEDS; CONSIDER APPROPRIATENESS BEFORE ACTING &#183; OPTIONS21.COM.AU/ABOUT.HTML#LEGAL</text>
+
+      <rect x="40" y="108" width="300" height="390" rx="12" fill="#161B27" stroke="#F59E0B" stroke-width="2"/>
+      <text x="190" y="142" text-anchor="middle" font-family="monospace" font-size="13" fill="#FBBF24">1. MARKET MAKER (B-BOOK)</text>
+      <rect x="70" y="164" width="240" height="48" rx="8" fill="#1C2235" stroke="#2A3045"/>
+      <text x="190" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#F0F2F8">Client Order</text>
+      <line x1="190" y1="212" x2="190" y2="246" stroke="#F59E0B" stroke-width="2" marker-end="url(#arrowGold)"/>
+      <rect x="70" y="252" width="240" height="68" rx="8" fill="#0D0F14" stroke="#F59E0B"/>
+      <text x="190" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#FBBF24" font-weight="700">Broker Dealing Desk</text>
+      <text x="190" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#9CA6BA">Takes opposite side internally</text>
+      <text x="64" y="356" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Tighter fixed/min spreads</text>
+      <text x="64" y="382" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Guaranteed stops often offered</text>
+      <text x="64" y="408" font-family="Arial, sans-serif" font-size="13" fill="#EF4444">• Conflict: client loss = book gain</text>
+      <text x="64" y="434" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">• May restrict scalping / news</text>
+
+      <rect x="370" y="108" width="300" height="390" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2"/>
+      <text x="520" y="142" text-anchor="middle" font-family="monospace" font-size="13" fill="#22D3EE">2. DIRECT MARKET ACCESS (DMA)</text>
+      <rect x="400" y="164" width="240" height="48" rx="8" fill="#1C2235" stroke="#2A3045"/>
+      <text x="520" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#F0F2F8">Client Order (L2 Depth)</text>
+      <line x1="520" y1="212" x2="520" y2="246" stroke="#22D3EE" stroke-width="2" marker-end="url(#arrowTeal)"/>
+      <rect x="400" y="252" width="240" height="68" rx="8" fill="#0D0F14" stroke="#22D3EE"/>
+      <text x="520" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#22D3EE" font-weight="700">ASX / Exchange Order Book</text>
+      <text x="520" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#9CA6BA">Broker mirrors 1:1 hedge in market</text>
+      <text x="394" y="356" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Raw exchange spread + comm.</text>
+      <text x="394" y="382" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Participates in ASX auctions</text>
+      <text x="394" y="408" font-family="Arial, sans-serif" font-size="13" fill="#22C55E">• Aligned: broker earns commission</text>
+      <text x="394" y="434" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">• Still an OTC claim on broker</text>
+
+      <rect x="700" y="108" width="300" height="390" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+      <text x="850" y="142" text-anchor="middle" font-family="monospace" font-size="13" fill="#22C55E">3. HYBRID (NET HEDGING)</text>
+      <rect x="730" y="164" width="240" height="48" rx="8" fill="#1C2235" stroke="#2A3045"/>
+      <text x="850" y="193" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#F0F2F8">Client Flow Aggregated</text>
+      <line x1="850" y1="212" x2="850" y2="246" stroke="#22C55E" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <rect x="730" y="252" width="240" height="68" rx="8" fill="#0D0F14" stroke="#22C55E"/>
+      <text x="850" y="280" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#22C55E" font-weight="700">Internalise + Hedge Net</text>
+      <text x="850" y="302" text-anchor="middle" font-family="Arial, sans-serif" font-size="12" fill="#9CA6BA">Offsetting clients netted; excess A-booked</text>
+      <text x="724" y="356" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Standard at large AU issuers</text>
+      <text x="724" y="382" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">• Lowers hedging costs on retail</text>
+      <text x="724" y="408" font-family="Arial, sans-serif" font-size="13" fill="#FBBF24">• Must disclose in PDS &amp; RG 227</text>
+      <text x="724" y="434" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">• Check execution policy for routing</text>
+      </svg>

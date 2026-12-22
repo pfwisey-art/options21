@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SC-06: Gap Trade | Options21 CFD Course</title>
+<meta name="description" content="Trade either the opening drive (gap-and-go) or the fade back to prior cash close (gap fill) when an equity or index opens with a meaningful overnight gap.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 5 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 5</a><a href="../strategy-cards/index.html" class="active">10 Strategy Cards</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/strategy-card-builder.html">Strategy Builder</a><a href="../tools/r-multiple-expectancy-sim.html">Expectancy Sim</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 5</a> &rsaquo; <a href="index.html">Strategy Cards</a> &rsaquo; SC-06</div>
+    <div class="sc-header">
+      <span class="kicker">Options21 10-Point Strategy Card Standard &middot; Level 5 &middot; SC-06</span>
+      <h1 style="margin-bottom:8px">Gap Trade</h1>
+      <p class="lede" style="margin-bottom:0">Trade either the opening drive (gap-and-go) or the fade back to prior cash close (gap fill) when an equity or index opens with a meaningful overnight gap.</p>
+      <div class="sc-meta-row">
+        <span class="sc-pill gold">Event / Catalyst</span>
+        <span class="sc-pill teal">Hold: Intraday</span>
+        <span class="sc-pill">Reference: ASX 200 / CBA.AX / US500 Open</span>
+        <span class="sc-pill">ASIC Cap: 20:1 / 5:1</span>
+      </div>
+    </div>
+
+    <div class="sc-grid">
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">01</span><span class="sc-label">Market Context &amp; Setup</span></div><p>Cash market opens with a gap of 0.4%–1.5% from prior official close (e.g. ASX 10:00 AEST / 07:00–08:00 AWST open after overnight US moves, or NYSE 21:30 AWST open). Distinguish exhaustion/news-light gaps (gap-fill candidates) from major earnings/macro breakaway gaps (gap-and-go).</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">02</span><span class="sc-label">Entry Trigger</span></div><p>Wait for the first 5–15 minutes of opening auction noise to settle. Gap-fill: break below first 5m low (for gap-up fade) back toward prior close. Gap-and-go: break above first 15m high on strong cash volume.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">03</span><span class="sc-label">Stop Placement &amp; Hard Risk</span></div><p>Structural stop just beyond the opening session high/low (the gap extreme). Hard risk 0.5%–1.0% equity; time stop exits flat before the session close.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">04</span><span class="sc-label">Target Placement</span></div><p>Gap-fill target: 80%–100% fill to the prior official cash close. Gap-and-go target: 1.5×–2.0× the opening range or 2.0R.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">05</span><span class="sc-label">Position Sizing</span></div><p>Contracts = (Equity × Risk %) ÷ (Stop Distance × AUD Tick Value). Account for opening-auction spread widening—use limit or stop-limit orders where appropriate.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">06</span><span class="sc-label">Full Cost Model</span></div><p>ASX Share CFD (e.g. CBA.AX, 5:1 cap): 0.10% commission each way (min A$10) + ~A$0.02–A$0.04 spread. ASX 200 Index CFD: 1.0–1.5 pt spread, A$0 commission. Zero overnight swap (closed intraday).</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">07</span><span class="sc-label">Expected Holding Period &amp; Funding</span></div><p>Strictly intraday (30 minutes to 5 hours). Overnight financing = A$0. Because share CFD round-trip commission is 0.20%, gap-fill distance on single stocks must exceed ~1.5% to clear the 15% cost hurdle.</p></section>
+      <section class="sc-card"><div class="sc-card-head"><span class="sc-num">08</span><span class="sc-label">Scaling Rules</span></div><p>Take 50% at 50% gap fill (1.0R–1.5R), move stop to breakeven, and close remaining 50% just ahead of the prior close (avoid greed for the final 2 cents).</p></section>
+      <section class="sc-card full"><div class="sc-card-head"><span class="sc-num">09</span><span class="sc-label">Failure Modes &amp; Structural Hazards</span></div><p>Fading a genuine breakaway earnings/macro gap (e.g. unexpected takeover or guidance upgrade), opening-auction spread spikes triggering tight stops, and holding a failed intraday gap trade overnight.</p></section>
+    </div>
+
+    <section class="sc-worked">
+      <div class="sc-card-head"><span class="sc-num">10</span><span class="sc-label" style="color:var(--green)">Worked Example &middot; Australian Broker CFD Execution</span></div>
+      <p><strong>Australian Broker Desk Example (ASX 200 Cash CFD · A$1/pt · 20:1 ASIC Cap):</strong></p>
+      <ul>
+        <li><strong>Account:</strong> A$50,000 | <strong>Hard Risk (0.8R):</strong> A$400.</li>
+        <li><strong>Setup:</strong> Prior ASX cash close 8,210. Overnight US dip causes ASX 08:00 AWST open to gap down to 8,155 (−55 pts) right into Daily support with no AU macro shock.</li>
+        <li><strong>Trigger &amp; Size:</strong> First 15m candle reclaims high at <strong>8,170</strong>; stop below opening low at <strong>8,145</strong> (25 pts). Size = A$400 ÷ 25 = <strong>16 CFDs</strong> (Margin A$6,536).</li>
+        <li><strong>Exit (2.5 hours later):</strong> Gap fills to <strong>8,208</strong> (+38 pts × 16 = <strong>+A$608.00 gross</strong>).</li>
+        <li><strong>Costs:</strong> Spread (1.2 pts × 16 = A$19.20) + A$0 swap = <strong>A$19.20</strong> (3.2% of target). <strong>Net P&amp;L = +A$588.80 (+1.47R).</strong></li>
+      </ul>
+    </section>
+
+    <nav class="sc-nav">
+      <a class="btn" href="sc-05-mean-reversion-rsi-bb.html">&larr; SC-05: Mean Reversion (RSI/BB)</a>
+      <a class="btn" href="index.html">Compare All Cards</a>
+      <a class="btn primary" href="sc-07-news-fade.html">Next: SC-07 News Fade &rarr;</a>
+    </nav>
+  
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

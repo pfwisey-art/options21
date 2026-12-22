@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Asset CFD Contract Spec & Quirk Explorer | Options21 CFD Course</title>
+<meta name="description" content="Explore Share, Index, FX, Commodity, Bond, ETF and Crypto CFD specs, ASIC caps and AUD tick values.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 3 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 3</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/multi-asset-spec-explorer.html" class="active">Spec Explorer</a><a href="../tools/corporate-action-dividend-calc.html">Corp Actions Calc</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 3</a> &rsaquo; Multi-Asset Spec Explorer</div>
+  <span class="kicker">Level 3 Interactive Tool &middot; Member Access</span>
+  <h1>Multi-Asset CFD <em>Contract Spec &amp; Quirk Explorer</em></h1>
+  <p class="lede">Filter every major CFD asset class under ASIC PIO 2020/986, inspect AWST/AEST peak liquidity windows and structural quirks, and calculate instant AUD notional, initial margin and tick/pip values.</p>
+
+  <div class="preset-row" id="cat-filters">
+    <button type="button" class="preset-btn active" data-cat="ALL">All Asset Classes</button>
+    <button type="button" class="preset-btn" data-cat="FX">FX</button>
+    <button type="button" class="preset-btn" data-cat="Index">Indices</button>
+    <button type="button" class="preset-btn" data-cat="Commodity">Commodities</button>
+    <button type="button" class="preset-btn" data-cat="Share">Shares &amp; ETFs</button>
+    <button type="button" class="preset-btn" data-cat="Bond">Bonds</button>
+    <button type="button" class="preset-btn" data-cat="Crypto">Crypto</button>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Instrument</th><th>Class</th><th class="num">ASIC Cap</th><th>Contract Unit</th><th>Peak AWST Hours</th><th>Primary Structural Quirk</th></tr></thead>
+      <tbody id="spec-rows"></tbody>
+    </table>
+  </div>
+
+  <div class="panel" style="margin-top:24px">
+    <h3 style="margin-top:0">Quick AUD Position &amp; Tick/Pip Sizer</h3>
+    <div class="tool-grid" style="margin:0">
+      <div>
+        <div class="field"><label>Select Instrument</label><select id="sp-inst"></select></div>
+        <div class="field"><label>Contracts / Lots</label><input id="sp-qty" type="number" step="0.1" value="1"></div>
+        <div class="field"><label>AUD/USD Rate (for USD conversion)</label><input id="sp-fx" type="number" step="0.005" value="0.654"></div>
+      </div>
+      <div>
+        <div class="kpi-grid" style="margin-bottom:0">
+          <div class="kpi"><div class="k-label">Notional (AUD)</div><div class="k-val" id="sp-not">—</div></div>
+          <div class="kpi"><div class="k-label">Min Initial Margin</div><div class="k-val" id="sp-im">—</div></div>
+          <div class="kpi"><div class="k-label">AUD per Point / Pip</div><div class="k-val" id="sp-tick">—</div></div>
+          <div class="kpi"><div class="k-label">ASIC Cap</div><div class="k-val" id="sp-cap">—</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var specs = [
+      { name:"AUD/USD", cat:"FX", cap:30, unit:"1.0 lot = 100k AUD", hours:"08:00–14:00 & 15:00–22:00", quirk:"Tom-next swap; Wed 3x swap; RBA/CPI spikes", notionalAud: function(q){ return 100000*q; }, tickAud: function(q,fx){ return (10*q)/fx; } },
+      { name:"EUR/USD", cat:"FX", cap:30, unit:"1.0 lot = 100k EUR", hours:"15:00–23:30 AWST", quirk:"Most liquid pair globally; USD-quoted pips", notionalAud: function(q,fx){ return (108000*q)/fx; }, tickAud: function(q,fx){ return (10*q)/fx; } },
+      { name:"USD/MXN (Exotic)", cat:"FX", cap:20, unit:"1.0 lot = 100k USD", hours:"20:00–03:00 AWST", quirk:"Wide spread; steep swap; weekend gap risk", notionalAud: function(q,fx){ return (100000*q)/fx; }, tickAud: function(q,fx){ return (5*q)/fx; } },
+      { name:"ASX 200 Cash (A$25/pt)", cat:"Index", cap:20, unit:"A$25 per index pt", hours:"07:00–13:00 AWST", quirk:"Cash daily swap + Feb/Aug dividend adjustments", notionalAud: function(q){ return 8200*25*q; }, tickAud: function(q){ return 25*q; } },
+      { name:"S&P 500 Cash (US$1/pt)", cat:"Index", cap:20, unit:"US$1 per index pt", hours:"21:30–04:00 AWST", quirk:"Tracks E-mini basis; USD P&L FX conversion", notionalAud: function(q,fx){ return (5900*q)/fx; }, tickAud: function(q,fx){ return (1*q)/fx; } },
+      { name:"Gold XAU/USD (10 oz)", cat:"Commodity", cap:20, unit:"10 troy oz", hours:"15:00–23:30 AWST", quirk:"20:1 cap; inverse to US real yields & DXY", notionalAud: function(q,fx){ return (2650*10*q)/fx; }, tickAud: function(q,fx){ return (10*q)/fx; } },
+      { name:"WTI Crude Oil (100 bbl)", cat:"Commodity", cap:10, unit:"100 barrels", hours:"20:00–02:30 AWST", quirk:"Monthly rollover; contango negative roll yield", notionalAud: function(q,fx){ return (72*100*q)/fx; }, tickAud: function(q,fx){ return (100*q)/fx; } },
+      { name:"CBA.AX Share (100 sh)", cat:"Share", cap:5, unit:"100 CBA shares", hours:"07:00–13:00 AWST", quirk:"0.10% comm; no franking credits; earnings gaps", notionalAud: function(q){ return 120*100*q; }, tickAud: function(q){ return 1*q; } },
+      { name:"VAS.AX ETF (100 units)", cat:"Share", cap:5, unit:"100 ETF units", hours:"07:00–13:00 AWST", quirk:"Treated as share CFD (5:1); quarterly distributions", notionalAud: function(q){ return 100*100*q; }, tickAud: function(q){ return 1*q; } },
+      { name:"US 10Y Treasury Bond", cat:"Bond", cap:5, unit:"US$100/pt contract", hours:"20:00–03:00 AWST", quirk:"Inverse price-yield; ~7.5 modified duration", notionalAud: function(q,fx){ return (110*100*q)/fx; }, tickAud: function(q,fx){ return (100*q)/fx; } },
+      { name:"Bitcoin CFD (0.1 BTC)", cat:"Crypto", cap:2, unit:"0.1 BTC", hours:"24x7 (broker dependent)", quirk:"2:1 cap; limited AU offering; severe weekend gaps", notionalAud: function(q,fx){ return (95000*0.1*q)/fx; }, tickAud: function(q,fx){ return (0.1*q)/fx; } }
+    ];
+    var activeCat = "ALL";
+    function fmt(n){ return "A$" + n.toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function renderTable(){
+      var filtered = activeCat === "ALL" ? specs : specs.filter(function(s){ return s.cat === activeCat; });
+      document.getElementById("spec-rows").innerHTML = filtered.map(function(s){
+        return "<tr><td><strong>" + s.name + "</strong></td><td>" + s.cat + "</td><td class='num'>" + s.cap + ":1</td><td>" + s.unit + "</td><td style='font-family:var(--mono);font-size:12px'>" + s.hours + "</td><td>" + s.quirk + "</td></tr>";
+      }).join("");
+    }
+    var sel = document.getElementById("sp-inst");
+    specs.forEach(function(s, i){ var o = document.createElement("option"); o.value = i; o.textContent = s.name + " (" + s.cap + ":1)"; sel.appendChild(o); });
+    function calc(){
+      var s = specs[+sel.value];
+      var q = +document.getElementById("sp-qty").value || 0;
+      var fx = Math.max(0.1, +document.getElementById("sp-fx").value || 0.654);
+      var not = s.notionalAud(q, fx);
+      document.getElementById("sp-not").textContent = fmt(not);
+      document.getElementById("sp-im").textContent = fmt(not / s.cap);
+      document.getElementById("sp-tick").textContent = fmt(s.tickAud(q, fx));
+      document.getElementById("sp-cap").textContent = s.cap + ":1";
+    }
+    document.querySelectorAll("#cat-filters button").forEach(function(b){
+      b.addEventListener("click", function(){
+        document.querySelectorAll("#cat-filters button").forEach(function(x){ x.classList.remove("active"); });
+        b.classList.add("active");
+        activeCat = b.getAttribute("data-cat");
+        renderTable();
+      });
+    });
+    ["sp-inst","sp-qty","sp-fx"].forEach(function(id){ document.getElementById(id).addEventListener("input", calc); });
+    renderTable();
+    calc();
+  })();
+  </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

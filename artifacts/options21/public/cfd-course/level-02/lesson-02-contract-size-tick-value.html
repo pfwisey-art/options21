@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2.2: Contract Size & Tick Value Across Asset Classes | Options21 CFD Course</title>
+<meta name="description" content="Exact contract sizing and AUD tick/pip value arithmetic across Share, Index, FX and Commodity CFDs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 2 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 2</a><a href="topic-cards.html">Topic Cards</a><a href="tools/cfd-ticket-cost-calculator.html">Ticket & Cost Calc</a><a href="tools/margin-closeout-simulator.html">Margin Close-Out Sim</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 2</a> &rsaquo; Lesson 02</div>
+    <span class="kicker">Level 2 &middot; Lesson 02 of 8 &middot; 75 min &middot; Member Access</span>
+    <h1>Contract Size & Tick Value Across Asset Classes</h1>
+    <p class="lede">Exact contract sizing and AUD tick/pip value arithmetic across Share, Index, FX and Commodity CFDs.</p>
+    <section class="audio-box" aria-label="Lesson 02 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 02 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-02.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Before entering any trade, convert the contract size and tick or pip value into Australian dollars. Share CFDs are usually 1:1, index CFDs specify dollars per point, FX uses lots, and commodities mirror underlying futures units.</p>
+  </details>
+</section>
+    
+      <h2>1. Why Tick Value Comes Before Clicking Buy</h2>
+      <p>One of the fastest ways beginners blow up a demo or live account is misreading contract size&mdash;typing <code>10</code> into an index or FX ticket thinking it means A$10 of risk when it actually controls A$250 per index point or 1,000,000 base currency units. Always verify <strong>Contract Size</strong> and <strong>AUD Value per 1 Point / 1 Pip</strong> in the platform&rsquo;s contract specification panel first.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Asset Class</th><th>Typical Contract Size</th><th>Tick / Pip Definition</th><th>AUD P&amp;L per Move (Example)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Share CFDs (ASX)</strong></td><td>1 CFD = 1 share (some brokers offer 100-unit minis)</td><td>A$0.01 per share</td><td>1,000 CBA CFDs: A$0.01 move = <strong>A$10.00</strong></td></tr>
+            <tr><td><strong>Index CFDs (ASX 200)</strong></td><td>Mini: A$1/pt &middot; Standard: A$25/pt (matches SPI)</td><td>1.0 index point</td><td>1 standard ASX 200 CFD: 10 pt move = <strong>A$250.00</strong></td></tr>
+            <tr><td><strong>FX CFDs (AUD/USD)</strong></td><td>Standard 100k &middot; Mini 10k &middot; Micro 1k</td><td>0.0001 (1 pip)</td><td>1.0 lot = US$10/pip &divide; 0.6540 = <strong>A$15.29/pip</strong></td></tr>
+            <tr><td><strong>Gold CFD (XAU/USD)</strong></td><td>100 troy oz (standard) or 1 oz (mini)</td><td>US$0.01 or US$1.00/oz</td><td>10 oz Gold: US$10 move = US$100 (&approx;<strong>A$153</strong>)</td></tr>
+            <tr><td><strong>WTI Crude Oil CFD</strong></td><td>100 or 1,000 barrels (check PDS)</td><td>US$0.01/bbl</td><td>100 bbl WTI: US$1.00 move = US$100 (&approx;<strong>A$153</strong>)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="formula-box">FX Pip Value in Account Currency (AUD) = (Pip Size &times; Lot Units) &divide; Quote-to-AUD Exchange Rate</div>
+      <div class="worked-example">
+        <h4>Worked Example: AUD-Funded Pip Value on EUR/USD</h4>
+        <p>You trade <strong>0.50 standard lots (50,000 EUR)</strong> of EUR/USD from an AUD-funded account while AUD/USD trades at <code>0.6500</code>.<br>
+        1 pip = 0.0001 &times; 50,000 = <strong>US$5.00 per pip</strong>.<br>
+        Converted to AUD: US$5.00 &divide; 0.6500 = <strong>A$7.69 per pip</strong>. A 40-pip stop-loss equals <strong>A$307.69</strong> of price risk (before spread and swap).</p>
+      </div>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-01-quotes-and-spreads.html">&larr; Lesson 01: The Quote: Bid, Offer & Spread Sources</a>
+      <a class="btn primary" href="lesson-03-margin-and-closeout.html">Lesson 03: Margin Mechanics & ASIC 50% Close-Out Protection &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

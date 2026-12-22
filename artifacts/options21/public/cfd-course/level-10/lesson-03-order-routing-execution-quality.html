@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.3: Order Routing, Last-Look & Measuring Execution Quality | Options21 CFD Course</title>
+<meta name="description" content="Understand last-look execution, requotes, symmetric vs asymmetric slippage, execution speed, rejection rates and the &#x27;too good a price&#x27; filter, and measure execution quality with paired trades and demo-vs-live comparisons.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 10 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 10</a><a href="topic-cards.html">Topic Cards</a><a href="tools/broker-20pt-audit-scorecard.html">Broker Audit Scorecard</a><a href="tools/execution-slippage-analyser.html">Slippage Analyser</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 10</a> &rsaquo; 10.3</div>
+      <span class="kicker">Level 10 &middot; 10.3 &middot; 70 min</span>
+      <h1>Order Routing, Last-Look &amp; Measuring Execution Quality</h1>
+      <p class="lede">Understand last-look execution, requotes, symmetric vs asymmetric slippage, execution speed, rejection rates and the 'too good a price' filter, and measure execution quality with paired trades and demo-vs-live comparisons.</p>
+      <section class="audio-box" aria-label="10.3 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">10.3 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-03.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Three covers order routing and execution quality. Last look execution allows a liquidity provider a short window to accept or reject a trade after the client clicks. Requotes happen when the price changes before the order is filled and the client is offered a new price. Slippage can be symmetric, where improvements and adverse fills are both passed on, or asymmetric, where adverse slippage is kept and improvements are rejected. Execution speed, order rejection rates and filters that reject prices that look too good all affect results. To measure execution quality, log paired trades, compare demo and live fills, and study time and sales around your fills.</p>
+  </details>
+</section>
+      
+      <h2>1. How Orders Are Executed</h2>
+      <ul>
+        <li><strong>Last look:</strong> some liquidity providers reserve a short window to accept or reject a trade at the quoted price after receiving it. Last look can protect providers from stale prices but can also lead to rejections when prices move in the client&rsquo;s favour.</li>
+        <li><strong>Requotes:</strong> the broker offers a new price instead of filling at the requested price.</li>
+        <li><strong>Market vs instant execution:</strong> market execution fills at the available price (slippage possible); instant execution fills at the requested price or requotes.</li>
+      </ul>
+      <figure class="diagram">
+  <img src="diagrams/l10-execution-slippage-audit.png" alt="Execution Quality: Symmetric vs Asymmetric Slippage">
+  <figcaption>
+    <span>Execution Quality: Symmetric vs Asymmetric Slippage</span>
+    <span><a href="diagrams/l10-execution-slippage-audit.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l10-execution-slippage-audit.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <h2>2. Symmetric vs Asymmetric Slippage</h2>
+      <div class="formula-box">Slippage (buy) = Fill price &minus; Requested price &nbsp;&middot;&nbsp; Slippage (sell) = Requested price &minus; Fill price<br>Positive = adverse &middot; Negative = price improvement</div>
+      <p>Over many fills, a fair venue produces a distribution with improvements and adverse slips. If improvements are rare and adverse slips common, the mean slippage is adverse and is a real cost.</p>
+      <h2>3. Speed, Rejections and Filters</h2>
+      <ul>
+        <li><strong>Execution speed:</strong> latency matters most for short-term strategies.</li>
+        <li><strong>Order rejection rates:</strong> track the share of orders rejected, especially around news.</li>
+        <li><strong>The &ldquo;too good a price&rdquo; filter:</strong> some systems reject orders when the requested price differs from the current price beyond a tolerance; check whether it applies symmetrically.</li>
+      </ul>
+      <h2>4. Measuring Execution Quality</h2>
+      <ol>
+        <li><strong>Paired trades:</strong> record requested and filled prices for at least 30 orders, split by order type and time of day.</li>
+        <li><strong>Demo vs live comparisons:</strong> demo fills are often idealised; compare demo and live slippage on the same setups.</li>
+        <li><strong>Time-and-sales studies:</strong> compare your fill with trades printed in the underlying market around the same moment.</li>
+      </ol>
+      <div class="worked-example callout info"><strong>Worked example (illustrative):</strong> 40 ASX 200 CFD market orders: 14 improved by an average 0.4 points, 16 filled at the requested price, 10 slipped adversely by an average 0.9 points. Mean slippage = (10 &times; 0.9 &minus; 14 &times; 0.4) &divide; 40 = <strong>+0.085 points adverse</strong> per order &mdash; small and roughly symmetric. If improvements were instead rejected, the mean would rise to about +0.225 points.</div>
+      <div class="cta"><a class="btn primary" href="tools/execution-slippage-analyser.html">Open the Execution Quality &amp; Slippage Analyser &rarr;</a></div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-02-choosing-and-auditing-a-broker.html">&larr; 10.2: Choosing a Broker: ASIC Client Money, PDS/TMD &amp; Financials</a>
+        <a class="btn primary" href="lesson-04-underlying-market-structure-flows.html">Next: 10.4 Underlying Venues, Dealer Flows, COT &amp; Sentiment Overlays &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

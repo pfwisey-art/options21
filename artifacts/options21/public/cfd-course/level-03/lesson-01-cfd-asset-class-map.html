@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L3.1: The CFD Asset Class Map & ASIC Leverage Tiers | Options21 CFD Course</title>
+<meta name="description" content="Complete desk reference mapping underlying references, trading hours, ASIC retail leverage caps and structural quirks across every CFD class.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 3 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 3</a><a href="topic-cards.html">Topic Cards</a><a href="tools/multi-asset-spec-explorer.html">Spec Explorer</a><a href="tools/corporate-action-dividend-calc.html">Corp Actions Calc</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 3</a> &rsaquo; Lesson 01</div>
+    <span class="kicker">Level 3 &middot; Lesson 01 of 8 &middot; 60 min &middot; Member Access</span>
+    <h1>The CFD Asset Class Map & ASIC Leverage Tiers</h1>
+    <p class="lede">Complete desk reference mapping underlying references, trading hours, ASIC retail leverage caps and structural quirks across every CFD class.</p>
+    <section class="audio-box" aria-label="Lesson 01 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 01 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-01.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Every CFD asset class inherits the trading hours, liquidity profile and pricing quirks of its underlying market. Review all eight major categories from 30:1 Major FX down to 2:1 Crypto CFDs.</p>
+  </details>
+</section>
+    
+      <h2>1. One Product Wrapper, Eight Distinct Microstructures</h2>
+      <p>Although Share, Index, FX, Commodity, Bond, ETF and Crypto CFDs all sit inside the same broker platform, their underlying liquidity engines behave very differently. Treating an ASX 200 Cash CFD like a WTI Crude Oil futures-based CFD&mdash;or treating a 24&times;7 Crypto CFD like a 24&times;5 Major FX pair&mdash;causes avoidable rollover shocks, dividend surprises, and weekend gap blow-ups.</p>
+
+      <figure class="diagram">
+  <img src="diagrams/l3-asset-class-matrix.png" alt="Figure 3.1: Complete Multi-Asset CFD Universe — ASIC Retail Leverage Caps, Underlying References and Key Quirks.">
+  <figcaption>
+    <span>Figure 3.1: Complete Multi-Asset CFD Universe — ASIC Retail Leverage Caps, Underlying References and Key Quirks.</span>
+    <span><a href="diagrams/l3-asset-class-matrix.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l3-asset-class-matrix.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+      <h2>2. Full Reference Table (ASIC PIO 2020/986 Baseline)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Asset Class</th><th>Underlying Reference</th><th>Trading Hours</th><th class="num">ASIC Cap</th><th>Key Quirks</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Major FX</strong> (EUR/USD, USD/JPY, GBP/USD, AUD/USD)</td><td>Interbank mid</td><td>Near 24&times;5</td><td class="num">30:1</td><td>Tom-next financing; Wed 3x swap; news-time spread blow-out</td></tr>
+            <tr><td><strong>Minor &amp; Exotic FX</strong></td><td>Interbank mid</td><td>24&times;5 (exotics narrower)</td><td class="num">20:1</td><td>Wider spreads; higher financing; weekend gap risk</td></tr>
+            <tr><td><strong>Major Stock Indices</strong> (ASX 200, S&amp;P 500, Nasdaq 100, FTSE, DAX, Nikkei)</td><td>Nearest index futures</td><td>Near 24&times;5</td><td class="num">20:1</td><td>Cash vs futures pricing basis; dividend adjustments on cash index CFDs</td></tr>
+            <tr><td><strong>Gold</strong></td><td>COMEX futures / loco London spot</td><td>Near 24&times;5</td><td class="num">20:1</td><td>5% minimum initial margin, PIO 2020/986 s 7(2)(b); safe-haven for macro behaviour</td></tr>
+            <tr><td><strong>Silver</strong></td><td>COMEX futures / loco London spot</td><td>Near 24&times;5</td><td class="num">10:1</td><td>10% minimum initial margin as a commodity other than gold, s 7(2)(c); safe-haven for macro behaviour</td></tr>
+            <tr><td><strong>Oil (WTI, Brent)</strong></td><td>NYMEX / ICE futures</td><td>Near 24&times;5</td><td class="num">10:1</td><td>Monthly rollover; contango/backwardation explicit in carry</td></tr>
+            <tr><td><strong>Other Commodities</strong> (copper, nat gas, ags)</td><td>Relevant futures</td><td>Near 24&times;5</td><td class="num">10:1</td><td>Large tick values; thin liquidity outside US hours; seasonality</td></tr>
+            <tr><td><strong>Share &amp; ETF CFDs</strong> (ASX, US, UK, EU)</td><td>Underlying exchange</td><td>Local exchange hours</td><td class="num">5:1</td><td>Dividends (no franking), corporate actions, hard-to-borrow short fees</td></tr>
+            <tr><td><strong>Bond CFDs</strong> (US 10Y, Bund, Gilt)</td><td>Underlying bond futures</td><td>Local futures hours</td><td class="num">5:1</td><td>Inverse price-yield; modified duration drives sensitivity. Bonds are not listed in PIO 2020/986 s7(2)(a)&ndash;(d), so the 5:1 (20% initial margin) cap in s7(2)(e) applies</td></tr>
+            <tr><td><strong>Crypto CFDs</strong> (BTC, ETH, where offered)</td><td>Spot / futures composite</td><td>24&times;7</td><td class="num">2:1</td><td>Not uniformly offered in AU under retail rules; severe weekend gaps</td></tr>
+          </tbody>
+        </table>
+      </div>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="index.html">&larr; Level 3 Hub</a>
+      <a class="btn primary" href="lesson-02-fx-cfds.html">Lesson 02: FX CFDs: Pairs, Pips, Crosses & Macro Drivers &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

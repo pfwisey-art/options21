@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASIC Retail Leverage Cap & Risk Explorer | Options21 CFD Course</title>
+<meta name="description" content="Explore ASIC PIO 2020/986 leverage caps, margin levels and 50% close-out thresholds.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/cfd-vs-share-comparator.html">CFD vs Shares</a><a href="../tools/asic-leverage-risk-explorer.html" class="active">ASIC Caps</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 1</a> &rsaquo; ASIC Leverage Cap Explorer</div>
+  <span class="kicker">Level 1 Interactive Tool &middot; Free Preview</span>
+  <h1>ASIC Retail Leverage Cap <em>&amp; Risk Explorer</em></h1>
+  <p class="lede">Select any of the five <strong>ASIC Product Intervention Order (Instrument 2020/986)</strong> tiers to inspect required initial margin, equity magnification, and how far an adverse move travels before hitting ASIC&rsquo;s mandatory 50% margin close-out.</p>
+
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">ASIC Tier &amp; Account Setup</h3>
+      <div class="field">
+        <label>ASIC Retail Asset Tier</label>
+        <select id="t-tier">
+          <option value="30|Major FX (AUD/USD, EUR/USD)">Tier 1: Major FX Pairs (30:1)</option>
+          <option value="20|Minor FX, Gold & Major Indices (ASX 200, S&P 500)">Tier 2: Minor FX, Gold &amp; Major Indices (20:1)</option>
+          <option value="10|Commodities ex-Gold (WTI Oil) & Minor Indices">Tier 3: Commodities ex-Gold &amp; Minor Indices (10:1)</option>
+          <option value="5|Share CFDs (ASX/US) & ETFs">Tier 4: Share CFDs &amp; Other Assets (5:1)</option>
+          <option value="2|Crypto-Asset CFDs (BTC, ETH)">Tier 5: Crypto-Asset CFDs (2:1)</option>
+        </select>
+      </div>
+      <div class="field"><label>Account Cash Deposit (A$) <strong id="v-cash">10,000</strong></label><input id="t-cash" type="number" step="500" value="10000"></div>
+      <div class="field"><label>Notional Position Size (A$) <strong id="v-not">100,000</strong></label><input id="t-not" type="number" step="5000" value="100000"></div>
+      <div class="field"><label>Simulated Adverse Move (%) <strong id="v-adv">-2.0%</strong></label><input id="t-adv" type="range" min="-30" max="15" step="0.25" value="-2"></div>
+    </div>
+
+    <div class="panel">
+      <h3 style="margin-top:0">Risk &amp; Close-Out Output</h3>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="k-label">ASIC Max Leverage</div><div class="k-val" id="k-cap">30:1</div></div>
+        <div class="kpi"><div class="k-label">Required Initial Margin</div><div class="k-val" id="k-im">A$3,333</div></div>
+        <div class="kpi"><div class="k-label">Effective Leverage</div><div class="k-val" id="k-eff">10.0x</div></div>
+        <div class="kpi"><div class="k-label">50% Close-Out Move</div><div class="k-val neg" id="k-mco">-8.33%</div></div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Metric</th><th class="num">Value</th><th>Interpretation</th></tr></thead>
+          <tbody id="tier-body"></tbody>
+        </table>
+      </div>
+      <div id="tier-alert" class="callout info" style="margin-bottom:0"></div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    function fmt(n){ return (n<0?"-A$":"A$") + Math.abs(n).toLocaleString("en-AU",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+    function update(){
+      var parts = document.getElementById("t-tier").value.split("|");
+      var cap = +parts[0], label = parts[1];
+      var cash = +document.getElementById("t-cash").value || 1;
+      var notional = +document.getElementById("t-not").value || 0;
+      var adv = +document.getElementById("t-adv").value || 0;
+
+      document.getElementById("v-cash").textContent = cash.toLocaleString("en-AU");
+      document.getElementById("v-not").textContent = notional.toLocaleString("en-AU");
+      document.getElementById("v-adv").textContent = (adv>=0?"+":"") + adv.toFixed(2) + "%";
+
+      var imPct = 1 / cap;
+      var im = notional * imPct;
+      var effLev = notional / cash;
+      var pnl = notional * (adv / 100);
+      var rawEq = cash + pnl;
+      var eq = Math.max(0, rawEq); // Retail Negative Balance Protection
+      var marginLevel = im > 0 ? (rawEq / im) * 100 : 9999;
+      // 50% close-out happens when cash + loss = 0.5 * im => loss = -(cash - 0.5*im)
+      var mcoMovePct = notional > 0 ? -((cash - 0.5 * im) / notional) * 100 : 0;
+      var canOpen = cash >= im;
+
+      document.getElementById("k-cap").textContent = cap + ":1";
+      document.getElementById("k-im").textContent = fmt(im);
+      document.getElementById("k-eff").textContent = effLev.toFixed(2) + "x";
+      document.getElementById("k-mco").textContent = canOpen ? mcoMovePct.toFixed(2) + "%" : "Insufficient Cash";
+
+      var rows = [
+        ["Selected Tier", label, "Min Initial Margin = " + (imPct*100).toFixed(2) + "%"],
+        ["Position P&amp;L at " + adv.toFixed(2) + "%", fmt(pnl), "1% underlying move = " + fmt(notional*0.01)],
+        ["Account Equity After Move", fmt(eq), rawEq < 0 ? "Negative Balance Protection caps retail loss at A$0" : "Remaining account equity"],
+        ["Margin Level %", im>0 ? marginLevel.toFixed(1) + "%" : "N/A", marginLevel <= 50 ? "<span class='neg'>BELOW 50% — ASIC CLOSE-OUT</span>" : "Healthy above 100%"]
+      ];
+      document.getElementById("tier-body").innerHTML = rows.map(function(r){
+        return "<tr><td>" + r[0] + "</td><td class='num'>" + r[1] + "</td><td>" + r[2] + "</td></tr>";
+      }).join("");
+
+      var alertEl = document.getElementById("tier-alert");
+      if (!canOpen) {
+        alertEl.className = "callout warn";
+        alertEl.innerHTML = "<strong>Order Rejected:</strong> Required initial margin (" + fmt(im) + ") exceeds account cash (" + fmt(cash) + "). Reduce notional size below " + fmt(cash * cap) + ".";
+      } else if (marginLevel <= 50) {
+        alertEl.className = "callout warn";
+        alertEl.innerHTML = "<strong>Forced Liquidation Triggered:</strong> Margin level fell to " + marginLevel.toFixed(1) + "%, breaching ASIC&rsquo;s 50% close-out threshold.";
+      } else {
+        alertEl.className = "callout good";
+        alertEl.innerHTML = "<strong>Buffer Active:</strong> Funding A$" + cash.toLocaleString("en-AU") + " against A$" + im.toFixed(0) + " required margin lowers effective leverage from " + cap + ":1 down to <strong>" + effLev.toFixed(2) + "x</strong>, extending your close-out buffer to " + mcoMovePct.toFixed(2) + "%.";
+      }
+    }
+    ["t-tier","t-cash","t-not","t-adv"].forEach(function(id){ document.getElementById(id).addEventListener("input", update); });
+    update();
+  })();
+  </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

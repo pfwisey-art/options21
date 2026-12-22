@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="560" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1040" height="6" fill="url(#goldGrad)"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="28" fill="#F0F2F8" font-weight="600">Regular Stop-Loss Slippage vs Guaranteed Stop-Loss Order (GSLO)</text>
+  <text x="40" y="74" font-family="Arial, sans-serif" font-size="14" fill="#9CA6BA">Why a standard stop becomes a market order in an overnight gap — and when a GSLO premium is worth paying</text>
+  <text x="1000" y="531" text-anchor="end" font-family="monospace" font-size="9.5" fill="#6C768C">OPTIONS21 CFD COURSE &#183; IVANHOE INTERNATIONAL PTY LTD &#183; ABN 69 076 144 557 &#183; AFSL 247412</text><text x="520" y="547" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#6C768C">GENERAL INFORMATION AND GENERAL ADVICE ONLY &#8212; DOES NOT TAKE INTO ACCOUNT YOUR OBJECTIVES, FINANCIAL SITUATION OR NEEDS; CONSIDER APPROPRIATENESS BEFORE ACTING &#183; OPTIONS21.COM.AU/ABOUT.HTML#LEGAL</text>
+
+      <rect x="40" y="110" width="960" height="395" rx="12" fill="#161B27" stroke="#2A3045"/>
+      <line x1="90" y1="200" x2="950" y2="200" stroke="#2A3045" stroke-dasharray="6,6"/>
+      <text x="96" y="192" font-family="monospace" font-size="12" fill="#22C55E">Prior Close: A$120.00 (Long Entry)</text>
+
+      <line x1="90" y1="280" x2="950" y2="280" stroke="#F59E0B" stroke-width="2" stroke-dasharray="8,5"/>
+      <text x="96" y="272" font-family="monospace" font-size="12" fill="#FBBF24">Stop Level Placed: A$116.00 (Planned Risk = A$4.00/share)</text>
+
+      <line x1="90" y1="400" x2="950" y2="400" stroke="#EF4444" stroke-width="2" stroke-dasharray="4,4"/>
+      <text x="96" y="392" font-family="monospace" font-size="12" fill="#EF4444">Next-Day Earnings Gap Open: A$109.50 (No trades printed between $116 and $109.50)</text>
+
+      <circle cx="380" cy="200" r="8" fill="#22C55E"/>
+      <line x1="380" y1="200" x2="540" y2="400" stroke="#EF4444" stroke-width="3" stroke-dasharray="6,6"/>
+      <circle cx="540" cy="400" r="9" fill="#EF4444"/>
+      <rect x="560" y="346" width="370" height="84" rx="10" fill="rgba(239,68,68,0.14)" stroke="#EF4444"/>
+      <text x="580" y="374" font-family="Arial, sans-serif" font-size="14" fill="#EF4444" font-weight="700">Regular Stop: Filled @ A$109.50</text>
+      <text x="580" y="398" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">Actual Loss: A$10.50/sh (2.63x planned risk!)</text>
+      <text x="580" y="418" font-family="monospace" font-size="11.5" fill="#9CA6BA">Slippage = A$6.50/sh · Zero protection on gap</text>
+
+      <circle cx="540" cy="280" r="9" fill="#22D3EE"/>
+      <rect x="560" y="216" width="370" height="84" rx="10" fill="rgba(34,211,238,0.12)" stroke="#22D3EE"/>
+      <text x="580" y="244" font-family="Arial, sans-serif" font-size="14" fill="#22D3EE" font-weight="700">GSLO: Guaranteed Fill @ A$116.00</text>
+      <text x="580" y="268" font-family="Arial, sans-serif" font-size="13" fill="#F0F2F8">Loss capped at A$4.00/sh + GSLO fee (e.g. 0.3%)</text>
+      <text x="580" y="288" font-family="monospace" font-size="11.5" fill="#9CA6BA">Saved A$6.15/sh on gap · Paid only if triggered</text>
+      </svg>

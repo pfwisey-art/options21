@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7.6: Stat Arb, Carry Baskets, HFT Reality &amp; The 2x Friction Stress Test | Options21 CFD Course</title>
+<meta name="description" content="Assess statistical arbitrage at scale, carry and roll strategies, why true HFT is unavailable to retail CFD traders, and apply the brutal cost-and-slippage test to every system.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 7 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 7</a><a href="strategy-cards/index.html">8 Strategy Cards</a><a href="topic-cards.html">Topic Cards</a><a href="tools/friction-stress-tester.html">Friction Stress Test</a><a href="tools/vol-targeting-sizer.html">Vol-Target Sizer</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 7</a> &rsaquo; Lesson 7.6</div>
+      <span class="kicker">Level 7 &middot; Lesson 7.6 &middot; 80 min</span>
+      <h1>Stat Arb, Carry Baskets, HFT Reality &amp; The 2x Friction Stress Test</h1>
+      <p class="lede">Assess statistical arbitrage at scale, carry and roll strategies, why true HFT is unavailable to retail CFD traders, and apply the brutal cost-and-slippage test to every system.</p>
+      <section class="audio-box" aria-label="Lesson 7.6 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 7.6 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Six looks at statistical arbitrage, carry and roll strategies, and the high-frequency reality check. Pairs trading at scale runs twenty to fifty pairs with z-score triggers and portfolio-level risk, while index arbitrage is usually infeasible for retail CFD traders because of spreads. Carry baskets and commodity roll yield can shrink to zero after retail broker markups. True high-frequency trading is not available to retail clients. Finally, every system is re-run with twice the historical spread, half a tick of slippage on stops and realistic financing to see what survives.</p>
+  </details>
+</section>
+      
+      <h2>1. Statistical Arbitrage</h2>
+      <p><strong>Pairs trading at scale</strong> runs <strong>20&ndash;50 pairs</strong> with <strong>z-score triggers</strong> and manages risk at the <strong>portfolio level</strong>: many small, weakly correlated spread positions rather than one large pair. Watch for hidden concentration when many pairs share the same sector or currency leg.</p>
+      <p><strong>Index arbitrage and basket-vs-index</strong> trades exploit small differences between an index and its constituents. They are <strong>usually infeasible for retail on CFDs</strong> because the combined spreads on many legs exceed the mispricing.</p>
+      <h2>2. Carry and Roll Strategies</h2>
+      <ul>
+        <li><strong>FX carry baskets</strong> hold several high-yield versus low-yield pairs, often with <strong>volatility overlays</strong> that cut exposure when volatility jumps.</li>
+        <li><strong>Commodity curve roll yield</strong> earns or bleeds depending on <strong>contango vs backwardation</strong>; CFDs on dated futures reflect roll adjustments.</li>
+        <li><strong>Markup drag:</strong> many &ldquo;carry edges&rdquo; <strong>shrink to zero after retail broker markups</strong> on financing, so always compute net carry from the broker&rsquo;s actual swap rates.</li>
+      </ul>
+      <h2>3. High-Frequency Reality Check</h2>
+      <p><strong>True HFT is not available to retail on CFDs</strong> because of latency, data costs and broker limitations (including last-look and minimum order handling on some platforms). What is feasible is <strong>structured scalping and simple algorithmic execution</strong>, such as scheduled entries, automated stops and volatility-based sizing.</p>
+      <h2>4. The Brutal Cost-and-Slippage Test</h2>
+      <figure class="diagram">
+  <img src="diagrams/l7-friction-sharpe-degradation.png" alt="Figure 7.4: Sharpe degradation under historical costs and the 2x friction stress test.">
+  <figcaption>
+    <span>Figure 7.4: Sharpe degradation under historical costs and the 2x friction stress test.</span>
+    <span><a href="diagrams/l7-friction-sharpe-degradation.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-friction-sharpe-degradation.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <p>Every system in this level is re-run with <strong>2&times; historical spread</strong>, <strong>0.5 tick slippage on stops</strong>, and <strong>realistic financing</strong>. Record gross Sharpe, net Sharpe and stressed Sharpe, and note <strong>what survives and what doesn&rsquo;t</strong>. High-turnover systems typically show the largest <strong>Sharpe degradation under realistic frictions</strong>.</p>
+      <div class="cta"><a class="btn" href="strategy-cards/sc-30-multi-pair-stat-arb-basket.html">Open SC-30: Multi-Pair Stat Arb Basket &rarr;</a> <a class="btn" href="strategy-cards/sc-31-fx-carry-volatility-filter.html">Open SC-31: FX Carry with Volatility Filter &rarr;</a> <a class="btn primary" href="tools/friction-stress-tester.html">Run the Friction Stress Tester &rarr;</a></div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-05-algorithmic-trading-backtesting.html">&larr; 7.5: Algorithmic CFDs (MT5/cTrader/REST) &amp; Walk-Forward Testing</a>
+        <a class="btn primary" href="assessment/index.html">Next: Level 7 Assessment &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1.4: The Two CFD Business Models: Market Maker vs DMA | Options21 CFD Course</title>
+<meta name="description" content="How brokers price, route and hedge client flow — and how to spot conflicts of interest in a PDS and execution policy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 1</a><a href="topic-cards.html">Topic Cards</a><a href="tools/cfd-vs-share-comparator.html">CFD vs Shares</a><a href="tools/asic-leverage-risk-explorer.html">ASIC Caps</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 1: Foundations</a> &rsaquo; Lesson 04</div>
+    <span class="kicker">Level 1 &middot; Lesson 04 of 8 &middot; 65 min &middot; Free Preview</span>
+    <h1>The Two CFD Business Models: Market Maker vs DMA</h1>
+    <p class="lede">How brokers price, route and hedge client flow — and how to spot conflicts of interest in a PDS and execution policy.</p>
+    <section class="audio-box" aria-label="Lesson 04 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 04 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-04.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Understand the difference between Principal Market Maker (B-Book), Direct Market Access (DMA), and Hybrid net-hedging models, and how to tell which model your broker uses.</p>
+  </details>
+</section>
+    
+      <h2>1. Principal Market Maker (B-Book)</h2>
+      <p>In a pure <strong>Market Maker</strong> model, the broker acts as principal and takes the exact opposite side of every client trade. If you buy 10 ASX 200 CFDs, the broker is effectively short 10 ASX 200 CFDs against you. The broker sets its own bid and offer prices (derived from underlying markets) and earns revenue from the spread, financing markups, and&mdash;crucially&mdash;net client trading losses if the book is left unhedged.</p>
+      <p>This creates a structural <strong>conflict of interest</strong>: when a client wins on an unhedged B-book, the broker loses money. Reputable ASIC-regulated market makers manage this under strict RG 227 hedging and client-money rules, while disreputable offshore operators have historically abused asymmetric slippage, requotes, or stop hunting.</p>
+
+      <figure class="diagram">
+  <img src="diagrams/l1-broker-models.png" alt="Figure 1.3: Market Maker (B-Book), Direct Market Access (DMA), and Hybrid Net-Hedging execution flows.">
+  <figcaption>
+    <span>Figure 1.3: Market Maker (B-Book), Direct Market Access (DMA), and Hybrid Net-Hedging execution flows.</span>
+    <span><a href="diagrams/l1-broker-models.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l1-broker-models.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+      <h2>2. Direct Market Access (DMA)</h2>
+      <p>In a <strong>DMA Share CFD</strong> model (common for ASX and US equities at specialist brokers), your order is routed directly into the underlying exchange&rsquo;s live order book (such as ASX Trade). If you place a limit buy for 2,000 CSL CFDs at A$290.00, the broker&rsquo;s hedging engine places an identical 2,000-share limit order on the ASX. Once filled, the broker issues you a mirroring CFD contract at that exact fill price plus a transparent commission.</p>
+      <ul>
+        <li><strong>Pros:</strong> Raw exchange spread, Level 2 market depth visibility, participation in ASX opening/closing auctions, aligned commission-based revenue.</li>
+        <li><strong>Important nuance:</strong> Even with DMA, your contract is still an <em>OTC derivative with the broker</em>&mdash;not CHESS share ownership.</li>
+      </ul>
+
+      <h2>3. Hybrid Models &amp; How to Tell Which You Are Using</h2>
+      <p>Most major Australian multi-asset CFD brokers operate a <strong>Hybrid Model</strong>: they internalise offsetting retail orders (matching Client A&rsquo;s long AUD/USD against Client B&rsquo;s short AUD/USD) and hedge the net residual exposure with Tier-1 liquidity providers (A-book) once risk thresholds are breached.</p>
+      <div class="callout info">
+        <strong>How to tell which model you are using:</strong>
+        <ol style="margin:8px 0 0;padding-left:18px">
+          <li>Read the <strong>Product Disclosure Statement (PDS)</strong> and <strong>RG 227 Benchmark 4 (Counterparty Risk &mdash; Hedging)</strong> disclosure.</li>
+          <li>Check whether you see live ASX Level 2 order book depth and pay raw exchange spreads + percentage commission (DMA), or commission-free broker-quoted spreads (Market Maker / Hybrid).</li>
+          <li>Check whether Guaranteed Stop-Loss Orders (GSLOs) are offered&mdash;GSLOs are almost always provided by Market Maker / Hybrid desks, rarely on pure DMA.</li>
+        </ol>
+      </div>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-03-cfd-vs-other-instruments.html">&larr; Lesson 03: How a CFD Differs From Other Instruments</a>
+      <a class="btn primary" href="lesson-05-long-short-and-closing.html">Lesson 05: Long and Short Positions in Plain English &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

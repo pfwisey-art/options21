@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASIC RG 227 / RG 244 / INFO 269 Compliance Scope Checker | Options21 CFD Course</title>
+<meta name="description" content="ASIC RG 227 / RG 244 / INFO 269 Compliance Scope Checker — Australian Module interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Australian Module navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">AU Module</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/au-cfd-tax-year-calculator.html">Tax Year Estimator</a><a href="../tools/au-compliance-scope-checker.html" class="active">Compliance Scope Checker</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+<div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">AU Module</a> &rsaquo; Compliance Scope Checker</div>
+    <span class="kicker">AU Module Interactive Tool &middot; Member Access</span>
+    <h1>ASIC RG 227 / RG 244 / INFO 269 <em>Compliance Scope Checker</em></h1>
+    <p class="lede">Answer a few questions about an activity &mdash; education, online content, issuing or dealing &mdash; to see which Australian obligations and ASIC guides are likely to be relevant. <strong>General information only &mdash; not legal advice.</strong></p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Activity Profile</h3>
+        <div class="field"><label>What does the activity involve?</label><select id="cs-act"><option value="edu" selected>General CFD education / courses</option><option value="issue">Issuing or dealing in CFDs</option><option value="social">Social media / online commentary on CFDs</option><option value="advise">Giving recommendations to clients</option></select></div>
+        <div class="field"><label>Does it recommend or express an opinion intended to influence a CFD decision?</label><select id="cs-rec"><option value="no" selected>No — factual information / education</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label>Does it consider a person&rsquo;s objectives, financial situation or needs?</label><select id="cs-pers"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label>Is payment or other benefit received for promoting a product or broker?</label><select id="cs-pay"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label>Does it promote specific CFD products or brokers?</label><select id="cs-promo"><option value="no" selected>No</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label>Does the business provide designated services that may make it an AUSTRAC reporting entity?</label><select id="cs-aml"><option value="unsure" selected>Unsure</option><option value="yes">Yes</option><option value="no">No</option></select></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Likely Scope</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Likely Classification</div><div class="k-val" id="cs-class">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">AFSL Relevance</div><div class="k-val" id="cs-afsl">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Guides Triggered</div><div class="k-val" id="cs-guides">&mdash;</div></div>
+        </div>
+        <ul id="cs-list" style="line-height:1.6"></ul>
+        <div class="callout warn" id="cs-note"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      function v(id){ return document.getElementById(id).value; }
+      function calc(){
+        var act = v("cs-act"), rec = v("cs-rec") === "yes", pers = v("cs-pers") === "yes", pay = v("cs-pay") === "yes", promo = v("cs-promo") === "yes", aml = v("cs-aml");
+        var advice = rec || act === "advise";
+        var cls, afsl, items = [], guides = [];
+        if (act === "issue") { cls = "Issuing / dealing in CFDs"; afsl = "AFSL required"; guides.push("RG 227", "RG 274", "PIO 2020/986"); items.push("<strong>AFSL:</strong> issuing or dealing in CFDs is a financial service requiring an AFSL."); items.push("<strong>RG 227:</strong> address the seven disclosure benchmarks on an 'if not, why not' basis."); items.push("<strong>DDO (RG 274):</strong> make and maintain a TMD and take reasonable steps in distribution."); items.push("<strong>PIO 2020/986:</strong> apply the four retail protections in sections 5&ndash;7: leverage caps, 50% close-out, negative balance protection and the inducement ban. ASIC did not impose a standardised risk warning (20-254MR), unlike ESMA and the FCA."); }
+        else if (advice && pers) { cls = "Likely personal advice"; afsl = "AFSL / authorisation likely required"; guides.push("RG 244"); items.push("<strong>Personal advice</strong> considers the person's objectives, financial situation or needs and generally requires an AFSL or authorisation and a Statement of Advice."); }
+        else if (advice) { cls = "Likely general advice"; afsl = "AFSL / authorisation may be required"; guides.push("RG 244"); items.push("<strong>General advice:</strong> include a general advice warning and refer readers to the PDS (RG 244)."); }
+        else { cls = "Factual information / general education"; afsl = "Depends on content and context"; guides.push("RG 244"); items.push("<strong>Factual information / education</strong> is different from advice, but the boundary depends on content, context and presentation (RG 244)."); }
+        if (promo || act === "social" || pay) { guides.push("RG 234"); items.push("<strong>RG 234 advertising:</strong> keep promotions accurate, balanced and not misleading; give risks balanced prominence."); }
+        if (act === "social" || pay) { guides.push("INFO 269"); items.push("<strong>INFO 269:</strong> discussing financial products online can amount to a financial service, especially when paid to promote."); }
+        if (promo) { items.push("<strong>PDS / TMD:</strong> direct readers to the issuer's PDS and TMD for any specific product mentioned."); }
+        if (aml === "yes") { guides.push("AUSTRAC"); items.push("<strong>AUSTRAC:</strong> reporting entities need an AML/CTF program, customer due diligence and SMR/TTR reporting."); }
+        else if (aml === "unsure") { guides.push("AUSTRAC"); items.push("<strong>AUSTRAC:</strong> check whether the services provided are designated services that make the business a reporting entity."); }
+        document.getElementById("cs-class").textContent = cls;
+        document.getElementById("cs-afsl").textContent = afsl;
+        document.getElementById("cs-guides").textContent = guides.filter(function(x, i){ return guides.indexOf(x) === i; }).join(", ");
+        document.getElementById("cs-list").innerHTML = items.map(function(x){ return "<li>" + x + "</li>"; }).join("");
+        document.getElementById("cs-note").innerHTML = "<strong>General information only.</strong> This checker is an educational prompt, not a legal opinion. Confirm obligations with the current ASIC and AUSTRAC guidance or a qualified compliance adviser or lawyer.";
+      }
+      ["cs-act", "cs-rec", "cs-pers", "cs-pay", "cs-promo", "cs-aml"].forEach(function(id){ document.getElementById(id).addEventListener("change", calc); });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

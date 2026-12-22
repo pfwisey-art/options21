@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 560" width="1040" height="560">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D0F14"/>
+      <stop offset="100%" stop-color="#141926"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#FBBF24"/>
+    </linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0891B2"/>
+      <stop offset="100%" stop-color="#22D3EE"/>
+    </linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#EF4444"/>
+    </marker>
+  </defs>
+  <rect width="1040" height="560" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/>
+  <rect x="0" y="0" width="1040" height="6" fill="url(#goldGrad)"/>
+  <text x="40" y="48" font-family="Georgia, serif" font-size="27" fill="#F0F2F8" font-weight="600">Commodity Curve Spreads: Contango Bleed vs Backwardation Carry</text>
+  <text x="40" y="74" font-family="Arial, sans-serif" font-size="14" fill="#9CA6BA">Calendar spreads (Long Front / Short Back WTI) trade the slope of the forward curve rather than flat oil price</text>
+  <text x="1000" y="531" text-anchor="end" font-family="monospace" font-size="9.5" fill="#6C768C">OPTIONS21 CFD COURSE &#183; IVANHOE INTERNATIONAL PTY LTD &#183; ABN 69 076 144 557 &#183; AFSL 247412</text><text x="520" y="547" text-anchor="middle" font-family="monospace" font-size="8.6" fill="#6C768C">GENERAL INFORMATION AND GENERAL ADVICE ONLY &#8212; DOES NOT TAKE INTO ACCOUNT YOUR OBJECTIVES, FINANCIAL SITUATION OR NEEDS; CONSIDER APPROPRIATENESS BEFORE ACTING &#183; OPTIONS21.COM.AU/ABOUT.HTML#LEGAL</text>
+
+      <!-- Left: Contango -->
+      <rect x="40" y="105" width="465" height="398" rx="12" fill="#161B27" stroke="#EF4444" stroke-width="2"/>
+      <text x="65" y="140" font-family="monospace" font-size="14" fill="#EF4444" font-weight="700">CONTANGO (UPWARD-SLOPING CURVE)</text>
+      <text x="65" y="164" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">Back-month futures trade ABOVE front-month (storage surplus)</text>
+      <!-- Curve -->
+      <polyline points="85,330 185,305 285,275 385,245 465,220" fill="none" stroke="#EF4444" stroke-width="3.5"/>
+      <circle cx="85" cy="330" r="6" fill="#F59E0B"/>
+      <circle cx="385" cy="245" r="6" fill="#22D3EE"/>
+      <text x="85" y="355" font-family="monospace" font-size="12" fill="#FBBF24">M1: US$70.00</text>
+      <text x="340" y="228" font-family="monospace" font-size="12" fill="#22D3EE">M4: US$72.40</text>
+      <rect x="65" y="385" width="415" height="96" rx="8" fill="#1C2235"/>
+      <text x="82" y="410" font-family="Arial, sans-serif" font-size="13.5" fill="#F0F2F8" font-weight="700">Long Front / Short Back Impact:</text>
+      <text x="82" y="434" font-family="Arial, sans-serif" font-size="13" fill="#EF4444">• Negative roll yield (contango bleed) if curve stays static</text>
+      <text x="82" y="458" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">• Bear spread (Short Front / Long Back) earns the carry.</text>
+
+      <!-- Right: Backwardation -->
+      <rect x="535" y="105" width="465" height="398" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2"/>
+      <text x="560" y="140" font-family="monospace" font-size="14" fill="#22C55E" font-weight="700">BACKWARDATION (DOWNWARD-SLOPING)</text>
+      <text x="560" y="164" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">Front-month trades ABOVE back-month (tight physical supply)</text>
+      <!-- Curve -->
+      <polyline points="580,215 680,245 780,278 880,310 960,335" fill="none" stroke="#22C55E" stroke-width="3.5"/>
+      <circle cx="580" cy="215" r="6" fill="#F59E0B"/>
+      <circle cx="880" cy="310" r="6" fill="#22D3EE"/>
+      <text x="580" y="200" font-family="monospace" font-size="12" fill="#FBBF24">M1: US$75.50</text>
+      <text x="835" y="335" font-family="monospace" font-size="12" fill="#22D3EE">M4: US$72.80</text>
+      <rect x="560" y="385" width="415" height="96" rx="8" fill="#1C2235"/>
+      <text x="577" y="410" font-family="Arial, sans-serif" font-size="13.5" fill="#F0F2F8" font-weight="700">Long Front / Short Back Impact:</text>
+      <text x="577" y="434" font-family="Arial, sans-serif" font-size="13" fill="#22C55E">• Positive roll yield as front tightens into expiry</text>
+      <text x="577" y="458" font-family="Arial, sans-serif" font-size="13" fill="#9CA6BA">• Bull spread captures physical tightness with lower flat-price risk.</text>
+      </svg>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L2.8: Worked End-to-End CBA Example & Slippage Reality Check | Options21 CFD Course</title>
+<meta name="description" content="Complete dollar-by-dollar P&L decomposition on 1,000 CBA CFDs vs direct shares, plus the -0.5% slippage break-even shock.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 2 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 2</a><a href="topic-cards.html">Topic Cards</a><a href="tools/cfd-ticket-cost-calculator.html">Ticket & Cost Calc</a><a href="tools/margin-closeout-simulator.html">Margin Close-Out Sim</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 2</a> &rsaquo; Lesson 08</div>
+    <span class="kicker">Level 2 &middot; Lesson 08 of 8 &middot; 85 min &middot; Member Access</span>
+    <h1>Worked End-to-End CBA Example & Slippage Reality Check</h1>
+    <p class="lede">Complete dollar-by-dollar P&L decomposition on 1,000 CBA CFDs vs direct shares, plus the -0.5% slippage break-even shock.</p>
+    <section class="audio-box" aria-label="Lesson 08 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 08 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-08.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Decompose the exact curriculum worked example: 1,000 CBA CFDs long at A$120 closed at A$122.50 after 10 days at RBA plus 2.5 percent, compared against direct shares, then stress-test with minus 0.5 percent entry and exit slippage.</p>
+  </details>
+</section>
+    
+      <h2>1. The End-to-End Worked Example (1,000 CBA CFDs)</h2>
+      <p>Let&rsquo;s decompose every single dollar on a realistic Australian trade: <strong>Open 1,000 Commonwealth Bank (ASX: CBA) CFDs long at A$120.00</strong>, hold for <strong>10 calendar days</strong>, and <strong>close at A$122.50</strong>. Assume RBA Cash Rate = 4.35%, broker financing markup = +2.50% (total 6.85% p.a., 365-day basis), spread = A$0.02/share, and share CFD commission = 0.10% per side.</p>
+
+      <figure class="diagram">
+  <img src="diagrams/l2-cba-pnl-decomposition.png" alt="Figure 2.4: Full P&L waterfall for 1,000 CBA CFDs (A$120 → A$122.50, 10 days) and the devastating impact of -0.5% entry/exit slippage.">
+  <figcaption>
+    <span>Figure 2.4: Full P&L waterfall for 1,000 CBA CFDs (A$120 → A$122.50, 10 days) and the devastating impact of -0.5% entry/exit slippage.</span>
+    <span><a href="diagrams/l2-cba-pnl-decomposition.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l2-cba-pnl-decomposition.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Line Item</th><th class="num">1,000 CBA Share CFDs (5:1)</th><th class="num">1,000 Direct CBA Shares (1:1)</th></tr></thead>
+          <tbody>
+            <tr><td>Opening Notional Value</td><td class="num">A$120,000.00</td><td class="num">A$120,000.00</td></tr>
+            <tr><td>Capital / Initial Margin Required</td><td class="num"><strong>A$24,000.00</strong></td><td class="num"><strong>A$120,000.00</strong></td></tr>
+            <tr><td>Gross Price Move (+A$2.50 &times; 1,000)</td><td class="num pos">+A$2,500.00</td><td class="num pos">+A$2,500.00</td></tr>
+            <tr><td>Spread Cost (A$0.02 &times; 1,000)</td><td class="num neg">&minus;A$20.00</td><td class="num neg">&minus;A$20.00*</td></tr>
+            <tr><td>Commission In + Out (0.10% vs $19.95 flat)</td><td class="num neg">&minus;A$242.50</td><td class="num neg">&minus;A$39.90</td></tr>
+            <tr><td>10 Nights Overnight Financing (6.85% / 365)</td><td class="num neg">&minus;A$225.21</td><td class="num">A$0.00</td></tr>
+            <tr><td><strong>Total Friction Costs</strong></td><td class="num neg"><strong>&minus;A$487.71 (19.5% of gross)</strong></td><td class="num neg"><strong>&minus;A$59.90 (2.4% of gross)</strong></td></tr>
+            <tr><td><strong>Net Profit (Zero Slippage)</strong></td><td class="num pos"><strong>+A$2,012.29</strong></td><td class="num pos"><strong>+A$2,440.10</strong></td></tr>
+            <tr><td><strong>Return on Capital Posted (10 Days)</strong></td><td class="num pos"><strong>+8.38%</strong></td><td class="num pos"><strong>+2.03%</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:13px;color:var(--dim)">*Assuming market-order crossing of the A$0.02 ASX spread on entry/exit. Financing calculated on opening notional A$120,000 &times; 6.85% &times; (10/365) = A$225.21.</p>
+
+      <h2>2. The Slippage-and-Cost Reality Check (&minus;0.5% Entry &amp; Exit)</h2>
+      <p>Now rerun the identical trade assuming <strong>&minus;0.5% adverse slippage on entry</strong> (filled at A$120.60 instead of A$120.00 = &minus;A$600) and <strong>&minus;0.5% adverse slippage on exit</strong> (filled at A$121.8875 instead of A$122.50 = &minus;A$612.50):</p>
+      <ul>
+        <li>Total Slippage Cost = <strong>&minus;A$1,212.50</strong></li>
+        <li>Total Friction (Spread + Comm + Swap + Slippage) = <strong>&minus;A$1,700.21</strong> (68% of the gross move!)</li>
+        <li>Net CFD Profit collapses from <strong>+A$2,012.29</strong> down to <strong>+A$799.79</strong>.</li>
+      </ul>
+      <div class="callout warn">
+        <strong>How Friction Shifts Required Break-Even Win Rate:</strong> Suppose your trading system targets +A$2,500 gross on winners and stops out at &minus;A$2,500 gross on losers (a 1:1 gross reward-to-risk ratio, needing 50.0% win rate to break even with zero costs).<br>
+        &bull; With <strong>A$487.71</strong> standard CFD friction: Net Win = +A$2,012.29, Net Loss = &minus;A$2,987.71 &rarr; Break-even win rate jumps to <strong>59.8%</strong>.<br>
+        &bull; With <strong>&minus;0.5% slippage each way</strong> (A$1,700.21 total friction): Net Win = +A$799.79, Net Loss = &minus;A$4,200.21 &rarr; Break-even win rate explodes to <strong>84.0%</strong>!
+      </div>
+      <p>Open the <a href="tools/cfd-ticket-cost-calculator.html">Level 2 Interactive Ticket &amp; Cost Calculator</a> to model this exact CBA trade and test your own 10-trade series.</p>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-07-order-types-and-slippage.html">&larr; Lesson 07: Order Types, Stop Slippage & GSLO Economics</a>
+      <a class="btn primary" href="assessment/index.html">Proceed to Level 2 Assessment &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

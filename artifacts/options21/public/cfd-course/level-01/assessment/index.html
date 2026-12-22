@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 1 Assessment | Options21 CFD Course</title>
+<meta name="description" content="Level 1 25-question quiz, practical exercises, templates and grading rubric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 1</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/cfd-vs-share-comparator.html">CFD vs Shares</a><a href="../tools/asic-leverage-risk-explorer.html">ASIC Caps</a><a href="../assessment/index.html" class="active">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 1: Foundations</a> &rsaquo; Assessment</div>
+  <span class="kicker">Level 1 Assessment &middot; Free Preview</span>
+  <h1>Level 1 <em>Mastery Assessment</em></h1>
+  <p class="lede">Complete the 25-question interactive quiz (target &ge;80% / 20 of 25), then complete both written exercises using the downloadable templates and self-audit against the 100-point rubric.</p>
+
+  <h2>Part 1: 25-Question Interactive Quiz</h2>
+  <div id="l1-quiz-root"></div>
+
+  <h2>Part 2: Practical Exercises &amp; Downloadable Templates</h2>
+  <div class="cards cols-2">
+    <article class="card">
+      <span class="kicker">Exercise 1.1 &middot; Written Brief</span>
+      <h3>500-Word Plain-English CFD Explanation</h3>
+      <p>Write a 450&ndash;550 word plain-English explanation of a CFD for a sceptical Australian friend who only invests in direct ASX shares. Cover OTC contractual claim vs ownership, franking credits, broker models, ASIC PIO caps and the 65&ndash;80% loss statistic.</p>
+      <div class="card-foot"><a href="../downloads/plain-english-cfd-brief-template.md" download>Download Brief Template (.md) &darr;</a></div>
+    </article>
+    <article class="card">
+      <span class="kicker">Exercise 1.2 &middot; Comparison Matrix</span>
+      <h3>10-Attribute Instrument Comparison Table</h3>
+      <p>Build a complete 10-attribute comparison matrix contrasting an OTC CFD, Direct ASX Shares, ASX ETOs, and an ASX SPI 200 Futures contract across clearing, ownership, expiry, margin, shorting, carry, dividends/franking, voting, counterparty risk and AU tax.</p>
+      <div class="card-foot"><a href="../downloads/cfd-comparison-table-template.md" download>Download Matrix Template (.md) &darr;</a></div>
+    </article>
+  </div>
+
+  <h2>Part 3: Level 1 Grading Rubric (100 Points)</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Component</th><th class="num">Weight</th><th>Pass Standard (80%+)</th><th>Distinction Standard (95%+)</th></tr></thead>
+      <tbody>
+        <tr><td><strong>25-Question Quiz</strong></td><td class="num">50 pts</td><td>&ge;20/25 correct; zero errors on ASIC leverage caps or OTC ownership basics.</td><td>&ge;24/25 correct on first attempt without referencing notes.</td></tr>
+        <tr><td><strong>Exercise 1.1 (500-Word Brief)</strong></td><td class="num">25 pts</td><td>Accurate, jargon-free, honest on 65&ndash;80% loss rate, franking, and counterparty risk.</td><td>Crisp Australian worked example (e.g. BHP/CBA) plus clear AFSL general-info framing.</td></tr>
+        <tr><td><strong>Exercise 1.2 (10-Attribute Table)</strong></td><td class="num">25 pts</td><td>All 40 cells accurately completed with correct CCP vs OTC and CGT vs revenue distinctions.</td><td>Includes quantitative ASX SPI notional and franking-credit nuances with zero errors.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pager">
+    <a class="btn" href="../index.html">&larr; Back to Level 1 Hub</a>
+    <a class="btn primary" href="../../level-02/index.html">Advance to Level 2: Pricing, Costs &amp; Mechanics (Member Access) &rarr;</a>
+  </div>
+  <script>
+    window.addEventListener("DOMContentLoaded", function(){
+      window.initOptions21Quiz("l1-quiz-root", [{"q":"What is a Contract for Difference (CFD) at law?","options":["A CHESS-sponsored share certificate","A bilateral OTC derivative exchanging price difference between open and close","A centrally cleared ASX futures contract","A bank-issued margin lending facility"],"answer":1,"rationale":"A CFD is a bilateral OTC derivative between client and broker that settles in cash for the price difference without transferring underlying ownership."},{"q":"When you hold a long ASX Share CFD over an ex-dividend date, what happens to Australian franking credits?","options":["They are credited in full to your HIN","They are generally not passed through; only a cash dividend adjustment is posted","The broker converts them into bonus CFDs","ASIC requires 50% franking pass-through"],"answer":1,"rationale":"Because you are not the legal registered shareholder, franking credits are generally not passed through on CFDs."},{"q":"Where and why were CFDs originally invented in the 1990s?","options":["Sydney Futures Exchange to hedge wool prices","Chicago Mercantile Exchange for retail FX","London equity swap desks (Smith New Court / UBS) to avoid UK stamp duty","New York Stock Exchange for retail short selling"],"answer":2,"rationale":"CFDs originated on 1990s London equity swap desks to let hedge funds take leveraged equity exposure without paying UK Stamp Duty Reserve Tax."},{"q":"What is the legal status of retail OTC CFDs in the United States?","options":["Permitted up to 50:1 leverage","Prohibited for retail clients under US regulations","Permitted only on crypto-assets","Regulated by ASIC"],"answer":1,"rationale":"US Dodd-Frank rules prohibit retail OTC CFDs; US retail traders use regulated futures, options or equities."},{"q":"Which ASIC instrument sets Australia's default retail CFD leverage caps and protections?","options":["ASIC Corporations (Product Intervention Order — Contracts for Difference) Instrument 2020/986 (extended to 23 May 2027 under Instrument 2022/259)","ASX Operating Rules Schedule 10","RBA Payment Systems Act 1998","ATO TR 2005/15"],"answer":0,"rationale":"ASIC Instrument 2020/986 (in force from 29 March 2021 and extended) establishes retail leverage caps, 50% close-out, negative balance protection and inducement bans."},{"q":"Under ASIC's retail Product Intervention Order, what is the maximum leverage for Major FX pairs (e.g. AUD/USD)?","options":["50:1","30:1","20:1","10:1"],"answer":1,"rationale":"Major currency pairs are capped at 30:1 (3.33% minimum initial margin)."},{"q":"What is the ASIC retail leverage cap for Major Stock Index CFDs (e.g. ASX 200, S&P 500) and Gold?","options":["30:1","20:1","10:1","5:1"],"answer":1,"rationale":"Minor FX, Gold, and Major Stock Indices are capped at 20:1 (5% initial margin)."},{"q":"What is the ASIC retail leverage cap for Share CFDs (e.g. BHP, CBA)?","options":["20:1","10:1","5:1","2:1"],"answer":2,"rationale":"Share CFDs and other assets are capped at 5:1 (20% minimum initial margin)."},{"q":"What is the ASIC retail leverage cap for Crypto-Asset CFDs?","options":["10:1","5:1","2:1","1:1"],"answer":2,"rationale":"Crypto-asset CFDs are capped at 2:1 (50% minimum initial margin)."},{"q":"What is the ASIC retail leverage cap for Crude Oil (WTI/Brent) and other non-gold commodities?","options":["20:1","10:1","5:1","2:1"],"answer":1,"rationale":"Commodities excluding gold and minor equity indices are capped at 10:1 (10% initial margin)."},{"q":"How does an ASX SPI 200 futures contract differ structurally from an ASX 200 Cash Index CFD?","options":["Futures are OTC and undated","Futures are exchange-traded, centrally cleared through a CCP, and have fixed quarterly expiries","CFDs confer voting rights in the top 200 companies","Futures charge daily retail overnight swap fees"],"answer":1,"rationale":"ASX SPI futures clear through a central counterparty with fixed quarterly expiries; Cash Index CFDs are bilateral OTC and undated."},{"q":"How does a Margin Loan differ from a Share CFD?","options":["A margin loan finances actual legal share ownership (retaining voting and franking credits)","A margin loan allows frictionless short-selling of any ASX stock","A margin loan offers 30:1 leverage","There is no legal difference"],"answer":0,"rationale":"With a margin loan you own the underlying shares legally, keeping voting rights and franking credits."},{"q":"Why is financial spread betting not covered as an active Australian trading vehicle?","options":["It is a UK/Ireland tax wrapper not applicable under Australian tax law","It is only available on Bitcoin","It has no leverage","It is cleared on the ASX"],"answer":0,"rationale":"Spread betting is a UK/Ireland tax-exempt betting wrapper and does not apply in Australia."},{"q":"In a pure Market Maker (B-Book) CFD model, what is the primary structural conflict of interest?","options":["The broker cannot quote prices","When the broker takes the other side without hedging, client losses equal broker trading revenue","The broker must charge zero spread","The client must pay UK stamp duty"],"answer":1,"rationale":"An unhedged principal market maker profits when clients lose and loses when clients win."},{"q":"What distinguishes a Direct Market Access (DMA) Share CFD model?","options":["The client gets a CHESS HIN","The broker routes an equivalent order into the underlying exchange book and mirrors the fill","There is zero counterparty risk","Commission is always zero"],"answer":1,"rationale":"DMA routes an equivalent hedge order into the exchange's Level 2 order book and mirrors it as a CFD, though it remains an OTC claim on the broker."},{"q":"When opening a LONG CFD position, which price do you enter at and which price do you exit at?","options":["Enter at Bid, exit at Offer","Enter at Offer, exit at Bid","Enter and exit at Mid","Enter at Bid, exit at Bid"],"answer":1,"rationale":"Longs buy at the higher Offer price and close by selling at the lower Bid price."},{"q":"Can you open a BHP CFD with Broker A and close it by selling a BHP CFD with Broker B?","options":["Yes, via CHESS settlement","No — CFDs are bilateral contracts and must be closed with the exact same broker","Yes, if both brokers are ASIC-regulated","Only on Fridays"],"answer":1,"rationale":"Opening an opposite trade at Broker B creates two separate open positions tying up double margin."},{"q":"If you open a 30:1 Major FX CFD using only the exact minimum 3.33% initial margin, roughly what adverse move triggers ASIC's 50% margin close-out?","options":["−10.0%","−5.0%","−3.33%","−1.67%"],"answer":3,"rationale":"Half of 3.33% initial margin is 1.67% of notional — ignoring spread, a 1.67% adverse move cuts equity to 50% of required margin."},{"q":"What is the 'Notional Value' of 500 CBA Share CFDs traded at A$120.00?","options":["A$12,000","A$60,000","A$300,000","A$2,400"],"answer":1,"rationale":"Notional Value = Units × Price = 500 × A$120 = A$60,000. Initial margin at 5:1 is A$12,000."},{"q":"What does ASIC's retail Negative Balance Protection guarantee?","options":["You can never lose more than 50% of your deposit","A retail client's CFD account balance cannot fall below zero — you cannot owe the broker more than deposited funds","Your broker guarantees all stop-loss fills with zero slippage","Overnight financing cannot be negative"],"answer":1,"rationale":"Negative balance protection caps a retail client's total liability at the funds deposited in the CFD account."},{"q":"Under ASIC's Product Intervention Order, are CFD sign-up cash bonuses and volume rebates allowed for retail clients?","options":["Yes, up to A$1,000","No — inducements to retail clients are banned","Only on share CFDs","Only if disclosed in small print"],"answer":1,"rationale":"ASIC PIO 2020/986 bans trading inducements such as sign-up credits, bonuses and rebates to retail clients."},{"q":"What range of retail CFD accounts lose money according to regulator-published disclosures (ASIC, ESMA, FCA)?","options":["10%–20%","30%–40%","65%–80%","Over 99%"],"answer":2,"rationale":"Regulator-mandated broker disclosures consistently report 65%–80% of retail CFD accounts lose money."},{"q":"What is 'Variation Margin' on an open CFD position?","options":["The broker's commission schedule","The continuous mark-to-market cash adjustment reflecting unrealised profit or loss","The UK stamp duty rate","The annual AFSL renewal fee"],"answer":1,"rationale":"Variation margin marks open positions to market continuously, adding or subtracting unrealised P&L from account equity."},{"q":"How does a Guaranteed Stop-Loss Order (GSLO) differ from a regular stop-loss?","options":["A GSLO is always free","A GSLO guarantees your exact exit price with zero gap slippage for a fee","A regular stop guarantees zero slippage during earnings gaps","A GSLO is only for direct shares"],"answer":1,"rationale":"A regular stop becomes a market order on trigger and can slip badly across gaps; a GSLO guarantees the fill price for a premium."},{"q":"Which statement best captures the 'social contract' of the Options21 CFD Course?","options":["Always use maximum 30:1 leverage to maximise returns","Accept the 65–80% retail loss base rate honestly, treat CFDs as a risk-managed tool, and test every strategy with realistic costs and slippage","Avoid reading broker PDS documents","Trade at least seven markets simultaneously"],"answer":1,"rationale":"Honest base-rate awareness, strict risk sizing, and realistic friction modelling are the foundation of disciplined CFD trading."}]);
+    });
+  </script>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

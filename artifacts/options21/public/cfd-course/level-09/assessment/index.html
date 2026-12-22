@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 9 Assessment | Options21 CFD Course</title>
+<meta name="description" content="Level 9 quiz, practical exercise and grading rubric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 9 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 9</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/risk-position-sizer-heat.html">Risk & Heat Sizer</a><a href="../tools/drawdown-circuit-breaker-sim.html">Drawdown Simulator</a><a href="../assessment/index.html" class="active">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 9</a> &rsaquo; Assessment</div>
+    <span class="kicker">Level 9 Assessment &middot; Member Access</span>
+    <h1>Risk management, margin and the trading plan <em>Assessment</em></h1>
+    <p class="lede">Pass the 25-question quiz (80% / 20 out of 25) and complete the trading plan and 40-trade demo journal below.</p>
+    <h2>Part 1: Interactive 25-Question Quiz</h2>
+    <div id="quiz-l9"></div>
+    <h2>Part 2: Practical Exercise</h2>
+    <div class="panel">
+      <h3 style="margin-top:0">Assignment: Personal Trading Plan &amp; 40 Demo Trades</h3>
+      
+      <p>Write a <strong>full personal trading plan</strong> including universe, setups, risk rules, routines, journal template and drawdown triggers; then <strong>run 40 demo trades</strong> under it and submit the full journal with <strong>P&amp;L attribution</strong>.</p>
+      <ol>
+        <li>Complete the <a href="../downloads/personal-trading-plan-template.md" download>Personal Trading Plan Template</a>.</li>
+        <li>Apply the six-step pre-trade checklist before every demo trade.</li>
+        <li>Log all 40 trades in the <a href="../downloads/trade-journal-template.csv" download>Trade Journal</a> with P&amp;L in dollars and R, and costs.</li>
+        <li>Report win rate, average R, expectancy, max drawdown, and results by setup, session and instrument.</li>
+        <li>Audit plan adherence: list rule breaches separately from P&amp;L.</li>
+      </ol>
+      <div class="cta"><a class="btn primary" href="../downloads/personal-trading-plan-template.md" download>Download Trading Plan Template (.md)</a> <a class="btn" href="../downloads/six-step-desk-checklist.md" download>Six-Step Desk Checklist (.md)</a> <a class="btn" href="../downloads/trade-journal-template.csv" download>Trade Journal (.csv)</a> <a class="btn" href="../downloads/level-09-risk-management-trading-plan.pptx" download>Level 9 Slides (.pptx)</a></div>
+    </div>
+    <h2>Part 3: Grading Rubric</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Criterion</th><th>Pass Standard</th><th>Distinction Standard</th></tr></thead>
+        <tbody><tr><td><strong>Trading plan completeness</strong></td><td>Universe, setups, risk rules, loss limits, routines, journal and drawdown triggers included</td><td>Rules are specific, measurable and internally consistent</td></tr><tr><td><strong>Sizing &amp; risk control</strong></td><td>Risk-based sizing and heat cap applied on demo trades</td><td>ATR sizing, effective leverage and margin close-out buffer documented</td></tr><tr><td><strong>Journal quality</strong></td><td>All 40 trades logged with required fields</td><td>Costs, R-multiples and rule-adherence flags complete</td></tr><tr><td><strong>Review &amp; attribution</strong></td><td>Performance summary with P&amp;L attribution</td><td>By-setup/session/instrument analysis and plan-adherence audit with improvements</td></tr></tbody>
+      </table>
+    </div>
+    <script>window.addEventListener("DOMContentLoaded", function(){ window.initOptions21Quiz("quiz-l9", [{"q": "Most CFD losses come from:", "options": ["Sizing and emotion", "Bad chart colours", "Broker logos", "Time zones"], "answer": 0, "rationale": "The curriculum notes most CFD losses come from sizing and emotion, not bad setups."}, {"q": "Typical retail risk per trade in a plan is:", "options": ["5–10%", "0.25%–1.0% of capital", "25%", "50%"], "answer": 1, "rationale": "Plans typically set 0.25%–1.0% risk per trade."}, {"q": "A$50,000 capital, 1% risk, 50-pt stop at A$1/pt → contracts:", "options": ["5", "10", "50", "100"], "answer": 1, "rationale": "500 ÷ 50 = 10 CFDs."}, {"q": "Volatility-adjusted sizing uses ATR to:", "options": ["Equalise risk across instruments", "Maximise leverage", "Avoid stops", "Increase heat"], "answer": 0, "rationale": "Stops set at N × ATR make dollar risk comparable across instruments."}, {"q": "Portfolio heat is:", "options": ["The account temperature", "Total open risk across positions if all stops are hit", "The broker's fee", "Daily swap"], "answer": 1, "rationale": "Heat sums risk-to-stop across open positions and is capped, e.g. 3–5%."}, {"q": "Kelly fraction f* =", "options": ["p − (1 − p) ÷ b", "p + b", "b ÷ p", "1 − p"], "answer": 0, "rationale": "Kelly f* = p − (1 − p) ÷ b, with b = average win ÷ average loss."}, {"q": "Win rate 45%, payoff 1.5:1 → full Kelly ≈", "options": ["2.1%", "4.2%", "8.3%", "45%"], "answer": 2, "rationale": "0.45 − 0.55 ÷ 1.5 = 0.45 − 0.3667 ≈ 8.3%."}, {"q": "Why should retail traders sit well below full Kelly?", "options": ["Full Kelly has deep drawdowns and relies on uncertain estimates", "Kelly is illegal", "Full Kelly is always zero", "Kelly ignores payoff"], "answer": 0, "rationale": "Full Kelly produces large drawdowns and assumes known edge; fractional Kelly is more robust."}, {"q": "A structural stop is placed:", "options": ["Beyond the swing that invalidates the setup", "At a random distance", "At breakeven always", "Only at end of day"], "answer": 0, "rationale": "Structural stops sit beyond the swing high/low that invalidates the trade idea."}, {"q": "Why do mental stops often fail?", "options": ["They are too precise", "Traders hope, negotiate or freeze in the moment", "Brokers reject them", "They cost a premium"], "answer": 1, "rationale": "Without a hard broker stop, emotion often overrides the planned exit."}, {"q": "GSLOs are most worth their premium for:", "options": ["Event trading, overnight gaps and thin liquidity", "Quiet markets only", "Demo accounts", "Never"], "answer": 0, "rationale": "Guaranteed stops protect against gaps through the stop level in those conditions."}, {"q": "Averaging down into a losing position:", "options": ["Is recommended", "Should never be done", "Reduces risk", "Is required by ASIC"], "answer": 1, "rationale": "Adding to losers increases risk and is prohibited by sound plans."}, {"q": "Effective leverage =", "options": ["Total notional ÷ equity", "Equity ÷ notional", "Margin × 2", "Notional × equity"], "answer": 0, "rationale": "Effective leverage is total notional divided by equity."}, {"q": "A sensible retail effective leverage is around:", "options": ["2–5×", "20–30×", "100×", "0×"], "answer": 0, "rationale": "The curriculum suggests 2–5×, well below the retail cap."}, {"q": "Under the ASIC close-out rule, positions must be closed when equity falls below:", "options": ["100% of initial margin", "80% of initial margin", "50% of total initial margin", "10% of notional"], "answer": 2, "rationale": "The PIO requires close-out when funds fall to less than 50% of total initial margin."}, {"q": "Equity A$10,000, total initial margin A$8,000 → close-out equity level:", "options": ["A$8,000", "A$5,000", "A$4,000", "A$2,000"], "answer": 2, "rationale": "50% × A$8,000 = A$4,000."}, {"q": "Negative balance protection for retail clients means:", "options": ["Retail clients cannot lose more than the funds in their CFD account", "Losses are refunded", "Profits are guaranteed", "Margin is zero"], "answer": 0, "rationale": "Under ASIC rules, retail clients are protected from owing more than their CFD account funds; check PDS limits."}, {"q": "Non-GSLO stops during gaps:", "options": ["Always fill exactly at the stop", "Can be filled beyond the stop, so losses can exceed the stop distance", "Are cancelled", "Earn a premium"], "answer": 1, "rationale": "Gaps can jump past standard stops."}, {"q": "Before high-impact events, low-conviction trades should be:", "options": ["Doubled", "Reduced in size or closed", "Ignored", "Averaged down"], "answer": 1, "rationale": "Reduce or close low-conviction exposure before high-impact events."}, {"q": "Example drawdown circuit breakers:", "options": ["−5% week, −10% month, −15% from peak", "−50% day", "No limits", "+5% week"], "answer": 0, "rationale": "The curriculum gives −5% week, −10% month, −15% peak as examples."}, {"q": "A −50% drawdown requires what gain to recover?", "options": ["+50%", "+75%", "+100%", "+150%"], "answer": 2, "rationale": "1 ÷ (1 − 0.5) − 1 = 100%."}, {"q": "A −20% drawdown requires what gain to recover?", "options": ["+20%", "+25%", "+30%", "+40%"], "answer": 1, "rationale": "1 ÷ 0.8 − 1 = 25%."}, {"q": "FOMO typically leads to:", "options": ["Chasing moves that are not a named setup", "Following the checklist", "Reducing size", "Journaling"], "answer": 0, "rationale": "Fear of missing out causes impulsive entries outside the plan."}, {"q": "The key backward-looking audit question is:", "options": ["Did I make money this month?", "Did I follow my plan?", "Did others profit?", "Was the market up?"], "answer": 1, "rationale": "Plan adherence is the question, not the month's P&L."}, {"q": "Which is step 4 of the six-step pre-trade checklist?", "options": ["Is this a named setup?", "Does the reward-to-risk justify the trade (e.g. minimum 1.5 R)?", "Any event risk?", "Where is the stop?"], "answer": 1, "rationale": "Step 4 checks reward-to-risk; step 1 named setup, step 2 stop and dollar risk, step 3 limits, step 5 costs, step 6 event risk."}]); });</script>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

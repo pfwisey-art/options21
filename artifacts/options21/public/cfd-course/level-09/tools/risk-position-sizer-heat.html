@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATR Position Sizer, Portfolio Heat & Fractional Kelly Tool | Options21 CFD Course</title>
+<meta name="description" content="ATR Position Sizer, Portfolio Heat &amp;amp; Fractional Kelly Tool — Level 9 interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 9 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 9</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/risk-position-sizer-heat.html" class="active">Risk & Heat Sizer</a><a href="../tools/drawdown-circuit-breaker-sim.html">Drawdown Simulator</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 9</a> &rsaquo; Risk &amp; Heat Sizer</div>
+    <span class="kicker">Level 9 Interactive Tool &middot; Member Access</span>
+    <h1>ATR Position Sizer, Portfolio Heat &amp; <em>Fractional Kelly Tool</em></h1>
+    <p class="lede">Size a new CFD trade from risk per trade and an ATR-based stop, check <strong>portfolio heat</strong> against your cap, and compare your risk with <strong>Kelly and fractional Kelly</strong>.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Account, Trade &amp; Open Risk</h3>
+        <div class="field"><label>Account equity (A$)</label><input id="rs-eq" type="number" step="1000" value="50000"></div>
+        <div class="field"><label>Risk per trade (%)</label><input id="rs-risk" type="number" step="0.05" value="1"></div>
+        <div class="field"><label>Instrument ATR (points)</label><input id="rs-atr" type="number" step="1" value="40"></div>
+        <div class="field"><label>Stop multiple (N × ATR)</label><input id="rs-n" type="number" step="0.25" value="1.5"></div>
+        <div class="field"><label>AUD value per point per contract</label><input id="rs-tv" type="number" step="0.01" value="1"></div>
+        <div class="field"><label>Price per contract unit (points / price)</label><input id="rs-px" type="number" step="1" value="8200"></div>
+        <div class="field"><label>ASIC retail leverage for this instrument</label><select id="rs-lev"><option value="20" selected>20:1 index / gold</option><option value="30">30:1 major FX</option><option value="10">10:1 commodities</option><option value="5">5:1 shares</option></select></div>
+        <div class="field"><label>Existing open risk to stops (A$)</label><input id="rs-open" type="number" step="50" value="1200"></div>
+        <div class="field"><label>Portfolio heat cap (%)</label><input id="rs-cap" type="number" step="0.5" value="5"></div>
+        <h3>Kelly Inputs</h3>
+        <div class="field"><label>Win rate (%)</label><input id="rs-wr" type="number" step="1" value="45"></div>
+        <div class="field"><label>Payoff ratio b (avg win ÷ avg loss)</label><input id="rs-b" type="number" step="0.1" value="1.5"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Sizing, Heat &amp; Kelly Results</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Risk Budget (A$)</div><div class="k-val" id="rs-bud">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Stop Distance</div><div class="k-val" id="rs-stop">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Contracts</div><div class="k-val" id="rs-con">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Actual Risk</div><div class="k-val" id="rs-act">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Notional / ASIC Margin</div><div class="k-val" id="rs-not">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Effective Leverage After</div><div class="k-val" id="rs-eff">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Heat After Trade</div><div class="k-val" id="rs-heat">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Full / Half / Quarter Kelly</div><div class="k-val" id="rs-kelly">&mdash;</div></div>
+        </div>
+        <div style="height:16px;background:var(--surface-2);border-radius:999px;overflow:hidden;margin:10px 0 16px"><div id="rs-bar" style="height:100%;width:0;background:var(--green);transition:width .2s"></div></div>
+        <div class="callout info" id="rs-note"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var ids = ["eq","risk","atr","n","tv","px","lev","open","cap","wr","b"];
+      function g(k){ var el = document.getElementById("rs-" + k); return Number(el.value) || 0; }
+      function aud(x){ return "A$" + Math.round(x).toLocaleString("en-AU"); }
+      function calc(){
+        var eq = Math.max(1, g("eq")), risk = g("risk"), atr = g("atr"), n = g("n"), tv = Math.max(0.0001, g("tv")), px = g("px"), lev = g("lev") || 20;
+        var open = g("open"), cap = g("cap"), p = g("wr") / 100, b = Math.max(0.01, g("b"));
+        var budget = eq * risk / 100;
+        var stop = atr * n;
+        var raw = stop > 0 ? budget / (stop * tv) : 0;
+        var con = Math.floor(raw);
+        var actual = con * stop * tv;
+        var notional = con * px * tv;
+        var heat = (open + actual) / eq * 100;
+        var kelly = p - (1 - p) / b;
+        document.getElementById("rs-bud").textContent = aud(budget);
+        document.getElementById("rs-stop").textContent = stop.toFixed(1) + " pts";
+        document.getElementById("rs-con").textContent = con.toLocaleString("en-AU") + " (exact " + raw.toFixed(2) + ")";
+        document.getElementById("rs-act").textContent = aud(actual) + " (" + (actual / eq * 100).toFixed(2) + "%)";
+        document.getElementById("rs-not").textContent = aud(notional) + " / " + aud(notional / lev);
+        document.getElementById("rs-eff").textContent = (notional / eq).toFixed(2) + "× (new trade)";
+        var heatEl = document.getElementById("rs-heat");
+        heatEl.textContent = heat.toFixed(2) + "% of " + cap.toFixed(1) + "% cap";
+        heatEl.className = "k-val " + (heat > cap ? "neg" : "pos");
+        document.getElementById("rs-kelly").textContent = (kelly * 100).toFixed(1) + "% / " + (kelly * 50).toFixed(1) + "% / " + (kelly * 25).toFixed(1) + "%";
+        var bar = document.getElementById("rs-bar");
+        bar.style.width = Math.min(100, cap > 0 ? heat / (cap * 1.5) * 100 : 0) + "%";
+        bar.style.background = heat > cap ? "var(--red, #EF4444)" : heat > cap * 0.8 ? "var(--gold, #F59E0B)" : "var(--green, #22C55E)";
+        var msgs = [];
+        msgs.push(heat > cap ? "<strong>HEAT CAP BREACHED:</strong> reduce size or close risk before adding this trade." : "<strong>Heat within cap:</strong> headroom " + (cap - heat).toFixed(2) + "% of equity.");
+        if (kelly <= 0) msgs.push("Kelly is zero or negative: the win rate and payoff imply no positive edge, so no risk fraction is justified.");
+        else msgs.push("Your risk per trade (" + risk.toFixed(2) + "%) is " + (risk / (kelly * 100) * 100).toFixed(0) + "% of full Kelly (" + (kelly * 100).toFixed(1) + "%); retail plans usually sit well below quarter Kelly.");
+        var note = document.getElementById("rs-note");
+        note.className = heat > cap ? "callout warn" : "callout info";
+        note.innerHTML = msgs.join(" ");
+      }
+      ids.forEach(function(k){ document.getElementById("rs-" + k).addEventListener("input", calc); document.getElementById("rs-" + k).addEventListener("change", calc); });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

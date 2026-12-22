@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>L1.5: Long and Short Positions in Plain English | Options21 CFD Course</title>
+<meta name="description" content="Mechanics of opening long and short CFDs, broker-handled stock borrow, and why positions must close with the originating issuer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 1 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html" class="active">Level 1</a><a href="topic-cards.html">Topic Cards</a><a href="tools/cfd-vs-share-comparator.html">CFD vs Shares</a><a href="tools/asic-leverage-risk-explorer.html">ASIC Caps</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 1: Foundations</a> &rsaquo; Lesson 05</div>
+    <span class="kicker">Level 1 &middot; Lesson 05 of 8 &middot; 55 min &middot; Free Preview</span>
+    <h1>Long and Short Positions in Plain English</h1>
+    <p class="lede">Mechanics of opening long and short CFDs, broker-handled stock borrow, and why positions must close with the originating issuer.</p>
+    <section class="audio-box" aria-label="Lesson 05 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 05 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-05.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Going long a CFD means buying at the offer and closing at the bid to profit from price rises. Going short means selling at the bid and closing at the offer without arranging your own stock borrow. Closing requires an offsetting trade with the same broker.</p>
+  </details>
+</section>
+    
+      <h2>1. Opening a Long CFD</h2>
+      <p>When you believe an underlying asset will rise, you <strong>open a long position</strong> by clicking <strong>Buy (at the Offer)</strong>. You are agreeing to receive the price increase if the market rises above your entry price, and to pay the price decrease if the market falls below it.</p>
+      <p>To close a long CFD, you place an offsetting <strong>Sell order (at the Bid)</strong> for the same quantity.</p>
+
+      <h2>2. Opening a Short CFD (Without Arranging Stock Borrow)</h2>
+      <p>In physical share trading, short-selling an ASX stock requires a stock-lending agreement, locate confirmation, and institutional prime brokerage. With a CFD, <strong>opening a short position</strong> is a single click on <strong>Sell (at the Bid)</strong>. You agree to receive the difference if the price falls, and pay the difference if the price rises.</p>
+      <p>Your broker handles any underlying stock borrow behind the scenes. However, if a share becomes heavily shorted (&ldquo;hard to borrow&rdquo;), the broker may pass through a daily <strong>borrow fee</strong>, raise initial margin requirements, or restrict new short openings.</p>
+
+      <h2>3. Closing Must Happen With the Same Broker</h2>
+      <p>Because a CFD is a bilateral OTC contract with one specific issuer, you <strong>cannot</strong> buy a BHP CFD with Broker A and close it by selling a BHP CFD with Broker B. Doing so leaves you with two separate open margin positions (long at Broker A, short at Broker B), tying up double margin and paying two spreads. Every CFD is closed strictly by entering an offsetting trade with the same broker.</p>
+
+      <div class="worked-example">
+        <h4>Worked Short Example: Short 2,000 Qantas (ASX: QAN) CFDs</h4>
+        <p>Quote on QAN: <strong>Bid A$8.48 / Offer A$8.50</strong>. You open short 2,000 CFDs at the Bid (A$8.48) = A$16,960 notional. Initial margin at 5:1 (20%) = A$3,392.</p>
+        <p>Three days later, QAN drops to <strong>Bid A$7.98 / Offer A$8.00</strong>. You close your short by buying back at the Offer (A$8.00).<br>
+        <strong>Gross Profit:</strong> (A$8.48 &minus; A$8.00) &times; 2,000 = <strong>+A$960.00</strong> (before commissions and overnight financing adjustment).</p>
+      </div>
+    
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-04-broker-business-models.html">&larr; Lesson 04: The Two CFD Business Models: Market Maker vs DMA</a>
+      <a class="btn primary" href="lesson-06-leverage-margin-asic-caps.html">Lesson 06: Leverage, Margin & ASIC Retail Caps &rarr;</a>
+    </nav>
+  
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Timeframe & Macro Confluence Scorecard | Options21 CFD Course</title>
+<meta name="description" content="Score higher-timeframe structure, macro fundamentals, sentiment and volatility to compute an objective trade-readiness score.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 4 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 4</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/mtf-confluence-scorecard.html" class="active">MTF Scorecard</a><a href="../tools/event-calendar-impact-planner.html">Event Planner</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 4</a> &rsaquo; MTF Confluence Scorecard</div>
+    <span class="kicker">Level 4 Interactive Tool &middot; Member Access</span>
+    <h1>Multi-Timeframe &amp; Macro <em>Confluence Scorecard</em></h1>
+    <p class="lede">Score all six analytical dimensions from Strongly Bearish (&minus;2) to Strongly Bullish (+2) to test whether your technical structure and macro view genuinely align before committing risk.</p>
+    <div class="preset-row">
+      <button type="button" class="preset-btn active" data-preset="alignedLong">Aligned Bullish (ASX 200)</button>
+      <button type="button" class="preset-btn" data-preset="alignedShort">Aligned Bearish (AUD/USD)</button>
+      <button type="button" class="preset-btn" data-preset="conflict">Conflicting Chop (Stand Aside)</button>
+    </div>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Analytical Inputs (&minus;2 Bearish to +2 Bullish)</h3>
+        <div class="field"><label>Weekly Structure &amp; Major Zone (Weight 20%)</label><select id="s-wk"><option value="2">+2 Strongly Bullish</option><option value="1">+1 Mildly Bullish</option><option value="0">0 Neutral / Range</option><option value="-1">-1 Mildly Bearish</option><option value="-2">-2 Strongly Bearish</option></select></div>
+        <div class="field"><label>Daily BOS/CHoCH &amp; EMA Slope (Weight 25%)</label><select id="s-dy"><option value="2">+2 Strongly Bullish</option><option value="1">+1 Mildly Bullish</option><option value="0">0 Neutral / Range</option><option value="-1">-1 Mildly Bearish</option><option value="-2">-2 Strongly Bearish</option></select></div>
+        <div class="field"><label>4H / 1H Setup &amp; Fib/Zone Confluence (Weight 15%)</label><select id="s-h4"><option value="2">+2 Strongly Bullish</option><option value="1">+1 Mildly Bullish</option><option value="0">0 Neutral / Range</option><option value="-1">-1 Mildly Bearish</option><option value="-2">-2 Strongly Bearish</option></select></div>
+        <div class="field"><label>Underlying Futures Volume / VWAP (Weight 10%)</label><select id="s-vol"><option value="2">+2 Strong Bullish Flow</option><option value="1">+1 Mild Bullish Flow</option><option value="0">0 Balanced</option><option value="-1">-1 Mild Bearish Flow</option><option value="-2">-2 Strong Bearish Flow</option></select></div>
+        <div class="field"><label>Central Bank &amp; Macro Fundamental Bias (Weight 20%)</label><select id="s-mac"><option value="2">+2 Strongly Supportive</option><option value="1">+1 Mildly Supportive</option><option value="0">0 Neutral</option><option value="-1">-1 Mildly Headwind</option><option value="-2">-2 Strongly Headwind</option></select></div>
+        <div class="field"><label>COT &amp; Retail Contrarian Sentiment (Weight 10%)</label><select id="s-cot"><option value="2">+2 Contrarian Bullish</option><option value="1">+1 Mildly Bullish</option><option value="0">0 Neutral</option><option value="-1">-1 Crowded Long</option><option value="-2">-2 Extreme Contrarian Bearish</option></select></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Confluence Verdict</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Weighted Score</div><div class="k-val" id="o-score">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Directional Bias</div><div class="k-val" id="o-bias">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Alignment Grade</div><div class="k-val" id="o-grade">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Suggested Risk Cap</div><div class="k-val" id="o-risk">&mdash;</div></div>
+        </div>
+        <div class="callout info" id="o-note" style="margin-top:16px"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var ids = [["s-wk",20],["s-dy",25],["s-h4",15],["s-vol",10],["s-mac",20],["s-cot",10]];
+      var presets = { alignedLong: [2,2,1,1,2,1], alignedShort: [-2,-2,-2,-1,-1,-2], conflict: [1,-1,2,0,-2,1] };
+      function calc(){
+        var raw = 0;
+        ids.forEach(function(pair){ raw += Number(document.getElementById(pair[0]).value) * pair[1]; });
+        var norm = Math.round(raw / 2);
+        var abs = Math.abs(norm);
+        document.getElementById("o-score").textContent = (norm > 0 ? "+" : "") + norm + " / 100";
+        document.getElementById("o-bias").textContent = norm >= 25 ? "LONG ONLY" : (norm <= -25 ? "SHORT ONLY" : "NEUTRAL");
+        document.getElementById("o-grade").textContent = abs >= 70 ? "A-Grade" : (abs >= 45 ? "B-Grade" : "C-Grade (Skip)");
+        document.getElementById("o-risk").textContent = abs >= 70 ? "1.0% (Full 1R)" : (abs >= 45 ? "0.5% (Half R)" : "0% (Stand Aside)");
+        document.getElementById("o-note").textContent = abs >= 70
+          ? "Strong multi-timeframe and macro agreement. Proceed to a named Level 5 Strategy Card and run the cost-hurdle check."
+          : (abs >= 45 ? "Moderate alignment with at least one dissenting factor. Cap risk at 0.5R and require a cleaner lower-timeframe trigger."
+          : "Conflicting structure and fundamentals. Stand aside and preserve capital for A-grade confluence.");
+      }
+      ids.forEach(function(pair){ document.getElementById(pair[0]).addEventListener("change", calc); });
+      document.querySelectorAll(".preset-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          document.querySelectorAll(".preset-btn").forEach(function(b){ b.classList.remove("active"); });
+          btn.classList.add("active");
+          var p = presets[btn.dataset.preset];
+          ids.forEach(function(pair, i){ document.getElementById(pair[0]).value = String(p[i]); });
+          calc();
+        });
+      });
+      var p0 = presets.alignedLong;
+      ids.forEach(function(pair, i){ document.getElementById(pair[0]).value = String(p0[i]); });
+      calc();
+    })();
+    </script>
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

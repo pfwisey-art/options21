@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Overlay & P&L Attribution Modeller | Options21 CFD Course</title>
+<meta name="description" content="Portfolio Overlay &amp;amp; P&amp;amp;L Attribution Modeller — Level 8 interactive tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 8 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 8</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/portfolio-overlay-attribution.html" class="active">Overlay Attribution</a><a href="../tools/smsf-drs-readiness-check.html">SMSF DRS Check</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 8</a> &rsaquo; Overlay Attribution Modeller</div>
+    <span class="kicker">Level 8 Interactive Tool &middot; Member Access</span>
+    <h1>Portfolio Overlay &amp; <em>P&amp;L Attribution Modeller</em></h1>
+    <p class="lede">Size an index CFD exposure overlay or downside hedge, estimate its costs, and attribute the period result as <strong>underlying + overlay + currency &minus; costs</strong> against the plain portfolio.</p>
+    <div class="preset-row">
+      <button type="button" class="preset-btn active" data-p="smsf">SMSF A$1m &middot; 30% beta cut before RBA</button>
+      <button type="button" class="preset-btn" data-p="half">A$500k book &middot; 50% quarterly hedge</button>
+      <button type="button" class="preset-btn" data-p="full">A$250k book &middot; 100% hedge</button>
+    </div>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Portfolio &amp; Overlay Inputs</h3>
+        <div class="field"><label>Portfolio value (A$)</label><input id="po-pv" type="number" step="10000" value="1000000"></div>
+        <div class="field"><label>Portfolio beta to index</label><input id="po-beta" type="number" step="0.05" value="1.0"></div>
+        <div class="field"><label>Overlay: reduce exposure by (%)</label><input id="po-cov" type="number" step="5" value="30"></div>
+        <div class="field"><label>Index level (XJO)</label><input id="po-idx" type="number" step="50" value="8200"></div>
+        <div class="field"><label>Index CFD multiplier (A$ per point)</label><input id="po-mult" type="number" step="1" value="1"></div>
+        <div class="field"><label>Overlay holding period (days)</label><input id="po-days" type="number" step="1" value="14"></div>
+        <div class="field"><label>Short index financing (% p.a.; positive = credit)</label><input id="po-fin" type="number" step="0.05" value="1.85"></div>
+        <div class="field"><label>Index move over period (%)</label><input id="po-mkt" type="number" step="0.5" value="-5"></div>
+        <div class="field"><label>Currency contribution to portfolio (%)</label><input id="po-fx" type="number" step="0.1" value="0"></div>
+        <div class="field"><label>Index dividend adjustment over period (% of hedge notional, paid by short)</label><input id="po-div" type="number" step="0.05" value="0.15"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Overlay Sizing, Costs &amp; Attribution</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Short Index CFDs</div><div class="k-val" id="po-c">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Hedge Notional</div><div class="k-val" id="po-not">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">ASIC Margin (20:1)</div><div class="k-val" id="po-im">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Net Overlay Costs</div><div class="k-val" id="po-cost">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Plain Portfolio</div><div class="k-val" id="po-plain">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Overlaid Portfolio</div><div class="k-val" id="po-over">&mdash;</div></div>
+        </div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Attribution component</th><th>A$</th><th>% of portfolio</th></tr></thead>
+          <tbody id="po-rows"></tbody>
+        </table></div>
+        <div class="callout info" id="po-note"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var presets = {
+        smsf: {pv:1000000, beta:1.0, cov:30, idx:8200, mult:1, days:14, fin:1.85, mkt:-5, fx:0, div:0.15},
+        half: {pv:500000, beta:1.05, cov:50, idx:8200, mult:1, days:90, fin:1.85, mkt:-8, fx:0.4, div:1.0},
+        full: {pv:250000, beta:1.15, cov:100, idx:8200, mult:1, days:30, fin:1.85, mkt:-6, fx:0, div:0.35}
+      };
+      var ids = ["pv","beta","cov","idx","mult","days","fin","mkt","fx","div"];
+      function g(k){ return Number(document.getElementById("po-" + k).value) || 0; }
+      function aud(x){ return (x < 0 ? "−A$" : "A$") + Math.abs(Math.round(x)).toLocaleString("en-AU"); }
+      function pc(x, pv){ return (x / pv * 100).toFixed(2) + "%"; }
+      function calc(){
+        var pv = Math.max(1, g("pv")), beta = g("beta"), cov = g("cov") / 100, idx = Math.max(1, g("idx")), mult = Math.max(0.01, g("mult"));
+        var days = g("days"), fin = g("fin"), mkt = g("mkt") / 100, fx = g("fx") / 100, dv = g("div") / 100;
+        var exact = pv * beta * cov / (idx * mult);
+        var c = Math.round(exact);
+        var notional = c * idx * mult;
+        var underlying = pv * beta * mkt;
+        var fxP = pv * fx;
+        var overlay = -notional * mkt;
+        var spread = 2 * c * mult * 1.0;
+        var finAmt = notional * fin / 100 * days / 365;
+        var divAmt = notional * dv;
+        var costs = spread + divAmt - finAmt;
+        var plain = underlying + fxP;
+        var total = underlying + overlay + fxP - costs;
+        document.getElementById("po-c").textContent = "Short " + c + " CFDs";
+        document.getElementById("po-not").textContent = aud(notional);
+        document.getElementById("po-im").textContent = aud(notional / 20);
+        document.getElementById("po-cost").textContent = aud(costs);
+        document.getElementById("po-plain").textContent = aud(plain) + " (" + pc(plain, pv) + ")";
+        document.getElementById("po-over").textContent = aud(total) + " (" + pc(total, pv) + ")";
+        document.getElementById("po-rows").innerHTML =
+          "<tr><td>Underlying portfolio return</td><td>" + aud(underlying) + "</td><td>" + pc(underlying, pv) + "</td></tr>" +
+          "<tr><td>CFD overlay return</td><td>" + aud(overlay) + "</td><td>" + pc(overlay, pv) + "</td></tr>" +
+          "<tr><td>Currency contribution</td><td>" + aud(fxP) + "</td><td>" + pc(fxP, pv) + "</td></tr>" +
+          "<tr><td>Spread (open + close, 1 pt)</td><td>" + aud(-spread) + "</td><td>" + pc(-spread, pv) + "</td></tr>" +
+          "<tr><td>Short financing (" + days + " days)</td><td>" + aud(finAmt) + "</td><td>" + pc(finAmt, pv) + "</td></tr>" +
+          "<tr><td>Dividend adjustment on short</td><td>" + aud(-divAmt) + "</td><td>" + pc(-divAmt, pv) + "</td></tr>" +
+          "<tr><td><strong>Total overlaid result</strong></td><td><strong>" + aud(total) + "</strong></td><td><strong>" + pc(total, pv) + "</strong></td></tr>";
+        var diff = total - plain;
+        document.getElementById("po-note").innerHTML = "<strong>Overlay vs plain portfolio:</strong> " + aud(diff) + " (" + pc(diff, pv) + "). " +
+          (mkt < 0 ? "In a falling market the overlay cushions the loss, net of costs." : "In a rising market the short overlay gives up part of the gain—the price of protection.") +
+          " Keep cash in the CFD account for margin if the index rallies.";
+      }
+      ids.forEach(function(k){ document.getElementById("po-" + k).addEventListener("input", calc); });
+      document.querySelectorAll(".preset-btn").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          document.querySelectorAll(".preset-btn").forEach(function(b){ b.classList.remove("active"); });
+          btn.classList.add("active");
+          var p = presets[btn.dataset.p];
+          ids.forEach(function(k){ document.getElementById("po-" + k).value = String(p[k]); });
+          calc();
+        });
+      });
+      calc();
+    })();
+    </script>
+
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>

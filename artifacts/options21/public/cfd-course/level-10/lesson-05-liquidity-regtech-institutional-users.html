@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10.5: Liquidity Holes, ASIC REP 702, TRS & Lessons from Archegos | Options21 CFD Course</title>
+<meta name="description" content="Understand when retail orders move the broker&#x27;s book but not the underlying, news-time liquidity holes, the ASIC product intervention regime and retail outcomes research, and institutional CFD uses including total return swaps and Archegos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 10 navigation">
+    <a href="../index.html">Course Home</a>
+    <a href="index.html">Level 10</a><a href="topic-cards.html">Topic Cards</a><a href="tools/broker-20pt-audit-scorecard.html">Broker Audit Scorecard</a><a href="tools/execution-slippage-analyser.html">Slippage Analyser</a><a href="assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="reading">
+
+      <div class="crumbs"><a href="../index.html">CFD Course</a> &rsaquo; <a href="index.html">Level 10</a> &rsaquo; 10.5</div>
+      <span class="kicker">Level 10 &middot; 10.5 &middot; 75 min</span>
+      <h1>Liquidity Holes, ASIC REP 702, TRS &amp; Lessons from Archegos</h1>
+      <p class="lede">Understand when retail orders move the broker's book but not the underlying, news-time liquidity holes, the ASIC product intervention regime and retail outcomes research, and institutional CFD uses including total return swaps and Archegos.</p>
+      <section class="audio-box" aria-label="10.5 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">10.5 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-05.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Five covers liquidity, regulation technology and institutional users. Retail orders can move a broker's book without moving the underlying market. Liquidity holes appear around news, when spreads blow out, and during weekend and holiday thin liquidity. Regulation and client protection in Australia centres on ASIC's product intervention order, which provides leverage caps, margin close out at fifty percent, negative balance protection, and an inducement ban. ASIC expressly declined to impose standardised risk warnings, unlike the ESMA and FCA regimes, which provide a cross check. Retail outcomes research, including ASIC's Report 702 and IOSCO reports, shows that a majority of retail CFD clients lose money. Institutional users include hedge funds using total return swaps, the institutional cousin of CFDs, and family offices using CFDs for concentrated position hedging. The collapse of Archegos in 2021 shows how counterparty risk and prime broker concentration can compound.</p>
+  </details>
+</section>
+      
+      <h2>1. Liquidity and the Retail Trader</h2>
+      <ul>
+        <li><strong>When retail orders move the broker&rsquo;s book but not the underlying:</strong> your CFD order changes the broker&rsquo;s exposure; unless the broker hedges it, it does not touch the underlying order book.</li>
+        <li><strong>News-time liquidity holes:</strong> around major releases (RBA decisions, US CPI, payrolls) liquidity providers pull quotes and spreads widen sharply.</li>
+        <li><strong>Weekend and holiday thin liquidity:</strong> gaps at the Monday open or after holidays can jump stops.</li>
+      </ul>
+      <h2>2. Regulation and Client Protection</h2>
+      <ul>
+        <li><strong>ASIC product intervention order</strong> (ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986, extended to 23 May 2027 under Instrument 2022/259) four retail protections under sections 5&ndash;7: <strong>leverage caps, 50% margin close-out, negative balance protection and the inducement ban</strong>. ASIC expressly declined to impose issuer-specific standardised risk warnings (ASIC 20-254MR), unlike the ESMA and FCA regimes.</li>
+        <li><strong>ESMA and FCA parallel regimes</strong> as a cross-check: similar leverage limits and protections for EU and UK retail clients.</li>
+        <li><strong>Retail outcomes research:</strong> ASIC&rsquo;s REP 702 (response to submissions on CP 322) and IOSCO reports document that a majority of retail CFD clients lose money; broker risk warnings disclose the share of retail accounts that lose money.</li>
+      </ul>
+      <h2>3. Institutional CFD Users</h2>
+      <ul>
+        <li><strong>Hedge funds</strong> use <strong>total return swaps (TRS)</strong>, the institutional cousin of CFDs, for leveraged exposure.</li>
+        <li><strong>Family offices</strong> use CFDs for concentrated-position hedging and discreet exposure building.</li>
+      </ul>
+      <figure class="diagram">
+  <img src="diagrams/l10-archegos-trs-cascade.png" alt="Archegos (March 2021): Total Return Swaps & Counterparty Concentration">
+  <figcaption>
+    <span>Archegos (March 2021): Total Return Swaps & Counterparty Concentration</span>
+    <span><a href="diagrams/l10-archegos-trs-cascade.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l10-archegos-trs-cascade.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+      <h2>4. Lessons from Archegos (2021)</h2>
+      <ul>
+        <li>Archegos built large, concentrated exposures through TRS with several prime brokers, each of which saw only its own exposure.</li>
+        <li>When prices fell, margin calls followed; the family office defaulted and banks unwound hedges, with some reporting large losses.</li>
+        <li><strong>Lessons:</strong> counterparty risk is two-way; concentration plus leverage is fragile; know who holds your positions and margin; diversification and limits matter at every scale.</li>
+      </ul>
+      <div class="callout info">For retail CFD traders, the practical takeaway is counterparty due diligence (Lesson 10.2) plus the risk limits in your trading plan (Level 9).</div>
+
+      <nav class="lesson-nav">
+        <a class="btn" href="lesson-04-underlying-market-structure-flows.html">&larr; 10.4: Underlying Venues, Dealer Flows, COT &amp; Sentiment Overlays</a>
+        <a class="btn primary" href="lesson-06-professional-broker-monitoring.html">Next: 10.6 Broker-Realistic Backtesting &amp; Quarterly Broker Audit &rarr;</a>
+      </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+</body>
+</html>

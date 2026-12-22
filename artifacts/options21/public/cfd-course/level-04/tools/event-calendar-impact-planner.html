@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Central Bank & Data Catalyst Risk Planner | Options21 CFD Course</title>
+<meta name="description" content="Model spread widening, stop-slippage buffers and position-size adjustments around RBA, FOMC, US CPI and NFP releases in AWST.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="top-nav" aria-label="Level 4 navigation">
+    <a href="../../index.html">Course Home</a>
+    <a href="../index.html">Level 4</a><a href="../topic-cards.html">Topic Cards</a><a href="../tools/mtf-confluence-scorecard.html">MTF Scorecard</a><a href="../tools/event-calendar-impact-planner.html" class="active">Event Planner</a><a href="../assessment/index.html">Assessment</a>
+  </nav>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../../index.html">CFD Course</a> &rsaquo; <a href="../index.html">Level 4</a> &rsaquo; Event Catalyst Risk Planner</div>
+    <span class="kicker">Level 4 Interactive Tool &middot; Member Access</span>
+    <h1>Central Bank &amp; Data Catalyst <em>Risk Planner</em></h1>
+    <p class="lede">High-impact releases routinely widen CFD spreads 3&times;&ndash;6&times; and trigger stop slippage. Calculate how much to widen your stop buffer or scale down size before Tier-1 events in Perth (AWST) time.</p>
+    <div class="tool-grid">
+      <div class="panel">
+        <h3 style="margin-top:0">Event &amp; Position Parameters</h3>
+        <div class="field"><label>Select Tier-1 Catalyst (Typical AWST Window)</label>
+          <select id="ev-type">
+            <option value="rba">RBA Cash Rate Decision (Tue 11:30 / 12:30 AWST)</option>
+            <option value="fomc">US FOMC Rate Decision (Thu 02:00 / 03:00 AWST)</option>
+            <option value="uscpi">US CPI Inflation Release (Wed 20:30 / 21:30 AWST)</option>
+            <option value="nfp">US Non-Farm Payrolls (Fri 20:30 / 21:30 AWST)</option>
+            <option value="aujobs">AU Labour Force / CPI (08:30 / 09:30 AWST)</option>
+          </select>
+        </div>
+        <div class="field"><label>Normal Spread (points / pips)</label><input id="ev-spr" type="number" step="0.1" value="0.8"></div>
+        <div class="field"><label>Normal 14-Day ATR (points / pips)</label><input id="ev-atr" type="number" step="1" value="60"></div>
+        <div class="field"><label>Planned Stop Distance (points / pips)</label><input id="ev-stop" type="number" step="1" value="25"></div>
+        <div class="field"><label>Hard Dollar Risk Budget (A$)</label><input id="ev-risk" type="number" step="50" value="500"></div>
+        <div class="field"><label>AUD Value per Point / Pip (per 1.0 unit)</label><input id="ev-val" type="number" step="0.5" value="15.3"></div>
+      </div>
+      <div class="panel">
+        <h3 style="margin-top:0">Event Stress Adjustment</h3>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k-label">Stressed Spread</div><div class="k-val" id="ev-st-spr">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Event-Adjusted Stop</div><div class="k-val" id="ev-st-stop">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Normal Size</div><div class="k-val" id="ev-norm-sz">&mdash;</div></div>
+          <div class="kpi"><div class="k-label">Event-Safe Size</div><div class="k-val" id="ev-safe-sz">&mdash;</div></div>
+        </div>
+        <div class="callout warn" id="ev-advice" style="margin-top:16px"></div>
+      </div>
+    </div>
+    <script>
+    (function(){
+      var mults = {
+        rba: { spr: 4.5, slip: 0.35, label: "RBA Decision — sharp AUD/USD & ASX 200 repricing; watch statement wording." },
+        fomc: { spr: 6.0, slip: 0.50, label: "FOMC Decision — severe liquidity pull during press conference; consider flattening or Guaranteed Stop." },
+        uscpi: { spr: 5.5, slip: 0.45, label: "US CPI — fastest 1-minute repricing across USD, Gold and Nasdaq; spreads routinely 5x+." },
+        nfp: { spr: 5.0, slip: 0.40, label: "US NFP — two-way whipsaw common in first 15 minutes; wait for post-release structure." },
+        aujobs: { spr: 3.5, slip: 0.25, label: "AU CPI / Labour Force — primary domestic AUD/USD & XJO catalyst during AWST morning." }
+      };
+      function calc(){
+        var m = mults[document.getElementById("ev-type").value];
+        var spr = Math.max(0.1, Number(document.getElementById("ev-spr").value) || 0.8);
+        var atr = Math.max(1, Number(document.getElementById("ev-atr").value) || 60);
+        var stop = Math.max(1, Number(document.getElementById("ev-stop").value) || 25);
+        var risk = Math.max(10, Number(document.getElementById("ev-risk").value) || 500);
+        var val = Math.max(0.1, Number(document.getElementById("ev-val").value) || 15.3);
+        var stSpr = spr * m.spr;
+        var effStop = stop + (atr * m.slip) + stSpr;
+        var normSz = risk / (stop * val);
+        var safeSz = risk / (effStop * val);
+        document.getElementById("ev-st-spr").textContent = stSpr.toFixed(1) + " pts";
+        document.getElementById("ev-st-stop").textContent = effStop.toFixed(1) + " pts";
+        document.getElementById("ev-norm-sz").textContent = normSz.toFixed(2) + " units";
+        document.getElementById("ev-safe-sz").textContent = safeSz.toFixed(2) + " units";
+        var cutPct = Math.round((1 - safeSz / normSz) * 100);
+        document.getElementById("ev-advice").innerHTML = "<strong>" + m.label + "</strong> Holding through this print requires cutting position size by <strong>" + cutPct + "%</strong> to keep worst-case slippage within your A$" + risk.toFixed(0) + " risk cap.";
+      }
+      ["ev-type","ev-spr","ev-atr","ev-stop","ev-risk","ev-val"].forEach(function(id){
+        document.getElementById(id).addEventListener("input", calc);
+        document.getElementById(id).addEventListener("change", calc);
+      });
+      calc();
+    })();
+    </script>
+<div class="callout warn rg234-sim-warning"><strong>Simulated and historical figures:</strong> Simulated, hypothetical or historical figures are illustrative only, ignore commissions, fees, financing and taxes unless stated, and are not a reliable indicator of future performance.</div>
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General Information &amp; AFSL Disclaimer:</strong> Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, WA). Strictly general educational information&mdash;not personal financial product, tax or legal advice. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Read any issuer&rsquo;s PDS, TMD and FSG before trading OTC derivatives. <a href="/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>ASIC Baseline:</strong> Retail leverage caps, 50% margin close-out, negative balance protection and inducement restrictions reflect <em>ASIC Corporations (Product Intervention Order &mdash; Contracts for Difference) Instrument 2020/986</em> (extended to 23 May 2027 under Instrument 2022/259).</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+</body>
+</html>
