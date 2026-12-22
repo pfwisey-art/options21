@@ -67,6 +67,36 @@
     .course-price-num{font-family:var(--font-display);font-size:36px;font-weight:700;color:var(--white);line-height:1;}
     .course-price-period{font-size:12px;color:var(--grey);}
 
+    /* STRIPE CHECKOUT + DUAL-COURSE BUNDLE (cards 01-02) */
+    .course-cta-enrol{min-width:250px;}
+    .course-cta-enrol .btn-primary,.course-cta-enrol .btn-ghost{white-space:nowrap;}
+    .course-cta-links{display:flex;flex-direction:column;align-items:flex-end;gap:6px;margin-top:2px;}
+    .course-sub-link{font-size:12px;color:var(--grey);text-decoration:underline;text-decoration-color:rgba(136,146,164,0.4);text-underline-offset:3px;transition:color 0.2s;}
+    .course-sub-link:hover{color:var(--grey-light);}
+    .course-bundle-link{font-size:12px;font-weight:600;color:var(--gold);transition:color 0.2s;}
+    .course-bundle-link:hover{color:#FBBF24;text-decoration:underline;text-underline-offset:3px;}
+    .bundle-callout{background:linear-gradient(120deg,var(--surface2) 0%,var(--surface) 60%);display:flex;align-items:center;justify-content:space-between;gap:32px;padding:32px 40px 32px 120px;position:relative;}
+    .bundle-callout::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold);}
+    .bundle-callout-text{flex:1;min-width:0;}
+    .bundle-eyebrow{font-family:var(--font-mono);font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+    .bundle-title{font-family:var(--font-display);font-size:30px;font-weight:600;line-height:1.2;margin-bottom:8px;}
+    .bundle-title em{font-style:italic;color:var(--gold);}
+    .bundle-desc{font-size:14px;color:var(--grey-light);line-height:1.7;max-width:720px;}
+    .bundle-note{font-family:var(--font-mono);font-size:11px;color:var(--grey);margin-top:8px;}
+    .bundle-callout .btn-primary{flex-shrink:0;white-space:nowrap;}
+    @media(max-width:1024px){
+      .course-cta.course-cta-enrol{flex-direction:column;align-items:stretch;justify-content:flex-start;}
+      .course-cta-enrol .course-price{text-align:left;}
+      .course-cta-links{align-items:flex-start;}
+      .bundle-callout{padding:28px 32px;flex-direction:column;align-items:flex-start;gap:20px;}
+    }
+    @media(max-width:600px){
+      .bundle-callout{padding:24px 20px;}
+      .bundle-title{font-size:26px;}
+      .bundle-callout .btn-primary{width:100%;justify-content:center;}
+      .course-cta-enrol .btn-primary,.course-cta-enrol .btn-ghost{white-space:normal;text-align:center;}
+    }
+
     /* WHAT'S INCLUDED */
     .included-section{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
     .included-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
@@ -182,14 +212,18 @@
               <div class="course-meta-item"><span>✅</span><span>360 quiz and exam questions</span></div>
             </div>
           </div>
-          <div class="course-cta">
+          <div class="course-cta course-cta-enrol">
             <div class="course-price">
               <span class="course-price-from">Founding launch</span>
               <span class="course-price-num">A$697</span>
               <span class="course-price-period">Regular A$997 lifetime</span>
             </div>
-            <a href="mentoring.html" class="btn-primary" style="width:100%;justify-content:center;">View course details →</a>
-            <a href="/options-course/" class="btn-ghost" style="width:100%;justify-content:center;font-size:13px;">Open course portal</a>
+            <a href="https://buy.stripe.com/00weVddMweuUdTJb3I7Zu07" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;">Enrol — A$697</a>
+            <a href="/options-course/" class="btn-ghost" style="width:100%;justify-content:center;font-size:13px;">Preview Level 1 Free</a>
+            <div class="course-cta-links">
+              <a href="mentoring.html" class="course-sub-link">View course details →</a>
+              <a href="https://buy.stripe.com/cNibJ14bW9aA02T0p47Zu09" target="_blank" rel="noopener noreferrer" class="course-bundle-link">Dual-Course Bundle — A$997</a>
+            </div>
           </div>
         </div>
 
@@ -211,15 +245,30 @@
               <div class="course-meta-item"><span>✅</span><span>360 quiz and exam questions</span></div>
             </div>
           </div>
-          <div class="course-cta">
+          <div class="course-cta course-cta-enrol">
             <div class="course-price">
               <span class="course-price-from">Founding launch</span>
               <span class="course-price-num">A$597</span>
               <span class="course-price-period">Regular A$797 lifetime</span>
             </div>
-            <a href="/bitcoin-course/" class="btn-primary" style="width:100%;justify-content:center;">Open course portal →</a>
-            <a href="contact.html" class="btn-ghost" style="width:100%;justify-content:center;font-size:13px;">Enquire</a>
+            <a href="https://buy.stripe.com/7sYcN5dMwbiIcPF8VA7Zu08" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;">Enrol — A$597</a>
+            <a href="/bitcoin-course/" class="btn-ghost" style="width:100%;justify-content:center;font-size:13px;">Preview Level 1 Free</a>
+            <div class="course-cta-links">
+              <a href="contact.html" class="course-sub-link">Enquire</a>
+              <a href="https://buy.stripe.com/cNibJ14bW9aA02T0p47Zu09" target="_blank" rel="noopener noreferrer" class="course-bundle-link">Dual-Course Bundle — A$997</a>
+            </div>
           </div>
+        </div>
+
+        <!-- Dual-Course Christmas Bundle -->
+        <div class="bundle-callout reveal" id="dual-course-bundle">
+          <div class="bundle-callout-text">
+            <div class="bundle-eyebrow">Christmas offer · Best value</div>
+            <div class="bundle-title">Dual-Course Christmas Bundle — <em>A$997</em></div>
+            <p class="bundle-desc">Both the US Options Course and the Bitcoin Course, with lifetime access, plus a <strong>30-day Traders Group trial</strong>.</p>
+            <div class="bundle-note">AUD · GST-inclusive · Secure one-time checkout via Stripe</div>
+          </div>
+          <a href="https://buy.stripe.com/cNibJ14bW9aA02T0p47Zu09" target="_blank" rel="noopener noreferrer" class="btn-primary">Enrol in Bundle — A$997</a>
         </div>
 
         <!-- Claude Chart-Research Setup -->
