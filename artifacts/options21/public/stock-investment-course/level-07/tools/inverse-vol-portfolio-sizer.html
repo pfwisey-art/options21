@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inverse-Volatility Portfolio Sizer | Level 7 | Stock Investment Course</title>
+<meta name="description" content="Level 7 interactive tool: inverse 20-day volatility weights, active-slot scaling, 18% cap, 22% trim and top-up checks.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../../index.html">Course home</a><a href="../../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">Stock Investment Course</a> &rsaquo; <a href="../index.html">Level 7: Portfolio Construction</a> &rsaquo; Inverse-Volatility Portfolio Sizer</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="kicker" style="margin:0">Level 7 Interactive Tool 7.1</span>
+    <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+  </div>
+  <h1>Inverse-Volatility Portfolio Weighting, <em>Cap &amp; Top-Up Calculator</em></h1>
+  <p class="lede">Enter an account size, 1&ndash;8 active names, the SBV exposure cap and each stock's 20-day daily volatility. The calculator applies the house rules: inverse-volatility weights with the 0.8% floor, scaling by n_active / 8, the 18% single-stock cap, the 22% winner-trim check and the &gt;2.5% / US$500 top-up check. Educational tool only: general information, not personal advice or a buy, sell or hold recommendation.</p>
+
+  <div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight. The preset uses 20-day daily volatilities computed from stored daily bars to Friday 18 December 2026. Backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+
+  <div class="preset-row">
+    <button type="button" class="preset-btn" id="preset-top8">Preset: 18 Dec 2026 Top 8 eligible</button>
+    <button type="button" class="preset-btn" id="preset-five">Preset: only 5 active names (5/8 scaling)</button>
+    <button type="button" class="preset-btn" id="preset-sbv">Preset: Top 8 with SBV 50% cap</button>
+    <button type="button" class="preset-btn" id="preset-drift">Preset: illustrative drift, trim &amp; top-up checks</button>
+  </div>
+
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">Portfolio settings</h3>
+      <div class="field"><label for="equity">Account size (US$)</label><input class="calc-in" id="equity" type="number" min="0" step="1000" value="100000"></div>
+      <div class="field"><label for="n-active">Active names (1&ndash;8)</label>
+        <select class="calc-in" id="n-active"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option value="8" selected>8</option></select></div>
+      <div class="field"><label for="sbv-cap">SBV exposure cap</label>
+        <select class="calc-in" id="sbv-cap"><option value="1" selected>100% (no cap / SBV Up)</option><option value="0.7">70% (T3b, QQQ 2D SBV Down)</option><option value="0.5">50% (T2/T3, 2D SBV Down)</option></select></div>
+      <div class="field"><label for="floor-toggle"><input class="calc-in" id="floor-toggle" type="checkbox" checked> Apply the 0.8% daily-volatility floor</label></div>
+      <div class="formula-box">raw<sub>i</sub> = (1 &divide; &sigma;<sub>i</sub>) &divide; &Sigma;(1 &divide; &sigma;<sub>j</sub>), &sigma; floored at 0.8%<br>target<sub>i</sub> = min(raw<sub>i</sub> &times; n_active &divide; 8, 18%) &times; SBV cap<br>Capped excess stays in cash (not redistributed).</div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Holdings (edit tickers and volatilities)</h3>
+      <div class="table-wrap"><table>
+        <thead><tr><th>#</th><th>Ticker</th><th>20-day daily vol %</th><th>Current weight % (optional)</th><th>RRG quadrant</th></tr></thead>
+        <tbody>
+<tr id="row-0">
+          <td>1</td>
+          <td><input class="calc-in" id="tk-0" type="text" value="Stock 1" style="width:90px" aria-label="Ticker 1"></td>
+          <td><input class="calc-in" id="vol-0" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 1"></td>
+          <td><input class="calc-in" id="cur-0" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 1"></td>
+          <td><select class="calc-in" id="quad-0" aria-label="RRG quadrant 1"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+<tr id="row-1">
+          <td>2</td>
+          <td><input class="calc-in" id="tk-1" type="text" value="Stock 2" style="width:90px" aria-label="Ticker 2"></td>
+          <td><input class="calc-in" id="vol-1" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 2"></td>
+          <td><input class="calc-in" id="cur-1" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 2"></td>
+          <td><select class="calc-in" id="quad-1" aria-label="RRG quadrant 2"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+<tr id="row-2">
+          <td>3</td>
+          <td><input class="calc-in" id="tk-2" type="text" value="Stock 3" style="width:90px" aria-label="Ticker 3"></td>
+          <td><input class="calc-in" id="vol-2" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 3"></td>
+          <td><input class="calc-in" id="cur-2" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 3"></td>
+          <td><select class="calc-in" id="quad-2" aria-label="RRG quadrant 3"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+<tr id="row-3">
+          <td>4</td>
+          <td><input class="calc-in" id="tk-3" type="text" value="Stock 4" style="width:90px" aria-label="Ticker 4"></td>
+          <td><input class="calc-in" id="vol-3" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 4"></td>
+          <td><input class="calc-in" id="cur-3" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 4"></td>
+          <td><select class="calc-in" id="quad-3" aria-label="RRG quadrant 4"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+<tr id="row-4">
+          <td>5</td>
+          <td><input class="calc-in" id="tk-4" type="text" value="Stock 5" style="width:90px" aria-label="Ticker 5"></td>
+          <td><input class="calc-in" id="vol-4" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 5"></td>
+          <td><input class="calc-in" id="cur-4" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 5"></td>
+          <td><select class="calc-in" id="quad-4" aria-label="RRG quadrant 5"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+<tr id="row-5">
+          <td>6</td>
+          <td><input class="calc-in" id="tk-5" type="text" value="Stock 6" style="width:90px" aria-label="Ticker 6"></td>
+          <td><input class="calc-in" id="vol-5" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 6"></td>
+          <td><input class="calc-in" id="cur-5" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 6"></td>
+          <td><select class="calc-in" id="quad-5" aria-label="RRG quadrant 6"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+<tr id="row-6">
+          <td>7</td>
+          <td><input class="calc-in" id="tk-6" type="text" value="Stock 7" style="width:90px" aria-label="Ticker 7"></td>
+          <td><input class="calc-in" id="vol-6" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 7"></td>
+          <td><input class="calc-in" id="cur-6" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 7"></td>
+          <td><select class="calc-in" id="quad-6" aria-label="RRG quadrant 7"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+<tr id="row-7">
+          <td>8</td>
+          <td><input class="calc-in" id="tk-7" type="text" value="Stock 8" style="width:90px" aria-label="Ticker 8"></td>
+          <td><input class="calc-in" id="vol-7" type="number" min="0.01" step="0.001" value="2.000" style="width:100px" aria-label="20-day daily volatility % 8"></td>
+          <td><input class="calc-in" id="cur-7" type="number" min="0" max="100" step="0.1" placeholder="optional" style="width:100px" aria-label="Current weight % 8"></td>
+          <td><select class="calc-in" id="quad-7" aria-label="RRG quadrant 8"><option>Leading</option><option>Improving</option><option>Weakening</option><option>Lagging</option></select></td>
+        </tr>
+        </tbody>
+      </table></div>
+      <p style="color:var(--dim);font-size:13px">Current weight and quadrant are only needed for the 22% trim check and the top-up check. Leave current weight blank to size a fresh book.</p>
+    </div>
+  </div>
+
+  <h2>Results</h2>
+  <div class="stats">
+    <div class="stat"><b id="o-n">-</b><span>Active names</span></div>
+    <div class="stat"><b id="o-scale">-</b><span>Active-slot scaling</span></div>
+    <div class="stat"><b id="o-sbv">-</b><span>SBV exposure cap</span></div>
+    <div class="stat"><b id="o-dep">-</b><span>Deployed</span></div>
+    <div class="stat"><b id="o-cash">-</b><span>Cash buffer</span></div>
+    <div class="stat"><b id="o-capped">-</b><span>Names hitting 18% cap</span></div>
+  </div>
+  <p id="o-msg" class="callout info" style="font-size:14px"></p>
+  <div class="table-wrap"><table id="result-table">
+    <thead><tr><th>Ticker</th><th>Vol used</th><th>Raw inverse-vol</th><th>Scaled n/8</th><th>After 18% cap</th><th>Final target</th><th>Dollars</th><th>Current</th><th>22% trim check</th><th>Top-up check (&gt;2.5%, US$500)</th><th>Notes</th></tr></thead>
+    <tbody id="result-body"></tbody>
+  </table></div>
+  <div id="chart" style="margin-top:18px"></div>
+  <p style="color:var(--muted);font-size:14px">Top-up gap is measured against the final target (after scaling, the 18% cap and any SBV cap). Trim and top-up checks use the current weights you enter; house decisions use Friday-close data and are executed at the Monday open (zero lookahead).</p>
+
+  <nav class="pager" aria-label="Tool navigation">
+    <a class="btn" href="../lesson-05-top-up-mechanics-2-5-percent-underweight-gap-leading-improving-500-minimum.html">&larr; Lesson 05: Top-Up Mechanics</a>
+    <a class="btn" href="../index.html">Level 7 Hub</a>
+    <a class="btn primary" href="../assessment/index.html">Level 7 Assessment &rarr;</a>
+  </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"top8": [{"ticker": "V", "vol": 1.264, "quad": "Leading"}, {"ticker": "AVGO", "vol": 4.832, "quad": "Improving"}, {"ticker": "ISRG", "vol": 2.241, "quad": "Leading"}, {"ticker": "SPGI", "vol": 1.6, "quad": "Leading"}, {"ticker": "META", "vol": 3.202, "quad": "Leading"}, {"ticker": "LLY", "vol": 1.466, "quad": "Leading"}, {"ticker": "INTU", "vol": 3.258, "quad": "Leading"}, {"ticker": "CSCO", "vol": 3.23, "quad": "Improving"}]};
+  var $ = function (id) { return document.getElementById(id); };
+  var FLOOR = 0.8, CAP = 18, TRIM = 22, GAP = 2.5, MIN_TRADE = 500;
+  var COLORS = ["#22D3EE", "#F59E0B", "#A78BFA", "#22C55E", "#60A5FA", "#FB7185", "#FBBF24", "#34D399"];
+
+  function num(v, dflt) { var x = parseFloat(v); return isFinite(x) ? x : dflt; }
+  function pct(x) { return x.toFixed(2) + "%"; }
+  function usd(x) { return "US$" + Math.round(x).toLocaleString("en-AU"); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function readRows() {
+    var n = parseInt($("n-active").value, 10);
+    var rows = [];
+    for (var i = 0; i < 8; i++) {
+      var active = i < n;
+      $("row-" + i).style.display = active ? "" : "none";
+      if (!active) continue;
+      rows.push({
+        i: i,
+        ticker: ($("tk-" + i).value || ("Stock " + (i + 1))).trim(),
+        vol: Math.max(num($("vol-" + i).value, 0), 0),
+        cur: $("cur-" + i).value === "" ? null : num($("cur-" + i).value, null),
+        quad: $("quad-" + i).value
+      });
+    }
+    return rows;
+  }
+
+  function compute(rows, floorOn, sbv) {
+    var n = rows.length;
+    var inv = rows.map(function (r) { var v = floorOn ? Math.max(r.vol, FLOOR) : r.vol; return v > 0 ? 1 / v : 0; });
+    var s = inv.reduce(function (a, b) { return a + b; }, 0);
+    return rows.map(function (r, k) {
+      var raw = s > 0 ? inv[k] / s * 100 : 0;
+      var scaled = raw * n / 8;
+      var capped = Math.min(scaled, CAP);
+      var fin = capped * sbv;
+      return { raw: raw, scaled: scaled, capped: capped, fin: fin, floored: floorOn && r.vol < FLOOR, capBinding: scaled > CAP + 1e-9 };
+    });
+  }
+
+  function drawChart(rows, res, equity, cashPct) {
+    var W = 1200, left = 230, right = 420, top = 64, rh = 50;
+    var n = rows.length;
+    var H = top + (n + 1) * rh + 118;
+    var bw = W - left - right;
+    var maxPct = 25;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Target weight bar chart" style="background:#0D0F14;border:1px solid #2A3045;border-radius:12px;display:block">';
+    s += '<text x="24" y="34" fill="#FBBF24" font-size="17" font-weight="700" font-family="JetBrains Mono, monospace">TARGET WEIGHTS (% OF ACCOUNT EQUITY)</text>';
+    [0, 5, 10, 15, 18, 20, 22, 25].forEach(function (g) {
+      var x = left + bw * g / maxPct;
+      var col = g === 18 ? "#F59E0B" : (g === 22 ? "#EF4444" : "#2A3045");
+      s += '<line x1="' + x + '" y1="' + (top - 8) + '" x2="' + x + '" y2="' + (top + (n + 1) * rh) + '" stroke="' + col + '" stroke-width="' + (g === 18 || g === 22 ? 1.6 : 1) + '"' + (g === 18 || g === 22 ? ' stroke-dasharray="5 4"' : '') + '/>';
+      s += '<text x="' + x + '" y="' + (top + (n + 1) * rh + 20) + '" fill="' + (g === 18 ? "#FBBF24" : (g === 22 ? "#EF4444" : "#8A94A8")) + '" font-size="12" text-anchor="middle">' + g + '%</text>';
+    });
+    rows.forEach(function (r, k) {
+      var y = top + k * rh;
+      var w = res[k];
+      s += '<text x="' + (left - 14) + '" y="' + (y + 30) + '" fill="#F0F2F8" font-size="15" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">' + esc(r.ticker.length > 16 ? r.ticker.slice(0, 15) + '\u2026' : r.ticker) + '</text>';
+      s += '<rect x="' + left + '" y="' + (y + 10) + '" width="' + bw + '" height="28" rx="5" fill="#161B27"/>';
+      if (w.scaled > w.capped + 1e-9) {
+        s += '<rect x="' + (left + bw * w.capped / maxPct) + '" y="' + (y + 10) + '" width="' + Math.max(bw * (Math.min(w.scaled, maxPct) - w.capped) / maxPct, 1) + '" height="28" rx="3" fill="#F59E0B" opacity="0.28"/>';
+      }
+      s += '<rect x="' + left + '" y="' + (y + 10) + '" width="' + Math.max(bw * Math.min(w.fin, maxPct) / maxPct, 1) + '" height="28" rx="5" fill="' + COLORS[k % COLORS.length] + '"/>';
+      if (r.cur !== null) {
+        var xc = left + bw * Math.min(r.cur, maxPct) / maxPct;
+        s += '<line x1="' + xc + '" y1="' + (y + 5) + '" x2="' + xc + '" y2="' + (y + 43) + '" stroke="#F0F2F8" stroke-width="2.5"/>';
+      }
+      var lab = pct(w.fin) + '  ' + usd(w.fin / 100 * equity) + (w.capBinding ? '  (18% cap)' : '') + (w.floored ? '  (0.8% floor)' : '');
+      s += '<text x="' + (left + bw + 14) + '" y="' + (y + 30) + '" fill="' + COLORS[k % COLORS.length] + '" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">' + lab + '</text>';
+    });
+    var yc = top + n * rh;
+    s += '<text x="' + (left - 14) + '" y="' + (yc + 30) + '" fill="#BCC5D6" font-size="15" font-weight="700" text-anchor="end">CASH</text>';
+    s += '<rect x="' + left + '" y="' + (yc + 10) + '" width="' + bw + '" height="28" rx="5" fill="#161B27"/>';
+    s += '<rect x="' + left + '" y="' + (yc + 10) + '" width="' + Math.max(bw * Math.min(cashPct, maxPct) / maxPct, 1) + '" height="28" rx="5" fill="#2A3045" stroke="#8A94A8"/>';
+    s += '<text x="' + (left + bw + 14) + '" y="' + (yc + 30) + '" fill="#BCC5D6" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">' + pct(cashPct) + '  ' + usd(cashPct / 100 * equity) + '</text>';
+    var yb = top + (n + 1) * rh + 48;
+    s += '<text x="24" y="' + yb + '" fill="#8A94A8" font-size="13">Dashed lines: 18% single-stock cap (gold) and 22% winner-trim trigger (red).</text>';
+    s += '<text x="24" y="' + (yb + 22) + '" fill="#8A94A8" font-size="13">Faded gold = weight removed by the 18% cap (stays in cash). White marker = current weight.</text>';
+    s += '<text x="24" y="' + (yb + 44) + '" fill="#8A94A8" font-size="13">Educational calculator using house rules. General information only, not personal advice or a recommendation.</text>';
+    s += '</svg>';
+    $("chart").innerHTML = s;
+  }
+
+  function recalc() {
+    var equity = Math.max(num($("equity").value, 0), 0);
+    var sbv = num($("sbv-cap").value, 1);
+    var floorOn = $("floor-toggle").checked;
+    var rows = readRows();
+    var res = compute(rows, floorOn, sbv);
+    var n = rows.length;
+    var deployed = res.reduce(function (a, w) { return a + w.fin; }, 0);
+    var cashPct = Math.max(0, 100 - deployed);
+    var html = "";
+    rows.forEach(function (r, k) {
+      var w = res[k];
+      var notes = [];
+      if (w.floored) notes.push("floor applied");
+      if (w.capBinding) notes.push("capped at 18%");
+      var trim = "-", top = "-";
+      if (r.cur !== null) {
+        if (r.cur > TRIM) { trim = "TRIM to 18%: sell " + usd((r.cur - 18) / 100 * equity); }
+        else if (r.cur > CAP) { trim = "Hold (18-22% band)"; }
+        else { trim = "No trim"; }
+        var gap = w.fin - r.cur;
+        var order = gap / 100 * equity;
+        if (gap <= 0) { top = "Not underweight"; }
+        else if (r.quad !== "Leading" && r.quad !== "Improving") { top = "No top-up: " + r.quad; }
+        else if (gap <= GAP + 1e-9) { top = "No top-up: gap " + gap.toFixed(2) + "% not > 2.5%"; }
+        else if (order < MIN_TRADE) { top = "Skip: " + usd(order) + " < US$500"; }
+        else { top = "TOP UP " + usd(order) + " (gap " + gap.toFixed(2) + "%)"; }
+      }
+      html += "<tr><td><strong>" + esc(r.ticker) + "</strong></td><td>" + r.vol.toFixed(3) + "%</td><td>" + pct(w.raw) + "</td><td>" + pct(w.scaled) +
+        "</td><td>" + pct(w.capped) + "</td><td><strong>" + pct(w.fin) + "</strong></td><td>" + usd(w.fin / 100 * equity) + "</td><td>" +
+        (r.cur === null ? "-" : pct(r.cur)) + "</td><td>" + trim + "</td><td>" + top + "</td><td>" + (notes.join(", ") || "-") + "</td></tr>";
+    });
+    html += '<tr><td colspan="5"><strong>Total deployed</strong></td><td><strong>' + pct(deployed) + '</strong></td><td><strong>' + usd(deployed / 100 * equity) + '</strong></td><td colspan="4"></td></tr>';
+    html += '<tr><td colspan="5">Cash buffer</td><td>' + pct(cashPct) + '</td><td>' + usd(cashPct / 100 * equity) + '</td><td colspan="4"></td></tr>';
+    $("result-body").innerHTML = html;
+    $("o-n").textContent = n;
+    $("o-scale").textContent = n + "/8 = " + (n / 8 * 100).toFixed(1) + "%";
+    $("o-dep").textContent = pct(deployed);
+    $("o-cash").textContent = pct(cashPct) + " (" + usd(cashPct / 100 * equity) + ")";
+    $("o-sbv").textContent = (sbv * 100).toFixed(0) + "%";
+    $("o-capped").textContent = res.filter(function (w) { return w.capBinding; }).length;
+    var msg = n < 8 ? "Only " + n + " active name" + (n === 1 ? "" : "s") + ": weights are scaled by " + n + "/8, so empty slots stay in cash. Never force-concentrate into fewer names."
+      : "All 8 slots active: scaled weights equal raw inverse-volatility weights before the 18% cap.";
+    if (sbv < 1) msg += " SBV exposure cap " + (sbv * 100).toFixed(0) + "% applied to every target.";
+    $("o-msg").textContent = msg;
+    drawChart(rows, res, equity, cashPct);
+  }
+
+  function loadPreset(kind) {
+    var list = DATA.top8;
+    $("equity").value = "100000";
+    $("sbv-cap").value = kind === "sbv50" ? "0.5" : "1";
+    $("floor-toggle").checked = true;
+    $("n-active").value = kind === "five" ? "5" : "8";
+    for (var i = 0; i < 8; i++) {
+      var d = list[i];
+      $("tk-" + i).value = d.ticker;
+      $("vol-" + i).value = d.vol.toFixed(3);
+      $("quad-" + i).value = d.quad;
+      $("cur-" + i).value = "";
+    }
+    if (kind === "drift") {
+      var cur = { V: 23.6, LLY: 21.1, SPGI: 13.2, ISRG: 10.4, META: 6.1, INTU: 5.0, CSCO: 7.0, AVGO: 5.6 };
+      for (var j = 0; j < 8; j++) { $("cur-" + j).value = cur[list[j].ticker] !== undefined ? cur[list[j].ticker] : ""; }
+      $("quad-" + list.findIndex(function (d) { return d.ticker === "INTU"; })).value = "Weakening";
+    }
+    recalc();
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".calc-in").forEach(function (el) { el.addEventListener("input", recalc); el.addEventListener("change", recalc); });
+    $("preset-top8").addEventListener("click", function () { loadPreset("top8"); });
+    $("preset-five").addEventListener("click", function () { loadPreset("five"); });
+    $("preset-sbv").addEventListener("click", function () { loadPreset("sbv50"); });
+    $("preset-drift").addEventListener("click", function () { loadPreset("drift"); });
+    loadPreset("top8");
+  });
+})();
+</script>
+
+</body>
+</html>

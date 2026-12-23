@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 06: The Ivanhoe Quality Score (IQS): All Six Pillars and Linear Scoring Ranges | Level 3 | Stock Investment Course</title>
+<meta name="description" content="The complete IQS specification: six pillars and 81 raw points, every metric and its linear scoring range, special cases, the earned-over-available calculation, the 45-point minimum and the 60.0 entry gate, with a full worked MSFT breakdown from the verified 18 December 2026 snapshot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 3: Fundamental Analysis and the Ivanhoe Quality Score</a> &rsaquo; Lesson 06</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 3 &middot; Lesson 06 of 8 &middot; 150 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>The Ivanhoe Quality Score (IQS): All Six Pillars and Linear Scoring Ranges</h1>
+    <p class="lede">The complete IQS specification: six pillars and 81 raw points, every metric and its linear scoring range, special cases, the earned-over-available calculation, the 45-point minimum and the 60.0 entry gate, with a full worked MSFT breakdown from the verified 18 December 2026 snapshot.</p>
+    <section class="audio-box" aria-label="Lesson 06 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 06 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Six: The Ivanhoe Quality Score, all six pillars and linear scoring ranges. The I Q S is a zero to one hundred fundamental quality score, computed strictly point in time every Friday from S E C EDGAR filings. It has six pillars worth eighty-one raw points in total. Quality, thirty points: gross margin from ten to sixty-five percent, operating margin from zero to thirty percent, and R O C E from zero to twenty-five percent. Growth, twenty points: trailing revenue growth from minus five to plus twenty percent, trailing earnings per share growth from minus ten to plus twenty-five percent, and eight-quarter consistency. Cash Flow, ten points: cash conversion from zero point five to one point two, and free cash flow margin from zero to twenty percent. Stability, ten points: debt to equity from two point five down to zero point three, and interest coverage from one to fifteen times. Valuation, six points: trailing price to earnings relative to the sector median, from one point six times down to zero point six times. Dividends, five points: yield from zero to three point five percent, and dividend growth from minus five to plus ten percent, with non-payers omitted from the denominator. The final score is earned points divided by available points, times one hundred. A stock needs at least forty-five available points, and the entry gate is a score of at least sixty. On the verified eighteenth of December twenty twenty-six snapshot, Microsoft earned seventy-two point two three one of seventy-six available points, a score of ninety-five point zero. Available points were seventy-six, not eighty-one, because the source dividend data was empty and the Dividends pillar counted for no stock on that snapshot. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>List the six IQS pillars, their maximum raw points and every metric with its scoring range.</li>
+      <li>Apply linear scoring, including reverse ranges where lower is better, and the special cases.</li>
+      <li>Compute IQS = earned points / available points x 100 and apply the 45-point minimum and 60.0 gate.</li>
+      <li>Reproduce the MSFT pillar breakdown of 95.0 on 18 December 2026 and explain the empty Dividends pillar.</li>
+      </ul>
+    </section>
+    
+<h2>1. What the IQS is for</h2>
+<p>The <strong>Ivanhoe Quality Score (IQS)</strong> is the fundamental gate of the house methodology. It turns the classical quality, growth, cash flow, stability, valuation and dividend measures from Lessons 3 and 4 into one reproducible number from 0 to 100. It is computed <strong>strictly point-in-time every Friday</strong>, using only SEC EDGAR 10-K and 10-Q filings whose filed date is on or before the Friday snapshot. A stock must have an IQS of <strong>at least 60.0</strong> to pass the fundamental gate.</p>
+<figure class="diagram">
+  <img src="diagrams/l3-iqs-six-pillars-81pt.png" alt="Figure 3.3: The Ivanhoe Quality Score (IQS): six pillars, 81 raw points, linear scoring inside each range, and the 60.0 entry gate." loading="lazy">
+  <figcaption><span>Figure 3.3: The Ivanhoe Quality Score (IQS): six pillars, 81 raw points, linear scoring inside each range, and the 60.0 entry gate.</span><span><a href="diagrams/l3-iqs-six-pillars-81pt.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l3-iqs-six-pillars-81pt.png" download>Download PNG</a></span></figcaption>
+</figure>
+<h2>2. The six pillars and their linear ranges</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Pillar</th><th>Max raw pts</th><th>Metric</th><th>Linear range</th><th>Metric pts</th></tr></thead>
+  <tbody>
+    <tr><td rowspan="3"><strong>Quality</strong></td><td rowspan="3">30</td><td>Gross margin</td><td>10% to 65%</td><td>10</td></tr>
+    <tr><td>Operating margin</td><td>0% to 30%</td><td>10</td></tr>
+    <tr><td>ROCE = EBIT &divide; (Assets &minus; Current liabilities)</td><td>0% to 25%</td><td>10</td></tr>
+    <tr><td rowspan="4"><strong>Growth</strong></td><td rowspan="4">20</td><td>TTM revenue growth</td><td>&minus;5% to +20%</td><td>5</td></tr>
+    <tr><td>TTM EPS growth</td><td>&minus;10% to +25%</td><td>5</td></tr>
+    <tr><td>8-quarter consistency: positive quarters</td><td>Share of last 8 quarters with positive earnings</td><td>5</td></tr>
+    <tr><td>8-quarter consistency: YoY growth quarters</td><td>Share of YoY comparisons that grew</td><td>5</td></tr>
+    <tr><td rowspan="2"><strong>Cash Flow</strong></td><td rowspan="2">10</td><td>Cash conversion = OCF &divide; Net income</td><td>0.50 to 1.20</td><td>6</td></tr>
+    <tr><td>Free cash flow margin</td><td>0% to 20%</td><td>4</td></tr>
+    <tr><td rowspan="2"><strong>Stability</strong></td><td rowspan="2">10</td><td>Debt-to-equity</td><td>2.50 down to 0.30 (lower is better)</td><td>5</td></tr>
+    <tr><td>Interest coverage = EBIT &divide; Interest</td><td>1x to 15x</td><td>5</td></tr>
+    <tr><td><strong>Valuation</strong></td><td>6</td><td>Trailing P/E relative to sector median</td><td>1.60x down to 0.60x (lower is better)</td><td>6</td></tr>
+    <tr><td rowspan="2"><strong>Dividends</strong></td><td rowspan="2">5</td><td>Dividend yield</td><td>0% to 3.5%</td><td>3</td></tr>
+    <tr><td>YoY dividend growth</td><td>&minus;5% to +10%</td><td>2</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Total: 30 + 20 + 10 + 10 + 6 + 5 = 81 raw points.</strong> Each metric scores linearly between its bounds and is clamped at 0 and its maximum.</p>
+
+<h2>3. Special cases</h2>
+<ul>
+  <li><strong>Cash conversion</strong>: if net income is zero or negative, award 3 of 6 if operating cash flow is positive, otherwise 0.</li>
+  <li><strong>Debt-to-equity</strong>: if equity is zero or negative, award 0 of 5.</li>
+  <li><strong>Interest coverage</strong>: if no interest expense is reported and EBIT is positive, award 5 of 5.</li>
+  <li><strong>Valuation</strong>: if EPS is zero or negative, award 0 of 6.</li>
+  <li><strong>Dividends</strong>: non-payers are not penalised; the pillar is omitted from their denominator.</li>
+  <li><strong>Missing data</strong>: a metric with no data is omitted from both earned and available points (Lesson 7).</li>
+</ul>
+
+<h2>4. From raw points to a 0&ndash;100 score</h2>
+<div class="formula-box">IQS = Earned points &divide; Available points &times; 100<br>Eligible only if Available points &ge; 45 (otherwise ineligible, not scored low)<br>Entry gate: IQS &ge; 60.0</div>
+<p>Dividing by <em>available</em> points, rather than by 81, means a stock is not punished for a metric that is genuinely unavailable, such as gross margin for a company that does not report cost of sales in a usable form. The trade-off is that two stocks can be scored out of different denominators, so always record available points next to the score.</p>
+<div class="callout info" data-dividends-note="true"><strong>Dividends pillar on the 18 December 2026 snapshot:</strong> the Dividends pillar (5 raw points: yield up to 3, dividend growth up to 2) counted for <strong>no stock</strong> on this snapshot, because the source dividend data is empty. It is therefore omitted from both earned and available points for every stock, so available points are <strong>76</strong> (26 stocks), <strong>66</strong> (11 stocks, where gross margin is also unavailable) or <strong>60</strong> (V, where gross margin and P/E are also unavailable), and never the full 81. The scores below are exactly as published.</div>
+<div class="worked-example">
+  <h4>Worked example: MSFT pillar breakdown, Friday 18 December 2026 (verified snapshot)</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Pillar</th><th>Earned</th><th>Available</th><th>Share of pillar earned</th></tr></thead>
+    <tbody>
+      <tr><td>Quality</td><td>30.000</td><td>30</td><td>100.0%</td></tr>
+      <tr><td>Growth</td><td>19.583</td><td>20</td><td>97.9%</td></tr>
+      <tr><td>Cash Flow</td><td>9.461</td><td>10</td><td>94.6%</td></tr>
+      <tr><td>Stability</td><td>10.000</td><td>10</td><td>100.0%</td></tr>
+      <tr><td>Valuation</td><td>3.187</td><td>6</td><td>53.1%</td></tr>
+      <tr><td>Dividends</td><td>N/A</td><td>N/A (omitted: source dividend data empty)</td><td>&mdash;</td></tr>
+      <tr><td><strong>Total</strong></td><td><strong>72.231</strong></td><td><strong>76</strong></td><td><strong>95.0</strong></td></tr>
+    </tbody>
+  </table></div>
+  <p>IQS = 72.231 &divide; 76 &times; 100 = 95.041, reported as <strong>95.0</strong>. Had the score been divided by 81, the result would have been 89.2, which is why the denominator must always be stated.</p>
+  <p>Inputs behind the Quality pillar: gross margin 67.7%, operating margin 47.1%, ROCE 26.0%, all at or above the top of their ranges, giving 30 of 30. TTM revenue growth was 17.9%. The largest shortfall is <strong>Valuation</strong> (3.187 of 6), with trailing P/E 23.6; Quality and Stability were perfect. MSFT&rsquo;s biggest pillar by points is Quality (30 raw points), which is also where it earned the most.</p>
+  <p>Reproduce this in the <a href="tools/iqs-calculator.html">IQS calculator</a> by choosing the MSFT preset and switching to pillar-points mode.</p>
+</div>
+<div class="callout"><strong>Key takeaways:</strong> Six pillars, 81 raw points: Quality 30, Growth 20, Cash Flow 10, Stability 10, Valuation 6, Dividends 5. Metrics score linearly and are clamped. IQS = earned &divide; available &times; 100; at least 45 available points are required; the gate is 60.0. On the 18 December 2026 snapshot the Dividends pillar counted for no stock, so MSFT&rsquo;s 95.0 is 72.231 &divide; 76.</div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-05-governance-concentration-and-capital-allocation.html">&larr; Lesson 05</a>
+      <a class="btn" href="index.html">Level 3 Hub</a>
+      <a class="btn primary" href="lesson-07-point-in-time-filing-pipeline-sec-edgar-filing-dates-and-missing-data-rules.html">Lesson 07: Point-in-Time Filing Pipeline: SEC EDGAR Filing Dates and Missing-Data Rules &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

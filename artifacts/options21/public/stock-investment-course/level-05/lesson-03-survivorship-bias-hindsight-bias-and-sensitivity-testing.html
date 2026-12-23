@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 03: Survivorship Bias, Hindsight Bias and Sensitivity Testing | Level 5 | Stock Investment Course</title>
+<meta name="description" content="How survivorship, hindsight/selection and lookahead bias inflate universe backtests, why they differ, and honest ways to live with them: declaring the bias, sensitivity to universe perturbation, including losers the prior would have included, and testing alternative universes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 5: Building and Testing a Universe</a> &rsaquo; Lesson 03</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 5 &middot; Lesson 03 of 6 &middot; 110 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Survivorship Bias, Hindsight Bias and Sensitivity Testing</h1>
+    <p class="lede">How survivorship, hindsight/selection and lookahead bias inflate universe backtests, why they differ, and honest ways to live with them: declaring the bias, sensitivity to universe perturbation, including losers the prior would have included, and testing alternative universes.</p>
+    <section class="audio-box" aria-label="Lesson 03 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 03 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-03.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Three: Survivorship bias, hindsight bias and sensitivity testing. Survivorship bias happens when we look only at today&#x27;s survivors. Companies that were delisted, went bankrupt, or were taken over after poor performance disappear from the data, so historical returns and quality look better than they really were for an investor at the time. Hindsight, or selection, bias happens when we pick names because we already know they became winners. The house thirty-eight-stock universe was selected in twenty twenty-six with hindsight of the A I winners, so every backtest on it is flattered, even if every signal was computed point-in-time. Lookahead bias is different again: it uses information that was not public on the decision date, such as financial results before their filing date, or an index change before it was announced. Notice that a point-in-time membership log can fix survivorship in the list, but it cannot remove hindsight from the rules used to build the list. Honest ways to live with this include declaring the bias in writing, showing how sensitive results are to perturbing the universe, including known losers that the prior would have included at the time, and testing the same rules on alternative universes. The broad eleven-sector check is one such test. With the S P Y two-day SBV gate it returned plus forty-one point seven zero percent, compared with plus seventy-one point five nine percent for T two on the focused universe. House sensitivity tests also show the rules are not fragile to one threshold: raising the I Q S gate from sixty to sixty-five changed T one from plus one hundred and fifty point seven one percent to plus one hundred and thirty point nine two percent. But threshold sensitivity does not remove universe hindsight. All results are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Define survivorship, hindsight/selection and lookahead bias and explain how each enters through the universe.</li>
+      <li>Distinguish bias in the membership list from bias in the rules used to build it.</li>
+      <li>Design sensitivity tests that perturb the universe and compare results.</li>
+      <li>Interpret the verified house sensitivities and the broad 11-sector check as partial stress tests.</li>
+      </ul>
+    </section>
+    
+<h2>1. Three biases that enter through the universe</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Bias</th><th>What happens</th><th>Universe example</th><th>Main defence</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Survivorship bias</strong></td><td>Only securities that still exist today are studied</td><td>A 2021 universe built from the 2026 list of large caps omits companies delisted after 2021</td><td>Point-in-time membership including delisted names and their delisting returns</td></tr>
+    <tr><td><strong>Hindsight / selection bias</strong></td><td>Members are chosen knowing later outcomes</td><td>The 38-stock universe chosen in 2026 knowing the AI winners</td><td>Declare the bias; perturb the universe; test alternatives; forward-test</td></tr>
+    <tr><td><strong>Lookahead bias</strong></td><td>Information used before it was public</td><td>Using an index addition before its announcement date, or a 10-Q before its filed date</td><td>Announcement-date and filed-date gates on every input</td></tr>
+  </tbody>
+</table></div>
+<figure class="diagram">
+  <img src="diagrams/l5-hindsight-survivorship-traps.png" alt="Figure 5.3: Anatomy of survivorship, hindsight/selection, lookahead and corporate action bias, and how they compound into an inflated hypothetical result." loading="lazy">
+  <figcaption><span>Figure 5.3: Anatomy of survivorship, hindsight/selection, lookahead and corporate action bias, and how they compound into an inflated hypothetical result.</span><span><a href="diagrams/l5-hindsight-survivorship-traps.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l5-hindsight-survivorship-traps.png" download>Download PNG</a></span></figcaption>
+</figure>
+<h2>2. Survivorship bias in plain terms</h2>
+<p>Suppose an investor in January 2021 built a list of promising technology companies. Some of those companies later disappointed, were acquired at depressed prices, or left the index. If in 2026 we rebuild &ldquo;the 2021 universe&rdquo; from companies that are large and successful today, the failures are missing. The historical average return of the survivors overstates what the 2021 investor could have expected. Survivorship bias is a property of the <em>data and the list</em>: it can be reduced with point-in-time constituent data that keeps delisted securities.</p>
+
+<h2>3. Hindsight and selection bias</h2>
+<p>Hindsight bias is a property of the <em>choice</em>. Even if every price, filing and RRG reading is point-in-time, choosing in 2026 to test the strategy on the companies that turned out to be AI winners gives the strategy an advantage no investor had in 2021. This is why the house research labels its 38-stock results as hypothetical backtests on a universe selected in 2026 with hindsight.</p>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical simulation on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div>
+<div class="worked-example">
+  <h4>Worked distinction: same list, different bias</h4>
+  <p>Imagine a membership log that correctly records, for each Friday from 2021, whether each of the 38 house stocks was listed and eligible. That log removes survivorship <em>within the 38</em>: none of the 38 disappeared, and the log is accurate. But the decision to study <em>these</em> 38 was made in 2026 with knowledge of the outcome. The log is point-in-time; the selection is not. Both statements can be true at once, and an honest universe charter says so.</p>
+</div>
+
+<h2>4. Lookahead bias</h2>
+<p>Lookahead bias uses information before it was available. In universe work it appears when index constituent changes are applied on the announcement date rather than the effective date inconsistently, when a company is added to the universe on the date its strong results were for rather than the date they were filed, or when today&rsquo;s sector classification is applied to the past. Level 3 covered the filed-date rule for IQS inputs (SEC EDGAR filings only where filed date &le; Friday snapshot); the same discipline applies to membership.</p>
+
+<h2>5. Sensitivity testing</h2>
+<p>Sensitivity testing asks: <em>does the conclusion survive reasonable changes?</em> For universes, useful perturbations include:</p>
+<ul>
+  <li><strong>Leave-one-out and leave-subsector-out:</strong> rerun the rules with each stock, then each subsector, removed in turn, and record the range of results.</li>
+  <li><strong>Add plausible non-winners:</strong> add companies that fitted the prior in 2021 but later disappointed, where data allows.</li>
+  <li><strong>Change thresholds:</strong> vary the IQS gate, liquidity floor or size floor.</li>
+  <li><strong>Alternative universes:</strong> run the same rules on the S&amp;P 500, Nasdaq 100, ASX 200 or a broad sector set.</li>
+  <li><strong>Random subsets:</strong> draw many random subsets of a broad point-in-time universe and see where the chosen universe sits in the distribution.</li>
+</ul>
+<div class="table-wrap"><table>
+  <caption style="caption-side:top;text-align:left;color:var(--muted);padding-bottom:6px">Verified house sensitivity and universe checks, 4 Jan 2021 &ndash; 18 Dec 2026. Hypothetical historical simulations.</caption>
+  <thead><tr><th>Test</th><th>Total return</th><th>CAGR</th><th>Max drawdown</th><th>What it tests</th></tr></thead>
+  <tbody>
+    <tr><td>T1 baseline (IQS &ge; 60)</td><td>+150.71%</td><td>16.72%</td><td>&minus;34.12%</td><td>Reference</td></tr>
+    <tr><td>T1 with IQS &ge; 65</td><td>+130.92%</td><td>15.12%</td><td>&minus;35.75%</td><td>Threshold sensitivity</td></tr>
+    <tr><td>T3b baseline</td><td>+63.90%</td><td>8.67%</td><td>&minus;25.37%</td><td>Reference (QQQ 2D SBV, 70% cap)</td></tr>
+    <tr><td>T3b with IQS &ge; 65</td><td>+75.61%</td><td>9.94%</td><td>&minus;22.36%</td><td>Threshold sensitivity</td></tr>
+    <tr><td>T2 baseline</td><td>+71.59%</td><td>9.51%</td><td>&minus;24.89%</td><td>Reference (SPY 2D SBV, 50% cap)</td></tr>
+    <tr><td>T2 with 4% p.a. cash T-bill yield</td><td>+89.87%</td><td>11.39%</td><td>&minus;23.05%</td><td>Cash yield assumption</td></tr>
+    <tr><td>L3A broad 11-sector + SPY 2D SBV</td><td>+41.70%</td><td>6.04%</td><td>&minus;20.34%</td><td>Alternative, broader universe</td></tr>
+  </tbody>
+</table></div>
+<p>The threshold tests show the results are not an artefact of one exact IQS cut-off. The cash-yield test shows that idle cash assumptions matter for gated variants. The broad 11-sector check is the most relevant universe test: with the same SPY 2D SBV gate, the broad universe returned +41.70% against T2&rsquo;s +71.59%. That is consistent with universe choice mattering, but it does not measure how much of T2&rsquo;s advantage comes from hindsight selection. None of these tests removes the hindsight in the 38-stock list itself.</p>
+
+<h2>6. A simulated haircut as a thinking tool</h2>
+<p>The <a href="tools/universe-concentration-bias-auditor.html">Universe Concentration &amp; Hindsight Bias Auditor</a> lets you apply a <strong>simulated</strong> survivorship/hindsight haircut in basis points per year to a hypothetical return. For illustration, the gap between T2&rsquo;s CAGR (9.50% computed from +71.59%) and L3A&rsquo;s (6.03% computed from +41.70%) is about 347 bps per year; applying a simulated haircut of that size to T2 over the 5.95-year window brings it to roughly +41.7%. The haircut is <em>not</em> an estimate of the actual bias; nobody can observe the counterfactual universe directly. Its purpose is to show how much of an apparent advantage could be explained by selection, and to encourage humility about backtest numbers.</p>
+<div class="callout"><strong>Key takeaways:</strong> Survivorship bias removes failures from the list; hindsight bias chooses members knowing outcomes; lookahead bias uses information before it was public. Point-in-time logs fix survivorship in the list but not hindsight in the selection. Declare biases, perturb the universe, include plausible losers, and test alternative universes. Simulated haircuts are thinking tools, not measured corrections. Hypothetical historical simulations on a hindsight-selected universe; past performance is not a reliable indicator of future performance.</div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-02-the-house-38-stock-universe-across-four-subsectors-stated-honestly.html">&larr; Lesson 02</a>
+      <a class="btn" href="index.html">Level 5 Hub</a>
+      <a class="btn primary" href="lesson-04-point-in-time-membership-logs-and-alternative-universes-asx-200-s-p-500-qqq.html">Lesson 04: Point-in-Time Membership Logs and Alternative Universes (ASX 200, S&amp;P 500, QQQ) &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

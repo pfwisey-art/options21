@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 05: Universe Size, Concentration Trade-Offs and Corporate Action Hygiene | Level 5 | Stock Investment Course</title>
+<meta name="description" content="The trade-off between focused and broad universes, concentration and diversification maths, and universe hygiene: delistings, mergers, splits, ticker changes, adjusted prices and total-return reconstruction.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 5: Building and Testing a Universe</a> &rsaquo; Lesson 05</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 5 &middot; Lesson 05 of 6 &middot; 100 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Universe Size, Concentration Trade-Offs and Corporate Action Hygiene</h1>
+    <p class="lede">The trade-off between focused and broad universes, concentration and diversification maths, and universe hygiene: delistings, mergers, splits, ticker changes, adjusted prices and total-return reconstruction.</p>
+    <section class="audio-box" aria-label="Lesson 05 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 05 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-05.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Five: Universe size, concentration trade-offs and corporate action hygiene. Choosing eight holdings from thirty-eight is very different from choosing eight from five hundred. A focused universe lets the signal work, because every candidate already fits the prior, but it also lets the signal fail hard, because the names share common exposures. Diversification reduces stock-specific risk quickly, but common factor risk remains. In an illustrative model where every stock has thirty percent volatility and pairwise correlation of zero point four, an eight-stock equal-weight portfolio has about twenty point seven percent volatility, and a thirty-eight-stock universe about nineteen point three percent, close to the nineteen percent floor set by correlation. So the size of the universe matters less for diversification than the common factors inside it. Universe hygiene is about corporate actions. Delistings must be recorded with their delisting return. Mergers and acquisitions must remove the target on the right date. Splits and ticker changes must not create phantom price jumps. Use adjusted close data consistently, and reconstruct total returns including dividends when comparing with benchmarks. Never mix adjusted and unadjusted prices in the same calculation. The house Relative Rotation Graph uses unadjusted Friday closes for relative strength, which is a deliberate and documented choice; what matters is consistency and disclosure. Backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Explain the trade-off between concentration and diversification as universe size changes.</li>
+      <li>Calculate count concentration measures (subsector shares, HHI, effective number).</li>
+      <li>Explain why a focused universe lets a signal work and why it can fail hard.</li>
+      <li>Handle delistings, mergers, splits, ticker changes and total-return adjustments correctly.</li>
+      </ul>
+    </section>
+    
+<h2>1. 8 of 38 vs 8 of 500</h2>
+<p>The house portfolio holds at most 8 positions. Selecting 8 from a focused 38-stock universe means each holding comes from a pool already filtered by a prior. Selecting 8 from 500 means the signal does more of the filtering. A focused universe lets the signal work when the prior is right, because candidates are more homogeneous and comparable; it can fail hard when the prior is wrong, because the same theme drives most candidates.</p>
+<figure class="diagram">
+  <img src="diagrams/l5-diversification-concentration-curve.png" alt="Figure 5.5: Universe size, diversification and concentration. Illustrative model with 30% stock volatility and 0.40 pairwise correlation; not a backtest." loading="lazy">
+  <figcaption><span>Figure 5.5: Universe size, diversification and concentration. Illustrative model with 30% stock volatility and 0.40 pairwise correlation; not a backtest.</span><span><a href="diagrams/l5-diversification-concentration-curve.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l5-diversification-concentration-curve.png" download>Download PNG</a></span></figcaption>
+</figure>
+<h2>2. Diversification and concentration maths</h2>
+<div class="formula-box">Equal-weight portfolio variance &asymp; &sigma;<sup>2</sup> &times; [ &rho; + (1 &minus; &rho;) &divide; N ]<br>Subsector HHI = &Sigma; s<sub>i</sub><sup>2</sup> &nbsp;&nbsp; Effective number of subsectors = 1 &divide; HHI<br>Stock-level HHI (equal count) = 1 &divide; N</div>
+<div class="worked-example">
+  <h4>Worked example: illustrative diversification curve (&sigma; = 30%, &rho; = 0.40)</h4>
+  <div class="table-wrap"><table>
+    <thead><tr><th>N holdings</th><th>Portfolio volatility</th><th>Stock-level HHI</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>30.0%</td><td>1.000</td></tr>
+      <tr><td>8 (house max positions)</td><td>20.7%</td><td>0.125</td></tr>
+      <tr><td>38 (house universe)</td><td>19.3%</td><td>0.026</td></tr>
+      <tr><td>500 (broad)</td><td>19.0%</td><td>0.002</td></tr>
+      <tr><td>Floor (N &rarr; &infin;)</td><td>19.0%</td><td>0</td></tr>
+    </tbody>
+  </table></div>
+  <p>Most stock-specific risk is diversified away by about 20&ndash;30 holdings. Beyond that, the remaining risk is common-factor risk, which depends on <em>what</em> the holdings have in common, not how many there are. A 38-stock universe concentrated in one theme can be less diversified in factor terms than a 20-stock universe spread across unrelated sectors. This is an illustrative model, not a backtest.</p>
+</div>
+<p>For the house universe, the subsector count HHI is 0.2562 (effective 3.90 of 4 subsectors), but 28 of 38 names are technology-linked. Concentration should be checked at several levels: stock, subsector, sector, theme, country and currency.</p>
+
+<h2>3. Why a focused universe can fail hard</h2>
+<ul>
+  <li><strong>Theme reversal:</strong> the factor that lifted the universe can reverse, as technology did in the 2022 bear period (QQQ buy &amp; hold as technology did in 2022 (QQQ buy &amp; hold &minus;32.58% in calendar 2022, hypothetical)minus;32.58%, SPY as technology did in 2022 (QQQ buy &amp; hold &minus;32.58% in calendar 2022, hypothetical)minus;18.18%, hypothetical).</li>
+  <li><strong>Crowding:</strong> popular themes attract crowded positioning and sharper unwinds.</li>
+  <li><strong>Hindsight:</strong> the theme was chosen after it worked, so live results may differ.</li>
+  <li><strong>Signal overlap:</strong> if the signal favours the same theme, the portfolio doubles down on it.</li>
+</ul>
+<p>In the verified results, T1 on the focused universe had a 2022 bear-period return of &minus;24.91% with a maximum drawdown of &minus;32.63%, compared with SPY &minus;18.18% (maximum drawdown &minus;24.50%). T2, with the SPY 2D SBV gate, returned &minus;20.31% in 2022. Hypothetical historical simulations.</p>
+
+<h2>4. Universe hygiene: corporate actions</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Event</th><th>Risk if mishandled</th><th>Hygiene rule</th></tr></thead>
+  <tbody>
+    <tr><td>Delisting (failure, liquidation)</td><td>Name disappears; loss ignored (survivorship)</td><td>Keep the name until delisting; record the delisting return</td></tr>
+    <tr><td>Merger / acquisition</td><td>Target vanishes; cash or share consideration missed</td><td>Remove target on completion date; book consideration; decide whether acquirer stays</td></tr>
+    <tr><td>Spin-off</td><td>Apparent price drop on parent</td><td>Use adjusted data or account for the spun-off value</td></tr>
+    <tr><td>Split / consolidation</td><td>Phantom jump or drop in unadjusted prices</td><td>Adjust consistently; check RRG inputs are consistent</td></tr>
+    <tr><td>Ticker change</td><td>Broken history or duplicated security</td><td>Map old and new tickers to one permanent identifier</td></tr>
+    <tr><td>Special dividend</td><td>Price drop looks like a loss</td><td>Use total-return series for performance comparisons</td></tr>
+  </tbody>
+</table></div>
+<p><strong>Adjusted vs unadjusted prices.</strong> Total-return adjusted prices incorporate dividends and splits and are appropriate for performance measurement and backtests; the house backtests use total-return adjusted prices. The Optuma-calibrated weekly RRG uses unadjusted completed Friday closes, a documented choice so that the RRG matches the reference platform. Either is acceptable if applied consistently and disclosed; mixing them is not.</p>
+<p><strong>Total-return reconstruction.</strong> Total return for a period = (ending price + dividends received) &divide; starting price &minus; 1, adjusted for splits. When comparing an Australian portfolio with the ASX 200, note whether the benchmark is a price index or an accumulation (total-return) index.</p>
+<div class="callout"><strong>Key takeaways:</strong> Diversification removes stock-specific risk quickly, but common-factor risk remains and depends on theme concentration. Focused universes let a signal work and can fail hard. Check concentration at stock, subsector and theme level. Handle delistings, mergers, spin-offs, splits and ticker changes with dated records, and use adjusted data consistently. Hypothetical historical simulations on a hindsight-selected universe; past performance is not a reliable indicator of future performance.</div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-04-point-in-time-membership-logs-and-alternative-universes-asx-200-s-p-500-qqq.html">&larr; Lesson 04</a>
+      <a class="btn" href="index.html">Level 5 Hub</a>
+      <a class="btn primary" href="lesson-06-designing-and-documenting-a-personal-20-40-stock-universe.html">Lesson 06: Designing and Documenting a Personal 20-40 Stock Universe &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

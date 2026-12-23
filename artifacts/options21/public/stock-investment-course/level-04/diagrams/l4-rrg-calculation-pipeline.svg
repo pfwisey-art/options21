@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 758" width="1200" height="758" role="img" aria-label="Optuma-calibrated weekly RRG (v16): calculation pipeline">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0F14"/><stop offset="100%" stop-color="#141926"/></linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#22D3EE"/></linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/></marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/></marker>
+  </defs>
+  <rect width="1200" height="758" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/><rect x="0" y="0" width="1200" height="6" fill="url(#goldGrad)"/><text x="40" y="36" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#FBBF24" font-weight="600" text-anchor="start" letter-spacing="1.5">OPTIONS21 · STOCK INVESTMENT COURSE · LEVEL 4</text><text x="40" y="70" font-family="Georgia, 'Cormorant Garamond', serif" font-size="28" fill="#F0F2F8" font-weight="600" text-anchor="start" >Optuma-calibrated weekly RRG (v16): calculation pipeline</text><text x="40" y="94" font-family="Arial, 'DM Sans', sans-serif" font-size="14" fill="#BCC5D6" font-weight="400" text-anchor="start" >From completed Friday closes versus ^GSPC to R, M, quadrant, weekly changes and the composite rrg_score</text>
+<rect x="30" y="140" width="216" height="190" rx="12" fill="#161B27" stroke="#22D3EE" stroke-width="2" />
+<rect x="30" y="140" width="216" height="6" rx="3" fill="#22D3EE"/>
+<text x="44" y="174" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#22D3EE" font-weight="700" text-anchor="start" >1 · WEEKLY CLOSES</text>
+<text x="44" y="204" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >Completed Friday (W-FRI)</text>
+<text x="44" y="228" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >unadjusted closes for the</text>
+<text x="44" y="252" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >stock and ^GSPC</text>
+<line x1="248" y1="235" x2="266" y2="235" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="268" y="140" width="216" height="190" rx="12" fill="#161B27" stroke="#22C55E" stroke-width="2" />
+<rect x="268" y="140" width="216" height="6" rx="3" fill="#22C55E"/>
+<text x="282" y="174" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#22C55E" font-weight="700" text-anchor="start" >2 · RELATIVE STRENGTH</text>
+<text x="282" y="204" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >RS = 100 × stock / ^GSPC</text>
+<text x="282" y="228" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >RS_smooth = SMA(RS, 11)</text>
+<text x="282" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >11-week smoothing</text>
+<line x1="486" y1="235" x2="504" y2="235" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="506" y="140" width="216" height="190" rx="12" fill="#161B27" stroke="#FBBF24" stroke-width="2" />
+<rect x="506" y="140" width="216" height="6" rx="3" fill="#FBBF24"/>
+<text x="520" y="174" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#FBBF24" font-weight="700" text-anchor="start" >3 · RAW DEVIATION</text>
+<text x="520" y="204" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >raw = 100 × (RS_smooth /</text>
+<text x="520" y="228" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >SMA(RS_smooth, 24) − 1)</text>
+<text x="520" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >24-week baseline</text>
+<line x1="724" y1="235" x2="742" y2="235" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="744" y="140" width="216" height="190" rx="12" fill="#161B27" stroke="#A78BFA" stroke-width="2" />
+<rect x="744" y="140" width="216" height="6" rx="3" fill="#A78BFA"/>
+<text x="758" y="174" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#A78BFA" font-weight="700" text-anchor="start" >4 · TWO AXES</text>
+<text x="758" y="204" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >R = 100 + 0.891 × raw</text>
+<text x="758" y="228" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >M = 100 + 0.638 ×</text>
+<text x="758" y="252" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >(raw − raw[6])</text>
+<line x1="962" y1="235" x2="980" y2="235" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="982" y="140" width="216" height="190" rx="12" fill="#161B27" stroke="#FB7185" stroke-width="2" />
+<rect x="982" y="140" width="216" height="6" rx="3" fill="#FB7185"/>
+<text x="996" y="174" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#FB7185" font-weight="700" text-anchor="start" >5 · QUADRANT + SCORE</text>
+<text x="996" y="204" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >Quadrant from R and M vs 100</text>
+<text x="996" y="228" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >dR, dM = weekly change</text>
+<text x="996" y="252" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >rrg_score = 0.6(R−100) +</text>
+<text x="996" y="276" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >+ 0.9(M−100) + 1.2 dR + 0.8 dM</text>
+<rect x="30" y="370" width="1140" height="290" rx="12" fill="#161B27" stroke="#2A3045" stroke-width="1.5" />
+<text x="50" y="402" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#FBBF24" font-weight="700" text-anchor="start" >WORKED CHECK · MSFT · FRIDAY 18 DECEMBER 2026 (verified snapshot)</text>
+<text x="50" y="436" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#22D3EE" font-weight="700" text-anchor="start" >R</text>
+<text x="150" y="436" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#F0F2F8" font-weight="700" text-anchor="start" >107.95</text>
+<text x="280" y="436" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#BCC5D6" font-weight="400" text-anchor="start" >≥ 100 → relative strength above the benchmark trend</text>
+<text x="50" y="468" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#22D3EE" font-weight="700" text-anchor="start" >M</text>
+<text x="150" y="468" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#F0F2F8" font-weight="700" text-anchor="start" >96.47</text>
+<text x="280" y="468" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#BCC5D6" font-weight="400" text-anchor="start" >&lt; 100 → momentum fading</text>
+<text x="50" y="500" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#22D3EE" font-weight="700" text-anchor="start" >dR</text>
+<text x="150" y="500" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#F0F2F8" font-weight="700" text-anchor="start" >-1.47</text>
+<text x="280" y="500" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#BCC5D6" font-weight="400" text-anchor="start" >R fell from the prior Friday</text>
+<text x="50" y="532" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#22D3EE" font-weight="700" text-anchor="start" >dM</text>
+<text x="150" y="532" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#F0F2F8" font-weight="700" text-anchor="start" >-1.41</text>
+<text x="280" y="532" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#BCC5D6" font-weight="400" text-anchor="start" >M fell from the prior Friday</text>
+<text x="50" y="564" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#22D3EE" font-weight="700" text-anchor="start" >Quadrant</text>
+<text x="150" y="564" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#F0F2F8" font-weight="700" text-anchor="start" >Weakening</text>
+<text x="280" y="564" font-family="Arial, 'DM Sans', sans-serif" font-size="13" fill="#BCC5D6" font-weight="400" text-anchor="start" >R ≥ 100 and M &lt; 100 → hold; not an exit</text>
+<text x="640" y="436" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#FB7185" font-weight="700" text-anchor="start" >COMPOSITE SCORE</text>
+<text x="640" y="462" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#F0F2F8" font-weight="400" text-anchor="start" >rrg_score = 0.6×(107.95−100) + 0.9×(96.47−100) + 1.2×(-1.47) + 0.8×(-1.41)</text>
+<text x="640" y="488" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="13" fill="#F0F2F8" font-weight="400" text-anchor="start" >        = +4.770 -3.177 -1.764 -1.128</text>
+<text x="640" y="514" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="14" fill="#FBBF24" font-weight="700" text-anchor="start" >        = -1.299   (published -1.301)</text>
+<text x="640" y="548" font-family="Arial, 'DM Sans', sans-serif" font-size="12" fill="#BCC5D6" font-weight="400" text-anchor="start" >Small differences versus the published score come from</text>
+<text x="640" y="565" font-family="Arial, 'DM Sans', sans-serif" font-size="12" fill="#BCC5D6" font-weight="400" text-anchor="start" >rounding of the displayed R, M, dR and dM to two decimals.</text>
+<text x="640" y="582" font-family="Arial, 'DM Sans', sans-serif" font-size="12" fill="#BCC5D6" font-weight="400" text-anchor="start" >Entry gate: Leading with dR &gt; 0 or dM &gt; −0.35, or Improving</text>
+<text x="640" y="599" font-family="Arial, 'DM Sans', sans-serif" font-size="12" fill="#BCC5D6" font-weight="400" text-anchor="start" >with dR &gt; 0 or dM &gt; 0.</text>
+  <rect x="0" y="700" width="1200" height="58" fill="#0A0C11"/><line x1="0" y1="700" x2="1200" y2="700" stroke="#2A3045" stroke-width="1" /><text x="600.0" y="724" font-family="Arial, 'DM Sans', sans-serif" font-size="11.5" fill="#8A94A8" font-weight="400" text-anchor="middle" >General information only · Options21 · Ivanhoe International Pty Ltd · ABN 69 076 144 557 · AFSL 247412 · options21.com.au/about.html#legal</text><text x="600.0" y="744" font-family="Arial, 'DM Sans', sans-serif" font-size="11" fill="#8A94A8" font-weight="400" text-anchor="middle" >Corporations Act 2001 s949A(2) General Advice Warning: general advice (a) is prepared without taking account of your objectives, financial situation or needs; and (b) because of that, consider its appropriateness for you before acting.</text>
+</svg>

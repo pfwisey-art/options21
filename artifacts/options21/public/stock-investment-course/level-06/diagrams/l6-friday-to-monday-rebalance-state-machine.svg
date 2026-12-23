@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 775" width="1200" height="775" role="img" aria-label="Weekly rebalance: Friday close to Monday open">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0D0F14"/><stop offset="100%" stop-color="#141926"/></linearGradient>
+    <linearGradient id="goldGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#F59E0B"/><stop offset="100%" stop-color="#FBBF24"/></linearGradient>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#0891B2"/><stop offset="100%" stop-color="#22D3EE"/></linearGradient>
+    <marker id="arrowGold" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/></marker>
+    <marker id="arrowTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#22D3EE"/></marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#22C55E"/></marker>
+  </defs>
+  <rect width="1200" height="775" rx="16" fill="url(#bgGrad)" stroke="#2A3045" stroke-width="2"/><rect x="0" y="0" width="1200" height="6" fill="url(#goldGrad)"/><text x="40" y="36" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="12" fill="#FBBF24" font-weight="600" text-anchor="start" letter-spacing="1.5">OPTIONS21 · STOCK INVESTMENT COURSE</text><text x="40" y="70" font-family="Georgia, 'Cormorant Garamond', serif" font-size="28" fill="#F0F2F8" font-weight="600" text-anchor="start" >Weekly rebalance: Friday close to Monday open</text><text x="40" y="94" font-family="Arial, 'DM Sans', sans-serif" font-size="14" fill="#BCC5D6" font-weight="400" text-anchor="start" >State machine for the T1 weekly run: snapshot, Lagging exits, winner trims, slot fills, top-ups, Monday open execution.</text>
+<rect x="50" y="125" width="350" height="200" rx="14" fill="#161B27" stroke="#22D3EE" stroke-width="2" />
+<circle cx="84" cy="161" r="20" fill="#22D3EE"/>
+<text x="84" y="168" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="20" fill="#0D0F14" font-weight="700" text-anchor="middle" >1</text>
+<text x="116" y="161" font-family="Georgia, 'Cormorant Garamond', serif" font-size="21" fill="#F0F2F8" font-weight="700" text-anchor="start" >Friday close</text>
+<text x="116" y="183" font-family="Arial, 'DM Sans', sans-serif" font-size="12.5" fill="#22D3EE" font-weight="600" text-anchor="start" >Snapshot after the weekly bar completes</text>
+<text x="72" y="221" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Weekly RRG v16 for all 38 stocks vs ^GSPC</text>
+<text x="72" y="247" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Point-in-time IQS from filed SEC reports</text>
+<text x="72" y="273" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- SBV 2D reads: SPY / QQQ, latest completed bar</text>
+<line x1="404" y1="225.0" x2="421" y2="225.0" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="425" y="125" width="350" height="200" rx="14" fill="#161B27" stroke="#EF4444" stroke-width="2" />
+<circle cx="459" cy="161" r="20" fill="#EF4444"/>
+<text x="459" y="168" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="20" fill="#0D0F14" font-weight="700" text-anchor="middle" >2</text>
+<text x="491" y="161" font-family="Georgia, 'Cormorant Garamond', serif" font-size="21" fill="#F0F2F8" font-weight="700" text-anchor="start" >Exits first</text>
+<text x="491" y="183" font-family="Arial, 'DM Sans', sans-serif" font-size="12.5" fill="#EF4444" font-weight="600" text-anchor="start" >Holdings that rotated to Lagging</text>
+<text x="447" y="221" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Sell at the Monday open</text>
+<text x="447" y="247" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Holdings in Weakening are held</text>
+<text x="447" y="273" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Stop-loss exits (4.5 x ATR) handled daily</text>
+<line x1="779" y1="225.0" x2="796" y2="225.0" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="800" y="125" width="350" height="200" rx="14" fill="#161B27" stroke="#FB923C" stroke-width="2" />
+<circle cx="834" cy="161" r="20" fill="#FB923C"/>
+<text x="834" y="168" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="20" fill="#0D0F14" font-weight="700" text-anchor="middle" >3</text>
+<text x="866" y="161" font-family="Georgia, 'Cormorant Garamond', serif" font-size="21" fill="#F0F2F8" font-weight="700" text-anchor="start" >Winner drift trims</text>
+<text x="866" y="183" font-family="Arial, 'DM Sans', sans-serif" font-size="12.5" fill="#FB923C" font-weight="600" text-anchor="start" >Position above 22% of equity</text>
+<text x="822" y="221" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Trim back to 18%</text>
+<text x="822" y="247" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Single-stock cap 18%</text>
+<line x1="975.0" y1="329" x2="975.0" y2="391" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="800" y="395" width="350" height="200" rx="14" fill="#161B27" stroke="#22C55E" stroke-width="2" />
+<circle cx="834" cy="431" r="20" fill="#22C55E"/>
+<text x="834" y="438" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="20" fill="#0D0F14" font-weight="700" text-anchor="middle" >4</text>
+<text x="866" y="431" font-family="Georgia, 'Cormorant Garamond', serif" font-size="21" fill="#F0F2F8" font-weight="700" text-anchor="start" >Slot fills</text>
+<text x="866" y="453" font-family="Arial, 'DM Sans', sans-serif" font-size="12.5" fill="#22C55E" font-weight="600" text-anchor="start" >Free slots up to 8 names</text>
+<text x="822" y="491" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Rank qualifiers by rank_score</text>
+<text x="822" y="517" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Buy highest-ranked new qualifiers</text>
+<text x="822" y="543" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Size by inverse 20-day volatility</text>
+<line x1="796" y1="495.0" x2="779" y2="495.0" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="425" y="395" width="350" height="200" rx="14" fill="#161B27" stroke="#A78BFA" stroke-width="2" />
+<circle cx="459" cy="431" r="20" fill="#A78BFA"/>
+<text x="459" y="438" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="20" fill="#0D0F14" font-weight="700" text-anchor="middle" >5</text>
+<text x="491" y="431" font-family="Georgia, 'Cormorant Garamond', serif" font-size="21" fill="#F0F2F8" font-weight="700" text-anchor="start" >Top-ups</text>
+<text x="491" y="453" font-family="Arial, 'DM Sans', sans-serif" font-size="12.5" fill="#A78BFA" font-weight="600" text-anchor="start" >Existing Leading/Improving holding underweight</text>
+<text x="447" y="491" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Top up if underweight by &gt; 2.5% of equity</text>
+<text x="447" y="517" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Minimum order US$500</text>
+<line x1="421" y1="495.0" x2="404" y2="495.0" stroke="#F59E0B" stroke-width="2.2" marker-end="url(#arrowGold)"/>
+<rect x="50" y="395" width="350" height="200" rx="14" fill="#161B27" stroke="#F59E0B" stroke-width="2" />
+<circle cx="84" cy="431" r="20" fill="#F59E0B"/>
+<text x="84" y="438" font-family="'JetBrains Mono', 'DejaVu Sans Mono', monospace" font-size="20" fill="#0D0F14" font-weight="700" text-anchor="middle" >6</text>
+<text x="116" y="431" font-family="Georgia, 'Cormorant Garamond', serif" font-size="21" fill="#F0F2F8" font-weight="700" text-anchor="start" >Monday open</text>
+<text x="116" y="453" font-family="Arial, 'DM Sans', sans-serif" font-size="12.5" fill="#F59E0B" font-weight="600" text-anchor="start" >Execute the order ticket</text>
+<text x="72" y="491" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Market orders at the open</text>
+<text x="72" y="517" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- 5 bps per side cost assumed in backtests</text>
+<text x="72" y="543" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >- Log every decision and reason</text>
+<rect x="50" y="625" width="1100" height="62" rx="10" fill="#1A1608" stroke="#F59E0B" stroke-width="1.5" />
+<text x="68" y="653" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#F0F2F8" font-weight="600" text-anchor="start" >SBV timing: the market gate uses the latest COMPLETED 2-day bar. On Friday 18 Dec 2026 that bar is 16-17 Dec: SPY Down, QQQ Up; the daily 18 Dec reads were both Up.</text>
+<text x="68" y="673" font-family="Arial, 'DM Sans', sans-serif" font-size="13.5" fill="#BCC5D6" font-weight="400" text-anchor="start" >T2 / T4 (SPY 2D Down) would cap equity at 50% and block new entries on that Friday; T3 / T3b (QQQ 2D Up) would not. Order of steps follows the house rules; general information only.</text>
+  <rect x="0" y="717" width="1200" height="58" fill="#0A0C11"/><line x1="0" y1="717" x2="1200" y2="717" stroke="#2A3045" stroke-width="1" /><text x="600.0" y="741" font-family="Arial, 'DM Sans', sans-serif" font-size="11.5" fill="#8A94A8" font-weight="400" text-anchor="middle" >General information only · Options21 · Ivanhoe International Pty Ltd · ABN 69 076 144 557 · AFSL 247412 · options21.com.au/about.html#legal</text><text x="600.0" y="761" font-family="Arial, 'DM Sans', sans-serif" font-size="11" fill="#8A94A8" font-weight="400" text-anchor="middle" >Corporations Act 2001 s949A(2) General Advice Warning: general advice (a) is prepared without taking account of your objectives, financial situation or needs; and (b) because of that, consider its appropriateness for you before acting.</text>
+</svg>

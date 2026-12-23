@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 04: Weekly Rebalance Sequence: Lagging Exits, Winner Drift Trims, Slot Fills and Top-Ups | Level 6 | Stock Investment Course</title>
+<meta name="description" content="Each week the portfolio is adjusted in a fixed order: sell Lagging holdings, trim winners that drifted above 22%, fill free slots with the highest-ranked qualifiers, and top up underweight Leading or Improving holdings. This lesson explains each step, the sizing rules and the order ticket.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 6: Rules-based Stock Selection: IQS + RRG + SBV</a> &rsaquo; Lesson 04</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 6 &middot; Lesson 04 of 7 &middot; 150 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Weekly Rebalance Sequence: Lagging Exits, Winner Drift Trims, Slot Fills and Top-Ups</h1>
+    <p class="lede">Each week the portfolio is adjusted in a fixed order: sell Lagging holdings, trim winners that drifted above 22%, fill free slots with the highest-ranked qualifiers, and top up underweight Leading or Improving holdings. This lesson explains each step, the sizing rules and the order ticket.</p>
+    <section class="audio-box" aria-label="Lesson 04 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 04 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-04.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Four: The weekly rebalance sequence: Lagging exits, winner drift trims, slot fills and top-ups. After the Friday close snapshot, the portfolio is adjusted in a fixed order, and the orders are executed at the Monday open. First, exits. Any holding that rotated to Lagging on the Friday weekly bar is sold at the next Monday open. Holdings in Weakening are held. Stop-loss exits are handled separately, checked at each daily close and executed at the next day&#x27;s open. Second, winner drift trims. If a position has grown above twenty-two percent of equity, it is trimmed back to eighteen percent, the single-stock cap. Third, slot fills. Free slots, up to a maximum of eight names, are filled with the highest-ranked qualifiers that are not already held. Fourth, top-ups. An existing holding that is still Leading or Improving, and is underweight by more than two point five percent of equity, is topped up, provided the order is at least five hundred US dollars. Sizing uses inverse twenty-day daily return volatility, with a floor of zero point eight percent, scaled by the number of active positions divided by eight, and capped at eighteen percent per stock. For illustration, a fresh book of the Top eight on the eighteenth of December twenty twenty-six would weight Visa and Eli Lilly at the eighteen percent cap, S and P Global about sixteen point nine one percent, Intuitive Surgical about twelve point one four percent, Meta about eight point five one percent, Cisco about eight point four two percent, Intuit about eight point three five percent, and Broadcom about five point six three percent, with about four percent left in cash from the cap. Low-volatility stocks receive larger weights, which is why the cap binds for Visa and Eli Lilly. Doing the steps in the same order every week keeps the process reproducible and auditable. This is general information only. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>List the weekly rebalance steps in the house order.</li>
+      <li>Apply the exit rule (Lagging, Monday open) and the hold rule (Weakening).</li>
+      <li>Apply the 22% winner trim trigger and 18% single-stock cap.</li>
+      <li>Size new positions by inverse 20-day volatility and apply the top-up rule (&gt; 2.5% underweight, minimum US$500).</li>
+      </ul>
+    </section>
+    
+<h2>1. Why sequence matters</h2>
+<p>Rebalancing involves several kinds of order that interact: sales free cash and slots; trims free cash; buys use cash and slots. If the order of steps changed from week to week, the same data could produce different portfolios. The house sequence fixes the order so the process is reproducible and every order can be traced to a rule.</p>
+<figure class="diagram">
+  <img src="diagrams/l6-friday-to-monday-rebalance-state-machine.png" alt="Figure 6.3: Weekly rebalance state machine from the Friday close snapshot to Monday open execution: Lagging exits, winner drift trims, slot fills and top-ups." loading="lazy">
+  <figcaption><span>Figure 6.3: Weekly rebalance state machine from the Friday close snapshot to Monday open execution: Lagging exits, winner drift trims, slot fills and top-ups.</span><span><a href="diagrams/l6-friday-to-monday-rebalance-state-machine.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l6-friday-to-monday-rebalance-state-machine.png" download>Download PNG</a></span></figcaption>
+</figure>
+
+<h2>2. Step 1: Lagging exits</h2>
+<p>A holding whose weekly RRG quadrant is <strong>Lagging</strong> (R &lt; 100 and M &lt; 100) on the Friday close is sold at the <strong>next Monday open</strong>. A holding in <strong>Weakening</strong> is held: Weakening often precedes a return to Leading, and selling there would increase turnover. A holding does not need to pass the entry gate to be kept; the entry gate is stricter than the exit rule.</p>
+<div class="worked-example">
+  <h3>Example: MSFT on 18 December 2026</h3>
+  <p>MSFT had IQS 95.0 and was Weakening (R 107.95, M 96.47). It cannot be a <em>new</em> buy, because new buys require Leading or Improving with the heading condition. But an existing MSFT holding would be <em>held</em> while Weakening, and sold only if it rotated to Lagging.</p>
+</div>
+
+<h2>3. Step 2: winner drift trims</h2>
+<p>Because weights drift with prices, a strong performer can grow beyond its intended size. The house rule: if a position exceeds <strong>22%</strong> of equity, trim it back to <strong>18%</strong>, the single-stock cap. The gap between 22% and 18% avoids trimming for small drifts.</p>
+<div class="formula-box">If weight &gt; 22% of equity &rarr; sell down to 18% of equity at the Monday open.</div>
+
+<h2>4. Step 3: slot fills</h2>
+<p>After exits, count free slots: 8 minus the number of holdings kept. Fill them with the highest-ranked qualifiers not already held, in rank_score order. If there are fewer qualifiers than free slots, the slots stay empty and cash is held (Lesson 5).</p>
+
+<h2>5. Sizing: inverse 20-day volatility</h2>
+<p>Weights are proportional to 1 / max(20-day daily return volatility, 0.8%), scaled by n_active / 8, and capped at 18% per stock; any excess removed by the cap is left in cash, not redistributed.</p>
+<div class="table-wrap" data-sizing-table="top8"><table>
+  <caption style="caption-side:top;text-align:left;color:var(--muted);padding-bottom:6px">Illustrative sizing for a fresh T1 book of the Top 8 qualifiers on Friday 18 December 2026 (20-day daily return volatility to 18 December 2026; inverse-volatility weights, 18% cap, excess left in cash (house backtest rule); US$100,000 illustration). Not a recommendation.</caption>
+  <thead><tr><th>Qualifier rank</th><th>Ticker</th><th>20-day daily volatility</th><th>Inverse-vol weight before cap</th><th>Target weight after 18% cap</th><th>Illustrative amount</th><th>Cap</th></tr></thead>
+  <tbody><tr><td>1</td><td><strong>V</strong></td><td>1.264%</td><td>21.52%</td><td><strong>18.00%</strong></td><td>US$18,000</td><td>Capped at 18%</td></tr><tr><td>2</td><td><strong>AVGO</strong></td><td>4.832%</td><td>5.63%</td><td><strong>5.63%</strong></td><td>US$5,627</td><td>&ndash;</td></tr><tr><td>3</td><td><strong>ISRG</strong></td><td>2.241%</td><td>12.14%</td><td><strong>12.14%</strong></td><td>US$12,135</td><td>&ndash;</td></tr><tr><td>4</td><td><strong>SPGI</strong></td><td>1.608%</td><td>16.91%</td><td><strong>16.91%</strong></td><td>US$16,907</td><td>&ndash;</td></tr><tr><td>5</td><td><strong>META</strong></td><td>3.196%</td><td>8.51%</td><td><strong>8.51%</strong></td><td>US$8,508</td><td>&ndash;</td></tr><tr><td>6</td><td><strong>LLY</strong></td><td>1.466%</td><td>18.54%</td><td><strong>18.00%</strong></td><td>US$18,000</td><td>Capped at 18%</td></tr><tr><td>7</td><td><strong>INTU</strong></td><td>3.258%</td><td>8.34%</td><td><strong>8.34%</strong></td><td>US$8,344</td><td>&ndash;</td></tr><tr><td>8</td><td><strong>CSCO</strong></td><td>3.230%</td><td>8.42%</td><td><strong>8.42%</strong></td><td>US$8,418</td><td>&ndash;</td></tr><tr><td></td><td><strong>Total</strong></td><td></td><td></td><td><strong>95.94%</strong></td><td>US$95,941</td><td></td></tr></tbody>
+</table></div>
+<p>Lower-volatility stocks receive larger weights. In this illustration V (1.26% daily volatility) and LLY (1.47%) reach the 18% cap, SPGI (1.61%) sits just below it at about 16.91%, while AVGO (4.83%) receives about 6%.</p>
+
+<h2>6. Step 4: top-ups</h2>
+<p>Existing holdings that are still Leading or Improving and are underweight relative to target by more than <strong>2.5% of equity</strong> are topped up, provided the order is at least <strong>US$500</strong>. Top-ups keep the book close to target without trading on every small drift.</p>
+
+<h2>7. Stops run daily, not weekly</h2>
+<p>The initial stop is entry &minus; 4.5 &times; ATR(14). The trailing stop is max(previous stop, peak close &minus; 4.5 &times; current ATR(14)). Stops are checked at each daily close and executed at the next day's open, so a stop can trigger midweek, between Friday snapshots.</p>
+
+<h2>8. The order ticket</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Order type</th><th>Trigger rule</th><th>Execution</th></tr></thead>
+  <tbody>
+    <tr><td>Sell (exit)</td><td>Holding rotated to Lagging on Friday weekly bar</td><td>Monday open</td></tr>
+    <tr><td>Sell (stop)</td><td>Daily close below stop</td><td>Next day's open</td></tr>
+    <tr><td>Trim</td><td>Position weight &gt; 22%</td><td>Monday open, down to 18%</td></tr>
+    <tr><td>Buy (slot fill)</td><td>Free slot and qualifier ranked high enough</td><td>Monday open</td></tr>
+    <tr><td>Top-up</td><td>Leading/Improving holding underweight by &gt; 2.5%; order &ge; US$500</td><td>Monday open</td></tr>
+  </tbody>
+</table></div>
+<p>Record each order with its rule in the <a href="templates/level-06-weekly-rebalance-checklist.md" download>weekly rebalance checklist</a>. Backtests assume costs of 5 bps per side.</p>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical backtest on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div>
+
+<div class="callout"><strong>Key takeaways:</strong> Weekly order: Lagging exits (Monday open), winner trims (above 22% back to 18%), slot fills from ranked qualifiers, then top-ups (underweight by &gt; 2.5%, minimum US$500). Hold Weakening. Size by inverse 20-day volatility, cap 18%. Stops (4.5 &times; ATR(14)) are checked daily. General information only.</div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-03-comparing-t1-t2-t3-t3b-and-t4-variants-rules-and-hypothetical-2021-2026-outcomes.html">&larr; Lesson 03</a>
+      <a class="btn" href="index.html">Level 6 Hub</a>
+      <a class="btn primary" href="lesson-05-handling-edge-cases-fewer-than-8-qualifiers-ties-earnings-gaps-and-cash-drag.html">Lesson 05: Handling Edge Cases: Fewer Than 8 Qualifiers, Ties, Earnings Gaps and Cash Drag &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 02: Inverse 20-Day Volatility Weighting and the 0.8% Volatility Floor | Level 7 | Stock Investment Course</title>
+<meta name="description" content="The house weighting rule: each name&#x27;s weight is proportional to 1 divided by its 20-day daily return volatility, with volatility floored at 0.8% so that an unusually calm stock cannot dominate. This lesson derives the formula, works it through with real snapshot data and shows what the floor does.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 7: Portfolio Construction</a> &rsaquo; Lesson 02</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 7 &middot; Lesson 02 of 6 &middot; 140 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Inverse 20-Day Volatility Weighting and the 0.8% Volatility Floor</h1>
+    <p class="lede">The house weighting rule: each name&#x27;s weight is proportional to 1 divided by its 20-day daily return volatility, with volatility floored at 0.8% so that an unusually calm stock cannot dominate. This lesson derives the formula, works it through with real snapshot data and shows what the floor does.</p>
+    <section class="audio-box" aria-label="Lesson 02 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 02 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-02.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Two: Inverse twenty-day volatility weighting and the zero point eight percent volatility floor. The house rule weights each holding in proportion to one divided by its twenty-day daily return volatility. A stock that moves half as much gets roughly twice the weight. To compute it, take the last twenty daily close-to-close returns up to the Friday snapshot, calculate their standard deviation, take the reciprocal, and divide by the sum of all reciprocals. On the eighteenth of December twenty twenty-six, the top eight eligible names had reciprocals that summed to give Visa a raw weight of about twenty-one point five percent, Lilly about eighteen point five percent, S and P Global about seventeen percent, and Broadcom, the most volatile, about five point six percent. The zero point eight percent floor stops an unusually calm stock, or a data error that produces a near-zero volatility, from receiving an extreme weight. If a measured volatility is below zero point eight percent, it is treated as zero point eight percent. None of the thirty-eight house stocks was below the floor on that snapshot, so the floor did not bind. These are historical figures for teaching, general information only. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Write the inverse 20-day volatility weighting formula and compute it by hand.</li>
+      <li>Explain why the house rule floors daily volatility at 0.8%.</li>
+      <li>Show that inverse-vol weights sum to 100% before scaling and caps.</li>
+      <li>Identify the data needed: the last 20 daily close-to-close returns up to the Friday snapshot.</li>
+      </ul>
+    </section>
+    
+<h2>1. The formula</h2>
+<p>For the <em>n</em> active names (at most 8), the raw inverse-volatility weight of name <em>i</em> is:</p>
+<div class="formula-box">raw<sub>i</sub> = (1 &divide; &sigma;<sub>i</sub>) &divide; &Sigma;<sub>j</sub> (1 &divide; &sigma;<sub>j</sub>)<br>&sigma;<sub>i</sub> = max(20-day daily return volatility of i, 0.8%)</div>
+<p>The 20-day daily volatility is the standard deviation of the last 20 daily close-to-close returns, ending on the Friday snapshot. Because only data up to Friday is used, and trades happen at the following Monday open, the calculation has <strong>zero lookahead</strong>.</p>
+
+<h2>2. Step by step with the 18 December 2026 snapshot</h2>
+<p style="color:var(--muted);font-size:14px" data-data-note="stored-bars"><strong>Data note:</strong> the 20-day daily volatilities in this lesson were computed from the stored daily bars for the house universe, using the standard deviation of the last 20 daily close-to-close returns up to and including Friday 18 December 2026 (the same convention as the house backtest). The ranked list applies the house gates as written (IQS at least 60.0 and the weekly RRG entry gate) and the house ranking rank_score = 0.65 &times; IQS + 0.35 &times; rrg_score. It is a worked sizing example on a dated snapshot, not a recommendation to buy, sell or hold any stock.</p>
+
+<div class="table-wrap"><table data-inverse-vol-steps="true"><thead><tr><th>Ticker</th><th>20-day daily vol</th><th>After 0.8% floor</th><th>1 &divide; vol</th><th>Share of sum</th><th>Raw inverse-vol weight</th></tr></thead><tbody><tr><td><strong>V</strong></td><td>1.264%</td><td>1.264%</td><td>79.13</td><td>79.13 &divide; 368.03</td><td><strong>21.50%</strong></td></tr><tr><td><strong>AVGO</strong></td><td>4.832%</td><td>4.832%</td><td>20.70</td><td>20.70 &divide; 368.03</td><td><strong>5.62%</strong></td></tr><tr><td><strong>ISRG</strong></td><td>2.241%</td><td>2.241%</td><td>44.63</td><td>44.63 &divide; 368.03</td><td><strong>12.13%</strong></td></tr><tr><td><strong>SPGI</strong></td><td>1.600%</td><td>1.600%</td><td>62.49</td><td>62.49 &divide; 368.03</td><td><strong>16.98%</strong></td></tr><tr><td><strong>META</strong></td><td>3.202%</td><td>3.202%</td><td>31.23</td><td>31.23 &divide; 368.03</td><td><strong>8.49%</strong></td></tr><tr><td><strong>LLY</strong></td><td>1.466%</td><td>1.466%</td><td>68.20</td><td>68.20 &divide; 368.03</td><td><strong>18.53%</strong></td></tr><tr><td><strong>INTU</strong></td><td>3.258%</td><td>3.258%</td><td>30.69</td><td>30.69 &divide; 368.03</td><td><strong>8.34%</strong></td></tr><tr><td><strong>CSCO</strong></td><td>3.230%</td><td>3.230%</td><td>30.96</td><td>30.96 &divide; 368.03</td><td><strong>8.41%</strong></td></tr><tr><td colspan="3"><strong>Sum</strong></td><td><strong>368.03</strong></td><td>100%</td><td><strong>100.00%</strong></td></tr></tbody></table></div>
+<p>Worked check for V: 1 &divide; 1.264% = 79.13. Dividing by the sum of reciprocals, 368.03, gives 21.50%. AVGO, with 4.832% volatility, receives only 5.62%. The ratio of the two weights equals the inverse ratio of their volatilities: 3.82 to 1.</p>
+<figure class="diagram">
+  <img src="diagrams/l7-equal-vs-inverse-vol-weighting.png" alt="Figure 7.1: Equal weight vs inverse 20-day volatility weighting for the top 8 eligible house names on Friday 18 December 2026 (20-day daily volatility computed from stored daily bars). Weights shown before the 18% cap." loading="lazy">
+  <figcaption><span>Figure 7.1: Equal weight vs inverse 20-day volatility weighting for the top 8 eligible house names on Friday 18 December 2026 (20-day daily volatility computed from stored daily bars). Weights shown before the 18% cap.</span><span><a href="diagrams/l7-equal-vs-inverse-vol-weighting.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-equal-vs-inverse-vol-weighting.png" download>Download PNG</a></span></figcaption>
+</figure>
+
+<h2>3. The 0.8% volatility floor</h2>
+<p>Inverse weighting is unstable when volatility is very small: as &sigma; approaches zero, 1 &divide; &sigma; grows without bound, so one unusually calm stock could swallow most of the portfolio. A data problem, such as a stale price series or a trading halt, can also produce an artificially low volatility. The house rule therefore <strong>floors daily volatility at 0.8%</strong>: any measured value below 0.8% is treated as 0.8%.</p>
+<div class="table-wrap"><table data-floor-example="illustrative"><thead><tr><th>Illustrative stock</th><th>Measured 20-day daily vol</th><th>Raw weight with 0.8% floor</th><th>Raw weight without floor</th><th>With floor, scaled by 3/8</th></tr></thead><tbody><tr><td>Stock A</td><td>0.60%</td><td>48.39%</td><td>55.56%</td><td>18.15%</td></tr><tr><td>Stock B</td><td>1.20%</td><td>32.26%</td><td>27.78%</td><td>12.10%</td></tr><tr><td>Stock C</td><td>2.00%</td><td>19.35%</td><td>16.67%</td><td>7.26%</td></tr></tbody></table></div>
+<p><em>Illustrative example</em> (not from stored bars): without the floor, Stock A at 0.60% would take 55.56% of the raw weight; with the floor it takes 48.39%. Because only 3 names are active, the scaled weights are then multiplied by 3/8 (Lesson 3). On the 18 December 2026 snapshot the lowest 20-day volatility among the 38 house stocks was about 1.14%, so the floor did not bind for any house stock.</p>
+
+<h2>4. Practical checklist</h2>
+<ol>
+  <li>Use closes up to and including the Friday snapshot only; record the date range of the 20 returns.</li>
+  <li>Use the same price convention consistently (the house backtest uses close-to-close returns).</li>
+  <li>Apply the 0.8% floor before taking reciprocals.</li>
+  <li>Check that raw weights sum to 100%.</li>
+  <li>Carry the raw weights into active-slot scaling (Lesson 3) and the 18% cap (Lesson 4).</li>
+</ol>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical simulation on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div>
+
+<h2>Key takeaways</h2>
+<ul class="takeaways">
+  <li>Raw inverse-vol weight = (1 &divide; &sigma;<sub>i</sub>) &divide; sum of (1 &divide; &sigma;<sub>j</sub>), with &sigma; floored at 0.8% daily.</li>
+  <li>On 18 December 2026 raw weights for the top 8 ran from 21.50% (V) to 5.62% (AVGO).</li>
+  <li>The floor limits the weight of unusually calm stocks and protects against data errors.</li>
+  <li>Only Friday data is used; orders are placed at the Monday open.</li>
+</ul>
+
+    <div class="callout"><strong>Practise:</strong> try these numbers in the <a href="tools/inverse-vol-portfolio-sizer.html">Inverse-Volatility Portfolio Sizer</a> and record your results in the <a href="templates/level-07-portfolio-sizing-sheet.csv" download>portfolio sizing sheet</a>.</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-01-why-equal-weighting-fails-when-volatility-differs-across-stocks.html">&larr; Lesson 01</a>
+      <a class="btn" href="index.html">Level 7 Hub</a>
+      <a class="btn primary" href="lesson-03-active-slot-scaling-n-active-over-8-and-natural-cash-holding.html">Lesson 03: Active-Slot Scaling (n_active / 8) and Natural Cash Holding &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

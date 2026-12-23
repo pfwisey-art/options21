@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 7: Portfolio Construction | Stock Investment Course | Options21</title>
+<meta name="description" content="Level 7 of the Options21 Stock Investment Course: inverse 20-day volatility weighting, active-slot scaling, the 18% cap, 22% winner trim, top-up rules and subsector exposure.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; Level 7: Portfolio Construction</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="kicker" style="margin:0">Stage 3: Advanced &middot; Level 7</span>
+    <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+  </div>
+  <h1>Level 7: <em>Portfolio Construction</em></h1>
+  <p class="lede">A 14&ndash;16 hour study of portfolio construction. By the end you can: weight by inverse volatility, cap single names, run top-ups and rebalances with zero lookahead.</p>
+
+  <div class="meta">
+    <span class="accent">6 Complete Lessons</span>
+    <span>Est. 14-16 Hours</span>
+    <span>5 Bespoke Diagrams (SVG + PNG)</span>
+    <span>7 en-AU Audio Explainers</span>
+    <span>12-Slide PPTX Deck</span>
+    <span>1 Interactive Tool &middot; 30-Q Quiz</span>
+  </div>
+
+  <section class="presenter-slot presenter-ready" aria-label="AI-generated presenter introduction">
+  <div class="presenter-slot-head">
+    <span class="kicker" style="margin:0">15-Second AI Presenter Intro &middot; Level 7: Portfolio Construction</span>
+    <span class="ai-badge">AI-generated presenter</span>
+  </div>
+  <video controls preload="metadata" poster="assets/presenter-poster.jpg" playsinline>
+    <source src="assets/presenter-intro.mp4" type="video/mp4">
+  </video>
+  <details class="transcript">
+    <summary>Read presenter intro transcript</summary>
+    <p>Welcome to Level Seven: Portfolio Construction. We turn ranked names into a portfolio using inverse twenty-day volatility weights, the eighteen percent cap, and twenty-two percent trims. General information only, not personal advice.</p>
+  </details>
+</section>
+
+  <section class="audio-box" aria-label="Level 7 Overview">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Level 7 Overview</span>
+  </div>
+  <audio controls preload="metadata" src="audio/level-07-overview.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Welcome to Level Seven of the Options21 Stock Investment Course: Portfolio Construction. Over six lessons you will turn a ranked list of candidates into an actual portfolio. You will see why equal weighting fails when volatility differs across stocks, and how inverse twenty-day volatility weighting, with a zero point eight percent volatility floor, balances risk. You will apply active-slot scaling, where weights are multiplied by the number of active names divided by eight, so that empty slots stay in cash and the account is never force-concentrated into fewer names. You will apply the eighteen percent single-stock cap, trim winners back to eighteen percent only when they drift above twenty-two percent, and run top-ups only for Leading or Improving holdings that are underweight by more than two point five percent, with a minimum order of five hundred US dollars. Finally, you will measure subsector exposure and correlation clustering. On the eighteenth of December twenty twenty-six snapshot, the top eight eligible names deployed about ninety-six percent of a one hundred thousand dollar account after the cap. Use the inverse-volatility portfolio sizer, the sizing sheet and the rebalance audit memo as you go, then complete the Level Seven assessment. All backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+
+  <section class="objectives">
+    <h3>What a Level 7 Graduate Can Do</h3>
+    <ul>
+      <li>Explain why equal weighting fails when volatility differs, and compute inverse 20-day volatility weights with the 0.8% daily-volatility floor.</li>
+      <li>Scale weights by n_active / 8 so that empty slots stay in cash, and explain the cash-interest sensitivity of cash-holding variants.</li>
+      <li>Apply the 18% single-stock cap and trim winners back to 18% only when they drift above 22%.</li>
+      <li>Run top-ups for Leading/Improving holdings underweight by more than 2.5%, with a US$500 minimum, and measure subsector exposure and correlation clustering, all with zero lookahead.</li>
+    </ul>
+  </section>
+
+  <div class="callout" data-house-rules="true"><strong>House portfolio rules used in this level:</strong> maximum 8 names; inverse 20-day daily volatility weighting (0.8% floor), scaled by n_active / 8; 18% single-stock cap at entry or top-up; winners trimmed back to 18% only when above 22%; top-ups of existing Leading/Improving holdings when underweight by more than 2.5% of equity, minimum order US$500; optional SBV gate caps total equity at 50% (70% in T3b) when the 2-day SBV is Down.</div>
+  <div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> The house 38-stock universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Backtests on it are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+
+  <h2>Level 7 Lessons (6 Modules)</h2>
+  <div class="cards">
+      <article class="card">
+        <span class="kicker">Lesson 01 &middot; 120 min</span>
+        <h3><a href="lesson-01-why-equal-weighting-fails-when-volatility-differs-across-stocks.html">Why Equal Weighting Fails When Volatility Differs Across Stocks</a></h3>
+        <p>Equal weighting gives every holding the same dollars but not the same risk. This lesson shows, with real 20-day volatilities from the 18 December 2026 snapshot, how a few volatile names can dominate the risk of an equal-weighted book, and why the house framework weights by inverse volatility instead.</p>
+        <div class="card-foot"><span>Audio explainer included</span><a href="lesson-01-why-equal-weighting-fails-when-volatility-differs-across-stocks.html">Open lesson &rarr;</a></div>
+      </article>
+      <article class="card">
+        <span class="kicker">Lesson 02 &middot; 140 min</span>
+        <h3><a href="lesson-02-inverse-20-day-volatility-weighting-and-the-0-8-volatility-floor.html">Inverse 20-Day Volatility Weighting and the 0.8% Volatility Floor</a></h3>
+        <p>The house weighting rule: each name&#x27;s weight is proportional to 1 divided by its 20-day daily return volatility, with volatility floored at 0.8% so that an unusually calm stock cannot dominate. This lesson derives the formula, works it through with real snapshot data and shows what the floor does.</p>
+        <div class="card-foot"><span>Audio explainer included</span><a href="lesson-02-inverse-20-day-volatility-weighting-and-the-0-8-volatility-floor.html">Open lesson &rarr;</a></div>
+      </article>
+      <article class="card">
+        <span class="kicker">Lesson 03 &middot; 130 min</span>
+        <h3><a href="lesson-03-active-slot-scaling-n-active-over-8-and-natural-cash-holding.html">Active-Slot Scaling (n_active / 8) and Natural Cash Holding</a></h3>
+        <p>The house portfolio has 8 slots. When fewer than 8 names qualify, the inverse-volatility weights are scaled by n_active / 8, so only about n/8 of capital is deployed and the rest stays in cash. This lesson explains why the rule never force-concentrates into fewer names, and how cash earns or costs a return.</p>
+        <div class="card-foot"><span>Audio explainer included</span><a href="lesson-03-active-slot-scaling-n-active-over-8-and-natural-cash-holding.html">Open lesson &rarr;</a></div>
+      </article>
+      <article class="card">
+        <span class="kicker">Lesson 04 &middot; 130 min</span>
+        <h3><a href="lesson-04-single-name-caps-18-percent-and-winner-drift-trim-above-22-percent.html">Single-Name Caps (18% Entry/Top-Up) and Winner Drift Trim (&gt;22% Back to 18%)</a></h3>
+        <p>Inverse-volatility weighting can give calm stocks large weights. The house rule caps any single stock at 18% at entry or top-up, and trims a winner back to 18% only when it drifts above 22%. This lesson works through both rules and explains the hysteresis between them.</p>
+        <div class="card-foot"><span>Audio explainer included</span><a href="lesson-04-single-name-caps-18-percent-and-winner-drift-trim-above-22-percent.html">Open lesson &rarr;</a></div>
+      </article>
+      <article class="card">
+        <span class="kicker">Lesson 05 &middot; 130 min</span>
+        <h3><a href="lesson-05-top-up-mechanics-2-5-percent-underweight-gap-leading-improving-500-minimum.html">Top-Up Mechanics (&gt;2.5% Underweight Gap, Leading/Improving Only, $500 Minimum)</a></h3>
+        <p>Existing holdings can fall below their target weight. The house rule tops up an existing holding only if it is still Leading or Improving, only when it is underweight by more than 2.5% of equity, and only when the order is at least US$500. This lesson works through each test and the friction the minimum trade avoids.</p>
+        <div class="card-foot"><span>Audio explainer included</span><a href="lesson-05-top-up-mechanics-2-5-percent-underweight-gap-leading-improving-500-minimum.html">Open lesson &rarr;</a></div>
+      </article>
+      <article class="card">
+        <span class="kicker">Lesson 06 &middot; 140 min</span>
+        <h3><a href="lesson-06-subsector-exposure-correlation-clustering-and-portfolio-level-diversification.html">Subsector Exposure, Correlation Clustering and Portfolio-Level Diversification</a></h3>
+        <p>Eight holdings are not automatically diversified. This lesson measures subsector exposure and pairwise correlations for the 18 December 2026 worked portfolio, shows how inverse-volatility weighting tilted the book towards the calm Non-Tech Compounders, and completes the sizing, cap and subsector fields of the Investment Card.</p>
+        <div class="card-foot"><span>Audio explainer included</span><a href="lesson-06-subsector-exposure-correlation-clustering-and-portfolio-level-diversification.html">Open lesson &rarr;</a></div>
+      </article>
+  </div>
+
+  <h2>Level 7 Diagrams</h2>
+  <div class="cards">
+      <article class="card">
+        <a href="diagrams/l7-equal-vs-inverse-vol-weighting.svg" target="_blank" rel="noopener"><img src="diagrams/l7-equal-vs-inverse-vol-weighting.png" alt="Equal weight vs inverse 20-day volatility weighting for the top 8 eligible house names on 18 December 2026" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--border)"></a>
+        <h4 style="margin-top:10px">Figure 7.1</h4>
+        <p>Equal weight vs inverse 20-day volatility weighting for the top 8 eligible house names on 18 December 2026.</p>
+        <div class="card-foot"><a href="diagrams/l7-equal-vs-inverse-vol-weighting.svg" target="_blank" rel="noopener">SVG</a><a href="diagrams/l7-equal-vs-inverse-vol-weighting.png" download>PNG &darr;</a></div>
+      </article>
+      <article class="card">
+        <a href="diagrams/l7-active-slot-scaling-cash-buffer.svg" target="_blank" rel="noopener"><img src="diagrams/l7-active-slot-scaling-cash-buffer.png" alt="Active-slot scaling (n_active / 8) and the natural cash buffer for 8, 5 and 3 active names" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--border)"></a>
+        <h4 style="margin-top:10px">Figure 7.2</h4>
+        <p>Active-slot scaling (n_active / 8) and the natural cash buffer for 8, 5 and 3 active names.</p>
+        <div class="card-foot"><a href="diagrams/l7-active-slot-scaling-cash-buffer.svg" target="_blank" rel="noopener">SVG</a><a href="diagrams/l7-active-slot-scaling-cash-buffer.png" download>PNG &darr;</a></div>
+      </article>
+      <article class="card">
+        <a href="diagrams/l7-cap-trim-topup-bands.svg" target="_blank" rel="noopener"><img src="diagrams/l7-cap-trim-topup-bands.png" alt="Single-name bands: 18% cap, 22% winner-trim trigger and the 2.5% top-up gap (illustrative path)" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--border)"></a>
+        <h4 style="margin-top:10px">Figure 7.3</h4>
+        <p>Single-name bands: 18% cap, 22% winner-trim trigger and the 2.5% top-up gap (illustrative path).</p>
+        <div class="card-foot"><a href="diagrams/l7-cap-trim-topup-bands.svg" target="_blank" rel="noopener">SVG</a><a href="diagrams/l7-cap-trim-topup-bands.png" download>PNG &darr;</a></div>
+      </article>
+      <article class="card">
+        <a href="diagrams/l7-turnover-min-trade-filter.svg" target="_blank" rel="noopener"><img src="diagrams/l7-turnover-min-trade-filter.png" alt="Turnover and the US$500 minimum-trade friction filter for top-ups" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--border)"></a>
+        <h4 style="margin-top:10px">Figure 7.4</h4>
+        <p>Turnover and the US$500 minimum-trade friction filter for top-ups.</p>
+        <div class="card-foot"><a href="diagrams/l7-turnover-min-trade-filter.svg" target="_blank" rel="noopener">SVG</a><a href="diagrams/l7-turnover-min-trade-filter.png" download>PNG &darr;</a></div>
+      </article>
+      <article class="card">
+        <a href="diagrams/l7-cash-yield-sensitivity.svg" target="_blank" rel="noopener"><img src="diagrams/l7-cash-yield-sensitivity.png" alt="Cash interest sensitivity: T2 +71.59% vs +89.87% and T3b +63.90% vs +79.40% with 4% cash interest (hypothetical, hindsight-selected universe)" loading="lazy" style="width:100%;border-radius:8px;border:1px solid var(--border)"></a>
+        <h4 style="margin-top:10px">Figure 7.5</h4>
+        <p>Cash interest sensitivity: T2 +71.59% vs +89.87% and T3b +63.90% vs +79.40% with 4% cash interest (hypothetical, hindsight-selected universe).</p>
+        <div class="card-foot"><a href="diagrams/l7-cash-yield-sensitivity.svg" target="_blank" rel="noopener">SVG</a><a href="diagrams/l7-cash-yield-sensitivity.png" download>PNG &darr;</a></div>
+      </article>
+  </div>
+
+  <h2>Tools, Slides, Templates &amp; Assessment</h2>
+  <div class="cards">
+    <article class="card">
+      <span class="kicker">Interactive Tool 7.1</span>
+      <h3><a href="tools/inverse-vol-portfolio-sizer.html">Inverse-Volatility Portfolio Weighting, Cap &amp; Top-Up Calculator</a></h3>
+      <p>Enter account size, 1&ndash;8 active names, the SBV exposure cap and each stock's 20-day daily volatility. See raw, scaled and capped target weights, dollar allocations, the cash buffer, 22% trim checks and 2.5% / US$500 top-up checks, with a weight bar chart.</p>
+      <div class="card-foot"><span>Member Access</span><a href="tools/inverse-vol-portfolio-sizer.html">Launch tool &rarr;</a></div>
+    </article>
+    <article class="card">
+      <span class="kicker">Slides &amp; Topic Cards</span>
+      <h3><a href="topic-cards.html">Level 7 Topic Cards, Investment Card Sizing Examples &amp; PPTX Deck</a></h3>
+      <p>Review six revision cards and worked Investment Card sizing examples, or download the 12-slide PowerPoint deck with full speaker notes.</p>
+      <div class="card-foot"><a href="level-07-portfolio-construction.pptx" download>Download PPTX &darr;</a><a href="topic-cards.html">View Cards &rarr;</a></div>
+    </article>
+    <article class="card">
+      <span class="kicker">Templates</span>
+      <h3>Portfolio Sizing Sheet &amp; Rebalance Audit Memo</h3>
+      <p>Compute and record inverse-vol weights, scaling, caps and dollars in the sizing sheet, and document every trim, top-up, entry and exit decision with its rule and data date in the audit memo.</p>
+      <div class="card-foot"><a href="templates/level-07-portfolio-sizing-sheet.csv" download>Sizing Sheet (.csv) &darr;</a><a href="templates/level-07-rebalance-audit-memo.md" download>Audit Memo (.md) &darr;</a></div>
+    </article>
+    <article class="card">
+      <span class="kicker">Level 7 Assessment</span>
+      <h3><a href="assessment/index.html">30-Question Quiz, Practical Sizing Tasks &amp; Rubric</a></h3>
+      <p>Test your mastery with instant scoring and rationales, then build an 8-slot inverse-volatility portfolio from Friday data, apply the 18% cap, 22% trim and 2.5% / US$500 top-up rules with zero lookahead. Self-grade with the 100-point rubric.</p>
+      <div class="card-foot"><span>Templates Included</span><a href="assessment/index.html">Start Assessment &rarr;</a></div>
+    </article>
+  </div>
+
+  <nav class="pager" aria-label="Level navigation">
+    <a class="btn" href="../level-06/index.html">&larr; Level 6: Rules-Based Stock Selection</a>
+    <a class="btn" href="../index.html">Course Home</a>
+    <a class="btn primary" href="lesson-01-why-equal-weighting-fails-when-volatility-differs-across-stocks.html">Lesson 01: Why Equal Weighting Fails When Volatility Differs Across Stocks &rarr;</a>
+  </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

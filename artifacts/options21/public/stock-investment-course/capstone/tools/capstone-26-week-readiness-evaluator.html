@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capstone 26-Week Live-Sim Audit &amp; Rubric Self-Evaluator | Capstone | Stock Investment Course</title>
+<meta name="description" content="Capstone interactive readiness evaluator across six dimensions with radar and bar charts, Readiness Band and gap actions.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+<style>
+.re-grid { display:grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap:20px; align-items:start; }
+@media (max-width: 980px) { .re-grid { grid-template-columns: minmax(0, 1fr); } }
+.re-dim { border:1px solid var(--border); border-radius:12px; padding:14px 16px; margin-bottom:14px; background:var(--panel, #161b27); }
+.re-dim-head { display:flex; justify-content:space-between; gap:10px; align-items:baseline; flex-wrap:wrap; }
+.re-dim-head h3 { margin:0; font-size:18px; }
+.re-dim-score { font-family:var(--mono); color:var(--gold-bright, #fbbf24); font-weight:600; white-space:nowrap; }
+.re-dim p.re-desc { color:var(--muted); font-size:13.5px; margin:4px 0 8px; }
+.re-item { display:grid; grid-template-columns: minmax(0,1fr) 170px; gap:12px; align-items:center; padding:6px 0; border-top:1px dashed var(--border); }
+@media (max-width: 600px) { .re-item { grid-template-columns: minmax(0,1fr); } }
+.re-item label { font-size:14px; line-height:1.35; }
+.re-item select { width:100%; }
+.re-sticky { position:sticky; top:14px; }
+.re-band { display:inline-block; padding:4px 12px; border-radius:999px; font-weight:700; font-family:var(--mono); font-size:14px; border:1px solid var(--border); }
+.re-bar-track { height:10px; background:#1c2235; border-radius:6px; overflow:hidden; margin-top:6px; }
+.re-bar-fill { height:100%; width:0; background:linear-gradient(90deg,#22d3ee,#fbbf24); transition:width .25s; }
+#radar svg, #bars svg { width:100%; height:auto; display:block; }
+.re-gap { border-left:3px solid var(--gold, #f59e0b); padding:8px 12px; margin:8px 0; background:rgba(245,158,11,.06); border-radius:0 8px 8px 0; font-size:14px; }
+.re-gap strong { color:var(--gold-bright, #fbbf24); }
+.re-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+@media print {
+  body { background:#fff !important; color:#111 !important; }
+  header.top, footer.site-foot, .re-actions, .preset-row, .crumbs, nav.pager { display:none !important; }
+  .re-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
+  .re-dim, .panel { break-inside: avoid; }
+}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../../index.html">Course home</a><a href="../../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">Stock Investment Course</a> &rsaquo; <a href="../index.html">Capstone: Capstone and Assessment</a> &rsaquo; Capstone 26-Week Live-Sim Audit &amp; Rubric Self-Evaluator</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="kicker" style="margin:0">Capstone Interactive Tool C.1</span>
+    <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+  </div>
+  <h1>Capstone 26-Week Live-Sim Audit &amp; <em>Rubric Self-Evaluator</em></h1>
+  <p class="lede">Rate your 26-week live-sim evidence across six dimensions: Research Rigor, Rules Adherence, Risk &amp; Stop Discipline, Cost &amp; Tax Hygiene, Drawdown Behaviour, and Documentation &amp; Audit Trail. The evaluator shows a readiness radar and bar chart, a Readiness Band and concrete gap actions you can export or print. Educational self-assessment only: general information, not personal advice.</p>
+
+  <div class="callout info" data-education-note="true"><strong>General education disclaimer:</strong> this tool scores your own self-ratings of a simulated (paper) portfolio exercise. It does not grade your submission, predict returns, or recommend buying, selling or holding any security. It is not personal financial, tax or legal advice.</div>
+  <div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight. Backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+
+  <div class="preset-row">
+    <button type="button" class="preset-btn" data-preset="early">Preset: Early run (week 4)</button>
+    <button type="button" class="preset-btn" data-preset="mid">Preset: Mid-run review (week 13)</button>
+    <button type="button" class="preset-btn" data-preset="strong">Preset: Strong evidence (week 26)</button>
+    <button type="button" class="preset-btn" id="re-reset">Clear all</button>
+  </div>
+  <p style="color:var(--dim);font-size:13px">Presets are illustrative starting points only. Replace them with your own honest ratings: 0 = not done, 1 = partial, 2 = mostly, 3 = fully met.</p>
+
+  <div class="re-grid">
+    <div id="re-form"></div>
+    <div class="re-sticky">
+      <div class="panel">
+        <h3 style="margin-top:0">Readiness result</h3>
+        <div class="stats">
+          <div class="stat"><b id="re-total">-</b><span>Overall readiness</span></div>
+          <div class="stat"><b><span class="re-band" id="re-band">-</span></b><span>Readiness Band</span></div>
+        </div>
+        <div class="re-bar-track"><div class="re-bar-fill" id="re-fill"></div></div>
+        <p id="re-band-note" style="font-size:14px;margin-top:10px"></p>
+        <p style="font-size:14px"><strong>Dimensions below 70%:</strong> <span id="re-weak">-</span></p>
+        <div id="radar" style="margin-top:10px"></div>
+        <div id="bars" style="margin-top:12px"></div>
+      </div>
+      <div class="panel" style="margin-top:16px">
+        <h3 style="margin-top:0">Priority gap actions</h3>
+        <div id="re-gaps"></div>
+        <div class="re-actions">
+          <button type="button" class="btn" id="re-download">Export summary (.txt) &darr;</button>
+          <button type="button" class="btn" id="re-print">Print / save as PDF</button>
+        </div>
+        <pre id="re-summary" style="display:none"></pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>How the score is calculated</h2>
+  <div class="formula-box">Dimension score (%) = sum of its 4 item ratings &divide; 12 &times; 100<br>Overall readiness (%) = average of the six dimension scores</div>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Readiness Band</th><th>Overall readiness</th><th>What it means</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Defence Ready</strong></td><td>85% and above</td><td>Strong process, evidence and disclosure; rehearse the defence.</td></tr>
+      <tr><td><strong>Nearly Ready</strong></td><td>70% to 84%</td><td>Most evidence in place; close the listed gaps before submission.</td></tr>
+      <tr><td><strong>Developing</strong></td><td>50% to 69%</td><td>Several requirements incomplete; work from the lowest dimension.</td></tr>
+      <tr><td><strong>Not Yet Ready</strong></td><td>Below 50%</td><td>Evidence base not yet sufficient; start with the charter and weekly log.</td></tr>
+    </tbody>
+  </table></div>
+  <p style="color:var(--dim);font-size:13px">The self-evaluator supports preparation; the formal grade comes from the 100-point capstone rubric in the <a href="../assessment/index.html">capstone assessment</a>.</p>
+
+  <nav class="pager" aria-label="Tool navigation">
+    <a class="btn" href="../index.html">&larr; Capstone Hub</a>
+    <a class="btn" href="../templates/capstone-26-week-execution-log.csv" download>Execution log (.csv) &darr;</a>
+    <a class="btn primary" href="../assessment/index.html">Capstone Assessment &rarr;</a>
+  </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  var DIMS = [
+    { key: "research", name: "Research Rigor", short: "Research", desc: "Point-in-time inputs and documented analysis behind each decision.",
+      items: [
+        ["IQS computed point-in-time from SEC EDGAR filings lodged on or before each Friday snapshot", "Record the filing date beside every IQS value and re-check any score that used a later filing."],
+        ["Weekly RRG v16 readings use completed Friday closes only", "Recompute RRG readings from completed weekly bars and note any week where an incomplete bar was used."],
+        ["At least 10 Investment Cards completed before each new buy, all 10 standard fields", "Complete missing cards from the point-in-time records available at the time, and label any reconstruction clearly."],
+        ["Universe membership and known hindsight / survivorship biases documented", "Write down the universe rules and the hindsight or survivorship biases in the charter or attribution report."]
+      ] },
+    { key: "rules", name: "Rules Adherence", short: "Rules", desc: "Following the charter: gates, ranking, rebalance order and sizing.",
+      items: [
+        ["Charter signed and dated before week 1, with any rule changes written before they applied", "Date the charter, list any later changes with their dates, and state which weeks they affected."],
+        ["Gates and ranking applied as written (IQS gate, RRG entry gate, rank_score = 0.65 IQS + 0.35 RRG)", "Re-run the gates for each Friday and compare with the holdings actually chosen."],
+        ["Rebalance sequence followed: Lagging and stop exits, trims above 22%, slot fills, top-ups", "Check each week's order against the sequence and log any departure as an exception."],
+        ["Sizing used inverse 20-day volatility with the 18% cap; capped excess left in cash", "Recompute target weights with target_w = min(18%, inverse-vol weight x n_active / 8) and compare."]
+      ] },
+    { key: "risk", name: "Risk & Stop Discipline", short: "Risk/Stops", desc: "Stops, trims, concentration and market-gate caps.",
+      items: [
+        ["Initial stop set at entry minus 4.5 x ATR(14) for every new position", "List each new buy with its entry price, ATR(14) and initial stop level."],
+        ["Trailing stop ratcheted from the peak close and never lowered", "Check the stop history of each holding; the trailing stop can only move up."],
+        ["Stops checked at the daily close and executed at the next day's open, logged with dates", "Add the trigger date, next-open fill and slippage for each stop event."],
+        ["Concentration kept within the 18% cap and market-gate equity caps applied when used", "Tabulate the largest weight each week against the 18% cap and the equity cap if a gate applied."]
+      ] },
+    { key: "cost", name: "Cost & Tax Hygiene", short: "Cost/Tax", desc: "Trading costs, currency and Australian record-keeping awareness.",
+      items: [
+        ["Every order records its cost at the declared assumption (baseline 5 bps per side)", "Add the cost to each order ticket and total the costs in the attribution report."],
+        ["Result stress-tested at higher costs (reference: T1 +91.90% at 50 bps per side)", "Recompute your result at 25 and 50 bps per side and report the difference."],
+        ["Currency basis (USD or AUD) stated, with FX conversion costs recorded if in AUD", "State the currency basis in the charter and show both USD and AUD results if relevant."],
+        ["Australian tax records kept: trade dates, parcels, AUD cost bases, FX rates, dividends, W-8BEN status", "Build a parcel register with AUD cost bases and FX sources (general education only, not tax advice)."]
+      ] },
+    { key: "dd", name: "Drawdown Behaviour", short: "Drawdown", desc: "How the portfolio and the learner behaved through losses.",
+      items: [
+        ["Drawdown episodes recorded with peak and trough dates, depth and recovery", "Build a drawdown table from weekly portfolio values with peak, trough, depth and recovery dates."],
+        ["Rules followed through drawdowns without discretionary overrides", "List any override made during a drawdown and explain it as an exception."],
+        ["Drawdown compared with SPY, QQQ and the ASX 200 over the same dates", "Add benchmark drawdowns over the same dates to the risk audit."],
+        ["Recovery and lessons reviewed at the week-13 and week-26 reviews", "Write a short review note on what the rules did during the worst drawdown."]
+      ] },
+    { key: "docs", name: "Documentation & Audit Trail", short: "Docs/Audit", desc: "Complete, reconciled and unaltered records.",
+      items: [
+        ["All 26 weekly log rows completed with holdings, weights, cash and benchmark values", "Fill any missing weekly rows and mark missed weeks as exceptions rather than leaving them blank."],
+        ["Monday order tickets kept for every order with the rule that triggered it", "Attach an order ticket to every order, naming the triggering rule."],
+        ["Exceptions logged with date and reason; earlier entries never rewritten", "Create an exception log and note any entry that was changed after the fact."],
+        ["Ledger reconciled to the attribution report, with benchmarks on the same dates", "Reconcile cash plus holdings to portfolio value each week and explain any difference."]
+      ] }
+  ];
+  var LEVELS = [["0", "Not done (0)"], ["1", "Partial (1)"], ["2", "Mostly (2)"], ["3", "Fully met (3)"]];
+  var BANDS = [
+    [85, "Defence Ready", "#22c55e", "Your records show strong process, evidence and disclosure. Rehearse the defence and check the few remaining gaps below."],
+    [70, "Nearly Ready", "#fbbf24", "Most of the capstone evidence is in place. Close the gaps below before the submission and oral defence."],
+    [50, "Developing", "#fb923c", "Several capstone requirements are incomplete. Work through the gap actions below, starting with the lowest dimension."],
+    [0, "Not Yet Ready", "#f87171", "The evidence base is not yet sufficient for submission. Start with the charter and the weekly log, then rebuild the audit trail."]
+  ];
+  var PRESETS = {
+    early: [1, 0, 0, 1, 2, 1, 1, 1, 1, 0, 0, 1, 1, 0, 1, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+    mid: [2, 2, 1, 2, 3, 2, 2, 2, 2, 2, 1, 2, 2, 1, 2, 1, 2, 1, 1, 2, 2, 2, 1, 2],
+    strong: [3, 3, 3, 2, 3, 3, 2, 3, 3, 3, 3, 2, 3, 2, 3, 2, 3, 2, 3, 2, 3, 3, 2, 3]
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  var state = [];
+
+  function buildForm() {
+    var h = "";
+    DIMS.forEach(function (d, di) {
+      h += '<section class="re-dim" data-dim="' + d.key + '"><div class="re-dim-head"><h3>' + (di + 1) + ". " + esc(d.name) +
+        '</h3><span class="re-dim-score" id="ds-' + di + '">0 / 12</span></div><p class="re-desc">' + esc(d.desc) + "</p>";
+      d.items.forEach(function (it, ii) {
+        var id = "q-" + di + "-" + ii;
+        var opts = LEVELS.map(function (l) { return '<option value="' + l[0] + '">' + l[1] + "</option>"; }).join("");
+        h += '<div class="re-item"><label for="' + id + '">' + esc(it[0]) + '</label><select class="calc-in re-sel" id="' + id +
+          '" data-di="' + di + '" data-ii="' + ii + '">' + opts + "</select></div>";
+      });
+      h += "</section>";
+    });
+    $("re-form").innerHTML = h;
+    var sels = document.querySelectorAll(".re-sel");
+    for (var k = 0; k < sels.length; k++) { sels[k].addEventListener("change", compute); }
+  }
+
+  function readState() {
+    state = DIMS.map(function () { return []; });
+    var sels = document.querySelectorAll(".re-sel");
+    for (var k = 0; k < sels.length; k++) {
+      var s = sels[k];
+      state[+s.getAttribute("data-di")][+s.getAttribute("data-ii")] = parseInt(s.value, 10) || 0;
+    }
+  }
+
+  function scores() {
+    return state.map(function (arr) { return arr.reduce(function (a, b) { return a + b; }, 0) / 12 * 100; });
+  }
+
+  function polar(cx, cy, r, i, n) {
+    var a = -Math.PI / 2 + i * 2 * Math.PI / n;
+    return [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  }
+
+  function drawRadar(sc) {
+    var W = 560, Hh = 440, cx = 280, cy = 222, R = 140, n = 6;
+    var s = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Readiness radar across six capstone dimensions" xmlns="http://www.w3.org/2000/svg">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + Hh + '" fill="#0d0f14" rx="12"/>';
+    [25, 50, 75, 100].forEach(function (lv) {
+      var pts = [];
+      for (var i = 0; i < n; i++) { var p = polar(cx, cy, R * lv / 100, i, n); pts.push(p[0].toFixed(1) + "," + p[1].toFixed(1)); }
+      s += '<polygon points="' + pts.join(" ") + '" fill="none" stroke="#2a3045" stroke-width="1"/>';
+      s += '<text x="' + (cx + 6) + '" y="' + (cy - R * lv / 100 + 13).toFixed(1) + '" fill="#5d6678" font-size="10" font-family="JetBrains Mono, monospace">' + lv + "</text>";
+    });
+    for (var i = 0; i < n; i++) {
+      var e = polar(cx, cy, R, i, n);
+      s += '<line x1="' + cx + '" y1="' + cy + '" x2="' + e[0].toFixed(1) + '" y2="' + e[1].toFixed(1) + '" stroke="#2a3045" stroke-width="1"/>';
+    }
+    var dp = [];
+    for (i = 0; i < n; i++) { var q = polar(cx, cy, R * Math.max(sc[i], 0) / 100, i, n); dp.push(q[0].toFixed(1) + "," + q[1].toFixed(1)); }
+    s += '<polygon points="' + dp.join(" ") + '" fill="rgba(34,211,238,0.22)" stroke="#22d3ee" stroke-width="2.5"/>';
+    for (i = 0; i < n; i++) {
+      var q2 = polar(cx, cy, R * sc[i] / 100, i, n);
+      s += '<circle cx="' + q2[0].toFixed(1) + '" cy="' + q2[1].toFixed(1) + '" r="4" fill="#fbbf24"/>';
+    }
+    for (i = 0; i < n; i++) {
+      var lp = polar(cx, cy, R + 26, i, n);
+      var anchor = "middle";
+      if (lp[0] > cx + 12) { anchor = "start"; } else if (lp[0] < cx - 12) { anchor = "end"; }
+      var dy = lp[1] < cy - 10 ? -4 : (lp[1] > cy + 10 ? 12 : 4);
+      s += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + dy).toFixed(1) + '" text-anchor="' + anchor + '" fill="#f0f2f8" font-size="14" font-family="DM Sans, sans-serif" font-weight="600">' + esc(DIMS[i].short) + "</text>";
+      s += '<text x="' + lp[0].toFixed(1) + '" y="' + (lp[1] + dy + 16).toFixed(1) + '" text-anchor="' + anchor + '" fill="#22d3ee" font-size="12" font-family="JetBrains Mono, monospace">' + Math.round(sc[i]) + "%</text>";
+    }
+    s += "</svg>";
+    $("radar").innerHTML = s;
+  }
+
+  function drawBars(sc) {
+    var W = 560, rowH = 46, top = 34, Hh = top + rowH * 6 + 30, x0 = 196, x1 = 486, bw = x1 - x0;
+    var s = '<svg viewBox="0 0 ' + W + " " + Hh + '" role="img" aria-label="Readiness bar chart by dimension" xmlns="http://www.w3.org/2000/svg">';
+    s += '<rect x="0" y="0" width="' + W + '" height="' + Hh + '" fill="#0d0f14" rx="12"/>';
+    [0, 25, 50, 75, 100].forEach(function (lv) {
+      var x = x0 + bw * lv / 100;
+      s += '<line x1="' + x.toFixed(1) + '" y1="' + (top - 8) + '" x2="' + x.toFixed(1) + '" y2="' + (top + rowH * 6 - 10) + '" stroke="#2a3045" stroke-width="1"/>';
+      s += '<text x="' + x.toFixed(1) + '" y="' + (top + rowH * 6 + 8) + '" text-anchor="middle" fill="#8a94a8" font-size="11" font-family="JetBrains Mono, monospace">' + lv + "%</text>";
+    });
+    var xb = x0 + bw * 0.70;
+    s += '<line x1="' + xb.toFixed(1) + '" y1="' + (top - 8) + '" x2="' + xb.toFixed(1) + '" y2="' + (top + rowH * 6 - 10) + '" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="4 4"/>';
+    s += '<text x="' + xb.toFixed(1) + '" y="' + (top - 14) + '" text-anchor="middle" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace">70% band</text>';
+    sc.forEach(function (v, i) {
+      var y = top + i * rowH;
+      var nm = DIMS[i].name, parts = nm.indexOf(" & ") >= 0 ? [nm.split(" & ")[0] + " &", nm.split(" & ")[1]] : [nm];
+      parts.forEach(function (ln, k) {
+        var yy = parts.length === 1 ? y + 16 : y + 9 + k * 15;
+        s += '<text x="' + (x0 - 12) + '" y="' + yy + '" text-anchor="end" fill="#f0f2f8" font-size="13" font-family="DM Sans, sans-serif">' + esc(ln) + "</text>";
+      });
+      s += '<rect x="' + x0 + '" y="' + (y + 3) + '" width="' + bw + '" height="18" rx="4" fill="#1c2235"/>';
+      var col = v >= 85 ? "#22c55e" : (v >= 70 ? "#fbbf24" : (v >= 50 ? "#fb923c" : "#f87171"));
+      if (v > 0) { s += '<rect x="' + x0 + '" y="' + (y + 3) + '" width="' + (bw * v / 100).toFixed(1) + '" height="18" rx="4" fill="' + col + '"/>'; }
+      s += '<text x="' + (x1 + 12) + '" y="' + (y + 17) + '" fill="#bcc5d6" font-size="12" font-family="JetBrains Mono, monospace">' + Math.round(v) + "%</text>";
+    });
+    s += "</svg>";
+    $("bars").innerHTML = s;
+  }
+
+  function compute() {
+    readState();
+    var sc = scores();
+    var total = sc.reduce(function (a, b) { return a + b; }, 0) / 6;
+    DIMS.forEach(function (d, i) {
+      var pts = state[i].reduce(function (a, b) { return a + b; }, 0);
+      $("ds-" + i).textContent = pts + " / 12";
+    });
+    var band = BANDS[BANDS.length - 1];
+    for (var b = 0; b < BANDS.length; b++) { if (total >= BANDS[b][0]) { band = BANDS[b]; break; } }
+    var lowest = Math.min.apply(null, sc);
+    var weak = [];
+    sc.forEach(function (v, i) { if (v < 70) { weak.push(DIMS[i].name); } });
+    var note = band[3];
+    if (total >= 70 && lowest < 50) { note += " Note: at least one dimension is below 50%, so strengthen it before the defence even though the overall band is higher."; }
+    $("re-total").textContent = Math.round(total) + "%";
+    $("re-band").textContent = band[1];
+    $("re-band").style.color = band[2];
+    $("re-band").style.borderColor = band[2];
+    $("re-band-note").textContent = note;
+    $("re-weak").textContent = weak.length ? weak.join(", ") : "None below 70%";
+    $("re-fill").style.width = total.toFixed(1) + "%";
+    drawRadar(sc);
+    drawBars(sc);
+
+    var gaps = [];
+    DIMS.forEach(function (d, di) {
+      d.items.forEach(function (it, ii) {
+        if (state[di][ii] < 3) { gaps.push({ di: di, lvl: state[di][ii], text: it[0], action: it[1] }); }
+      });
+    });
+    gaps.sort(function (a, b) { return a.lvl - b.lvl || sc[a.di] - sc[b.di]; });
+    var gh = "";
+    if (!gaps.length) {
+      gh = '<p class="re-gap"><strong>No gaps:</strong> every item is marked fully met. Keep the evidence organised for the submission pack and rehearse the oral defence.</p>';
+    } else {
+      gaps.slice(0, 6).forEach(function (g) {
+        gh += '<div class="re-gap"><strong>' + esc(DIMS[g.di].name) + "</strong> &middot; " + LEVELS[g.lvl][1] + "<br>" + esc(g.text) + "<br><em>Action:</em> " + esc(g.action) + "</div>";
+      });
+      if (gaps.length > 6) { gh += '<p style="color:var(--muted);font-size:13px">' + (gaps.length - 6) + " further item(s) are not fully met; review each dimension above.</p>"; }
+    }
+    $("re-gaps").innerHTML = gh;
+    $("re-summary").textContent = summaryText(sc, total, band, gaps);
+  }
+
+  function summaryText(sc, total, band, gaps) {
+    var lines = ["Capstone 26-Week Live-Sim Readiness Summary", "Overall readiness: " + Math.round(total) + "% - " + band[1], ""];
+    sc.forEach(function (v, i) { lines.push(DIMS[i].name + ": " + Math.round(v) + "%"); });
+    lines.push("", "Priority gap actions:");
+    if (!gaps.length) { lines.push("- None; every item fully met."); }
+    gaps.slice(0, 6).forEach(function (g) { lines.push("- " + DIMS[g.di].name + ": " + g.action); });
+    lines.push("", "Self-assessment for general education only. Options21 (Ivanhoe International Pty Ltd, AFSL 247412). Not personal advice.");
+    return lines.join("\n");
+  }
+
+  function setPreset(name) {
+    var vals = PRESETS[name];
+    var k = 0;
+    DIMS.forEach(function (d, di) {
+      d.items.forEach(function (it, ii) { $("q-" + di + "-" + ii).value = String(vals[k++]); });
+    });
+    compute();
+  }
+
+  function download() {
+    var blob = new Blob([$("re-summary").textContent], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "capstone-readiness-summary.txt";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    buildForm();
+    setPreset("mid");
+    document.querySelectorAll("[data-preset]").forEach(function (b) {
+      b.addEventListener("click", function () { setPreset(b.getAttribute("data-preset")); });
+    });
+    $("re-reset").addEventListener("click", function () {
+      document.querySelectorAll(".re-sel").forEach(function (s) { s.value = "0"; });
+      compute();
+    });
+    $("re-download").addEventListener("click", download);
+    $("re-print").addEventListener("click", function () { window.print(); });
+  });
+})();
+</script>
+</body>
+</html>

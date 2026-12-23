@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 05: Operational Resilience: Broker Selection, FX Conversion, Reconciliations and Record-Keeping | Level 10 | Stock Investment Course</title>
+<meta name="description" content="Professional results depend on operations as well as investment decisions. This lesson covers broker selection and custody, US T+1 versus ASX T+2 settlement, FX conversion and currency hedging for Australian investors holding US shares, reconciliations and record-keeping for tax and compliance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 10: Professional Portfolio Management and Market Structure</a> &rsaquo; Lesson 05</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 10 &middot; Lesson 05 of 6 &middot; 130 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Operational Resilience: Broker Selection, FX Conversion, Reconciliations and Record-Keeping</h1>
+    <p class="lede">Professional results depend on operations as well as investment decisions. This lesson covers broker selection and custody, US T+1 versus ASX T+2 settlement, FX conversion and currency hedging for Australian investors holding US shares, reconciliations and record-keeping for tax and compliance.</p>
+    <section class="audio-box" aria-label="Lesson 05 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 05 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-05.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Five: Operational Resilience. Broker selection, FX conversion, reconciliations and record-keeping. Good investment decisions can be undone by poor operations. Start with the broker: check licensing and regulation, custody arrangements, how client assets are held, fees and FX spreads, market access, order types, and statements and reporting. Settlement is when cash and shares are exchanged. United States equities settle one business day after the trade date, called T plus one, since the twenty-eighth of May twenty twenty-four. Australian Securities Exchange equities still settle two business days after the trade date, T plus two, in December twenty twenty-six. Australian investors holding United States shares also carry currency risk. The Australian dollar return depends on both the United States dollar return and the change in the exchange rate. As an illustrative example, a ten percent United States dollar gain becomes about plus nineteen point five seven percent in Australian dollars if the Australian dollar weakens by eight percent against the United States dollar, but only about plus one point eight five percent if the Australian dollar strengthens by eight percent. Hedging can reduce currency swings, but it adds hedge costs and interest-rate carry, and needs rolling contracts. Whether to hedge is a personal decision. Reconcile regularly: match broker statements, contract notes, cash, holdings and FX conversions against your own records, and investigate differences promptly. Keep records of trades, costs, FX rates, dividends and corporate actions for tax and compliance. All backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>List the operational checks for choosing a broker and custody arrangement.</li>
+      <li>Explain settlement cycles: US equities T+1 and ASX equities T+2 (still in force in December 2026).</li>
+      <li>Calculate unhedged AUD returns from USD returns and AUD/USD moves, and describe currency hedging trade-offs.</li>
+      <li>Set up reconciliation and record-keeping routines.</li>
+      </ul>
+    </section>
+    
+<h2>1. Broker selection and custody</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Check</th><th>Questions to ask</th></tr></thead>
+<tbody>
+<tr><td><strong>Licensing and regulation</strong></td><td>Is the broker licensed in Australia (AFSL) or regulated in its home market? What protections apply?</td></tr>
+<tr><td><strong>Custody</strong></td><td>Are shares held in your name, under a custodial model or as CHESS-sponsored holdings for ASX shares? What happens if the broker fails?</td></tr>
+<tr><td><strong>Costs</strong></td><td>Brokerage, FX conversion spread, custody or inactivity fees, and market data fees.</td></tr>
+<tr><td><strong>Market access and order types</strong></td><td>US and ASX access, limit and stop orders, fractional shares, extended hours.</td></tr>
+<tr><td><strong>Reporting</strong></td><td>Contract notes, statements, tax reports, dividend and corporate-action notices, downloadable records.</td></tr>
+<tr><td><strong>Resilience</strong></td><td>Platform outages, support, business continuity and account security (two-factor authentication).</td></tr>
+</tbody></table></div>
+
+<h2>2. Settlement: US T+1 vs ASX T+2</h2>
+<figure class="diagram">
+  <img src="diagrams/l10-settlement-execution-flow.png" alt="Figure 10.4: Settlement and institutional execution flow: US T+1 versus ASX T+2, from decision to reconciliation." loading="lazy">
+  <figcaption>
+    <span>Figure 10.4: Settlement and institutional execution flow: US T+1 versus ASX T+2, from decision to reconciliation.</span>
+    <span><a href="diagrams/l10-settlement-execution-flow.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l10-settlement-execution-flow.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+<p>Settlement is the exchange of cash and shares after a trade. US equities moved to <strong>T+1</strong> (one business day after trade date) on 28 May 2024. ASX equities still settle <strong>T+2</strong> (two business days after trade date) as at December 2026. Settlement timing affects when sale proceeds are available, when FX conversions must be arranged, and how quickly records can be reconciled. Public holidays in either country can lengthen the calendar time.</p>
+
+<h2>3. FX conversion and currency hedging for Australian investors</h2>
+<figure class="diagram">
+  <img src="diagrams/l10-audusd-currency-impact.png" alt="Figure 10.3: AUD/USD currency impact on US share returns for Australian investors (illustrative example only): unhedged versus hedged outcomes." loading="lazy">
+  <figcaption>
+    <span>Figure 10.3: AUD/USD currency impact on US share returns for Australian investors (illustrative example only): unhedged versus hedged outcomes.</span>
+    <span><a href="diagrams/l10-audusd-currency-impact.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l10-audusd-currency-impact.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+<div class="formula-box">(1 + AUD return) = (1 + USD return) &divide; (AUD per USD at end &divide; AUD per USD at start)<br>
+AUD per USD = 1 &divide; AUDUSD</div>
+<div class="table-wrap"><table>
+<thead><tr><th>Illustrative case</th><th>USD return</th><th>AUD per USD change</th><th>Unhedged AUD return</th></tr></thead>
+<tbody>
+<tr><td>AUD weakens 8%</td><td>+10.00%</td><td>&times; 0.92</td><td>+19.57%</td></tr>
+<tr><td>AUD unchanged</td><td>+10.00%</td><td>&times; 1.00</td><td>+10.00%</td></tr>
+<tr><td>AUD strengthens 8%</td><td>+10.00%</td><td>&times; 1.08</td><td>+1.85%</td></tr>
+</tbody></table></div>
+<p style="color:var(--dim);font-size:13px">Illustrative example only, not historical data.</p>
+<p>An unhedged Australian investor in US shares gains when the Australian dollar falls and loses when it rises, relative to the USD return. A currency hedge (for example rolling forward contracts) removes most of the currency movement but adds hedge costs and the interest-rate differential between the two currencies, and introduces its own operational work. Currency movements can also diversify or amplify portfolio risk. Whether to hedge, and how much, depends on personal circumstances; this lesson is general information only.</p>
+<p>FX conversion costs matter too: each conversion between AUD and USD carries a spread. Converting often, or in small amounts, can add up.</p>
+
+<h2>4. Reconciliations and record-keeping</h2>
+<ul>
+  <li><strong>Daily or weekly:</strong> match executed trades and contract notes with your order log; check fills against expected prices.</li>
+  <li><strong>Monthly:</strong> reconcile broker holdings, cash balances and FX conversions with your own records; investigate any difference.</li>
+  <li><strong>Quarterly:</strong> reconcile performance figures used in attribution with statements, including dividends and corporate actions.</li>
+  <li><strong>Records to keep:</strong> trade dates, prices, quantities, costs, FX rates on trade and settlement dates, dividends, corporate actions and statements. Australian tax record-keeping generally requires records to be kept for five years; check current ATO guidance.</li>
+</ul>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Backtests on it are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+
+    <div class="callout"><strong>Practise:</strong> explore attribution, FX and benchmark comparisons in the <a href="tools/portfolio-attribution-and-benchmark-analyser.html">Portfolio Benchmark &amp; Return Attribution Analyser</a> and record your findings in the <a href="templates/level-10-quarterly-attribution-report.md" download>quarterly attribution report</a>.</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-04-performance-attribution-stock-selection-subsector-allocation-and-cash-timing.html">&larr; Lesson 04</a>
+      <a class="btn" href="index.html">Level 10 Hub</a>
+      <a class="btn primary" href="lesson-06-governance-and-ongoing-review-when-to-keep-pause-or-retire-a-strategy.html">Lesson 06: Governance and Ongoing Review: When to Keep, Pause or Retire a Strategy &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

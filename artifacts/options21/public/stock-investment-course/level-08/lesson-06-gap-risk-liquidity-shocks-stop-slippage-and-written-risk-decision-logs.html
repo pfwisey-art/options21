@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 06: Gap Risk, Liquidity Shocks, Stop Slippage and Written Risk Decision Logs | Level 8 | Stock Investment Course</title>
+<meta name="description" content="A close-triggered stop is filled at the next open, which can be far below the stop after an overnight gap or liquidity shock. This lesson measures real gaps in the universe, explains slippage, and builds the written risk decision log and drawdown protocol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 8: Risk Management, Exits and Drawdown Control</a> &rsaquo; Lesson 06</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 8 &middot; Lesson 06 of 6 &middot; 150 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Gap Risk, Liquidity Shocks, Stop Slippage and Written Risk Decision Logs</h1>
+    <p class="lede">A close-triggered stop is filled at the next open, which can be far below the stop after an overnight gap or liquidity shock. This lesson measures real gaps in the universe, explains slippage, and builds the written risk decision log and drawdown protocol.</p>
+    <section class="audio-box" aria-label="Lesson 06 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 06 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Six: gap risk, liquidity shocks, stop slippage and written risk decision logs. The house stop is checked at the daily close and filled at the next open. Between the close and the next open, news can move a stock sharply. On stored bars, Synopsys closed at six hundred and four thirty-seven on the ninth of September twenty twenty-five and opened at four hundred and twenty-seven eighty the next day, a fall of about twenty-nine percent, roughly thirteen ATRs. Meta opened about twenty-four and a half percent lower on the twenty-seventh of October twenty twenty-two. In these cases a stop cannot fill anywhere near its level. The stop limits losses in ordinary conditions, but it does not cap them. Position sizing, the eighteen percent cap, diversification and the cash buffer therefore remain essential. Finally, write everything down. The risk decision log records each stop ratchet, trigger, fill, slippage, R R G exit and gate change, and the drawdown protocol sets out in advance what is reviewed at each drawdown level. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Explain overnight gap-through-stop risk and why a stop does not guarantee an exit price.</li>
+      <li>Measure historical gaps against ATR(14) for house names.</li>
+      <li>Estimate stop slippage and its effect on position and portfolio loss.</li>
+      <li>Complete a written risk decision log and drawdown protocol.</li>
+      </ul>
+    </section>
+    
+<h2>Why stops can fail to fill at the stop level</h2>
+<p>The house stop is a <em>close-triggered, next-open-filled</em> rule. It is not a resting stop order sitting in the market. Even a resting stop order, however, becomes a market order once triggered, and it can only be filled at prices that exist. If a stock closes at one price and opens much lower the next morning, after earnings, guidance, regulatory news or a market-wide shock, the sale happens at the opening price, which may be far below the stop.</p>
+
+<h2>Real gaps in the stored bars</h2>
+<p>For illustration, the table places a hypothetical stop 4.5 &times; ATR(14) below the prior close and compares it with the next open.</p>
+<div class="table-wrap"><table><thead><tr><th>Ticker</th><th>Gap date</th><th>Prior close</th><th>ATR(14) prior day</th><th>Stop 4.5 x ATR below prior close</th><th>Open</th><th>Gap</th><th>Gap in ATRs</th><th>Close</th><th>Opened below that stop?</th></tr></thead><tbody><tr><td><strong>SNPS</strong></td><td>2025-09-10</td><td>604.37</td><td>13.67</td><td>542.86</td><td>427.80</td><td>-29.22%</td><td>12.9 ATR</td><td>387.78</td><td>Yes</td></tr><tr><td><strong>META</strong></td><td>2022-10-27</td><td>128.49</td><td>6.52</td><td>99.13</td><td>96.98</td><td>-24.53%</td><td>4.8 ATR</td><td>96.94</td><td>Yes</td></tr><tr><td><strong>NOW</strong></td><td>2026-10-29</td><td>150.13</td><td>6.33</td><td>121.62</td><td>120.91</td><td>-19.46%</td><td>4.6 ATR</td><td>109.67</td><td>Yes</td></tr><tr><td><strong>LLY</strong></td><td>2025-08-07</td><td>739.17</td><td>21.18</td><td>643.86</td><td>669.14</td><td>-9.47%</td><td>3.3 ATR</td><td>634.68</td><td>No</td></tr></tbody></table></div>
+<p style="color:var(--muted);font-size:14px" data-data-note="stored-bars"><strong>Data note:</strong> ATR(14) values and stop paths in this lesson were computed from the stored daily bars for the house universe, using the house backtest convention: a simple 14-day mean of True Range on total-return adjusted OHLC. Where an entry date is chosen for teaching, it is hypothetical. These are worked mechanics on dated historical data, not a recommendation to buy, sell or hold any stock.</p>
+<p>SNPS on 10 September 2025 opened -29.22% below its prior close, about 12.9 times its ATR(14). A stop 542.86 would have been far above the open of 427.80. These events are uncommon but severe, and they cluster around company announcements.</p>
+<figure class="diagram">
+  <img src="diagrams/l8-atr-trailing-stop-ratchet.png" alt="Figure 8.2: The 4.5 x ATR(14) initial stop and ratcheting trailing stop on stored META bars (hypothetical entry at the 27 January 2025 open), with the SNPS 10 September 2025 overnight gap as a gap-through-stop illustration." loading="lazy">
+  <figcaption><span>Figure 8.2: The 4.5 x ATR(14) initial stop and ratcheting trailing stop on stored META bars (hypothetical entry at the 27 January 2025 open), with the SNPS 10 September 2025 overnight gap as a gap-through-stop illustration.</span><span><a href="diagrams/l8-atr-trailing-stop-ratchet.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l8-atr-trailing-stop-ratchet.png" download>Download PNG</a></span></figcaption>
+</figure>
+
+<h2>Slippage and liquidity shocks</h2>
+<p><strong>Stop slippage</strong> is the difference between the stop level and the actual fill. In the AVGO example in Lesson 3, the stop was 338.83 and the next-open fill was 333.54, slippage of 5.29 per share (about 1.6%). In the LLY example the close triggered at 634.68 after a gap-down open, and the next open filled at 648.68, above the trigger close but still below the 719.97 stop.</p>
+<p>Liquidity shocks, such as trading halts, very wide opening spreads or market-wide stress, can add further slippage. The house backtest assumes 5 bps per side, which does not capture extreme opening conditions.</p>
+
+<h2>Worked portfolio impact (illustrative)</h2>
+<p>A position sized at 12% of equity that falls 29% in a gap loses about 3.5% of account equity in one session, regardless of where its stop was. The 18% single-name cap limits how much any one gap can cost: at 18%, a 29% gap costs about 5.2% of equity. Position sizing and diversification are therefore part of gap-risk control, alongside the stop.</p>
+
+<h2>The five-layer hierarchy revisited</h2>
+<figure class="diagram">
+  <img src="diagrams/l8-risk-control-layers.png" alt="Figure 8.5: The five-layer risk-control hierarchy: daily ATR stop, weekly RRG Lagging exit, 18% cap / 22% trim, SBV market exposure cap and cash buffer." loading="lazy">
+  <figcaption><span>Figure 8.5: The five-layer risk-control hierarchy: daily ATR stop, weekly RRG Lagging exit, 18% cap / 22% trim, SBV market exposure cap and cash buffer.</span><span><a href="diagrams/l8-risk-control-layers.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l8-risk-control-layers.png" download>Download PNG</a></span></figcaption>
+</figure>
+<ol>
+  <li><strong>Daily 4.5 &times; ATR(14) stop</strong> &ndash; limits ordinary losses on each position.</li>
+  <li><strong>Weekly RRG Lagging exit</strong> &ndash; removes holdings that have lost relative strength.</li>
+  <li><strong>18% cap / 22% trim</strong> &ndash; limits single-name concentration and gap damage.</li>
+  <li><strong>SBV market cap</strong> &ndash; reduces total exposure when the market regime is Down (T2&ndash;T4).</li>
+  <li><strong>Cash buffer</strong> &ndash; empty slots, capped excess and gate trims remain in cash.</li>
+</ol>
+
+<h2>Written risk decision logs</h2>
+<p>A risk decision log records, for each holding and each day or week: the date, ticker, entry price, ATR(14), peak close, previous stop, new stop, daily close, trigger flag, fill price and slippage, RRG quadrant, SBV gate read, action and reason. The <a href="templates/level-08-risk-decision-log.csv" download>risk decision log (.csv)</a> provides the columns.</p>
+<p>The <a href="templates/level-08-drawdown-protocol-template.md" download>drawdown protocol (.md)</a> sets out in advance how the portfolio is reviewed at defined drawdown levels (for example &minus;10%, &minus;20% and &minus;30%), which rules are checked, and who signs off. Pre-committing to a review process helps prevent emotional changes to the rules during a decline.</p>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical simulation on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div>
+
+<h2>Key takeaways</h2>
+<ul class="takeaways">
+  <li>A close-triggered stop fills at the next open, which can gap below the stop.</li>
+  <li>SNPS opened &minus;29.22% lower on 10 September 2025, about 12.9 ATRs below the prior close.</li>
+  <li>Stops limit but do not cap losses; sizing, the 18% cap, diversification and cash remain essential.</li>
+  <li>Record slippage: fill price versus stop level.</li>
+  <li>Use the risk decision log and drawdown protocol to document every risk decision.</li>
+</ul>
+
+    <div class="callout"><strong>Practise:</strong> try these numbers in the <a href="tools/atr-trailing-stop-and-gate-planner.html">ATR Trailing Stop &amp; SBV Exposure Cap Planner</a> and record your results in the <a href="templates/level-08-risk-decision-log.csv" download>risk decision log</a>.</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-05-2022-bear-market-case-study-t1-32-63-max-dd-vs-t2-t3-t3b-t4-drawdown-trade-offs.html">&larr; Lesson 05</a>
+      <a class="btn" href="index.html">Level 8 Hub</a>
+      <a class="btn primary" href="assessment/index.html">Level 8 Assessment &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

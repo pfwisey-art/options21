@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 02: Order Types, Time in Force and Conditional Orders | Level 2 | Stock Investment Course</title>
+<meta name="description" content="Market, limit, stop, stop-limit, iceberg, hidden, at-the-opening, at-the-close, VWAP and TWAP orders; day, GTC, IOC and FOK time in force; and OCO, if-done and bracket orders.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 2: Market Structure and How Shares Trade</a> &rsaquo; Lesson 02</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 2 &middot; Lesson 02 of 7 &middot; 75 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Order Types, Time in Force and Conditional Orders</h1>
+    <p class="lede">Market, limit, stop, stop-limit, iceberg, hidden, at-the-opening, at-the-close, VWAP and TWAP orders; day, GTC, IOC and FOK time in force; and OCO, if-done and bracket orders.</p>
+    <section class="audio-box" aria-label="Lesson 02 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 02 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-02.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Two: Order types, time in force and conditional orders. Every order type trades price certainty against execution certainty. A market order executes immediately at the best available prices, but you do not control the price, and in a thin book it can slip. A limit order executes only at your limit price or better, but it may not fill at all. A stop order waits until a trigger price trades, then becomes a market order. A stop-limit order becomes a limit order instead. In a price gap, a stop market order can fill far from the stop, while a stop-limit order may not fill at all. Iceberg orders show only part of their size, and hidden orders show none, but hidden size usually loses time priority. At-the-opening and at-the-close orders take part in the auctions. V WAP and T WAP algorithms slice a large order across the session. Time in force tells the venue how long an order stays alive: day, good till cancelled, immediate or cancel, or fill or kill. Conditional orders link orders together. One-cancels-the-other, if-done and bracket orders can automate exits, but a setup error can leave unintended exposure. Check which order types your broker and venue actually support. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Explain how each main order type trades price certainty against execution certainty.</li>
+      <li>Choose an appropriate time-in-force instruction: day, GTC, IOC or FOK.</li>
+      <li>Describe conditional orders such as OCO, if-done and bracket orders.</li>
+      <li>Identify the risks of stop orders in price gaps and of setup errors in linked orders.</li>
+      </ul>
+    </section>
+    
+<h2>1. The core trade-off: price certainty versus execution certainty</h2>
+<p>An order is an instruction to a venue or broker. Every order type chooses between two things you cannot fully have at once: <strong>certainty about the price</strong> and <strong>certainty about being filled</strong>. Patient orders control price but risk not trading; aggressive orders control execution but accept whatever price is available.</p>
+<figure class="diagram">
+  <img src="diagrams/l2-order-types-matrix.png" alt="Figure 2.2: Order types, time in force and conditional orders - price certainty against execution certainty." loading="lazy">
+  <figcaption><span>Figure 2.2: Order types, time in force and conditional orders - price certainty against execution certainty.</span><span><a href="diagrams/l2-order-types-matrix.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l2-order-types-matrix.png" download>Download PNG</a></span></figcaption>
+</figure>
+<h2>2. Market and limit orders</h2>
+<p>A <strong>market order</strong> executes immediately against the best available opposing orders. It gives high execution certainty but no price protection: in a thin or fast market it can fill well away from the last traded price. Some brokers convert market orders into marketable limit orders with a price collar; check what yours does.</p>
+<p>A <strong>limit order</strong> sets the worst price you will accept: a buy limit fills only at the limit price or lower, and a sell limit only at the limit price or higher. It controls price but may not fill, or may fill only partly. A limit order priced through the spread (a buy limit at or above the best ask) is <strong>marketable</strong> and usually fills immediately, but never worse than the limit.</p>
+<div class="worked-example">
+  <h4>Worked example: market versus limit buy (illustrative)</h4>
+  <p>The book shows asks of 800 at 50.02, 1,900 at 50.03 and 1,400 at 50.04; the best bid is 49.98.</p>
+  <ul>
+    <li><strong>Market buy 1,500:</strong> 800 at 50.02 and 700 at 50.03. Average = (800 &times; 50.02 + 700 &times; 50.03) &divide; 1,500 = 75,037 &divide; 1,500 = <strong>A$50.0247</strong>. Fully filled, price not controlled.</li>
+    <li><strong>Limit buy 1,500 at 50.02:</strong> 800 fill at 50.02; 700 remain resting at 50.02 on the bid side, behind earlier orders at that price. Price controlled, fill not certain.</li>
+  </ul>
+</div>
+
+<h2>3. Stop and stop-limit orders</h2>
+<p>A <strong>stop order</strong> stays inactive until the share trades at or through the <strong>stop (trigger) price</strong>. A sell stop sits below the market and is often used to limit losses; a buy stop sits above the market. When triggered, a <strong>stop-market</strong> order becomes a market order, and a <strong>stop-limit</strong> order becomes a limit order at a second price you set.</p>
+<div class="worked-example">
+  <h4>Worked example: a gap through the stop (illustrative)</h4>
+  <p>You hold a share that closed at A$20.00. You set a sell stop at A$18.50. Overnight the company announces bad news and the share opens at A$16.00.</p>
+  <ul>
+    <li><strong>Stop-market:</strong> triggers at the open and sells at the best available bids, perhaps around A$16.00, well below A$18.50.</li>
+    <li><strong>Stop-limit with limit A$18.00:</strong> triggers, but no buyer will pay A$18.00, so it does not fill. You still hold the shares as the price falls.</li>
+  </ul>
+  <p>Neither order guarantees an exit price. Stops are risk tools, not insurance.</p>
+</div>
+
+<h2>4. Iceberg, hidden, auction and algorithmic orders</h2>
+<ul>
+  <li><strong>Iceberg orders</strong> display only part of the total size; as the displayed part fills, more is refreshed. <strong>Hidden orders</strong> display nothing. Both reduce the information shown to others, but undisplayed size usually ranks behind displayed orders at the same price.</li>
+  <li><strong>At-the-opening</strong> and <strong>at-the-close</strong> orders participate in the opening or closing auction and receive the single auction price (Lesson 3).</li>
+  <li><strong>VWAP</strong> (volume-weighted average price) and <strong>TWAP</strong> (time-weighted average price) algorithms slice a large order into smaller pieces across the session, aiming to track the day&rsquo;s average price rather than the best possible price. They are mainly institutional tools, though some brokers offer algorithmic orders.</li>
+</ul>
+
+<h2>5. Time in force</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Instruction</th><th>Meaning</th><th>Typical use</th></tr></thead>
+  <tbody>
+    <tr><td>Day</td><td>Expires at the end of the trading session if not filled</td><td>Default for most retail orders</td></tr>
+    <tr><td>GTC (good till cancelled)</td><td>Stays active across sessions until filled, cancelled or expired under broker rules</td><td>Patient limit orders; review regularly</td></tr>
+    <tr><td>IOC (immediate or cancel)</td><td>Fills as much as possible immediately; cancels the rest</td><td>Taking available liquidity without leaving a resting order</td></tr>
+    <tr><td>FOK (fill or kill)</td><td>Must fill in full immediately, otherwise the whole order is cancelled</td><td>All-or-nothing execution</td></tr>
+  </tbody>
+</table></div>
+
+<h2>6. Conditional orders: OCO, if-done and brackets</h2>
+<ul>
+  <li><strong>If-done</strong> (order-triggers-order): a second order is placed only after the first one fills, for example a profit-taking sell limit placed once a buy fills.</li>
+  <li><strong>OCO</strong> (one-cancels-the-other): two orders are linked so that filling one cancels the other, for example a profit target above and a stop below the current price.</li>
+  <li><strong>Bracket</strong>: an entry order with both a profit-taking limit and a protective stop attached, where the two exits form an OCO pair.</li>
+</ul>
+<p>Linked orders reduce the need to watch the screen, but errors such as the wrong quantity, side or trigger can leave unintended exposure. Availability and behaviour vary by broker. Record every order in the <a href="templates/level-02-order-execution-log.csv" download>Level 2 order execution log</a>.</p>
+<div class="callout"><strong>Key takeaways:</strong> Market orders favour execution; limit orders favour price. Stop orders become active only when triggered and cannot guarantee a price through gaps. Time in force controls how long an order lives. Conditional orders link entries and exits, so check every field before submitting.</div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-01-exchanges-venues-and-order-books.html">&larr; Lesson 01</a>
+      <a class="btn" href="index.html">Level 2 Hub</a>
+      <a class="btn primary" href="lesson-03-opening-closing-and-intraday-auctions.html">Lesson 03: Opening, Closing and Intraday Auctions &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

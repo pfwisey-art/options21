@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Universe Concentration &amp; Hindsight Bias Auditor | Level 5 | Stock Investment Course</title>
+<meta name="description" content="Level 5 interactive tool: subsector count concentration, simulated survivorship and hindsight haircut, and a universe bias checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../../index.html">Course home</a><a href="../../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">Stock Investment Course</a> &rsaquo; <a href="../index.html">Level 5: Building and Testing a Universe</a> &rsaquo; Universe Auditor</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="kicker" style="margin:0">Level 5 Interactive Tool 5.1</span>
+    <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+  </div>
+  <h1>Universe Concentration &amp; <em>Hindsight Bias Auditor</em></h1>
+  <p class="lede">Toggle the four house subsectors to see how the universe composition changes count concentration (HHI, effective number of groups, largest group share), apply a simulated survivorship/hindsight haircut to a hypothetical backtest return, and audit a checklist of universe biases. Educational tool only: general information, not personal advice or a buy, sell or hold recommendation.</p>
+
+  <div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Backtests on it are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. The haircut is a simulated thinking tool, not a measured correction.</div>
+
+  <h2>1. Subsectors and Count Concentration</h2>
+  <div class="preset-row">
+      <label class="preset-btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="sub-0" checked> Mega-Cap Cloud/AI (10)</label>
+      <label class="preset-btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="sub-1" checked> Semiconductors &amp; AI HW (11)</label>
+      <label class="preset-btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="sub-2" checked> Software, Cyber &amp; Net (7)</label>
+      <label class="preset-btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="sub-3" checked> Non-Tech Compounders (10)</label>
+    <button type="button" class="preset-btn" id="reset-btn">Reset</button>
+  </div>
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">Concentration measures (equal count)</h3>
+      <div class="stats">
+        <div class="stat"><b id="o-count">-</b><span>Stocks included</span></div>
+        <div class="stat"><b id="o-groups">-</b><span>Subsectors included</span></div>
+        <div class="stat"><b id="o-hhi">-</b><span>Subsector HHI</span></div>
+        <div class="stat"><b id="o-eff">-</b><span>Effective number of subsectors</span></div>
+      </div>
+      <div class="table-wrap"><table>
+        <tbody>
+          <tr><td><strong>Largest group share</strong></td><td id="o-largest">-</td></tr>
+          <tr><td><strong>Technology-linked names</strong></td><td id="o-tech">-</td></tr>
+          <tr><td><strong>Stock-level HHI</strong></td><td id="o-stockhhi">-</td></tr>
+          <tr><td><strong>IQS &ge; 60.0 on 18 Dec 2026</strong></td><td id="o-iqs">-</td></tr>
+        </tbody>
+      </table></div>
+      <p id="o-verdict" class="callout info" style="font-size:14px"></p>
+      <p id="o-tickers" style="color:var(--muted);font-size:14px"></p>
+      <div class="formula-box">Subsector share s<sub>i</sub> = count<sub>i</sub> &divide; total count<br>HHI = &Sigma; s<sub>i</sub><sup>2</sup> &nbsp;&middot;&nbsp; Effective number = 1 &divide; HHI</div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Subsector bar chart</h3>
+      <div id="chart"></div>
+    </div>
+  </div>
+
+  <h2>2. Simulated Survivorship / Hindsight Haircut</h2>
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">Inputs</h3>
+      <div class="field"><label for="base-select">Hypothetical backtest result (4 Jan 2021 &ndash; 18 Dec 2026)</label>
+        <select id="base-select">
+          <option value="71.59" selected>T2: 38-stock focused + SPY 2D SBV gate (+71.59%)</option>
+          <option value="150.71">T1: 38-stock focused, no SBV (+150.71%)</option>
+          <option value="63.73">T3: 38-stock focused + QQQ 2D SBV gate, 50% cap (+63.73%)</option>
+          <option value="47.20">T4: T2 + stock 2D SBV Up entry (+47.20%)</option>
+          <option value="41.70">L3A: broad 11-sector + SPY 2D SBV gate (+41.70%)</option>
+          <option value="109.82">SPY buy &amp; hold (+109.82%)</option>
+        </select></div>
+      <div class="field"><label for="haircut">Simulated survivorship / hindsight haircut: <span id="haircut-val">0 bps/yr</span></label>
+        <input id="haircut" type="range" min="0" max="1000" step="1" value="0"></div>
+      <div class="preset-row"><button type="button" class="preset-btn" id="preset-gap">Illustrative: T2 with 347 bps/yr haircut</button></div>
+      <p style="color:var(--dim);font-size:13px">347 bps/yr is the approximate gap between the CAGRs implied by T2 (+71.59%) and L3A (+41.70%). It is an illustration of scale, not an estimate of bias.</p>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Haircut result</h3>
+      <div class="stats">
+        <div class="stat"><b id="h-base">-</b><span>Original total return</span></div>
+        <div class="stat"><b id="h-cagr">-</b><span>Implied CAGR</span></div>
+        <div class="stat"><b id="h-adjcagr">-</b><span>CAGR after haircut</span></div>
+        <div class="stat"><b id="h-adj">-</b><span>Total return after haircut</span></div>
+      </div>
+      <p><strong>Reduction:</strong> <span id="h-gap">-</span></p>
+      <p><strong>Compared with broad check:</strong> <span id="h-l3a">-</span></p>
+      <div class="formula-box">CAGR = (1 + total return) ^ (1 &divide; 5.95) &minus; 1<br>Adjusted total return = (1 + CAGR &minus; haircut) ^ 5.95 &minus; 1</div>
+    </div>
+  </div>
+
+  <h2>3. Universe Bias Checklist</h2>
+  <div class="panel">
+        <div class="field"><label for="chk-surv">Survivorship: the starting list includes securities that were later delisted, acquired or removed (point-in-time membership).</label><select id="chk-surv" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="chk-hind">Hindsight / selection: members and rules were chosen without knowing later outcomes, or the hindsight is declared.</label><select id="chk-hind" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="chk-look">Lookahead: every input (filings, index changes, classifications) is gated by its publication, filing or announcement date.</label><select id="chk-look" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="chk-delist">Delisting: exits are recorded on the correct date with a delisting return.</label><select id="chk-delist" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="chk-corp">Corporate actions: splits, ticker changes, mergers and spin-offs handled with consistent adjusted data.</label><select id="chk-corp" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="chk-liq">Liquidity: a liquidity / turnover floor is written down and applied point-in-time.</label><select id="chk-liq" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="chk-sens">Sensitivity: leave-one-out, threshold and alternative-universe tests were pre-committed.</label><select id="chk-sens" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+        <div class="field"><label for="chk-log">Log: a point-in-time membership log is kept and history is never rewritten.</label><select id="chk-log" class="audit-sel"><option value="no">No / Not sure</option><option value="partly">Partly</option><option value="yes">Yes</option></select></div>
+    <div class="stats"><div class="stat"><b id="a-score">-</b><span>Checklist score</span></div></div>
+    <p id="a-msg" class="callout info" style="font-size:14px"></p>
+  </div>
+
+  <nav class="pager" aria-label="Tool navigation">
+    <a class="btn" href="../lesson-03-survivorship-bias-hindsight-bias-and-sensitivity-testing.html">&larr; Lesson 03: Survivorship and Hindsight Bias</a>
+    <a class="btn" href="../index.html">Level 5 Hub</a>
+    <a class="btn primary" href="../assessment/index.html">Level 5 Assessment &rarr;</a>
+  </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"subsectors": [{"name": "Mega-Cap Cloud/AI", "tickers": ["AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "TSLA", "NFLX", "ORCL", "CRM"]}, {"name": "Semiconductors & AI HW", "tickers": ["AVGO", "AMD", "QCOM", "TXN", "AMAT", "LRCX", "KLAC", "MU", "ADI", "SNPS", "CDNS"]}, {"name": "Software, Cyber & Net", "tickers": ["ADBE", "INTU", "NOW", "PANW", "ANET", "CSCO", "ACN"]}, {"name": "Non-Tech Compounders", "tickers": ["V", "MA", "COST", "LLY", "UNH", "JPM", "HD", "ISRG", "TMO", "SPGI"]}], "scores": {"AAPL": 83.4, "MSFT": 95.0, "GOOGL": 84.2, "AMZN": 61.8, "META": 86.8, "NVDA": 92.3, "TSLA": 37.8, "NFLX": 75.2, "ORCL": 66.4, "CRM": 84.0, "AVGO": 91.5, "AMD": 72.0, "TXN": 83.2, "ADBE": 94.7, "INTU": 86.1, "CSCO": 84.3, "ACN": 79.1, "V": 91.7, "MA": 77.4, "COST": 59.4, "LLY": 81.0, "UNH": 52.3, "JPM": 60.1, "HD": 56.1, "ISRG": 85.6, "TMO": 60.0, "SPGI": 84.0, "QCOM": 85.3, "AMAT": 83.8, "LRCX": 86.9, "KLAC": 77.5, "MU": 93.8, "ADI": 82.0, "SNPS": 53.9, "CDNS": 81.1, "NOW": 61.5, "PANW": 59.1, "ANET": 83.5}};
+  var $ = function (id) { return document.getElementById(id); };
+  var YEARS = 5.9521; // 4 Jan 2021 to 18 Dec 2026
+  var COLORS = ["#22D3EE", "#F59E0B", "#A78BFA", "#22C55E"];
+
+  function included() {
+    return DATA.subsectors.filter(function (s, i) { return $("sub-" + i).checked; });
+  }
+
+  function drawChart(rows, total) {
+    var W = 760, left = 250, right = 130, top = 56, rh = 54;
+    var H = top + Math.max(rows.length, 1) * rh + 70;
+    var bw = W - left - right;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Subsector count concentration chart" style="background:#0D0F14;border:1px solid #2A3045;border-radius:12px">';
+    s += '<text x="24" y="32" fill="#FBBF24" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">SUBSECTOR COUNT AND SHARE OF INCLUDED UNIVERSE</text>';
+    if (!rows.length) {
+      s += '<text x="' + (W / 2) + '" y="' + (H / 2) + '" fill="#BCC5D6" font-size="16" text-anchor="middle">Select at least one subsector</text>';
+    }
+    rows.forEach(function (r, i) {
+      var y = top + i * rh;
+      var share = total ? r.count / total : 0;
+      s += '<text x="' + (left - 14) + '" y="' + (y + 30) + '" fill="#F0F2F8" font-size="14" text-anchor="end">' + r.name.replace(/&/g, "&amp;") + '</text>';
+      s += '<rect x="' + left + '" y="' + (y + 10) + '" width="' + bw + '" height="30" rx="5" fill="#161B27"/>';
+      s += '<rect x="' + left + '" y="' + (y + 10) + '" width="' + Math.max(bw * share, 2) + '" height="30" rx="5" fill="' + r.color + '"/>';
+      s += '<text x="' + (left + bw + 12) + '" y="' + (y + 31) + '" fill="' + r.color + '" font-size="14" font-weight="700" font-family="JetBrains Mono, monospace">' + r.count + ' (' + (share * 100).toFixed(1) + '%)</text>';
+    });
+    var yb = top + Math.max(rows.length, 1) * rh + 30;
+    s += '<text x="24" y="' + yb + '" fill="#8A94A8" font-size="12.5">Equal count weighting: each stock counts once. Included stocks: ' + total + '.</text>';
+    s += '<text x="24" y="' + (yb + 22) + '" fill="#8A94A8" font-size="12.5">House universe selected in 2026 with acknowledged hindsight. General information only.</text>';
+    s += '</svg>';
+    $("chart").innerHTML = s;
+  }
+
+  function recalc() {
+    var inc = included();
+    var rows = inc.map(function (s) { return { name: s.name, count: s.tickers.length, color: COLORS[DATA.subsectors.indexOf(s)] }; });
+    var total = rows.reduce(function (a, r) { return a + r.count; }, 0);
+    var hhi = total ? rows.reduce(function (a, r) { var sh = r.count / total; return a + sh * sh; }, 0) : 0;
+    var eff = hhi ? 1 / hhi : 0;
+    var largest = rows.slice().sort(function (a, b) { return b.count - a.count; })[0];
+    var tech = rows.filter(function (r) { return r.name !== "Non-Tech Compounders"; }).reduce(function (a, r) { return a + r.count; }, 0);
+    var ge60 = 0, n = 0, sumIqs = 0;
+    inc.forEach(function (s) { s.tickers.forEach(function (t) { n++; sumIqs += DATA.scores[t]; if (DATA.scores[t] >= 60) ge60++; }); });
+    $("o-count").textContent = total;
+    $("o-groups").textContent = rows.length;
+    $("o-hhi").textContent = total ? hhi.toFixed(4) : "-";
+    $("o-eff").textContent = total ? eff.toFixed(2) : "-";
+    $("o-largest").textContent = largest ? largest.name + " " + (largest.count / total * 100).toFixed(1) + "%" : "-";
+    $("o-tech").textContent = total ? tech + " of " + total + " (" + (tech / total * 100).toFixed(1) + "%)" : "-";
+    $("o-stockhhi").textContent = total ? (1 / total).toFixed(4) + " (effective N " + total + ")" : "-";
+    $("o-iqs").textContent = n ? ge60 + " of " + n + " (mean IQS " + (sumIqs / n).toFixed(1) + ")" : "-";
+    var verdict;
+    if (!total) verdict = "No subsector selected.";
+    else if (rows.length === 1) verdict = "Single-subsector universe: maximum group concentration (effective number 1.00).";
+    else if (tech / total >= 0.7) verdict = "Groups are fairly balanced by count, but " + (tech / total * 100).toFixed(1) + "% of names are technology-linked: theme concentration is the main risk.";
+    else verdict = "Technology-linked share is " + (tech / total * 100).toFixed(1) + "%; check theme, country and currency concentration as well.";
+    $("o-verdict").textContent = verdict;
+    var tick = [];
+    inc.forEach(function (s) { tick.push("<strong>" + s.name.replace(/&/g, "&amp;") + ":</strong> " + s.tickers.join(", ")); });
+    $("o-tickers").innerHTML = tick.join("<br>") || "None";
+    drawChart(rows, total);
+
+    var base = parseFloat($("base-select").value);
+    var bps = parseFloat($("haircut").value) || 0;
+    $("haircut-val").textContent = bps.toFixed(0) + " bps/yr";
+    var cagr = Math.pow(1 + base / 100, 1 / YEARS) - 1;
+    var adjCagr = cagr - bps / 10000;
+    var adj = (Math.pow(1 + adjCagr, YEARS) - 1) * 100;
+    $("h-base").textContent = "+" + base.toFixed(2) + "%";
+    $("h-cagr").textContent = (cagr * 100).toFixed(2) + "%";
+    $("h-adjcagr").textContent = (adjCagr * 100).toFixed(2) + "%";
+    $("h-adj").textContent = (adj >= 0 ? "+" : "") + adj.toFixed(2) + "%";
+    $("h-gap").textContent = (base - adj).toFixed(2) + " percentage points";
+    $("h-l3a").textContent = adj > 41.70 ? "Still above L3A (+41.70%)" : (Math.abs(adj - 41.70) < 0.5 ? "About equal to L3A (+41.70%)" : "Below L3A (+41.70%)");
+  }
+
+  var CHECKS = [
+    ["surv", "Survivorship: the starting list includes securities that were later delisted, acquired or removed (point-in-time membership)."],
+    ["hind", "Hindsight / selection: members and rules were chosen without knowing later outcomes, or the hindsight is declared."],
+    ["look", "Lookahead: every input (filings, index changes, classifications) is gated by its publication, filing or announcement date."],
+    ["delist", "Delisting: exits are recorded on the correct date with a delisting return."],
+    ["corp", "Corporate actions: splits, ticker changes, mergers and spin-offs handled with consistent adjusted data."],
+    ["liq", "Liquidity: a liquidity / turnover floor is written down and applied point-in-time."],
+    ["sens", "Sensitivity: leave-one-out, threshold and alternative-universe tests were pre-committed."],
+    ["log", "Log: a point-in-time membership log is kept and history is never rewritten."]
+  ];
+
+  function audit() {
+    var pts = 0, missing = [];
+    CHECKS.forEach(function (c) {
+      var v = $("chk-" + c[0]).value;
+      if (v === "yes") pts += 1; else if (v === "partly") pts += 0.5; else missing.push(c[0]);
+    });
+    $("a-score").textContent = pts.toFixed(1) + " / " + CHECKS.length;
+    var msg;
+    if (pts >= 7) msg = "Strong universe hygiene. Keep documenting biases in the charter.";
+    else if (pts >= 4.5) msg = "Partial hygiene. Address the items marked No or Not sure before trusting backtest results.";
+    else msg = "Weak hygiene. Results on this universe are likely to be materially flattered by bias.";
+    $("a-msg").textContent = msg + " Checklist score is a self-audit aid, not a statistical correction.";
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    DATA.subsectors.forEach(function (s, i) {
+      $("sub-" + i).addEventListener("change", recalc);
+    });
+    ["base-select", "haircut"].forEach(function (id) { $(id).addEventListener("input", recalc); $(id).addEventListener("change", recalc); });
+    $("reset-btn").addEventListener("click", function () {
+      DATA.subsectors.forEach(function (s, i) { $("sub-" + i).checked = true; });
+      $("base-select").value = "71.59"; $("haircut").value = "0"; recalc();
+    });
+    $("preset-gap").addEventListener("click", function () { $("base-select").value = "71.59"; $("haircut").value = "347"; recalc(); });
+    document.querySelectorAll(".audit-sel").forEach(function (el) { el.addEventListener("change", audit); });
+    recalc(); audit();
+  });
+})();
+</script>
+
+</body>
+</html>

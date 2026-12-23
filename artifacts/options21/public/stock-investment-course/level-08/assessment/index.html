@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Level 8 Assessment | Stock Investment Course | Options21</title>
+<meta name="description" content="Level 8 assessment: 30-question quiz, daily stop tracking, weekly RRG and SBV exits, gap risk exercises and 100-point rubric.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../../index.html">Course home</a><a href="../../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">Stock Investment Course</a> &rsaquo; <a href="../index.html">Level 8: Risk Management, Exits and Drawdown Control</a> &rsaquo; Assessment</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="kicker" style="margin:0">Level 8 Assessment</span>
+    <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+  </div>
+  <h1>Level 8 <em>Mastery Assessment</em></h1>
+  <p class="lede">Complete the 30-question interactive quiz (target &ge; 80%, 24 of 30), then the practical task: simulate 12 weeks of daily stop tracking and weekly RRG/SBV exits on historical prices, logging every stop ratchet, trigger and next-open fill. Self-grade against the 100-point rubric.</p>
+
+  <div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight. Backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+
+  <h2>Part 1: 30-Question Interactive Quiz</h2>
+  <p style="color:var(--muted)">Choose one answer for each question. You will see immediately whether it is correct, with a short rationale. Use <em>Reset Quiz</em> to try again.</p>
+  <div id="l8-quiz-root"></div>
+
+  <h2>Part 2: Simulate 12 Weeks of Daily Stop Tracking</h2>
+  <div class="panel">
+    <h3 style="margin-top:0">Daily close checks, next-open fills</h3>
+    <ol>
+      <li>Choose a historical 12-week window and 2&ndash;4 house stocks with hypothetical Monday-open entries. A suggested window is 27 January 2025 to 18 April 2025, which includes the META example in Lesson 3.</li>
+      <li>For each entry, compute ATR(14) on the prior bar and set the initial stop = entry &minus; 4.5 &times; ATR(14).</li>
+      <li>After every daily close, update the peak close and set the stop = max(previous stop, peak close &minus; 4.5 &times; current ATR(14)). Confirm the stop never moves down.</li>
+      <li>When a close is at or below the stop, record the trigger and the next-open fill, including any midweek trigger, and compute slippage (fill &minus; stop).</li>
+      <li>Check your META figures with the <a href="../tools/atr-trailing-stop-and-gate-planner.html">ATR Trailing Stop &amp; SBV Exposure Cap Planner</a>.</li>
+    </ol>
+    <p><a class="btn" href="../templates/level-08-risk-decision-log.csv" download>Download risk decision log (.csv) &darr;</a></p>
+  </div>
+
+  <h2>Part 3: Weekly RRG and SBV Exit Decisions</h2>
+  <div class="panel">
+    <ol>
+      <li>At each Friday snapshot in the window, record each holding's RRG quadrant. Mark Lagging holdings for sale at the next Monday open; keep Weakening holdings.</li>
+      <li>Record the latest <em>completed</em> SPY and QQQ 2-day SBV bars and determine the exposure cap for T2, T3, T3b and T4. Explain why a partial 2-day bar must not be used (for example the 18 December 2026 bar; the completed 16&ndash;17 December bar was SPY Down, QQQ Up).</li>
+      <li>Where a cap applies and exposure is above it, compute the pro-rata trim at the open.</li>
+      <li>Note any 22% winner-trim events.</li>
+    </ol>
+  </div>
+
+  <h2>Part 4: Gap Risk, Drawdown Protocol and Investment Card</h2>
+  <div class="panel">
+    <ol>
+      <li>Find at least one overnight gap in your window. Compare the open with the stop, measure the gap in percent and ATRs, and estimate the effect on account equity at the position's weight.</li>
+      <li>Compute the gain needed to recover from drawdowns of &minus;10%, &minus;20%, &minus;35% and the maximum drawdown observed in your simulation.</li>
+      <li>Complete the drawdown protocol with pre-committed review levels.</li>
+      <li>Complete the stop, trailing rule, exit trigger and known-risk sections of the Investment Card for at least two holdings.</li>
+    </ol>
+    <p><a class="btn" href="../templates/level-08-drawdown-protocol-template.md" download>Download drawdown protocol (.md) &darr;</a></p>
+  </div>
+
+  <h2>Part 5: 100-Point Grading Rubric</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Criterion</th><th>Points</th><th>Full marks</th><th>Partial</th><th>Limited</th></tr></thead>
+      <tbody>
+        <tr><td><strong>30-question quiz</strong></td><td>30</td><td>27-30 correct</td><td>20-26 correct</td><td>Below 20 correct</td></tr>
+<tr><td><strong>Daily stop tracking (12 weeks)</strong></td><td>20</td><td>Every daily close logged with peak close, ATR, ratcheted stop, trigger and next-open fill</td><td>Most days logged; minor errors in ratchet or timing</td><td>Stops missing, moving down, or filled at the close</td></tr>
+<tr><td><strong>Weekly RRG and SBV exits</strong></td><td>15</td><td>Lagging exits at Monday open, Weakening held, completed-2D-bar gate reads applied correctly</td><td>Mostly correct with one timing or state error</td><td>Weakening sold, or partial bars used</td></tr>
+<tr><td><strong>Gap and slippage analysis</strong></td><td>15</td><td>Gap scenarios measured in % and ATRs; slippage and portfolio impact computed</td><td>Gap risk described with partial calculations</td><td>Assumes stops always fill at the stop</td></tr>
+<tr><td><strong>Drawdown protocol</strong></td><td>10</td><td>Recovery maths and pre-committed review levels completed</td><td>Protocol partly completed</td><td>No protocol</td></tr>
+<tr><td><strong>Risk decision log and Investment Card</strong></td><td>10</td><td>Log complete; stop, trailing rule, exit triggers and known risks on the Investment Card</td><td>Mostly complete</td><td>Sparse or missing</td></tr>
+        <tr><td><strong>Total</strong></td><td><strong>100</strong></td><td colspan="3">Suggested pass mark: 70 / 100, with at least 24 / 30 on the quiz.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="pager" aria-label="Assessment navigation">
+    <a class="btn" href="../index.html">&larr; Level 8 Hub</a>
+    <a class="btn primary" href="../../index.html">Course Home &rarr;</a>
+  </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+<script>document.addEventListener('DOMContentLoaded', function () { window.initOptions21Quiz("l8-quiz-root", [{"q": "Why do exit rules matter more than entry rules?", "options": ["Entries are never important", "Exits decide what you keep, and losses compound against the remaining capital", "Exits are only needed for short selling", "Entry prices determine taxes only"], "answer": 1, "rationale": "Realised results depend heavily on when and at what price positions are sold."}, {"q": "The gain needed to recover from a drawdown of d is:", "options": ["d", "d / (1 - d)", "1 - d", "d x d"], "answer": 1, "rationale": "A 20% loss leaves 80%, which must rise 25% to get back to 100%."}, {"q": "A 35% drawdown requires a recovery gain of about:", "options": ["35.0%", "53.8%", "42.9%", "70.0%"], "answer": 1, "rationale": "0.35 / 0.65 = 53.8%."}, {"q": "A 50% drawdown requires a recovery gain of:", "options": ["50%", "75%", "100%", "150%"], "answer": 2, "rationale": "Half the capital must double."}, {"q": "The house initial stop is:", "options": ["entry - 2 x ATR(14)", "entry - 4.5 x ATR(14)", "entry - 4.5%", "peak close - 10%"], "answer": 1, "rationale": "Initial stop = entry - 4.5 x ATR(14)."}, {"q": "The house trailing stop is:", "options": ["min(previous stop, peak close - 4.5 x ATR(14))", "max(previous stop, peak close - 4.5 x current ATR(14))", "current close - 4.5 x ATR(14), allowed to fall", "entry - 3 x ATR(20)"], "answer": 1, "rationale": "The stop ratchets up and never moves down."}, {"q": "The ATR stop is checked:", "options": ["Only on Friday closes", "At each daily close", "Intraday whenever price touches it", "Only at month end"], "answer": 1, "rationale": "The house rule checks the daily close."}, {"q": "When a daily close is at or below the stop, the position is sold:", "options": ["Immediately at that close", "At the next day's open", "At the next Friday close", "At the next Monday open only"], "answer": 1, "rationale": "Close trigger, next-open fill."}, {"q": "Can the daily ATR stop trigger midweek?", "options": ["No, only on Fridays", "Yes, it is checked every daily close, between Friday snapshots", "Only on Mondays", "Only after earnings"], "answer": 1, "rationale": "Daily checks can trigger between weekly snapshots."}, {"q": "ATR(14) in the house backtest is:", "options": ["The 14-day average of closing prices", "The simple 14-day mean of True Range", "The 14-week standard deviation", "Beta times 14"], "answer": 1, "rationale": "True Range includes gaps from the previous close."}, {"q": "In the META example (hypothetical entry 27 Jan 2025 at 622.56, prior ATR 19.025), the initial stop was:", "options": ["536.95", "584.51", "603.53", "561.80"], "answer": 0, "rationale": "622.56 - 4.5 x 19.025 = 536.95."}, {"q": "In the META example, the stop triggered when:", "options": ["The close on Tue 25 Feb 2025 (653.25) fell to or below the stop (655.91)", "The price touched the stop intraday on 14 Feb", "The Friday RRG turned Weakening", "The open on 27 Jan was below 536.95"], "answer": 0, "rationale": "653.25 <= 655.91 at the daily close."}, {"q": "In the META example, the exit filled at the next open of:", "options": ["653.25", "655.91", "655.39", "622.56"], "answer": 2, "rationale": "Wednesday 26 February 2025 open: 655.39."}, {"q": "The house weekly RRG exit rule is:", "options": ["Sell on Weakening", "Sell at the next Monday open on rotation to Lagging; hold Weakening", "Sell on Improving", "Sell every Friday"], "answer": 1, "rationale": "Hold through Weakening; exit on Lagging."}, {"q": "Weakening is defined as:", "options": ["R < 100 and M < 100", "R >= 100 and M < 100", "R < 100 and M >= 100", "R >= 100 and M >= 100"], "answer": 1, "rationale": "Relative strength intact, momentum cooled."}, {"q": "Lagging is defined as:", "options": ["R < 100 and M < 100", "R >= 100 and M < 100", "R < 100 and M >= 100", "R >= 100 and M >= 100"], "answer": 0, "rationale": "Both RS-Ratio and RS-Momentum below 100."}, {"q": "Why hold through Weakening?", "options": ["To avoid selling leaders during ordinary momentum pauses, reducing whipsaw", "Because Weakening stocks cannot fall", "Because the stop is disabled", "To increase turnover"], "answer": 0, "rationale": "Leaders often move into Weakening and back to Leading."}, {"q": "T2 caps total equity at 50% and blocks new entries when:", "options": ["QQQ daily SBV is Down", "SPY 2D SBV is Down", "Any stock is Lagging", "VIX rises"], "answer": 1, "rationale": "T2 uses the SPY 2-day SBV."}, {"q": "T3b differs from T3 because:", "options": ["It uses SPY instead of QQQ", "It caps equity at 70% instead of 50% when QQQ 2D SBV is Down", "It has no gate", "It removes stops"], "answer": 1, "rationale": "T3b: QQQ 2D Down -> 70% cap."}, {"q": "T4 is:", "options": ["T3 with a 70% cap", "T2 plus a requirement that the stock's 2D SBV is Up at entry", "T1 with stops removed", "Buy and hold QQQ"], "answer": 1, "rationale": "T4 = T2 + stock 2D SBV Up at entry."}, {"q": "For the Monday 21 December 2026 open, the completed 16-17 December 2D SBV bar read:", "options": ["SPY Up, QQQ Down", "SPY Down, QQQ Up", "Both Down", "Both Neutral"], "answer": 1, "rationale": "The 18 December 2D bar was partial and must not be used."}, {"q": "A portfolio is 82% invested when a 50% cap applies. The pro-rata scale factor is about:", "options": ["0.50", "0.6098", "0.82", "1.64"], "answer": 1, "rationale": "50 / 82 = 0.6098."}, {"q": "Verified 2021-2026 max drawdown of T1 (no gate):", "options": ["-24.50%", "-34.12%", "-21.89%", "-18.18%"], "answer": 1, "rationale": "T1 max DD -34.12%; 2022 return -24.91%."}, {"q": "Which variant had the smallest verified 2021-2026 maximum drawdown?", "options": ["T1", "T3 (-21.89%)", "T3b", "QQQ"], "answer": 1, "rationale": "T3 max DD -21.89%."}, {"q": "Verified full-period returns: T1 vs T3:", "options": ["T1 +150.71%, T3 +63.73%", "T1 +63.73%, T3 +150.71%", "Both +109.82%", "T1 +47.20%, T3 +71.59%"], "answer": 0, "rationale": "Gates reduced drawdowns but also full-period returns."}, {"q": "T3b's verified maximum drawdown compared with T3's was:", "options": ["Shallower", "Deeper (-25.37% vs -21.89%)", "Identical", "Zero"], "answer": 1, "rationale": "The looser 70% cap gave less protection."}, {"q": "Overnight gap-through-stop risk means:", "options": ["Stops always fill exactly at the stop", "The next-open fill can be far below the stop after a gap", "Gaps only happen upward", "Stops are guaranteed"], "answer": 1, "rationale": "A stop limits but does not cap the loss."}, {"q": "SNPS on 10 September 2025 opened:", "options": ["2% lower", "About 29.22% lower than the prior close, about 12.9 ATRs", "Higher", "Unchanged"], "answer": 1, "rationale": "Prior close 604.37, open 427.80."}, {"q": "Stop slippage is:", "options": ["The broker's annual fee", "The difference between the stop level and the actual fill", "The ATR value", "The bid-ask spread only"], "answer": 1, "rationale": "Record fill versus stop in the risk decision log."}, {"q": "Which combination helps limit damage from a single-name gap?", "options": ["Concentrating in one stock", "Position sizing, the 18% cap, diversification and the cash buffer", "Removing all stops", "Ignoring earnings dates"], "answer": 1, "rationale": "Sizing and diversification complement stops."}]); });</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 06: Designing and Documenting a Personal 20-40 Stock Universe | Level 5 | Stock Investment Course</title>
+<meta name="description" content="A step-by-step process for designing a personal universe of 20 to 40 stocks: define the prior, set constraints and liquidity filters, document accepted biases, design sensitivity tests, and keep a 12-month point-in-time membership log.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 5: Building and Testing a Universe</a> &rsaquo; Lesson 06</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 5 &middot; Lesson 06 of 6 &middot; 110 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Designing and Documenting a Personal 20-40 Stock Universe</h1>
+    <p class="lede">A step-by-step process for designing a personal universe of 20 to 40 stocks: define the prior, set constraints and liquidity filters, document accepted biases, design sensitivity tests, and keep a 12-month point-in-time membership log.</p>
+    <section class="audio-box" aria-label="Lesson 06 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 06 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Six: Designing and documenting a personal twenty to forty stock universe. Start by defining your prior: what kind of business do you believe compounds, and why? Write it down before you look at any backtest. Next define the constraints: a market capitalisation floor, a liquidity and turnover floor, country and exchange, and sector or subsector limits. Apply the filters as a funnel, from a broad point-in-time starting pool, through listing, size, liquidity, data quality and prior filters, to a personal universe of twenty to forty stocks. Then document the biases you are accepting: survivorship, hindsight, lookahead, delisting treatment and liquidity. Design a sensitivity test in advance: leave-one-out, leave-subsector-out, threshold changes, and comparison with alternative universes such as the S and P five hundred, QQQ, the A S X two hundred and the house thirty-eight-stock result. Keep a point-in-time membership log for at least twelve months, recording every Friday&#x27;s eligible set. Finally, freeze the charter with a date, so that later changes are recorded as amendments rather than silent edits. Use the personal universe charter and the membership log templates, and the universe concentration and bias auditor, to check your work. Backtests are hypothetical historical simulations. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Write a universe prior and justify it on economic grounds.</li>
+      <li>Set constraints: market-cap floor, liquidity floor, country, sector and subsector limits.</li>
+      <li>Document accepted biases and design sensitivity tests before seeing results.</li>
+      <li>Complete a personal universe charter and a 12-month point-in-time membership log.</li>
+      </ul>
+    </section>
+    
+<h2>1. Step 1: Define the prior</h2>
+<p>The prior is the belief that justifies the universe. Examples: &ldquo;large, profitable businesses with durable competitive advantages compound over long periods&rdquo;; &ldquo;companies supplying AI infrastructure benefit while capital spending grows&rdquo;; &ldquo;Australian large caps with franked dividends suit my after-tax objectives&rdquo;. Write the prior in one or two sentences, with the economic reasoning, <strong>before</strong> running any test. A prior written after seeing results is hindsight.</p>
+
+<h2>2. Step 2: Define constraints and filters</h2>
+<figure class="diagram">
+  <img src="diagrams/l5-liquidity-turnover-filter-funnel.png" alt="Figure 5.6: Liquidity, turnover and quality filter funnel for a documented personal universe of 20-40 stocks (illustrative filters)." loading="lazy">
+  <figcaption><span>Figure 5.6: Liquidity, turnover and quality filter funnel for a documented personal universe of 20&ndash;40 stocks (illustrative filters).</span><span><a href="diagrams/l5-liquidity-turnover-filter-funnel.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l5-liquidity-turnover-filter-funnel.png" download>Download PNG</a></span></figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <thead><tr><th>Constraint</th><th>Questions to answer in the charter</th></tr></thead>
+  <tbody>
+    <tr><td>Starting pool</td><td>Which index or list, taken point-in-time?</td></tr>
+    <tr><td>Market and domicile</td><td>ASX, US or both? Currency exposure accepted?</td></tr>
+    <tr><td>Size floor</td><td>Minimum market capitalisation, measured point-in-time</td></tr>
+    <tr><td>Liquidity / turnover floor</td><td>Minimum median daily traded value; maximum spread for Monday-open orders</td></tr>
+    <tr><td>Sector / subsector limits</td><td>Maximum count share per sector or subsector; theme exposure cap</td></tr>
+    <tr><td>Data quality</td><td>Minimum history; corporate action and delisting data available</td></tr>
+    <tr><td>Quality eligibility</td><td>IQS eligibility (at least 45 available points) and any minimum IQS</td></tr>
+    <tr><td>Universe size</td><td>Between 20 and 40 stocks</td></tr>
+  </tbody>
+</table></div>
+
+<h2>3. Step 3: Document accepted biases</h2>
+<p>Every universe accepts some bias. List each one, its likely direction, and the mitigation:</p>
+<ul>
+  <li><strong>Survivorship:</strong> does the starting pool include delisted names?</li>
+  <li><strong>Hindsight / selection:</strong> were any members chosen knowing later outcomes?</li>
+  <li><strong>Lookahead:</strong> are all inputs gated by publication, filing or announcement date?</li>
+  <li><strong>Delisting and corporate actions:</strong> how are exits and delisting returns recorded?</li>
+  <li><strong>Liquidity:</strong> could the floor exclude names that were liquid at the time, or include names that cannot be traded at size?</li>
+</ul>
+
+<h2>4. Step 4: Design sensitivity tests in advance</h2>
+<p>Write down the tests before running them: leave-one-out, leave-subsector-out, alternative thresholds, alternative universes (S&amp;P 500, QQQ / Nasdaq 100, ASX 200, S&amp;P/ASX 20), and comparison with SPY, QQQ and the house 38-stock result. Pre-committing stops you from choosing the test that flatters the result.</p>
+<p>Use the <a href="tools/universe-concentration-bias-auditor.html">Universe Concentration &amp; Hindsight Bias Auditor</a> to toggle subsectors, inspect count concentration (HHI, effective number, largest group share), apply a simulated survivorship/hindsight haircut, and complete the bias checklist.</p>
+
+<h2>5. Step 5: Keep the membership log and freeze the charter</h2>
+<p>Record the eligible set every Friday in <a href="templates/level-05-pit-membership-log.csv" download>level-05-pit-membership-log.csv</a> for at least 12 months. Complete <a href="templates/level-05-personal-universe-charter.md" download>level-05-personal-universe-charter.md</a>, date it, and record later changes as dated amendments.</p>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical simulation on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div>
+<div class="worked-example">
+  <h4>Worked example: a personal universe charter outline (illustrative)</h4>
+  <ul>
+    <li><strong>Prior:</strong> &ldquo;Profitable global compounders and leading Australian financials and healthcare companies can compound through cycles.&rdquo;</li>
+    <li><strong>Starting pool:</strong> S&amp;P 500 plus ASX 100 constituents, point-in-time.</li>
+    <li><strong>Constraints:</strong> large-cap only; median daily traded value above a written floor; no more than 35% of names in one sector; 20&ndash;40 names.</li>
+    <li><strong>Declared biases:</strong> pool chosen in 2026 (hindsight); ASX delisted names may be incomplete (survivorship).</li>
+    <li><strong>Sensitivity tests:</strong> leave-one-sector-out; compare with SPY, QQQ, ASX 200 and the house 38-stock result.</li>
+  </ul>
+  <p style="color:var(--muted);font-size:14px">Illustrative only; general information, not personal advice.</p>
+</div>
+<div class="callout"><strong>Key takeaways:</strong> Write the prior first, set constraints and filters explicitly, document accepted biases, pre-commit sensitivity tests, keep a 12-month point-in-time membership log, and freeze the charter with dated amendments. Hypothetical historical simulations on a hindsight-selected universe; past performance is not a reliable indicator of future performance.</div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-05-universe-size-concentration-trade-offs-and-corporate-action-hygiene.html">&larr; Lesson 05</a>
+      <a class="btn" href="index.html">Level 5 Hub</a>
+      <a class="btn primary" href="assessment/index.html">Level 5 Assessment &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

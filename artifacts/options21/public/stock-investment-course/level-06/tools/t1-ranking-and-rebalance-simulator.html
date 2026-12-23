@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T1-T4 Weekly Ranking &amp; Rebalance Order Generator | Level 6 | Stock Investment Course</title>
+<meta name="description" content="Level 6 interactive tool: adjust ranking weights, IQS threshold, maximum positions and SBV gate variant on the 18 December 2026 snapshot.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../../index.html">Course home</a><a href="../../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">Stock Investment Course</a> &rsaquo; <a href="../index.html">Level 6: Rules-based Stock Selection: IQS + RRG + SBV</a> &rsaquo; Tool</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="kicker" style="margin:0">Level 6 &middot; Interactive Tool 6.1</span>
+    <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+  </div>
+  <h1>T1&ndash;T4 Weekly Ranking &amp; <em>Rebalance Order Generator</em></h1>
+  <p class="lede">Explore the verified Friday 18 December 2026 snapshot. Change the IQS vs RRG ranking weights, the IQS threshold, the maximum number of positions and the SBV gate variant, and watch the ranked 38-stock table, the selected names, the bench and the illustrative Monday order ticket update live.</p>
+
+  <div class="callout info"><strong>How it works:</strong> a stock qualifies when IQS &ge; threshold AND the weekly RRG entry gate passes (Leading with dR &gt; 0 or dM &gt; &minus;0.35; Improving with dR &gt; 0 or dM &gt; 0). Qualifiers are ordered by rank_score = w &times; IQS + (1 &minus; w) &times; rrg_score. The tool models a <em>fresh book starting from cash</em>; for an existing book, holdings are held through Weakening and sold at the Monday open on Lagging. Sizing is illustrative inverse 20-day volatility with an 18% cap.</div>
+  <div class="callout info" data-sbv-timing-note="true"><strong>SBV timing rule:</strong> the gate uses the latest completed 2-day bar, 16&ndash;17 December 2026: SPY 2D <strong>Down</strong>, QQQ 2D <strong>Up</strong>. Daily reads on 18 December were both Up (context only).</div>
+  <div class="callout info" data-dividends-note="true"><strong>Dividends pillar note:</strong> omitted on this snapshot because the source dividend data is empty; available points are 76, 66 or 60, never 81.</div>
+
+  <div class="panel">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px">
+      <label>IQS weight: <strong id="w-iqs-out">65% IQS / 35% RRG</strong><br><input type="range" id="w-iqs" min="0" max="100" step="5" value="65" style="width:100%"></label>
+      <label>IQS threshold: <strong id="iqs-min-out">60.0</strong><br><input type="range" id="iqs-min" min="40" max="90" step="1" value="60" style="width:100%"></label>
+      <label>Maximum positions: <strong id="max-pos-out">8</strong><br><input type="range" id="max-pos" min="1" max="14" step="1" value="8" style="width:100%"></label>
+      <label>SBV gate variant:<br><select id="variant" style="width:100%;padding:6px">
+        <option value="T1" selected>T1: no SBV gate</option>
+        <option value="T2">T2: SPY 2D SBV, 50% cap</option>
+        <option value="T3">T3: QQQ 2D SBV, 50% cap</option>
+        <option value="T3b">T3b: QQQ 2D SBV, 70% cap</option>
+        <option value="T4">T4: T2 + stock 2D SBV Up at entry</option>
+      </select></label>
+    </div>
+    <p style="margin-top:12px"><button type="button" class="btn" id="reset">Reset to house defaults (65/35, IQS 60, 8 positions, T1)</button></p>
+    <div class="stats">
+      <div class="stat"><b id="s-iqs">-</b><span>Pass IQS threshold</span></div>
+      <div class="stat"><b id="s-qual">-</b><span>Pass both gates</span></div>
+      <div class="stat"><b id="s-sel">-</b><span>Selected new buys</span></div>
+      <div class="stat"><b id="s-inv">-</b><span>Illustrative invested</span></div>
+      <div class="stat"><b id="s-cash">-</b><span>Illustrative cash</span></div>
+    </div>
+    <p id="gate-msg" class="callout" style="font-size:14px"></p>
+    <p id="variant-hist" style="color:var(--muted);font-size:14px"></p>
+  </div>
+
+  <h2>Ranked Qualifiers</h2>
+  <div id="chart" style="margin:12px 0 24px"></div>
+
+  <h2>Illustrative Monday Open Order Ticket (fresh book)</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Action</th><th>Ticker</th><th>Qualifier rank</th><th>rank_score</th><th>Target weight</th><th>Illustrative amount (US$100,000)</th><th>Rule</th></tr></thead>
+    <tbody id="orders"></tbody>
+  </table></div>
+
+  <h2>All 38 Stocks, Ranked</h2>
+  <div class="table-wrap"><table data-tool-table="38">
+    <thead><tr><th>#</th><th>Ticker</th><th>Subsector</th><th>IQS</th><th>IQS gate</th><th>Quadrant</th><th>dR</th><th>dM</th><th>RRG gate</th><th>rrg_score</th><th>rank_score</th><th>Both gates</th><th>Stock 2D SBV</th><th>Status</th></tr></thead>
+    <tbody id="tbody"></tbody>
+  </table></div>
+  <p style="color:var(--muted);font-size:14px">Educational simulator using the verified 18 December 2026 snapshot. The house 38-stock universe was selected in 2026 with acknowledged hindsight. Outputs are general information only, not personal advice or recommendations.</p>
+
+  <nav class="pager" aria-label="Tool navigation">
+    <a class="btn" href="../lesson-07-end-to-end-weekly-runbook-friday-close-snapshot-to-monday-open-order-ticket.html">&larr; Lesson 07: Weekly Runbook</a>
+    <a class="btn" href="../index.html">Level 6 Hub</a>
+    <a class="btn primary" href="../assessment/index.html">Level 6 Assessment &rarr;</a>
+  </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  var DATA = {"stocks": [{"t": "V", "sub": "Non-Tech Compounders", "iqs": 91.7, "quad": "Leading", "dR": 0.94, "dM": -0.09, "rrg": 12.845, "sbv2d": "Up", "vol20": 1.2637}, {"t": "MSFT", "sub": "Mega-Cap Cloud/AI", "iqs": 95.0, "quad": "Weakening", "dR": -1.47, "dM": -1.41, "rrg": -1.301, "sbv2d": "Down", "vol20": 2.4616}, {"t": "AVGO", "sub": "Semiconductors & AI HW", "iqs": 91.5, "quad": "Improving", "dR": 1.95, "dM": 1.92, "rrg": 2.578, "sbv2d": "Up", "vol20": 4.8316}, {"t": "ADBE", "sub": "Software, Cyber & Net", "iqs": 94.7, "quad": "Lagging", "dR": -0.66, "dM": -0.04, "rrg": -3.873, "sbv2d": "Down", "vol20": 2.4027}, {"t": "ISRG", "sub": "Non-Tech Compounders", "iqs": 85.6, "quad": "Leading", "dR": 1.03, "dM": -1.14, "rrg": 11.465, "sbv2d": "Down", "vol20": 2.2405}, {"t": "ACN", "sub": "Software, Cyber & Net", "iqs": 79.1, "quad": "Leading", "dR": -0.48, "dM": -3.06, "rrg": 21.162, "sbv2d": "Down", "vol20": 3.1179}, {"t": "SPGI", "sub": "Non-Tech Compounders", "iqs": 84.0, "quad": "Leading", "dR": 1.39, "dM": 0.17, "rrg": 11.433, "sbv2d": "Down", "vol20": 1.6082}, {"t": "META", "sub": "Mega-Cap Cloud/AI", "iqs": 86.8, "quad": "Leading", "dR": 0.02, "dM": -0.82, "rrg": 3.048, "sbv2d": "Up", "vol20": 3.1957}, {"t": "LLY", "sub": "Non-Tech Compounders", "iqs": 81.0, "quad": "Leading", "dR": 0.64, "dM": 0.12, "rrg": 13.539, "sbv2d": "Down", "vol20": 1.4662}, {"t": "INTU", "sub": "Software, Cyber & Net", "iqs": 86.1, "quad": "Leading", "dR": 0.61, "dM": -0.28, "rrg": 2.687, "sbv2d": "Down", "vol20": 3.2584}, {"t": "CSCO", "sub": "Software, Cyber & Net", "iqs": 84.3, "quad": "Improving", "dR": 2.03, "dM": 2.33, "rrg": 4.254, "sbv2d": "Up", "vol20": 3.2299}, {"t": "AAPL", "sub": "Mega-Cap Cloud/AI", "iqs": 83.4, "quad": "Leading", "dR": -0.05, "dM": -0.56, "rrg": 5.753, "sbv2d": "Down", "vol20": 1.4512}, {"t": "TXN", "sub": "Semiconductors & AI HW", "iqs": 83.2, "quad": "Leading", "dR": 0.8, "dM": 0.2, "rrg": 6.012, "sbv2d": "Down", "vol20": 5.3508}, {"t": "ANET", "sub": "Software, Cyber & Net", "iqs": 83.5, "quad": "Weakening", "dR": 0.79, "dM": 1.42, "rrg": 2.917, "sbv2d": "Up", "vol20": 4.915}, {"t": "QCOM", "sub": "Semiconductors & AI HW", "iqs": 85.3, "quad": "Improving", "dR": 0.47, "dM": 0.0, "rrg": -1.077, "sbv2d": "Down", "vol20": 4.8326}, {"t": "MA", "sub": "Non-Tech Compounders", "iqs": 77.4, "quad": "Leading", "dR": 0.87, "dM": -0.17, "rrg": 13.266, "sbv2d": "Up", "vol20": 1.216}, {"t": "MU", "sub": "Semiconductors & AI HW", "iqs": 93.8, "quad": "Lagging", "dR": -1.68, "dM": 1.63, "rrg": -18.44, "sbv2d": "Up", "vol20": 8.1387}, {"t": "ADI", "sub": "Semiconductors & AI HW", "iqs": 82.0, "quad": "Improving", "dR": -0.28, "dM": -0.34, "rrg": -0.509, "sbv2d": "Down", "vol20": 6.2466}, {"t": "CDNS", "sub": "Semiconductors & AI HW", "iqs": 81.1, "quad": "Improving", "dR": 0.37, "dM": -0.13, "rrg": 0.548, "sbv2d": "Up", "vol20": 3.6482}, {"t": "NVDA", "sub": "Mega-Cap Cloud/AI", "iqs": 92.3, "quad": "Lagging", "dR": -2.65, "dM": -1.31, "rrg": -22.35, "sbv2d": "Down", "vol20": 9.0771}, {"t": "GOOGL", "sub": "Mega-Cap Cloud/AI", "iqs": 84.2, "quad": "Lagging", "dR": -0.28, "dM": 0.29, "rrg": -7.882, "sbv2d": "Down", "vol20": 3.013}, {"t": "CRM", "sub": "Mega-Cap Cloud/AI", "iqs": 84.0, "quad": "Weakening", "dR": -3.24, "dM": -2.07, "rrg": -14.869, "sbv2d": "Down", "vol20": 2.4441}, {"t": "LRCX", "sub": "Semiconductors & AI HW", "iqs": 86.9, "quad": "Lagging", "dR": -2.69, "dM": 0.01, "rrg": -24.79, "sbv2d": "Down", "vol20": 6.264}, {"t": "NFLX", "sub": "Mega-Cap Cloud/AI", "iqs": 75.2, "quad": "Improving", "dR": 0.75, "dM": 0.58, "rrg": -4.752, "sbv2d": "Down", "vol20": 2.0028}, {"t": "AMAT", "sub": "Semiconductors & AI HW", "iqs": 83.8, "quad": "Lagging", "dR": -2.34, "dM": 0.07, "rrg": -22.036, "sbv2d": "Down", "vol20": 6.152}, {"t": "KLAC", "sub": "Semiconductors & AI HW", "iqs": 77.5, "quad": "Lagging", "dR": -0.93, "dM": 0.34, "rrg": -14.24, "sbv2d": "Up", "vol20": 6.1128}, {"t": "COST", "sub": "Non-Tech Compounders", "iqs": 59.4, "quad": "Leading", "dR": 1.23, "dM": -0.39, "rrg": 14.914, "sbv2d": "Up", "vol20": 1.26}, {"t": "AMD", "sub": "Semiconductors & AI HW", "iqs": 72.0, "quad": "Lagging", "dR": -1.57, "dM": 0.14, "rrg": -10.049, "sbv2d": "Down", "vol20": 6.6899}, {"t": "PANW", "sub": "Software, Cyber & Net", "iqs": 59.1, "quad": "Weakening", "dR": 0.98, "dM": 2.91, "rrg": 10.578, "sbv2d": "Up", "vol20": 4.5599}, {"t": "AMZN", "sub": "Mega-Cap Cloud/AI", "iqs": 61.8, "quad": "Leading", "dR": 0.9, "dM": 0.3, "rrg": 5.169, "sbv2d": "Down", "vol20": 2.2538}, {"t": "TMO", "sub": "Non-Tech Compounders", "iqs": 60.0, "quad": "Weakening", "dR": -0.27, "dM": -0.41, "rrg": 8.416, "sbv2d": "Down", "vol20": 2.1972}, {"t": "HD", "sub": "Non-Tech Compounders", "iqs": 56.1, "quad": "Leading", "dR": 1.56, "dM": 0.4, "rrg": 11.323, "sbv2d": "Down", "vol20": 1.3728}, {"t": "ORCL", "sub": "Mega-Cap Cloud/AI", "iqs": 66.4, "quad": "Lagging", "dR": 0.62, "dM": 0.75, "rrg": -9.602, "sbv2d": "Up", "vol20": 5.4124}, {"t": "JPM", "sub": "Non-Tech Compounders", "iqs": 60.1, "quad": "Lagging", "dR": -0.38, "dM": -0.1, "rrg": -3.237, "sbv2d": "Down", "vol20": 1.6383}, {"t": "SNPS", "sub": "Semiconductors & AI HW", "iqs": 53.9, "quad": "Leading", "dR": 0.66, "dM": -0.76, "rrg": 6.959, "sbv2d": "Up", "vol20": 4.2715}, {"t": "UNH", "sub": "Non-Tech Compounders", "iqs": 52.3, "quad": "Lagging", "dR": 0.06, "dM": -0.04, "rrg": -1.931, "sbv2d": "Up", "vol20": 1.6494}, {"t": "NOW", "sub": "Software, Cyber & Net", "iqs": 61.5, "quad": "Lagging", "dR": -3.52, "dM": -0.71, "rrg": -23.255, "sbv2d": "Down", "vol20": 2.8053}, {"t": "TSLA", "sub": "Mega-Cap Cloud/AI", "iqs": 37.8, "quad": "Leading", "dR": 1.25, "dM": 0.36, "rrg": 9.088, "sbv2d": "Up", "vol20": 4.7101}]};
+  var $ = function (id) { return document.getElementById(id); };
+  var VARIANTS = {
+    T1:  { name: "T1", gate: "none", cap: 100, stock: false, ret: "+150.71%", dd: "-34.12%", desc: "No SBV gate" },
+    T2:  { name: "T2", gate: "SPY", cap: 50, stock: false, ret: "+71.59%", dd: "-24.89%", desc: "SPY 2D SBV, 50% cap" },
+    T3:  { name: "T3", gate: "QQQ", cap: 50, stock: false, ret: "+63.73%", dd: "-21.89%", desc: "QQQ 2D SBV, 50% cap" },
+    T3b: { name: "T3b", gate: "QQQ", cap: 70, stock: false, ret: "+63.90%", dd: "-25.37%", desc: "QQQ 2D SBV, 70% cap" },
+    T4:  { name: "T4", gate: "SPY", cap: 50, stock: true, ret: "+47.20%", dd: "-24.19%", desc: "T2 + stock 2D SBV Up at entry" }
+  };
+  var MKT = { SPY: "Down", QQQ: "Up" }; // completed 2D bar 16-17 Dec 2026
+
+  function rrgGate(s) {
+    if (s.quad === "Leading") return s.dR > 0 || s.dM > -0.35;
+    if (s.quad === "Improving") return s.dR > 0 || s.dM > 0;
+    return false;
+  }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+
+  function compute() {
+    var w = parseFloat($("w-iqs").value) / 100;
+    var thr = parseFloat($("iqs-min").value);
+    var maxp = parseInt($("max-pos").value, 10);
+    var v = VARIANTS[$("variant").value];
+    var rows = DATA.stocks.map(function (s) {
+      var o = Object.assign({}, s);
+      o.iqsGate = s.iqs >= thr;
+      o.rrgGate = rrgGate(s);
+      o.qual = o.iqsGate && o.rrgGate;
+      o.rank = w * s.iqs + (1 - w) * s.rrg;
+      return o;
+    });
+    rows.sort(function (a, b) { return b.rank - a.rank || (a.t < b.t ? -1 : 1); });
+    rows.forEach(function (r, i) { r.rankAll = i + 1; });
+    var quals = rows.filter(function (r) { return r.qual; });
+    quals.forEach(function (r, i) { r.qRank = i + 1; });
+    var gateDown = v.gate !== "none" && MKT[v.gate] === "Down";
+    var entriesBlocked = gateDown;
+    var pool = quals.filter(function (r) { return !(v.stock && r.sbv2d !== "Up"); });
+    var selected = entriesBlocked ? [] : pool.slice(0, maxp);
+    selected.forEach(function (r, i) { r.sel = i + 1; });
+    // sizing: inverse vol, scaled by n/maxp, cap 18%, then scaled to gate cap if needed
+    var n = selected.length;
+    var weights = {};
+    if (n) {
+      var inv = {}, sum = 0;
+      selected.forEach(function (r) { inv[r.t] = 1 / Math.max(r.vol20 / 100, 0.008); sum += inv[r.t]; });
+      var scale = Math.min(1, n / maxp);
+      selected.forEach(function (r) { weights[r.t] = inv[r.t] / sum * scale; });
+      selected.forEach(function (r) { weights[r.t] = Math.min(0.18, weights[r.t]); });
+      var tot = selected.reduce(function (a, r) { return a + weights[r.t]; }, 0);
+      var limit = gateDown ? v.cap / 100 : 1;
+      if (tot > limit) { selected.forEach(function (r) { weights[r.t] *= limit / tot; }); }
+    }
+    return { rows: rows, quals: quals, pool: pool, selected: selected, weights: weights, v: v, gateDown: gateDown, w: w, thr: thr, maxp: maxp };
+  }
+
+  function drawChart(c) {
+    var list = c.quals;
+    var W = 980, left = 190, right = 190, top = 70, rh = 36;
+    var H = top + Math.max(list.length, 1) * rh + 100;
+    var bw = W - left - right;
+    var maxv = 75;
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Ranked qualifiers bar chart" style="background:#0D0F14;border:1px solid #2A3045;border-radius:12px;display:block">';
+    s += '<text x="24" y="32" fill="#FBBF24" font-size="15" font-weight="700" font-family="JetBrains Mono, monospace">QUALIFIERS RANKED: IQS CONTRIBUTION (GOLD) + RRG CONTRIBUTION (TEAL / PINK IF NEGATIVE)</text>';
+    s += '<text x="24" y="54" fill="#8A94A8" font-size="12.5">Weights: ' + Math.round(c.w * 100) + '% IQS / ' + Math.round((1 - c.w) * 100) + '% RRG. IQS threshold ' + c.thr.toFixed(1) + '. Green labels = selected under ' + c.v.name + '.</text>';
+    for (var g = 0; g <= maxv; g += 10) {
+      var gx = left + bw * g / maxv;
+      s += '<line x1="' + gx + '" y1="' + (top - 6) + '" x2="' + gx + '" y2="' + (top + list.length * rh) + '" stroke="#2A3045" stroke-dasharray="3 4"/>';
+      s += '<text x="' + gx + '" y="' + (top + list.length * rh + 20) + '" fill="#8A94A8" font-size="12" text-anchor="middle" font-family="JetBrains Mono, monospace">' + g + '</text>';
+    }
+    if (!list.length) s += '<text x="' + (W / 2) + '" y="' + (top + 20) + '" fill="#BCC5D6" font-size="16" text-anchor="middle">No stocks pass both gates at this threshold</text>';
+    list.forEach(function (r, i) {
+      var y = top + i * rh;
+      var sel = !!r.sel;
+      var ci = c.w * r.iqs, cr = (1 - c.w) * r.rrg;
+      s += '<text x="' + (left - 14) + '" y="' + (y + 23) + '" fill="' + (sel ? "#22C55E" : "#BCC5D6") + '" font-size="14" font-weight="700" text-anchor="end" font-family="JetBrains Mono, monospace">' + r.qRank + '. ' + r.t + '</text>';
+      var wi = Math.max(0, bw * ci / maxv);
+      s += '<rect x="' + left + '" y="' + (y + 7) + '" width="' + wi + '" height="22" rx="3" fill="#F59E0B"/>';
+      var end;
+      if (cr >= 0) {
+        var wr = bw * cr / maxv;
+        s += '<rect x="' + (left + wi) + '" y="' + (y + 7) + '" width="' + Math.max(wr, 0.5) + '" height="22" rx="3" fill="#22D3EE"/>';
+        end = left + wi + wr;
+      } else {
+        var wn = bw * (-cr) / maxv;
+        s += '<rect x="' + (left + wi - wn) + '" y="' + (y + 7) + '" width="' + wn + '" height="22" rx="3" fill="#FB7185"/>';
+        end = left + wi;
+      }
+      s += '<text x="' + (end + 10) + '" y="' + (y + 23) + '" fill="#F0F2F8" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">' + r.rank.toFixed(2) + '</text>';
+      var tag = sel ? "Selected" : (c.pool.indexOf(r) < 0 ? "Stock 2D SBV not Up" : (c.gateDown ? "Entry blocked by gate" : "Bench"));
+      s += '<text x="' + (W - 16) + '" y="' + (y + 23) + '" fill="' + (sel ? "#22C55E" : "#8A94A8") + '" font-size="12.5" text-anchor="end">' + tag + '</text>';
+    });
+    var yb = top + Math.max(list.length, 1) * rh + 48;
+    s += '<text x="24" y="' + yb + '" fill="#8A94A8" font-size="12.5">Verified snapshot Friday 18 December 2026. House 38-stock universe selected in 2026 with acknowledged hindsight.</text>';
+    s += '<text x="24" y="' + (yb + 20) + '" fill="#8A94A8" font-size="12.5">General information only, not a recommendation. Hypothetical results are not a reliable indicator of future performance.</text>';
+    s += '</svg>';
+    $("chart").innerHTML = s;
+  }
+
+  function render() {
+    var c = compute();
+    $("w-iqs-out").textContent = Math.round(c.w * 100) + "% IQS / " + Math.round((1 - c.w) * 100) + "% RRG";
+    $("iqs-min-out").textContent = c.thr.toFixed(1);
+    $("max-pos-out").textContent = String(c.maxp);
+    var nIqs = c.rows.filter(function (r) { return r.iqsGate; }).length;
+    $("s-iqs").textContent = nIqs + " / 38";
+    $("s-qual").textContent = c.quals.length + " / 38";
+    $("s-sel").textContent = String(c.selected.length);
+    var invested = c.selected.reduce(function (a, r) { return a + (c.weights[r.t] || 0); }, 0);
+    $("s-inv").textContent = (invested * 100).toFixed(1) + "%";
+    $("s-cash").textContent = ((1 - invested) * 100).toFixed(1) + "%";
+    var gateTxt;
+    if (c.v.gate === "none") gateTxt = "T1 has no SBV gate: exposure is not capped by the market.";
+    else gateTxt = c.v.name + " uses " + c.v.gate + " 2D SBV. Latest completed 2D bar (16-17 Dec 2026): " + c.v.gate + " " + MKT[c.v.gate] + ". " +
+      (c.gateDown ? "Gate is Down: equity capped at " + c.v.cap + "% and new entries blocked, so a fresh book makes no new buys at this snapshot." : "Gate is Up: no cap from the market gate.");
+    if (c.v.stock) gateTxt += " T4 also requires the stock's own 2D SBV to be Up at entry (" + c.pool.length + " of " + c.quals.length + " qualifiers meet it).";
+    $("gate-msg").textContent = gateTxt;
+    $("variant-hist").textContent = c.v.name + " (" + c.v.desc + ") hypothetical backtest 4 Jan 2021 - 18 Dec 2026: " + c.v.ret + ", max drawdown " + c.v.dd + ". Hypothetical historical backtest on a hindsight-selected universe.";
+
+    var tb = "";
+    c.rows.forEach(function (r) {
+      var status, cls = "";
+      if (r.sel) { status = "Selected #" + r.sel + " (" + ((c.weights[r.t] || 0) * 100).toFixed(2) + "%)"; cls = ' style="background:rgba(34,197,94,0.10)"'; }
+      else if (r.qual && c.pool.indexOf(r) < 0) status = "Qualifier #" + r.qRank + ", excluded by stock 2D SBV";
+      else if (r.qual && c.gateDown) status = "Qualifier #" + r.qRank + ", entry blocked by market gate";
+      else if (r.qual) status = "Bench qualifier #" + r.qRank;
+      else if (!r.iqsGate) status = "Exit/skip: IQS below " + c.thr.toFixed(1);
+      else if (r.quad === "Weakening" || r.quad === "Lagging") status = r.quad + ": no new entry" + (r.quad === "Weakening" ? " (existing holding held)" : " (existing holding sold Monday open)");
+      else status = "Heading test failed";
+      tb += '<tr data-ticker="' + r.t + '"' + cls + '><td>' + r.rankAll + '</td><td><strong>' + r.t + '</strong></td><td>' + esc(r.sub) + '</td><td>' + r.iqs.toFixed(1) + '</td>' +
+        '<td>' + (r.iqsGate ? '<span class="pos">Pass</span>' : '<span class="neg">Fail</span>') + '</td><td>' + r.quad + '</td><td>' + r.dR.toFixed(2) + '</td><td>' + r.dM.toFixed(2) + '</td>' +
+        '<td>' + (r.rrgGate ? '<span class="pos">Pass</span>' : '<span class="neg">Fail</span>') + '</td><td>' + r.rrg.toFixed(3) + '</td><td><strong>' + r.rank.toFixed(3) + '</strong></td>' +
+        '<td>' + (r.qual ? '<span class="pos">Yes</span>' : '<span class="neg">No</span>') + '</td><td>' + r.sbv2d + '</td><td>' + status + '</td></tr>';
+    });
+    $("tbody").innerHTML = tb;
+
+    var ob = "";
+    c.selected.forEach(function (r) {
+      var wt = c.weights[r.t] || 0;
+      ob += '<tr><td>Buy (slot fill)</td><td><strong>' + r.t + '</strong></td><td>#' + r.qRank + '</td><td>' + r.rank.toFixed(3) + '</td><td>' + (wt * 100).toFixed(2) + '%</td><td>US$' + Math.round(wt * 100000).toLocaleString("en-AU") + '</td><td>Passed both gates; ranked in top ' + c.maxp + ' under ' + c.v.name + '</td></tr>';
+    });
+    if (!c.selected.length) ob = '<tr><td colspan="7">No new buys: ' + (c.gateDown ? c.v.name + " blocks new entries while its gate index 2D SBV is Down." : "no stock qualifies under these settings.") + '</td></tr>';
+    $("orders").innerHTML = ob;
+    drawChart(c);
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    ["w-iqs", "iqs-min", "max-pos", "variant"].forEach(function (id) { $(id).addEventListener("input", render); $(id).addEventListener("change", render); });
+    $("reset").addEventListener("click", function () { $("w-iqs").value = 65; $("iqs-min").value = 60; $("max-pos").value = 8; $("variant").value = "T1"; render(); });
+    render();
+  });
+})();
+</script>
+
+</body>
+</html>

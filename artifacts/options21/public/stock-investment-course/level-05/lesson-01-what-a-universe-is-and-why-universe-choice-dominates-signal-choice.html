@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01: What a Universe Is and Why Universe Choice Dominates Signal Choice | Level 5 | Stock Investment Course</title>
+<meta name="description" content="A universe is the defined, auditable list of securities eligible for the portfolio at each point in time. This lesson defines static and dynamic universes and shows, with the verified house backtests, why the choice of universe often matters more than the choice of signal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 5: Building and Testing a Universe</a> &rsaquo; Lesson 01</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 5 &middot; Lesson 01 of 6 &middot; 90 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>What a Universe Is and Why Universe Choice Dominates Signal Choice</h1>
+    <p class="lede">A universe is the defined, auditable list of securities eligible for the portfolio at each point in time. This lesson defines static and dynamic universes and shows, with the verified house backtests, why the choice of universe often matters more than the choice of signal.</p>
+    <section class="audio-box" aria-label="Lesson 01 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 01 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-01.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson One: What a universe is, and why universe choice dominates signal choice. A universe is the defined, auditable list of securities that are eligible for your portfolio at any point in time. Before any Ivanhoe Quality Score, any Relative Rotation Graph reading or any SBV market gate is applied, someone has already decided which stocks are allowed onto the field. That decision shapes everything that follows. A static universe is a single list applied across the whole history, usually the list as it looks today. A dynamic, or point-in-time, universe is a time series: it records which stocks were eligible on each Friday, including names that were later removed, acquired or delisted. Why does universe choice dominate? Because the signal can only choose among the fish in the pond. In the verified house backtests, from the fourth of January twenty twenty-one to the eighteenth of December twenty twenty-six, the focused thirty-eight-stock universe with the S P Y two-day SBV gate, called T two, returned plus seventy-one point five nine percent. The broad eleven-sector check with the same S P Y two-day SBV gate, called Layer three A, returned plus forty-one point seven zero percent. That gap is large, but it is not a clean test of the universe alone. The thirty-eight-stock universe was selected in twenty twenty-six with hindsight of which names became winners, the quality thresholds differ, and cash levels differ. And the signal still matters: the same focused universe without any SBV gate, T one, returned plus one hundred and fifty point seven one percent, but with a maximum drawdown of minus thirty-four point one two percent. S P Y buy and hold returned plus one hundred and nine point eight two percent over the same window. The honest lesson is that the universe is a prior about which businesses are likely to compound, and it must be declared, documented and stress-tested. All of these results are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Define an investment universe as a time-indexed, auditable eligibility list.</li>
+      <li>Distinguish static universes from dynamic, point-in-time universes.</li>
+      <li>Explain why universe choice usually dominates signal choice in a rules-based process.</li>
+      <li>Read the verified house backtests honestly, separating universe effects from signal and market-gate effects.</li>
+      </ul>
+    </section>
+    
+<h2>1. Defining a universe</h2>
+<p>An <strong>investment universe</strong> is the defined, auditable list of securities that are eligible for the portfolio at any point in time. The word <em>auditable</em> matters: a second person should be able to take your written rules and reconstruct, for any Friday in the past, exactly which stocks were allowed in and which were not, without using anything that was not known on that Friday.</p>
+<p>In the house RRG + IQS + SBV framework the universe is the first decision in the chain. The Ivanhoe Quality Score (IQS) screens fundamentals, the Optuma-calibrated weekly RRG screens relative rotation, and the optional 2D SBV market gate controls exposure. None of these can select a stock that the universe never admitted. As the curriculum puts it, the signal matters, but the fish matter more than the lure.</p>
+<div class="formula-box">Universe (Friday t) = { securities that meet the written eligibility rules using only information public on or before Friday t }</div>
+
+<h2>2. Static vs dynamic universes</h2>
+<div class="table-wrap"><table>
+  <thead><tr><th>Feature</th><th>Static universe</th><th>Dynamic (point-in-time) universe</th></tr></thead>
+  <tbody>
+    <tr><td>Definition</td><td>One list, applied to the whole history</td><td>A time series of eligible sets, one per Friday</td></tr>
+    <tr><td>Typical construction</td><td>Today&rsquo;s list of well-known winners, pushed backwards</td><td>Index constituents or charter rules as they stood on each date</td></tr>
+    <tr><td>Delisted / acquired names</td><td>Usually absent</td><td>Present until their removal date, with delisting return recorded</td></tr>
+    <tr><td>Main risk</td><td>Survivorship and hindsight bias</td><td>Data availability; rules themselves may still carry hindsight</td></tr>
+    <tr><td>Audit trail</td><td>Weak</td><td>Membership log with dates and reasons</td></tr>
+  </tbody>
+</table></div>
+<p>The house 38-stock universe is, in practice, a static list chosen in 2026. That is not automatically wrong for <em>live</em> investing going forward, because from today the list can be logged point-in-time. It is, however, a serious limitation for interpreting its <em>historical</em> backtest, which is the subject of Lesson 3.</p>
+
+<h2>3. Why universe choice dominates signal choice</h2>
+<p>A signal ranks and times entries within a universe. If the universe is full of businesses that compounded strongly over the test window, almost any sensible momentum or quality rule will look good. If the universe is broad and includes sectors that lagged, the same rule will look ordinary. The table below shows the verified house results for 4 January 2021 to 18 December 2026 (1,498 US trading days, 312 Fridays; US$100,000 start; 5 bps per side; total-return adjusted prices).</p>
+<div class="table-wrap"><table data-backtest-table="universe-comparison">
+  <caption style="caption-side:top;text-align:left;color:var(--muted);padding-bottom:6px">Verified house research results, 4 Jan 2021 &ndash; 18 Dec 2026. Hypothetical historical simulations; the 38-stock results use a universe selected in 2026 with hindsight.</caption>
+  <thead><tr><th>Portfolio</th><th>Universe</th><th>Market gate</th><th>Total return</th><th>CAGR</th><th>Ann. volatility</th><th>Max drawdown</th><th>Avg invested</th></tr></thead>
+  <tbody>
+    <tr><td>T1: RRG + IQS</td><td>Focused 38-stock (hindsight-selected)</td><td>None</td><td><strong>+150.71%</strong></td><td>16.72%</td><td>22.75%</td><td>&minus;34.12%</td><td>96.3%</td></tr>
+    <tr><td>T2: RRG + IQS</td><td>Focused 38-stock (hindsight-selected)</td><td>SPY 2D SBV, 50% cap</td><td><strong>+71.59%</strong></td><td>9.51%</td><td>14.71%</td><td>&minus;24.89%</td><td>56.8%</td></tr>
+    <tr><td>L3A: 11-sector (132 stocks)</td><td>Broad 11-sector</td><td>SPY 2D SBV, 50% cap</td><td><strong>+41.70%</strong></td><td>6.04%</td><td>9.85%</td><td>&minus;20.34%</td><td>43.6%</td></tr>
+    <tr><td>L2: 11-sector (132 stocks), IQS &ge; 65</td><td>Broad 11-sector</td><td>None</td><td>+32.94%</td><td>4.91%</td><td>13.95%</td><td>&minus;24.10%</td><td>75.9%</td></tr>
+    <tr><td>L1: 11-sector RRG ETFs</td><td>11 sector ETFs</td><td>None</td><td>+68.06%</td><td>9.13%</td><td>15.58%</td><td>&minus;26.12%</td><td>94.1%</td></tr>
+    <tr><td>SPY buy &amp; hold</td><td>Benchmark</td><td>&mdash;</td><td>+109.82%</td><td>13.28%</td><td>16.95%</td><td>&minus;24.50%</td><td>100.0%</td></tr>
+    <tr><td>QQQ buy &amp; hold</td><td>Benchmark</td><td>&mdash;</td><td>+122.33%</td><td>14.39%</td><td>23.02%</td><td>&minus;35.12%</td><td>100.0%</td></tr>
+  </tbody>
+</table></div>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical simulation on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div><figure class="diagram">
+  <img src="diagrams/l5-focused-vs-broad-universe.png" alt="Figure 5.1: Focused 38-stock universe vs broad 11-sector check, 4 January 2021 to 18 December 2026. Like-for-like under the same SPY 2D SBV gate: T2 +71.59% vs L3A +41.70%. The 38-stock universe was selected in 2026 with hindsight. Hypothetical historical simulations; past performance is not a reliable indicator of future performance." loading="lazy">
+  <figcaption><span>Figure 5.1: Focused 38-stock universe vs broad 11-sector check, 4 January 2021 to 18 December 2026. Like-for-like under the same SPY 2D SBV gate: T2 +71.59% vs L3A +41.70%. The 38-stock universe was selected in 2026 with hindsight. Hypothetical historical simulations; past performance is not a reliable indicator of future performance.</span><span><a href="diagrams/l5-focused-vs-broad-universe.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l5-focused-vs-broad-universe.png" download>Download PNG</a></span></figcaption>
+</figure>
+<h2>4. Reading the comparison honestly</h2>
+<p>The fairest comparison available is <strong>like-for-like under the same market gate</strong>: T2 (focused 38-stock, SPY 2D SBV gate, 50% cap) at <strong>+71.59%</strong> against L3A (broad 11-sector, 132 stocks, SPY 2D SBV gate, 50% cap) at <strong>+41.70%</strong>. The focused universe produced a higher hypothetical return, but it also ran higher volatility (14.71% vs 9.85%) and a deeper maximum drawdown (&minus;24.89% vs &minus;20.34%). And the focused universe carries hindsight selection, so part of the gap may simply reflect knowing, in 2026, which AI and technology names had won.</p>
+<div class="worked-example">
+  <h4>Worked critique: three comparisons, three different conclusions</h4>
+  <ul>
+    <li><strong>&ldquo;The focused universe returned +150.71% vs +41.70% for the broad universe.&rdquo;</strong> This compares T1, which had <em>no</em> SBV gate and was 96.3% invested on average, with L3A, which had the gate and was only 43.6% invested. It mixes universe, gate and cash effects, so it overstates the universe effect.</li>
+    <li><strong>&ldquo;T2 +71.59% vs L3A +41.70%.&rdquo;</strong> Same gate, so more comparable, but still not identical: the broad check used IQS &ge; 65 in its no-gate variant and held more cash on average (56.4% vs 43.2%). Treat the difference as suggestive, not proof.</li>
+    <li><strong>&ldquo;The focused universe beat SPY.&rdquo;</strong> Only T1 (+150.71%) beat SPY (+109.82%). T2 (+71.59%) did not, although with lower volatility and a similar maximum drawdown. A universe claim should always say which variant is being compared.</li>
+  </ul>
+</div>
+<p>The signal and the gate clearly matter too. On the same 38 stocks, adding the SPY 2D SBV gate took T1&rsquo;s +150.71% down to T2&rsquo;s +71.59%, while cutting volatility from 22.75% to 14.71% and maximum drawdown from &minus;34.12% to &minus;24.89%. Universe choice dominates in the sense that it sets the opportunity set and the factor exposures, not in the sense that nothing else matters.</p>
+
+<h2>5. The universe as a prior</h2>
+<p>A focused universe expresses a <strong>prior</strong>: a belief about which kinds of businesses are likely to compound, for example large, profitable technology platforms and durable non-tech compounders. A prior is legitimate when it is written down before testing, justified on economic grounds, and disclosed with its biases. It is not legitimate when it is quietly tuned until the backtest looks good. The universe is a prior; it is not a claim that any signal is universally best.</p>
+<p>For an Australian investor the same logic applies to local choices: an ASX 200 universe, an S&amp;P/ASX 20 &ldquo;compounders&rdquo; subset, or a global universe accessed through an international broker or CHESS-sponsored holdings all carry priors that should be stated.</p>
+<div class="callout"><strong>Key takeaways:</strong> A universe is a time-indexed, auditable eligibility list. Static lists applied backwards invite survivorship and hindsight bias. Like-for-like, T2 (+71.59%) beat the broad 11-sector L3A (+41.70%), but the 38-stock universe was chosen with hindsight and carried more volatility. Always state which variant is compared, and treat the universe as a declared prior. Hypothetical historical simulations on a hindsight-selected universe; past performance is not a reliable indicator of future performance.</div>
+
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="index.html">&larr; Level 5 Hub</a>
+      <a class="btn" href="index.html">Level 5 Hub</a>
+      <a class="btn primary" href="lesson-02-the-house-38-stock-universe-across-four-subsectors-stated-honestly.html">Lesson 02: The House 38-Stock Universe Across Four Subsectors — Stated Honestly &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

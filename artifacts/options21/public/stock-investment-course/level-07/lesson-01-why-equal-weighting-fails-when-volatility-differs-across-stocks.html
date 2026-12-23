@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 01: Why Equal Weighting Fails When Volatility Differs Across Stocks | Level 7 | Stock Investment Course</title>
+<meta name="description" content="Equal weighting gives every holding the same dollars but not the same risk. This lesson shows, with real 20-day volatilities from the 18 December 2026 snapshot, how a few volatile names can dominate the risk of an equal-weighted book, and why the house framework weights by inverse volatility instead.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 7: Portfolio Construction</a> &rsaquo; Lesson 01</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 7 &middot; Lesson 01 of 6 &middot; 120 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Why Equal Weighting Fails When Volatility Differs Across Stocks</h1>
+    <p class="lede">Equal weighting gives every holding the same dollars but not the same risk. This lesson shows, with real 20-day volatilities from the 18 December 2026 snapshot, how a few volatile names can dominate the risk of an equal-weighted book, and why the house framework weights by inverse volatility instead.</p>
+    <section class="audio-box" aria-label="Lesson 01 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 01 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-01.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson One: Why equal weighting fails when volatility differs across stocks. Equal weighting is simple and popular: split the money evenly, one eighth each across eight names. But equal dollars do not mean equal risk. On the Friday eighteenth of December twenty twenty-six snapshot, the top eight eligible house names had twenty-day daily volatilities ranging from about one point two six percent for Visa to about four point eight three percent for Broadcom. Under equal weights of twelve and a half percent each, Broadcom contributed about twenty-two point nine percent of the book&#x27;s volatility proxy, while Visa contributed about six percent. The portfolio&#x27;s daily volatility over the previous one hundred and twenty sessions was about one point two seven percent under equal weights, against about one point two one percent under inverse-volatility weights. Inverse-volatility weighting gives more to calmer names and less to jumpy ones, so each holding carries a more similar share of risk. Equal weighting is not wrong for every purpose, but for a concentrated eight-name portfolio it lets the most volatile stocks quietly drive the outcome. This is a historical snapshot used for teaching, general information only. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Explain the difference between weighting by dollars and weighting by risk.</li>
+      <li>Measure how much each holding contributes to portfolio volatility under equal weights.</li>
+      <li>Compute a simple risk-share proxy (weight times 20-day daily volatility) for each holding.</li>
+      <li>Describe why the house framework uses inverse 20-day volatility weighting for its 8-name portfolio.</li>
+      </ul>
+    </section>
+    
+<h2>1. Equal dollars are not equal risk</h2>
+<p>Once Level 6 has produced a ranked list of candidates, the next question is how much of the account each chosen stock should receive. The simplest answer is <strong>equal weighting</strong>: with a maximum of 8 names, give each one 12.5% of equity. It is transparent, easy to audit and needs no estimation. Its weakness is that it treats every stock as if it carried the same risk.</p>
+<p>Stocks differ widely in how much they move. Across the 38 house stocks on 18 December 2026, the 20-day daily volatility ranged from about 1.14% (COST) to about 9.08% (NVDA), with a median near 3.16%. If one holding moves four times as much as another, an equal dollar allocation gives the first holding roughly four times the influence on the portfolio's day-to-day result.</p>
+<div class="formula-box">Risk-share proxy for holding i = w<sub>i</sub> &times; &sigma;<sub>i</sub> &nbsp;&divide;&nbsp; &Sigma;<sub>j</sub> (w<sub>j</sub> &times; &sigma;<sub>j</sub>)<br>where w<sub>i</sub> is the weight and &sigma;<sub>i</sub> is the 20-day daily return volatility.</div>
+<p>The proxy ignores correlations, so it is not an exact risk decomposition, but it is a quick, auditable way to see which names dominate a book.</p>
+
+<h2>2. Worked example: the top 8 eligible names on 18 December 2026</h2>
+<p style="color:var(--muted);font-size:14px" data-data-note="stored-bars"><strong>Data note:</strong> the 20-day daily volatilities in this lesson were computed from the stored daily bars for the house universe, using the standard deviation of the last 20 daily close-to-close returns up to and including Friday 18 December 2026 (the same convention as the house backtest). The ranked list applies the house gates as written (IQS at least 60.0 and the weekly RRG entry gate) and the house ranking rank_score = 0.65 &times; IQS + 0.35 &times; rrg_score. It is a worked sizing example on a dated snapshot, not a recommendation to buy, sell or hold any stock.</p>
+<p>On Friday 18 December 2026, 14 of the 38 house stocks passed both the IQS gate (at least 60.0) and the weekly RRG entry gate. Taking the top 8 by rank score gives: V, AVGO, ISRG, SPGI, META, LLY, INTU, CSCO. The table compares equal weights with raw inverse-volatility weights (before the 18% cap, which Lesson 4 adds).</p>
+<div class="table-wrap"><table data-sizing-table="raw"><caption style="caption-side:top;text-align:left;color:var(--muted);padding-bottom:6px">Top 8 eligible house names, Friday 18 December 2026: equal weight vs raw inverse 20-day volatility weight.</caption><thead><tr><th>Rank</th><th>Ticker</th><th>Subsector</th><th>IQS</th><th>RRG quadrant</th><th>20-day daily vol</th><th>Equal weight</th><th>Inverse-vol weight (raw)</th><th>Weight &times; vol (risk proxy)</th></tr></thead><tbody><tr><td>1</td><td><strong>V</strong></td><td>Non-Tech Compounders</td><td>91.7</td><td>Leading</td><td>1.264%</td><td>12.50%</td><td><strong>21.50%</strong></td><td>0.272%</td></tr><tr><td>2</td><td><strong>AVGO</strong></td><td>Semiconductors &amp; AI HW</td><td>91.5</td><td>Improving</td><td>4.832%</td><td>12.50%</td><td><strong>5.62%</strong></td><td>0.272%</td></tr><tr><td>3</td><td><strong>ISRG</strong></td><td>Non-Tech Compounders</td><td>85.6</td><td>Leading</td><td>2.241%</td><td>12.50%</td><td><strong>12.13%</strong></td><td>0.272%</td></tr><tr><td>4</td><td><strong>SPGI</strong></td><td>Non-Tech Compounders</td><td>84.0</td><td>Leading</td><td>1.600%</td><td>12.50%</td><td><strong>16.98%</strong></td><td>0.272%</td></tr><tr><td>5</td><td><strong>META</strong></td><td>Mega-Cap Cloud/AI</td><td>86.8</td><td>Leading</td><td>3.202%</td><td>12.50%</td><td><strong>8.49%</strong></td><td>0.272%</td></tr><tr><td>6</td><td><strong>LLY</strong></td><td>Non-Tech Compounders</td><td>81.0</td><td>Leading</td><td>1.466%</td><td>12.50%</td><td><strong>18.53%</strong></td><td>0.272%</td></tr><tr><td>7</td><td><strong>INTU</strong></td><td>Software, Cyber &amp; Net</td><td>86.1</td><td>Leading</td><td>3.258%</td><td>12.50%</td><td><strong>8.34%</strong></td><td>0.272%</td></tr><tr><td>8</td><td><strong>CSCO</strong></td><td>Software, Cyber &amp; Net</td><td>84.3</td><td>Improving</td><td>3.230%</td><td>12.50%</td><td><strong>8.41%</strong></td><td>0.272%</td></tr><tr><td colspan="7"><strong>Total deployed</strong></td><td><strong>100.00%</strong></td><td><strong>US$100,000</strong></td></tr><tr><td colspan="7">Cash</td><td>0.00%</td><td>US$0</td></tr></tbody></table></div>
+<figure class="diagram">
+  <img src="diagrams/l7-equal-vs-inverse-vol-weighting.png" alt="Figure 7.1: Equal weight vs inverse 20-day volatility weighting for the top 8 eligible house names on Friday 18 December 2026 (20-day daily volatility computed from stored daily bars). Weights shown before the 18% cap." loading="lazy">
+  <figcaption><span>Figure 7.1: Equal weight vs inverse 20-day volatility weighting for the top 8 eligible house names on Friday 18 December 2026 (20-day daily volatility computed from stored daily bars). Weights shown before the 18% cap.</span><span><a href="diagrams/l7-equal-vs-inverse-vol-weighting.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-equal-vs-inverse-vol-weighting.png" download>Download PNG</a></span></figcaption>
+</figure>
+<p>Read the last column as a rough share of risk. Under equal weights, the two most volatile names, AVGO (4.832%) and INTU (3.258%), together with CSCO and META, account for most of the volatility proxy, while the calmest names, V (1.264%) and LLY (1.466%), contribute little. Inverse-volatility weighting pulls the proxy shares close together: each uncapped name contributes about one eighth.</p>
+
+<h2>3. What the portfolio actually did</h2>
+<p>Using the daily returns of these 8 stocks over the 120 sessions from 2026-07-01 to 2026-12-18, the standard deviation of daily portfolio returns was:</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Weighting</th><th>Invested</th><th>Portfolio daily volatility (120 sessions)</th></tr></thead>
+<tbody>
+<tr><td>Equal weight (12.50% each)</td><td>100.00%</td><td>1.265%</td></tr>
+<tr><td>Inverse 20-day volatility (raw)</td><td>100.00%</td><td>1.209%</td></tr>
+<tr><td>Inverse 20-day volatility with 18% cap</td><td>95.97%</td><td>1.168%</td></tr>
+</tbody></table></div>
+<p>The difference is modest here because these large caps were not extremely dispersed and correlations were low, but the direction is the point: inverse-volatility weighting lowered realised portfolio volatility without any forecast of returns. In other periods, or with more volatile candidates, the gap can be larger. A lower-volatility portfolio is not automatically a higher-returning one.</p>
+
+<h2>4. Why not weight by conviction or rank?</h2>
+<ul>
+  <li><strong>Rank is ordinal.</strong> A rank score orders candidates; it does not measure how much risk each adds. Putting the largest weight on the top-ranked name can concentrate the book in one stock.</li>
+  <li><strong>Volatility is measurable point-in-time.</strong> The 20-day volatility uses only closes up to the Friday snapshot, so it introduces no lookahead.</li>
+  <li><strong>Rules beat judgement under stress.</strong> A written weighting rule is repeatable and auditable in the rebalance memo; discretionary sizing is hard to review.</li>
+</ul>
+<div class="callout"><strong>Limits:</strong> inverse-volatility weighting assumes recent volatility is a useful guide to near-term risk. Volatility changes, gaps happen, and calm stocks can fall sharply on news. It balances risk approximately; it does not remove it.</div>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical simulation on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div>
+
+<h2>Key takeaways</h2>
+<ul class="takeaways">
+  <li>Equal weighting equalises dollars, not risk; volatile names dominate an equal-weighted book.</li>
+  <li>On 18 December 2026 the top 8 eligible names ranged from 1.264% (V) to 4.832% (AVGO) in 20-day daily volatility.</li>
+  <li>The risk-share proxy (weight &times; volatility) shows the imbalance quickly.</li>
+  <li>Inverse-volatility weighting gives more to calmer names and produced slightly lower realised portfolio volatility in the 120-session window.</li>
+  <li>Weights are computed from Friday data only, then acted on at the Monday open: zero lookahead.</li>
+</ul>
+
+    <div class="callout"><strong>Practise:</strong> try these numbers in the <a href="tools/inverse-vol-portfolio-sizer.html">Inverse-Volatility Portfolio Sizer</a> and record your results in the <a href="templates/level-07-portfolio-sizing-sheet.csv" download>portfolio sizing sheet</a>.</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="index.html">&larr; Level 7 Hub</a>
+      <a class="btn" href="index.html">Level 7 Hub</a>
+      <a class="btn primary" href="lesson-02-inverse-20-day-volatility-weighting-and-the-0-8-volatility-floor.html">Lesson 02: Inverse 20-Day Volatility Weighting and the 0.8% Volatility Floor &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

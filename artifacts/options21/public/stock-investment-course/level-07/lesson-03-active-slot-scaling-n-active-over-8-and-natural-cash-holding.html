@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 03: Active-Slot Scaling (n_active / 8) and Natural Cash Holding | Level 7 | Stock Investment Course</title>
+<meta name="description" content="The house portfolio has 8 slots. When fewer than 8 names qualify, the inverse-volatility weights are scaled by n_active / 8, so only about n/8 of capital is deployed and the rest stays in cash. This lesson explains why the rule never force-concentrates into fewer names, and how cash earns or costs a return.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 7: Portfolio Construction</a> &rsaquo; Lesson 03</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 7 &middot; Lesson 03 of 6 &middot; 130 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Active-Slot Scaling (n_active / 8) and Natural Cash Holding</h1>
+    <p class="lede">The house portfolio has 8 slots. When fewer than 8 names qualify, the inverse-volatility weights are scaled by n_active / 8, so only about n/8 of capital is deployed and the rest stays in cash. This lesson explains why the rule never force-concentrates into fewer names, and how cash earns or costs a return.</p>
+    <section class="audio-box" aria-label="Lesson 03 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 03 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-03.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Three: Active-slot scaling, n active divided by eight, and natural cash holding. The house portfolio has eight slots. When all eight are filled, the raw inverse-volatility weights are used as they are. When fewer names qualify, say five, the weights are scaled by five eighths. Each name keeps its relative share, but only about five eighths of the capital is deployed, and the rest stays in cash. The rule never force-concentrates the account into fewer names. Using the eighteenth of December twenty twenty-six data, the top eight names deployed about ninety-six percent after the eighteen percent cap. The top five deployed about fifty-nine point seven percent, and the top three about thirty-five percent. Without scaling, three names would have split the whole account, with Visa alone at about fifty-five percent before caps. Cash is not wasted. In the verified house backtest, T two, with the S P Y two-day SBV gate, returned plus seventy-one point five nine percent with zero cash interest, and plus eighty-nine point eight seven percent when cash earned four percent a year. T three b, with the QQQ two-day SBV gate and a seventy percent cap, rose from plus sixty-three point nine zero percent to plus seventy-nine point four zero percent. These are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Apply the n_active / 8 scaling factor to raw inverse-volatility weights.</li>
+      <li>Explain why empty slots become cash rather than larger positions in the remaining names.</li>
+      <li>Compute deployed capital and the cash buffer for 8, 5 and 3 active names.</li>
+      <li>Interpret the verified cash-interest sensitivity for the SBV-gated variants T2 and T3b.</li>
+      </ul>
+    </section>
+    
+<h2>1. Eight slots, and what happens when some are empty</h2>
+<p>The house portfolio holds at most <strong>8 names</strong>. Candidates must pass the IQS gate and the RRG entry gate, and sometimes fewer than 8 do, or exits leave slots empty until new candidates qualify. A tempting response is to spread all the money across the names that did qualify. The house rule does the opposite:</p>
+<div class="formula-box">target<sub>i</sub> = raw<sub>i</sub> &times; (n_active &divide; 8)<br>cash buffer &asymp; 1 &minus; n_active &divide; 8 &nbsp;(before caps and market-gate limits)</div>
+<p>Each qualifying name is sized as if it occupied one of 8 slots. If only 5 qualify, roughly 5/8 of capital is deployed and about 3/8 stays in cash. <strong>Never force-concentrate into fewer names.</strong> The cash buffer is a deliberate risk control: when the signal finds few good candidates, the portfolio automatically takes less risk.</p>
+
+<h2>2. Worked examples: 8, 5 and 3 active names</h2>
+<p style="color:var(--muted);font-size:14px" data-data-note="stored-bars"><strong>Data note:</strong> the 20-day daily volatilities in this lesson were computed from the stored daily bars for the house universe, using the standard deviation of the last 20 daily close-to-close returns up to and including Friday 18 December 2026 (the same convention as the house backtest). The ranked list applies the house gates as written (IQS at least 60.0 and the weekly RRG entry gate) and the house ranking rank_score = 0.65 &times; IQS + 0.35 &times; rrg_score. It is a worked sizing example on a dated snapshot, not a recommendation to buy, sell or hold any stock.</p>
+<h3>8 active names: scale 8/8 = 100.0%</h3>
+<div class="table-wrap"><table data-sizing-table="scaled"><caption style="caption-side:top;text-align:left;color:var(--muted);padding-bottom:6px">8 active names from the same ranked list, US$100,000 account, no SBV cap.</caption><thead><tr><th>Rank</th><th>Ticker</th><th>Subsector</th><th>IQS</th><th>RRG quadrant</th><th>20-day daily vol</th><th>Raw inverse-vol weight</th><th>Scaled by n/8</th><th>After 18% cap</th><th>Dollars (US$100,000)</th></tr></thead><tbody><tr><td>1</td><td><strong>V</strong></td><td>Non-Tech Compounders</td><td>91.7</td><td>Leading</td><td>1.264%</td><td>21.50%</td><td>21.50%</td><td><strong>18.00%</strong> (capped)</td><td>US$18,000</td></tr><tr><td>2</td><td><strong>AVGO</strong></td><td>Semiconductors &amp; AI HW</td><td>91.5</td><td>Improving</td><td>4.832%</td><td>5.62%</td><td>5.62%</td><td><strong>5.62%</strong></td><td>US$5,624</td></tr><tr><td>3</td><td><strong>ISRG</strong></td><td>Non-Tech Compounders</td><td>85.6</td><td>Leading</td><td>2.241%</td><td>12.13%</td><td>12.13%</td><td><strong>12.13%</strong></td><td>US$12,127</td></tr><tr><td>4</td><td><strong>SPGI</strong></td><td>Non-Tech Compounders</td><td>84.0</td><td>Leading</td><td>1.600%</td><td>16.98%</td><td>16.98%</td><td><strong>16.98%</strong></td><td>US$16,979</td></tr><tr><td>5</td><td><strong>META</strong></td><td>Mega-Cap Cloud/AI</td><td>86.8</td><td>Leading</td><td>3.202%</td><td>8.49%</td><td>8.49%</td><td><strong>8.49%</strong></td><td>US$8,486</td></tr><tr><td>6</td><td><strong>LLY</strong></td><td>Non-Tech Compounders</td><td>81.0</td><td>Leading</td><td>1.466%</td><td>18.53%</td><td>18.53%</td><td><strong>18.00%</strong> (capped)</td><td>US$18,000</td></tr><tr><td>7</td><td><strong>INTU</strong></td><td>Software, Cyber &amp; Net</td><td>86.1</td><td>Leading</td><td>3.258%</td><td>8.34%</td><td>8.34%</td><td><strong>8.34%</strong></td><td>US$8,339</td></tr><tr><td>8</td><td><strong>CSCO</strong></td><td>Software, Cyber &amp; Net</td><td>84.3</td><td>Improving</td><td>3.230%</td><td>8.41%</td><td>8.41%</td><td><strong>8.41%</strong></td><td>US$8,412</td></tr><tr><td colspan="8"><strong>Total deployed</strong></td><td><strong>95.97%</strong></td><td><strong>US$95,968</strong></td></tr><tr><td colspan="8">Cash</td><td>4.03%</td><td>US$4,032</td></tr></tbody></table></div>
+<h3>5 active names: scale 5/8 = 62.5%</h3>
+<div class="table-wrap"><table data-sizing-table="scaled"><caption style="caption-side:top;text-align:left;color:var(--muted);padding-bottom:6px">5 active names from the same ranked list, US$100,000 account, no SBV cap.</caption><thead><tr><th>Rank</th><th>Ticker</th><th>Subsector</th><th>IQS</th><th>RRG quadrant</th><th>20-day daily vol</th><th>Raw inverse-vol weight</th><th>Scaled by n/8</th><th>After 18% cap</th><th>Dollars (US$100,000)</th></tr></thead><tbody><tr><td>1</td><td><strong>V</strong></td><td>Non-Tech Compounders</td><td>91.7</td><td>Leading</td><td>1.264%</td><td>33.22%</td><td>20.76%</td><td><strong>18.00%</strong> (capped)</td><td>US$18,000</td></tr><tr><td>2</td><td><strong>AVGO</strong></td><td>Semiconductors &amp; AI HW</td><td>91.5</td><td>Improving</td><td>4.832%</td><td>8.69%</td><td>5.43%</td><td><strong>5.43%</strong></td><td>US$5,431</td></tr><tr><td>3</td><td><strong>ISRG</strong></td><td>Non-Tech Compounders</td><td>85.6</td><td>Leading</td><td>2.241%</td><td>18.74%</td><td>11.71%</td><td><strong>11.71%</strong></td><td>US$11,712</td></tr><tr><td>4</td><td><strong>SPGI</strong></td><td>Non-Tech Compounders</td><td>84.0</td><td>Leading</td><td>1.600%</td><td>26.24%</td><td>16.40%</td><td><strong>16.40%</strong></td><td>US$16,397</td></tr><tr><td>5</td><td><strong>META</strong></td><td>Mega-Cap Cloud/AI</td><td>86.8</td><td>Leading</td><td>3.202%</td><td>13.11%</td><td>8.20%</td><td><strong>8.20%</strong></td><td>US$8,196</td></tr><tr><td colspan="8"><strong>Total deployed</strong></td><td><strong>59.74%</strong></td><td><strong>US$59,736</strong></td></tr><tr><td colspan="8">Cash</td><td>40.26%</td><td>US$40,264</td></tr></tbody></table></div>
+<h3>3 active names: scale 3/8 = 37.5%</h3>
+<div class="table-wrap"><table data-sizing-table="scaled"><caption style="caption-side:top;text-align:left;color:var(--muted);padding-bottom:6px">3 active names from the same ranked list, US$100,000 account, no SBV cap.</caption><thead><tr><th>Rank</th><th>Ticker</th><th>Subsector</th><th>IQS</th><th>RRG quadrant</th><th>20-day daily vol</th><th>Raw inverse-vol weight</th><th>Scaled by n/8</th><th>After 18% cap</th><th>Dollars (US$100,000)</th></tr></thead><tbody><tr><td>1</td><td><strong>V</strong></td><td>Non-Tech Compounders</td><td>91.7</td><td>Leading</td><td>1.264%</td><td>54.78%</td><td>20.54%</td><td><strong>18.00%</strong> (capped)</td><td>US$18,000</td></tr><tr><td>2</td><td><strong>AVGO</strong></td><td>Semiconductors &amp; AI HW</td><td>91.5</td><td>Improving</td><td>4.832%</td><td>14.33%</td><td>5.37%</td><td><strong>5.37%</strong></td><td>US$5,373</td></tr><tr><td>3</td><td><strong>ISRG</strong></td><td>Non-Tech Compounders</td><td>85.6</td><td>Leading</td><td>2.241%</td><td>30.90%</td><td>11.59%</td><td><strong>11.59%</strong></td><td>US$11,586</td></tr><tr><td colspan="8"><strong>Total deployed</strong></td><td><strong>34.96%</strong></td><td><strong>US$34,959</strong></td></tr><tr><td colspan="8">Cash</td><td>65.04%</td><td>US$65,041</td></tr></tbody></table></div>
+<figure class="diagram">
+  <img src="diagrams/l7-active-slot-scaling-cash-buffer.png" alt="Figure 7.2: Active-slot scaling (n_active / 8) and the natural cash buffer, worked on the 18 December 2026 stored daily bars for 8, 5 and 3 active names." loading="lazy">
+  <figcaption><span>Figure 7.2: Active-slot scaling (n_active / 8) and the natural cash buffer, worked on the 18 December 2026 stored daily bars for 8, 5 and 3 active names.</span><span><a href="diagrams/l7-active-slot-scaling-cash-buffer.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-active-slot-scaling-cash-buffer.png" download>Download PNG</a></span></figcaption>
+</figure>
+<p>After the 18% cap, the 8-name book deployed 95.97%, the 5-name book 59.74% and the 3-name book 34.96%. The deployed share is a little below n/8 whenever the cap binds, because the excess removed from a capped name stays in cash rather than being redistributed. Compare the 3-name case with the unscaled raw weights: V 54.78%, AVGO 14.33% and ISRG 30.90%. Scaling by 3/8 cuts each of these to about three eighths.</p>
+
+<h2>3. Market-gate caps stack on top</h2>
+<p>When an optional SBV market gate is used and the 2-day SBV is Down, total equity exposure is capped at 50% (70% in T3b) and new entries are blocked. In the calculator this is applied as a final multiplier on the target weights. For the 8-name book, deployed capital falls from 95.97% with no gate to 67.18% with a 70% cap and 47.98% with a 50% cap.</p>
+
+<h2>4. What cash earns: the verified sensitivity</h2>
+<p>Because slot scaling and market gates leave cash, the return earned on cash matters. The verified house backtest tested a 4% per year cash (T-bill) yield:</p>
+<div class="table-wrap"><table data-cash-sensitivity="true">
+<thead><tr><th>Variant</th><th>0% cash interest</th><th>4% p.a. cash interest</th><th>Difference</th><th>Average cash</th></tr></thead>
+<tbody>
+<tr><td>T2: SPY 2D SBV gate (50% cap)</td><td>+71.59%</td><td><strong>+89.87%</strong></td><td>+18.28 pp</td><td>43.2%</td></tr>
+<tr><td>T3b: QQQ 2D SBV gate (70% cap)</td><td>+63.90%</td><td><strong>+79.40%</strong></td><td>+15.50 pp</td><td>38.5%</td></tr>
+</tbody></table></div>
+<figure class="diagram">
+  <img src="diagrams/l7-cash-yield-sensitivity.png" alt="Figure 7.5: Cash interest sensitivity in the verified house backtest: T2 +71.59% with 0% cash interest vs +89.87% with 4% p.a.; T3b +63.90% vs +79.40%. Hypothetical historical simulation on a hindsight-selected 38-stock universe." loading="lazy">
+  <figcaption><span>Figure 7.5: Cash interest sensitivity in the verified house backtest: T2 +71.59% with 0% cash interest vs +89.87% with 4% p.a.; T3b +63.90% vs +79.40%. Hypothetical historical simulation on a hindsight-selected 38-stock universe.</span><span><a href="diagrams/l7-cash-yield-sensitivity.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l7-cash-yield-sensitivity.png" download>Download PNG</a></span></figcaption>
+</figure>
+<p>The lesson is not that cash will earn 4%; rates change. It is that a rules-based portfolio that holds cash should account for what that cash earns, and that comparing a cash-holding strategy with a fully invested benchmark without considering cash yield understates the strategy.</p>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock AI/Tech + compounders universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Every backtest on it in this course is a <strong>hypothetical historical simulation on a hindsight-selected universe</strong>. Past performance is not a reliable indicator of future performance.</div>
+
+<h2>Key takeaways</h2>
+<ul class="takeaways">
+  <li>Target weight = raw inverse-vol weight &times; (n_active &divide; 8).</li>
+  <li>Empty slots stay in cash; never force-concentrate into fewer names.</li>
+  <li>On 18 December 2026 data: 8 names deployed 95.97%, 5 names 59.74%, 3 names 34.96% (after the 18% cap).</li>
+  <li>SBV gate caps (50% or 70%) apply on top when the 2-day SBV is Down.</li>
+  <li>Verified sensitivity: T2 +71.59% &rarr; +89.87% and T3b +63.90% &rarr; +79.40% with 4% cash interest (hypothetical, hindsight-selected universe).</li>
+</ul>
+
+    <div class="callout"><strong>Practise:</strong> try these numbers in the <a href="tools/inverse-vol-portfolio-sizer.html">Inverse-Volatility Portfolio Sizer</a> and record your results in the <a href="templates/level-07-portfolio-sizing-sheet.csv" download>portfolio sizing sheet</a>.</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-02-inverse-20-day-volatility-weighting-and-the-0-8-volatility-floor.html">&larr; Lesson 02</a>
+      <a class="btn" href="index.html">Level 7 Hub</a>
+      <a class="btn primary" href="lesson-04-single-name-caps-18-percent-and-winner-drift-trim-above-22-percent.html">Lesson 04: Single-Name Caps (18% Entry/Top-Up) and Winner Drift Trim (&gt;22% Back to 18%) &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

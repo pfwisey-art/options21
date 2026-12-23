@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backtest Cost Stress-Test &amp; Hygiene Scorecard | Level 9 | Stock Investment Course</title>
+<meta name="description" content="Level 9 interactive tool: cost and slippage stress test on house backtest variants with a research-hygiene scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../../index.html">Course home</a><a href="../../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="wide">
+
+  <div class="crumbs"><a href="../../index.html">Stock Investment Course</a> &rsaquo; <a href="../index.html">Level 9: Backtesting Discipline and Research Hygiene</a> &rsaquo; Backtest Cost Stress-Test &amp; Hygiene Scorecard</div>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+    <span class="kicker" style="margin:0">Level 9 Interactive Tool 9.1</span>
+    <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+  </div>
+  <h1>Backtest Cost Stress-Test &amp; <em>Hygiene Scorecard</em></h1>
+  <p class="lede">Choose a house variant, set the round-trip cost and slippage (10&ndash;200 bps round trip, i.e. 5&ndash;100 bps per side), toggle cash interest where verified, and complete the 10-item research-hygiene checklist. Stressed returns come from re-running the house backtest engine with only the per-side cost changed; values between grid points are linearly interpolated. Educational tool only: general information, not personal advice.</p>
+
+  <div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight. Results are hypothetical historical simulations (4 January 2021 to 18 December 2026, US$100,000 start). Past performance is not a reliable indicator of future performance.</div>
+
+  <div class="preset-row">
+    <button type="button" class="preset-btn" data-v="t1" data-rt="10">Preset: T1 baseline (5 bps/side)</button>
+    <button type="button" class="preset-btn" data-v="t1" data-rt="100">Preset: T1 at 50 bps/side</button>
+    <button type="button" class="preset-btn" data-v="t2" data-rt="10" data-cash="4">Preset: T2 with 4% cash interest</button>
+    <button type="button" class="preset-btn" data-v="t4" data-rt="60">Preset: T4 at 30 bps/side</button>
+  </div>
+
+  <div class="tool-grid">
+    <div class="panel">
+      <h3 style="margin-top:0">Stress settings</h3>
+      <div class="field"><label for="variant">Variant</label><select class="calc-in" id="variant"><option value="t1" selected>T1 (no SBV gate)</option>
+<option value="t2">T2 (SPY 2D SBV, 50% cap)</option>
+<option value="t3">T3 (QQQ 2D SBV, 50% cap)</option>
+<option value="t3b">T3b (QQQ 2D SBV, 70% cap)</option>
+<option value="t4">T4 (T2 + stock 2D Up at entry)</option></select></div>
+      <div class="field"><label for="cost">Round-trip cost &amp; slippage: <span id="cost-label">10 bps round trip = 5.0 bps per side</span></label>
+        <input class="calc-in" id="cost" type="range" min="10" max="200" step="2" value="10" style="width:100%"></div>
+      <div class="field"><label for="cash">Cash interest</label><select class="calc-in" id="cash"><option value="0" selected>0% (baseline)</option><option value="4">4% p.a. (verified for T2 and T3b)</option></select></div>
+      <p id="cash-note" style="color:var(--gold, #F59E0B);font-size:13px"></p>
+      <div class="formula-box">Stressed return = engine re-run at the chosen per-side cost (interpolated between 5, 15, 30, 50 and 100 bps)<br>CAGR = (1 + total return)<sup>1/5.94</sup> &minus; 1 (1,498 trading days)<br>4% cash: stressed growth &times; (1 + verified 4% result) &divide; (1 + baseline result)</div>
+    </div>
+    <div class="panel">
+      <h3 style="margin-top:0">Research-hygiene audit checklist</h3>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-1" style="margin-top:3px"> <span>Look-ahead: every input was available at the Friday close (no future data).</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-2" style="margin-top:3px"> <span>EDGAR fundamentals use filed dates on or before the Friday snapshot, and are point-in-time rather than restated.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-3" style="margin-top:3px"> <span>Only completed bars are used (the 18 Dec 2026 2-day SBV bar was incomplete until 21 Dec closed).</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-4" style="margin-top:3px"> <span>Fills are at the next open (Monday open; next day open for stops).</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-5" style="margin-top:3px"> <span>Survivorship: point-in-time membership, or the limitation is disclosed.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-6" style="margin-top:3px"> <span>Hindsight: the universe prior is declared (38-stock universe selected in 2026 with acknowledged hindsight).</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-7" style="margin-top:3px"> <span>Data gaps are disclosed (empty dividend field: available points 76, 66 or 60).</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-8" style="margin-top:3px"> <span>Multiple testing: every variant and sensitivity tried is logged and reported.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-9" style="margin-top:3px"> <span>Out-of-sample, hold-out or walk-forward test, or paper trading, has been done.</span></label>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin:8px 0;font-size:14.5px"><input type="checkbox" class="hyg calc-in" id="hyg-10" style="margin-top:3px"> <span>Benchmarks are like-for-like and total return (e.g. T2 +71.59% vs Layer 3A +41.70%).</span></label>
+      <p style="margin-top:10px"><strong>Hygiene score: <span id="hyg-score">0 / 10</span></strong></p>
+      <p id="hyg-msg" class="callout info" style="font-size:14px"></p>
+    </div>
+  </div>
+
+  <h2>Results</h2>
+  <div class="stats">
+    <div class="stat"><b id="o-base">-</b><span>Baseline return (5 bps/side)</span></div>
+    <div class="stat"><b id="o-stress">-</b><span>Stressed return</span></div>
+    <div class="stat"><b id="o-cagr">-</b><span>Stressed CAGR</span></div>
+    <div class="stat"><b id="o-diff">-</b><span>Change vs baseline</span></div>
+    <div class="stat"><b id="o-spy">-</b><span>SPY buy &amp; hold</span></div>
+    <div class="stat"><b id="o-trades">-</b><span>Verified trades</span></div>
+    <div class="stat"><b id="o-turn">-</b><span>Turnover (&times; start)</span></div>
+    <div class="stat"><b id="o-inv">-</b><span>Average invested</span></div>
+  </div>
+  <p id="o-msg" class="callout info" style="font-size:14px"></p>
+  <div id="chart" style="margin-top:18px"></div>
+  <p style="color:var(--dim);font-size:13px;margin-top:10px">Turnover = (buys + sells) &divide; US$100,000 starting capital, logged from the baseline engine run (T1 70.96&times;). Verified trade counts: T1 226, T2 331, T3 326, T3b 326, T4 324. General information only.</p>
+
+  <nav class="pager" aria-label="Tool navigation">
+    <a class="btn" href="../index.html">&larr; Level 9 Hub</a>
+    <a class="btn" href="../templates/level-09-backtest-audit-checklist.md" download>Audit checklist (.md) &darr;</a>
+    <a class="btn primary" href="../assessment/index.html">Level 9 Assessment &rarr;</a>
+  </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../../assets/course.js"></script>
+
+<script>
+(function () {
+  "use strict";
+  var D = {"grid": [5, 15, 30, 50, 100], "years": 5.944444444444445, "stress": {"t1": [150.71, 137.28, 117.62, 91.9, 49.69], "t2": [71.59, 62.3, 51.18, 37.51, 9.66], "t3": [63.73, 56.32, 45.83, 32.9, 5.55], "t3b": [63.9, 56.98, 47.35, 35.46, 10.1], "t4": [47.2, 40.51, 31.06, 19.44, -5.57]}, "cash4": {"t2": 89.87, "t3b": 79.4}, "spy": 109.82, "qqq": 122.33, "trades": {"t1": 226, "t2": 331, "t3": 326, "t3b": 326, "t4": 324}, "turnover": {"t1": 70.96, "t2": 48.07, "t3": 47.75, "t3b": 45.0, "t4": 43.96}, "invested": {"t1": 96.3, "t2": 56.8, "t3": 56.4, "t3b": 61.5, "t4": 56.4}, "names": {"t1": "T1 (no SBV gate)", "t2": "T2 (SPY 2D SBV, 50% cap)", "t3": "T3 (QQQ 2D SBV, 50% cap)", "t3b": "T3b (QQQ 2D SBV, 70% cap)", "t4": "T4 (T2 + stock 2D Up at entry)"}};
+  var $ = function (id) { return document.getElementById(id); };
+  var GRID = D.grid;
+  var YEARS = D.years;
+
+  function fmt(v) { return (v >= 0 ? "+" : "\u2212") + Math.abs(v).toFixed(2) + "%"; }
+  function interp(arr, bps) {
+    bps = Math.max(GRID[0], Math.min(GRID[GRID.length - 1], bps));
+    for (var i = 0; i < GRID.length - 1; i++) {
+      if (bps >= GRID[i] && bps <= GRID[i + 1]) {
+        var t = (bps - GRID[i]) / (GRID[i + 1] - GRID[i]);
+        return arr[i] + (arr[i + 1] - arr[i]) * t;
+      }
+    }
+    return arr[arr.length - 1];
+  }
+  function cagr(ret) { return (Math.pow(1 + ret / 100, 1 / YEARS) - 1) * 100; }
+
+  function stressed(v, bps, cash4) {
+    var base = interp(D.stress[v], bps);
+    if (cash4 && D.cash4[v] !== undefined) {
+      // apply the verified 4% cash-interest uplift (measured at 5 bps) proportionally to the stressed growth factor
+      var uplift = (1 + D.cash4[v] / 100) / (1 + D.stress[v][0] / 100);
+      base = ((1 + base / 100) * uplift - 1) * 100;
+    }
+    return base;
+  }
+
+  function drawChart(v, bps, cur, cash4) {
+    var W = 920, H = 440, L = 90, R = 30, T = 50, B = 80;
+    var vals = [];
+    var cats = [];
+    GRID.forEach(function (g, i) { cats.push({ label: g + " bps", v: D.stress[v][i], col: "#60A5FA" }); });
+    cats.push({ label: "Selected", v: cur, col: "#F59E0B" });
+    cats.push({ label: "SPY B&H 5 bps", v: D.spy, col: "#22D3EE" });
+    cats.push({ label: "QQQ B&H 5 bps", v: D.qqq, col: "#A78BFA" });
+    cats.forEach(function (c) { vals.push(c.v); });
+    var maxV = Math.max(20, Math.ceil(Math.max.apply(null, vals) / 20) * 20 + 20);
+    var minV = Math.min(0, Math.floor(Math.min.apply(null, vals) / 20) * 20 - 10);
+    function Y(x) { return T + (maxV - x) / (maxV - minV) * (H - T - B); }
+    var s = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="100%" role="img" aria-label="Cost stress comparison chart" style="display:block;background:#0D0F14;border-radius:10px">';
+    s += '<text x="' + (W / 2) + '" y="28" text-anchor="middle" font-size="17" font-weight="700" fill="#F0F2F8">' + D.names[v] + ': total return under cost stress' + (cash4 && D.cash4[v] !== undefined ? ' (with 4% cash interest)' : '') + '</text>';
+    for (var g = Math.ceil(minV / 20) * 20; g <= maxV; g += 20) {
+      s += '<line x1="' + L + '" y1="' + Y(g) + '" x2="' + (W - R) + '" y2="' + Y(g) + '" stroke="' + (g === 0 ? '#8A94A8' : '#2A3045') + '" stroke-width="1"/>';
+      s += '<text x="' + (L - 12) + '" y="' + (Y(g) + 4) + '" text-anchor="end" font-size="13" fill="#8A94A8">' + g + '%</text>';
+    }
+    var n = cats.length, slot = (W - L - R) / n, bw = Math.min(70, slot * 0.6);
+    cats.forEach(function (c, i) {
+      var x = L + slot * i + (slot - bw) / 2;
+      var y0 = Y(0), y1 = Y(c.v);
+      var top = Math.min(y0, y1), h = Math.abs(y0 - y1);
+      s += '<rect x="' + x + '" y="' + top + '" width="' + bw + '" height="' + h + '" rx="4" fill="' + c.col + '"/>';
+      var ly = c.v >= 0 ? top - 8 : top + h + 18;
+      s += '<text x="' + (x + bw / 2) + '" y="' + ly + '" text-anchor="middle" font-size="14" font-weight="700" fill="' + c.col + '">' + fmt(c.v) + '</text>';
+      s += '<text x="' + (x + bw / 2) + '" y="' + (H - B + 26) + '" text-anchor="middle" font-size="13" fill="#BCC5D6">' + c.label + '</text>';
+    });
+    s += '<text x="' + (W / 2) + '" y="' + (H - 16) + '" text-anchor="middle" font-size="12" fill="#8A94A8">Engine re-runs at 5 / 15 / 30 / 50 / 100 bps per side. Hypothetical, hindsight-selected universe.</text>';
+    s += '</svg>';
+    $("chart").innerHTML = s;
+  }
+
+  function update() {
+    var v = $("variant").value;
+    var rt = parseInt($("cost").value, 10);        // round-trip bps
+    var bps = rt / 2;                               // per side
+    $("cost-label").textContent = rt + " bps round trip = " + bps.toFixed(1) + " bps per side";
+    var cashSel = $("cash").value === "4";
+    var cashOk = D.cash4[v] !== undefined;
+    $("cash-note").textContent = cashSel && !cashOk ? "4% cash interest was only verified for T2 and T3b; showing 0% cash interest for " + v.toUpperCase().replace("T3B", "T3b") + "." : "";
+    var cash4 = cashSel && cashOk;
+    var base5 = D.stress[v][0];
+    var cur = stressed(v, bps, cash4);
+    $("o-base").textContent = fmt(base5);
+    $("o-stress").textContent = fmt(cur);
+    $("o-cagr").textContent = fmt(cagr(cur));
+    $("o-diff").textContent = (cur - base5 >= 0 ? "+" : "\u2212") + Math.abs(cur - base5).toFixed(2) + " pts";
+    $("o-spy").textContent = fmt(D.spy);
+    $("o-trades").textContent = D.trades[v];
+    $("o-turn").textContent = D.turnover[v].toFixed(2) + "x";
+    $("o-inv").textContent = D.invested[v].toFixed(1) + "%";
+    var onGrid = GRID.indexOf(bps) >= 0;
+    $("o-msg").textContent = (onGrid ? "Engine re-run value at " + bps + " bps per side." : "Linear interpolation between engine re-run grid points (" + GRID.join(", ") + " bps per side).") +
+      (cash4 ? " Cash uplift applies the verified 4% cash-interest result proportionally; illustrative." : "") +
+      (cur < D.spy ? " At this setting the stressed return is below SPY buy & hold (+" + D.spy.toFixed(2) + "%)." : "");
+    drawChart(v, bps, cur, cash4);
+    scoreChecklist();
+  }
+
+  function scoreChecklist() {
+    var boxes = document.querySelectorAll(".hyg");
+    var n = 0;
+    boxes.forEach(function (b) { if (b.checked) n++; });
+    $("hyg-score").textContent = n + " / " + boxes.length;
+    var msg;
+    if (n === boxes.length) msg = "All hygiene checks ticked. Still disclose hindsight and label results hypothetical.";
+    else if (n >= 7) msg = "Mostly sound. Resolve the unticked items before relying on the result.";
+    else if (n >= 4) msg = "Material hygiene gaps. Treat the result as unreliable until fixed.";
+    else msg = "Serious hygiene gaps. The backtest may be misleading.";
+    $("hyg-msg").textContent = msg;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    ["variant", "cash"].forEach(function (id) { $(id).addEventListener("change", update); });
+    $("cost").addEventListener("input", update);
+    document.querySelectorAll(".hyg").forEach(function (b) { b.addEventListener("change", scoreChecklist); });
+    document.querySelectorAll(".preset-btn").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $("variant").value = b.getAttribute("data-v");
+        $("cost").value = b.getAttribute("data-rt");
+        $("cash").value = b.getAttribute("data-cash") || "0";
+        update();
+      });
+    });
+    update();
+  });
+})();
+</script>
+
+</body>
+</html>

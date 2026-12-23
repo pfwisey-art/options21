@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 06: Honest Reporting Standards: Declaring Priors, Biases and Hypothetical Limitations (RG 234) | Level 9 | Stock Investment Course</title>
+<meta name="description" content="Research is only as useful as the way it is reported. This lesson sets out an honest reporting standard: declaring priors and biases, disclosing data gaps, stating costs and assumptions, showing sensitivities, labelling hypothetical results, and governing paper trading and live deviations. It links these standards to ASIC Regulatory Guide 234 on advertising financial products and services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Level 9: Backtesting Discipline and Research Hygiene</a> &rsaquo; Lesson 06</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Level 9 &middot; Lesson 06 of 6 &middot; 140 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Honest Reporting Standards: Declaring Priors, Biases and Hypothetical Limitations (RG 234)</h1>
+    <p class="lede">Research is only as useful as the way it is reported. This lesson sets out an honest reporting standard: declaring priors and biases, disclosing data gaps, stating costs and assumptions, showing sensitivities, labelling hypothetical results, and governing paper trading and live deviations. It links these standards to ASIC Regulatory Guide 234 on advertising financial products and services.</p>
+    <section class="audio-box" aria-label="Lesson 06 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 06 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-06.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Lesson Six: Honest reporting standards. Declaring priors, biases and hypothetical limitations, and ASIC Regulatory Guide two thirty-four. An honest research report states what was believed before testing, what biases exist, and what the results cannot show. Declare the prior: the house thirty-eight stock universe was selected in twenty twenty-six with acknowledged hindsight. Declare the timing rules: point-in-time EDGAR filings, completed bars only, and next-open execution. Declare data gaps: on the eighteenth of December twenty twenty-six snapshot the Dividends pillar counted for no stock because the source dividend data is empty, so available points are seventy-six, sixty-six or sixty, never eighty-one. State the assumptions: five basis points per side, total-return adjusted prices, and zero cash interest in the baseline. Show the sensitivities, including the cost stress, where T one fell to plus ninety-one point nine zero percent at fifty basis points per side. Label results as hypothetical. ASIC Regulatory Guide two thirty-four says advertising should not be misleading, and past performance, if used, should be accompanied by a warning that it is not a reliable indicator of future performance. Finally, govern the move from research to practice: paper trade first, log live versus model fills, and investigate before changing rules when live results differ from the backtest. All backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Write a research memo that declares the universe prior, biases, data timing and cost assumptions.</li>
+      <li>Disclose data gaps such as the empty dividend field (available points 76, 66 or 60).</li>
+      <li>Label hypothetical results and include balanced risk information consistent with RG 234 principles.</li>
+      <li>Set up paper-trading and live-deviation governance, and apply research hygiene to historical Investment Card logs.</li>
+      </ul>
+    </section>
+    
+<h2>1. What honest reporting requires</h2>
+<p>A backtest report is a claim about evidence. Honest reporting lets a reader judge how much weight that evidence deserves. The core principle is to disclose everything that could change the reader's interpretation, including the unflattering parts.</p>
+<div class="table-wrap"><table>
+  <thead><tr><th>Item</th><th>What to declare</th><th>House example</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Prior</strong></td><td>What was believed before testing, and how the universe was chosen.</td><td>38 stocks across four subsectors, selected in 2026 with acknowledged hindsight.</td></tr>
+    <tr><td><strong>Timing</strong></td><td>When each input became available and when trades filled.</td><td>EDGAR filed date &le; Friday snapshot; completed bars only; Monday open execution.</td></tr>
+    <tr><td><strong>Data gaps</strong></td><td>Missing or empty fields and how they were handled.</td><td>Empty dividend field: available points 76, 66 or 60, never 81.</td></tr>
+    <tr><td><strong>Assumptions</strong></td><td>Costs, price adjustment, cash interest.</td><td>5 bps per side; total-return adjusted prices; 0% cash interest baseline.</td></tr>
+    <tr><td><strong>Window</strong></td><td>Full start and end dates; sub-periods.</td><td>4 January 2021 to 18 December 2026; 2022 shown separately.</td></tr>
+    <tr><td><strong>Trials</strong></td><td>Every variant and sensitivity run.</td><td>T1&ndash;T4, IQS &ge; 65, 4% cash interest, cost stress, broad 11-sector check.</td></tr>
+    <tr><td><strong>Benchmarks</strong></td><td>Like-for-like comparisons on the same basis.</td><td>T2 +71.59% vs Layer 3A +41.70% (same SPY 2D SBV gate).</td></tr>
+    <tr><td><strong>Limitations</strong></td><td>Hypothetical nature and hindsight.</td><td>Hypothetical historical simulation; past performance is not a reliable indicator of future performance.</td></tr>
+  </tbody>
+</table></div>
+<div class="callout info" data-dividends-note="true"><strong>Dividends pillar note:</strong> on the 18 December 2026 snapshot the Dividends pillar counted for no stock because the source dividend data is empty. IQS is earned points divided by available points, so available points are 76, 66 or 60, never 81.</div>
+
+<h2>2. Show the sensitivities, not just the headline</h2>
+<figure class="diagram">
+  <img src="diagrams/l9-parameter-sensitivity.png" alt="Figure 9.3: Parameter sensitivity: T1 and T3b with the IQS gate raised from 60 to 65, and T2 and T3b with 4% cash interest (verified house sensitivities)." loading="lazy">
+  <figcaption>
+    <span>Figure 9.3: Parameter sensitivity: T1 and T3b with the IQS gate raised from 60 to 65, and T2 and T3b with 4% cash interest (verified house sensitivities).</span>
+    <span><a href="diagrams/l9-parameter-sensitivity.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l9-parameter-sensitivity.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+<div class="table-wrap"><table>
+  <caption style="caption-side:bottom;text-align:left;color:var(--dim);font-size:12.5px;padding-top:6px">Cost-stress re-run of the house engine, total return. Hypothetical historical simulation on a hindsight-selected 38-stock universe.</caption>
+  <thead><tr><th>Per-side cost</th><th>T1</th><th>T2</th><th>T3</th><th>T3b</th><th>T4</th><th>SPY B&amp;H</th><th>QQQ B&amp;H</th></tr></thead>
+  <tbody><tr><td><strong>5 bps (baseline)</strong></td><td>+150.71%</td><td>+71.59%</td><td>+63.73%</td><td>+63.90%</td><td>+47.20%</td><td>+109.82%</td><td>+122.33%</td></tr><tr><td><strong>15 bps</strong></td><td>+137.28%</td><td>+62.30%</td><td>+56.32%</td><td>+56.98%</td><td>+40.51%</td><td>+109.61%</td><td>+122.11%</td></tr><tr><td><strong>30 bps</strong></td><td>+117.62%</td><td>+51.18%</td><td>+45.83%</td><td>+47.35%</td><td>+31.06%</td><td>+109.30%</td><td>+121.77%</td></tr><tr><td><strong>50 bps</strong></td><td>+91.90%</td><td>+37.51%</td><td>+32.90%</td><td>+35.46%</td><td>+19.44%</td><td>+108.88%</td><td>+121.33%</td></tr><tr><td><strong>100 bps</strong></td><td>+49.69%</td><td>+9.66%</td><td>+5.55%</td><td>+10.10%</td><td>&minus;5.57%</td><td>+107.83%</td><td>+120.22%</td></tr></tbody>
+</table></div>
+<p>A reader who only sees T1 +150.71% does not know that T1 fell to +130.92% with IQS &ge; 65, or to +91.90% at 50 bps per side. Showing these sensitivities is part of honest reporting.</p>
+
+<h2>3. RG 234 and advertising</h2>
+<p>ASIC <strong>Regulatory Guide 234</strong> covers advertising financial products and advice services. Its principles include that advertising should not be misleading or deceptive, that benefits should be balanced with risks, that warnings should be prominent, and that past performance, where used, should be accompanied by a warning that past performance is not indicative of future performance. For hypothetical backtests, good practice is to label them clearly as hypothetical, explain their limitations, and avoid presenting them as results an investor actually achieved.</p>
+<ul>
+  <li>Do not headline the best variant or window without the caveats.</li>
+  <li>Show drawdowns and losing periods (for example 2022) alongside returns.</li>
+  <li>Keep the general advice warning and hypothetical-results statement with the figures.</li>
+</ul>
+
+<h2>4. Paper trading and live-deviation governance</h2>
+<figure class="diagram">
+  <img src="diagrams/l9-walk-forward-governance.png" alt="Figure 9.5: Research governance pipeline: declare priors, point-in-time data, in-sample design, out-of-sample / walk-forward testing, cost and sensitivity stress, paper trading and live-deviation governance." loading="lazy">
+  <figcaption>
+    <span>Figure 9.5: Research governance pipeline: declare priors, point-in-time data, in-sample design, out-of-sample / walk-forward testing, cost and sensitivity stress, paper trading and live-deviation governance.</span>
+    <span><a href="diagrams/l9-walk-forward-governance.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/l9-walk-forward-governance.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+<ol>
+  <li><strong>Paper trade</strong> the frozen rules forward in time before committing real capital, recording signals, intended orders and simulated fills.</li>
+  <li><strong>Compare live or paper results with the model:</strong> differences in fills, slippage, costs, data timing or missed orders.</li>
+  <li><strong>Pre-set deviation rules:</strong> decide in advance what size of difference triggers investigation, and do not change rules mid-drawdown without a written review.</li>
+  <li><strong>Log decisions</strong> with dates, inputs and reasons so that later reviews can check for look-ahead or rule drift.</li>
+</ol>
+
+<h2>5. Research hygiene for historical Investment Card logs</h2>
+<p>Investment Cards record the thesis, point-in-time IQS, RRG state, SBV read, sizing and exits for each idea. When reviewing historical cards, check that each card was written with information available on its date, that scores match the point-in-time data, that outcomes were not edited afterwards, and that losing ideas are kept in the log. A log that keeps only winning cards suffers from survivorship bias.</p>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Backtests on it are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+
+<div class="takeaways"><h3>Key takeaways</h3><ul>
+  <li>Declare priors, timing rules, data gaps, assumptions, window, trials, benchmarks and limitations.</li>
+  <li>Show sensitivities, including the cost stress and IQS &ge; 65 results.</li>
+  <li>RG 234: advertising must not mislead; balance benefits with risks; warn that past performance is not reliable.</li>
+  <li>Paper trade first and govern deviations between live and backtest results.</li>
+</ul></div>
+
+    <div class="callout"><strong>Practise:</strong> test cost and hygiene assumptions in the <a href="tools/backtest-hygiene-and-cost-stress-tester.html">Backtest Cost Stress-Test &amp; Hygiene Scorecard</a> and record your findings in the <a href="templates/level-09-backtest-audit-checklist.md" download>backtest audit checklist</a>.</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-05-multiple-testing-parameter-sensitivity-and-ablation-studies-lopez-de-prado-harvey-liu-carver.html">&larr; Lesson 05</a>
+      <a class="btn" href="index.html">Level 9 Hub</a>
+      <a class="btn primary" href="assessment/index.html">Level 9 Assessment &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>

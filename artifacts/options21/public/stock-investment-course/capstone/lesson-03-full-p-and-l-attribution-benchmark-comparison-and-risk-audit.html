@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<script src="../course-gate.js" data-course-guard></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 03: Part 3: Full P&amp;L Attribution, Benchmark Comparison and Risk Audit | Capstone | Stock Investment Course</title>
+<meta name="description" content="At the end of the 26 weeks, and at the week-13 mid-run review, you turn the execution log into a reconciled P&amp;L, attribute it by stock, subsector, cash and costs, compare it honestly with SPY, QQQ and the ASX 200, stress-test costs, and complete a risk audit of drawdowns, stops, concentration and rule adherence.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/course.css">
+
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html">Options<span>21</span></a>
+  <nav class="sitenav" aria-label="Options21 site"><a href="../index.html">Course home</a><a href="../level-01/index.html">Level 1 (Free Preview)</a></nav>
+  <span class="tag">Stock Investment Course &middot; Beginner to Advanced</span>
+</header>
+<main class="narrow">
+
+    <div class="crumbs"><a href="../index.html">Stock Investment Course</a> &rsaquo; <a href="index.html">Capstone: Capstone and Assessment</a> &rsaquo; Lesson 03</div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+      <span class="kicker" style="margin:0">Capstone &middot; Lesson 03 of 4 &middot; 240 min</span>
+      <span class="access-badge member" data-access-badge="member"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Member Access</span></span>
+    </div>
+    <h1>Part 3: Full P&amp;amp;L Attribution, Benchmark Comparison and Risk Audit</h1>
+    <p class="lede">At the end of the 26 weeks, and at the week-13 mid-run review, you turn the execution log into a reconciled P&amp;L, attribute it by stock, subsector, cash and costs, compare it honestly with SPY, QQQ and the ASX 200, stress-test costs, and complete a risk audit of drawdowns, stops, concentration and rule adherence.</p>
+    <section class="audio-box" aria-label="Lesson 03 Explainer">
+  <div class="audio-box-head">
+    <span class="audio-box-title">&#127911; Narrated Audio Explainer &middot; en-AU-WilliamNeural</span>
+    <span style="font-family:var(--mono);font-size:11.5px;color:var(--dim)">Lesson 03 Explainer</span>
+  </div>
+  <audio controls preload="metadata" src="audio/lesson-03.mp3">Your browser does not support audio playback.</audio>
+  <details class="transcript">
+    <summary>Read audio explainer transcript</summary>
+    <p>Capstone Part Three: full profit and loss attribution, benchmark comparison and risk audit. Start by reconciling. Your ending portfolio value must equal the starting value, plus realised and unrealised gains and losses, plus dividends, minus costs, adjusted for currency if you report in Australian dollars. If the numbers do not reconcile, fix the records before you interpret anything. Then attribute. Split the profit and loss by stock, by subsector, and by cash and exposure timing, and separate trading costs and currency effects. Check that the parts add back to the total. Compare honestly. Use total-return benchmarks, SPY, QQQ and the ASX two hundred accumulation index, on the currency basis you declared in the charter. Report risk as well as return: volatility, maximum drawdown, Sharpe, Sortino and Calmar. Over the verified window, SPY buy and hold had the highest Sharpe ratio, zero point eight two, even though T one had the highest total return, plus one hundred and fifty point seven one percent. A higher return is not automatically a better risk-adjusted result. Stress-test costs. In the Level Nine cost stress, T one fell from plus one hundred and fifty point seven one percent to plus ninety-one point nine zero percent at fifty basis points per side. Finally, complete the risk audit: drawdown episodes, stop events, concentration against the eighteen percent cap, turnover, exceptions, and Australian tax records such as cost bases in Australian dollars. Remember that a twenty-six-week result is too short to prove skill. All backtests are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance. <em>Corporations Act 2001 s949A(2) General Advice Warning: Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412). General information only.</em></p>
+  </details>
+</section>
+    <section class="objectives">
+      <h3>Learning objectives</h3>
+      <ul>
+      <li>Reconcile the simulated P&amp;L from the execution log: starting value, trades, costs, dividends, FX and ending value.</li>
+      <li>Attribute P&amp;L by stock, by subsector, and by cash and exposure timing, and check that the parts add back to the total.</li>
+      <li>Compare results with SPY, QQQ and ASX 200 total-return benchmarks on the declared currency basis, with risk-adjusted metrics.</li>
+      <li>Run cost and stress reviews, including the verified cost-stress result for T1 at 50 bps per side.</li>
+      <li>Complete a risk audit covering drawdowns, stop events, concentration, turnover, exceptions and Australian tax record-keeping.</li>
+      </ul>
+    </section>
+    <div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> The house 38-stock universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Backtests on it are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+    
+<div class="callout info" data-edu-note="true"><strong>General educational material:</strong> the capstone is a simulated (paper) portfolio exercise for learning. It is not a recommendation to buy, sell or hold any security, and it is not personal financial, tax or legal advice.</div>
+<h2>1. Reconcile before you attribute</h2>
+<p>Attribution only means something if the underlying P&amp;L is right. Reconcile the ledger first:</p>
+<div class="formula-box">Ending value = starting value + realised P&amp;L + unrealised P&amp;L + dividends &minus; trading costs &minus; FX conversion costs (&plusmn; currency translation if reported in AUD)</div>
+<p>Check that every order in the log appears in the ledger, that cash plus holdings equals portfolio value each week, and that benchmark values are taken on the same dates. Record any reconciliation difference and its explanation.</p>
+<figure class="diagram">
+  <img src="diagrams/cap-attribution-and-risk-audit.png" alt="Figure C.3: Full P&amp;amp;L attribution, benchmark comparison and risk audit: from the reconciled P&amp;amp;L to the written attribution report." loading="lazy">
+  <figcaption>
+    <span>Figure C.3: Full P&amp;L attribution, benchmark comparison and risk audit: from the reconciled P&amp;L to the written attribution report.</span>
+    <span><a href="diagrams/cap-attribution-and-risk-audit.svg" target="_blank" rel="noopener">Open crisp SVG</a> &middot; <a href="diagrams/cap-attribution-and-risk-audit.png" download>Download PNG</a></span>
+  </figcaption>
+</figure>
+
+<h2>2. Full P&amp;L attribution</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Attribution view</th><th>Question it answers</th><th>Check</th></tr></thead>
+<tbody>
+<tr><td><strong>By stock</strong></td><td>Which holdings made or lost money, and was it weight or return?</td><td>Stock contributions sum to the gross P&amp;L.</td></tr>
+<tr><td><strong>By subsector</strong></td><td>Did Mega-Cap Cloud/AI, Semiconductors &amp; AI HW, Software, Cyber &amp; Net or Non-Tech Compounders drive results?</td><td>Subsector contributions sum to the stock contributions.</td></tr>
+<tr><td><strong>Allocation, selection, interaction</strong></td><td>Brinson-Fachler split versus the declared benchmark (Level 10).</td><td>Allocation + selection + interaction = active return.</td></tr>
+<tr><td><strong>Cash and exposure timing</strong></td><td>How much did holding cash (capped excess, fewer qualifiers, market gate) add or cost?</td><td>Average cash weight reconciles with weekly log.</td></tr>
+<tr><td><strong>Costs</strong></td><td>How much did trading costs and FX conversion reduce the result?</td><td>Costs equal the sum of per-order costs.</td></tr>
+<tr><td><strong>Currency</strong></td><td>For AUD reporting, how much came from AUD/USD moves?</td><td>USD and AUD results both shown, basis stated.</td></tr>
+</tbody></table></div>
+<div class="formula-box">Brinson-Fachler (Level 10): Allocation = (wp &minus; wb) &times; (benchmark subsector return &minus; total benchmark return)<br>Selection = wb &times; (portfolio subsector return &minus; benchmark subsector return)<br>Interaction = (wp &minus; wb) &times; (portfolio subsector return &minus; benchmark subsector return)</div>
+<p>Over 26 weeks, attribution is descriptive, not proof. Say what happened and why the rules produced it; do not claim the result shows skill.</p>
+
+<h2>3. Benchmark comparison</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Portfolio</th><th>Total return</th><th>CAGR</th><th>Ann. volatility</th><th>Sharpe</th><th>Sortino</th><th>Max drawdown</th><th>Calmar</th><th>2022 return</th><th>Avg cash</th></tr></thead>
+<tbody>
+<tr><td><strong>SPY Buy &amp; Hold</strong></td><td>+109.82%</td><td>13.28%</td><td>16.95%</td><td>0.82</td><td>1.13</td><td>&minus;24.50%</td><td>0.54</td><td>&minus;18.18%</td><td>0.0%</td></tr>
+<tr><td><strong>QQQ Buy &amp; Hold</strong></td><td>+122.33%</td><td>14.39%</td><td>23.02%</td><td>0.70</td><td>0.99</td><td>&minus;35.12%</td><td>0.41</td><td>&minus;32.58%</td><td>0.0%</td></tr>
+<tr><td><strong>T1 (no SBV gate)</strong></td><td>+150.71%</td><td>16.72%</td><td>22.75%</td><td>0.79</td><td>1.10</td><td>&minus;34.12%</td><td>0.49</td><td>&minus;24.91%</td><td>3.7%</td></tr>
+<tr><td><strong>T2 (SPY 2D SBV, 50% cap)</strong></td><td>+71.59%</td><td>9.51%</td><td>14.71%</td><td>0.69</td><td>0.86</td><td>&minus;24.89%</td><td>0.38</td><td>&minus;20.31%</td><td>43.2%</td></tr>
+<tr><td><strong>T3 (QQQ 2D SBV, 50% cap)</strong></td><td>+63.73%</td><td>8.65%</td><td>14.47%</td><td>0.65</td><td>0.82</td><td>&minus;21.89%</td><td>0.40</td><td>&minus;17.63%</td><td>43.6%</td></tr>
+<tr><td><strong>T3b (QQQ 2D SBV, 70% cap)</strong></td><td>+63.90%</td><td>8.67%</td><td>15.59%</td><td>0.61</td><td>0.81</td><td>&minus;25.37%</td><td>0.34</td><td>&minus;21.03%</td><td>38.5%</td></tr>
+<tr><td><strong>T4 (T2 + stock 2D Up at entry)</strong></td><td>+47.20%</td><td>6.72%</td><td>14.67%</td><td>0.52</td><td>0.62</td><td>&minus;24.19%</td><td>0.28</td><td>&minus;21.00%</td><td>43.6%</td></tr>
+</tbody></table></div>
+<p style="color:var(--dim);font-size:13px">Verified house hypothetical backtest, 4 January 2021 to 18 December 2026, US$100,000 start, 5 bps per side, hindsight-selected 38-stock universe.</p>
+<p>Your 26-week run is compared with the benchmarks you declared in the charter: <strong>SPY</strong> and <strong>QQQ</strong> total return, and the <strong>ASX 200</strong> accumulation index for an Australian comparison. Use total-return series, the same dates, and the declared currency basis. Add risk-adjusted metrics (volatility, maximum drawdown, Sharpe, Sortino, Calmar) and, where you have enough weekly observations, tracking error. The verified house table above is a reference for how to present results, not a target for your 26 weeks.</p>
+<ul>
+  <li><strong>Like-for-like:</strong> compare gated variants with gated references. The broad 11-sector Layer 3A result (+41.70%) uses the SPY 2-day SBV gate, so it is compared with T2 (+71.59%), not T1 (+150.71%).</li>
+  <li><strong>Risk matters:</strong> SPY had the highest Sharpe (0.82), Sortino (1.13) and Calmar (0.54) over the verified window.</li>
+  <li><strong>Bear market:</strong> in 2022 SPY returned &minus;18.18%, QQQ &minus;32.58% and T1 &minus;24.91%; note whether your 26 weeks included a falling market.</li>
+</ul>
+<div class="callout warn" data-hindsight-note="true"><strong>Hindsight disclosure:</strong> the house 38-stock universe was selected in 2026 with acknowledged hindsight of which names became AI, cloud and compounder winners. Backtests on it are hypothetical historical simulations on a hindsight-selected universe. Past performance is not a reliable indicator of future performance.</div>
+
+<h2>4. Stress-test review</h2>
+<ul>
+  <li><strong>Costs:</strong> recompute your result at higher cost assumptions. In the Level 9 cost stress, T1 fell from +150.71% at 5 bps to +91.90% at 50 bps per side.</li>
+  <li><strong>Cash yield:</strong> for variants that hold cash, note the Level 9 sensitivity: T2 with a 4% p.a. cash T-bill yield returned +89.87%, against +71.59% without.</li>
+  <li><strong>Concentration:</strong> remove the largest contributor and see how much of the P&amp;L remains.</li>
+  <li><strong>Timing:</strong> check whether results depend on a few weeks or a few decisions.</li>
+  <li><strong>Currency:</strong> show the AUD result under the actual AUD/USD moves during your run.</li>
+</ul>
+
+<h2>5. Risk audit</h2>
+<div class="table-wrap"><table>
+<thead><tr><th>Audit item</th><th>Evidence</th></tr></thead>
+<tbody>
+<tr><td>Drawdown episodes</td><td>Peak and trough dates, depth, recovery, and what the rules did.</td></tr>
+<tr><td>Stop events</td><td>Each stop hit: level, trigger date, next-open execution, slippage vs stop.</td></tr>
+<tr><td>Concentration</td><td>Largest weight each week vs the 18% cap and 22% trim trigger; subsector counts.</td></tr>
+<tr><td>Turnover and costs</td><td>Number of orders, turnover, total costs as a share of starting value.</td></tr>
+<tr><td>Rule adherence</td><td>Exceptions list and whether each was justified and logged.</td></tr>
+<tr><td>Data integrity</td><td>Point-in-time checks: filing dates, completed bars, no later information.</td></tr>
+<tr><td>Australian tax records</td><td>Trade dates, parcels, AUD cost bases, FX rates and sources, dividends and W-8BEN status; note the legislated CGT change from 1 July 2027.</td></tr>
+</tbody></table></div>
+<p><a class="btn" href="templates/capstone-attribution-report-template.md" download>Download the attribution report template (.md) &darr;</a> <a class="btn" href="tools/capstone-26-week-readiness-evaluator.html">Open the readiness evaluator &rarr;</a></p>
+
+    <div class="callout"><strong>Practise:</strong> check your progress with the <a href="tools/capstone-26-week-readiness-evaluator.html">Capstone 26-Week Readiness Evaluator</a> and keep your records in the <a href="templates/capstone-portfolio-charter-template.md" download>charter</a>, <a href="templates/capstone-26-week-execution-log.csv" download>26-week execution log</a> and <a href="templates/capstone-attribution-report-template.md" download>attribution report</a> templates.</div>
+    <nav class="pager" aria-label="Lesson navigation">
+      <a class="btn" href="lesson-02-weekly-execution-log-26-friday-snapshots-investment-cards-and-monday-orders.html">&larr; Lesson 02</a>
+      <a class="btn" href="index.html">Capstone Hub</a>
+      <a class="btn primary" href="lesson-04-final-written-examination-and-30-minute-oral-defence.html">Lesson 04: Part 4: Final Written Examination and 30-Minute Oral Defence &rarr;</a>
+    </nav>
+
+</main>
+<footer class="site-foot">
+  <div class="foot-inner">
+    <p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412, Perth, Western Australia) for education. It is not personal financial product, tax, superannuation or legal advice. <a href="https://options21.com.au/about.html#legal">Legal &amp; AFSL disclosures</a>.</p>
+    <p><strong>Corporations Act 2001 s949A(2) General Advice Warning:</strong> Any general advice in this material (a) has been prepared without taking account of your objectives, financial situation or needs; and (b) because of that, you should, before acting on the advice, consider the appropriateness of the advice, having regard to your objectives, financial situation and needs. Where a particular financial product is referenced, obtain and consider its Product Disclosure Statement (PDS) and Target Market Determination (TMD) before making any decision. This material is not personal financial, legal, superannuation or tax advice. Review our Financial Services Guide (FSG) and website disclosure at <a href="https://options21.com.au/about.html#legal">options21.com.au/about.html#legal</a>.</p>
+    <p><strong>Hypothetical results:</strong> Any backtest results shown in this course (including the 2021&ndash;2026 house backtests) are hypothetical historical simulations on a universe selected with hindsight. Hypothetical performance has inherent limitations and does not represent actual trading. Past performance is not a reliable indicator of future performance. Share prices can fall as well as rise and you may lose some or all of your capital.</p>
+  </div>
+</footer>
+<script src="../assets/course.js"></script>
+
+</body>
+</html>
