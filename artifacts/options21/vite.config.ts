@@ -34,7 +34,6 @@ export default defineConfig({
         "ai-course": path.resolve(import.meta.dirname, "ai-course.html"),
         crypto: path.resolve(import.meta.dirname, "crypto.html"),
         "crypto-tokenisation": path.resolve(import.meta.dirname, "crypto-tokenisation.html"),
-        compliance: path.resolve(import.meta.dirname, "compliance.html"),
         articles: path.resolve(import.meta.dirname, "articles.html"),
         about: path.resolve(import.meta.dirname, "about.html"),
         contact: path.resolve(import.meta.dirname, "contact.html"),
