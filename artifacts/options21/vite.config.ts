@@ -88,6 +88,7 @@ export default defineConfig({
         "article-tokenised-everything": path.resolve(import.meta.dirname, "article-tokenised-everything.html"),
         "article-rate-hike-cpi-delivered": path.resolve(import.meta.dirname, "article-rate-hike-cpi-delivered.html"),
         "article-cyber-scares-encryption-fears": path.resolve(import.meta.dirname, "article-cyber-scares-encryption-fears.html"),
+        "article-2026-market-scoreboard": path.resolve(import.meta.dirname, "article-2026-market-scoreboard.html"),
         "article-ai-stocks-data-centre-spending": path.resolve(import.meta.dirname, "article-ai-stocks-data-centre-spending.html"),
         "ai-research": path.resolve(import.meta.dirname, "ai-research.html"),
       },
