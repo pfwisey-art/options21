@@ -28,8 +28,17 @@ canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zxdqk67z4i");
 </script>
+<style>
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+</style>
 </head><body>
-<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; Interactive tool</a></header><main>
 <div class="lab">Interactive tool &middot; US module, Modules 5 and 6</div><h1>AUD/USD <em>trade converter</em></h1>
 <p>List each cash flow of a US options trade in US dollars with the AUD/USD rate for its date (US dollars per A$1). The tool converts each amount to Australian dollars and totals them, as you would for your records. The example loads the covered call from Module 6. General information only: confirm treatment with a registered tax agent.</p>
 <div class="panel"><table id="tbl"><thead><tr><th class=l>Date</th><th class=l>Description</th><th>US$ (+ in, − out)</th><th>AUD/USD</th><th>A$</th><th></th></tr></thead><tbody id="rows"></tbody></table>

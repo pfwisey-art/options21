@@ -59,10 +59,19 @@ blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:v
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zxdqk67z4i");
 </script>
+<style>
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+</style>
 </head>
 <body>
 <header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
-<span class="tag">Options Course &middot; US Listed Options</span></header>
+<a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; US Listed Options</a></header>
 <main>
 <nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 6: Volatility and time strategies</a> &rsaquo; Module 6</nav>
 <div class="kicker">Level 6: Volatility and time strategies &middot; Module 6 of 8</div><h1>Event trading: earnings, macro events and IV crush</h1><p class="lede">How options price scheduled events: extracting the earnings-implied move from the term structure, why implied volatility collapses after the announcement, and how long and short volatility structures behave through an event.</p><div class="meta"><span>About 18 minutes</span><span>Video 1:15</span><span>4 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Estimate the expected move for an event from the at-the-money straddle</li><li>Separate the event&#x27;s implied move from normal daily volatility using two expiries</li><li>Explain IV crush and calculate its effect on a long straddle</li><li>Choose between long and short volatility structures for an earnings or macro event</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m06-poster.png" playsinline><track kind="captions" src="media/m06-captions.vtt" srclang="en" label="English" default><source src="media/m06-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m06-animation.mp4">Download the video</a>.</video><div class="vcap">Earnings, the expected move and IV crush · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Scheduled events such as earnings, inflation data and Federal Reserve meetings are the one source of volatility you can see coming. Options price them in advance.</p>

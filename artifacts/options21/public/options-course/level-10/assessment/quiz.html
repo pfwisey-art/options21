@@ -59,10 +59,19 @@ blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:v
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zxdqk67z4i");
 </script>
+<style>
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+</style>
 </head>
 <body>
 <header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
-<span class="tag">Options Course &middot; US Listed Options</span></header>
+<a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; US Listed Options</a></header>
 <main>
 <nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Professional volatility trading and market structure</a> &rsaquo; <a href="index.html">Assessment</a> &rsaquo; Quiz</nav>
 <div class="kicker">Professional volatility trading and market structure &middot; Assessment</div><h1>Level 10 <em>quiz</em></h1><p class="lede">25 questions. Pass mark 20/25. Select an answer for each question, then press <b>Check my answers</b>.</p><form id="quiz"></form><p><button type="button" id="check" style="font:inherit;background:#F59E0B;border:0;border-radius:8px;padding:10px 18px;font-weight:600;cursor:pointer">Check my answers</button> <button type="button" id="reset" style="font:inherit;background:#1C2235;color:#F0F2F8;border:1px solid #2A3045;border-radius:8px;padding:10px 18px;cursor:pointer">Reset</button></p><div id="score" class="objectives" style="display:none"></div><style>.q{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:14px 18px;margin:14px 0}.q label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer}.q label:hover{background:var(--p2)}

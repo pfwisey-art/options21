@@ -59,10 +59,19 @@ blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:v
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zxdqk67z4i");
 </script>
+<style>
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+</style>
 </head>
 <body>
 <header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a>
-<span class="tag">Options Course &middot; US Listed Options</span></header>
+<a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; US Listed Options</a></header>
 <main>
 <nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../index.html">Level 2: Pricing and volatility</a> &rsaquo; Module 8</nav>
 <div class="kicker">Level 2: Pricing and volatility &middot; Module 8 of 11</div><h1>Implied volatility</h1><p class="lede">Backing implied volatility out of an option price, why IV is the market&#x27;s quoting unit, IV rank versus IV percentile, and how volatility mean-reverts, with real VIX history.</p><div class="meta"><span>About 17 minutes</span><span>Video 0:59</span><span>3 diagrams</span><span>US listed options</span></div><div class="objectives"><h3>Learning objectives</h3><p>By the end of this module you will be able to:</p><ul><li>Solve for implied volatility by bisection or Newton-Raphson</li><li>Explain why options are quoted and compared in implied volatility</li><li>Calculate IV rank and IV percentile and explain why they can disagree</li><li>Describe the mean reversion and spike behaviour of volatility</li></ul></div><div class="video"><video controls preload="metadata" poster="media/m08-poster.png" playsinline><track kind="captions" src="media/m08-captions.vtt" srclang="en" label="English" default><source src="media/m08-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="media/m08-animation.mp4">Download the video</a>.</video><div class="vcap">Solving for implied volatility · animated explainer with narration</div><details class="transcript"><summary>Read the transcript</summary><p>Black-Scholes turns six inputs into a price. Implied volatility runs it backwards: start with the market price and solve for the volatility.</p>

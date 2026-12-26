@@ -28,8 +28,17 @@ canvas{width:100%;background:var(--p1);border:1px solid var(--bd);border-radius:
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zxdqk67z4i");
 </script>
+<style>
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+</style>
 </head><body>
-<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><span class="tag">Options Course &middot; Interactive tool</span></header><main>
+<header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; Interactive tool</a></header><main>
 <div class="lab">Interactive tool &middot; Level 10, Module 7</div><h1>Expected move and <em>IV rank</em></h1>
 <p>Combine the chart with volatility. Enter price, implied volatility and days to expiry for the expected move; your support and resistance levels to see whether they sit inside or outside it; and the one-year implied volatility high and low for IV rank. Paste a list of past daily implied volatilities to get IV percentile as well.</p>
 <div class="panel"><div class="row"><label>Price<input id="S" type="number" value="100" step="0.01"></label><label>Implied vol %<input id="iv" type="number" value="22" step="0.1"></label><label>Calendar days<input id="d" type="number" value="30"></label>

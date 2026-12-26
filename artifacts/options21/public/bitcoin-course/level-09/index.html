@@ -18,10 +18,19 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "zxdqk67z4i");
 </script>
+<style>
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+</style>
 </head>
 <body>
 <header class="top">
-  <a class="logo" href="../index.html">Options<span>21</span> <small>Bitcoin Course · L9</small></a>
+  <a class="logo" href="../index.html">Options<span>21</span></a> <a class="course-home-link logo-course-link" href="../index.html" aria-label="Bitcoin Course home"><small class="logo-course-label">Bitcoin Course · L9</small></a>
   <nav class="top-nav">
     <a href="../index.html">All Levels</a>
     <a href="#modules">10 Modules</a>
@@ -72,16 +81,16 @@
 
   <h2 id="modules">10 Core Modules</h2>
   <div class="cards">
-    <div class="card"><div><div class="card-num">Module 01</div><h3>Why Layers</h3><p>Base-layer settlement finality vs throughput, layered money architecture, verification costs, and settlement compression.</p></div><a class="card-link" href="module-01-why-layers/lesson.html">Open Module 01 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 02</div><h3>The Lightning Network</h3><p>2-of-2 funding channels, asymmetric revocable commitments, HTLCs, Sphinx onion routing, watchtowers, LND/CLN/Eclair/LDK, Phoenix &amp; Breez.</p></div><a class="card-link" href="module-02-lightning-network/lesson.html">Open Module 02 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 03</div><h3>Lightning for Merchants</h3><p>BTCPay Server self-hosted stack, Australian merchant POS/GST/CGT workflows, LSPs, inbound liquidity &amp; splicing.</p></div><a class="card-link" href="module-03-lightning-for-merchants/lesson.html">Open Module 03 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 04</div><h3>Taproot, Schnorr, MAST &amp; Taproot Assets</h3><p>BIP340/341/342, MuSig2 key aggregation, key-path vs script-path spends, and client-side validated Taproot Assets.</p></div><a class="card-link" href="module-04-taproot-schnorr-mast-assets/lesson.html">Open Module 04 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 05</div><h3>Ordinals, Inscriptions, Runes &amp; BRC-20</h3><p>SegWit 75% witness discount mechanics, UTXO set growth, 2023–2024 fee waves, and miner revenue vs node resource debate.</p></div><a class="card-link" href="module-05-ordinals-inscriptions-runes/lesson.html">Open Module 05 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 06</div><h3>Sidechains &amp; Federations</h3><p>Liquid Network (L-BTC), Rootstock (RSK), Statechains, Fedimint &amp; Cashu Chaumian eCash — trust models &amp; trade-offs.</p></div><a class="card-link" href="module-06-sidechains-and-federations/lesson.html">Open Module 06 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 07</div><h3>Covenants &amp; Discreet Log Contracts</h3><p>OP_CTV, OP_CAT, SIGHASH_ANYPREVOUT, self-custody vaults, congestion control trees, and live oracle-based DLCs.</p></div><a class="card-link" href="module-07-covenants-and-dlcs/lesson.html">Open Module 07 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 08</div><h3>Wrapped Bitcoin</h3><p>WBTC custodial risk (BitGo/BiT Global), tBTC v2 threshold bridges, native BTC vs IOUs, and Australian ATO CGT wrap traps.</p></div><a class="card-link" href="module-08-wrapped-bitcoin/lesson.html">Open Module 08 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 09</div><h3>Privacy Tooling &amp; Regulatory Tension</h3><p>CoinJoin, PayJoin (BIP78), Silent Payments (BIP352), Samourai/Wasabi enforcement &amp; Australian AUSTRAC Travel Rule tension.</p></div><a class="card-link" href="module-09-privacy-and-regulation/lesson.html">Open Module 09 &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Module 10</div><h3>The Research Frontier</h3><p>BitVM2 / ZK rollups on Bitcoin, Drivechains (BIP300/301), Ark Virtual UTXOs, LN-Symmetry (Eltoo), and Spiderchain.</p></div><a class="card-link" href="module-10-research-frontier/lesson.html">Open Module 10 &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 01</div><h3>Why Layers</h3><p>Base-layer settlement finality vs throughput, layered money architecture, verification costs, and settlement compression.</p></div><a class="card-link card-stretch card-cta" href="module-01-why-layers/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 02</div><h3>The Lightning Network</h3><p>2-of-2 funding channels, asymmetric revocable commitments, HTLCs, Sphinx onion routing, watchtowers, LND/CLN/Eclair/LDK, Phoenix &amp; Breez.</p></div><a class="card-link card-stretch card-cta" href="module-02-lightning-network/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 03</div><h3>Lightning for Merchants</h3><p>BTCPay Server self-hosted stack, Australian merchant POS/GST/CGT workflows, LSPs, inbound liquidity &amp; splicing.</p></div><a class="card-link card-stretch card-cta" href="module-03-lightning-for-merchants/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 04</div><h3>Taproot, Schnorr, MAST &amp; Taproot Assets</h3><p>BIP340/341/342, MuSig2 key aggregation, key-path vs script-path spends, and client-side validated Taproot Assets.</p></div><a class="card-link card-stretch card-cta" href="module-04-taproot-schnorr-mast-assets/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 05</div><h3>Ordinals, Inscriptions, Runes &amp; BRC-20</h3><p>SegWit 75% witness discount mechanics, UTXO set growth, 2023–2024 fee waves, and miner revenue vs node resource debate.</p></div><a class="card-link card-stretch card-cta" href="module-05-ordinals-inscriptions-runes/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 06</div><h3>Sidechains &amp; Federations</h3><p>Liquid Network (L-BTC), Rootstock (RSK), Statechains, Fedimint &amp; Cashu Chaumian eCash — trust models &amp; trade-offs.</p></div><a class="card-link card-stretch card-cta" href="module-06-sidechains-and-federations/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 07</div><h3>Covenants &amp; Discreet Log Contracts</h3><p>OP_CTV, OP_CAT, SIGHASH_ANYPREVOUT, self-custody vaults, congestion control trees, and live oracle-based DLCs.</p></div><a class="card-link card-stretch card-cta" href="module-07-covenants-and-dlcs/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 08</div><h3>Wrapped Bitcoin</h3><p>WBTC custodial risk (BitGo/BiT Global), tBTC v2 threshold bridges, native BTC vs IOUs, and Australian ATO CGT wrap traps.</p></div><a class="card-link card-stretch card-cta" href="module-08-wrapped-bitcoin/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 09</div><h3>Privacy Tooling &amp; Regulatory Tension</h3><p>CoinJoin, PayJoin (BIP78), Silent Payments (BIP352), Samourai/Wasabi enforcement &amp; Australian AUSTRAC Travel Rule tension.</p></div><a class="card-link card-stretch card-cta" href="module-09-privacy-and-regulation/lesson.html">Start Module &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Module 10</div><h3>The Research Frontier</h3><p>BitVM2 / ZK rollups on Bitcoin, Drivechains (BIP300/301), Ark Virtual UTXOs, LN-Symmetry (Eltoo), and Spiderchain.</p></div><a class="card-link card-stretch card-cta" href="module-10-research-frontier/lesson.html">Start Module &rarr;</a></div>
   </div>
 
   <h2>10-Point Protocol Topic Cards</h2>
@@ -92,14 +101,14 @@
 
   <h2 id="tools">Interactive Protocol Simulators</h2>
   <div class="cards">
-    <div class="card"><div><div class="card-num">Tool 01</div><h3>Lightning Channel Liquidity &amp; Fee Simulator</h3><p>Model channel local/remote balance shifts, HTLC routing fees (base + ppm), splicing vs close/reopen, and force-close breakeven.</p></div><a class="card-link" href="tools/lightning-channel-liquidity-sim.html">Launch Simulator &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Tool 02</div><h3>Layer 2 Trust Spectrum Comparator</h3><p>Compare Base Layer, Lightning, Liquid, Fedimint, Cashu, Ark, WBTC, and tBTC across trust, unilateral exit, privacy, finality, and fees.</p></div><a class="card-link" href="tools/l2-trust-spectrum-comparator.html">Launch Comparator &rarr;</a></div>
-    <div class="card"><div><div class="card-num">Tool 03</div><h3>Taproot MAST Weight &amp; Fee Estimator</h3><p>Compare exact vByte weight and satoshi/AUD fees across Legacy P2SH, SegWit P2WSH, Taproot Key-Path, and MAST Script-Path spends.</p></div><a class="card-link" href="tools/taproot-mast-fee-estimator.html">Launch Estimator &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Tool 01</div><h3>Lightning Channel Liquidity &amp; Fee Simulator</h3><p>Model channel local/remote balance shifts, HTLC routing fees (base + ppm), splicing vs close/reopen, and force-close breakeven.</p></div><a class="card-link card-stretch card-cta" href="tools/lightning-channel-liquidity-sim.html">Launch Simulator &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Tool 02</div><h3>Layer 2 Trust Spectrum Comparator</h3><p>Compare Base Layer, Lightning, Liquid, Fedimint, Cashu, Ark, WBTC, and tBTC across trust, unilateral exit, privacy, finality, and fees.</p></div><a class="card-link card-stretch card-cta" href="tools/l2-trust-spectrum-comparator.html">Launch Comparator &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Tool 03</div><h3>Taproot MAST Weight &amp; Fee Estimator</h3><p>Compare exact vByte weight and satoshi/AUD fees across Legacy P2SH, SegWit P2WSH, Taproot Key-Path, and MAST Script-Path spends.</p></div><a class="card-link card-stretch card-cta" href="tools/taproot-mast-fee-estimator.html">Launch Estimator &rarr;</a></div>
   </div>
 
   <h2>Level 9 Assessment &amp; Practical Routing Lab</h2>
   <div class="cards">
-    <div class="card"><div><div class="card-num">Exam + Capstone Lab</div><h3>30-Question Exam &amp; 30-Day Lightning Routing Node Lab</h3><p>Test your protocol mastery with a 30-question balanced multiple-choice exam with instant explanations, plus the complete runbook, CSV log template, and grading rubric for operating a 3-channel LND/CLN routing node.</p></div><a class="card-link" href="assessment/index.html">Open Assessment &rarr;</a></div>
+    <div class="card"><div><div class="card-num">Exam + Capstone Lab</div><h3>30-Question Exam &amp; 30-Day Lightning Routing Node Lab</h3><p>Test your protocol mastery with a 30-question balanced multiple-choice exam with instant explanations, plus the complete runbook, CSV log template, and grading rubric for operating a 3-channel LND/CLN routing node.</p></div><a class="card-link card-stretch card-cta" href="assessment/index.html">Open Assessment &rarr;</a></div>
   </div>
 
   

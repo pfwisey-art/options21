@@ -169,3 +169,25 @@ blockquote.try{border-left-color:var(--teal)}
   .top{padding:14px 16px}
   .pager{flex-direction:column}
 }
+
+/* UX 26 Dec 2026: module cards read as clickable (Clarity dead-click fix) */
+.cards>.card{position:relative;cursor:pointer}
+.cards>a.card{display:flex;flex-direction:column;color:var(--tx);transition:border-color .15s ease,transform .15s ease}
+.cards>a.card:hover,.cards>.card:hover{border-color:rgba(245,158,11,.75);transform:translateY(-2px)}
+.cards>a.card:hover,.cards>a.card:hover *{text-decoration:none}
+.cards>a.card:focus-visible,.cards .card-stretch:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.cards .card-stretch::after{content:"";position:absolute;inset:0;z-index:1;border-radius:12px}
+.cards>.card a:not(.card-stretch),.cards>.card button,.cards>.card summary{position:relative;z-index:2}
+.card-cta,.cards .card .card-cta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:fit-content;margin-top:auto;font-family:'DM Sans',system-ui,sans-serif;font-size:13.5px;font-weight:600;line-height:1.2;letter-spacing:.01em;text-transform:none;color:#0D0F14!important;background:#F59E0B;border:1px solid #F59E0B;border-radius:8px;padding:7px 12px;text-decoration:none!important;transition:background .15s ease,border-color .15s ease}
+.cards>a.card .card-cta{margin-top:14px}
+.cards>.card:hover .card-cta,.card-cta:hover{background:#FBBF24!important;border-color:#FBBF24!important;color:#0D0F14!important}
+.card-cta.subtle{background:transparent;color:#FBBF24!important;border-color:rgba(245,158,11,.55);font-weight:500}
+.cards>.card:hover .card-cta.subtle{background:rgba(245,158,11,.14)!important;border-color:#F59E0B!important}
+
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
