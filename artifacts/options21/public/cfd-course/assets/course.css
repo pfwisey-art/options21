@@ -780,3 +780,37 @@ button.preset-btn:hover, button.preset-btn.active {
 
 .presenter-slot.presenter-ready { border-style: solid; border-color: var(--border); }
 .presenter-slot video { width: 100%; max-width: 960px; aspect-ratio: 16 / 9; display: block; margin: 4px auto 14px; border-radius: 10px; background: #000; border: 1px solid var(--border); }
+
+/* UX 27 Dec 2026: module cards read as clickable (Clarity dead-click fix), matching 70c06df */
+.cards>.card{position:relative;cursor:pointer}
+.cards>a.card{display:flex;flex-direction:column;color:var(--tx);transition:border-color .15s ease,transform .15s ease}
+.cards>a.card:hover,.cards>.card:hover{border-color:rgba(245,158,11,.75);transform:translateY(-2px)}
+.cards>a.card:hover,.cards>a.card:hover *{text-decoration:none}
+.cards>a.card:focus-visible,.cards .card-stretch:focus-visible{outline:2px solid #22D3EE;outline-offset:2px}
+.cards .card-stretch::after{content:"";position:absolute;inset:0;z-index:1;border-radius:12px}
+.cards>.card a:not(.card-stretch),.cards>.card button,.cards>.card summary{position:relative;z-index:2}
+.card-cta,.cards .card .card-cta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;width:fit-content;margin-top:auto;font-family:'DM Sans',system-ui,sans-serif;font-size:13.5px;font-weight:600;line-height:1.2;letter-spacing:.01em;text-transform:none;color:#0D0F14!important;background:#F59E0B;border:1px solid #F59E0B;border-radius:8px;padding:7px 12px;text-decoration:none!important;transition:background .15s ease,border-color .15s ease}
+.cards>a.card .card-cta{margin-top:14px}
+.cards>.card:hover .card-cta,.card-cta:hover{background:#FBBF24!important;border-color:#FBBF24!important;color:#0D0F14!important}
+.cards .card .card-cta.subtle,.card-cta.subtle{background:transparent;color:#FBBF24!important;border-color:rgba(245,158,11,.55);font-weight:500}
+.cards>.card:hover .card-cta.subtle{background:rgba(245,158,11,.14)!important;border-color:#F59E0B!important}
+.card-foot .card-cta{margin-top:0}
+
+/* UX 27 Dec 2026: Level 1 free preview is the primary click target */
+.card-cta.preview-cta{display:inline-flex;align-items:center;gap:6px;width:fit-content;margin-top:14px;font-family:'DM Sans',system-ui,sans-serif;font-size:14.5px;font-weight:700;line-height:1.2;color:#0D0F14!important;background:#F59E0B;border:1px solid #F59E0B;border-radius:8px;padding:9px 15px;text-decoration:none!important;box-shadow:0 0 0 3px rgba(245,158,11,.18)}
+.card:hover .card-cta.preview-cta{background:#FBBF24!important;border-color:#FBBF24!important}
+.cards .card .card-cta.level-cta,.card-cta.level-cta{display:inline-flex;align-items:center;width:fit-content;margin-top:12px;font-family:'DM Sans',system-ui,sans-serif;font-size:13.5px;font-weight:500;line-height:1.2;color:#FBBF24!important;background:transparent;border:1px solid rgba(245,158,11,.5);border-radius:8px;padding:6px 11px;text-decoration:none!important}
+.card:hover .card-cta.level-cta{background:rgba(245,158,11,.12)!important;border-color:#F59E0B!important}
+.cards>.card.preview-card{border-color:rgba(34,197,94,.55)}
+.cards>.level-card{position:relative;cursor:pointer}
+.cards>.level-card .card-stretch::after{content:"";position:absolute;inset:0;z-index:1;border-radius:12px}
+.cards>.level-card a:not(.card-stretch){position:relative;z-index:2}
+.cards>.level-card:hover{border-color:rgba(245,158,11,.75)}
+
+/* UX 27 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+.top-nav a.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+.top-nav a.course-home-link:hover,.top-nav a.course-home-link:focus-visible{border-bottom-color:#F59E0B}
