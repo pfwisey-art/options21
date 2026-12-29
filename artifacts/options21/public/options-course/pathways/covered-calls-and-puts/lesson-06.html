@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta name="robots" content="noindex, nofollow"><script src="../../course-gate.js" data-pathway-guard="p1"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1.6: Broker approval, costs, limit orders and US market hours | Options21</title>
+<meta name="description" content="Lesson 1.6: Broker approval, costs, limit orders and US market hours">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+
+
+.pw-kicker{color:var(--teal)}
+.quiz{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--teal);border-radius:10px;padding:14px 22px;margin:22px 0}
+.quiz h3{margin-top:.3em}
+.quiz fieldset{border:0;padding:0;margin:14px 0}
+.quiz legend{font-weight:600;color:#fff;margin-bottom:6px}
+.quiz label{display:block;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;margin:5px 0;cursor:pointer;background:var(--p2);font-size:15.5px}
+.quiz label:hover{border-color:var(--gold)}
+.quiz .qfb{font-size:14.5px;margin-top:6px;min-height:1.2em}
+.quiz .qfb.ok{color:var(--green)}.quiz .qfb.bad{color:#FCA5A5}
+.quiz button,.ex-btn{background:var(--gold);color:#0D0F14;border:0;border-radius:8px;padding:9px 16px;font:700 14.5px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.quiz .score{margin-left:12px;color:var(--gold2);font-weight:600}
+details.answers{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:10px 18px;margin:14px 0}
+details.answers summary{cursor:pointer;color:var(--teal);font-weight:600}
+.asset-label{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--g1)}
+.toolframe{width:100%;border:1px solid var(--bd);border-radius:12px;background:var(--p1);min-height:720px}
+.hyp{display:inline-block;font-size:13px;color:var(--g2);border:1px dashed var(--bd);border-radius:6px;padding:3px 9px;margin:6px 0}
+.locked-note{font-size:14px;color:var(--g2)}
+.pw-list{list-style:none;padding:0;margin:16px 0}
+.pw-list li{display:flex;gap:14px;align-items:flex-start;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:8px 0}
+.pw-list li .n{font-family:'JetBrains Mono',monospace;color:var(--gold2);min-width:42px;padding-top:3px}
+.pw-list li a{font-weight:600;font-size:17px}
+.pw-list li p{margin:.2em 0 0;color:var(--g2);font-size:14.5px}
+.pw-list li .mins{margin-left:auto;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--g1);padding-top:5px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:16px 0}
+.res-grid a,.res-grid div.res{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--tx)}
+.res-grid small{display:block;color:var(--g1);font-size:12.5px;margin-top:3px}
+.opt-reading li{margin:.35em 0}
+.tag-lib{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(245,158,11,.5);border-radius:999px;padding:2px 8px;margin-left:6px}
+.preview-banner{margin:0 0 16px;padding:9px 14px;border:1px dashed rgba(34,211,238,.6);border-radius:8px;background:rgba(34,211,238,.06);color:var(--g2);font-size:14px}
+.preview-banner strong{color:var(--teal)}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+<style>
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+</style>
+
+<style id="workbook-week-styles">
+.week-banner{border:1px solid var(--bd);background:var(--p2);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:14.5px;color:var(--g2)}
+.week-banner strong{color:var(--gold2)}
+.video-note{font-size:14.5px;color:var(--g2);margin:-8px 0 18px}
+</style>
+<style id="mobile-header-fix">
+@media(max-width:640px){
+ header.top{padding:10px 12px;gap:8px;flex-wrap:wrap}
+ header.top .tag{font-size:10px;letter-spacing:.02em;line-height:1.3;white-space:nowrap;text-align:right}
+}
+@media(max-width:420px){
+ header.top> .tag,header.top>div{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../../index.html">Options<span>21</span></a>
+<a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; US Listed Options</a></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../../index.html#live-group">Live group</a> &rsaquo; <a href="index.html">Workbook</a> &rsaquo; Lesson 1.6</nav>
+<p class="week-banner"><strong>Week 3 &middot; Add the Australian side</strong> &middot; Do this lesson before the week 3 live session. <a href="index.html#week-3">Week 3 on the workbook home</a></p>
+<div class="kicker pw-kicker">Workbook &middot; Covered Calls and Cash-Secured Puts on US Shares &middot; Lesson 1.6 of 9</div><h1>Broker approval, costs, limit orders and US market hours</h1><div class="meta"><span>About 20 minutes</span><span>Hypothetical examples only</span></div>
+<p class="lede">Before a real trade, an Australian investor needs a broker account approved for options. This lesson covers broker approval, costs, limit orders and US market hours in Perth time, for paper practice and later use.</p>
+<div class="objectives"><h3>By the end of this lesson you will be able to</h3><ul><li>Explain how brokers approve options trading</li><li>List the costs to check, including brokerage and currency conversion</li><li>Describe limit orders for selling options</li><li>Convert US market hours to Perth time</li></ul></div>
+
+<h2>Broker approval</h2>
+<p>Opening an options account is not the same as opening a share account. A broker gathers information such as your experience and objectives, and decides which options strategies you may use. Brokers set their own approval levels. The approval needed for covered calls and cash-secured puts is often different from the approval needed for uncovered writing.</p>
+<p>Brokers differ in licensing, fees, currency conversion, market access and protections. This workbook does not compare or recommend brokers. Check each broker's own licence, disclosure documents and fee schedule. Before trading, read the OCC's <em>Characteristics and Risks of Standardized Options</em>, which brokers provide at or before approval.</p>
+<div class="video"><video controls preload="metadata" poster="../../module-us/module-02-opening-an-options-account-and-approval-levels/media/m02-poster.png" playsinline><track kind="captions" src="../../module-us/module-02-opening-an-options-account-and-approval-levels/media/m02-captions.vtt" srclang="en" label="English" default><source src="../../module-us/module-02-opening-an-options-account-and-approval-levels/media/m02-animation.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="../../module-us/module-02-opening-an-options-account-and-approval-levels/media/m02-animation.mp4">Download the video</a>.</video><div class="vcap">Opening an options account and approval levels &middot; animated explainer with narration</div></div>
+<figure><img src="../../module-us/module-02-opening-an-options-account-and-approval-levels/images/m02-approval-levels.png" alt="Broker approval levels, set by each broker." loading="lazy"><figcaption>Broker approval levels, set by each broker. <a href="../../module-us/module-02-opening-an-options-account-and-approval-levels/images/m02-approval-levels.svg">SVG</a></figcaption></figure>
+
+<p><strong>ASIC warning, August 2026.</strong> After reviewing nine online brokers between March and June 2026, ASIC warned retail investors about complex products, including short-dated exchange traded options. ASIC said these options use leverage and are highly susceptible to time decay, so investors can lose money quickly. ASIC presented its review findings thematically, did not attribute them to individual brokers, and said they did not apply to every broker reviewed. Before opening an options account, check that you understand the product and can afford the potential loss. Source: <a href="https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-193mr-asic-warns-retail-investors-about-risky-products-offered-by-online-brokers">ASIC 26-193MR</a>.</p>
+<h2>Cash and margin accounts</h2>
+<p>In a cash account, purchases are paid in full. In a margin account, the broker can lend against holdings, which adds interest and the risk of margin calls. This workbook assumes a cash account for an individual Australian resident. SMSF and trust accounts raise separate questions.</p>
+
+<h2>Costs to check</h2>
+<ul>
+<li><strong>Brokerage</strong> on shares and on each option contract, including closing a position.</li>
+<li><strong>Assignment or exercise fees</strong>, which some brokers charge.</li>
+<li><strong>Currency-conversion costs</strong> when Australian dollars are converted to US dollars, and back again.</li>
+<li><strong>Exchange and regulatory fees</strong>, which may be included in brokerage or charged separately.</li>
+</ul>
+<p>Costs reduce the result of every trade. The worked examples in this workbook use invented flat costs for practice. Your broker's actual costs may differ.</p>
+
+<h2>Limit orders</h2>
+<p>The <strong>bid</strong> is the best price a buyer offers. The <strong>ask</strong> is the best price a seller accepts. A seller usually receives a price near the bid, and a buyer pays near the ask. A <strong>limit order</strong> sets the lowest price you will accept when selling, or the highest price you will pay when buying. A market order trades at the best available price, which can be worse than expected when the gap between bid and ask is wide. The examples in this workbook assume limit orders.</p>
+
+<h2>US market hours in Perth time</h2>
+<p>US shares and options normally trade from 9:30 am to 4:00 pm New York time. Perth does not use daylight saving, but the US does. While the US is on daylight time, the session runs from 9:30 pm to 4:00 am Perth time. While the US is on standard time, it runs from 10:30 pm to 5:00 am Perth time. The dates when US clocks change are set by US rules, so check them each year.</p>
+<figure><img src="../../module-us/module-07-choosing-a-us-broker-and-practical-setup/images/m07-hours-awst.png" alt="US market hours in Perth time." loading="lazy"><figcaption>Standard US market hours in Perth time. Some ETF options trade until 4:15 pm ET, and selected equity options have extended trading sessions. <a href="../../module-us/module-07-choosing-a-us-broker-and-practical-setup/images/m07-hours-awst.svg">SVG</a></figcaption></figure>
+<h3 id="cboe-extended-hours">Cboe extended hours for selected stock and ETF options</h3>
+<p>Since <strong>19 October 2026</strong>, Cboe Options Exchange (C1) has traded selected single-stock and ETF options, including AAPL, NVDA, SPY and QQQ, from <strong>7:30 to 9:25 am ET</strong> and, where applicable, in a Curb session from <strong>4:00 to 4:15 pm ET</strong>. ETF options that already traded until 4:15 pm ET continue to trade until then as part of the regular session. Source: <a href="https://www.cboe.com/notices/content/?id=62044">Cboe notice on expanded trading hours</a>.</p>
+<div style="overflow-x:auto"><table>
+<thead><tr><th>Period</th><th>Morning GTH: 7:30–9:25 am ET</th><th>Regular session: 9:30 am–4:00 pm ET</th><th>Curb or later ETF close: 4:00–4:15 pm ET</th></tr></thead>
+<tbody>
+<tr><td>US daylight time; Sydney standard time: Perth (AWST)</td><td>7:30 pm to 9:25 pm</td><td>9:30 pm to 4:00 am (+1 day)</td><td>4:00 am to 4:15 am (+1 day)</td></tr>
+<tr><td>US daylight time; Sydney standard time: Sydney (AEST)</td><td>9:30 pm to 11:25 pm</td><td>11:30 pm to 6:00 am (+1 day)</td><td>6:00 am to 6:15 am (+1 day)</td></tr>
+<tr><td>US daylight time; Sydney daylight time: Perth (AWST)</td><td>7:30 pm to 9:25 pm</td><td>9:30 pm to 4:00 am (+1 day)</td><td>4:00 am to 4:15 am (+1 day)</td></tr>
+<tr><td>US daylight time; Sydney daylight time: Sydney (AEDT)</td><td>10:30 pm to 12:25 am (+1 day)</td><td>12:30 am to 7:00 am (+1 day)</td><td>7:00 am to 7:15 am (+1 day)</td></tr>
+<tr><td>US standard time; Sydney daylight time: Perth (AWST)</td><td>8:30 pm to 10:25 pm</td><td>10:30 pm to 5:00 am (+1 day)</td><td>5:00 am to 5:15 am (+1 day)</td></tr>
+<tr><td>US standard time; Sydney daylight time: Sydney (AEDT)</td><td>11:30 pm to 1:25 am (+1 day)</td><td>1:30 am to 8:00 am (+1 day)</td><td>8:00 am to 8:15 am (+1 day)</td></tr>
+</tbody></table></div>
+<p>Times are relative to the US trading date; (+1 day) means the following day in Australia. Perth stays on AWST all year. US daylight time runs from the second Sunday in March to the first Sunday in November. Sydney daylight time runs from the first Sunday in October to the first Sunday in April, so both are on daylight time for a few weeks in March and April, and in October and November.</p>
+<p><strong>Broker availability varies.</strong> Check which sessions and order types your broker offers, and which sessions your working limit orders can enter. Cboe does not allow market, stop or stop limit orders in these extended sessions.</p>
+
+<p>Paper trades are best reviewed during US market hours, when prices are live. Outside those hours, quotes may be stale or unavailable.</p>
+
+<h2>Paper trading</h2>
+<p>Many brokers offer a paper-trading account with simulated money. It lets you practise placing orders and recording results without real money. Paper results do not include every real-world effect, such as fills at worse prices. This workbook ends with one completed paper plan.</p>
+
+<h2>Tools for this lesson</h2>
+<div class="resources"><a href="../shared/us-hours-perth.html">US market hours in Perth time</a><a href="../../australia-fast-start/options21-au-us-options-setup-checklist.pdf">Australian setup checklist (free PDF)</a><a href="../../australia-fast-start/index.html">Australian Fast-Start Kit (free)</a></div>
+
+<form class="quiz"><h3>Check your understanding</h3>
+<fieldset data-answer="b" data-explain="Brokers set their own approval levels."><legend>1. Options approval levels are&hellip;</legend>
+<label><input type="radio" name="q1-6599" value="a"> the same at every broker</label>
+<label><input type="radio" name="q1-6599" value="b"> set by each broker</label>
+<label><input type="radio" name="q1-6599" value="c"> not needed for covered calls</label>
+<div class="qfb" aria-live="polite"></div></fieldset>
+<fieldset data-answer="a" data-explain="On US standard time it runs from 10:30 pm to 5:00 am Perth time."><legend>2. While the US is on daylight time, the regular US session in Perth runs&hellip;</legend>
+<label><input type="radio" name="q2-6599" value="a"> 9:30 pm to 4:00 am</label>
+<label><input type="radio" name="q2-6599" value="b"> 10:30 pm to 5:00 am</label>
+<label><input type="radio" name="q2-6599" value="c"> 9:30 am to 4:00 pm</label>
+<div class="qfb" aria-live="polite"></div></fieldset>
+<fieldset data-answer="a" data-explain="It controls the price accepted."><legend>3. A limit order to sell an option sets&hellip;</legend>
+<label><input type="radio" name="q3-6599" value="a"> the lowest premium you will accept</label>
+<label><input type="radio" name="q3-6599" value="b"> the highest premium you will pay</label>
+<label><input type="radio" name="q3-6599" value="c"> the expiry date</label>
+<div class="qfb" aria-live="polite"></div></fieldset>
+<button type="submit">Check answers</button><span class="score" aria-live="polite"></span></form>
+
+<h2>Summary</h2>
+<ul><li>Brokers set their own options approval levels.</li><li>Check brokerage, assignment fees and currency-conversion costs.</li><li>Limit orders control the price accepted or paid.</li><li>US market hours fall overnight in Perth, and shift by one hour when US daylight time starts or ends.</li></ul>
+<div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance. Financial Services Guide and website disclosure information: <a href="https://options21.com.au/about.html#legal">Financial Services Guide / Website disclosure information</a>.</p></div><div class="pager"><a href="lesson-05.html">&larr; 1.5 Comparing both strategies with holding shares or cash</a><a class="next" href="lesson-07.html">1.7 Currency, W-8BEN and Australian tax records &rarr;</a></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; ABN 69 076 144 557 &middot; AFSL 247412 &middot; General information and general advice only &middot; <a href="https://options21.com.au/about.html#legal">Financial Services Guide / Website disclosure information</a></div></footer>
+<script>
+(function(){
+  document.querySelectorAll('form.quiz').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var score = 0, total = 0;
+      form.querySelectorAll('fieldset[data-answer]').forEach(function(fs){
+        total++;
+        var ans = fs.getAttribute('data-answer');
+        var sel = fs.querySelector('input:checked');
+        var fb = fs.querySelector('.qfb');
+        if (!sel) { fb.textContent = 'Choose an answer.'; fb.className = 'qfb bad'; return; }
+        var ok = sel.value === ans;
+        if (ok) score++;
+        fb.textContent = (ok ? 'Correct. ' : 'Not quite. ') + (fs.getAttribute('data-explain') || '');
+        fb.className = 'qfb ' + (ok ? 'ok' : 'bad');
+      });
+      var s = form.querySelector('.score');
+      if (s) s.textContent = score + ' of ' + total + ' correct';
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

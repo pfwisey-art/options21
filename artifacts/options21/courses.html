@@ -209,10 +209,10 @@
               <span class="course-badge badge-featured">US Listed Options</span>
             </div>
             <div class="course-title">US Options Course</div>
-            <p class="course-desc">A structured, self-paced course in US-listed stock, ETF and index options, built for Australian traders. Ten levels take you from reading your first option contract to professional volatility trading, plus a US regulatory, tax and practical module and a capstone with a final assessment. Every level includes written lessons, colourful diagrams, narrated explainer videos, slides with speaker notes and an assessment.</p>
+            <p class="course-desc">A structured, self-paced course in US-listed stock, ETF and index options, built for Australian traders. Ten levels take you from reading your first option contract to professional volatility trading, plus a US regulatory, tax and practical module and a capstone with a final assessment. Every level includes written lessons, colourful diagrams, narrated one-minute explainers, slides with speaker notes and an assessment.</p>
             <div class="course-meta">
               <div class="course-meta-item"><span>📚</span><span>10 levels · 98 modules</span></div>
-              <div class="course-meta-item"><span>🎬</span><span>99 narrated videos</span></div>
+              <div class="course-meta-item"><span>🎬</span><span>99 one-minute explainers</span></div>
               <div class="course-meta-item"><span>📊</span><span>514 diagrams</span></div>
               <div class="course-meta-item"><span>⚙</span><span>34 interactive tools</span></div>
               <div class="course-meta-item"><span>✅</span><span>360 quiz and exam questions</span></div>
@@ -222,7 +222,7 @@
             <div class="course-price">
               <span class="course-price-from">Founding launch</span>
               <span class="course-price-num">A$697</span>
-              <span class="course-price-period">Regular A$997 lifetime</span>
+              <span class="course-price-period">AUD &middot; GST incl. &middot; lifetime access</span>
             </div>
             <a href="https://buy.stripe.com/00weVddMweuUdTJb3I7Zu07" target="_blank" rel="noopener noreferrer" class="btn-primary" style="width:100%;justify-content:center;">Enrol — A$697</a>
             <a href="/options-course/" class="btn-ghost" style="width:100%;justify-content:center;font-size:13px;">Preview Level 1 Free</a>
@@ -385,8 +385,8 @@
         </div>
         <div class="included-card reveal reveal-delay-3">
           <div class="included-icon">📊</div>
-          <div class="included-title">Real trades, real examples</div>
-          <p class="included-desc">Paul uses examples from a live market environment throughout all programs. No hypothetical trades or fabricated back-tests.</p>
+          <div class="included-title">Market examples</div>
+          <p class="included-desc">Some lessons use examples from a live market environment. The four-week US Options live group uses hypothetical paper trades only.</p>
         </div>
         <div class="included-card reveal reveal-delay-1">
           <div class="included-icon">🛡️</div>
@@ -424,7 +424,7 @@
         </div>
         <div class="faq-item">
           <div class="faq-q">What is the refund policy?<span class="faq-arrow">+</span></div>
-          <div class="faq-a">Self-paced courses and bundles (the US Options Course, Bitcoin Course, CFD Course, Dual-Course Bundle, and US Options Course + 12-Month Traders Group Founding Bundle): if you change your mind, you may request a full refund by emailing paul@options21.com.au from the email address used for your purchase within 14 calendar days of purchase, including your name and purchase date. Approved refunds are processed within 5 business days of approval and returned to the original Stripe payment method. For live courses, full or partial refunds are only considered within the first 2 weeks and require a written request by email. Traders Group refunds are only made in exceptional circumstances — the subscription can be cancelled anytime via email or phone. Nothing in this policy excludes, restricts or modifies any consumer guarantee, right or remedy that cannot lawfully be excluded under the Australian Consumer Law or the Australian Securities and Investments Commission Act 2001 (Cth).</div>
+          <div class="faq-a">Self-paced courses and bundles (the US Options Course, Bitcoin Course, CFD Course, Dual-Course Bundle, and US Options Course + 12-Month Traders Group Founding Bundle): if you change your mind, you may request a full refund by emailing paul@options21.com.au from the email address used for your purchase within 14 calendar days of purchase, including your name and purchase date. Approved refunds are processed within 5 business days of approval and returned to the original Stripe payment method. <strong>Founding four-week US Options live group.</strong> If you change your mind, you may request a full refund by emailing <a href="mailto:paul@options21.com.au">paul@options21.com.au</a> from the email address used for your purchase, including your name and purchase date. The 14-day change-of-mind refund runs from the first session on Wednesday 13 January 2027. You may request a refund at any time from your purchase until Wednesday 27 January 2027 (AWST), including if you pay before the first session. Approved refunds are processed within 5 business days of approval and returned to the original Stripe payment method. It is not limited by whether a course level has been opened. A refund ends your access to the live group recordings and the workbook. This refund is voluntary and is separate from your statutory rights. Nothing in this policy excludes, restricts or modifies any consumer guarantee, right or remedy that cannot lawfully be excluded under the Australian Consumer Law or the <em>Australian Securities and Investments Commission Act 2001</em> (Cth). For live courses other than the founding four-week US Options live group, full or partial refunds are only considered within the first 2 weeks and require a written request by email. Traders Group refunds are only made in exceptional circumstances — the subscription can be cancelled anytime via email or phone. Nothing in this policy excludes, restricts or modifies any consumer guarantee, right or remedy that cannot lawfully be excluded under the Australian Consumer Law or the Australian Securities and Investments Commission Act 2001 (Cth).</div>
         </div>
         <div class="faq-item">
           <div class="faq-q">Is this personal financial advice?<span class="faq-arrow">+</span></div>
@@ -472,5 +472,33 @@
     document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
     document.querySelector('.nav-mobile-toggle').addEventListener('click',()=>{const l=document.querySelector('.nav-links');l.style.display=l.style.display==='flex'?'none':'flex';if(l.style.display==='flex')Object.assign(l.style,{flexDirection:'column',position:'absolute',top:'68px',left:'0',right:'0',background:'#0D0F14',padding:'24px 20px',borderBottom:'1px solid #2A3045',gap:'20px',zIndex:'199'});});
   </script>
+<script>
+(function () {
+  try {
+    if (sessionStorage.getItem("options21-us-options-live-group-access-v1") !== "65e4f9deeaebfacacbdf7eccbd8fadd5bd21a1e0fb8e5e9f1018f2c988918b82") return;
+    var full = sessionStorage.getItem("options21-us-options-course-access-v1") === "3e4fa9f49a404764ba1330deacc984866b7e7f09959891c9da58ecde75a73811";
+    var a = document.querySelector('a[href="https://buy.stripe.com/00weVddMweuUdTJb3I7Zu07"]');
+    if (!a) return;
+    var box = a.closest('.course-cta');
+    box.querySelector('.course-price-from').textContent = full ? 'US Options Course' : 'Live group upgrade';
+    box.querySelector('.course-price-num').textContent = full ? 'Included' : 'A$200';
+    if (full) {
+      box.querySelector('.course-price-period').textContent = 'Full library access';
+      a.remove();
+      return;
+    }
+    var note = document.createElement('p');
+    note.style.cssText = 'font-size:14px;line-height:1.55;margin:12px 0;width:30ch;max-width:100%;text-align:left;white-space:normal;overflow-wrap:anywhere;';
+    note.appendChild(document.createTextNode('Live group members can upgrade to the full library for a further A$200 AUD (incl. GST) by emailing '));
+    var email = document.createElement('a');
+    email.href = 'mailto:paul@options21.com.au?subject=Four-week%20live%20group%20upgrade';
+    email.textContent = 'paul@options21.com.au';
+    email.style.cssText = 'text-decoration:underline;color:#22D3EE;';
+    note.appendChild(email);
+    note.appendChild(document.createTextNode(' from the email address used for their purchase. We will send the upgrade link to your purchase email.'));
+    a.replaceWith(note);
+  } catch (_) {}
+})();
+</script>
 </body>
 </html>

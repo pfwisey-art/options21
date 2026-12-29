@@ -50,7 +50,7 @@ The portfolio's primary goal over the next five years is to protect against sequ
 
 ### 4. Execution and roll rules
 - **Put spreads:** Open at 90 DTE and roll at **30 DTE** (or if the long put reaches 60 delta during a sell-off, monetise half the gain and re-strike lower).
-- **Covered calls:** Open at 30–35 DTE at ~20 delta; close or roll at **50% profit** or **7 DTE**, avoiding ex-dividend dates when calls are near the money.
+- **Covered calls:** Open at 30–35 DTE at ~20 delta; illustrative exit used in this example: buy back the short option after 50% of the premium received has been captured, or close or roll at **7 DTE**, avoiding ex-dividend dates when calls are near the money. This is one example of a planning choice used in the worked example. It is not a recommended exit, and it is not a statement of the profit a person is likely to make.
 - **AWST workflow:** Place GTC limit orders at the mid-price before the US open (9:30–10:30 pm AWST); never use market orders in option spreads.
 
 ### 5. Account, tax and currency
@@ -66,3 +66,5 @@ The portfolio's primary goal over the next five years is to protect against sequ
 - **Review cadence:** Quarterly operational check (Greeks, carry vs 2.0% cap); formal strategy review only after a **full 3–5 year cycle** so the hedge is not abandoned mid-bull-market.
 
 </details>
+
+**General advice warning.** This material is general information only and may contain general advice. It has been prepared without taking account of your objectives, financial situation or needs. Before acting on it, consider whether it is appropriate to your objectives, financial situation and needs.

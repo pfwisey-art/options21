@@ -40,9 +40,9 @@ a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:v
 </head><body>
 <header class="top"><a class="logo" href="../../index.html">Options<span>21</span></a><a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; Interactive tool</a></header><main>
 <div class="lab">Interactive tool &middot; US module, Module 7</div><h1>US hours in <em>Perth time</em></h1>
-<p>Pick a date to see the US options sessions in AWST. The tool uses your browser's time-zone database, so it handles US daylight saving changes automatically (Perth has no daylight saving). Session times are Cboe's published hours; check the exchange holiday calendar for early closes.</p>
+<p>Pick a date to see the US options sessions in Perth (AWST) and Sydney time. The tool uses your browser's time-zone database, so it handles US and Sydney daylight saving changes automatically (Perth has no daylight saving). Session times are Cboe's published hours; this tool converts times for every date you choose and does not flag weekends, exchange holidays or early closes, so check the exchange holiday calendar.</p>
 <div class="panel"><div class="row"><label>US trading date<input id="d" type="date"></label><label>Any ET time<input id="t" type="time" value="15:00"></label><button onclick="run()">Convert</button></div></div>
-<div class="panel"><table id="tbl"></table></div><p class="muted" id="note"></p>
+<div class="panel" style="overflow-x:auto"><table id="tbl" style="min-width:650px"></table></div><p class="muted" id="extended-hours-note">Since 19 October 2026, Cboe has offered selected single-stock and ETF options from 7:30 to 9:25 am ET, and some from 4:00 to 4:15 pm ET. The regular session opens at 9:30 am ET. No market, stop or stop limit orders are allowed in the extended sessions. Broker availability varies. Source: <a href="https://www.cboe.com/notices/content/?id=62044">Cboe notice on expanded trading hours</a>.</p><p class="muted" id="note"></p>
 <script>
 function ncdf(x){var t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2);var y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x/2);return x>=0?(1+y)/2:(1-y)/2}
 function bs(S,K,T,r,v,kind){if(T<=0)return kind==="call"?Math.max(S-K,0):Math.max(K-S,0);var sq=Math.sqrt(T),d1=(Math.log(S/K)+(r+v*v/2)*T)/(v*sq),d2=d1-v*sq;return kind==="call"?S*ncdf(d1)-K*Math.exp(-r*T)*ncdf(d2):K*Math.exp(-r*T)*ncdf(-d2)-S*ncdf(-d1)}
@@ -53,10 +53,22 @@ for(var k=0;k<2;k++){var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Ne
 var shown=Date.UTC(+o.year,+o.month-1,+o.day,(+o.hour)%24,+o.minute);guess+=Date.UTC(p[0],p[1]-1,p[2],h,m)-shown}return new Date(guess)}
 function perth(dt){return new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Perth",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit"}).format(dt)}
 function run(){var d=$("d").value;if(!d){var n=new Date();d=n.toISOString().slice(0,10);$("d").value=d}
-var S=[["Index options global trading hours (SPX, XSP, VIX, RUT) begins, previous evening","20:15",-1],["Index options GTH ends","09:25",0],["Regular session opens (all options)","09:30",0],["Expiry-day last hour begins","15:00",0],["Stock and ETF options close","16:00",0],["Index options regular session closes","16:15",0],["Your time","" ,0]];
-var rows="<tr><th class=l>Event</th><th>ET</th><th>Perth (AWST)</th></tr>";S.forEach(function(s){var t=s[1]||$("t").value,dd=d;if(s[2]===-1){var x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-1);dd=x.toISOString().slice(0,10)}
-rows+="<tr><td class=l>"+s[0]+"</td><td class=mono>"+t+"</td><td class=mono>"+perth(etToUtc(dd,t))+"</td></tr>"});$("tbl").innerHTML=rows;
-var off=(etToUtc(d,"12:00").getUTCHours()===16)?"US daylight time (ET = UTC−4): Perth is 12 hours ahead":"US standard time (ET = UTC−5): Perth is 13 hours ahead";$("note").textContent=off+"."}
+var S=[["Index options global trading hours (SPX, XSP, VIX, RUT) begins, previous evening","20:15",-1],["Index options GTH ends","09:25",0],["Regular session opens","09:30",0],["Expiry-day last hour begins","15:00",0],["Most stock options close","16:00",0],["Index options regular session closes","16:15",0],["Your time","",0]];
+if(d>="2026-10-19"){
+ var ext=[["Selected Cboe stock and ETF options: morning GTH begins","07:30",0],["Selected Cboe stock and ETF options: morning GTH ends","09:25",0],["Selected Cboe stock options: Curb session ends; some ETF options: regular session ends","16:15",0]];
+ S=S.concat(ext);
+ var last=S.filter(function(s){return s[0]==="Your time"});
+ var rest=S.filter(function(s){return s[0]!=="Your time"});
+ rest.sort(function(a,b){var ka=(a[2]||-0)*1440+(+a[1].slice(0,2))*60+(+a[1].slice(3)),kb=(b[2]||-0)*1440+(+b[1].slice(0,2))*60+(+b[1].slice(3));return ka-kb});
+ S=rest.concat(last);
+}
+function sydney(dt){return new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",weekday:"short",day:"numeric",month:"short",hour:"numeric",minute:"2-digit",timeZoneName:"short"}).format(dt)}
+function etLabel(dt){var f=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",timeZoneName:"short"}).formatToParts(dt);var q=f.filter(function(x){return x.type==="timeZoneName"});return q.length?q[0].value:""}
+var rows="<tr><th class=l>Event</th><th>ET</th><th>Perth (AWST)</th><th>Sydney</th></tr>";S.forEach(function(s){var t=s[1]||$("t").value,dd=d;if(s[2]===-1){var x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()-1);dd=x.toISOString().slice(0,10)}
+var u=etToUtc(dd,t);rows+="<tr><td class=l>"+s[0]+"</td><td class=mono>"+t+" "+etLabel(u)+"</td><td class=mono>"+perth(u)+"</td><td class=mono>"+sydney(u)+"</td></tr>"});$("tbl").innerHTML=rows;
+var off=(etToUtc(d,"12:00").getUTCHours()===16)?"US daylight time (ET = UTC−4): Perth is 12 hours ahead":"US standard time (ET = UTC−5): Perth is 13 hours ahead";
+$("note").textContent=off+". Sydney times use AEST or AEDT, depending on Sydney daylight saving."+(d<"2026-10-19"?" Cboe's extended sessions for selected stock and ETF options began on 19 October 2026.":"");
+}
 run();
 </script>
 <p class="disc">General information only. This tool is provided by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Figures are hypothetical and ignore commissions, fees and taxes unless stated. Options carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Read the OCC's <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">Characteristics and Risks of Standardized Options</a> before trading. Past performance is not a reliable indicator of future performance. Financial Services Guide and website disclosure information: <a href="https://options21.com.au/about.html#legal">Financial Services Guide / Website disclosure information</a>.</p>

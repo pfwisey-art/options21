@@ -54,7 +54,7 @@ Cboe's regular trading hours for US equity options run from **9:30 am to 4:00 pm
 
 Perth does not use daylight saving, but the US does. So the session moves by an hour in March and November:
 
-![Chart of US options hours in AWST under US daylight and standard time](images/m07-hours-awst.png "During US daylight time the session runs 9:30 pm to 4:00 am AWST; during US standard time it runs 10:30 pm to 5:00 am AWST. Index options add 15 minutes at the end.")
+![Chart of regular US options hours in AWST under US daylight and standard time](images/m07-hours-awst.png "During US daylight time the session runs 9:30 pm to 4:00 am AWST; during US standard time it runs 10:30 pm to 5:00 am AWST. Index options add 15 minutes at the end.")
 
 | US clock | ET session | Perth (AWST) |
 |---|---|---|
@@ -62,6 +62,23 @@ Perth does not use daylight saving, but the US does. So the session moves by an 
 | Standard time (November to March) | 9:30 am to 4:00 pm ET | 10:30 pm to 5:00 am |
 
 > **Australian note.** Expiry day decisions, such as whether to close a short option that is near the money, often fall in the last hour of the US session: 3:00 am to 4:00 am AWST in US daylight time. Plan exits earlier, use limit orders left working with alerts, or trade products and expiries that fit your sleep. The [US hours in Perth time](../tools/us-hours-perth.html) tool converts any ET time to AWST for a given date.
+
+### Cboe extended hours for selected stock and ETF options
+
+From **19 October 2026**, Cboe Options Exchange (C1) added a morning **global trading hours (GTH)** session and an afternoon **Curb** session for selected single-stock and ETF options [6]. Cboe's finalised list included single-stock options on underlyings such as AAPL and NVDA, and five ETFs: **SPY, QQQ, IWM, GLD and XLF**. Cboe may designate other eligible options. Source: [Cboe: Update - C1 Options to Offer Expanded Trading Hours for Select Equity Options](https://www.cboe.com/notices/content/?id=62044).
+
+The regular session still opens at 9:30 am ET. There is a five-minute gap between the morning GTH session and the regular open. ETF options that already traded until 4:15 pm ET continue to do so as part of the regular session and have no separate Curb session. Perth stays on AWST all year. US daylight time runs from the second Sunday in March to the first Sunday in November. Sydney daylight time runs from the first Sunday in October to the first Sunday in April, so both are on daylight time for a few weeks in March and April, and in October and November. Times below are relative to the US trading date; **(+1 day)** means the following day in Australia.
+
+| Period | Morning GTH: 7:30–9:25 am ET | Regular session: 9:30 am–4:00 pm ET | Curb or later ETF close: 4:00–4:15 pm ET |
+|---|---|---|---|
+| US daylight time; Sydney standard time: Perth (AWST) | 7:30 pm to 9:25 pm | 9:30 pm to 4:00 am (+1 day) | 4:00 am to 4:15 am (+1 day) |
+| US daylight time; Sydney standard time: Sydney (AEST) | 9:30 pm to 11:25 pm | 11:30 pm to 6:00 am (+1 day) | 6:00 am to 6:15 am (+1 day) |
+| US daylight time; Sydney daylight time: Perth (AWST) | 7:30 pm to 9:25 pm | 9:30 pm to 4:00 am (+1 day) | 4:00 am to 4:15 am (+1 day) |
+| US daylight time; Sydney daylight time: Sydney (AEDT) | 10:30 pm to 12:25 am (+1 day) | 12:30 am to 7:00 am (+1 day) | 7:00 am to 7:15 am (+1 day) |
+| US standard time; Sydney daylight time: Perth (AWST) | 8:30 pm to 10:25 pm | 10:30 pm to 5:00 am (+1 day) | 5:00 am to 5:15 am (+1 day) |
+| US standard time; Sydney daylight time: Sydney (AEDT) | 11:30 pm to 1:25 am (+1 day) | 1:30 am to 8:00 am (+1 day) | 8:00 am to 8:15 am (+1 day) |
+
+**Check with your broker.** Broker availability varies, so confirm which sessions, contracts and order types your broker offers. Cboe does not allow market, stop or stop limit orders in these extended sessions. Good-till-cancel or good-till-day orders retain the sessions for which they were eligible, so check where a working limit order can execute. There are no trading sessions on holidays.
 
 ## Funding and currency
 
@@ -76,7 +93,7 @@ Every strategy in this course should be practised in a paper (simulated) account
 - Check the Australian entity on ASIC's registers and the US broker on FINRA BrokerCheck; confirm SIPC membership.
 - Compare options access: approval levels, complex orders, index options, margin types and paper trading.
 - Model total costs, including per-contract fees and the AUD/USD conversion spread.
-- US options trade 9:30 pm to 4:00 am AWST in US daylight time and 10:30 pm to 5:00 am AWST in US standard time.
+- The regular US options session runs from 9:30 pm to 4:00 am AWST in US daylight time and from 10:30 pm to 5:00 am AWST in US standard time. Since 19 October 2026, Cboe has offered extended hours for selected stock and ETF options.
 - Paper trade your plan for 12 weeks before going live.
 
 ## Resources
@@ -93,6 +110,7 @@ Every strategy in this course should be practised in a paper (simulated) account
 3. Securities Investor Protection Corporation, *What SIPC Protects*, <https://www.sipc.org/for-investors/what-sipc-protects> (accessed 17 December 2026).
 4. Cboe Global Markets, *Hours and Holidays: US options*, <https://www.cboe.com/about/hours/us-options> (accessed 17 December 2026).
 5. Cboe Global Markets, *Market Metrics That Matter: Derivatives July 2026 Volume Highlights*, <https://www.cboe.com/insights/posts/market-metrics-that-matter-derivatives-july-2026-volume-highlights/> (accessed 17 December 2026).
+6. Cboe, *Update - C1 Options to Offer Expanded Trading Hours for Select Equity Options*, <https://www.cboe.com/notices/content/?id=62044> (effective 19 October 2026; accessed 29 December 2026).
 
 ---
 

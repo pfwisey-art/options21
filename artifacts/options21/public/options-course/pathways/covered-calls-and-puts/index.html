@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta name="robots" content="noindex, nofollow"><script src="../../course-gate.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Four-week live group workbook | Options21</title>
+<meta name="description" content="Covered Calls and Cash-Secured Puts on US Shares">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300..700;1,9..40,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>:root{--bg:#0D0F14;--p1:#161B27;--p2:#1C2235;--bd:#2A3045;--gold:#F59E0B;--gold2:#FBBF24;--teal:#22D3EE;--green:#22C55E;--red:#EF4444;--g1:#8892A4;--g2:#BCC5D6;--tx:#F0F2F8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:17px/1.72 'DM Sans',system-ui,sans-serif}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 28px;border-bottom:1px solid var(--bd);background:var(--p1);position:sticky;top:0;z-index:5}
+.logo{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--tx);font-weight:400}.logo span{color:var(--gold);font-weight:600}
+.tag,.crumbs,.kicker,.lic,figcaption,.vcap,th{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11.5px;color:var(--g1)}
+main{max-width:860px;margin:0 auto;padding:28px 22px 60px}
+.crumbs{margin-bottom:18px}.crumbs a{color:var(--g1)}
+h1,h2,h3,h4{font-family:'Cormorant Garamond',serif;font-weight:300;line-height:1.15;color:var(--tx)}
+h1{font-size:54px;margin:.2em 0 .3em}h1 em,h2 em{color:var(--gold);font-style:italic}
+h2{font-size:36px;margin:1.8em 0 .5em;color:var(--gold);font-style:italic;border-top:1px solid var(--bd);padding-top:.8em}
+h3{font-size:26px;margin:1.5em 0 .4em;color:var(--gold2)}
+h4{font-size:21px;color:var(--teal)}
+.kicker{color:var(--teal);font-size:12.5px}
+.lede{font-size:20px;color:var(--g2)}
+p,li{color:var(--tx)}strong{color:#fff}
+.meta{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 26px}.meta span{background:var(--p2);border:1px solid var(--bd);border-radius:999px;padding:4px 14px;font-size:13px;color:var(--g2)}
+.objectives{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--gold);border-radius:10px;padding:14px 22px;margin:18px 0}
+.objectives h3{margin-top:.3em}
+figure{margin:28px 0;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+figure img{width:100%;height:auto;border-radius:8px;display:block}
+figcaption{padding:8px 4px 2px;text-transform:none;letter-spacing:0;font-size:13px;color:var(--g2);font-family:'DM Sans',sans-serif}
+figcaption a{font-family:'JetBrains Mono',monospace;font-size:11px;margin-left:6px}
+.video{margin:22px 0 30px;background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.video video{width:100%;border-radius:8px;display:block;background:#000}.vcap{padding:8px 4px 0}
+details.transcript{margin-top:8px;padding:6px 8px;color:var(--g2)}details.transcript summary{cursor:pointer;color:var(--teal)}
+table{border-collapse:collapse;width:100%;margin:20px 0;font-size:15px;background:var(--p1);border-radius:10px;overflow:hidden;display:block;overflow-x:auto}
+th,td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:top}th{background:var(--p2);color:var(--gold2)}
+code{font-family:'JetBrains Mono',monospace;background:var(--p2);border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font-size:.88em;color:var(--gold2)}
+pre{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px;overflow-x:auto}pre code{border:0;background:none;padding:0}
+blockquote.callout{margin:24px 0;padding:12px 20px;border-radius:10px;background:var(--p2);border:1px solid var(--bd);border-left:4px solid var(--teal)}
+blockquote.key{border-left-color:var(--gold)}blockquote.warn{border-left-color:var(--red)}blockquote.ex{border-left-color:var(--green)}blockquote.au{border-left-color:#A78BFA}blockquote.try{border-left-color:var(--teal)}
+.disclaimer{margin-top:40px;padding:16px 20px;border:1px solid var(--bd);border-radius:10px;background:var(--p1);font-size:14px;color:var(--g2)}
+.disclaimer p{color:var(--g2)}
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px}.pager a{flex:1;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px}.pager a.next{text-align:right}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin:18px 0}.resources a{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 18px}.card h3{margin:.1em 0 .3em;font-size:24px}.card p{font-size:15px;color:var(--g2);margin:.3em 0}
+.card.soon{opacity:.55}
+.foot{border-top:1px solid var(--bd);padding:28px;text-align:center;background:var(--p1)}.foot .tagline{color:var(--g1);font-size:13px;margin:4px 0}
+@media(max-width:640px){h1{font-size:40px}h2{font-size:30px}body{font-size:16px}}
+
+
+/* UX 26 Dec 2026: course header label links back to the course home */
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+a.logo-course-link{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--g1);font-weight:400;margin-left:6px;letter-spacing:.04em;text-transform:uppercase;align-self:center}
+.logo small.logo-course-label{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--g1);letter-spacing:.08em;text-transform:uppercase}
+
+
+.pw-kicker{color:var(--teal)}
+.quiz{background:var(--p1);border:1px solid var(--bd);border-left:4px solid var(--teal);border-radius:10px;padding:14px 22px;margin:22px 0}
+.quiz h3{margin-top:.3em}
+.quiz fieldset{border:0;padding:0;margin:14px 0}
+.quiz legend{font-weight:600;color:#fff;margin-bottom:6px}
+.quiz label{display:block;padding:6px 10px;border:1px solid var(--bd);border-radius:8px;margin:5px 0;cursor:pointer;background:var(--p2);font-size:15.5px}
+.quiz label:hover{border-color:var(--gold)}
+.quiz .qfb{font-size:14.5px;margin-top:6px;min-height:1.2em}
+.quiz .qfb.ok{color:var(--green)}.quiz .qfb.bad{color:#FCA5A5}
+.quiz button,.ex-btn{background:var(--gold);color:#0D0F14;border:0;border-radius:8px;padding:9px 16px;font:700 14.5px 'DM Sans',system-ui,sans-serif;cursor:pointer}
+.quiz .score{margin-left:12px;color:var(--gold2);font-weight:600}
+details.answers{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:10px 18px;margin:14px 0}
+details.answers summary{cursor:pointer;color:var(--teal);font-weight:600}
+.asset-label{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;font-size:11px;color:var(--g1)}
+.toolframe{width:100%;border:1px solid var(--bd);border-radius:12px;background:var(--p1);min-height:720px}
+.hyp{display:inline-block;font-size:13px;color:var(--g2);border:1px dashed var(--bd);border-radius:6px;padding:3px 9px;margin:6px 0}
+.locked-note{font-size:14px;color:var(--g2)}
+.pw-list{list-style:none;padding:0;margin:16px 0}
+.pw-list li{display:flex;gap:14px;align-items:flex-start;background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:12px 16px;margin:8px 0}
+.pw-list li .n{font-family:'JetBrains Mono',monospace;color:var(--gold2);min-width:42px;padding-top:3px}
+.pw-list li a{font-weight:600;font-size:17px}
+.pw-list li p{margin:.2em 0 0;color:var(--g2);font-size:14.5px}
+.pw-list li .mins{margin-left:auto;white-space:nowrap;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--g1);padding-top:5px}
+.res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:16px 0}
+.res-grid a,.res-grid div.res{background:var(--p2);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;font-size:14.5px;color:var(--tx)}
+.res-grid small{display:block;color:var(--g1);font-size:12.5px;margin-top:3px}
+.opt-reading li{margin:.35em 0}
+.tag-lib{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2);border:1px solid rgba(245,158,11,.5);border-radius:999px;padding:2px 8px;margin-left:6px}
+.preview-banner{margin:0 0 16px;padding:9px 14px;border:1px dashed rgba(34,211,238,.6);border-radius:8px;background:rgba(34,211,238,.06);color:var(--g2);font-size:14px}
+.preview-banner strong{color:var(--teal)}
+</style>
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zxdqk67z4i");
+</script>
+<style>
+a.course-home-link{cursor:pointer;text-decoration:none;transition:color .15s ease}
+a.tag.course-home-link{border-bottom:1px solid rgba(188,197,214,.35);padding-bottom:1px}
+a.course-home-link:hover,a.course-home-link:focus-visible{color:#FBBF24!important;text-decoration:none}
+a.tag.course-home-link:hover,a.tag.course-home-link:focus-visible{border-bottom-color:#F59E0B}
+</style>
+<style>
+.panel{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:16px 20px;margin:18px 0}
+.fields,.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;align-items:end}
+.fields label,.row>label{display:flex;flex-direction:column;gap:5px;font-size:14px;color:var(--g2);min-width:0}
+input:not([type=radio]):not([type=checkbox]),select,textarea{box-sizing:border-box;width:100%;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:7px;padding:8px 10px;font:15px 'DM Sans',system-ui,sans-serif}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--teal);outline-offset:1px}
+textarea{min-height:72px;resize:vertical}
+.note{display:block;margin-top:12px;font-size:14px;color:var(--g2)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0}
+button,a.button{display:inline-block;background:var(--gold);color:#0D0F14;border:1px solid var(--gold);border-radius:8px;padding:9px 15px;font:700 14.5px 'DM Sans',system-ui,sans-serif;cursor:pointer;text-decoration:none}
+button.ghost,a.button.secondary{background:transparent;color:var(--tx);border-color:var(--bd)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:12px 0}
+.stat{background:var(--p2);border:1px solid var(--bd);border-radius:8px;padding:10px 12px;font-size:13px;color:var(--g2)}
+.stat b,.stat .v{display:block;font:600 18px 'JetBrains Mono',monospace;color:var(--tx);margin-top:4px;overflow-wrap:anywhere}
+.stat .neg,.neg{color:#FCA5A5!important}.stat .pos{color:var(--green)!important}
+.muted{color:var(--g2);font-size:14px}
+.loss{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.loss>div{min-width:0}
+.loss .loss-box{border:1px solid rgba(239,68,68,.65);background:rgba(239,68,68,.07);border-radius:10px;padding:12px 15px}
+.loss h3,.panel h3{margin-top:0}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin:14px 0}
+.sc{background:var(--p1);border:1px solid var(--bd);border-radius:10px;padding:14px 18px}
+.sc .n{font:11px 'JetBrains Mono',monospace;letter-spacing:.06em;color:var(--teal);text-transform:uppercase;margin-bottom:8px}
+.sc p:last-child{margin-bottom:0}
+canvas{width:100%;height:auto;display:block;border-radius:10px}
+#error{color:#FCA5A5;font-weight:600}
+#tbl input{min-width:74px}
+#tbl input[type=date]{min-width:135px}
+#tbl input{padding:6px}
+.checks{list-style:none;padding:0}.checks li{margin:10px 0}
+[hidden]{display:none!important}
+@media(max-width:650px){.loss{grid-template-columns:1fr}.pw-list li{flex-wrap:wrap}.pw-list li .mins{margin-left:56px}}
+@media print{
+ @page{size:A4;margin:14mm}
+ html,body,*{background:#fff!important;color:#111!important;border-color:#aaa!important;box-shadow:none!important;text-shadow:none!important}
+ header.top,.crumbs,.pager,.actions,.no-print,footer.foot{display:none!important}
+ main{max-width:none;padding:0}
+ .panel,table,figure,.sc{break-inside:avoid}
+ a{color:#111!important}
+ h1{font-size:28px}h2{font-size:20px}
+ .print-value{display:block;white-space:pre-wrap}
+}
+</style>
+<style>.pw-lock{display:inline-block;margin-left:7px;border:1px solid var(--bd);border-radius:5px;padding:1px 6px;font:500 11px 'DM Sans',system-ui,sans-serif;color:var(--g2);white-space:nowrap}.button .pw-lock{color:inherit;border-color:currentColor}.pw-public-note{border:1px solid var(--bd);background:var(--p1);border-radius:8px;padding:10px 14px;color:var(--g2);font-size:14px}</style><style id="workbook-week-styles">
+.wb-note{border:1px solid rgba(34,211,238,.45);background:rgba(34,211,238,.06);border-radius:10px;padding:12px 16px;margin:16px 0;color:var(--g2)}
+.wb-note strong{color:var(--tx)}
+.wb-steps{padding-left:1.2em}
+.wb-week{background:var(--p1);border:1px solid var(--bd);border-radius:14px;padding:8px 20px 18px;margin:22px 0}
+.wb-week h2{border-top:0;margin-top:.4em;padding-top:.2em}
+.wb-week-kicker{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.07em;font-size:12px;color:var(--teal);margin-top:14px}
+.wb-session,.wb-task,.wb-rec{border-radius:10px;padding:10px 14px;margin:12px 0}
+.wb-session{background:var(--p2);border-left:4px solid var(--gold)}
+.wb-task{background:var(--p2);border-left:4px solid var(--teal)}
+.wb-rec{border:1px dashed #6B7285;color:var(--g2)}
+.wb-session h3,.wb-task h3{margin:.2em 0}
+.lg-draft-label{display:inline-block;font:600 11px/1.5 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.06em;color:#FBBF24;border:1px dashed rgba(245,158,11,.7);border-radius:5px;padding:2px 7px;margin-right:6px}
+.week-banner{border:1px solid var(--bd);background:var(--p2);border-radius:8px;padding:8px 12px;margin:0 0 14px;font-size:14.5px;color:var(--g2)}
+.week-banner strong{color:var(--gold2)}
+.video-note{font-size:14px;color:var(--g2);margin-top:6px}
+</style>
+<style id="mobile-header-fix">
+@media(max-width:640px){
+ header.top{padding:10px 12px;gap:8px;flex-wrap:wrap}
+ header.top .tag{font-size:10px;letter-spacing:.02em;line-height:1.3;white-space:nowrap;text-align:right}
+}
+@media(max-width:420px){
+ header.top> .tag,header.top>div{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<header class="top"><a class="logo" href="../../../index.html">Options<span>21</span></a>
+<a class="tag course-home-link" href="../../index.html" aria-label="Options Course home">Options Course &middot; US Listed Options</a></header>
+<main>
+<nav class="crumbs"><a href="../../index.html">Course</a> &rsaquo; <a href="../../index.html#live-group">Live group</a> &rsaquo; Workbook</nav>
+<div class="kicker pw-kicker">Four-week live group &middot; Pathway 1 workbook</div>
+<h1>Covered Calls and Cash-Secured Puts on US Shares</h1>
+<p class="lede">Plan your first covered call on the fictional US share DEMO, in Australian dollars, with the losses worked out before you start. Each week you complete the lessons beforehand, join the live session, and add one part of the final plan.</p>
+<div class="meta"><span>Four weekly sessions</span><span>One fictional share: DEMO</span><span>Paper trades only</span></div>
+<div class="wb-note"><strong>Hypothetical paper trades only.</strong> The live sessions use the fictional share Banksia Demo Inc. (DEMO). They do not review participants' real positions, and nothing in the workbook is personal financial advice.</div>
+<div class="actions"><a class="button" href="lesson-01.html">Start week 1, lesson 1.1 &rarr;</a><a class="button secondary" href="worksheet.html">Open the weekly plan worksheet</a></div>
+
+<h2>How each week works</h2>
+<ol class="wb-steps">
+<li>Do the lessons listed for that week before the live session.</li>
+<li>In the live session, Paul Wise CMT works through that week's DEMO paper trade with the group.</li>
+<li>If you are a live group member, watch the <a href="recordings.html">session recording</a> if you miss the session or want to review it.</li>
+<li>Complete that week's task in the <a href="worksheet.html">plan worksheet</a>. Each task fills in part of the final plan.</li>
+</ol>
+<p>The final plan is a covered call on DEMO, written in Australian dollars, with the US-dollar figures beside them. Cash-secured puts are covered as a comparison. You finish with one completed plan that you can print.</p>
+
+<section class="wb-week" id="week-1">
+<div class="wb-week-kicker">Week 1 &middot; <time datetime="2027-01-13">Wednesday 13 January 2027</time> &middot; 4:00 PM AWST (7:00 PM AEDT in Sydney and Melbourne)</div>
+<h2>Understand the obligation</h2>
+<p>Learn what selling a covered call commits you to, along with premiums, delta and time decay.</p>
+<h3>Lessons to do beforehand</h3>
+<ol class="pw-list">
+<li><span class="n">1.1</span><div><a href="lesson-01.html">Primer: options, premiums, delta and time decay</a><p>Calls, puts, premiums, delta and time decay, starting from scratch.</p></div><span class="mins">30 min</span></li>
+<li><span class="n">1.2</span><div><a href="lesson-02.html">What the seller of an option agrees to do</a><p>The obligations of selling a covered call or a cash-secured put.</p></div><span class="mins">15 min</span></li>
+</ol>
+<div class="wb-session"><h3>Live session</h3><p>Paul works through what the seller of a DEMO covered call agrees to do, and why the premium only cushions a fall in the shares. The group states the DEMO share sale price it would accept before any strike is chosen.</p></div>
+<p class="wb-rec-link"><a href="recordings.html#week-1">Week 1 recording &rarr;</a> <span class="muted">Live group members only.</span></p>
+<div class="wb-task"><h3>Week 1 task</h3><p>In the worksheet, complete the week 1 section: choose the covered call, write why the plan compares it with holding the shares, and state the DEMO share sale price you would accept. Do this before choosing a strike.</p><p><a href="worksheet.html#week-1">Open the week 1 section of the plan &rarr;</a></p></div>
+</section>
+
+<section class="wb-week" id="week-2">
+<div class="wb-week-kicker">Week 2 &middot; <time datetime="2027-01-20">Wednesday 20 January 2027</time> &middot; 4:00 PM AWST (7:00 PM AEDT in Sydney and Melbourne)</div>
+<h2>Work out the outcomes</h2>
+<p>Choose a hypothetical strike and expiry, then calculate losses and gains and compare the result with simply holding the shares.</p>
+<h3>Lessons to do beforehand</h3>
+<ol class="pw-list">
+<li><span class="n">1.3</span><div><a href="lesson-03.html">Planning a covered call</a><p>The covered-call payoff, strike, expiry, order and dividends.</p></div><span class="mins">30 min</span></li>
+<li><span class="n">1.4</span><div><a href="lesson-04.html">Planning a cash-secured put</a><p>Reserved cash and the outcomes of a cash-secured put, as a comparison.</p></div><span class="mins">30 min</span></li>
+<li><span class="n">1.5</span><div><a href="lesson-05.html">Comparing both strategies with holding shares or cash</a><p>When each strategy does better or worse than holding shares or cash.</p></div><span class="mins">25 min</span></li>
+</ol>
+<div class="wb-session"><h3>Live session</h3><p>Paul chooses a hypothetical DEMO strike and expiry only after checking the accepted sale price. The group calculates the loss scenarios first, using the combined result of the shares and the call, then compares that result with holding the shares.</p></div>
+<p class="wb-rec-link"><a href="recordings.html#week-2">Week 2 recording &rarr;</a> <span class="muted">Live group members only.</span></p>
+<div class="wb-task"><h3>Week 2 task</h3><p>In the worksheet, complete the week 2 section: enter the DEMO position, the strike and expiry, and the loss prices. Record the loss if DEMO falls sharply and if it falls to zero, as the combined share-and-option result.</p><p><a href="worksheet.html#week-2">Open the week 2 section of the plan &rarr;</a></p></div>
+</section>
+
+<section class="wb-week" id="week-3">
+<div class="wb-week-kicker">Week 3 &middot; <time datetime="2027-01-27">Wednesday 27 January 2027</time> &middot; 4:00 PM AWST (7:00 PM AEDT in Sydney and Melbourne)</div>
+<h2>Add the Australian side</h2>
+<p>Work through broker approval, costs, US market hours in Perth time, currency conversion and Australian tax records.</p>
+<h3>Lessons to do beforehand</h3>
+<ol class="pw-list">
+<li><span class="n">1.6</span><div><a href="lesson-06.html">Broker approval, costs, limit orders and US market hours</a><p>Approval, costs, limit orders and trading hours in Perth.</p></div><span class="mins">20 min</span></li>
+<li><span class="n">1.7</span><div><a href="lesson-07.html">Currency, W-8BEN and Australian tax records</a><p>Currency conversions and the records to keep.</p></div><span class="mins">25 min</span></li>
+</ol>
+<div class="wb-session"><h3>Live session</h3><p>Paul converts the DEMO paper trade into Australian dollars, adds the invented costs, and shows how a change in AUD/USD can turn a US-dollar gain into an Australian-dollar loss. The group lists the records to keep.</p></div>
+<p class="wb-rec-link"><a href="recordings.html#week-3">Week 3 recording &rarr;</a> <span class="muted">Live group members only.</span></p>
+<div class="wb-task"><h3>Week 3 task</h3><p>In the worksheet, complete the week 3 section: enter the starting and ending AUD/USD rates, the costs, the event dates and the records. Check the loss scenarios again in Australian dollars.</p><p><a href="worksheet.html#week-3">Open the week 3 section of the plan &rarr;</a></p></div>
+</section>
+
+<section class="wb-week" id="week-4">
+<div class="wb-week-kicker">Week 4 &middot; <time datetime="2027-02-03">Wednesday 3 February 2027</time> &middot; 4:00 PM AWST (7:00 PM AEDT in Sydney and Melbourne)</div>
+<h2>Finish your hypothetical DEMO paper-trade plan</h2>
+<p>Write down the three possible endings of the DEMO paper trade: expires worthless, closed early, or assigned. Then complete the hypothetical DEMO paper-trade plan as a printable plan in Australian dollars.</p>
+<h3>Lessons to do beforehand</h3>
+<ol class="pw-list">
+<li><span class="n">1.8</span><div><a href="lesson-08.html">Expiry, dividends and the three possible endings</a><p>Expiry, early closing, assignment and pin risk.</p></div><span class="mins">20 min</span></li>
+<li><span class="n">AI</span><div><a href="ai-check.html">Check an AI's options answer before you trade</a><p>Check a made-up AI answer on the DEMO example before relying on it.</p></div><span class="mins">20 min</span></li>
+<li><span class="n">1.9</span><div><a href="lesson-09.html">Finish and check your paper-trade plan</a><p>Complete the plan in Australian dollars and check it against the rubric.</p></div><span class="mins">45 min</span></li>
+</ol>
+<div class="wb-session"><h3>Live session</h3><p>Paul finishes the DEMO covered-call plan: the three endings, the comparison with holding the shares, and a check of a made-up AI answer. Each person leaves with a completed plan in Australian dollars.</p></div>
+<p class="wb-rec-link"><a href="recordings.html#week-4">Week 4 recording &rarr;</a> <span class="muted">Live group members only.</span></p>
+<div class="wb-task"><h3>Week 4 task</h3><p>In the worksheet, complete the week 4 section: describe the three endings, compare the covered call with holding the shares, and check the finished plan. Print it when the self-check is complete.</p><p><a href="worksheet.html#week-4">Open the week 4 section of the plan &rarr;</a></p></div>
+</section>
+
+<h2 id="session-recordings">Live group session recordings</h2>
+<p id="recorded-walkthrough"><a href="recordings.html">Open the live group recordings page &rarr;</a> Each recording will be added after that session. Requires the live group password.</p>
+
+<h2>Your completed plan</h2>
+<p>The worksheet builds the plan week by week. Australian-dollar results are shown first, with US-dollar results beside them. Your entries are saved in this browser, and you can print the plan.</p>
+<div class="resources"><a href="worksheet.html">Weekly plan worksheet</a><a href="paper-trade-plan.pdf">Printable PDF worksheet</a><a href="example-covered-call.html">Completed example: covered call</a><a href="example-cash-secured-put.html">Completed example: cash-secured put</a><a href="ai-check-checklist.pdf">AI answer checklist (PDF)</a></div>
+
+<h2>Cards and tools</h2>
+<div class="resources"><a href="../shared/card-covered-call.html">Covered call strategy card</a><a href="../shared/card-cash-secured-put.html">Cash-secured put strategy card</a><a href="covered-call-put-calculator.html">Hypothetical covered call and cash-secured put calculator</a><a href="../shared/us-hours-perth.html">US hours in Perth time</a><a href="../shared/aud-trade-converter.html">AUD/USD trade converter</a></div>
+
+<h2>Optional deeper reading <span class="tag-lib">Full library</span></h2>
+<p>The workbook lessons contain everything needed to finish the plan. These items are part of the full course library, not the live group workbook.</p>
+<ul class="opt-reading">
+<li><span data-lib="level-08/module-02-overwriting-programs/lesson.html">Overwriting programs</span>: overwriting programs and historical benchmarks.</li>
+<li><span data-lib="level-08/module-03-put-writing-to-enter-positions/lesson.html">Put writing to enter positions</span>: the comparison with put-writing benchmarks.</li>
+<li><span data-lib="level-08/module-10-accounts-structures-and-the-australian-investor/lesson.html">Accounts and structures</span>: account structures, including SMSFs.</li>
+<li><span data-lib="level-03/module-04-vega/lesson.html">Vega</span>: implied volatility and option values.</li>
+<li><span data-lib="level-04/module-03-covered-calls-in-depth/slides.pptx">Covered call slides</span>: original slide deck.</li>
+<li><span data-lib="level-04/module-04-cash-secured-puts-and-the-wheel/slides.pptx">Cash-secured put slides</span>: original slide deck.</li>
+</ul>
+<p class="muted" id="deeper-reading-offer">Full library access is separate from the live group. <a href="../../index.html#library-offer">See the full library</a>.</p>
+<p class="muted"><a href="../../australia-fast-start/index.html">Australia Fast-Start Kit</a> is free for everyone.</p>
+
+<div class="disclaimer"><p><strong>General information only.</strong> This material is published by Options21 (Ivanhoe International Pty Ltd, ABN 69 076 144 557, AFSL 247412) for education. It is general information and general advice only and does not take into account your objectives, financial situation or needs. Because of that, before acting on it, consider whether it is appropriate for you, having regard to your objectives, financial situation and needs, and seek personal advice if needed. Options are complex and carry significant risk: you can lose the entire premium paid, and writers of uncovered options can lose substantially more than the premium received. Before trading US-listed options, read the Options Clearing Corporation's <em>Characteristics and Risks of Standardized Options</em> (the Options Disclosure Document), available at <a href="https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document">https://www.theocc.com/company-information/documents-and-archives/options-disclosure-document</a>. Examples are illustrative, use hypothetical or historical figures, and ignore commissions, fees and taxes unless stated. Past performance is not a reliable indicator of future performance. Financial Services Guide and website disclosure information: <a href="https://options21.com.au/about.html#legal">Financial Services Guide / Website disclosure information</a>.</p></div>
+</main>
+<footer class="foot"><div class="logo">Options<span>21</span></div>
+<div class="tagline">Options21 &middot; Financial Markets Education &middot; Est. 2003</div>
+<div class="lic">Ivanhoe International Pty Ltd &middot; ABN 69 076 144 557 &middot; AFSL 247412 &middot; General information and general advice only &middot; <a href="https://options21.com.au/about.html#legal">Financial Services Guide / Website disclosure information</a></div></footer>
+<script>
+(function(){
+  document.querySelectorAll('form.quiz').forEach(function(form){
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      var score = 0, total = 0;
+      form.querySelectorAll('fieldset[data-answer]').forEach(function(fs){
+        total++;
+        var ans = fs.getAttribute('data-answer');
+        var sel = fs.querySelector('input:checked');
+        var fb = fs.querySelector('.qfb');
+        if (!sel) { fb.textContent = 'Choose an answer.'; fb.className = 'qfb bad'; return; }
+        var ok = sel.value === ans;
+        if (ok) score++;
+        fb.textContent = (ok ? 'Correct. ' : 'Not quite. ') + (fs.getAttribute('data-explain') || '');
+        fb.className = 'qfb ' + (ok ? 'ok' : 'bad');
+      });
+      var s = form.querySelector('.score');
+      if (s) s.textContent = score + ' of ' + total + ' correct';
+    });
+  });
+})();
+</script>
+<script>
+(function(){var g=window.Options21CourseGate;
+if(g&&g.hasAccess("recordings")&&!g.hasAccess("full")){
+ document.querySelectorAll("[data-lib]").forEach(function(e){var a=document.createElement("a");a.href="#deeper-reading-offer";a.textContent=e.textContent;a.title="Live group upgrade to the full library: A$200";e.replaceWith(a);});
+ document.getElementById("deeper-reading-offer").innerHTML='Live group members can upgrade to the full library for a further A$200 AUD (incl. GST) by emailing <a href="mailto:paul@options21.com.au?subject=Four-week%20live%20group%20upgrade">paul@options21.com.au</a> from the email address used for their purchase. We will send the upgrade link to your purchase email. You keep lifetime access to your recordings.';
+ return;
+}
+if(!g||!g.hasAccess("full"))return;
+document.querySelectorAll("[data-lib]").forEach(function(e){var a=document.createElement("a");a.href="../../"+e.getAttribute("data-lib");a.textContent=e.textContent;e.replaceWith(a);});})();
+</script>
+<script>(function(){
+var g=window.Options21CourseGate,level="p1";
+var access=Boolean(g&&g.hasAccess(level));
+var root=new URL("../../",location.href);
+var note=document.createElement("p");note.className="pw-public-note";
+if(access){note.textContent="You have access to this workbook.";}
+else{note.textContent="This overview is public. Lessons, the plan worksheet and workbook tools need the live group password or the full-course password. Select any locked item to enter your password.";}
+note.textContent+=" The recordings page needs the live group password.";
+document.querySelector("main .meta").insertAdjacentElement("afterend",note);
+document.querySelectorAll("main a[href]").forEach(function(a){
+ var u=new URL(a.getAttribute("href"),location.href);
+ if(u.origin!==root.origin||u.pathname.indexOf(root.pathname)!==0)return;
+ var rel=u.pathname.slice(root.pathname.length),need=null;
+ if(rel==="pathways/covered-calls-and-puts/recordings.html")need="recordings";
+ else if(/^pathways\/covered-calls-and-puts\//.test(rel)&&!/^pathways\/covered-calls-and-puts\/(index\.html)?$/.test(rel))need="p1";
+ else if(/^pathways\/shared\//.test(rel))need="shared";
+ if(need&&!(g&&g.hasAccess(need))){
+   var b=document.createElement("span");b.className="pw-lock";b.textContent="Locked";a.appendChild(b);
+ }
+});
+})();</script></body>
+</html>

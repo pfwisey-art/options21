@@ -65,6 +65,16 @@ Options are **financial products** and **derivatives** under the Corporations Ac
 - **Licensing of brokers.** A business providing financial services to Australian retail clients generally needs an AFSL or an exemption. You can check an Australian entity on ASIC's professional registers [8].
 - **Design and distribution obligations (DDO).** A target market determination is required for a financial product where, for example, a disclosure document or Product Disclosure Statement must be prepared for it, or where regulations require one (Corporations Act 2001 s 994B(1)). Issuers and distributors of such products must take reasonable steps so the product reaches consumers in the target market; ASIC's RG 274 explains how [9]. This is why an Australian broker may ask you questions about your objectives before giving you options access, in addition to the US approval process.
 
+### ASIC warning on short-dated options and online brokers
+
+In August 2026, ASIC warned retail investors about complex and high-risk products offered by online brokers. ASIC reviewed nine entities between March and June 2026. These entities offered short-dated exchange traded options (ETOs), futures and fractional shares to retail investors. Some offered fee-free or discounted trading, or incentives such as cash vouchers or airline reward points [10].
+
+ASIC warned that short-dated ETOs use leverage, which can magnify gains and losses, and are highly susceptible to time decay. Investors can lose money quickly if the market does not move as anticipated.
+
+The review found deficiencies in some entities' target market determinations, and onboarding shortcomings, such as repeated or unlimited attempts to pass onboarding questionnaires. It also found unclear disclosure of the risks and costs of fractional trading. Five entities improved their compliance practices, including two that stopped onboarding options clients while remediation was under way; one entity exited the Australian market after the review. **ASIC presented its findings thematically and did not attribute them to individual entities.** It said the findings did not apply to every entity reviewed.
+
+ASIC suggests that investors answer four questions before investing: Do I understand this product? Is this product right for me? Where is my money held, and do I own the underlying asset? Can I afford the potential loss? Source: [ASIC 26-193MR: ASIC warns retail investors about risky products offered by online brokers](https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-193mr-asic-warns-retail-investors-about-risky-products-offered-by-online-brokers) (August 2026).
+
 ## Summary
 
 - The ATO's trader-versus-investor distinction decides whether gains are income or capital, and how losses are used.
@@ -91,6 +101,7 @@ Options are **financial products** and **derivatives** under the Corporations Ac
 7. ASIC, *RG 244 Giving information, general advice and scaled advice*, <https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-244-giving-information-general-advice-and-scaled-advice/> (accessed 17 December 2026).
 8. ASIC, *Professional registers search*, <https://www.asic.gov.au/online-services/search-asic-registers/professional-registers-search> (accessed 17 December 2026).
 9. ASIC, *RG 274 Product design and distribution obligations*, <https://www.asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-274-product-design-and-distribution-obligations> (accessed 17 December 2026).
+10. ASIC, *26-193MR ASIC warns retail investors about risky products offered by online brokers*, <https://www.asic.gov.au/about-asic/news-centre/find-a-media-release/2026-releases/26-193mr-asic-warns-retail-investors-about-risky-products-offered-by-online-brokers> (August 2026; accessed 29 December 2026).
 
 ---
 
