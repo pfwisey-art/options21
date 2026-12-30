@@ -220,6 +220,20 @@ header.top .tag{text-align:right}
  header.top> .tag,header.top>div{margin-left:auto}
 }
 </style>
+<style id="week-card-links-styles">
+.lg-weeks li{position:relative;display:flex;flex-direction:column;transition:border-color .15s}
+.lg-weeks .lg-week-notes{margin-top:auto;padding-top:12px;font-size:14px;line-height:1.8}
+.lg-weeks .lg-week-link{color:var(--teal);font-weight:600}
+.lg-weeks .lg-week-link:hover{text-decoration:underline}
+.lg-weeks .lg-week-link::after{content:"";position:absolute;inset:0;border-radius:12px}
+.lg-weeks li:hover{border-color:var(--gold)}
+.lg-weeks .lg-week-link:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:3px}
+.lg-weeks .lg-week-link:focus-visible::after{outline:2px solid var(--gold2);outline-offset:2px}
+@media(max-width:480px){
+.lg-weeks .lg-week-sep{display:none}
+.lg-weeks .lg-week-link{display:block;width:fit-content;max-width:100%}
+}
+</style>
 </head>
 <body>
 <header class="top"><a class="logo" href="../index.html">Options<span>21</span></a>
@@ -299,10 +313,10 @@ header.top .tag{text-align:right}
 <h2>Four weeks to a written plan</h2>
 <p>Every participant works on the same fictional share. The weekly outline is below. The workbook follows the same four weeks.</p>
 <ol class="lg-weeks">
-<li><span class="lg-week">Week 1 &middot; <time datetime="2027-01-13">Wed 13 January 2027</time></span><h3>Understand the obligation</h3><p>Learn what selling a covered call commits you to, along with premiums, delta and time decay.</p></li>
-<li><span class="lg-week">Week 2 &middot; <time datetime="2027-01-20">Wed 20 January 2027</time></span><h3>Work out the outcomes</h3><p>Choose a hypothetical strike and expiry, then calculate losses and gains and compare the result with simply holding the shares.</p></li>
-<li><span class="lg-week">Week 3 &middot; <time datetime="2027-01-27">Wed 27 January 2027</time></span><h3>Add the Australian side</h3><p>Work through broker approval, costs, US market hours in Perth time, currency conversion and Australian tax records.</p></li>
-<li><span class="lg-week">Week 4 &middot; <time datetime="2027-02-03">Wed 3 February 2027</time></span><h3>Finish your hypothetical DEMO paper-trade plan</h3><p>Write down the three possible endings of the DEMO paper trade: expires worthless, closed early, or assigned. Then complete the hypothetical DEMO paper-trade plan as a printable plan in Australian dollars.</p></li>
+<li><span class="lg-week">Week 1 &middot; <time datetime="2027-01-13">Wed 13 January 2027</time></span><h3>Understand the obligation</h3><p>Learn what selling a covered call commits you to, along with premiums, delta and time decay.</p><p class="lg-week-notes">Lessons 1.1&ndash;1.2 <span class="lg-week-sep">&middot;</span> <a class="lg-week-link" href="pathways/covered-calls-and-puts/index.html#week-1">See week 1 lessons &rarr;</a></p></li>
+<li><span class="lg-week">Week 2 &middot; <time datetime="2027-01-20">Wed 20 January 2027</time></span><h3>Work out the outcomes</h3><p>Choose a hypothetical strike and expiry, then calculate losses and gains and compare the result with simply holding the shares.</p><p class="lg-week-notes">Lessons 1.3&ndash;1.5 <span class="lg-week-sep">&middot;</span> <a class="lg-week-link" href="pathways/covered-calls-and-puts/index.html#week-2">See week 2 lessons &rarr;</a></p></li>
+<li><span class="lg-week">Week 3 &middot; <time datetime="2027-01-27">Wed 27 January 2027</time></span><h3>Add the Australian side</h3><p>Work through broker approval, costs, US market hours in Perth time, currency conversion and Australian tax records.</p><p class="lg-week-notes">Lessons 1.6&ndash;1.7 <span class="lg-week-sep">&middot;</span> <a class="lg-week-link" href="pathways/covered-calls-and-puts/index.html#week-3">See week 3 lessons &rarr;</a></p></li>
+<li><span class="lg-week">Week 4 &middot; <time datetime="2027-02-03">Wed 3 February 2027</time></span><h3>Finish your hypothetical DEMO paper-trade plan</h3><p>Write down the three possible endings of the DEMO paper trade: expires worthless, closed early, or assigned. Then complete the hypothetical DEMO paper-trade plan as a printable plan in Australian dollars.</p><p class="lg-week-notes">Lessons 1.8&ndash;1.9 and the AI check <span class="lg-week-sep">&middot;</span> <a class="lg-week-link" href="pathways/covered-calls-and-puts/index.html#week-4">See week 4 lessons &rarr;</a></p></li>
 </ol>
 <p>The workbook also covers cash-secured puts and a lesson on <a href="pathways/covered-calls-and-puts/ai-check.html">checking an AI tool's options answer</a> before acting on it, with a <a href="pathways/covered-calls-and-puts/ai-check-checklist.pdf">printable checklist</a>. Written lessons are supported by strategy cards, calculators and narrated one-minute explainers.</p>
 
